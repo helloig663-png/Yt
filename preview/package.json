@@ -7,7 +7,8 @@
     "render": "node render.mjs"
   },
   "dependencies": {
-    "three": "^0.170.0",
-    "@fontsource/fredoka-one": "^5.0.0"
+    "@fontsource/fredoka-one": "^5.0.0",
+    "@fontsource/source-sans-3": "^5.3.2",
+    "three": "^0.170.0"
   }
 }

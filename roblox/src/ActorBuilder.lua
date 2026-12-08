@@ -1,8 +1,8 @@
 -- ActorBuilder (ModuleScript in ReplicatedStorage.StoryShort) - SERVER ONLY
--- Builds a blocky R15 character for each actor in story.json:
---   * body colours = shirt / pants / skin / shoes (looks dressed with zero catalog IDs)
---   * optional real catalog clothing / hair / a whole avatar (Config.lua)
---   * blocky hair from shared/hair.json welded to the Head
+-- Builds an R6 character for each actor in story.json, like the reference shorts:
+--   * classic 2D clothing: Shirt/Pants templates from Config.CLOTHING (upload roblox/clothing/*.png),
+--     or real catalog items / a whole avatar from Config.OUTFITS. With neither, plain body colours.
+--   * rounded hair/hats from shared/hair.json (ellipsoids) welded to the Head, unless a catalog hair is set
 --   * the friend-counter BillboardGui and a hidden carry box
 local Players = game:GetService("Players")
 
@@ -24,7 +24,7 @@ local function makeNumberGui(head)
 	bb.Name = "FriendCounter"
 	bb.Adornee = head
 	bb.Size = UDim2.fromScale(2.6, 0.975) -- studs
-	bb.StudsOffsetWorldSpace = Vector3.new(0, 2.3, 0)
+	bb.StudsOffsetWorldSpace = Vector3.new(0, 2.5, 0)
 	bb.LightInfluence = 0
 	bb.AlwaysOnTop = false
 	bb.MaxDistance = 1000
@@ -36,8 +36,7 @@ local function makeNumberGui(head)
 	holder.Position = UDim2.fromScale(0.5, 0.5)
 	holder.Size = UDim2.fromScale(1, 1)
 	holder.Parent = bb
-	local scale = Instance.new("UIScale")
-	scale.Parent = holder
+	Instance.new("UIScale").Parent = holder
 
 	local layout = Instance.new("UIListLayout")
 	layout.FillDirection = Enum.FillDirection.Horizontal
@@ -46,7 +45,6 @@ local function makeNumberGui(head)
 	layout.Padding = UDim.new(0.02, 0)
 	layout.Parent = holder
 
-	-- little person icon (two rounded frames with a stroke)
 	local icon = Instance.new("Frame")
 	icon.Name = "Icon"
 	icon.BackgroundTransparency = 1
@@ -81,8 +79,7 @@ local function makeNumberGui(head)
 	label.BackgroundTransparency = 1
 	label.AutomaticSize = Enum.AutomaticSize.X
 	label.Size = UDim2.fromScale(0, 1)
-	label.Font = Enum.Font.FredokaOne
-	label.TextScaled = false
+	label.FontFace = Font.new("rbxasset://fonts/families/SourceSansPro.json", Enum.FontWeight.Heavy)
 	label.TextSize = 40
 	label.TextColor3 = Color3.new(1, 1, 1)
 	label.Text = "0"
@@ -97,7 +94,7 @@ local function makeNumberGui(head)
 
 	local att = Instance.new("Attachment")
 	att.Name = "SparkleAttachment"
-	att.Position = Vector3.new(0, 2.3, 0)
+	att.Position = Vector3.new(0, 2.5, 0)
 	att.Parent = head
 	local pe = Instance.new("ParticleEmitter")
 	pe.Name = "Sparkles"
@@ -115,25 +112,45 @@ local function makeNumberGui(head)
 	return bb
 end
 
+local function nonEmpty(s)
+	return s ~= nil and s ~= ""
+end
+
 function ActorBuilder.build(id, spec, hairStyles, cfg)
 	local outfit = (cfg and cfg.OUTFITS and cfg.OUTFITS[id]) or {}
+	local clothing = (cfg and cfg.CLOTHING and cfg.CLOTHING[id]) or {}
+	local useAvatar = outfit.userId and outfit.userId > 0
 	local desc
-	if outfit.userId and outfit.userId > 0 then
+	if useAvatar then
 		local ok, d = pcall(function()
 			return Players:GetHumanoidDescriptionFromUserId(outfit.userId)
 		end)
 		if ok then
 			desc = d
+		else
+			useAvatar = false
 		end
 	end
+	local hasTemplates = nonEmpty(clothing.shirt) or nonEmpty(clothing.pants)
 	if not desc then
 		desc = Instance.new("HumanoidDescription")
-		desc.HeadColor = c3(spec.skin)
-		desc.TorsoColor = c3(spec.shirt)
-		desc.LeftArmColor = c3(spec.shirt)
-		desc.RightArmColor = c3(spec.shirt)
-		desc.LeftLegColor = c3(spec.pants)
-		desc.RightLegColor = c3(spec.pants)
+		local skin = c3(spec.skin)
+		local shirtCol = c3(spec.shirt.color)
+		local pantsCol = c3(spec.pants.color)
+		local longSleeves = ({ hoodie = true, sweater = true, shirt_tie = true, long = true })[spec.shirt.style]
+		local bareLegs = ({ shorts = true, skirt = true })[spec.pants.style]
+		desc.HeadColor = skin
+		if hasTemplates then
+			-- the template draws the clothes; the body shows through as skin, like a real Roblox avatar
+			desc.TorsoColor, desc.LeftArmColor, desc.RightArmColor = skin, skin, skin
+			desc.LeftLegColor, desc.RightLegColor = skin, skin
+		else
+			desc.TorsoColor = shirtCol
+			desc.LeftArmColor = longSleeves and shirtCol or skin
+			desc.RightArmColor = longSleeves and shirtCol or skin
+			desc.LeftLegColor = bareLegs and skin or pantsCol
+			desc.RightLegColor = bareLegs and skin or pantsCol
+		end
 		desc.Shirt = outfit.shirt or 0
 		desc.Pants = outfit.pants or 0
 		desc.HairAccessory = outfit.hair or ""
@@ -141,7 +158,7 @@ function ActorBuilder.build(id, spec, hairStyles, cfg)
 		desc.Face = outfit.face or 0
 	end
 
-	local model = Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R15)
+	local model = Players:CreateHumanoidModelFromDescription(desc, Enum.HumanoidRigType.R6)
 	model.Name = id
 	for _, s in ipairs(model:GetDescendants()) do
 		if s:IsA("LocalScript") or s:IsA("Script") then
@@ -158,84 +175,80 @@ function ActorBuilder.build(id, spec, hairStyles, cfg)
 	local hrp = model:WaitForChild("HumanoidRootPart")
 	hrp.Anchored = true
 
-	local usingRealAvatar = outfit.userId and outfit.userId > 0
-	if not usingRealAvatar then
-		-- per-part colours so short sleeves / hands / shoes read like the preview
-		local skin, shirt, pants, shoes = c3(spec.skin), c3(spec.shirt), c3(spec.pants), c3(spec.shoes)
-		local short = spec.sleeves == "short"
-		for _, side in ipairs({ "Left", "Right" }) do
-			local upper = model:FindFirstChild(side .. "UpperArm")
-			local lower = model:FindFirstChild(side .. "LowerArm")
-			local hand = model:FindFirstChild(side .. "Hand")
-			local foot = model:FindFirstChild(side .. "Foot")
-			if upper then upper.Color = shirt end
-			if lower then lower.Color = short and skin or shirt end
-			if hand then hand.Color = skin end
-			if foot then foot.Color = shoes end
-		end
-		local bc = model:FindFirstChildOfClass("BodyColors")
-		if bc then
-			bc:Destroy() -- otherwise BodyColors would repaint the per-part colours
-		end
-		for _, n in ipairs({ "UpperTorso", "LowerTorso" }) do
-			local p = model:FindFirstChild(n)
-			if p then p.Color = shirt end
-		end
-		for _, side in ipairs({ "Left", "Right" }) do
-			for _, n in ipairs({ "UpperLeg", "LowerLeg" }) do
-				local p = model:FindFirstChild(side .. n)
-				if p then p.Color = pants end
-			end
-		end
+	if not useAvatar and not outfit.shirt and nonEmpty(clothing.shirt) then
+		local s = model:FindFirstChildOfClass("Shirt") or Instance.new("Shirt")
+		s.ShirtTemplate = clothing.shirt
+		s.Parent = model
+	end
+	if not useAvatar and not outfit.pants and nonEmpty(clothing.pants) then
+		local p = model:FindFirstChildOfClass("Pants") or Instance.new("Pants")
+		p.PantsTemplate = clothing.pants
+		p.Parent = model
+	end
 
-		-- blocky hair (skip if a real hair accessory was given)
-		local head = model:FindFirstChild("Head")
-		if head and (outfit.hair == nil or outfit.hair == "") then
-			local k = head.Size.Y / 1.2
-			for i, h in ipairs(hairStyles[spec.hair] or {}) do
-				local p = Instance.new("Part")
-				p.Name = "Hair" .. i
-				p.Size = Vector3.new(h.size[1], h.size[2], h.size[3]) * k
-				local col = h.c
-				if col == "hair" then
-					col = spec.hairColor
-				elseif col == "hat" then
-					col = spec.hatColor or spec.hairColor
-				end
-				p.Color = c3(col)
-				p.Material = Enum.Material.SmoothPlastic
-				p.TopSurface = Enum.SurfaceType.Smooth
-				p.BottomSurface = Enum.SurfaceType.Smooth
-				p.CanCollide = false
-				p.CanQuery = false
-				p.Massless = true
-				local r = h.rot or { 0, 0, 0 }
-				p.CFrame = head.CFrame
-					* CFrame.new(h.pos[1] * k, h.pos[2] * k, h.pos[3] * k)
-					* CFrame.Angles(math.rad(r[1]), math.rad(r[2]), math.rad(r[3]))
-				weldTo(p, head)
-				p.Parent = model
+	-- rounded hair / hats (skip if a real hair accessory or avatar was given)
+	local head = model:FindFirstChild("Head")
+	if head and not useAvatar and not nonEmpty(outfit.hair) then
+		for i, h in ipairs(hairStyles[spec.hair] or {}) do
+			local p = Instance.new("Part")
+			p.Name = "Hair" .. i
+			p.Size = Vector3.new(h.size[1], h.size[2], h.size[3])
+			local col = h.c
+			if col == "hair" then
+				col = spec.hairColor
+			elseif col == "hair2" then
+				col = spec.hairColor2 or spec.hairColor
+			elseif col == "hat" then
+				col = spec.hatColor or spec.hairColor
 			end
+			p.Color = c3(col)
+			p.Material = Enum.Material.SmoothPlastic
+			p.TopSurface = Enum.SurfaceType.Smooth
+			p.BottomSurface = Enum.SurfaceType.Smooth
+			p.CanCollide = false
+			p.CanQuery = false
+			p.Massless = true
+			if h.shape == "ball" then
+				local mesh = Instance.new("SpecialMesh")
+				mesh.MeshType = Enum.MeshType.Sphere -- ellipsoid that fills the part's size
+				mesh.Parent = p
+			end
+			local r = h.rot or { 0, 0, 0 }
+			p.CFrame = head.CFrame
+				* CFrame.new(h.pos[1], h.pos[2], h.pos[3])
+				* CFrame.Angles(math.rad(r[1]), math.rad(r[2]), math.rad(r[3]))
+			weldTo(p, head)
+			p.Parent = model
 		end
 	end
 
 	-- carried box (hidden until a "prop" action turns it on)
-	local torso = model:FindFirstChild("UpperTorso")
+	local torso = model:FindFirstChild("Torso")
 	if torso then
 		local box = Instance.new("Part")
 		box.Name = "CarryBox"
 		box.Size = Vector3.new(1.9, 1.5, 1.4)
-		box.Color = Color3.fromRGB(196, 152, 100)
+		box.Color = Color3.fromRGB(190, 146, 98)
 		box.Material = Enum.Material.Cardboard
 		box.CanCollide = false
 		box.Massless = true
 		box.Transparency = 1
-		box.CFrame = torso.CFrame * CFrame.new(0, -0.1, -1.3)
+		box.CFrame = torso.CFrame * CFrame.new(0, 0, -1.3)
 		weldTo(box, torso)
 		box.Parent = model
 	end
 
-	makeNumberGui(model:FindFirstChild("Head"))
+	-- how far the root sits above the soles of the feet (R6: legs 2 + half the root = 3)
+	local minY = math.huge
+	for _, n in ipairs({ "Left Leg", "Right Leg" }) do
+		local leg = model:FindFirstChild(n)
+		if leg then
+			minY = math.min(minY, leg.Position.Y - leg.Size.Y / 2)
+		end
+	end
+	model:SetAttribute("GroundOffset", (minY < math.huge) and (hrp.Position.Y - minY) or 3)
+
+	makeNumberGui(head)
 	return model
 end
 

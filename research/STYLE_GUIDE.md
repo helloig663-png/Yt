@@ -13,6 +13,19 @@ own knowledge of the format. Anything not confirmed by a source is marked *(infe
 watching the preview next to a real Gneef/ItsBaseplate short: camera speed, caption size and position,
 voice, cut speed.
 
+## Confirmed from your reference frames (3 screenshots, Dec 8)
+
+| Element | What the frames show | Implemented as |
+|---|---|---|
+| Rig | **R6** (single-block arms and legs, no elbows or knees), classic cylinder head | `HumanoidRigType.R6` + Roblox's R6 default animations |
+| Clothing | Classic **2D shirt/pants templates** with real detail: white tank top over yellow "noob" skin, red gingham dress with a white apron, floral grandma dress, striped knit sweater, white shirt with a blue tie | `preview/clothing.js` draws real 585×559 templates → `roblox/clothing/*.png` → `Shirt/Pants` |
+| Hair / hats | Smooth **mesh hair** (red double buns, white curls, braids under a bucket hat), beanie with a pom-pom | rounded ellipsoid pieces (`shared/hair.json`); real catalog hair can be set in `Config.OUTFITS` |
+| Faces | **Classic catalog faces**: small black oval eyes, thin smile, lashes for girls, a mustache face, anime big-eye faces for shock | `faceStyle` = classic / lashes / mustache / anime × expression |
+| Environment | **Realistic textures**: brick houses with white shingle gable roofs, white trim, multi-pane windows, coloured front door, stained beige concrete sidewalk, textured lawn, real cumulus sky. British-style brick street with a zebra crossing | Brick / RoofShingles / WoodPlanks / Concrete materials, gable roofs from WedgeParts, a zebra crossing |
+| Light & grade | Warm late-afternoon sun with long soft shadows and a punchy, saturated, slightly warm grade (day). Deep blue-violet grade for night, bright cold grade for snow | `ClockTime 16.4`, warm ColorCorrection tint, bloom and haze (day only for now) |
+| Framing | Mostly **eye-level medium-wide** shots with characters centred and full body visible, plus low angles for drama | the shots were restaged this way |
+| Captions | **One word at a time**, plain white, heavy humanist sans (Source Sans / Open Sans-like), thin black outline + soft drop shadow, centred about **68% down**, about 22% of the width for a 6-letter word. No colour highlights | Source Sans Black at 84 px (1080×1920), y = 0.68 |
+
 ## Confirmed by sources
 
 | Thing | Evidence |
@@ -31,9 +44,7 @@ voice, cut speed.
 
 ## Inferred from the format *(verify against real videos)*
 
-- **Look:** default-style blocky R15 avatars in normal clothes, classic 2D faces that change with the
-  emotion (smile → sad → shock), bright midday Future lighting, suburban or school maps built from
-  simple parts or free models.
+- **Look:** see the reference-frame table above (that part is now confirmed).
 - **Camera:** smooth tweened moves (Moon Animator style camera keyframes): slow push-ins on faces,
   snap zooms on reveals, low angles on "popular" characters, high angles on the sad one, a
   crane/pull-back for the ending.
@@ -49,12 +60,12 @@ voice, cut speed.
 | Story, captions, shot list, actor actions, SFX cues | `stories/<id>/story.json` (single source of truth) |
 | Map (suburb street, houses, trees, moving truck) | `tools/gen_map_suburb.py` → `shared/maps/suburb.json` |
 | Blocky hair/hats | `shared/hair.json` |
-| Roblox Studio playback (real R15 rigs + default Roblox animations) | `roblox/` → `roblox/build/<id>.rbxmx` |
+| Roblox Studio playback (real R6 rigs + default Roblox animations) | `roblox/` → `roblox/build/<id>.rbxmx` |
 | Quick preview video rendered without Studio | `preview/` → `renders/<id>_preview.mp4` |
 
-Caption spec used: Fredoka One (Roblox `Enum.Font.FredokaOne`), cap size ≈ 5.4% of screen height,
-centred at 64% down, white fill, black stroke ≈ 20% of the font size, soft drop shadow, 0.12 s pop-in.
-Yellow marks key nouns and numbers, red marks bad things, green marks good things.
+Caption spec used (from your reference frames): one word at a time, Source Sans Black (Roblox:
+`SourceSansPro` Heavy), 84 px on a 1080×1920 frame (4.4% of height), centred 68% down, white, thin black
+outline and soft drop shadow, no colours.
 
 ## Sources
 

@@ -11,16 +11,30 @@ Config.HIDE_CORE_GUI = true -- hides chat/leaderboard/backpack etc. for a clean 
 Config.CAMERA_SHAKE = 1.0 -- multiplier for the subtle handheld shake (0 = locked off)
 
 -- Faces ------------------------------------------------------------------------------------
--- Upload roblox/faces/face_*.png as Decals (Asset Manager > Bulk Import, or the Creator Hub)
--- and paste the IDs here, e.g. smile = "rbxassetid://1234567890".
--- Empty = keep the default Roblox smile for that expression.
+-- Upload roblox/faces/*.png as images (Asset Manager > Bulk Import) and paste each image ID,
+-- e.g. classic_smile = "rbxassetid://1234567890". Keys are <faceStyle>_<expression>.
+-- Empty = the default Roblox smile for that expression.
 Config.FACE_IDS = {
-	smile = "",
-	neutral = "",
-	happy = "",
-	sad = "",
-	laugh = "",
-	shock = "",
+	classic_smile = "", classic_neutral = "", classic_sad = "", classic_happy = "", classic_laugh = "",
+	lashes_smile = "", lashes_happy = "", lashes_laugh = "", lashes_shock = "",
+	mustache_smile = "",
+	anime_smile = "", anime_laugh = "",
+}
+
+-- Clothing (the classic 2D shirts/pants in the reference shorts) ------------------------------
+-- Upload roblox/clothing/<actor>_shirt.png and <actor>_pants.png as images and paste the image IDs.
+-- With these set, the actors look like the preview; without them they wear plain body colours.
+Config.CLOTHING = {
+	me = { shirt = "", pants = "" },
+	jake = { shirt = "", pants = "" },
+	j1 = { shirt = "", pants = "" },
+	j2 = { shirt = "", pants = "" },
+	mia = { shirt = "", pants = "" },
+	m1 = { shirt = "", pants = "" },
+	m2 = { shirt = "", pants = "" },
+	w1 = { shirt = "", pants = "" },
+	w2 = { shirt = "", pants = "" },
+	leo = { shirt = "", pants = "" },
 }
 
 -- Sound ------------------------------------------------------------------------------------
@@ -42,8 +56,7 @@ Config.SOUND_IDS = {
 Config.SFX_VOLUME = 0.6
 
 -- Outfits (optional) -----------------------------------------------------------------------
--- By default every actor is dressed with plain body colours from story.json (no IDs needed).
--- To use real catalog items, add entries keyed by actor id:
+-- Real catalog items override CLOTHING and the built-in hair. Add entries keyed by actor id:
 --   me   = { shirt = <shirt id>, pants = <pants id>, hair = "<hair id>,<hair id>", face = <face id> },
 --   jake = { userId = <user id> }, -- copy a whole avatar (e.g. your alt account)
 -- Copy the numbers from the catalog / profile page URLs.

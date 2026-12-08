@@ -1,6 +1,6 @@
 -- StoryDirector (LocalScript). The server clones this into your PlayerGui on Play.
 -- It is the "Moon Animator" of this setup: every frame it evaluates story.json at time t and
---   * moves/turns every actor and plays Roblox's default R15 walk/idle/emote animations
+--   * moves/turns every actor and plays Roblox's default R6 walk/idle/emote animations
 --   * swaps faces, updates the friend counters (pop / up / crash effects), carries/drops props
 --   * flies the camera through the shot list (eased moves, FOV, subtle handheld shake)
 --   * draws the word-chunk captions and fires the SFX cues
@@ -37,14 +37,14 @@ if Config.HIDE_CORE_GUI then
 	end)
 end
 
--- Default Roblox R15 animations (owned by Roblox, so they load in any game) -------------------
+-- Default Roblox R6 animations (the classic Animate script's, owned by Roblox) -----------------
 local ANIM_IDS = {
-	idle = "rbxassetid://507766388",
-	walk = "rbxassetid://507777826",
-	wave = "rbxassetid://507770239",
-	point = "rbxassetid://507770453",
-	cheer = "rbxassetid://507770677",
-	laugh = "rbxassetid://507770818",
+	idle = "rbxassetid://180435571",
+	walk = "rbxassetid://180426354",
+	wave = "rbxassetid://128777973",
+	point = "rbxassetid://128853357",
+	cheer = "rbxassetid://129423030",
+	laugh = "rbxassetid://129423131",
 }
 -- story anim name -> tracks to play together
 local ANIM_MAP = {
@@ -71,16 +71,18 @@ for id in pairs(Story.actors) do
 	local animator = hum:WaitForChild("Animator")
 	local hrp = model:WaitForChild("HumanoidRootPart")
 	local head = model:WaitForChild("Head")
+	local torso = model:WaitForChild("Torso") -- R6
 	local a = {
 		id = id,
 		model = model,
 		hrp = hrp,
 		head = head,
-		hipOffset = hum.HipHeight + hrp.Size.Y / 2,
+		faceStyle = Story.actors[id].faceStyle or "classic",
+		hipOffset = model:GetAttribute("GroundOffset") or 3,
 		face = head:FindFirstChild("face"),
-		neck = head:FindFirstChild("Neck"),
-		rShoulder = model:FindFirstChild("RightUpperArm") and model.RightUpperArm:FindFirstChild("RightShoulder"),
-		lShoulder = model:FindFirstChild("LeftUpperArm") and model.LeftUpperArm:FindFirstChild("LeftShoulder"),
+		neck = torso:FindFirstChild("Neck"),
+		rShoulder = torso:FindFirstChild("Right Shoulder"),
+		lShoulder = torso:FindFirstChild("Left Shoulder"),
 		box = model:FindFirstChild("CarryBox"),
 		gui = head:FindFirstChild("FriendCounter"),
 		tracks = {},
@@ -132,14 +134,15 @@ gui.ResetOnSpawn = false
 gui.DisplayOrder = 10
 gui.Parent = player:WaitForChild("PlayerGui")
 
+local CAPTION_Y = 0.68 -- matches the reference shorts (one word, ~68% down)
 local function captionLabel(name, z)
 	local l = Instance.new("TextLabel")
 	l.Name = name
 	l.BackgroundTransparency = 1
 	l.AnchorPoint = Vector2.new(0.5, 0.5)
-	l.Position = UDim2.fromScale(0.5, 0.64)
+	l.Position = UDim2.fromScale(0.5, CAPTION_Y)
 	l.Size = UDim2.fromScale(0.9, 0.1)
-	l.Font = Enum.Font.FredokaOne
+	l.FontFace = Font.new("rbxasset://fonts/families/SourceSansPro.json", Enum.FontWeight.Heavy)
 	l.TextColor3 = Color3.new(1, 1, 1)
 	l.RichText = true
 	l.TextWrapped = false
@@ -152,7 +155,12 @@ local function captionLabel(name, z)
 end
 local capShadow, capShadowScale = captionLabel("Shadow", 1)
 capShadow.TextColor3 = Color3.new(0, 0, 0)
-capShadow.TextTransparency = 0.55
+capShadow.TextTransparency = 0.3
+local capShadowStroke = Instance.new("UIStroke")
+capShadowStroke.Color = Color3.new(0, 0, 0)
+capShadowStroke.Transparency = 0.3
+capShadowStroke.LineJoinMode = Enum.LineJoinMode.Round
+capShadowStroke.Parent = capShadow
 capShadow.RichText = false
 local capLabel, capScale = captionLabel("Caption", 2)
 local capStroke = Instance.new("UIStroke")
@@ -164,7 +172,7 @@ local hint = Instance.new("TextLabel")
 hint.BackgroundTransparency = 0.4
 hint.BackgroundColor3 = Color3.new(0, 0, 0)
 hint.TextColor3 = Color3.new(1, 1, 1)
-hint.Font = Enum.Font.FredokaOne
+hint.Font = Enum.Font.SourceSansBold
 hint.TextScaled = true
 hint.Size = UDim2.fromScale(0.6, 0.035)
 hint.AnchorPoint = Vector2.new(0.5, 0)
@@ -262,7 +270,8 @@ local function updateActors(t, lastT)
 			end
 		end
 		if a.neck and a.neckC0 then
-			a.neck.C0 = sad and (a.neckC0 * CFrame.Angles(math.rad(-14), 0, 0)) or a.neckC0
+			-- R6 Neck C0's local X axis points to the character's left, so +angle tips the head down
+			a.neck.C0 = sad and (a.neckC0 * CFrame.Angles(math.rad(16), 0, 0)) or a.neckC0
 		end
 
 		-- carried prop: arms forward
@@ -271,8 +280,9 @@ local function updateActors(t, lastT)
 			a.box.Transparency = carrying and 0 or 1
 		end
 		if a.rShoulder and a.rC0 then
-			a.rShoulder.C0 = carrying and (a.rC0 * CFrame.Angles(math.rad(72), 0, 0)) or a.rC0
-			a.lShoulder.C0 = carrying and (a.lC0 * CFrame.Angles(math.rad(72), 0, 0)) or a.lC0
+			-- R6 shoulders swing around their C0 Z axis (= the character's +X on the right, -X on the left)
+			a.rShoulder.C0 = carrying and (a.rC0 * CFrame.Angles(0, 0, math.rad(80))) or a.rC0
+			a.lShoulder.C0 = carrying and (a.lC0 * CFrame.Angles(0, 0, math.rad(-80))) or a.lC0
 		end
 		for _, p in ipairs(tr.props) do
 			if p.drop and crossed(lastT, t, p.t) and a.box then
@@ -292,7 +302,7 @@ local function updateActors(t, lastT)
 		-- face
 		local f = T.stepAt(tr.faces, t).face
 		if a.face and a.last.face ~= f then
-			local id2 = Config.FACE_IDS[f]
+			local id2 = Config.FACE_IDS[a.faceStyle .. "_" .. f]
 			a.face.Texture = (id2 and id2 ~= "") and id2 or DEFAULT_FACE
 			a.last.face = f
 		end
@@ -384,13 +394,14 @@ local function updateCaptions(t)
 		lastCaption = cap
 	end
 	local vh = camera.ViewportSize.Y
-	local size = math.floor(vh * 0.054)
+	local size = math.floor(vh * 0.0437) -- 84 px on a 1920 px tall frame
 	capLabel.TextSize = size
 	capShadow.TextSize = size
-	capStroke.Thickness = math.max(2, size * 0.1)
-	capShadow.Position = UDim2.new(0.5, size * 0.04, 0.64, size * 0.09)
+	capStroke.Thickness = math.max(1, size * 0.055)
+	capShadowStroke.Thickness = math.max(1, size * 0.055)
+	capShadow.Position = UDim2.new(0.5, size * 0.036, CAPTION_Y, size * 0.071)
 	local age = cap and (t - cap.t) or 1
-	local pop = age < 0.12 and (1.18 - 0.18 * T.EASE.out(age / 0.12)) or 1
+	local pop = age < 0.08 and (1.1 - 0.1 * T.EASE.out(age / 0.08)) or 1
 	capScale.Scale = pop
 	capShadowScale.Scale = pop
 end
@@ -458,6 +469,12 @@ end
 
 print(string.format("[StoryShort] '%s' ready (%.1fs, %d shots). Press P to play.", Story.title, Story.duration, #Story.shots))
 print("[StoryShort] Tip: Test > Device > add a custom 1080x1920 device so the framing matches the preview.")
+for id, a in pairs(actors) do
+	local key = a.faceStyle .. "_smile"
+	if Config.FACE_IDS[key] == nil then
+		warn("[StoryShort] no FACE_IDS entry for", key, "(actor " .. id .. ") - using the default face")
+	end
+end
 
 RunService.RenderStepped:Connect(function()
 	local t = 0

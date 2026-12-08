@@ -36,11 +36,15 @@ if (err) { console.error(err); process.exit(1); }
 
 const save = (dataUrl, file) => fs.writeFileSync(file, Buffer.from(dataUrl.split(',')[1], 'base64'));
 
-if (args.faces) {
-  const faces = await page.evaluate(() => window.faceSheet());
-  fs.mkdirSync(args.faces, { recursive: true });
-  for (const f of faces) save(f.data, path.join(args.faces, `face_${f.name}.png`));
-  console.log('faces ->', args.faces);
+if (args.assets) {
+  // clothing templates + face decals for Roblox Studio (upload these, paste IDs into Config)
+  const assets = await page.evaluate(() => window.exportAssets());
+  for (const a of assets) {
+    const f = path.resolve(ROOT, args.assets, a.path);
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    save(a.data, f);
+  }
+  console.log(`${assets.length} assets ->`, args.assets);
 } else if (args.stills) {
   const dir = path.resolve(args.stillsDir || path.join(ROOT, 'preview', '.stills'));
   fs.mkdirSync(dir, { recursive: true });

@@ -20,6 +20,8 @@ function MapBuilder.build(mapData, parent)
 			local b = Instance.new("Part")
 			b.Shape = Enum.PartType.Ball
 			part = b
+		elseif p.shape == "Wedge" then
+			part = Instance.new("WedgePart") -- tall face at +Z, slope down toward -Z (same as the JSON)
 		elseif p.shape == "Cylinder" then
 			local c = Instance.new("Part")
 			c.Shape = Enum.PartType.Cylinder -- length runs along X, same as the JSON
@@ -61,14 +63,17 @@ function MapBuilder.applyLighting(cfg)
 	pcall(function()
 		(Lighting).Technology = Enum.Technology.Future
 	end)
-	Lighting.ClockTime = (cfg and cfg.clockTime) or 14.5
-	Lighting.Brightness = 3
+	Lighting.ClockTime = (cfg and cfg.clockTime) or 16.4 -- warm late-afternoon sun, long shadows
+	Lighting.GeographicLatitude = 30
+	Lighting.Brightness = 3.2
 	Lighting.EnvironmentDiffuseScale = 1
-	Lighting.EnvironmentSpecularScale = 0.6
-	Lighting.OutdoorAmbient = Color3.fromRGB(140, 140, 150)
-	Lighting.Ambient = Color3.fromRGB(80, 80, 90)
-	Lighting.ShadowSoftness = 0.25
+	Lighting.EnvironmentSpecularScale = 1
+	Lighting.OutdoorAmbient = Color3.fromRGB(128, 120, 112)
+	Lighting.Ambient = Color3.fromRGB(70, 66, 62)
+	Lighting.ColorShift_Top = Color3.fromRGB(255, 226, 190)
+	Lighting.ShadowSoftness = 0.2
 	Lighting.GlobalShadows = true
+	Lighting.ExposureCompensation = 0.15
 
 	local function ensure(className, name)
 		local inst = Lighting:FindFirstChild(name)
@@ -79,25 +84,30 @@ function MapBuilder.applyLighting(cfg)
 		end
 		return inst
 	end
+	-- grade toward the reference frames: warm, saturated, punchy, soft bloom
 	local cc = ensure("ColorCorrectionEffect", "StoryColor")
-	cc.Saturation = 0.12
-	cc.Contrast = 0.05
-	cc.Brightness = 0.01
+	cc.TintColor = Color3.fromRGB(255, 242, 226)
+	cc.Saturation = 0.22
+	cc.Contrast = 0.12
+	cc.Brightness = 0.02
 	local bloom = ensure("BloomEffect", "StoryBloom")
-	bloom.Intensity = 0.35
-	bloom.Size = 24
-	bloom.Threshold = 1.6
+	bloom.Intensity = 0.55
+	bloom.Size = 32
+	bloom.Threshold = 1.2
+	local rays = ensure("SunRaysEffect", "StorySunRays")
+	rays.Intensity = 0.04
+	rays.Spread = 0.6
 	local atmo = ensure("Atmosphere", "StoryAtmosphere")
-	atmo.Density = 0.25
-	atmo.Offset = 0.1
-	atmo.Color = Color3.fromRGB(199, 220, 242)
-	atmo.Decay = Color3.fromRGB(120, 150, 190)
-	atmo.Glare = 0
-	atmo.Haze = 0.6
-	ensure("Sky", "StorySky")
+	atmo.Density = 0.28
+	atmo.Offset = 0.15
+	atmo.Color = Color3.fromRGB(214, 206, 196)
+	atmo.Decay = Color3.fromRGB(140, 130, 120)
+	atmo.Glare = 0.2
+	atmo.Haze = 1
+	ensure("Sky", "StorySky") -- Roblox's default skybox already has realistic cumulus clouds
 	local clouds = workspace.Terrain:FindFirstChildOfClass("Clouds") or Instance.new("Clouds")
-	clouds.Cover = 0.45
-	clouds.Density = 0.6
+	clouds.Cover = 0.5
+	clouds.Density = 0.7
 	clouds.Parent = workspace.Terrain
 end
 

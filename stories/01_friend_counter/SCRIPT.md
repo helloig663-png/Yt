@@ -36,15 +36,10 @@ into `Config.NARRATION_ID`; it starts at 0.0 when you press P.
 | S11b | 20.4–21.9 | "…beats a hundred **fake ones**." | **Sting:** Mia close-up, her 112 crashes to **3** | Mia shocked · glitch crash |
 | S11c | 21.9–23.0 | (end) | Back to the two friends | both laugh · whoosh |
 
-## Caption chunks (1-3 words, as in story.json)
+## Captions
 
-`In this world,` · `everyone has` · `a number` · `above their head.` · `It shows` · `how many [friends]` ·
-`you have.` · `Jake had` · `[47.]` · `Mia had` · `[112.]` · `And me?` · `I had` · `{zero.}` · `Everyone` ·
-`{laughed at me.}` · `Then one day,` · `a new kid` · `moved onto` · `my street.` · `His number` ·
-`was {zero too.}` · `So I` · `walked over` · `and said [hi.]` · `And both` · `our numbers` ·
-`changed to <one.>` · `Turns out,` · `one <real friend>` · `beats a hundred` · `{fake ones.}`
-
-`[yellow]` `{red}` `<green>`
+One word at a time, white, no punctuation (generated into `story.json → captions` from the phrase chunks
+in `captionChunks` by `tools/split_captions.py`). With a real voiceover, re-time them to the audio.
 
 ## Title / description
 

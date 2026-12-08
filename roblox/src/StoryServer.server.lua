@@ -29,9 +29,7 @@ folder.Name = "StoryActors"
 for id, spec in pairs(Story.actors) do
 	local ok, err = pcall(function()
 		local model = ActorBuilder.build(id, spec, Hair, Config)
-		local hrp = model:FindFirstChild("HumanoidRootPart")
-		local hum = model:FindFirstChildOfClass("Humanoid")
-		local y = 0.2 + hum.HipHeight + hrp.Size.Y / 2
+		local y = 0.2 + (model:GetAttribute("GroundOffset") or 3)
 		model:PivotTo(CFrame.new(spec.start[1], y, spec.start[2]) * CFrame.Angles(0, math.rad(spec.start[3]), 0))
 		model.Parent = folder
 	end)
