@@ -1,0 +1,72 @@
+// Render a story to frames with headless Chromium, then mux with audio via ffmpeg.
+// usage: node preview/render.mjs [--story stories/01_friend_counter/story.json] [--out renders/x.mp4]
+//        [--stills 0.5,4.9,...]  (write a few JPEG stills instead of the full video)
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire(import.meta.url)('playwright'); // pre-installed globally
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const args = Object.fromEntries(process.argv.slice(2).reduce((acc, a, i, arr) => (a.startsWith('--') ? [...acc, [a.slice(2), arr[i + 1]]] : acc), []));
+const storyRel = args.story || 'stories/01_friend_counter/story.json';
+const story = JSON.parse(fs.readFileSync(path.join(ROOT, storyRel), 'utf8'));
+const outFile = path.resolve(ROOT, args.out || `renders/${story.id}_preview.mp4`);
+const frameDir = path.resolve(args.frames || path.join(ROOT, 'preview', '.frames', story.id));
+
+const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.woff2': 'font/woff2' };
+const server = http.createServer((req, res) => {
+  const p = path.join(ROOT, decodeURIComponent(req.url.split('?')[0]));
+  if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { res.writeHead(404); return res.end(); }
+  res.writeHead(200, { 'content-type': MIME[path.extname(p)] || 'application/octet-stream' });
+  fs.createReadStream(p).pipe(res);
+});
+await new Promise((r) => server.listen(0, '127.0.0.1', r));
+const port = server.address().port;
+
+const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: 400, height: 700 } });
+page.on('console', (m) => { if (m.type() === 'error') console.error('[page]', m.text()); });
+await page.goto(`http://127.0.0.1:${port}/preview/index.html?story=${encodeURIComponent(storyRel)}`);
+await page.waitForFunction(() => window.ready || window.initError, null, { timeout: 120000 });
+const err = await page.evaluate(() => window.initError);
+if (err) { console.error(err); process.exit(1); }
+
+const save = (dataUrl, file) => fs.writeFileSync(file, Buffer.from(dataUrl.split(',')[1], 'base64'));
+
+if (args.faces) {
+  const faces = await page.evaluate(() => window.faceSheet());
+  fs.mkdirSync(args.faces, { recursive: true });
+  for (const f of faces) save(f.data, path.join(args.faces, `face_${f.name}.png`));
+  console.log('faces ->', args.faces);
+} else if (args.stills) {
+  const dir = path.resolve(args.stillsDir || path.join(ROOT, 'preview', '.stills'));
+  fs.mkdirSync(dir, { recursive: true });
+  // walk through time so stateful effects (dropped props) happen in order
+  const times = args.stills.split(',').map(Number);
+  for (const t of times) {
+    const d = await page.evaluate((tt) => window.renderFrame(tt), t);
+    save(d, path.join(dir, `still_${t.toFixed(2)}.jpg`));
+    console.log('still', t);
+  }
+} else {
+  fs.rmSync(frameDir, { recursive: true, force: true });
+  fs.mkdirSync(frameDir, { recursive: true });
+  const fps = story.fps, n = Math.round(story.duration * fps);
+  const t0 = Date.now();
+  for (let i = 0; i < n; i++) {
+    const d = await page.evaluate((tt) => window.renderFrame(tt), i / fps);
+    save(d, path.join(frameDir, `f_${String(i).padStart(5, '0')}.jpg`));
+    if (i % 30 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+  }
+  const audio = path.join(ROOT, 'renders', `${story.id}_audio.wav`);
+  const ff = ['-y', '-framerate', String(fps), '-i', path.join(frameDir, 'f_%05d.jpg')];
+  if (fs.existsSync(audio)) ff.push('-i', audio, '-c:a', 'aac', '-b:a', '192k', '-shortest');
+  ff.push('-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', outFile);
+  execFileSync('ffmpeg', ff, { stdio: 'inherit' });
+  console.log('wrote', outFile);
+}
+await browser.close();
+server.close();

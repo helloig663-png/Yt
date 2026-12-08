@@ -1,0 +1,13 @@
+{
+  "name": "roblox-shorts-preview",
+  "private": true,
+  "type": "module",
+  "description": "Renders a preview MP4 of a story timeline (same map/timeline data the Roblox Studio scripts use).",
+  "scripts": {
+    "render": "node render.mjs"
+  },
+  "dependencies": {
+    "three": "^0.170.0",
+    "@fontsource/fredoka-one": "^5.0.0"
+  }
+}
