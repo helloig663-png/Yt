@@ -94,7 +94,9 @@ Fold anything general into the skills, then commit.
 10. Learn from every session (`LESSONS.md`) and improve.
 11. **You add all SFX.** For **background music (BGM)** the user may name a track. This session can't download audio,
     so ask them to attach the file, then lay it under the whole video, ducked under the voice (it should never cover a word),
-    fading in at the start and out at the end. With no BGM given, use the synthesized music bed. The user only gives the voice (and BGM files).
+    fading in at the start and out at the end. **BGM per genre** (Backrooms-style music, files kept in `shared/bgm/`, see its
+    README): Fantasy → "7 Weeks & 3 Days", Horror → "Numbers", Weird world → "Hey Kids", My idea → pick whichever fits.
+    If the file for the genre isn't in `shared/bgm/` yet, ask the user to attach it. With no BGM at all, use the synthesized music bed. The user only gives the voice (and BGM files).
 12. **Characters stay consistent** in every shot: same face style, hair, clothes, colours. Background NPCs too.
 13. **Lay out all characters** after the script is approved (`CAST.md`). Background NPCs don't need listing.
 14. **Subtitles must be correct**: exact words, exact timing.
