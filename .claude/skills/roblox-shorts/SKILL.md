@@ -41,6 +41,20 @@ Everything here was taught by the user or learned while working with them. Follo
   green on the twist, with a pop SFX on every change.
 - **Audio:** fast narrator, light music that turns tense, SFX on every counter change, cut and gag.
 
+## Making it look more Roblox (highest impact first)
+
+1. **Final footage is recorded in Roblox Studio**, not the three.js preview. The preview only imitates
+   Studio and is for checking framing and timing. The user opens `roblox/build/<id>.rbxmx`, presses Play
+   then P, and screen-records with OBS or Roblox's recorder. Say this whenever a "final" short comes up.
+2. **Real catalog avatars:** prefer `Config.OUTFITS` with a `userId` or catalog item IDs (hair, hats, faces,
+   classic shirts/pants) over the homemade clothing PNGs. Ask the user for avatar IDs, or pick catalog items to fit the cast.
+3. **Real Roblox animations:** use the R6 default animation IDs (walk, idle, wave, cheer, laugh) and add
+   extra moves (run, jump, sit, fall, dance, hug) with Roblox emote/animation IDs so actors move like players.
+4. **Roblox materials and lighting:** in `MapBuilder`, use Enum.Material (Brick, Concrete, Grass, Wood,
+   Slate, SmoothPlastic) and `Lighting.Technology = Future` with the default Roblox sky. That's what these channels' maps look like.
+5. **Maps built like real Roblox game maps:** one generator per setting (suburb exists; next ones could be
+   a school, park, houses with interiors, night town). Each is reusable once built.
+
 ## Voice: ElevenLabs Adam at 1.4× speed and pitch
 
 - Voice **Adam**, ID `pNInz6obpgDQGcFmaJgB`, the built-in voice now listed as "Adam – Dominant, Firm".
