@@ -612,7 +612,7 @@ export async function init() {
   const PRESETS = {
     day: { night: 0, sun: look.sun || 3.2, sunCol: new THREE.Color(...(look.sunColor || [1.0, 0.86, 0.68])), amb: look.ambient || 0.9, sky: new THREE.Color(0xcfe0ff), gnd: new THREE.Color(0x6b6a4a), fog: dayFog, near: 120, far: 650, exp: look.exposure || 1.15, lamps: 0, windows: 0 },
     dusk: { night: 0.45, sun: 1.6, sunCol: new THREE.Color(1.0, 0.55, 0.32), amb: 0.55, sky: new THREE.Color(0xb08fb8), gnd: new THREE.Color(0x3a3040), fog: new THREE.Color(0.45, 0.36, 0.42), near: 80, far: 420, exp: 1.1, lamps: 0.6, windows: 0.6 },
-    night: { night: 1, sun: 1.3, sunCol: new THREE.Color(0.62, 0.72, 1.0), amb: 0.95, sky: new THREE.Color(0x6070b0), gnd: new THREE.Color(0x262c44), fog: new THREE.Color(0.06, 0.07, 0.14), near: 55, far: 300, exp: 1.3, lamps: 1, windows: 1 },
+    night: { night: 1, sun: 1.7, sunCol: new THREE.Color(0.64, 0.74, 1.0), amb: 1.55, sky: new THREE.Color(0x7080c0), gnd: new THREE.Color(0x343a58), fog: new THREE.Color(0.10, 0.12, 0.22), near: 80, far: 380, exp: 1.42, lamps: 1, windows: 1 },
   };
   const lightKeys = story.actions.filter((a) => a.a === 'light').sort((a, b) => a.t - b.t);
   const lampLights = mapInfo.lamps.filter((p) => Math.abs(p[0]) < 260).map((p) => {
@@ -757,6 +757,8 @@ export async function init() {
   }
 
   const camera = new THREE.PerspectiveCamera(60, W / H, 0.1, 2000);
+  // soft fill light riding on the camera: keeps faces readable at night (film-style key/fill)
+  const camFill = new THREE.PointLight(0xc8d4ff, 0, 0, 2); scene.add(camFill);
   const out = document.getElementById('out');
   out.width = W; out.height = H;
   const og = out.getContext('2d');
@@ -896,6 +898,7 @@ export async function init() {
     camera.fov = lerp(shot.fov[0], shot.fov[1], u);
     camera.updateProjectionMatrix();
     camera.lookAt(lk);
+    camFill.position.copy(camera.position); { const dd = camera.position.distanceTo(lk); camFill.intensity = Math.min(260, 1.6 * dd * dd) * lt.night; } // same gentle fill at any distance
     sun.target.position.copy(lk);
     sun.position.copy(lk).addScaledVector(sunDir, 150);
 

@@ -61,6 +61,7 @@ while x < 74:
             trees.append((tx, tz))
         z -= 4.2
     x += 4.2
+trees += [(-31.7, -63.6), (-28.3, -63.6)]   # the gap where the mailman's dragon gets stuck
 for i, (tx, tz) in enumerate(trees):
     h = random.uniform(10, 15)
     w = random.uniform(1.1, 1.6)
