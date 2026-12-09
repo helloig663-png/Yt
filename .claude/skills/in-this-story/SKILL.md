@@ -92,7 +92,9 @@ Fold anything general into the skills, then commit.
    Choose the other characters yourself, following the learned style, unless the user asks for specific ones.
 9. **Only some** videos end on a mystery that makes the audience want a part 2. Most end fully resolved.
 10. Learn from every session (`LESSONS.md`) and improve.
-11. **You add all SFX and music.** The user only gives the voice.
+11. **You add all SFX.** For **background music (BGM)** the user may name a track. This session can't download audio,
+    so ask them to attach the file, then lay it under the whole video, ducked under the voice (it should never cover a word),
+    fading in at the start and out at the end. With no BGM given, use the synthesized music bed. The user only gives the voice (and BGM files).
 12. **Characters stay consistent** in every shot: same face style, hair, clothes, colours. Background NPCs too.
 13. **Lay out all characters** after the script is approved (`CAST.md`). Background NPCs don't need listing.
 14. **Subtitles must be correct**: exact words, exact timing.
