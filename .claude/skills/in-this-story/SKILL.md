@@ -92,11 +92,12 @@ Fold anything general into the skills, then commit.
    Choose the other characters yourself, following the learned style, unless the user asks for specific ones.
 9. **Only some** videos end on a mystery that makes the audience want a part 2. Most end fully resolved.
 10. Learn from every session (`LESSONS.md`) and improve.
-11. **You add all SFX. The user adds the BGM in the YouTube app at upload** (licensed Shorts music, no copyright claim).
-    So the exported video has **voice + SFX only, no music**: set `"bgm": "youtube"` in story.json (or run
-    `synth_audio.py --no-music`). When sending the video, remind them which track to add for the genre (`shared/bgm/README.md`):
-    Fantasy → "7 Weeks & 3 Days", Horror → "Numbers", Weird world → "Hey Kids", My idea → your pick, at a low volume
-    (about 10–20%) so the voice stays clear. The user only gives the voice.
+11. **You add all SFX and the genre's BGM.** The user only gives the voice. BGM files are in `shared/bgm/` (see its README):
+    Fantasy → `fantasy_7_weeks_3_days.mp3`, Horror → `horror_numbers.mp3`, Weird world → "Hey Kids" (no file yet), My idea → pick
+    whichever fits. Mix with `tools/finish_short.sh <vo> <render> <thumb> <out> <speed> shared/bgm/<file>`: looped to length, about
+    18% volume, ducked under the voice, fading in and out. Render with `"bgm": "youtube"` / `--no-music` so the synth music doesn't
+    clash. If the genre's file is missing, ask the user to attach it. As a fallback, export voice + SFX only and tell them
+    to add the track in the YouTube app at about 10–20% volume.
 12. **Characters stay consistent** in every shot: same face style, hair, clothes, colours. Background NPCs too.
 13. **Lay out all characters** after the script is approved (`CAST.md`). Background NPCs don't need listing.
 14. **Subtitles must be correct**: exact words, exact timing.

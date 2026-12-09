@@ -1,11 +1,12 @@
 # Background music (BGM) by genre
 
-The user adds these in the **YouTube app at upload** (Shorts music library, licensed). Videos are exported with voice + SFX
-only. Keep the music at a low volume (about 10–20%) under the voice.
+Backrooms-style tracks the user chose. `tools/finish_short.sh ... <speed> shared/bgm/<file>` mixes them under the voice
+(about 18% volume, ducked when the voice speaks, fading in and out). If a file is missing, ask the user to attach it, or have them add
+the track in the YouTube app at upload.
 
-| Genre | Track | Note |
+| Genre | Track | File |
 |---|---|---|
-| Imagination / fantasy | 7 Weeks & 3 Days | Backrooms version |
-| Horror | Numbers |  |
-| Weird world / strange rules | Hey Kids | Molina |
-| My idea | pick whichever of the three fits the story's mood | |
+| Imagination / fantasy | 7 Weeks & 3 Days | `fantasy_7_weeks_3_days.mp3` (3:01) |
+| Horror | Numbers | `horror_numbers.mp3` (3:03) |
+| Weird world / strange rules | Hey Kids | not sent yet |
+| My idea | whichever of the three fits the story's mood | |

@@ -3,11 +3,11 @@
 #   1) speed+pitch the raw voiceover and mix it over the render (tools/mix_vo.sh)
 #   2) put the thumbnail image in as the very first frame only (1/30 s), shifting picture and sound by one frame
 #   3) check the format: 1080x1920, 30 fps, H.264 + AAC, under 3:00
-# usage: tools/finish_short.sh <raw_vo.mp3> <render.mp4> <thumb.jpg> <out.mp4> [speed=1.4]
+# usage: tools/finish_short.sh <raw_vo.mp3> <render.mp4> <thumb.jpg> <out.mp4> [speed=1.4] [bgm.mp3]
 set -euo pipefail
-vo="$1"; video="$2"; thumb="$3"; out="$4"; speed="${5:-1.4}"
+vo="$1"; video="$2"; thumb="$3"; out="$4"; speed="${5:-1.4}"; bgm="${6:-}"
 tmp="$(mktemp -d)"
-"$(dirname "$0")/mix_vo.sh" "$vo" "$video" "$tmp/mixed.mp4" "$speed" >/dev/null
+"$(dirname "$0")/mix_vo.sh" "$vo" "$video" "$tmp/mixed.mp4" "$speed" $bgm >/dev/null
 cp "$tmp/mixed_vo.mp3" "${out%.mp4}_vo.mp3"
 ffmpeg -v error -y -loop 1 -framerate 30 -t 0.0333 -i "$thumb" -f lavfi -t 0.0333 -i anullsrc=r=44100:cl=stereo -i "$tmp/mixed.mp4" \
   -filter_complex "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p[t];\
