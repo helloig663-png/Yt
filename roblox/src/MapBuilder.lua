@@ -12,10 +12,10 @@ local function material(name)
 end
 
 -- One JSON part -> one Roblox part. Shared by the map, the prop models and the sign texts.
--- Ball with unequal sizes = ellipsoid: a block Part with a SpecialMesh Sphere (fills the part's box), like catalog hair.
+-- Ball with unequal sizes (and "Egg") = ellipsoid: a block Part with a SpecialMesh Sphere (fills the part's box), like catalog hair.
 function MapBuilder.makePart(p, color)
 	local part
-	local ellipsoid = p.shape == "Ball" and not (p.size[1] == p.size[2] and p.size[2] == p.size[3])
+	local ellipsoid = p.shape == "Egg" or (p.shape == "Ball" and not (p.size[1] == p.size[2] and p.size[2] == p.size[3]))
 	if p.shape == "Ball" and not ellipsoid then
 		part = Instance.new("Part")
 		part.Shape = Enum.PartType.Ball
@@ -32,7 +32,17 @@ function MapBuilder.makePart(p, color)
 	part.CanCollide = false
 	part.Size = Vector3.new(p.size[1], p.size[2], p.size[3])
 	local r = p.rot or { 0, 0, 0 }
-	part.CFrame = CFrame.new(p.pos[1], p.pos[2], p.pos[3]) * CFrame.Angles(math.rad(r[1]), math.rad(r[2]), math.rad(r[3]))
+	local py = p.pos[2]
+	if p.shape == "Egg" and p.clipTop then -- lower half of a hatched egg: a squashed ellipsoid, its bottom hidden in the ground
+		local H = p.size[2]
+		part.Size = Vector3.new(p.size[1], 2 * H * p.clipTop * 0.85, p.size[3])
+		py = p.pos[2] - H / 2 + H * p.clipTop * 0.15
+	elseif p.shape == "Egg" and p.clipBottom then -- the cap that flies off
+		local H = p.size[2]
+		part.Size = Vector3.new(p.size[1] * 0.9, 2 * H * (1 - p.clipBottom) * 0.9, p.size[3] * 0.9)
+		py = p.pos[2] + H / 2 - H * (1 - p.clipBottom) * 0.9
+	end
+	part.CFrame = CFrame.new(p.pos[1], py, p.pos[3]) * CFrame.Angles(math.rad(r[1]), math.rad(r[2]), math.rad(r[3]))
 	local c = color or p.color or { 200, 200, 200 }
 	part.Color = Color3.fromRGB(c[1], c[2], c[3])
 	part.Material = material(p.mat)

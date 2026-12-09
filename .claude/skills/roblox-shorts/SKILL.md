@@ -118,6 +118,23 @@ Rules of thumb:
 5. **Maps built like real Roblox game maps:** one generator per setting (suburb exists; next ones could be
    a school, park, houses with interiors, night town). Each is reusable once built.
 
+## Building blocks now in the kit (reuse them)
+
+- **Maps:** `suburb`, and `dragon_town` (suburb + Whisper Woods with trail and well, a pool with a high dive, Ren's back door,
+  sign texts). Generators are in `tools/gen_map_*.py`. Parts can carry `text` (signs → SurfaceGui).
+- **Models** (`tools/gen_models.py` → `shared/models.json`): brick-built `dragon` (colors main/accent/belly, wing flap), scaled
+  `egg`/`egg_bottom`/`egg_top`/`egg_stone` (colors main/accent/belly/pit), `backpack`, `flashlight` (spotlight + beam), `owl`, `dog`/`dog_sleep`,
+  `letter`, `eyes` (glowing), `shoes`, `footprints`. Shapes: Block, Wedge, Cylinder, Ball (non-uniform = ellipsoid), Egg.
+- **story.json `props`** plus actions `show/hide/place/move(to, yaw, pitch, roll, scale)/scale/attach(actor, bone
+  rhand|lhand|back|chest|torso|head|root, offset, rot)/detach/wobble`; `hover` and `flap` on the prop.
+- **Actors:** `h` (height) on place/walk, `ride`/`unride` (carry someone), poses carry, hold, point, sit, scared, shiver, lookdown,
+  lookup, hug, crouch, arms_out, facepalm, nod, headshake, dust, yell, climb, jump (+ Roblox wave/cheer/laugh/pointlaugh). Running
+  (speed > 9) leans and swings harder.
+- **Lighting** `{a:'light', preset:'day'|'dusk'|'night', d}`: lamps and windows glow at night, plus a camera fill. **FX** `{a:'fx', kind:
+  fire|shards|sparkle|smoke, at, dir, d, n}`. **SFX** names are in tools/synth_audio.py (crack, roar, fire, bark, howl, heartbeat,
+  splash, cheer, ...).
+- **Faces** (`preview/faces.js`): one style per character, 10 emotions. **Clothing** (`preview/clothing.js`): layered outfit details.
+
 ## Voice: ElevenLabs Adam at 1.4× speed and pitch
 
 - Voice **Adam**, ID `pNInz6obpgDQGcFmaJgB`, the built-in voice now listed as "Adam – Dominant, Firm".

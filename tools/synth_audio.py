@@ -246,12 +246,14 @@ def walk_steps(story):
     pos = {k: (a['start'][0], a['start'][1]) for k, a in story['actors'].items()}
     times = []
     for a in sorted(story['actions'], key=lambda a: a['t']):
+        if 'actor' not in a or a.get('prop'):
+            continue  # prop / lighting / fx actions
         if a['a'] == 'place':
             pos[a['actor']] = tuple(a['pos'])
         if a['a'] == 'walk':
             p = pos[a['actor']]
             dist = math.dist(p, a['to'])
-            n = int(dist / 2.1)
+            n = min(int(dist / 2.1), 60)
             for i in range(n):
                 times.append(a['t'] + (i + 0.5) * 2.1 / a['speed'])
             pos[a['actor']] = tuple(a['to'])
@@ -271,7 +273,8 @@ def main(path, with_music=True):
         st = int(e['t'] * SR)
         fx[st:st + len(s)] += s
     for t in walk_steps(story):
-        s = sfx('step'); st = int(t * SR); fx[st:st + len(s)] += s
+        s = sfx('step'); st = int(t * SR)
+        if st + len(s) < len(fx): fx[st:st + len(s)] += s
     mix = mix + fx[:n]
     mix = mix / max(1e-6, np.abs(mix).max()) * (0.85 if with_music else 0.6)
     stereo = np.stack([mix, mix], axis=1)

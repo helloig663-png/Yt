@@ -197,12 +197,19 @@ Timeline.POSES = {
 
 -- prop state at time t (mirror of propState in preview/engine.js)
 function Timeline.propState(def, evs, t)
-	local st = { pos = table.clone(def.pos or { 0, 0, 0 }), yaw = def.yaw or 0, scale = def.scale or 1, visible = def.visible ~= false, attach = def.attach }
+	local st = { pos = table.clone(def.pos or { 0, 0, 0 }), yaw = def.yaw or 0, scale = def.scale or 1, visible = def.visible ~= false, attach = def.attach, pitch = 0, roll = 0 }
 	for _, e in ipairs(evs) do
 		if e.t > t then
 			break
 		end
-		if e.a == "show" then
+		if e.a == "wobble" then
+			local lt2, d = t - e.t, e.d or 0.5
+			if lt2 < d then
+				local k = 1 - lt2 / d
+				st.roll = (e.amp or 10) * math.sin(lt2 * 34) * k
+				st.pitch = (e.amp or 10) * 0.5 * math.sin(lt2 * 27 + 1) * k
+			end
+		elseif e.a == "show" then
 			st.visible = true
 		elseif e.a == "hide" then
 			st.visible = false
@@ -221,6 +228,12 @@ function Timeline.propState(def, evs, t)
 			end
 			if e.scale then
 				st.scale = Timeline.lerp(st.scale, e.scale, u)
+			end
+			if e.pitch then
+				st.pitch = Timeline.lerp(st.pitch, e.pitch, u)
+			end
+			if e.roll then
+				st.roll = Timeline.lerp(st.roll, e.roll, u)
 			end
 			st.attach = nil
 		elseif e.a == "scale" then

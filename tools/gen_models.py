@@ -9,6 +9,7 @@ Both the preview (preview/engine.js) and Studio (StoryDirector) build props from
 usage: python3 tools/gen_models.py
 """
 import json
+import math
 import os
 
 M = {}
@@ -73,12 +74,96 @@ def dragon():
 M['dragon'] = dragon()
 
 # ---------------------------------------------------------------- eggs
-egg = [P('Ball', [1.0, 1.3, 1.0], [0, 0.65, 0], 'main')]
-for (x, y, z, r) in [(0.3, 0.9, -0.38, 0.28), (-0.28, 0.55, -0.42, 0.22), (0.05, 0.3, -0.46, 0.2), (-0.36, 1.0, -0.1, 0.18), (0.42, 0.45, 0.05, 0.2)]:
-    egg.append(P('Ball', [r, r, r * 0.6], [x, y, z], 'accent'))
+def egg_r(u):
+    """egg radius (0..0.5) at height u in 0..1; same profile as EGG_R in preview/engine.js"""
+    u = min(1.0, max(0.0, u))
+    return math.sqrt(u * (1 - u)) * (1.07 - 0.14 * u)
+
+
+def _euler_xyz(m):
+    """3x3 rotation matrix -> (rx, ry, rz) degrees with M = Rx*Ry*Rz (CFrame.Angles / three.js 'XYZ')"""
+    y = math.asin(max(-1, min(1, m[0][2])))
+    if abs(m[0][2]) < 0.9999:
+        x = math.atan2(-m[1][2], m[2][2]); z = math.atan2(-m[0][1], m[0][0])
+    else:
+        x = math.atan2(m[2][1], m[1][1]); z = 0
+    return [round(math.degrees(x), 2), round(math.degrees(y), 2), round(math.degrees(z), 2)]
+
+
+def _ry(a):
+    c, s_ = math.cos(a), math.sin(a)
+    return [[c, 0, s_], [0, 1, 0], [-s_, 0, c]]
+
+
+def _rx(a):
+    c, s_ = math.cos(a), math.sin(a)
+    return [[1, 0, 0], [0, c, -s_], [0, s_, c]]
+
+
+def _mm(a, b):
+    return [[sum(a[i][k] * b[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+
+
+def egg_parts(mat='SmoothPlastic', H=1.3, Wd=1.0, part='all', seed=5, stone=False):
+    """Dragon egg like a fantasy prop: overlapping scales (top 2/3, dark 'main' at the top -> 'accent'),
+    rough pitted 'belly' base with dark 'pit' dimples. part: 'all' | 'bottom' | 'top' (hatched halves)."""
+    import random as _r
+    R = _r.Random(seed)
+    cut = 0.56                                   # where the shell breaks when it hatches
+    keep = (lambda u: True) if part == 'all' else (lambda u: u < cut) if part == 'bottom' else (lambda u: u >= cut)
+    e = []
+    shell_mat = 'Slate' if not stone else 'Slate'
+    if part == 'all':
+        e.append(P('Egg', [Wd, H, Wd], [0, H / 2, 0], 'belly', mat=shell_mat))
+    elif part == 'bottom':   # a cup: squashed egg + hollow dark inside
+        e.append(P('Egg', [Wd, H * 1.0, Wd], [0, H * 0.5, 0], 'belly', mat=shell_mat, clipTop=cut))
+        e.append(P('Cylinder', [0.04, Wd * 0.86, Wd * 0.86], [0, H * cut - 0.02, 0], [40, 24, 20], rot=[0, 0, 90]))
+    else:                    # the cap that flies off
+        e.append(P('Egg', [Wd, H, Wd], [0, H / 2, 0], 'belly', mat=shell_mat, clipBottom=cut))
+    # scales: rows of thin overlapping plates, tilted like shingles
+    rows = 11
+    for ri in range(rows):
+        u = 0.34 + (0.97 - 0.34) * ri / (rows - 1)
+        if not keep(u):
+            continue
+        rad = egg_r(u) * Wd
+        drdu = (egg_r(u + 0.01) - egg_r(u - 0.01)) / 0.02 * Wd / H
+        n = max(5, round(2 * math.pi * rad / 0.16))
+        key = 'main' if u > 0.72 else 'accent'
+        w = min(0.24, 2 * math.pi * rad / n * 1.25)
+        for k in range(n):
+            th = 2 * math.pi * (k + 0.5 * (ri % 2)) / n
+            nx, nz, ny = math.cos(th), math.sin(th), -drdu
+            ln = math.sqrt(nx * nx + ny * ny + nz * nz)
+            nx, ny, nz = nx / ln, ny / ln, nz / ln
+            x, y, z = rad * math.cos(th), u * H, rad * math.sin(th)
+            yaw = math.atan2(math.cos(th), math.sin(th))
+            pitch = -math.asin(ny) - math.radians(14)            # bottom edge lifts out = shingle overlap
+            rot = _euler_xyz(_mm(_ry(yaw), _rx(pitch)))
+            off = 0.018
+            e.append(P('Ball', [w, 0.2, 0.05], [x + nx * off, y + ny * off - 0.015, z + nz * off], key, mat=mat, rot=rot))
+    # pits in the rough base
+    for k in range(40):
+        u = R.uniform(0.08, 0.36)
+        if not keep(u):
+            continue
+        th = R.uniform(0, 2 * math.pi)
+        rad = egg_r(u) * Wd
+        x, y, z = rad * math.cos(th), u * H, rad * math.sin(th)
+        r = R.uniform(0.03, 0.06)
+        f = (rad - (r - 0.006)) / rad                     # sunk: only a thin dark cap shows = a dimple
+        e.append(P('Ball', [r * 2] * 3, [x * f, y, z * f], 'pit', mat=shell_mat))
+    if part != 'bottom':
+        e.append(P('Ball', [0.22, 0.08, 0.22], [0, H - 0.02, 0], 'main', mat=mat))   # top scale cap
+    return e
+
+
+egg = egg_parts()
+M['egg_bottom'] = egg_parts(part='bottom')
+M['egg_top'] = egg_parts(part='top')
 M['egg'] = egg
-M['egg_stone'] = [P('Ball', [1.0, 1.3, 1.0], [0, 0.65, 0], [128, 128, 132], 'Slate'),
-                  P('Cylinder', [0.6, 1.6, 1.6], [0, -0.3, 0], [150, 146, 140], 'Concrete', rot=[0, 0, 90])]  # little pedestal
+M['egg_stone'] = [dict(p, c=None, color={'main': [112, 112, 116], 'accent': [128, 128, 132], 'belly': [138, 136, 132], 'pit': [92, 92, 96]}[p['c']], mat='Slate') if p.get('c') else p for p in egg_parts(stone=True, seed=9)] + \
+    [P('Cylinder', [0.6, 1.6, 1.6], [0, -0.3, 0], [150, 146, 140], 'Concrete', rot=[0, 0, 90])]  # little pedestal
 M['egg_shell'] = [P('Ball', [1.0, 0.5, 1.0], [0, 0.25, 0], 'main'),
                   P('Wedge', [0.3, 0.35, 0.3], [-0.25, 0.6, 0], 'main'), P('Wedge', [0.3, 0.3, 0.3], [0.22, 0.58, 0.1], 'main', rot=[0, 90, 0])]
 

@@ -155,6 +155,25 @@ def fx(t, name):
 
 OFF = [500, 500]   # parking spot far away
 
+
+def hatch(t, egg, bot, top, pos, dragon, scale_to, scale=1.0, shell=(0.85, 0.7, 0.45)):
+    """wobble, wobble harder, then the cap pops off and tumbles while the dragon grows out of the broken shell"""
+    P(t - 1.0, 'wobble', egg, d=0.35, amp=7); fx(t - 1.0, 'crack')
+    P(t - 0.5, 'wobble', egg, d=0.42, amp=14); fx(t - 0.5, 'crack')
+    P(t, 'hide', egg)
+    x, y, z = pos
+    P(t - 0.02, 'place', bot, pos=[x, y, z], yaw=0, scale=scale); P(t, 'show', bot)
+    P(t - 0.02, 'place', top, pos=[x, y, z], yaw=0, scale=scale); P(t, 'show', top)
+    P(t, 'move', top, to=[x + 1.1 * scale, y + 1.6 * scale, z + 0.6 * scale], pitch=130, roll=40, d=0.32, ease='out')
+    P(t + 0.32, 'move', top, to=[x + 1.7 * scale, y - 0.55 * scale, z + 1.0 * scale], pitch=170, roll=60, d=0.35, ease='in')
+    act(t, 'fx', kind='shards', at=[x, y + 0.9 * scale, z], d=0.8, n=26, color=list(shell))
+    act(t + 0.05, 'fx', kind='smoke', at=[x, y + 0.8 * scale, z], d=0.5, n=16)
+    act(t + 0.1, 'fx', kind='sparkle', at=[x, y + 1.2 * scale, z], d=1.0, n=16, radius=1.5)
+    fx(t, 'crack'); fx(t + 0.05, 'pop'); fx(t + 0.15, 'sparkle')
+    if dragon:
+        P(t + 0.05, 'show', dragon)
+        P(t + 0.05, 'scale', dragon, to=scale_to, d=0.55, ease='out')
+
 # ---------------------------------------------------------------- actors
 actors = {k: copy.deepcopy(v) for k, v in cast.items()}
 for k in actors:
@@ -170,22 +189,34 @@ actors['kid2'] = {"name": "Kid", "skin": [244, 200, 170], "faceStyle": "lashes",
 
 # ---------------------------------------------------------------- props
 C = lambda m, a, b: {'main': m, 'accent': a, 'belly': b}
+E4 = lambda top, mid, base=(198, 168, 98), pit=(112, 88, 50): {'main': list(top), 'accent': list(mid), 'belly': list(base), 'pit': list(pit)}
+EGG_REN = E4((34, 52, 130), (66, 118, 210))
+EGG_MIA = E4((110, 26, 26), (178, 60, 44))
+EGG_KID = E4((30, 80, 40), (70, 150, 80))
+EGG_KID2 = E4((70, 40, 110), (140, 96, 200))
+EGG_DEMO = E4((96, 60, 36), (150, 100, 60))
 props = {
     'backpack': {'model': 'backpack', 'attach': {'actor': 'ren', 'bone': 'back', 'offset': [0, 0, 0.45], 'rot': [0, 0, 0]}},
-    'renegg': {'model': 'egg', 'scale': 0.75, 'colors': C([236, 226, 196], [110, 150, 220], [0, 0, 0]),
+    'renegg': {'model': 'egg', 'scale': 0.75, 'colors': EGG_REN,
                'attach': {'actor': 'ren', 'bone': 'back', 'offset': [0, 0.5, 0.5], 'rot': [0, 0, 0]}},
-    'handegg': {'model': 'egg', 'visible': False, 'colors': C([236, 226, 196], [110, 150, 220], [0, 0, 0])},
+    'handegg': {'model': 'egg', 'visible': False, 'colors': EGG_REN},
+    'renegg_bot': {'model': 'egg_bottom', 'visible': False, 'scale': 0.75, 'colors': EGG_REN},
+    'renegg_top': {'model': 'egg_top', 'visible': False, 'scale': 0.75, 'colors': EGG_REN},
+    'miaegg_bot': {'model': 'egg_bottom', 'visible': False, 'colors': EGG_MIA},
+    'miaegg_top': {'model': 'egg_top', 'visible': False, 'colors': EGG_MIA},
+    'kidegg_bot': {'model': 'egg_bottom', 'visible': False, 'colors': EGG_KID},
+    'kidegg_top': {'model': 'egg_top', 'visible': False, 'colors': EGG_KID},
     'flash': {'model': 'flashlight', 'visible': False, 'light': 320},
-    'miaegg': {'model': 'egg', 'visible': False, 'colors': C([250, 200, 190], [220, 60, 60], [0, 0, 0])},
-    'kidegg': {'model': 'egg', 'visible': False, 'colors': C([220, 240, 210], [80, 170, 90], [0, 0, 0])},
-    'kid2egg': {'model': 'egg', 'visible': False, 'colors': C([240, 230, 250], [150, 110, 220], [0, 0, 0])},
+    'miaegg': {'model': 'egg', 'visible': False, 'colors': EGG_MIA},
+    'kidegg': {'model': 'egg', 'visible': False, 'colors': EGG_KID},
+    'kid2egg': {'model': 'egg', 'visible': False, 'colors': EGG_KID2},
     'babygreen': {'model': 'dragon', 'visible': False, 'scale': 0.3, 'colors': C([90, 190, 90], [250, 220, 80], [200, 240, 170]), 'flap': {'amp': 0.5, 'freq': 9}},
     'miadragon': {'model': 'dragon', 'visible': False, 'scale': 3.0, 'colors': C([205, 40, 44], [250, 186, 56], [245, 150, 96]), 'flap': {'amp': 0.25, 'freq': 2.2}, 'hover': {'amp': 0.08, 'freq': 1.5}},
     'mailtiny': {'model': 'dragon', 'visible': False, 'scale': 0.25, 'colors': C([70, 170, 110], [240, 230, 120], [200, 240, 200]), 'flap': {'amp': 0.6, 'freq': 14}, 'hover': {'amp': 0.25, 'freq': 4}},
     'letter': {'model': 'letter', 'visible': False},
     'dog': {'model': 'dog', 'visible': False},
     'dogsleep': {'model': 'dog_sleep', 'visible': False},
-    'demoegg': {'model': 'egg', 'visible': False, 'colors': C([236, 226, 196], [190, 120, 80], [0, 0, 0])},
+    'demoegg': {'model': 'egg', 'visible': False, 'colors': EGG_DEMO},
     'stone': {'model': 'egg_stone', 'pos': [17.8, 0.8, 23.4], 'yaw': 180},
     'grandragon': {'model': 'dragon', 'visible': False, 'scale': 3.0, 'colors': C([150, 90, 200], [250, 200, 230], [220, 190, 250]), 'flap': {'amp': 0.2, 'freq': 1.6}, 'hover': {'amp': 0.06, 'freq': 1.2}},
     'momdragon': {'model': 'dragon', 'visible': False, 'scale': 3.0, 'colors': C([60, 150, 170], [240, 240, 200], [180, 230, 220]), 'flap': {'amp': 0.2, 'freq': 1.8}},
@@ -276,13 +307,10 @@ fx(0, 'riser')
 th = W('And it hatches', 'brave')
 P(S(i_hatch) - 0.02, 'detach', 'kidegg', pos=[X0 - 4.5, 0.2, -8.6], yaw=0)
 place(S(i_hatch), 'kid1', X0 - 4.5, -11.0, 185)
-shot('S2 the egg on the ground', S(i_hatch), cam([X0 - 4.0, 1.8, -5.5], [X0 - 4.5, 0.9, -8.6]), cam([X0 - 4.1, 1.6, -6.2], [X0 - 4.5, 0.9, -8.6]), fov=(40, 34), ease='out')
-act(th, 'fx', kind='shards', at={'prop': 'kidegg', 'local': [0, 0.8, 0]}, d=0.8)
-act(th, 'fx', kind='sparkle', at={'prop': 'kidegg', 'local': [0, 1.0, 0]}, d=1.0)
-P(th, 'hide', 'kidegg'); P(th - 0.02, 'place', 'babygreen', pos=[X0 - 4.5, 0.2, -8.6], yaw=200, scale=0.05); P(th, 'show', 'babygreen')
-P(th, 'scale', 'babygreen', to=0.3, d=0.35, ease='out')
+shot('S2 the egg on the ground', S(i_hatch), cam([X0 - 6.5, 2.6, -3.4], [X0 - 4.5, 1.0, -8.6]), cam([X0 - 6.2, 2.4, -4.0], [X0 - 4.5, 1.0, -8.6]), fov=(42, 38), ease='out')
+P(th - 0.02, 'place', 'babygreen', pos=[X0 - 4.5, 0.25, -8.6], yaw=200, scale=0.02)
+hatch(th, 'kidegg', 'kidegg_bot', 'kidegg_top', [X0 - 4.5, 0.2, -8.6], 'babygreen', 0.3)
 face(th, 'kid1', 'happy'); anim(th, 'kid1', 'cheer', 1.2)
-fx(th, 'crack'); fx(th + 0.05, 'pop'); fx(th + 0.1, 'sparkle')
 
 # ---------------------------------------------------------------- 2. Mia's dive (pool, day)
 tm = S(i_mia)
@@ -303,15 +331,13 @@ shot('S4 Mia jumps', W('Mia jumped', 'diving'), cam([214, 7, -24], [204, 8, -40]
 tb = W('Mia jumped', 'dragon')
 place(tb - 0.4, 'mia', 200, -24, 160, 0.8)
 face(tb, 'mia', 'happy')
-P(tb - 0.4, 'place', 'miaegg', pos=[203, 1.0, -22], yaw=0); P(tb - 0.4, 'show', 'miaegg')
-P(tb + 0.25, 'hide', 'miaegg')
-act(tb + 0.25, 'fx', kind='smoke', at=[206, 2, -22], d=0.8, n=40)
-act(tb + 0.25, 'fx', kind='shards', at=[203, 1.6, -22], d=0.8)
-P(tb + 0.23, 'place', 'miadragon', pos=[224, 1.0, -24], yaw=90, scale=0.4); P(tb + 0.25, 'show', 'miadragon')
-P(tb + 0.25, 'scale', 'miadragon', to=3.0, d=0.6, ease='out')
-fx(tb + 0.25, 'crack'); fx(tb + 0.3, 'roar')
+P(tb - 1.2, 'place', 'miaegg', pos=[205, 1.0, -21.5], yaw=0); P(tb - 1.2, 'show', 'miaegg')
+P(tb + 0.2, 'place', 'miadragon', pos=[220, 1.0, -24], yaw=90, scale=0.3)
+hatch(tb + 0.25, 'miaegg', 'miaegg_bot', 'miaegg_top', [205, 1.0, -21.5], 'miadragon', 3.0)
+act(tb + 0.3, 'fx', kind='smoke', at=[214, 3, -24], d=0.8, n=40)
+fx(tb + 0.3, 'roar')
 anim(tb + 0.4, 'mia', 'cheer', 1.4)
-shot('S5 bus-sized dragon', tb, cam([222, 8, 12], [220, 7, -24]), cam([223, 10, 20], [222, 10, -24]), fov=(58, 64), ease='out', shake=0.05)
+shot('S5 bus-sized dragon', tb, cam([207, 6, 4], [210, 5, -22]), cam([212, 10, 18], [216, 9, -24]), fov=(56, 64), ease='out', shake=0.05)
 
 # ---------------------------------------------------------------- 3. mailman vs dog (street, day)
 tml = S(i_mail)
@@ -618,10 +644,12 @@ for who in cheer_pos:
 place(tc1, 'ren', -12, -52.5, 180)
 twk = W('And then my egg cracked', 'cracked')
 act(twk, 'fx', kind='shards', at={'prop': 'renegg', 'local': [0, 1.0, 0]}, d=0.6, n=12)
+P(twk, 'wobble', 'renegg', d=0.4, amp=9)
 shot('S58 crack', tc1, cam([-12, 4.4, -56.4], [-12, 3.9, -52.0]), cam([-12, 4.4, -55.8], [-12, 3.9, -52.0]), fov=(38, 34), shake=0.05)
 fx(twk, 'crack')
 tc2 = S(i_crack2)
 act(tc2 + 0.25, 'fx', kind='shards', at={'prop': 'renegg', 'local': [0, 1.0, 0]}, d=0.6, n=16)
+P(tc2 + 0.25, 'wobble', 'renegg', d=0.5, amp=15)
 shot('S59 crack again (closer)', tc2, cam([-12, 4.4, -55.6], [-12, 4.0, -53.0]), cam([-12, 4.4, -55.2], [-12, 4.0, -53.0]), fov=(34, 30), shake=0.08)
 fx(tc2 + 0.25, 'crack')
 tq = S(i_quiet)
@@ -631,10 +659,16 @@ fx(tq, 'silence')
 # ---------------------------------------------------------------- 17. the tiniest dragon
 tou = S(i_out)
 P(tou, 'hide', 'renegg')
+P(tou, 'attach', 'renegg_bot', actor='ren', bone='back', offset=[0, 0.5, 0.5], rot=[0, 0, 0]); P(tou, 'show', 'renegg_bot')
+P(tou - 0.02, 'place', 'renegg_top', pos=[-12, 3.7, -53.5], yaw=0, scale=0.75); P(tou, 'show', 'renegg_top')
+P(tou, 'move', 'renegg_top', to=[-12.8, 5.0, -54.4], pitch=140, roll=30, d=0.35, ease='out')
+P(tou + 0.35, 'move', 'renegg_top', to=[-13.3, 0.25, -55.2], pitch=175, roll=50, d=0.45, ease='in')
+act(tou, 'fx', kind='shards', at=[-12, 4.3, -53.5], d=0.7, n=20, color=[0.4, 0.55, 0.95])
+fx(tou, 'crack')
 P(tou, 'attach', 'tiny', actor='ren', bone='back', offset=[0, 0.92, 0.55], rot=[0, 180, 0]); P(tou, 'show', 'tiny')
 P(W('Out of my bag', 'anyone'), 'attach', 'tiny', actor='ren', bone='torso', offset=[0.62, 1.0, -0.1], rot=[0, 0, 0])
 face(tou, 'ren', 'shock')
-shot('S61 out of my bag crawled the tiniest dragon', tou, cam([-12.0, 4.5, -54.4], [-12, 4.15, -53.05]), cam([-12.0, 4.4, -54.0], [-12, 4.15, -53.05]), fov=(34, 30))
+shot('S61 out of my bag crawled the tiniest dragon', tou, cam([-12.3, 5.0, -55.6], [-12, 4.2, -53.3]), cam([-12.2, 4.9, -55.1], [-12, 4.2, -53.3]), fov=(38, 34))
 act(W('Out of my bag', 'tiniest'), 'fx', kind='sparkle', at={'prop': 'tiny', 'local': [0, 0.5, 0]}, d=0.9, n=14, radius=1.2)
 fx(W('Out of my bag', 'tiniest'), 'sparkle')
 tms = S(i_mouse)
@@ -662,7 +696,7 @@ tnw = S(i_now)
 act(tnw, 'light', preset='day', d=0.01)
 for who in ('mom', 'grandma', 'hobbs', 'mailman', 'pip'):
     place(tnw, who, OFF[0], OFF[1], 0)
-P(tnw, 'hide', 'flash'); P(tnw, 'hide', 'grandragon'); P(tnw, 'hide', 'shoes'); P(tnw, 'hide', 'prints')
+P(tnw, 'hide', 'flash'); P(tnw, 'hide', 'grandragon'); P(tnw, 'hide', 'renegg_bot'); P(tnw, 'hide', 'renegg_top'); P(tnw, 'hide', 'shoes'); P(tnw, 'hide', 'prints')
 place(tnw, 'ren', -12, -57, 0)
 walk(tnw + 0.1, 'ren', -8, -68, 4.5)
 face(tnw, 'ren', 'smug')

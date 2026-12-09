@@ -160,10 +160,17 @@ function wedgeGeometry(sx, sy, sz) {
   return g;
 }
 
+// egg radius (0..0.5) at height u (0 = bottom, 1 = top); shared with tools/gen_models.py
+const EGG_R = (u) => { const v = Math.min(1, Math.max(0, u)); return Math.sqrt(v * (1 - v)) * (1.07 - 0.14 * v); };
 function partGeometry(p) {
   let g;
   const [sx, sy, sz] = p.size;
   if (p.shape === 'Ball') { g = new THREE.SphereGeometry(0.5, 24, 16); g.scale(sx, sy, sz); } // ellipsoid (Studio: SpecialMesh Sphere)
+  else if (p.shape === 'Egg') { // real egg profile: round bottom, tapered top (Studio: ellipsoid)
+    const u0 = p.clipBottom || 0, u1 = p.clipTop || 1;   // hatched halves keep only part of the shell
+    const pts = []; for (let i = 0; i <= 32; i++) { const u = u0 + (u1 - u0) * i / 32; pts.push(new THREE.Vector2(EGG_R(u), u - 0.5)); }
+    g = new THREE.LatheGeometry(pts, 40); g.scale(sx, sy, sz);
+  }
   else if (p.shape === 'Cylinder') { g = new THREE.CylinderGeometry(sy / 2, sy / 2, sx, 20); g.rotateZ(-Math.PI / 2); }
   else if (p.shape === 'Wedge') g = wedgeGeometry(sx, sy, sz);
   else {
@@ -650,16 +657,18 @@ export async function init() {
     rhand: (a) => [a.rS, [0, -1.6, 0]], lhand: (a) => [a.lS, [0, -1.6, 0]], head: (a) => [a.head, [0, 0, 0]], root: (a) => [a.root, [0, 0, 0]] };
   function propState(P, t) {
     const d = P.def;
-    const st = { pos: [...(d.pos || [0, 0, 0])], yaw: d.yaw || 0, scale: d.scale || 1, visible: d.visible !== false, attach: d.attach || null, pitch: 0 };
+    const st = { pos: [...(d.pos || [0, 0, 0])], yaw: d.yaw || 0, scale: d.scale || 1, visible: d.visible !== false, attach: d.attach || null, pitch: 0, roll: 0 };
     for (const e of P.evs) {
       if (e.t > t) break;
-      if (e.a === 'show') st.visible = true;
+      if (e.a === 'wobble') { const lt2 = t - e.t; if (lt2 < (e.d || 0.5)) { const k = 1 - lt2 / (e.d || 0.5); st.roll = (e.amp || 10) * Math.sin(lt2 * 34) * k; st.pitch = (e.amp || 10) * 0.5 * Math.sin(lt2 * 27 + 1) * k; } }
+      else if (e.a === 'show') st.visible = true;
       else if (e.a === 'hide') st.visible = false;
       else if (e.a === 'place') { st.pos = [...e.pos]; if (e.yaw !== undefined) st.yaw = e.yaw; st.attach = null; if (e.scale) st.scale = e.scale; }
       else if (e.a === 'move') {
         const u = (EASE[e.ease] || EASE.inout)(clamp01((t - e.t) / (e.d || 1)));
         st.pos = st.pos.map((v, i) => lerp(v, e.to[i], u)); if (e.yaw !== undefined) st.yaw = lerp(st.yaw, e.yaw, u);
         if (e.scale !== undefined) st.scale = lerp(st.scale, e.scale, u); st.attach = null;
+        if (e.pitch !== undefined) st.pitch = lerp(st.pitch, e.pitch, u); if (e.roll !== undefined) st.roll = lerp(st.roll, e.roll, u);
       } else if (e.a === 'scale') st.scale = lerp(st.scale, e.to, (EASE[e.ease] || EASE.out)(clamp01((t - e.t) / (e.d || 0.5))));
       else if (e.a === 'attach') st.attach = { actor: e.actor, bone: e.bone || 'rhand', offset: e.offset || [0, 0, 0], rot: e.rot || [0, 0, 0] };
       else if (e.a === 'detach') { st.attach = null; st.pos = [...e.pos]; if (e.yaw !== undefined) st.yaw = e.yaw; }
@@ -672,7 +681,7 @@ export async function init() {
       P.holder.visible = st.visible;
       if (!st.visible) continue;
       const hov = d.hover ? Math.sin(t * (d.hover.freq || 2) + (d.hover.phase || 0)) * (d.hover.amp || 0.3) : 0;
-      const local = new THREE.Matrix4().compose(new THREE.Vector3(0, hov, 0), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, st.yaw * DEG, 0)), new THREE.Vector3(st.scale, st.scale, st.scale));
+      const local = new THREE.Matrix4().compose(new THREE.Vector3(0, hov, 0), new THREE.Quaternion().setFromEuler(new THREE.Euler(st.pitch * DEG, st.yaw * DEG, st.roll * DEG, 'YXZ')), new THREE.Vector3(st.scale, st.scale, st.scale));
       if (st.attach && actors[st.attach.actor]) {
         const [bone, off] = BONES[st.attach.bone](actors[st.attach.actor]);
         bone.updateWorldMatrix(true, false);

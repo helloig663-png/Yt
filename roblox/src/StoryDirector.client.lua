@@ -267,11 +267,10 @@ for id, pd in pairs(Story.props or {}) do
 	for _, p in ipairs(parts) do
 		local color = p.c and (pd.colors or {})[p.c] or nil
 		local part = MapBuilder.makePart(p, color)
-		local r = p.rot or { 0, 0, 0 }
 		local entry = {
 			part = part,
-			pos = Vector3.new(p.pos[1], p.pos[2], p.pos[3]),
-			rot = CFrame.Angles(math.rad(r[1]), math.rad(r[2]), math.rad(r[3])),
+			pos = part.Position, -- makePart already placed it in model space (incl. Egg clipping tweaks)
+			rot = part.CFrame.Rotation,
 			size = part.Size,
 			transp = p.transp or 0,
 			side = p.tag == "wingL" and -1 or (p.tag == "wingR" and 1 or 0),
@@ -333,6 +332,7 @@ local function updateProps(t)
 			base = CFrame.new(st.pos[1], st.pos[2], st.pos[3])
 		end
 		local root = base * CFrame.Angles(0, math.rad(st.yaw), 0) * CFrame.new(0, hov, 0)
+			* CFrame.Angles(math.rad(st.pitch or 0), 0, math.rad(st.roll or 0))
 		P.rootCF = root
 		local sc = st.scale
 		local flap = d.flap and math.sin(t * (d.flap.freq or 6)) * (d.flap.amp or 0.5) or 0
