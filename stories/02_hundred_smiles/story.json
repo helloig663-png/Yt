@@ -1,0 +1,1877 @@
+{
+ "id": "02_hundred_smiles",
+ "title": "In This World, You Only Get 100 Smiles 😊",
+ "duration": 28.0,
+ "fps": 30,
+ "map": "suburb",
+ "lighting": {
+  "clockTime": 16.4
+ },
+ "actors": {
+  "me": {
+   "name": "Sam",
+   "skin": [
+    234,
+    190,
+    150
+   ],
+   "faceStyle": "classic",
+   "face": "smile",
+   "hair": "messy",
+   "hairColor": [
+    78,
+    52,
+    34
+   ],
+   "shirt": {
+    "style": "hoodie",
+    "color": [
+     52,
+     72,
+     118
+    ]
+   },
+   "pants": {
+    "style": "jeans",
+    "color": [
+     64,
+     88,
+     136
+    ]
+   },
+   "shoes": [
+    236,
+    236,
+    236
+   ],
+   "num": 100,
+   "start": [
+    0,
+    10.5,
+    0
+   ]
+  },
+  "jake": {
+   "name": "Jake",
+   "skin": [
+    226,
+    176,
+    136
+   ],
+   "faceStyle": "classic",
+   "face": "neutral",
+   "hair": "cap",
+   "hairColor": [
+    52,
+    36,
+    26
+   ],
+   "hatColor": [
+    196,
+    36,
+    36
+   ],
+   "shirt": {
+    "style": "tee",
+    "color": [
+     200,
+     44,
+     44
+    ]
+   },
+   "pants": {
+    "style": "jeans",
+    "color": [
+     44,
+     58,
+     96
+    ]
+   },
+   "shoes": [
+    240,
+    240,
+    240
+   ],
+   "num": 47,
+   "start": [
+    -10,
+    -10.5,
+    180
+   ]
+  },
+  "j1": {
+   "name": "Noob",
+   "skin": [
+    245,
+    205,
+    48
+   ],
+   "faceStyle": "classic",
+   "face": "neutral",
+   "hair": "bald",
+   "hairColor": [
+    0,
+    0,
+    0
+   ],
+   "shirt": {
+    "style": "tank",
+    "color": [
+     242,
+     242,
+     238
+    ]
+   },
+   "pants": {
+    "style": "jeans",
+    "color": [
+     46,
+     70,
+     140
+    ]
+   },
+   "shoes": [
+    30,
+    30,
+    30
+   ],
+   "num": 23,
+   "start": [
+    -13.2,
+    -10.9,
+    165
+   ]
+  },
+  "j2": {
+   "name": "Kid",
+   "skin": [
+    104,
+    66,
+    46
+   ],
+   "faceStyle": "anime",
+   "face": "neutral",
+   "hair": "bucket",
+   "hairColor": [
+    22,
+    20,
+    20
+   ],
+   "hatColor": [
+    26,
+    26,
+    30
+   ],
+   "shirt": {
+    "style": "shirt_tie",
+    "color": [
+     244,
+     244,
+     248
+    ],
+    "color2": [
+     52,
+     60,
+     200
+    ]
+   },
+   "pants": {
+    "style": "pants",
+    "color": [
+     30,
+     36,
+     72
+    ]
+   },
+   "shoes": [
+    24,
+    24,
+    24
+   ],
+   "num": 31,
+   "start": [
+    -6.8,
+    -11.0,
+    195
+   ]
+  },
+  "mia": {
+   "name": "Mia",
+   "skin": [
+    240,
+    182,
+    140
+   ],
+   "faceStyle": "lashes",
+   "face": "neutral",
+   "hair": "buns",
+   "hairColor": [
+    214,
+    36,
+    24
+   ],
+   "shirt": {
+    "style": "dress",
+    "color": [
+     214,
+     50,
+     50
+    ],
+    "color2": [
+     255,
+     255,
+     255
+    ],
+    "pattern": "gingham",
+    "apron": true
+   },
+   "pants": {
+    "style": "skirt",
+    "color": [
+     214,
+     50,
+     50
+    ],
+    "color2": [
+     255,
+     255,
+     255
+    ],
+    "pattern": "gingham"
+   },
+   "shoes": [
+    196,
+    40,
+    40
+   ],
+   "num": 112,
+   "start": [
+    6,
+    -10.5,
+    180
+   ]
+  },
+  "m1": {
+   "name": "Kid",
+   "skin": [
+    150,
+    100,
+    70
+   ],
+   "faceStyle": "lashes",
+   "face": "neutral",
+   "hair": "long",
+   "hairColor": [
+    26,
+    22,
+    22
+   ],
+   "shirt": {
+    "style": "tee",
+    "color": [
+     176,
+     146,
+     220
+    ],
+    "color2": [
+     250,
+     250,
+     250
+    ],
+    "pattern": "stripes"
+   },
+   "pants": {
+    "style": "shorts",
+    "color": [
+     70,
+     100,
+     160
+    ],
+    "pattern": "denim"
+   },
+   "shoes": [
+    245,
+    245,
+    245
+   ],
+   "num": 58,
+   "start": [
+    3.2,
+    -11.0,
+    195
+   ]
+  },
+  "m2": {
+   "name": "Kid",
+   "skin": [
+    234,
+    190,
+    150
+   ],
+   "faceStyle": "classic",
+   "face": "neutral",
+   "hair": "short",
+   "hairColor": [
+    200,
+    110,
+    50
+   ],
+   "shirt": {
+    "style": "sweater",
+    "color": [
+     60,
+     120,
+     80
+    ],
+    "color2": [
+     230,
+     220,
+     190
+    ],
+    "color3": [
+     140,
+     60,
+     50
+    ],
+    "pattern": "knit"
+   },
+   "pants": {
+    "style": "pants",
+    "color": [
+     92,
+     92,
+     98
+    ]
+   },
+   "shoes": [
+    40,
+    40,
+    40
+   ],
+   "num": 64,
+   "start": [
+    8.8,
+    -10.9,
+    165
+   ]
+  },
+  "w1": {
+   "name": "Dad",
+   "skin": [
+    245,
+    205,
+    48
+   ],
+   "faceStyle": "mustache",
+   "face": "neutral",
+   "hair": "bald",
+   "hairColor": [
+    0,
+    0,
+    0
+   ],
+   "shirt": {
+    "style": "tank",
+    "color": [
+     242,
+     242,
+     238
+    ]
+   },
+   "pants": {
+    "style": "pants",
+    "color": [
+     36,
+     36,
+     40
+    ]
+   },
+   "shoes": [
+    20,
+    20,
+    20
+   ],
+   "num": 19,
+   "start": [
+    -20,
+    -8.8,
+    -90
+   ]
+  },
+  "w2": {
+   "name": "Grandma",
+   "skin": [
+    236,
+    196,
+    160
+   ],
+   "faceStyle": "lashes",
+   "face": "neutral",
+   "hair": "curly",
+   "hairColor": [
+    226,
+    226,
+    230
+   ],
+   "shirt": {
+    "style": "dress",
+    "color": [
+     150,
+     64,
+     76
+    ],
+    "color2": [
+     232,
+     150,
+     162
+    ],
+    "color3": [
+     250,
+     224,
+     204
+    ],
+    "pattern": "floral"
+   },
+   "pants": {
+    "style": "longskirt",
+    "color": [
+     150,
+     64,
+     76
+    ],
+    "color2": [
+     232,
+     150,
+     162
+    ],
+    "color3": [
+     250,
+     224,
+     204
+    ],
+    "pattern": "floral"
+   },
+   "shoes": [
+    200,
+    170,
+    140
+   ],
+   "num": 86,
+   "start": [
+    0,
+    -12.6,
+    90
+   ]
+  },
+  "leo": {
+   "name": "Leo",
+   "skin": [
+    236,
+    180,
+    140
+   ],
+   "faceStyle": "classic",
+   "face": "sad",
+   "hair": "beanie",
+   "hairColor": [
+    214,
+    104,
+    40
+   ],
+   "hairColor2": [
+    214,
+    104,
+    40
+   ],
+   "hatColor": [
+    60,
+    56,
+    58
+   ],
+   "shirt": {
+    "style": "sweater",
+    "color": [
+     120,
+     96,
+     84
+    ],
+    "color2": [
+     200,
+     190,
+     170
+    ],
+    "color3": [
+     80,
+     60,
+     56
+    ],
+    "pattern": "knit"
+   },
+   "pants": {
+    "style": "pants",
+    "color": [
+     110,
+     84,
+     64
+    ]
+   },
+   "shoes": [
+    70,
+    50,
+    36
+   ],
+   "num": 0,
+   "start": [
+    200,
+    10.5,
+    90
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "S1 hook: push-in on the straight-faced crowd",
+   "t": 0.0,
+   "d": 3.2,
+   "ease": "out",
+   "fov": [
+    50,
+    46
+   ],
+   "from": {
+    "pos": [
+     -10,
+     4.0,
+     13
+    ],
+    "look": [
+     -10,
+     4.4,
+     -10.5
+    ]
+   },
+   "to": {
+    "pos": [
+     -10,
+     4.6,
+     3.0
+    ],
+    "look": [
+     -10,
+     5.4,
+     -10.5
+    ]
+   }
+  },
+  {
+   "id": "S2 straight face, tilt to the number",
+   "t": 3.2,
+   "d": 1.6,
+   "ease": "inout",
+   "fov": [
+    48,
+    46
+   ],
+   "from": {
+    "pos": [
+     -13.0,
+     4.4,
+     -4.2
+    ],
+    "look": {
+     "actor": "j1",
+     "y": 4.5
+    }
+   },
+   "to": {
+    "pos": [
+     -13.0,
+     5.6,
+     -4.6
+    ],
+    "look": {
+     "actor": "j1",
+     "y": 6.9
+    }
+   }
+  },
+  {
+   "id": "S3 Jake saves his smiles",
+   "t": 4.8,
+   "d": 1.4,
+   "ease": "out",
+   "fov": [
+    46,
+    44
+   ],
+   "from": {
+    "pos": [
+     -10,
+     4.2,
+     3.5
+    ],
+    "look": {
+     "actor": "jake",
+     "y": 3.9
+    }
+   },
+   "to": {
+    "pos": [
+     -10,
+     4.3,
+     1.8
+    ],
+    "look": {
+     "actor": "jake",
+     "y": 4.1
+    }
+   }
+  },
+  {
+   "id": "S4 Mia low angle",
+   "t": 6.2,
+   "d": 1.2,
+   "ease": "inout",
+   "fov": [
+    50,
+    48
+   ],
+   "from": {
+    "pos": [
+     8.8,
+     2.0,
+     -1.6
+    ],
+    "look": {
+     "actor": "mia",
+     "y": 5.0
+    }
+   },
+   "to": {
+    "pos": [
+     3.4,
+     2.2,
+     -2.0
+    ],
+    "look": {
+     "actor": "mia",
+     "y": 5.2
+    }
+   }
+  },
+  {
+   "id": "S5a Sam grinning at everything",
+   "t": 7.4,
+   "d": 1.2,
+   "ease": "out",
+   "fov": [
+    48,
+    47
+   ],
+   "from": {
+    "pos": [
+     0.8,
+     4.2,
+     -3.6
+    ],
+    "look": {
+     "actor": "me",
+     "y": 3.6
+    }
+   },
+   "to": {
+    "pos": [
+     0.4,
+     4.2,
+     -2.8
+    ],
+    "look": {
+     "actor": "me",
+     "y": 3.7
+    }
+   }
+  },
+  {
+   "id": "S5b snap in: counter hits 3",
+   "t": 8.6,
+   "d": 1.2,
+   "ease": "out",
+   "fov": [
+    44,
+    40
+   ],
+   "from": {
+    "pos": [
+     0,
+     4.4,
+     5.0
+    ],
+    "look": {
+     "actor": "me",
+     "y": 5.3
+    }
+   },
+   "to": {
+    "pos": [
+     0,
+     4.5,
+     5.8
+    ],
+    "look": {
+     "actor": "me",
+     "y": 5.4
+    }
+   }
+  },
+  {
+   "id": "S6 wide: new kid moves in",
+   "t": 9.8,
+   "d": 1.8,
+   "ease": "linear",
+   "fov": [
+    56,
+    54
+   ],
+   "from": {
+    "pos": [
+     32,
+     4.9,
+     18.0
+    ],
+    "look": [
+     48,
+     3.8,
+     9.5
+    ]
+   },
+   "to": {
+    "pos": [
+     34,
+     4.7,
+     18.0
+    ],
+    "look": [
+     48.5,
+     3.8,
+     9.5
+    ]
+   }
+  },
+  {
+   "id": "S7 new kid face, tilt to his 0",
+   "t": 11.6,
+   "d": 1.4,
+   "ease": "inout",
+   "fov": [
+    48,
+    46
+   ],
+   "from": {
+    "pos": [
+     38.2,
+     4.7,
+     10.4
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 4.6
+    }
+   },
+   "to": {
+    "pos": [
+     38.6,
+     5.6,
+     10.5
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 6.9
+    }
+   }
+  },
+  {
+   "id": "S8 side track: Sam walks over",
+   "t": 13.0,
+   "d": 1.8,
+   "ease": "linear",
+   "fov": [
+    46,
+    46
+   ],
+   "from": {
+    "pos": [
+     36,
+     4.2,
+     22
+    ],
+    "look": [
+     38,
+     3.6,
+     10.5
+    ]
+   },
+   "to": {
+    "pos": [
+     40,
+     4.2,
+     22
+    ],
+    "look": [
+     42,
+     3.6,
+     10.5
+    ]
+   }
+  },
+  {
+   "id": "S9 two-shot: shared smile, counters green",
+   "t": 14.8,
+   "d": 2.4,
+   "ease": "inout",
+   "fov": [
+    52,
+    48
+   ],
+   "from": {
+    "pos": [
+     41.6,
+     4.6,
+     -0.6
+    ],
+    "look": [
+     43.0,
+     4.8,
+     10.5
+    ]
+   },
+   "to": {
+    "pos": [
+     43.8,
+     4.6,
+     0.6
+    ],
+    "look": [
+     43.0,
+     5.0,
+     10.5
+    ]
+   }
+  },
+  {
+   "id": "S10 crane up + pull back",
+   "t": 17.2,
+   "d": 1.8,
+   "ease": "inout",
+   "fov": [
+    48,
+    54
+   ],
+   "from": {
+    "pos": [
+     43.8,
+     4.6,
+     0.6
+    ],
+    "look": [
+     43.0,
+     5.0,
+     10.5
+    ]
+   },
+   "to": {
+    "pos": [
+     43.0,
+     13,
+     -8
+    ],
+    "look": [
+     43.0,
+     4.0,
+     10.5
+    ]
+   }
+  },
+  {
+   "id": "S11 pull back: whole street grinning at each other",
+   "t": 19.0,
+   "d": 3.4,
+   "ease": "out",
+   "fov": [
+    46,
+    52
+   ],
+   "from": {
+    "pos": [
+     -10,
+     4.6,
+     3.0
+    ],
+    "look": [
+     -10,
+     5.4,
+     -10.5
+    ]
+   },
+   "to": {
+    "pos": [
+     -10,
+     4.0,
+     13
+    ],
+    "look": [
+     -10,
+     4.4,
+     -10.5
+    ]
+   }
+  },
+  {
+   "id": "S12 Jake grins at Mia",
+   "t": 22.4,
+   "d": 1.5,
+   "ease": "out",
+   "fov": [
+    46,
+    44
+   ],
+   "from": {
+    "pos": [
+     -10,
+     4.2,
+     3.5
+    ],
+    "look": {
+     "actor": "jake",
+     "y": 3.9
+    }
+   },
+   "to": {
+    "pos": [
+     -10,
+     4.3,
+     1.8
+    ],
+    "look": {
+     "actor": "jake",
+     "y": 4.1
+    }
+   },
+   "shake": 0.03
+  },
+  {
+   "id": "S13 Mia grins back",
+   "t": 23.9,
+   "d": 1.5,
+   "ease": "inout",
+   "fov": [
+    50,
+    48
+   ],
+   "from": {
+    "pos": [
+     8.8,
+     2.0,
+     -1.6
+    ],
+    "look": {
+     "actor": "mia",
+     "y": 5.0
+    }
+   },
+   "to": {
+    "pos": [
+     3.4,
+     2.2,
+     -2.0
+    ],
+    "look": {
+     "actor": "mia",
+     "y": 5.2
+    }
+   },
+   "shake": 0.03
+  },
+  {
+   "id": "S14 end on the two friends",
+   "t": 25.4,
+   "d": 2.6,
+   "ease": "out",
+   "fov": [
+    50,
+    48
+   ],
+   "from": {
+    "pos": [
+     43.0,
+     4.6,
+     0.4
+    ],
+    "look": [
+     43.0,
+     4.6,
+     10.5
+    ]
+   },
+   "to": {
+    "pos": [
+     43.0,
+     4.6,
+     1.4
+    ],
+    "look": [
+     43.0,
+     4.6,
+     10.5
+    ]
+   }
+  }
+ ],
+ "actions": [
+  {
+   "t": 0.0,
+   "a": "walk",
+   "actor": "w1",
+   "to": [
+    30,
+    -8.8
+   ],
+   "speed": 7
+  },
+  {
+   "t": 0.0,
+   "a": "walk",
+   "actor": "w2",
+   "to": [
+    -20,
+    -12.6
+   ],
+   "speed": 4.5
+  },
+  {
+   "t": 3.55,
+   "a": "num",
+   "actor": "j1",
+   "value": 23,
+   "fx": "pop"
+  },
+  {
+   "t": 5.0,
+   "a": "num",
+   "actor": "jake",
+   "value": 47,
+   "fx": "pop"
+  },
+  {
+   "t": 6.4,
+   "a": "num",
+   "actor": "mia",
+   "value": 86,
+   "fx": "pop"
+  },
+  {
+   "t": 7.45,
+   "a": "anim",
+   "actor": "me",
+   "name": "cheer",
+   "d": 1.2
+  },
+  {
+   "t": 7.45,
+   "a": "face",
+   "actor": "me",
+   "face": "laugh"
+  },
+  {
+   "t": 7.7,
+   "a": "num",
+   "actor": "me",
+   "value": 61,
+   "fx": "pop"
+  },
+  {
+   "t": 8.1,
+   "a": "num",
+   "actor": "me",
+   "value": 27,
+   "fx": "pop"
+  },
+  {
+   "t": 8.5,
+   "a": "num",
+   "actor": "me",
+   "value": 9,
+   "fx": "pop",
+   "color": "red"
+  },
+  {
+   "t": 8.9,
+   "a": "num",
+   "actor": "me",
+   "value": 3,
+   "fx": "pop",
+   "color": "red"
+  },
+  {
+   "t": 9.2,
+   "a": "face",
+   "actor": "me",
+   "face": "shock"
+  },
+  {
+   "t": 9.2,
+   "a": "anim",
+   "actor": "me",
+   "name": "shock",
+   "d": 0.6
+  },
+  {
+   "t": 9.79,
+   "a": "place",
+   "actor": "me",
+   "pos": [
+    36.5,
+    11.8
+   ],
+   "yaw": -90
+  },
+  {
+   "t": 9.79,
+   "a": "face",
+   "actor": "me",
+   "face": "neutral"
+  },
+  {
+   "t": 9.79,
+   "a": "place",
+   "actor": "leo",
+   "pos": [
+    53,
+    10.5
+   ],
+   "yaw": 90
+  },
+  {
+   "t": 9.79,
+   "a": "prop",
+   "actor": "leo",
+   "prop": "box",
+   "on": true
+  },
+  {
+   "t": 9.8,
+   "a": "walk",
+   "actor": "leo",
+   "to": [
+    44.4,
+    10.5
+   ],
+   "speed": 3.4
+  },
+  {
+   "t": 11.7,
+   "a": "num",
+   "actor": "leo",
+   "value": 0,
+   "fx": "pop",
+   "color": "red"
+  },
+  {
+   "t": 13.0,
+   "a": "walk",
+   "actor": "me",
+   "to": [
+    41.8,
+    10.6
+   ],
+   "speed": 4.2
+  },
+  {
+   "t": 13.8,
+   "a": "drop",
+   "actor": "leo",
+   "prop": "box"
+  },
+  {
+   "t": 14.3,
+   "a": "face",
+   "actor": "me",
+   "face": "smile"
+  },
+  {
+   "t": 14.8,
+   "a": "turn",
+   "actor": "me",
+   "yaw": -55,
+   "d": 0.3
+  },
+  {
+   "t": 14.8,
+   "a": "turn",
+   "actor": "leo",
+   "yaw": 55,
+   "d": 0.3
+  },
+  {
+   "t": 15.2,
+   "a": "face",
+   "actor": "leo",
+   "face": "smile"
+  },
+  {
+   "t": 15.2,
+   "a": "num",
+   "actor": "leo",
+   "value": 1,
+   "fx": "pop",
+   "color": "green"
+  },
+  {
+   "t": 15.2,
+   "a": "num",
+   "actor": "me",
+   "value": 3,
+   "fx": "pop",
+   "color": "green"
+  },
+  {
+   "t": 15.7,
+   "a": "anim",
+   "actor": "me",
+   "name": "cheer",
+   "d": 1.2
+  },
+  {
+   "t": 15.7,
+   "a": "anim",
+   "actor": "leo",
+   "name": "cheer",
+   "d": 1.2
+  },
+  {
+   "t": 15.7,
+   "a": "face",
+   "actor": "leo",
+   "face": "happy"
+  },
+  {
+   "t": 15.7,
+   "a": "face",
+   "actor": "me",
+   "face": "happy"
+  },
+  {
+   "t": 19.2,
+   "a": "face",
+   "actor": "jake",
+   "face": "happy"
+  },
+  {
+   "t": 19.3,
+   "a": "anim",
+   "actor": "jake",
+   "name": "cheer",
+   "d": 1.4
+  },
+  {
+   "t": 19.32,
+   "a": "face",
+   "actor": "mia",
+   "face": "happy"
+  },
+  {
+   "t": 19.42,
+   "a": "anim",
+   "actor": "mia",
+   "name": "wave",
+   "d": 1.4
+  },
+  {
+   "t": 19.439999999999998,
+   "a": "face",
+   "actor": "j1",
+   "face": "happy"
+  },
+  {
+   "t": 19.54,
+   "a": "anim",
+   "actor": "j1",
+   "name": "cheer",
+   "d": 1.4
+  },
+  {
+   "t": 19.56,
+   "a": "face",
+   "actor": "j2",
+   "face": "happy"
+  },
+  {
+   "t": 19.66,
+   "a": "anim",
+   "actor": "j2",
+   "name": "wave",
+   "d": 1.4
+  },
+  {
+   "t": 19.68,
+   "a": "face",
+   "actor": "m1",
+   "face": "happy"
+  },
+  {
+   "t": 19.78,
+   "a": "anim",
+   "actor": "m1",
+   "name": "cheer",
+   "d": 1.4
+  },
+  {
+   "t": 19.8,
+   "a": "face",
+   "actor": "m2",
+   "face": "happy"
+  },
+  {
+   "t": 19.900000000000002,
+   "a": "anim",
+   "actor": "m2",
+   "name": "wave",
+   "d": 1.4
+  },
+  {
+   "t": 22.45,
+   "a": "face",
+   "actor": "jake",
+   "face": "laugh"
+  },
+  {
+   "t": 22.45,
+   "a": "anim",
+   "actor": "jake",
+   "name": "laugh",
+   "d": 1.4
+  },
+  {
+   "t": 23.95,
+   "a": "face",
+   "actor": "mia",
+   "face": "laugh"
+  },
+  {
+   "t": 23.95,
+   "a": "anim",
+   "actor": "mia",
+   "name": "laugh",
+   "d": 1.4
+  },
+  {
+   "t": 25.5,
+   "a": "anim",
+   "actor": "me",
+   "name": "laugh",
+   "d": 2.4
+  },
+  {
+   "t": 25.5,
+   "a": "anim",
+   "actor": "leo",
+   "name": "laugh",
+   "d": 2.4
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "name": "riser"
+  },
+  {
+   "t": 3.2,
+   "name": "whoosh"
+  },
+  {
+   "t": 3.55,
+   "name": "pop"
+  },
+  {
+   "t": 4.8,
+   "name": "whoosh"
+  },
+  {
+   "t": 5.0,
+   "name": "pop"
+  },
+  {
+   "t": 6.2,
+   "name": "whoosh"
+  },
+  {
+   "t": 6.4,
+   "name": "pop"
+  },
+  {
+   "t": 7.4,
+   "name": "whoosh"
+  },
+  {
+   "t": 7.7,
+   "name": "pop"
+  },
+  {
+   "t": 8.1,
+   "name": "pop"
+  },
+  {
+   "t": 8.5,
+   "name": "pop"
+  },
+  {
+   "t": 8.9,
+   "name": "pop"
+  },
+  {
+   "t": 9.2,
+   "name": "womp"
+  },
+  {
+   "t": 9.8,
+   "name": "whoosh"
+  },
+  {
+   "t": 11.7,
+   "name": "pop"
+  },
+  {
+   "t": 13.0,
+   "name": "whoosh"
+  },
+  {
+   "t": 15.2,
+   "name": "ding"
+  },
+  {
+   "t": 15.2,
+   "name": "sparkle"
+  },
+  {
+   "t": 17.2,
+   "name": "whoosh"
+  },
+  {
+   "t": 19.0,
+   "name": "whoosh"
+  },
+  {
+   "t": 19.3,
+   "name": "sparkle"
+  },
+  {
+   "t": 22.4,
+   "name": "pop"
+  },
+  {
+   "t": 23.9,
+   "name": "pop"
+  },
+  {
+   "t": 25.4,
+   "name": "whoosh"
+  }
+ ],
+ "look": {
+  "_doc": "preview grading; Studio equivalents live in roblox/src/MapBuilder.lua applyLighting()",
+  "sunDir": [
+   -0.55,
+   0.5,
+   0.67
+  ],
+  "sunColor": [
+   1.0,
+   0.86,
+   0.68
+  ],
+  "sun": 3.2,
+  "ambient": 0.9,
+  "exposure": 1.15,
+  "grade": "saturate(1.18) contrast(1.08) sepia(0.12)",
+  "bloom": 0.22
+ },
+ "captionChunks": [
+  {
+   "t": 0,
+   "text": "In this world,"
+  },
+  {
+   "t": 0.9,
+   "text": "everyone gets"
+  },
+  {
+   "t": 1.6,
+   "text": "only {y}100"
+  },
+  {
+   "t": 2.2,
+   "text": "smiles for life."
+  },
+  {
+   "t": 3.2,
+   "text": "So nobody"
+  },
+  {
+   "t": 3.9,
+   "text": "smiles."
+  },
+  {
+   "t": 4.8,
+   "text": "Jake saves his."
+  },
+  {
+   "t": 6.2,
+   "text": "Mia has {y}86."
+  },
+  {
+   "t": 7.4,
+   "text": "But Sam"
+  },
+  {
+   "t": 8.0,
+   "text": "smiled at {y}everything."
+  },
+  {
+   "t": 9.2,
+   "text": "Now he has {r}three."
+  },
+  {
+   "t": 9.9,
+   "text": "Then a new kid"
+  },
+  {
+   "t": 10.9,
+   "text": "moved in."
+  },
+  {
+   "t": 11.6,
+   "text": "He has {r}zero."
+  },
+  {
+   "t": 13.0,
+   "text": "Sam walked over"
+  },
+  {
+   "t": 14.0,
+   "text": "and smiled."
+  },
+  {
+   "t": 14.9,
+   "text": "And it cost"
+  },
+  {
+   "t": 15.6,
+   "text": "{g}nothing."
+  },
+  {
+   "t": 16.6,
+   "text": "A shared smile"
+  },
+  {
+   "t": 17.4,
+   "text": "doesn't count."
+  },
+  {
+   "t": 19.0,
+   "text": "Now the whole town"
+  },
+  {
+   "t": 20.2,
+   "text": "just stares at"
+  },
+  {
+   "t": 21.2,
+   "text": "each other"
+  },
+  {
+   "t": 22.0,
+   "text": "and grins."
+  },
+  {
+   "t": 23.2,
+   "text": "It's really weird."
+  },
+  {
+   "t": 25.6,
+   "text": "{g}Worth it."
+  }
+ ],
+ "captions": [
+  {
+   "t": 0,
+   "text": "In"
+  },
+  {
+   "t": 0.219,
+   "text": "this"
+  },
+  {
+   "t": 0.535,
+   "text": "world"
+  },
+  {
+   "t": 0.9,
+   "text": "everyone"
+  },
+  {
+   "t": 1.332,
+   "text": "gets"
+  },
+  {
+   "t": 1.6,
+   "text": "only"
+  },
+  {
+   "t": 1.925,
+   "text": "100"
+  },
+  {
+   "t": 2.2,
+   "text": "smiles"
+  },
+  {
+   "t": 2.615,
+   "text": "for"
+  },
+  {
+   "t": 2.883,
+   "text": "life"
+  },
+  {
+   "t": 3.2,
+   "text": "So"
+  },
+  {
+   "t": 3.442,
+   "text": "nobody"
+  },
+  {
+   "t": 3.9,
+   "text": "smiles"
+  },
+  {
+   "t": 4.8,
+   "text": "Jake"
+  },
+  {
+   "t": 5.267,
+   "text": "saves"
+  },
+  {
+   "t": 5.805,
+   "text": "his"
+  },
+  {
+   "t": 6.2,
+   "text": "Mia"
+  },
+  {
+   "t": 6.626,
+   "text": "has"
+  },
+  {
+   "t": 7.052,
+   "text": "86"
+  },
+  {
+   "t": 7.4,
+   "text": "But"
+  },
+  {
+   "t": 7.7,
+   "text": "Sam"
+  },
+  {
+   "t": 8.0,
+   "text": "smiled"
+  },
+  {
+   "t": 8.4,
+   "text": "at"
+  },
+  {
+   "t": 8.612,
+   "text": "everything"
+  },
+  {
+   "t": 9.2,
+   "text": "Now"
+  },
+  {
+   "t": 9.367,
+   "text": "he"
+  },
+  {
+   "t": 9.504,
+   "text": "has"
+  },
+  {
+   "t": 9.672,
+   "text": "three"
+  },
+  {
+   "t": 9.9,
+   "text": "Then"
+  },
+  {
+   "t": 10.21,
+   "text": "a"
+  },
+  {
+   "t": 10.376,
+   "text": "new"
+  },
+  {
+   "t": 10.638,
+   "text": "kid"
+  },
+  {
+   "t": 10.9,
+   "text": "moved"
+  },
+  {
+   "t": 11.338,
+   "text": "in"
+  },
+  {
+   "t": 11.6,
+   "text": "He"
+  },
+  {
+   "t": 11.982,
+   "text": "has"
+  },
+  {
+   "t": 12.448,
+   "text": "zero"
+  },
+  {
+   "t": 13.0,
+   "text": "Sam"
+  },
+  {
+   "t": 13.268,
+   "text": "walked"
+  },
+  {
+   "t": 13.683,
+   "text": "over"
+  },
+  {
+   "t": 14.0,
+   "text": "and"
+  },
+  {
+   "t": 14.354,
+   "text": "smiled"
+  },
+  {
+   "t": 14.9,
+   "text": "And"
+  },
+  {
+   "t": 15.133,
+   "text": "it"
+  },
+  {
+   "t": 15.324,
+   "text": "cost"
+  },
+  {
+   "t": 15.6,
+   "text": "nothing"
+  },
+  {
+   "t": 16.6,
+   "text": "A"
+  },
+  {
+   "t": 16.744,
+   "text": "shared"
+  },
+  {
+   "t": 17.092,
+   "text": "smile"
+  },
+  {
+   "t": 17.4,
+   "text": "doesn't"
+  },
+  {
+   "t": 18.294,
+   "text": "count"
+  },
+  {
+   "t": 19.0,
+   "text": "Now"
+  },
+  {
+   "t": 19.264,
+   "text": "the"
+  },
+  {
+   "t": 19.528,
+   "text": "whole"
+  },
+  {
+   "t": 19.888,
+   "text": "town"
+  },
+  {
+   "t": 20.2,
+   "text": "just"
+  },
+  {
+   "t": 20.533,
+   "text": "stares"
+  },
+  {
+   "t": 20.969,
+   "text": "at"
+  },
+  {
+   "t": 21.2,
+   "text": "each"
+  },
+  {
+   "t": 21.571,
+   "text": "other"
+  },
+  {
+   "t": 22.0,
+   "text": "and"
+  },
+  {
+   "t": 22.508,
+   "text": "grins"
+  },
+  {
+   "t": 23.2,
+   "text": "It's"
+  },
+  {
+   "t": 23.893,
+   "text": "really"
+  },
+  {
+   "t": 24.8,
+   "text": "weird"
+  },
+  {
+   "t": 25.6,
+   "text": "Worth"
+  },
+  {
+   "t": 26.1,
+   "text": "it"
+  },
+  {
+   "t": 25.6,
+   "text": ""
+  }
+ ]
+}

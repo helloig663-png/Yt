@@ -76,3 +76,21 @@ outline and soft drop shadow, no colours.
 - [Are the In This Town videos AI? How they are really made](https://ovideo.io/resources/are-in-this-town-videos-ai)
 - [How to make "In This Town" Roblox-style story shorts (tryzyvo)](https://www.tryzyvo.com/blog/how-to-make-in-this-town-story-shorts) · [bloxdevguides](https://www.bloxdevguides.com/guides/in-this-town-roblox-video/) · [fableclip](https://fableclip.com/blog/how-to-make-in-this-town-roblox-videos)
 - [town-story-engine (open-source pipeline; read its README + STORY_PIPELINE for caption, cut and sound rules)](https://github.com/CocajolaOffical/town-story-engine)
+
+## Findings from watching the channels (vidIQ analysis, Dec 2026)
+
+Data on top shorts plus an automated watch-through of one short per channel. Font names in the analysis are guesses.
+
+| | Gneef ("In This Town, You Get 1,000,000 Steps", 1:53) | Baseplate ("Shadow Tag", 2:39) |
+|---|---|---|
+| Length | top shorts 1:50–2:55 | recent 2:30–2:50; older ones 20–40 s |
+| Cuts | every 1.0–2.5 s | every 0.8–1.5 s |
+| Camera | mostly medium close-ups, slow orbit during dialogue, chase cam, low and tilted angles in action, wide shots for scale | wide, medium and extreme close-ups (feet, clocks); mostly static cuts plus some pans |
+| Captions | one or two words, white with a black outline, lower third (70–75% down) | same, no colour emphasis |
+| Rigs | R6 blocky with 2D faces that swap expressions, classic shirts and pants | R6, classic 2D faces |
+| Look | sunny, saturated, suburb and park | golden sunset turning to blue night with stars |
+| UI | a counter badge on every character's chest; green when high, red when low | none |
+| Audio | fast narrator (about 150–160 words per minute), playful music that turns tense, SFX on each counter tick | single male narrator, dark synth drone, minimal SFX |
+| Structure | hook with the rule → how people live with it → a flawed hero → crisis → sacrifice → twist on the rule → whole-town gag | hook → rules → escalation → false win → twist → dark ending |
+
+Titles: Gneef uses "In This World / Everyone … / You …" plus an emoji. Baseplate uses one to three words plus an emoji.
