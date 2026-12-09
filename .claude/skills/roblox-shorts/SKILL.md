@@ -9,8 +9,13 @@ Everything here was taught by the user or learned while working with them. Follo
 
 ## How the user wants to work
 
-- **Trial first.** The first version of any new story is a 15–30 s trial for notes on animations, models,
-  map, camera and captions. Build the full ~2 min short only once they ask for it.
+- **"Start vid" command:** when the user writes "Start vid", follow `.claude/skills/start-vid/SKILL.md`.
+  List 6 numbered topics (5 original ideas plus "6. Your idea") and wait for their pick.
+- **Length = the channels' average: about 2:36 (156 s)**, the mean of the 8 studied shorts
+  (range 1:53–2:55). With Adam at 1.4× that's about 540 words. **Only make it longer or shorter when the user says so.**
+  (The 15–30 s trials were for the first style check. Don't default to them any more.)
+- **Keep viewers engaged the whole way** (see "Engagement" in the playbook): a hook in the first line, an open question
+  every 20–30 s, payoffs that land, nothing slow.
 - Copy the two channels' **style** as closely as possible (Roblox Studio feel, not Blender). The user
   wants the Roblox look, camera, captions, pacing and voice copied, **not** the channels' story ideas. Stories are original.
   Don't lecture about copying ideas; they never asked for that.
@@ -55,8 +60,8 @@ Everything here was taught by the user or learned while working with them. Follo
 
 ## Story and pacing playbook (from 8 top shorts)
 
-Full shorts: **520–690 words, 2:30–2:55**. With Adam at 1.4× (about 3.4–3.5 words/s as heard), aim for **about 550–650
-words**. A trial is a compressed version that keeps the same beats.
+Full shorts: **520–690 words, 2:30–2:55**. Default target: **2:36 (156 s)**, the channels' average. With Adam at 1.4×
+(about 3.4–3.5 words/s as heard) that's **about 540 words**. Change the length only when the user asks.
 
 | Time | Beat | How they write it |
 |---|---|---|
@@ -67,6 +72,17 @@ words**. A trial is a compressed version that keeps the same beats.
 | 0:55–1:35 | **Journey / reveal** | Escalate with specific numbers and times. Reveal the monster or antagonist in 3–4 sentences of concrete visual detail. |
 | 1:35–2:15 | **Climax** | Short quoted dialogue. The low point, then the hero uses a rule from the first 20 s (or the rule turns on them). Countdown cuts. |
 | 2:15–2:55 | **Twist + ending** | Pay off the setup line, then end on a short callback line, recontextualised. Gneef: cozy or comic ("Honestly, it's kind of cute"). Baseplate: chilling ("Hi Mom, I'm coming home. Open the gate."). |
+
+Engagement (keep viewers to the end):
+- **First 3 s:** the rule plus a stake, over the most striking image in the story. No intro, no title card.
+- **Open loops:** raise a question early ("nobody has ever seen it up close", "nobody knows who's holding the other end")
+  and answer it late. Always have at least one unanswered question running.
+- **Re-hook every 20–30 s:** a new reveal, a loss, a number change, a "Then one day…", or a line like "And that's when I saw it."
+- **No dead air:** cut on every idea, keep sentences short, and put an SFX or visual change on every beat. Cut any line that doesn't
+  advance the rule, the hero or the twist.
+- **Escalate:** each act raises the stakes (a friend → the hero → the whole town).
+- **Satisfying payoff:** the twist uses something the viewer already saw, so it feels clever and fair.
+- **Loopable ending:** the last line echoes the first, or leaves a chill, so viewers rewatch or comment.
 
 Rules of thumb:
 - **Every twist is planted in the first 20 s.** Write the ending first, then plant its rule and setup line early.
