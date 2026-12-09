@@ -15,6 +15,9 @@ roblox/faces/*.png  roblox/sfx/*.mp3   ← face decals + placeholder SFX to uplo
 renders/01_friend_counter_preview_v2.mp4 ← preview render v2 (R6, textures, one-word captions)
 renders/01_friend_counter_preview.mp4  ← first trial (kept for comparison)
 research/STYLE_GUIDE.md                ← what the style is and how it's implemented
+.claude/skills/roblox-shorts/SKILL.md  ← everything learned so far (style, Adam 1.4x voice, workflow)
+stories/02_hundred_smiles/             ← current trial, timed to Adam at 1.4x
+tools/retime_to_vo.py, tools/mix_vo.sh ← fit a story to voiceover word timings; speed up + mix the voice
 ```
 
 ## Run it in Roblox Studio
