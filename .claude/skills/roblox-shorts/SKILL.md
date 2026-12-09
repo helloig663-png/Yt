@@ -11,7 +11,9 @@ Everything here was taught by the user or learned while working with them. Follo
 
 - **Trial first.** The first version of any new story is a 15–30 s trial for notes on animations, models,
   map, camera and captions. Build the full ~2 min short only once they ask for it.
-- Copy the two channels' style as closely as possible (Roblox Studio feel, not Blender).
+- Copy the two channels' **style** as closely as possible (Roblox Studio feel, not Blender). The user
+  wants the Roblox look, camera, captions, pacing and voice copied, **not** the channels' story ideas. Stories are original.
+  Don't lecture about copying ideas; they never asked for that.
 - When they give notes, change exactly that, re-render, and send the video with SendUserFile (display: render).
 - Keep spend low: don't analyse many videos ("no need watch all"). One short per channel was enough.
   Say what a paid call costs (vidIQ or ElevenLabs credits) when you make it.
