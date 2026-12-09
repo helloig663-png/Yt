@@ -1,6 +1,7 @@
 """Synthesise a temporary music bed + SFX for a story preview (no samples, no network).
 
-usage: python3 tools/synth_audio.py stories/01_friend_counter/story.json
+usage: python3 tools/synth_audio.py stories/01_friend_counter/story.json [--no-music]
+(no music also when story.json has "bgm": "youtube": the user adds BGM in the YouTube app)
 writes renders/<id>_audio.wav
 
 This is placeholder sound design so the preview isn't silent. For the real upload, swap in a
@@ -168,11 +169,13 @@ def walk_steps(story):
     return times
 
 
-def main(path):
+def main(path, with_music=True):
     story = json.load(open(path))
     dur = story['duration']
     n = int(dur * SR)
-    mix = music(dur) * 0.55
+    # music is off when the user adds the BGM in the YouTube app at upload (story "bgm": "youtube")
+    with_music = with_music and story.get('bgm') != 'youtube'
+    mix = music(dur) * 0.55 if with_music else np.zeros(n)
     fx = np.zeros(n + SR * 2)
     for e in story['sfx']:
         s = sfx(e['name'])
@@ -181,7 +184,7 @@ def main(path):
     for t in walk_steps(story):
         s = sfx('step'); st = int(t * SR); fx[st:st + len(s)] += s
     mix = mix + fx[:n]
-    mix = mix / np.abs(mix).max() * 0.85
+    mix = mix / max(1e-6, np.abs(mix).max()) * (0.85 if with_music else 0.6)
     stereo = np.stack([mix, mix], axis=1)
     out = os.path.join(os.path.dirname(path), '..', '..', 'renders', f"{story['id']}_audio.wav")
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -211,4 +214,5 @@ if __name__ == '__main__':
     if args and args[0] == '--export-sfx':
         export_sfx(args[1], args[2])
     else:
-        main(args[0] if args else 'stories/01_friend_counter/story.json')
+        files = [a for a in args if not a.startswith('--')]
+        main(files[0] if files else 'stories/01_friend_counter/story.json', with_music='--no-music' not in args)

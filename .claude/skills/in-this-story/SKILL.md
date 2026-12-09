@@ -92,11 +92,11 @@ Fold anything general into the skills, then commit.
    Choose the other characters yourself, following the learned style, unless the user asks for specific ones.
 9. **Only some** videos end on a mystery that makes the audience want a part 2. Most end fully resolved.
 10. Learn from every session (`LESSONS.md`) and improve.
-11. **You add all SFX.** For **background music (BGM)** the user may name a track. This session can't download audio,
-    so ask them to attach the file, then lay it under the whole video, ducked under the voice (it should never cover a word),
-    fading in at the start and out at the end. **BGM per genre** (Backrooms-style music, files kept in `shared/bgm/`, see its
-    README): Fantasy → "7 Weeks & 3 Days", Horror → "Numbers", Weird world → "Hey Kids", My idea → pick whichever fits.
-    If the file for the genre isn't in `shared/bgm/` yet, ask the user to attach it. With no BGM at all, use the synthesized music bed. The user only gives the voice (and BGM files).
+11. **You add all SFX. The user adds the BGM in the YouTube app at upload** (licensed Shorts music, no copyright claim).
+    So the exported video has **voice + SFX only, no music**: set `"bgm": "youtube"` in story.json (or run
+    `synth_audio.py --no-music`). When sending the video, remind them which track to add for the genre (`shared/bgm/README.md`):
+    Fantasy → "7 Weeks & 3 Days", Horror → "Numbers", Weird world → "Hey Kids", My idea → your pick, at a low volume
+    (about 10–20%) so the voice stays clear. The user only gives the voice.
 12. **Characters stay consistent** in every shot: same face style, hair, clothes, colours. Background NPCs too.
 13. **Lay out all characters** after the script is approved (`CAST.md`). Background NPCs don't need listing.
 14. **Subtitles must be correct**: exact words, exact timing.

@@ -1,11 +1,11 @@
 # Background music (BGM) by genre
 
-All tracks are the Backrooms-style background music the user chose. The user attaches each file once, and it's kept here for every
-future video.
+The user adds these in the **YouTube app at upload** (Shorts music library, licensed). Videos are exported with voice + SFX
+only. Keep the music at a low volume (about 10–20%) under the voice.
 
-| Genre | Track | File |
+| Genre | Track | Note |
 |---|---|---|
-| Imagination / fantasy | 7 Weeks & 3 Days | `fantasy_7_weeks_and_3_days.mp3` |
-| Horror | Numbers | `horror_numbers.mp3` |
-| Weird world / strange rules | Hey Kids | `weird_hey_kids.mp3` |
+| Imagination / fantasy | 7 Weeks & 3 Days | Backrooms version |
+| Horror | Numbers |  |
+| Weird world / strange rules | Hey Kids | Molina |
 | My idea | pick whichever of the three fits the story's mood | |
