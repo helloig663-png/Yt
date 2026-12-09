@@ -150,6 +150,24 @@ export function drawShirt(canvas, spec, seed = 1) {
     seamLine(g, fx + 30, fy + 60, fx + 40, fy + 110, 'rgba(0,0,0,0.08)', 3);
     seamLine(g, fx + fw - 34, fy + 70, fx + fw - 42, fy + 115, 'rgba(0,0,0,0.08)', 3);
   }
+  // wristband / watch around the bottom of an arm: spec.wristband = { color, arm: 'left'|'right', buckle }
+  if (spec.wristband) {
+    const wb = spec.wristband, A = REG[wb.arm || 'left'];
+    for (const s of SIDES) {
+      const [x, y, w, h] = A[s];
+      g.fillStyle = css(wb.color); g.fillRect(x, y + h - 30, w, 18);
+      g.fillStyle = css(shade(wb.color, 0.7)); g.fillRect(x, y + h - 30, w, 3); g.fillRect(x, y + h - 15, w, 3);
+    }
+    if (wb.buckle) { const [x, y, w, h] = A.F; g.fillStyle = '#c9a84a'; g.fillRect(x + w / 2 - 8, y + h - 31, 16, 20); g.fillStyle = css(wb.color); g.fillRect(x + w / 2 - 4, y + h - 26, 8, 10); }
+  }
+  // handwritten words on the inside of the wrist: spec.wristText = { lines: [...], arm: 'right'|'left' }
+  if (spec.wristText) {
+    const wt = spec.wristText, [x, y, w, h] = REG[wt.arm || 'right'].F;
+    const lines = wt.lines, lh = 15, top = y + h - 14 - lines.length * lh;
+    g.fillStyle = 'rgba(20,16,24,0.92)'; g.font = 'bold 14px "Comic Sans MS", "Segoe Print", cursive';
+    g.textAlign = 'center'; g.textBaseline = 'top';
+    lines.forEach((ln, i) => g.fillText(ln, x + w / 2, top + i * lh, w - 6));
+  }
   return canvas;
 }
 

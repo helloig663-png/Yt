@@ -13,3 +13,12 @@ Read before every "start vid". Add to it at the end of every session.
   this session can't download it. A first upload was only 4.6 s long (text cut off), so check the upload's length.
 - The user wants the **style** copied, never the channels' story ideas. Don't lecture about copying.
 - Keep vidIQ and ElevenLabs credit use low, and say the cost when spending.
+
+## Session: story 03 "Last Words" (test run, 5 s)
+
+- After the script, **don't add a "how it's built" section**. Just give the script and ask "Approve the script?".
+- After laying out the cast, **send a picture of the characters** (render a lineup still: `stories/<id>/cast.json` → `cast.jpg`).
+- During the testing phase the user wants tiny clips (5 s). Keep test runs small and fast.
+- Stories without counters showed "null" badges. They're hidden now when `num` is null.
+- The sun comes from +z: characters facing −z (south sidewalk) have dark faces. Put heroes on the north sidewalk (z≈−9…−10.5, yaw 180) for lit faces.
+- Wrist text and wristbands are drawn into the shirt template (`wristText`, `wristband`), so they work in Studio too. Use a tee (short sleeve) so the wrist shows.

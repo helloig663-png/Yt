@@ -312,6 +312,9 @@ local function updateActors(t, lastT)
 			local n, ni = T.stepAt(tr.nums, t)
 			local nt = t - n.t
 			local shown, color, scale = n.value, n.color, 1
+			if a.gui then
+				a.gui.Enabled = n.value ~= nil -- stories without counters
+			end
 			if n.fx == "pop" and nt < 0.35 then
 				scale = 1 + 0.6 * (1 - T.EASE.out(nt / 0.35))
 			elseif n.fx == "up" then

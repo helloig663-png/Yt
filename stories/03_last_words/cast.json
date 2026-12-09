@@ -1,0 +1,184 @@
+{
+ "id": "03_cast",
+ "title": "In This World, Everyone Has A Friend Counter 👥",
+ "duration": 2.0,
+ "fps": 30,
+ "map": "suburb",
+ "lighting": {
+  "clockTime": 16.4
+ },
+ "actors": {
+  "nate": {
+   "name": "Nate",
+   "skin": [
+    234,
+    190,
+    150
+   ],
+   "faceStyle": "classic",
+   "face": "neutral",
+   "hair": "messy",
+   "hairColor": [
+    92,
+    60,
+    36
+   ],
+   "shirt": {
+    "style": "tee",
+    "color": [
+     40,
+     56,
+     104
+    ],
+    "wristText": {
+     "lines": [
+      "I love",
+      "you,",
+      "Mom"
+     ],
+     "arm": "right"
+    }
+   },
+   "pants": {
+    "style": "jeans",
+    "color": [
+     64,
+     88,
+     136
+    ]
+   },
+   "shoes": [
+    236,
+    236,
+    236
+   ],
+   "num": null,
+   "start": [
+    -2.2,
+    -9.0,
+    180
+   ]
+  },
+  "mom": {
+   "name": "Mom",
+   "skin": [
+    236,
+    192,
+    156
+   ],
+   "faceStyle": "lashes",
+   "face": "smile",
+   "hair": "long",
+   "hairColor": [
+    96,
+    62,
+    38
+   ],
+   "shirt": {
+    "style": "sweater",
+    "color": [
+     70,
+     120,
+     86
+    ],
+    "color2": [
+     110,
+     160,
+     120
+    ],
+    "color3": [
+     50,
+     90,
+     64
+    ],
+    "pattern": "knit",
+    "wristband": {
+     "color": [
+      110,
+      70,
+      40
+     ],
+     "arm": "left",
+     "buckle": true
+    }
+   },
+   "pants": {
+    "style": "pants",
+    "color": [
+     46,
+     44,
+     52
+    ]
+   },
+   "shoes": [
+    60,
+    40,
+    30
+   ],
+   "num": null,
+   "start": [
+    2.2,
+    -9.0,
+    180
+   ]
+  }
+ },
+ "shots": [
+  {
+   "id": "cast",
+   "t": 0,
+   "d": 2,
+   "ease": "linear",
+   "fov": [
+    40,
+    40
+   ],
+   "from": {
+    "pos": [
+     0,
+     3.3,
+     13.0
+    ],
+    "look": [
+     0,
+     3.3,
+     -9.0
+    ]
+   },
+   "to": {
+    "pos": [
+     0,
+     3.3,
+     13.0
+    ],
+    "look": [
+     0,
+     3.3,
+     -9.0
+    ]
+   }
+  }
+ ],
+ "actions": [],
+ "sfx": [],
+ "look": {
+  "_doc": "preview grading; Studio equivalents live in roblox/src/MapBuilder.lua applyLighting()",
+  "sunDir": [
+   -0.55,
+   0.5,
+   0.67
+  ],
+  "sunColor": [
+   1.0,
+   0.86,
+   0.68
+  ],
+  "sun": 3.2,
+  "ambient": 0.9,
+  "exposure": 1.15,
+  "grade": "saturate(1.18) contrast(1.08) sepia(0.12)",
+  "bloom": 0.22
+ },
+ "captionChunks": [],
+ "captions": []
+}

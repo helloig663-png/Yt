@@ -35,6 +35,9 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
    - Once it's approved, **lay out the cast**: every named or speaking character with name, role, and look
      (skin colour, face style, hair or hat, shirt and pants style and colours, accessories). Background NPCs aren't
      listed but must stay consistent too. Save it in `stories/<id>/CAST.md`.
+   - **Send a picture of the characters**: render a lineup still (`stories/<id>/cast.json`, the cast standing side by side
+     on the north sidewalk facing the camera) and send `cast.jpg`.
+   - Present the script only, with no "how it's built" or structure notes.
 
 4. **Generate the video** (story.json, map, shots, actions, SFX, render, Studio file). Don't send it yet.
    Tell the user right away if anything goes wrong.

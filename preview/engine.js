@@ -689,6 +689,7 @@ export async function init() {
           const s = 0.45 * (1 - nt / 0.7); sp.scale.set(s, s, s); sp.material.opacity = 1 - nt / 0.7; sp.material.color.set(0xfff27a);
         }
       }
+      a.sprite.visible = shown !== null && shown !== undefined; // stories without counters
       const key = `${shown}|${color}|${glowOn}`;
       if (a.last.num !== key) { drawNumber(a.nc, shown, color, glowOn); a.ntex.needsUpdate = true; a.last.num = key; }
       a.sprite.scale.set(2.6 * scale, 0.975 * scale, 1);
