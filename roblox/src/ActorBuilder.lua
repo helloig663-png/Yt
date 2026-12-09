@@ -135,8 +135,8 @@ function ActorBuilder.build(id, spec, hairStyles, cfg)
 	if not desc then
 		desc = Instance.new("HumanoidDescription")
 		local skin = c3(spec.skin)
-		local shirtCol = c3(spec.shirt.color)
-		local pantsCol = c3(spec.pants.color)
+		local shirtCol = spec.shirt.color and c3(spec.shirt.color) or skin
+		local pantsCol = spec.pants.color and c3(spec.pants.color) or skin
 		local longSleeves = ({ hoodie = true, sweater = true, shirt_tie = true, long = true })[spec.shirt.style]
 		local bareLegs = ({ shorts = true, skirt = true })[spec.pants.style]
 		desc.HeadColor = skin
@@ -150,6 +150,19 @@ function ActorBuilder.build(id, spec, hairStyles, cfg)
 			desc.RightArmColor = longSleeves and shirtCol or skin
 			desc.LeftLegColor = bareLegs and skin or pantsCol
 			desc.RightLegColor = bareLegs and skin or pantsCol
+		end
+		if spec.bodyColors then
+			-- per-part body colours, like the classic noob (yellow head and arms, blue torso, green legs)
+			local bc = spec.bodyColors
+			if bc.torso then
+				desc.TorsoColor = c3(bc.torso)
+			end
+			if bc.arms then
+				desc.LeftArmColor, desc.RightArmColor = c3(bc.arms), c3(bc.arms)
+			end
+			if bc.legs then
+				desc.LeftLegColor, desc.RightLegColor = c3(bc.legs), c3(bc.legs)
+			end
 		end
 		desc.Shirt = outfit.shirt or 0
 		desc.Pants = outfit.pants or 0

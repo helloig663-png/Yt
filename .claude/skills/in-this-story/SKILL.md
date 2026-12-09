@@ -85,7 +85,11 @@ Fold anything general into the skills, then commit.
 5. If anything goes wrong while making the video, **tell the user**.
 6. Ideas must be **original**: copy the channels' style, never their stories.
 7. **As Roblox as possible:** R6, classic catalog look, classic faces, Studio materials, Future lighting, signs and props.
-8. Choose the characters yourself, following the learned style, unless the user asks for specific ones.
+8. **The main character is always Ren**, the classic Roblox noob: yellow head and arms, blue torso, green legs,
+   bald, classic smile face (changes with emotion), no shirt or pants. Copy his spec exactly from `shared/characters.json`
+   (`ren`). Picture: `shared/ren.jpg`. Story-specific details (writing on his wrist, a prop) are added on top
+   without changing his look. Write every script with Ren as the narrator and hero ("My name is Ren…").
+   Choose the other characters yourself, following the learned style, unless the user asks for specific ones.
 9. **Only some** videos end on a mystery that makes the audience want a part 2. Most end fully resolved.
 10. Learn from every session (`LESSONS.md`) and improve.
 11. **You add all SFX and music.** The user only gives the voice.

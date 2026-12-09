@@ -24,6 +24,12 @@ Everything here was taught by the user or learned while working with them. Follo
   `research/STUDY_8_SHORTS.md`). Say what a paid call costs (vidIQ or ElevenLabs credits) when you make it.
 - Commit and push after each meaningful step, on the branch `claude/roblox-shorts-prototype-ztpptn`.
 
+## Main character: Ren
+
+Every video's MC is **Ren**, the classic noob (yellow head and arms, blue torso, green legs, bald, classic smile).
+His spec is in `shared/characters.json` → `ren` (uses `bodyColors` and `shirt/pants: {"style": "none"}`). In Studio he
+gets BodyColors Bright yellow / Bright blue / Br. yellowish green and no clothing. Picture: `shared/ren.jpg`.
+
 ## The style (researched, plus the user's reference screenshots)
 
 - **Format:** 9:16, 1080×1920, 30 fps. Real shorts run 2:00–2:55 (Gneef) and 2:30–2:50 (Baseplate).

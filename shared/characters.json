@@ -1,0 +1,54 @@
+{
+ "ren": {
+  "name": "Ren",
+  "role": "main character (MC) of every video",
+  "skin": [
+   245,
+   205,
+   48
+  ],
+  "faceStyle": "classic",
+  "face": "smile",
+  "hair": "bald",
+  "hairColor": [
+   0,
+   0,
+   0
+  ],
+  "bodyColors": {
+   "torso": [
+    13,
+    105,
+    172
+   ],
+   "arms": [
+    245,
+    205,
+    48
+   ],
+   "legs": [
+    164,
+    189,
+    71
+   ]
+  },
+  "shirt": {
+   "style": "none"
+  },
+  "pants": {
+   "style": "none"
+  },
+  "shoes": [
+   164,
+   189,
+   71
+  ],
+  "num": null,
+  "start": [
+   0,
+   -9.0,
+   180
+  ],
+  "_roblox": "classic noob: BodyColors Head/Arms = Bright yellow (24), Torso = Bright blue (23), Legs = Br. yellowish green (119); no shirt/pants; classic smile face"
+ }
+}

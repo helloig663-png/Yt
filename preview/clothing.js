@@ -76,6 +76,7 @@ function seamLine(g, x1, y1, x2, y2, color = 'rgba(0,0,0,0.25)', wdt = 2) {
 export function drawShirt(canvas, spec, seed = 1) {
   const g = canvas.getContext('2d');
   g.clearRect(0, 0, TW, TH);
+  if (!spec || spec.style === 'none') { if (spec) drawWrist(g, spec); return canvas; } // body colours only (e.g. the classic noob)
   const style = spec.style || 'tee';
   const T = REG.torso;
   let k = 0;
@@ -150,6 +151,11 @@ export function drawShirt(canvas, spec, seed = 1) {
     seamLine(g, fx + 30, fy + 60, fx + 40, fy + 110, 'rgba(0,0,0,0.08)', 3);
     seamLine(g, fx + fw - 34, fy + 70, fx + fw - 42, fy + 115, 'rgba(0,0,0,0.08)', 3);
   }
+  drawWrist(g, spec);
+  return canvas;
+}
+
+function drawWrist(g, spec) {
   // wristband / watch around the bottom of an arm: spec.wristband = { color, arm: 'left'|'right', buckle }
   if (spec.wristband) {
     const wb = spec.wristband, A = REG[wb.arm || 'left'];
@@ -168,13 +174,13 @@ export function drawShirt(canvas, spec, seed = 1) {
     g.textAlign = 'center'; g.textBaseline = 'top';
     lines.forEach((ln, i) => g.fillText(ln, x + w / 2, top + i * lh, w - 6));
   }
-  return canvas;
 }
 
 // ---------------------------------------------------------------- pants (legs use the arm regions)
 export function drawPants(canvas, spec, shoes, seed = 9) {
   const g = canvas.getContext('2d');
   g.clearRect(0, 0, TW, TH);
+  if (!spec || spec.style === 'none') return canvas;
   const style = spec.style || 'pants';
   const fab = { ...spec, pattern: spec.pattern || (style === 'jeans' ? 'denim' : 'none') };
   const T = REG.torso;

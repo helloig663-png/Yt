@@ -22,3 +22,9 @@ Read before every "start vid". Add to it at the end of every session.
 - Stories without counters showed "null" badges. They're hidden now when `num` is null.
 - The sun comes from +z: characters facing −z (south sidewalk) have dark faces. Put heroes on the north sidewalk (z≈−9…−10.5, yaw 180) for lit faces.
 - Wrist text and wristbands are drawn into the shirt template (`wristText`, `wristband`), so they work in Studio too. Use a tee (short sleeve) so the wrist shows.
+- The user set a permanent MC: **Ren, the classic noob** (`shared/characters.json`). Use him in every video.
+- QA caught a tilt-up from wrist to face that spent about 0.5 s filled with the torso. Cut between two shots instead of tilting through the body.
+- The first thumbnail frame was taken mid-move and came out blurry. Pick a still from a steady part of a shot, render it without captions, and check it.
+- Text on arms is low resolution (64 px wide template), so it reads but is soft. Fine for close-ups. Use a sign or note for long text.
+- `tools/finish_short.sh` does mix + 1-frame thumbnail + format check in one step. The voice's word timings can come from
+  silencedetect pauses on the user's MP3 (split the words in each phrase by length), which avoids extra ElevenLabs spend.

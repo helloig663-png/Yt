@@ -378,11 +378,16 @@ function makeClothingCanvases(spec, seed) {
   const upper = document.createElement('canvas'); upper.width = TW; upper.height = TH;
   const ug = upper.getContext('2d');
   ug.fillStyle = css(spec.skin); ug.fillRect(0, 0, TW, TH);
+  const bc = spec.bodyColors; // per-part body colours, like Roblox BodyColors (torso / arms / legs)
+  if (bc) {
+    if (bc.torso) { ug.fillStyle = css(bc.torso); for (const r of Object.values(REG.torso)) ug.fillRect(...r); }
+    if (bc.arms) { ug.fillStyle = css(bc.arms); for (const arm of ['right', 'left']) for (const r of Object.values(REG[arm])) ug.fillRect(...r); }
+  }
   ug.save(); ug.beginPath(); for (const r of Object.values(REG.torso)) ug.rect(...r); ug.clip(); ug.drawImage(pants, 0, 0); ug.restore();
   ug.drawImage(shirt, 0, 0);
   const legs = document.createElement('canvas'); legs.width = TW; legs.height = TH;
   const lg = legs.getContext('2d');
-  lg.fillStyle = css(spec.skin); lg.fillRect(0, 0, TW, TH); lg.drawImage(pants, 0, 0);
+  lg.fillStyle = css((bc && bc.legs) || spec.skin); lg.fillRect(0, 0, TW, TH); lg.drawImage(pants, 0, 0);
   return { shirt, pants, upper, legs };
 }
 

@@ -1,0 +1,122 @@
+{
+ "id": "ren_cast",
+ "title": "In This World, Everyone Has A Friend Counter \ud83d\udc65",
+ "duration": 2.0,
+ "fps": 30,
+ "map": "suburb",
+ "lighting": {
+  "clockTime": 16.4
+ },
+ "actors": {
+  "ren": {
+   "name": "Ren",
+   "role": "main character (MC) of every video",
+   "skin": [
+    245,
+    205,
+    48
+   ],
+   "faceStyle": "classic",
+   "face": "smile",
+   "hair": "bald",
+   "hairColor": [
+    0,
+    0,
+    0
+   ],
+   "bodyColors": {
+    "torso": [
+     13,
+     105,
+     172
+    ],
+    "arms": [
+     245,
+     205,
+     48
+    ],
+    "legs": [
+     164,
+     189,
+     71
+    ]
+   },
+   "shirt": {
+    "style": "none"
+   },
+   "pants": {
+    "style": "none"
+   },
+   "shoes": [
+    164,
+    189,
+    71
+   ],
+   "num": null,
+   "start": [
+    0,
+    -9.0,
+    180
+   ],
+   "_roblox": "classic noob: BodyColors Head/Arms = Bright yellow (24), Torso = Bright blue (23), Legs = Br. yellowish green (119); no shirt/pants; classic smile face"
+  }
+ },
+ "shots": [
+  {
+   "id": "cast",
+   "t": 0,
+   "d": 2,
+   "ease": "linear",
+   "fov": [
+    40,
+    40
+   ],
+   "from": {
+    "pos": [
+     0,
+     3.4,
+     4.5
+    ],
+    "look": [
+     0,
+     3.3,
+     -9.0
+    ]
+   },
+   "to": {
+    "pos": [
+     0,
+     3.4,
+     4.5
+    ],
+    "look": [
+     0,
+     3.3,
+     -9.0
+    ]
+   }
+  }
+ ],
+ "actions": [],
+ "sfx": [],
+ "look": {
+  "_doc": "preview grading; Studio equivalents live in roblox/src/MapBuilder.lua applyLighting()",
+  "sunDir": [
+   -0.55,
+   0.5,
+   0.67
+  ],
+  "sunColor": [
+   1.0,
+   0.86,
+   0.68
+  ],
+  "sun": 3.2,
+  "ambient": 0.9,
+  "exposure": 1.15,
+  "grade": "saturate(1.18) contrast(1.08) sepia(0.12)",
+  "bloom": 0.22
+ },
+ "captionChunks": [],
+ "captions": []
+}

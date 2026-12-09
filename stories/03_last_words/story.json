@@ -1,7 +1,7 @@
 {
  "id": "03_last_words",
  "title": "In This World, Your Last Words Are Written On Your Arm ✍️",
- "duration": 5.6,
+ "duration": 6.19,
  "fps": 30,
  "map": "suburb",
  "lighting": {
@@ -484,8 +484,8 @@
  "shots": [
   {
    "id": "S1 hook: push-in on the townspeople, everyone hiding their wrists",
-   "t": 0,
-   "d": 1.3,
+   "t": 0.0,
+   "d": 1.615,
    "ease": "out",
    "fov": [
     52,
@@ -517,13 +517,13 @@
    }
   },
   {
-   "id": "S2 close on Nate's wrist words, tilt up",
-   "t": 1.3,
-   "d": 1.7,
+   "id": "S2a wrist words, slow push",
+   "t": 1.615,
+   "d": 0.935,
    "ease": "inout",
    "fov": [
     38,
-    40
+    33
    ],
    "from": {
     "pos": [
@@ -539,20 +539,53 @@
    },
    "to": {
     "pos": [
-     -0.7,
-     4.4,
-     -5.6
+     -1.5,
+     2.62,
+     -6.8
+    ],
+    "look": [
+     -1.5,
+     2.5,
+     -9.0
+    ]
+   }
+  },
+  {
+   "id": "S2b cut to Nate looking down at it",
+   "t": 2.55,
+   "d": 1.157,
+   "ease": "out",
+   "fov": [
+    42,
+    38
+   ],
+   "from": {
+    "pos": [
+     0.3,
+     4.3,
+     -5.2
     ],
     "look": {
      "actor": "nate",
-     "y": 4.7
+     "y": 4.8
+    }
+   },
+   "to": {
+    "pos": [
+     0.2,
+     4.4,
+     -5.8
+    ],
+    "look": {
+     "actor": "nate",
+     "y": 4.9
     }
    }
   },
   {
    "id": "S3 push in on Nate",
-   "t": 3.0,
-   "d": 1.2,
+   "t": 3.707,
+   "d": 0.956,
    "ease": "out",
    "fov": [
     44,
@@ -583,8 +616,8 @@
   },
   {
    "id": "S4 snap zoom: you die",
-   "t": 4.2,
-   "d": 1.4,
+   "t": 4.663,
+   "d": 1.527,
    "ease": "out",
    "fov": [
     44,
@@ -617,41 +650,51 @@
  ],
  "actions": [
   {
-   "t": 3.0,
+   "t": 2.55,
+   "a": "face",
+   "actor": "nate",
+   "face": "neutral"
+  },
+  {
+   "t": 3.707,
    "a": "face",
    "actor": "nate",
    "face": "sad"
   },
   {
-   "t": 4.2,
+   "t": 4.663,
    "a": "face",
    "actor": "nate",
    "face": "shock"
   },
   {
-   "t": 4.2,
+   "t": 4.663,
    "a": "anim",
    "actor": "nate",
    "name": "shock",
-   "d": 1.4
+   "d": 1.855
   }
  ],
  "sfx": [
   {
-   "t": 0,
+   "t": 0.0,
    "name": "riser"
   },
   {
-   "t": 1.3,
+   "t": 1.615,
    "name": "whoosh"
   },
   {
-   "t": 3.0,
+   "t": 3.707,
    "name": "whoosh"
   },
   {
-   "t": 4.2,
+   "t": 4.663,
    "name": "crash"
+  },
+  {
+   "t": 2.55,
+   "name": "whoosh"
   }
  ],
  "look": {
@@ -674,133 +717,133 @@
  },
  "captionChunks": [
   {
-   "t": 0,
+   "t": 0.0,
    "text": "In this world,"
   },
   {
-   "t": 0.6,
+   "t": 0.959,
    "text": "everyone is born"
   },
   {
-   "t": 1.3,
+   "t": 1.615,
    "text": "with their {y}last words"
   },
   {
-   "t": 2.1,
+   "t": 2.468,
    "text": "written on their wrist."
   },
   {
-   "t": 3.0,
+   "t": 3.707,
    "text": "And the second you say them"
   },
   {
-   "t": 4.2,
+   "t": 4.663,
    "text": "out loud,"
   },
   {
-   "t": 4.7,
+   "t": 5.264,
    "text": "you {r}die."
   }
  ],
  "captions": [
   {
-   "t": 0,
+   "t": 0.036,
    "text": "In"
   },
   {
-   "t": 0.146,
+   "t": 0.188,
    "text": "this"
   },
   {
-   "t": 0.357,
+   "t": 0.417,
    "text": "world"
   },
   {
-   "t": 0.6,
+   "t": 0.959,
    "text": "everyone"
   },
   {
-   "t": 0.942,
+   "t": 1.286,
    "text": "is"
   },
   {
-   "t": 1.088,
+   "t": 1.418,
    "text": "born"
   },
   {
-   "t": 1.3,
+   "t": 1.615,
    "text": "with"
   },
   {
-   "t": 1.486,
+   "t": 1.811,
    "text": "their"
   },
   {
-   "t": 1.7,
+   "t": 2.041,
    "text": "last"
   },
   {
-   "t": 1.886,
+   "t": 2.238,
    "text": "words"
   },
   {
-   "t": 2.1,
+   "t": 2.468,
    "text": "written"
   },
   {
-   "t": 2.395,
+   "t": 2.763,
    "text": "on"
   },
   {
-   "t": 2.534,
+   "t": 2.894,
    "text": "their"
   },
   {
-   "t": 2.767,
+   "t": 3.124,
    "text": "wrist"
   },
   {
-   "t": 3.0,
+   "t": 3.707,
    "text": "And"
   },
   {
-   "t": 3.178,
+   "t": 3.848,
    "text": "the"
   },
   {
-   "t": 3.357,
+   "t": 3.989,
    "text": "second"
   },
   {
-   "t": 3.632,
+   "t": 4.213,
    "text": "you"
   },
   {
-   "t": 3.811,
+   "t": 4.354,
    "text": "say"
   },
   {
-   "t": 3.989,
+   "t": 4.494,
    "text": "them"
   },
   {
-   "t": 4.2,
+   "t": 4.663,
    "text": "out"
   },
   {
-   "t": 4.429,
+   "t": 4.804,
    "text": "loud"
   },
   {
-   "t": 4.7,
+   "t": 5.264,
    "text": "you"
   },
   {
-   "t": 5.1,
+   "t": 5.5,
    "text": "die"
   },
   {
-   "t": 4.7,
+   "t": 5.718,
    "text": ""
   }
  ]
