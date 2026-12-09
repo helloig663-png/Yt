@@ -1,0 +1,24 @@
+<!doctype html><html><body style="margin:0;background:#2a2a30">
+<canvas id="c"></canvas>
+<script type="module">
+import { drawFace } from './faces.js';
+const p = new URLSearchParams(location.search);
+const rows = JSON.parse(p.get('rows')); // [[label, style, [r,g,b]], ...]
+const kinds = ['smile','happy','laugh','neutral','sad','shock','scared','angry','smug','sleep'];
+const T = 150, L = 170, c = document.getElementById('c');
+c.width = L + kinds.length * T; c.height = 40 + rows.length * T;
+const g = c.getContext('2d');
+g.fillStyle = '#2a2a30'; g.fillRect(0, 0, c.width, c.height);
+g.font = 'bold 22px sans-serif'; g.fillStyle = '#fff'; g.textAlign = 'center';
+kinds.forEach((k, i) => g.fillText(k, L + i * T + T / 2, 28));
+const f = document.createElement('canvas'); f.width = f.height = 256;
+rows.forEach(([label, style, skin], r) => {
+  g.textAlign = 'left'; g.fillStyle = '#fff'; g.fillText(label, 12, 40 + r * T + T / 2 + 8);
+  kinds.forEach((k, i) => {
+    const x = L + i * T + 8, y = 40 + r * T + 8, w = T - 16;
+    g.fillStyle = `rgb(${skin})`; g.beginPath(); g.roundRect(x, y, w, w, 18); g.fill();
+    drawFace(f.getContext('2d'), style, k); g.drawImage(f, x, y, w, w);
+  });
+});
+window.done = true;
+</script></body></html>

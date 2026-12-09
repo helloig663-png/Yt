@@ -54,11 +54,11 @@
  "pip": {
   "name": "Pip",
   "skin": [
-   245,
-   205,
-   48
+   241,
+   196,
+   160
   ],
-  "faceStyle": "lashes",
+  "faceStyle": "sparkle",
   "face": "smile",
   "hair": "pigtails",
   "hairColor": [
@@ -102,11 +102,11 @@
  "mom": {
   "name": "Mom",
   "skin": [
-   245,
-   205,
-   48
+   236,
+   188,
+   150
   ],
-  "faceStyle": "lashes",
+  "faceStyle": "lady",
   "face": "smile",
   "hair": "ponytail",
   "hairColor": [
@@ -150,11 +150,11 @@
  "grandma": {
   "name": "Grandma",
   "skin": [
-   245,
-   205,
-   48
+   240,
+   200,
+   168
   ],
-  "faceStyle": "lashes",
+  "faceStyle": "granny",
   "face": "smile",
   "hair": "granny_bun",
   "hairColor": [
@@ -220,11 +220,11 @@
  "mia": {
   "name": "Mia",
   "skin": [
-   240,
-   182,
-   140
+   244,
+   186,
+   146
   ],
-  "faceStyle": "lashes",
+  "faceStyle": "smug",
   "face": "smile",
   "hair": "buns",
   "hairColor": [
@@ -275,11 +275,11 @@
  "mailman": {
   "name": "Mailman",
   "skin": [
-   200,
-   150,
-   110
+   198,
+   140,
+   98
   ],
-  "faceStyle": "classic",
+  "faceStyle": "confident",
   "face": "smile",
   "hair": "cap",
   "hairColor": [
@@ -323,11 +323,11 @@
  "hobbs": {
   "name": "Mr. Hobbs",
   "skin": [
-   236,
-   192,
-   156
+   232,
+   186,
+   152
   ],
-  "faceStyle": "mustache",
+  "faceStyle": "elder",
   "face": "smile",
   "hair": "horseshoe",
   "hairColor": [

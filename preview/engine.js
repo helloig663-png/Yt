@@ -6,6 +6,8 @@ import * as THREE from 'three';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { drawShirt, drawPants, REG, TW, TH } from './clothing.js';
+import { drawFace, FACE_STYLES } from './faces.js';
+export { drawFace };
 
 const W = 1080, H = 1920;
 const DEG = Math.PI / 180;
@@ -241,56 +243,6 @@ function buildSky(scene, sunDir) {
 }
 
 // ---------------------------------------------------------------- faces (classic catalog-style)
-export function drawFace(g, style, kind, S = 256) {
-  g.clearRect(0, 0, S, S);
-  g.lineCap = 'round'; g.lineJoin = 'round';
-  const ink = '#141414';
-  const cx = S / 2, EY = S * 0.43, EX = S * 0.115, MY = S * 0.6;
-  const eye = (x, y, rx, ry) => { g.fillStyle = ink; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
-  const brow = (x, y, tilt, len = 13) => { g.strokeStyle = ink; g.lineWidth = 4; g.beginPath(); g.moveTo(x - len, y + tilt); g.lineTo(x + len, y - tilt); g.stroke(); };
-  const anime = style === 'anime';
-  // eyes
-  for (const s of [-1, 1]) {
-    const x = cx + s * EX * (anime ? 1.25 : 1);
-    if (kind === 'laugh') { g.strokeStyle = ink; g.lineWidth = 5; g.beginPath(); g.moveTo(x - 10, EY + 4); g.lineTo(x, EY - 7); g.lineTo(x + 10, EY + 4); g.stroke(); continue; }
-    if (anime) {
-      const big = kind === 'shock' ? 1.15 : 1;
-      g.fillStyle = '#fff'; g.strokeStyle = ink; g.lineWidth = 3;
-      g.beginPath(); g.ellipse(x, EY, 15 * big, 17 * big, 0, 0, 7); g.fill(); g.stroke();
-      eye(x + s * 1, EY + (kind === 'sad' ? 4 : 1), 6 * big, 11 * big);
-      g.fillStyle = '#fff'; g.beginPath(); g.arc(x - 3, EY - 5, 2.5, 0, 7); g.fill();
-    } else {
-      const big = kind === 'shock' ? 1.35 : 1;
-      eye(x, EY + (kind === 'sad' ? 3 : 0), 8 * big, 13 * big);
-      if (kind === 'shock') { g.fillStyle = '#fff'; g.beginPath(); g.arc(x - 2.5, EY - 5, 2.5, 0, 7); g.fill(); }
-      if (style === 'lashes') { g.strokeStyle = ink; g.lineWidth = 2.5; for (const k of [0, 1]) { g.beginPath(); g.moveTo(x + s * (5 + k * 3), EY - 9 + k * 4); g.lineTo(x + s * (12 + k * 3), EY - 14 + k * 4); g.stroke(); } }
-    }
-    if (kind === 'sad') brow(x, EY - 24, s * -5, 11);
-    else if (kind === 'shock') brow(x, EY - 30, s * 2, 10);
-    else if (style === 'mustache' || anime) { g.strokeStyle = ink; g.lineWidth = 3.5; g.beginPath(); g.arc(x, EY - 6, 13, 1.2 * Math.PI, 1.8 * Math.PI); g.stroke(); }
-  }
-  // mouth
-  const lip = style === 'lashes' ? '#5a1f1f' : ink;
-  let my = MY;
-  if (style === 'mustache') {
-    g.fillStyle = '#5b3a22';
-    for (const s of [-1, 1]) { g.beginPath(); g.ellipse(cx + s * 14, MY - 4, 17, 9, s * -0.25, 0, 7); g.fill(); }
-    g.beginPath(); g.ellipse(cx, MY - 7, 8, 7, 0, 0, 7); g.fill();
-    my = MY + 12;
-  }
-  g.strokeStyle = lip; g.lineWidth = style === 'lashes' ? 3.5 : 4.5;
-  if (kind === 'smile') { g.beginPath(); g.arc(cx, my - 18, 20, 0.25 * Math.PI, 0.75 * Math.PI); g.stroke(); }
-  else if (kind === 'neutral') { g.beginPath(); g.moveTo(cx - 9, my + 1); g.lineTo(cx + 9, my - 1); g.stroke(); }
-  else if (kind === 'sad') { g.beginPath(); g.arc(cx, my + 16, 15, 1.25 * Math.PI, 1.75 * Math.PI); g.stroke(); if (!anime) { g.fillStyle = '#5ab4ff'; g.beginPath(); g.ellipse(cx + EX + 4, EY + 26, 4.5, 8, 0, 0, 7); g.fill(); } }
-  else if (kind === 'happy' || kind === 'laugh') {
-    g.fillStyle = ink; g.beginPath(); g.moveTo(cx - 22, my - 6); g.quadraticCurveTo(cx, my - 2, cx + 22, my - 6); g.quadraticCurveTo(cx + 18, my + 22, cx, my + 22); g.quadraticCurveTo(cx - 18, my + 22, cx - 22, my - 6); g.fill();
-    g.fillStyle = '#fff'; g.fillRect(cx - 15, my - 5, 30, 5);
-    g.fillStyle = '#d9576a'; g.beginPath(); g.ellipse(cx, my + 14, 10, 5, 0, 0, 7); g.fill();
-  } else if (kind === 'shock') {
-    if (anime) { g.fillStyle = '#fff'; g.strokeStyle = ink; g.lineWidth = 2.5; g.beginPath(); g.ellipse(cx, my + 4, 13, 6, 0, 0, 7); g.fill(); g.stroke(); }
-    else { g.fillStyle = ink; g.beginPath(); g.ellipse(cx, my + 4, 8, 11, 0, 0, 7); g.fill(); }
-  }
-}
 const faceTex = new Map();
 function getFaceTex(style, kind) {
   const key = style + '_' + kind;

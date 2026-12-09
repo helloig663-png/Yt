@@ -38,6 +38,9 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
    - **Send a picture of the characters**: render a lineup still (`stories/<id>/cast.json`, the cast standing side by side
      on the north sidewalk facing the camera) and send `cast.jpg`.
    - Present the script only, with no "how it's built" or structure notes.
+   - Every character must look distinct: a **different hairstyle** and a **different face style** each, and **natural skin
+     tones for everyone except Ren**. Send the character sheet (one labelled full-body tile per character) **and** the face
+     chart (every character × smile/happy/laugh/neutral/sad/shock/scared/angry/smug/sleep).
 
 4. **Generate the video** (story.json, map, shots, actions, SFX, render, Studio file). Don't send it yet.
    Tell the user right away if anything goes wrong.

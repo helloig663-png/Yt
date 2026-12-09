@@ -36,3 +36,7 @@ Read before every "start vid". Add to it at the end of every session.
 - **Every character needs a different hairstyle.** Two characters with buns or long hair felt "too common". Available in `shared/hair.json`:
   bald (Ren only), messy, short, buns, long, curly, cap, beanie, bucket, pigtails, ponytail, granny_bun, horseshoe. Add new ones as needed.
 - The user edits scripts themselves. Clean typos and keep their changes; point out anything that clashes with the look (Ren has no hoodie).
+- **Only Ren is a yellow noob. Everyone else gets natural skin tones** (light to dark), never Roblox yellow.
+- **Plain, generic smiles were rejected.** Every character gets their own face style (`preview/faces.js` FACE_STYLES: sparkle, lady,
+  granny, smug, confident, elder, plus classic for Ren). Add new styles when needed. Send the face chart
+  (`preview/faces.html` rendered with all 10 emotions) with the character sheet.
