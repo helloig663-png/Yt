@@ -15,8 +15,8 @@ Everything here was taught by the user or learned while working with them. Follo
   wants the Roblox look, camera, captions, pacing and voice copied, **not** the channels' story ideas. Stories are original.
   Don't lecture about copying ideas; they never asked for that.
 - When they give notes, change exactly that, re-render, and send the video with SendUserFile (display: render).
-- Keep spend low: don't analyse many videos ("no need watch all"). One short per channel was enough.
-  Say what a paid call costs (vidIQ or ElevenLabs credits) when you make it.
+- Keep spend low: don't analyse more videos unless the user asks (8 are already studied, see
+  `research/STUDY_8_SHORTS.md`). Say what a paid call costs (vidIQ or ElevenLabs credits) when you make it.
 - Commit and push after each meaningful step, on the branch `claude/roblox-shorts-prototype-ztpptn`.
 
 ## The style (researched, plus the user's reference screenshots)
@@ -24,22 +24,63 @@ Everything here was taught by the user or learned while working with them. Follo
 - **Format:** 9:16, 1080×1920, 30 fps. Real shorts run 2:00–2:55 (Gneef) and 2:30–2:50 (Baseplate).
 - **Title:** Gneef uses "In This World, …" / "Everyone …" / "You …" plus one emoji.
   Baseplate uses one to three words plus an emoji.
-- **Story structure:** hook that states the world's rule (first 3–12 s) → how people live with it →
-  a flawed hero who breaks or lacks it → crisis → sacrifice or choice → twist on the rule →
-  town-wide gag ending (Gneef). Baseplate ends dark: false win → twist → ending.
-- **Cuts:** a new shot every 0.8–2.5 s. Mix medium close-ups (faces plus counters), wides for scale,
-  low or tilted angles in action, snap-ins on reactions, and slow push-ins, orbits or tracking.
-- **Captions:** one word at a time, synced to the voice. White fill, thick black outline and shadow,
+- **Story structure:** see the playbook below. Gneef ends cozy or comedic. Baseplate ends dark.
+- **Cuts:** average shot 1.8–2.7 s (shortest 0.7–0.8 s on action and reactions, longest 4–5.5 s on big reveals),
+  1–2 cuts per sentence, and every listed example gets its own shot. Mix tracking side and front shots, low angles on
+  monsters, high wides for crowds and scale, tilt-ups from feet to face for reveals, close inserts of props
+  (calendar, card, crank, chains) and camera shake on impacts.
+- **Captions:** 1–2 words per pop, synced to the voice. White fill, thick black outline and shadow,
   bold sans (Source Sans 3 Black / SourceSansPro Heavy), about 84 px, at about 68% down the frame,
-  no punctuation.
-- **Characters:** classic R6 blocky rigs, classic 2D faces that swap with the emotion (smile, happy,
-  laugh, sad with tear, shock, neutral), and 2D classic shirt/pants templates (585×559). Hair and
-  hats are rounded mesh-style.
-- **World:** sunny, saturated suburb. Brick or siding gable houses with shingle roofs, picket fences,
-  zebra crossings, trees, cumulus sky, warm grade with light bloom. Baseplate also uses sunset turning to night.
+  no punctuation or emoji. **Key words in yellow** (names, numbers, the rule, punch words); cyan for cold, red for
+  danger. A slight scale pop as each word enters.
+- **Characters:** **R6 only**, with classic 2010–2018 catalog hair, hats and helmets, and classic shirts and pants
+  (stripes, flannel, suits, pajamas, onesies like a dino suit). Classic 2D faces swap with every emotion: smile, :3,
+  happy, laugh, sleeping, drool, sad with tear decal, open-mouth scream, shock, smug or angry.
+- **World:** Studio materials (SmoothPlastic, WoodPlanks, Brick, Concrete, Cobblestone, Slate, Fabric, Glass, Ice, Snow,
+  Sand). Future lighting, Atmosphere and fog, default skybox by day, navy starry sky at night, warm PointLights indoors,
+  spotlights under streetlamps, Neon and bloom for glowing things. Sunny suburb by day (brick or siding gable houses,
+  fences, crossings, trees). Many scenes are interiors: bedrooms, attics, classrooms, town square, shops, a factory.
+- **Show the rules with props and signs** (SurfaceGui text): a curfew sign, "NOTICE: … BANNED", a calendar with the
+  date circled, a rule stone with tallies, missing posters, a name card.
+- **VFX:** ParticleEmitters (music notes, steam, sparkles, frost), Beams (glowing strings), Highlight outlines,
+  scaling characters up or down, ice on freeze. Monsters are custom tall rigs; everything else stays stock Roblox.
 - **Counter UI (Gneef):** a number badge per character, white normally, red when low or zero,
   green on the twist, with a pop SFX on every change.
-- **Audio:** fast narrator, light music that turns tense, SFX on every counter change, cut and gag.
+- **Audio:** music by act: whimsical or ambient lore → tense pulse or ticking at the inciting event →
+  strings or percussion in the climax → a sting at the twist → a light resolution (Gneef) or a hollow drone or horror sting (Baseplate).
+  SFX on every key noun or verb (clock chime, snip, chain clink, ice crackle, CRUNCH, gasp, creak, counter pop).
+  Character lines are voiced and pitch-shifted: deeper for adults and monsters, higher for kids.
+- **Titles:** Gneef: "In This World, …" / "Everyone …" / "Never …" plus an emoji, lately also short ones
+  ("Sun Vs. Moon 🌗"). Baseplate: one to three words plus an emoji ("Keep Walking 🚶").
+
+## Story and pacing playbook (from 8 top shorts)
+
+Full shorts: **520–690 words, 2:30–2:55**. With Adam at 1.4× (about 3.4–3.5 words/s as heard), aim for **about 550–650
+words**. A trial is a compressed version that keeps the same beats.
+
+| Time | Beat | How they write it |
+|---|---|---|
+| 0:00–0:05 | **Hook** | Sentence 1 states the rule: "In this world/town, …". Sentence 2 gives the consequence: "And if you …, …". First frame shows the rule or the monster. |
+| 0:05–0:22 | **World** | "You see, …" plus 4–6 one-line vignettes of daily life bent around the rule, each with one specific funny or creepy detail. State the rules plainly, numbered if there are several. |
+| 0:22–0:35 | **Hero** | First person: "My name is ___, and I'm …" with one quirk, skill or weakness. A best friend, and a parent or grandparent with a line that pays off later. |
+| 0:35–0:55 | **Inciting** | "Then one day / Until one day / Then last Tuesday": a friend is taken, a number drops, a card arrives. |
+| 0:55–1:35 | **Journey / reveal** | Escalate with specific numbers and times. Reveal the monster or antagonist in 3–4 sentences of concrete visual detail. |
+| 1:35–2:15 | **Climax** | Short quoted dialogue. The low point, then the hero uses a rule from the first 20 s (or the rule turns on them). Countdown cuts. |
+| 2:15–2:55 | **Twist + ending** | Pay off the setup line, then end on a short callback line, recontextualised. Gneef: cozy or comic ("Honestly, it's kind of cute"). Baseplate: chilling ("Hi Mom, I'm coming home. Open the gate."). |
+
+Rules of thumb:
+- **Every twist is planted in the first 20 s.** Write the ending first, then plant its rule and setup line early.
+- Repeat one motif 3× or more (a catchphrase, a sound like CRUNCH, a counter, a running joke).
+- Use specific names, numbers, times and places ("9:00", "912 people", "the night before our math test").
+- One cut per idea: each vignette, each listed example and each countdown number gets its own shot.
+
+## Pipeline gaps still to close (to match them fully)
+
+- Captions: per-word colour (yellow, cyan, red) and a scale pop on entry. Engine and Director currently draw plain white.
+- SurfaceGui signs and props for showing rules; ParticleEmitters, Beams and Highlights.
+- More faces (sleeping, drool, scream, :3, angry) and anims (run, sit, sleep, fall, crawl, carry, hug, T-pose).
+- Night lighting preset; interior maps (bedroom, classroom, town square, shop).
+- Pitch-shifted character voices (ElevenLabs dialogue, or extra takes pitched in the mix).
 
 ## Making it look more Roblox (highest impact first)
 
