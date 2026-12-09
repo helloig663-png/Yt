@@ -88,7 +88,7 @@ Fold anything general into the skills, then commit.
 8. **The main character is always Ren**, the classic Roblox noob: yellow head and arms, blue torso, green legs,
    bald, classic smile face (changes with emotion), no shirt or pants. Copy his spec exactly from `shared/characters.json`
    (`ren`). Picture: `shared/ren.jpg`. Story-specific details (writing on his wrist, a prop) are added on top
-   without changing his look. Write every script with Ren as the narrator and hero ("My name is Ren…").
+   without changing his look. Ren is the narrator and hero (first person, "I"). **Never write a "My name is…" / "Hi, my name is…" intro.** Introduce him through what he does or his quirk instead.
    Choose the other characters yourself, following the learned style, unless the user asks for specific ones.
 9. **Only some** videos end on a mystery that makes the audience want a part 2. Most end fully resolved.
 10. Learn from every session (`LESSONS.md`) and improve.

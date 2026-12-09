@@ -28,3 +28,4 @@ Read before every "start vid". Add to it at the end of every session.
 - Text on arms is low resolution (64 px wide template), so it reads but is soft. Fine for close-ups. Use a sign or note for long text.
 - `tools/finish_short.sh` does mix + 1-frame thumbnail + format check in one step. The voice's word timings can come from
   silencedetect pauses on the user's MP3 (split the words in each phrase by length), which avoids extra ElevenLabs spend.
+- The user doesn't want "Hi, my name is…" / "My name is…" lines. Introduce the hero by what he does, not by name.

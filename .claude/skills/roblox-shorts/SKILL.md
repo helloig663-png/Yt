@@ -73,7 +73,7 @@ Full shorts: **520–690 words, 2:30–2:55**. Default target: **2:36 (156 s)**,
 |---|---|---|
 | 0:00–0:05 | **Hook** | Sentence 1 states the rule: "In this world/town, …". Sentence 2 gives the consequence: "And if you …, …". First frame shows the rule or the monster. |
 | 0:05–0:22 | **World** | "You see, …" plus 4–6 one-line vignettes of daily life bent around the rule, each with one specific funny or creepy detail. State the rules plainly, numbered if there are several. |
-| 0:22–0:35 | **Hero** | First person: "My name is ___, and I'm …" with one quirk, skill or weakness. A best friend, and a parent or grandparent with a line that pays off later. |
+| 0:22–0:35 | **Hero** | First person ("I"), shown through one quirk, skill or weakness, e.g. "And me? I've never won a game in my life." **No "My name is…" intro** (user rule). A best friend, and a parent or grandparent with a line that pays off later. |
 | 0:35–0:55 | **Inciting** | "Then one day / Until one day / Then last Tuesday": a friend is taken, a number drops, a card arrives. |
 | 0:55–1:35 | **Journey / reveal** | Escalate with specific numbers and times. Reveal the monster or antagonist in 3–4 sentences of concrete visual detail. |
 | 1:35–2:15 | **Climax** | Short quoted dialogue. The low point, then the hero uses a rule from the first 20 s (or the rule turns on them). Countdown cuts. |
