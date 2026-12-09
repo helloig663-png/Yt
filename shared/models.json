@@ -1,0 +1,1842 @@
+{
+"dragon": [
+{
+"shape": "Ball",
+"size": [
+3.2,
+2.8,
+5.0
+],
+"pos": [
+0,
+3.0,
+0
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+2.4,
+2.0,
+3.8
+],
+"pos": [
+0,
+2.6,
+-0.2
+],
+"mat": "SmoothPlastic",
+"c": "belly"
+},
+{
+"shape": "Ball",
+"size": [
+1.4,
+2.4,
+1.4
+],
+"pos": [
+0,
+4.6,
+-2.2
+],
+"mat": "SmoothPlastic",
+"c": "main",
+"rot": [
+25,
+0,
+0
+]
+},
+{
+"shape": "Ball",
+"size": [
+2.0,
+1.7,
+2.2
+],
+"pos": [
+0,
+5.9,
+-3.0
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+1.3,
+1.0,
+1.5
+],
+"pos": [
+0,
+5.6,
+-4.1
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+0.55,
+0.62,
+0.3
+],
+"pos": [
+-0.55,
+6.25,
+-3.95
+],
+"mat": "SmoothPlastic",
+"color": [
+255,
+255,
+255
+]
+},
+{
+"shape": "Ball",
+"size": [
+0.3,
+0.42,
+0.2
+],
+"pos": [
+-0.55,
+6.25,
+-4.08
+],
+"mat": "SmoothPlastic",
+"color": [
+20,
+20,
+24
+]
+},
+{
+"shape": "Ball",
+"size": [
+0.12,
+0.12,
+0.08
+],
+"pos": [
+-0.5,
+6.38,
+-4.17
+],
+"mat": "SmoothPlastic",
+"color": [
+255,
+255,
+255
+]
+},
+{
+"shape": "Ball",
+"size": [
+0.18,
+0.12,
+0.1
+],
+"pos": [
+-0.3,
+5.7,
+-4.82
+],
+"mat": "SmoothPlastic",
+"color": [
+40,
+20,
+20
+]
+},
+{
+"shape": "Wedge",
+"size": [
+0.35,
+0.9,
+0.6
+],
+"pos": [
+-0.6,
+6.85,
+-2.6
+],
+"mat": "SmoothPlastic",
+"c": "accent",
+"rot": [
+-25,
+0,
+0
+]
+},
+{
+"shape": "Cylinder",
+"size": [
+1.4,
+0.7,
+0.7
+],
+"pos": [
+-0.9,
+1.0,
+-1.5
+],
+"mat": "SmoothPlastic",
+"c": "main",
+"rot": [
+0,
+0,
+90
+]
+},
+{
+"shape": "Cylinder",
+"size": [
+1.6,
+0.9,
+0.9
+],
+"pos": [
+-1.0,
+1.1,
+1.3
+],
+"mat": "SmoothPlastic",
+"c": "main",
+"rot": [
+0,
+0,
+90
+]
+},
+{
+"shape": "Block",
+"size": [
+3.6,
+0.18,
+2.6
+],
+"pos": [
+-2.6,
+4.3,
+0.2
+],
+"mat": "SmoothPlastic",
+"c": "accent",
+"rot": [
+0,
+0,
+-18
+],
+"tag": "wingL",
+"pivot": [
+-0.9,
+3.9,
+0.2
+]
+},
+{
+"shape": "Block",
+"size": [
+3.8,
+0.35,
+0.35
+],
+"pos": [
+-2.6,
+4.45,
+-1.05
+],
+"mat": "SmoothPlastic",
+"c": "main",
+"rot": [
+0,
+0,
+-18
+],
+"tag": "wingL",
+"pivot": [
+-0.9,
+3.9,
+0.2
+]
+},
+{
+"shape": "Ball",
+"size": [
+0.55,
+0.62,
+0.3
+],
+"pos": [
+0.55,
+6.25,
+-3.95
+],
+"mat": "SmoothPlastic",
+"color": [
+255,
+255,
+255
+]
+},
+{
+"shape": "Ball",
+"size": [
+0.3,
+0.42,
+0.2
+],
+"pos": [
+0.55,
+6.25,
+-4.08
+],
+"mat": "SmoothPlastic",
+"color": [
+20,
+20,
+24
+]
+},
+{
+"shape": "Ball",
+"size": [
+0.12,
+0.12,
+0.08
+],
+"pos": [
+0.5,
+6.38,
+-4.17
+],
+"mat": "SmoothPlastic",
+"color": [
+255,
+255,
+255
+]
+},
+{
+"shape": "Ball",
+"size": [
+0.18,
+0.12,
+0.1
+],
+"pos": [
+0.3,
+5.7,
+-4.82
+],
+"mat": "SmoothPlastic",
+"color": [
+40,
+20,
+20
+]
+},
+{
+"shape": "Wedge",
+"size": [
+0.35,
+0.9,
+0.6
+],
+"pos": [
+0.6,
+6.85,
+-2.6
+],
+"mat": "SmoothPlastic",
+"c": "accent",
+"rot": [
+-25,
+0,
+0
+]
+},
+{
+"shape": "Cylinder",
+"size": [
+1.4,
+0.7,
+0.7
+],
+"pos": [
+0.9,
+1.0,
+-1.5
+],
+"mat": "SmoothPlastic",
+"c": "main",
+"rot": [
+0,
+0,
+90
+]
+},
+{
+"shape": "Cylinder",
+"size": [
+1.6,
+0.9,
+0.9
+],
+"pos": [
+1.0,
+1.1,
+1.3
+],
+"mat": "SmoothPlastic",
+"c": "main",
+"rot": [
+0,
+0,
+90
+]
+},
+{
+"shape": "Block",
+"size": [
+3.6,
+0.18,
+2.6
+],
+"pos": [
+2.6,
+4.3,
+0.2
+],
+"mat": "SmoothPlastic",
+"c": "accent",
+"rot": [
+0,
+0,
+18
+],
+"tag": "wingR",
+"pivot": [
+0.9,
+3.9,
+0.2
+]
+},
+{
+"shape": "Block",
+"size": [
+3.8,
+0.35,
+0.35
+],
+"pos": [
+2.6,
+4.45,
+-1.05
+],
+"mat": "SmoothPlastic",
+"c": "main",
+"rot": [
+0,
+0,
+18
+],
+"tag": "wingR",
+"pivot": [
+0.9,
+3.9,
+0.2
+]
+},
+{
+"shape": "Ball",
+"size": [
+1.4,
+1.4,
+1.8199999999999998
+],
+"pos": [
+0,
+2.9,
+2.8
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+1.1,
+1.1,
+1.4300000000000002
+],
+"pos": [
+0,
+2.6,
+3.9
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+0.85,
+0.85,
+1.105
+],
+"pos": [
+0,
+2.4,
+4.9
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+0.6,
+0.6,
+0.78
+],
+"pos": [
+0,
+2.3,
+5.8
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Wedge",
+"size": [
+0.2,
+0.8,
+0.9
+],
+"pos": [
+0,
+2.7,
+6.4
+],
+"mat": "SmoothPlastic",
+"c": "accent",
+"rot": [
+90,
+0,
+0
+]
+},
+{
+"shape": "Wedge",
+"size": [
+0.2,
+0.55,
+0.7
+],
+"pos": [
+0,
+4.220000000000001,
+-1.2
+],
+"mat": "SmoothPlastic",
+"c": "accent"
+},
+{
+"shape": "Wedge",
+"size": [
+0.2,
+0.55,
+0.7
+],
+"pos": [
+0,
+4.4,
+0.0
+],
+"mat": "SmoothPlastic",
+"c": "accent"
+},
+{
+"shape": "Wedge",
+"size": [
+0.2,
+0.55,
+0.7
+],
+"pos": [
+0,
+4.220000000000001,
+1.2
+],
+"mat": "SmoothPlastic",
+"c": "accent"
+},
+{
+"shape": "Wedge",
+"size": [
+0.2,
+0.55,
+0.7
+],
+"pos": [
+0,
+4.055000000000001,
+2.3
+],
+"mat": "SmoothPlastic",
+"c": "accent"
+}
+],
+"egg": [
+{
+"shape": "Ball",
+"size": [
+1.0,
+1.3,
+1.0
+],
+"pos": [
+0,
+0.65,
+0
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+0.28,
+0.28,
+0.168
+],
+"pos": [
+0.3,
+0.9,
+-0.38
+],
+"mat": "SmoothPlastic",
+"c": "accent"
+},
+{
+"shape": "Ball",
+"size": [
+0.22,
+0.22,
+0.132
+],
+"pos": [
+-0.28,
+0.55,
+-0.42
+],
+"mat": "SmoothPlastic",
+"c": "accent"
+},
+{
+"shape": "Ball",
+"size": [
+0.2,
+0.2,
+0.12
+],
+"pos": [
+0.05,
+0.3,
+-0.46
+],
+"mat": "SmoothPlastic",
+"c": "accent"
+},
+{
+"shape": "Ball",
+"size": [
+0.18,
+0.18,
+0.108
+],
+"pos": [
+-0.36,
+1.0,
+-0.1
+],
+"mat": "SmoothPlastic",
+"c": "accent"
+},
+{
+"shape": "Ball",
+"size": [
+0.2,
+0.2,
+0.12
+],
+"pos": [
+0.42,
+0.45,
+0.05
+],
+"mat": "SmoothPlastic",
+"c": "accent"
+}
+],
+"egg_stone": [
+{
+"shape": "Ball",
+"size": [
+1.0,
+1.3,
+1.0
+],
+"pos": [
+0,
+0.65,
+0
+],
+"mat": "Slate",
+"color": [
+128,
+128,
+132
+]
+},
+{
+"shape": "Cylinder",
+"size": [
+0.6,
+1.6,
+1.6
+],
+"pos": [
+0,
+-0.3,
+0
+],
+"mat": "Concrete",
+"color": [
+150,
+146,
+140
+],
+"rot": [
+0,
+0,
+90
+]
+}
+],
+"egg_shell": [
+{
+"shape": "Ball",
+"size": [
+1.0,
+0.5,
+1.0
+],
+"pos": [
+0,
+0.25,
+0
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Wedge",
+"size": [
+0.3,
+0.35,
+0.3
+],
+"pos": [
+-0.25,
+0.6,
+0
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Wedge",
+"size": [
+0.3,
+0.3,
+0.3
+],
+"pos": [
+0.22,
+0.58,
+0.1
+],
+"mat": "SmoothPlastic",
+"c": "main",
+"rot": [
+0,
+90,
+0
+]
+}
+],
+"backpack": [
+{
+"shape": "Block",
+"size": [
+1.6,
+1.8,
+0.8
+],
+"pos": [
+0,
+0,
+0
+],
+"mat": "Fabric",
+"color": [
+120,
+74,
+40
+]
+},
+{
+"shape": "Block",
+"size": [
+1.2,
+0.8,
+0.3
+],
+"pos": [
+0,
+-0.35,
+0.52
+],
+"mat": "Fabric",
+"color": [
+98,
+58,
+30
+]
+},
+{
+"shape": "Block",
+"size": [
+1.62,
+0.25,
+0.82
+],
+"pos": [
+0,
+0.62,
+0
+],
+"mat": "Fabric",
+"color": [
+80,
+48,
+26
+]
+}
+],
+"flashlight": [
+{
+"shape": "Cylinder",
+"size": [
+1.0,
+0.32,
+0.32
+],
+"pos": [
+0,
+0,
+-0.3
+],
+"mat": "Metal",
+"color": [
+40,
+40,
+44
+],
+"rot": [
+0,
+90,
+0
+]
+},
+{
+"shape": "Cylinder",
+"size": [
+0.25,
+0.46,
+0.46
+],
+"pos": [
+0,
+0,
+-0.85
+],
+"mat": "Metal",
+"color": [
+60,
+60,
+64
+],
+"rot": [
+0,
+90,
+0
+]
+},
+{
+"shape": "Cylinder",
+"size": [
+0.05,
+0.38,
+0.38
+],
+"pos": [
+0,
+0,
+-0.98
+],
+"mat": "Neon",
+"color": [
+255,
+246,
+200
+],
+"rot": [
+0,
+90,
+0
+],
+"tag": "light"
+}
+],
+"owl": [
+{
+"shape": "Ball",
+"size": [
+0.7,
+0.85,
+0.7
+],
+"pos": [
+0,
+0.42,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+140,
+100,
+60
+]
+},
+{
+"shape": "Ball",
+"size": [
+0.55,
+0.5,
+0.2
+],
+"pos": [
+0,
+0.6,
+-0.28
+],
+"mat": "SmoothPlastic",
+"color": [
+236,
+224,
+200
+]
+},
+{
+"shape": "Ball",
+"size": [
+0.18,
+0.18,
+0.1
+],
+"pos": [
+-0.13,
+0.64,
+-0.37
+],
+"mat": "SmoothPlastic",
+"color": [
+20,
+20,
+20
+]
+},
+{
+"shape": "Ball",
+"size": [
+0.18,
+0.18,
+0.1
+],
+"pos": [
+0.13,
+0.64,
+-0.37
+],
+"mat": "SmoothPlastic",
+"color": [
+20,
+20,
+20
+]
+},
+{
+"shape": "Wedge",
+"size": [
+0.12,
+0.14,
+0.14
+],
+"pos": [
+0,
+0.5,
+-0.4
+],
+"mat": "SmoothPlastic",
+"color": [
+230,
+170,
+40
+],
+"rot": [
+180,
+0,
+0
+]
+},
+{
+"shape": "Wedge",
+"size": [
+0.16,
+0.25,
+0.16
+],
+"pos": [
+-0.2,
+0.9,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+140,
+100,
+60
+]
+},
+{
+"shape": "Wedge",
+"size": [
+0.16,
+0.25,
+0.16
+],
+"pos": [
+0.2,
+0.9,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+140,
+100,
+60
+]
+}
+],
+"shoes": [
+{
+"shape": "Block",
+"size": [
+0.55,
+0.3,
+0.9
+],
+"pos": [
+-0.35,
+0.15,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+250,
+140,
+180
+]
+},
+{
+"shape": "Block",
+"size": [
+0.55,
+0.3,
+0.9
+],
+"pos": [
+0.4,
+0.15,
+0.15
+],
+"mat": "SmoothPlastic",
+"color": [
+250,
+140,
+180
+],
+"rot": [
+0,
+14,
+0
+]
+}
+],
+"footprints": [
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+0.3,
+0.02,
+0.0
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+-0.3,
+0.02,
+-1.6
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+0.3,
+0.02,
+-3.2
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+-0.3,
+0.02,
+-4.800000000000001
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+0.3,
+0.02,
+-6.4
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+-0.3,
+0.02,
+-8.0
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+0.3,
+0.02,
+-9.600000000000001
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+-0.3,
+0.02,
+-11.200000000000001
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+0.3,
+0.02,
+-12.8
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+-0.3,
+0.02,
+-14.4
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+0.3,
+0.02,
+-16.0
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+-0.3,
+0.02,
+-17.6
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+0.3,
+0.02,
+-19.200000000000003
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+0.04,
+0.6
+],
+"pos": [
+-0.3,
+0.02,
+-20.8
+],
+"mat": "SmoothPlastic",
+"color": [
+60,
+46,
+34
+],
+"noShadow": true
+}
+],
+"dog": [
+{
+"shape": "Block",
+"size": [
+1.4,
+1.1,
+2.6
+],
+"pos": [
+0,
+1.3,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+150,
+96,
+52
+]
+},
+{
+"shape": "Block",
+"size": [
+1.2,
+1.1,
+1.1
+],
+"pos": [
+0,
+2.2,
+-1.6
+],
+"mat": "SmoothPlastic",
+"color": [
+150,
+96,
+52
+]
+},
+{
+"shape": "Block",
+"size": [
+0.7,
+0.5,
+0.6
+],
+"pos": [
+0,
+2.0,
+-2.3
+],
+"mat": "SmoothPlastic",
+"color": [
+200,
+160,
+120
+]
+},
+{
+"shape": "Block",
+"size": [
+0.3,
+0.25,
+0.2
+],
+"pos": [
+0,
+2.15,
+-2.62
+],
+"mat": "SmoothPlastic",
+"color": [
+20,
+20,
+20
+]
+},
+{
+"shape": "Block",
+"size": [
+0.3,
+0.6,
+0.15
+],
+"pos": [
+-0.5,
+2.6,
+-1.4
+],
+"mat": "SmoothPlastic",
+"color": [
+110,
+68,
+36
+],
+"rot": [
+0,
+0,
+20
+]
+},
+{
+"shape": "Block",
+"size": [
+0.3,
+0.6,
+0.15
+],
+"pos": [
+0.5,
+2.6,
+-1.4
+],
+"mat": "SmoothPlastic",
+"color": [
+110,
+68,
+36
+],
+"rot": [
+0,
+0,
+-20
+]
+},
+{
+"shape": "Block",
+"size": [
+0.25,
+0.25,
+0.9
+],
+"pos": [
+0,
+1.7,
+1.6
+],
+"mat": "SmoothPlastic",
+"color": [
+150,
+96,
+52
+],
+"rot": [
+-35,
+0,
+0
+]
+},
+{
+"shape": "Block",
+"size": [
+0.2,
+0.22,
+0.05
+],
+"pos": [
+-0.3,
+2.4,
+-2.16
+],
+"mat": "SmoothPlastic",
+"color": [
+20,
+20,
+20
+]
+},
+{
+"shape": "Block",
+"size": [
+0.2,
+0.22,
+0.05
+],
+"pos": [
+0.3,
+2.4,
+-2.16
+],
+"mat": "SmoothPlastic",
+"color": [
+20,
+20,
+20
+]
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+1.0,
+0.35
+],
+"pos": [
+-0.45,
+0.5,
+-0.9
+],
+"mat": "SmoothPlastic",
+"color": [
+150,
+96,
+52
+]
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+1.0,
+0.35
+],
+"pos": [
+-0.45,
+0.5,
+0.9
+],
+"mat": "SmoothPlastic",
+"color": [
+150,
+96,
+52
+]
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+1.0,
+0.35
+],
+"pos": [
+0.45,
+0.5,
+-0.9
+],
+"mat": "SmoothPlastic",
+"color": [
+150,
+96,
+52
+]
+},
+{
+"shape": "Block",
+"size": [
+0.35,
+1.0,
+0.35
+],
+"pos": [
+0.45,
+0.5,
+0.9
+],
+"mat": "SmoothPlastic",
+"color": [
+150,
+96,
+52
+]
+}
+],
+"dog_sleep": [
+{
+"shape": "Block",
+"size": [
+1.4,
+1.1,
+2.6
+],
+"pos": [
+0,
+0.8500000000000001,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+150,
+96,
+52
+]
+},
+{
+"shape": "Block",
+"size": [
+1.2,
+1.1,
+1.1
+],
+"pos": [
+0,
+1.15,
+-1.6
+],
+"mat": "SmoothPlastic",
+"color": [
+150,
+96,
+52
+]
+},
+{
+"shape": "Block",
+"size": [
+0.7,
+0.5,
+0.6
+],
+"pos": [
+0,
+0.9500000000000001,
+-2.3
+],
+"mat": "SmoothPlastic",
+"color": [
+200,
+160,
+120
+]
+},
+{
+"shape": "Block",
+"size": [
+0.3,
+0.25,
+0.2
+],
+"pos": [
+0,
+1.1,
+-2.62
+],
+"mat": "SmoothPlastic",
+"color": [
+20,
+20,
+20
+]
+},
+{
+"shape": "Block",
+"size": [
+0.3,
+0.6,
+0.15
+],
+"pos": [
+-0.5,
+1.55,
+-1.4
+],
+"mat": "SmoothPlastic",
+"color": [
+110,
+68,
+36
+],
+"rot": [
+0,
+0,
+20
+]
+},
+{
+"shape": "Block",
+"size": [
+0.3,
+0.6,
+0.15
+],
+"pos": [
+0.5,
+1.55,
+-1.4
+],
+"mat": "SmoothPlastic",
+"color": [
+110,
+68,
+36
+],
+"rot": [
+0,
+0,
+-20
+]
+},
+{
+"shape": "Block",
+"size": [
+0.25,
+0.25,
+0.9
+],
+"pos": [
+0,
+1.25,
+1.6
+],
+"mat": "SmoothPlastic",
+"color": [
+150,
+96,
+52
+],
+"rot": [
+0,
+0,
+0
+]
+},
+{
+"shape": "Block",
+"size": [
+0.22,
+0.06,
+0.05
+],
+"pos": [
+-0.3,
+1.3,
+-2.16
+],
+"mat": "SmoothPlastic",
+"color": [
+20,
+20,
+20
+]
+},
+{
+"shape": "Block",
+"size": [
+0.22,
+0.06,
+0.05
+],
+"pos": [
+0.3,
+1.3,
+-2.16
+],
+"mat": "SmoothPlastic",
+"color": [
+20,
+20,
+20
+]
+}
+]
+}

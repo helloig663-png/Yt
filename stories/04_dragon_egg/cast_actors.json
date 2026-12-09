@@ -67,25 +67,56 @@
    36
   ],
   "shirt": {
-   "style": "dress",
+   "style": "tee",
    "color": [
-    240,
-    130,
-    170
-   ]
+    255,
+    255,
+    255
+   ],
+   "color2": [
+    250,
+    150,
+    190
+   ],
+   "pattern": "stripes",
+   "pinafore": {
+    "color": [
+     110,
+     150,
+     215
+    ],
+    "pattern": "denim"
+   },
+   "patch": {
+    "kind": "heart",
+    "color": [
+     245,
+     90,
+     140
+    ],
+    "x": 0.5,
+    "y": 0.62
+   }
   },
   "pants": {
    "style": "skirt",
    "color": [
-    240,
-    130,
-    170
-   ]
+    110,
+    150,
+    215
+   ],
+   "pattern": "denim",
+   "socks": [
+    250,
+    190,
+    210
+   ],
+   "socksHigh": true
   },
   "shoes": [
-   250,
-   250,
-   250
+   240,
+   90,
+   140
   ],
   "num": null,
   "start": [
@@ -115,25 +146,50 @@
    30
   ],
   "shirt": {
-   "style": "long",
+   "style": "tee",
    "color": [
-    120,
-    80,
-    170
-   ]
+    250,
+    248,
+    240
+   ],
+   "cardigan": {
+    "color": [
+     226,
+     172,
+     64
+    ],
+    "buttons": [
+     250,
+     240,
+     220
+    ]
+   },
+   "necklace": [
+    235,
+    200,
+    90
+   ],
+   "belt": {
+    "color": [
+     96,
+     58,
+     32
+    ]
+   }
   },
   "pants": {
    "style": "jeans",
    "color": [
-    40,
-    48,
-    80
-   ]
+    46,
+    62,
+    110
+   ],
+   "cuffs": true
   },
   "shoes": [
+   150,
    40,
-   40,
-   44
+   50
   ],
   "num": null,
   "start": [
@@ -179,7 +235,24 @@
     240,
     220
    ],
-   "pattern": "floral"
+   "pattern": "floral",
+   "cardigan": {
+    "color": [
+     236,
+     170,
+     190
+    ],
+    "buttons": [
+     255,
+     255,
+     255
+    ]
+   },
+   "necklace": [
+    250,
+    250,
+    245
+   ]
   },
   "pants": {
    "style": "longskirt",
@@ -201,9 +274,9 @@
    "pattern": "floral"
   },
   "shoes": [
-   200,
-   170,
-   140
+   110,
+   80,
+   70
   ],
   "num": null,
   "start": [
@@ -233,37 +306,80 @@
    24
   ],
   "shirt": {
-   "style": "dress",
+   "style": "tee",
    "color": [
-    214,
-    50,
-    50
+    30,
+    30,
+    36
    ],
-   "color2": [
-    255,
-    255,
-    255
-   ],
-   "pattern": "gingham"
+   "jacket": {
+    "color": [
+     196,
+     36,
+     48
+    ],
+    "sleeves": [
+     245,
+     245,
+     240
+    ],
+    "cuff": [
+     196,
+     36,
+     48
+    ],
+    "trim": [
+     245,
+     245,
+     240
+    ],
+    "letter": "M",
+    "letterColor": [
+     245,
+     200,
+     50
+    ],
+    "letterEdge": [
+     255,
+     255,
+     255
+    ]
+   }
   },
   "pants": {
    "style": "skirt",
    "color": [
-    214,
-    50,
-    50
+    30,
+    30,
+    36
    ],
    "color2": [
-    255,
-    255,
-    255
+    196,
+    36,
+    48
    ],
-   "pattern": "gingham"
+   "color3": [
+    240,
+    240,
+    240
+   ],
+   "pattern": "plaid",
+   "socks": [
+    250,
+    250,
+    250
+   ],
+   "socksHigh": true,
+   "socksStripe": [
+    196,
+    36,
+    48
+   ]
   },
   "shoes": [
-   196,
-   40,
-   40
+   245,
+   245,
+   245
   ],
   "num": null,
   "start": [
@@ -293,6 +409,31 @@
     150,
     190,
     230
+   ],
+   "collar": [
+    30,
+    50,
+    110
+   ],
+   "patch": {
+    "kind": "envelope",
+    "color": [
+     250,
+     250,
+     250
+    ],
+    "ink": [
+     200,
+     40,
+     40
+    ],
+    "x": 0.28,
+    "y": 0.3
+   },
+   "strap": [
+    120,
+    80,
+    44
    ]
   },
   "pants": {
@@ -301,7 +442,18 @@
     30,
     40,
     80
-   ]
+   ],
+   "stripe": [
+    200,
+    40,
+    40
+   ],
+   "socks": [
+    30,
+    40,
+    80
+   ],
+   "socksHigh": true
   },
   "shoes": [
    30,
@@ -336,23 +488,40 @@
    196
   ],
   "shirt": {
-   "style": "sweater",
+   "style": "long",
    "color": [
-    120,
-    84,
-    56
+    190,
+    214,
+    235
    ],
-   "color2": [
-    160,
-    120,
-    84
+   "vest": {
+    "color": [
+     110,
+     80,
+     52
+    ],
+    "color2": [
+     180,
+     140,
+     90
+    ],
+    "color3": [
+     80,
+     56,
+     36
+    ],
+    "pattern": "argyle"
+   },
+   "collar": [
+    245,
+    245,
+    250
    ],
-   "color3": [
-    90,
-    60,
+   "bowtie": [
+    170,
+    40,
     40
-   ],
-   "pattern": "knit"
+   ]
   },
   "pants": {
    "style": "pants",
@@ -360,7 +529,8 @@
     110,
     110,
     116
-   ]
+   ],
+   "cuffs": true
   },
   "shoes": [
    60,

@@ -40,3 +40,7 @@ Read before every "start vid". Add to it at the end of every session.
 - **Plain, generic smiles were rejected.** Every character gets their own face style (`preview/faces.js` FACE_STYLES: sparkle, lady,
   granny, smug, confident, elder, plus classic for Ren). Add new styles when needed. Send the face chart
   (`preview/faces.html` rendered with all 10 emotions) with the character sheet.
+- **Plain tee + pants outfits were too generic.** Give every non-MC a distinct, catalog-style outfit with layers and details
+  (clothing.js: jacket with sleeves/letter, cardigan with buttons, vest, pinafore, collar, bowtie, necklace, strap, patch
+  heart/star/envelope, belt; patterns stripes/polka/plaid/argyle/floral/gingham/knit/denim; pants stripe, socks, cuffs).
+  Check front **and** back views.

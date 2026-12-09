@@ -55,6 +55,23 @@ function fillFabricInner(g, r, spec, seed) {
     while (yy < y + h) { const bh = 10 + ((k * 7) % 9); g.fillStyle = css(bands[k % bands.length]); g.fillRect(x, yy, w, bh); yy += bh; k++; }
     g.strokeStyle = 'rgba(0,0,0,0.13)'; g.lineWidth = 1.2;
     for (let j = 0; j < h; j += 4) for (let i = 0; i < w; i += 6) { g.beginPath(); g.moveTo(x + i, y + j); g.lineTo(x + i + 3, y + j + 3); g.lineTo(x + i + 6, y + j); g.stroke(); }
+  } else if (p === 'knitfine') {
+    g.strokeStyle = 'rgba(0,0,0,0.12)'; g.lineWidth = 1.2;
+    for (let j = 0; j < h; j += 4) for (let i = 0; i < w; i += 6) { g.beginPath(); g.moveTo(x + i, y + j); g.lineTo(x + i + 3, y + j + 3); g.lineTo(x + i + 6, y + j); g.stroke(); }
+  } else if (p === 'polka') {
+    g.fillStyle = css(c2, 0.95);
+    for (let j = 0, row = 0; j < h + 12; j += 12, row++) for (let i = (row % 2) * 6; i < w + 12; i += 12) { g.beginPath(); g.arc(x + i, y + j, 3.2, 0, 7); g.fill(); }
+  } else if (p === 'plaid') {
+    for (let i = 0; i < w; i += 16) { g.fillStyle = css(c2, 0.45); g.fillRect(x + i, y, 6, h); g.fillStyle = css(c3, 0.5); g.fillRect(x + i + 9, y, 2, h); }
+    for (let j = 0; j < h; j += 16) { g.fillStyle = css(c2, 0.45); g.fillRect(x, y + j, w, 6); g.fillStyle = css(c3, 0.5); g.fillRect(x, y + j + 9, w, 2); }
+  } else if (p === 'argyle') {
+    const dw = 16, dh = 22;
+    for (let j = -1; j * dh < h + dh; j++) for (let i = -1; i * dw < w + dw; i++) {
+      const ox = x + i * dw + (j % 2 ? dw / 2 : 0), oy = y + j * dh;
+      g.fillStyle = css((i + j) % 2 ? c2 : c3, 0.85); g.beginPath(); g.moveTo(ox, oy); g.lineTo(ox + dw / 2, oy + dh / 2); g.lineTo(ox, oy + dh); g.lineTo(ox - dw / 2, oy + dh / 2); g.closePath(); g.fill();
+    }
+    g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 1;
+    for (let i = -h; i < w + h; i += dw) { g.beginPath(); g.moveTo(x + i, y); g.lineTo(x + i + h * dw / dh / 1.4, y + h); g.stroke(); g.beginPath(); g.moveTo(x + i, y); g.lineTo(x + i - h * dw / dh / 1.4, y + h); g.stroke(); }
   } else if (p === 'denim') {
     g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 1;
     for (let i = -h; i < w; i += 3) { g.beginPath(); g.moveTo(x + i, y + h); g.lineTo(x + i + h, y); g.stroke(); }
@@ -151,8 +168,56 @@ export function drawShirt(canvas, spec, seed = 1) {
     seamLine(g, fx + 30, fy + 60, fx + 40, fy + 110, 'rgba(0,0,0,0.08)', 3);
     seamLine(g, fx + fw - 34, fy + 70, fx + fw - 42, fy + 115, 'rgba(0,0,0,0.08)', 3);
   }
+  drawDetails(g, spec, seed);
   drawWrist(g, spec);
   return canvas;
+}
+
+// Layered outfit details (all optional): jacket / cardigan / vest / pinafore over the shirt, collar, bowtie, necklace,
+// bag strap, chest patch, belt. Lets every character get a distinct, catalog-style outfit.
+function drawDetails(g, spec, seed) {
+  const T = REG.torso, [fx, fy, fw, fh] = T.F;
+  const over = spec.jacket || spec.cardigan;
+  if (spec.vest) {
+    const v = { color: spec.vest.color, color2: spec.vest.color2, color3: spec.vest.color3, pattern: spec.vest.pattern };
+    for (const f of ['R', 'B', 'L']) fillFabric(g, T[f], v, seed + 31);
+    withClip(g, T.F, () => { g.save(); g.beginPath(); g.rect(fx, fy, fw, fh); g.moveTo(fx + fw / 2 - 26, fy); g.lineTo(fx + fw / 2, fy + 46); g.lineTo(fx + fw / 2 + 26, fy); g.closePath(); g.clip('evenodd'); fillFabricInner(g, T.F, v, seed + 32); g.restore(); });
+    g.strokeStyle = css(shade(v.color, 0.6)); g.lineWidth = 4; g.strokeRect(fx + 2, fy + fh - 8, fw - 4, 6);
+  }
+  if (spec.pinafore) {
+    const v = spec.pinafore;
+    for (const f of ['R', 'B', 'L']) withClip(g, [T[f][0], T[f][1] + 60, T[f][2], T[f][3] - 60], () => fillFabric(g, T[f], v, seed + 41));
+    withClip(g, [fx + 28, fy + 28, fw - 56, fh - 28], () => fillFabric(g, T.F, v, seed + 42));
+    withClip(g, [fx, fy + 60, fw, fh - 60], () => fillFabric(g, T.F, v, seed + 43));
+    g.fillStyle = css(shade(v.color, 0.85)); for (const sx of [fx + 30, fx + fw - 44]) g.fillRect(sx, fy, 14, 30);
+    const [bx, by, bw] = T.B; for (const sx of [bx + 30, bx + bw - 44]) g.fillRect(sx, by, 14, 62);
+    g.fillStyle = '#e8c860'; for (const sx of [fx + 37, fx + fw - 37]) { g.beginPath(); g.arc(sx, fy + 34, 4, 0, 7); g.fill(); }
+  }
+  if (over) {
+    const j = over, jc = { color: j.color, color2: j.color2, color3: j.color3, pattern: j.pattern || (spec.cardigan ? 'knitfine' : 'none') };
+    const open = j.open !== false ? 30 : 0;
+    for (const f of ['R', 'B', 'L', 'U']) fillFabric(g, T[f], jc, seed + 51);
+    for (const side of [0, 1]) withClip(g, side ? [fx + fw / 2 + open / 2, fy, fw / 2 - open / 2, fh] : [fx, fy, fw / 2 - open / 2, fh], () => fillFabricInner(g, T.F, jc, seed + 52 + side));
+    for (const arm of ['right', 'left']) { const A = REG[arm]; const sl = j.sleeves ? { ...jc, color: j.sleeves, pattern: 'none' } : jc;
+      fillFabric(g, A.U, sl, seed + 55); for (const sd of SIDES) { const r = A[sd]; withClip(g, [r[0], r[1], r[2], r[3] * 0.86], () => fillFabricInner(g, r, sl, seed + 56)); g.fillStyle = css(shade(j.cuff || j.color, 0.8)); g.fillRect(r[0], r[1] + r[3] * 0.86 - 7, r[2], 7); } }
+    g.strokeStyle = css(shade(j.color, 0.6)); g.lineWidth = 3;
+    for (const ex of [fx + fw / 2 - open / 2, fx + fw / 2 + open / 2]) seamLine(g, ex, fy, ex, fy + fh, css(shade(j.color, 0.55)), 3);
+    if (j.trim) { g.fillStyle = css(j.trim); g.fillRect(fx, fy + fh - 9, fw / 2 - open / 2, 9); g.fillRect(fx + fw / 2 + open / 2, fy + fh - 9, fw / 2 - open / 2, 9); }
+    if (spec.cardigan) { g.fillStyle = css(j.buttons || [240, 230, 210]); for (let yy = fy + 22; yy < fy + fh - 10; yy += 24) { g.beginPath(); g.arc(fx + fw / 2 - open / 2 - 6, yy, 3.6, 0, 7); g.fill(); } }
+    if (j.letter) { g.font = `900 34px "Source Sans 3", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineWidth = 5; g.strokeStyle = css(j.letterEdge || [255, 255, 255]); g.strokeText(j.letter, fx + 30, fy + 40); g.fillStyle = css(j.letterColor || [240, 190, 40]); g.fillText(j.letter, fx + 30, fy + 40); }
+  }
+  if (spec.collar) { g.fillStyle = css(spec.collar); for (const sgn of [-1, 1]) { g.beginPath(); g.moveTo(fx + fw / 2, fy + 2); g.lineTo(fx + fw / 2 + sgn * 30, fy); g.lineTo(fx + fw / 2 + sgn * 22, fy + 22); g.closePath(); g.fill(); g.strokeStyle = 'rgba(0,0,0,0.25)'; g.lineWidth = 1.5; g.stroke(); } }
+  if (spec.bowtie) { g.fillStyle = css(spec.bowtie); const bx = fx + fw / 2, by = fy + 14; for (const sgn of [-1, 1]) { g.beginPath(); g.moveTo(bx, by); g.lineTo(bx + sgn * 16, by - 9); g.lineTo(bx + sgn * 16, by + 9); g.closePath(); g.fill(); } g.beginPath(); g.arc(bx, by, 5, 0, 7); g.fill(); }
+  if (spec.necklace) { g.fillStyle = css(spec.necklace); for (let k = 0; k <= 12; k++) { const a = Math.PI * (0.15 + 0.7 * k / 12); g.beginPath(); g.arc(fx + fw / 2 + Math.cos(a) * 30, fy + Math.sin(a) * 26, 3.2, 0, 7); g.fill(); } }
+  if (spec.strap) { g.strokeStyle = css(spec.strap); g.lineWidth = 12; g.beginPath(); g.moveTo(fx + 8, fy); g.lineTo(fx + fw - 6, fy + fh); g.stroke(); const [bx, by, bw, bh] = T.B; g.beginPath(); g.moveTo(bx + bw - 8, by); g.lineTo(bx + 6, by + bh); g.stroke(); }
+  if (spec.patch) {
+    const pc = spec.patch, px = fx + fw * (pc.x ?? 0.72), py = fy + fh * (pc.y ?? 0.32);
+    g.fillStyle = css(pc.color || [240, 80, 120]); g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 2;
+    if (pc.kind === 'heart') { g.beginPath(); g.moveTo(px, py + 9); g.bezierCurveTo(px - 16, py - 4, px - 6, py - 14, px, py - 5); g.bezierCurveTo(px + 6, py - 14, px + 16, py - 4, px, py + 9); g.fill(); g.stroke(); }
+    else if (pc.kind === 'star') { g.beginPath(); for (let k = 0; k < 10; k++) { const r = k % 2 ? 5 : 12, a = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(px + Math.cos(a) * r, py + Math.sin(a) * r); } g.closePath(); g.fill(); g.stroke(); }
+    else if (pc.kind === 'envelope') { g.fillRect(px - 14, py - 9, 28, 18); g.strokeRect(px - 14, py - 9, 28, 18); g.beginPath(); g.moveTo(px - 14, py - 9); g.lineTo(px, py + 2); g.lineTo(px + 14, py - 9); g.strokeStyle = css(pc.ink || [180, 40, 40]); g.lineWidth = 2.5; g.stroke(); }
+  }
+  if (spec.belt) { const b = spec.belt; for (const f of ['F', 'R', 'B', 'L']) { const r = T[f]; g.fillStyle = css(b.color || [70, 44, 26]); g.fillRect(r[0], r[1] + r[3] - 12, r[2], 10); } g.fillStyle = css(b.buckle || [220, 190, 90]); g.fillRect(fx + fw / 2 - 8, fy + fh - 14, 16, 13); g.fillStyle = css(b.color || [70, 44, 26]); g.fillRect(fx + fw / 2 - 4, fy + fh - 10, 8, 5); }
 }
 
 function drawWrist(g, spec) {
@@ -205,6 +270,9 @@ export function drawPants(canvas, spec, shoes, seed = 9) {
         seamLine(g, r[0] + r[2] / 2, r[1], r[0] + r[2] / 2, r[1] + hh, s === 'R' || s === 'L' ? 'rgba(230,180,90,0.5)' : 'rgba(0,0,0,0.12)', 1.5);
         g.fillStyle = 'rgba(0,0,0,0.08)'; g.fillRect(r[0], r[1] + hh * 0.5, r[2], 4); // knee
       }
+      if (spec.stripe && (s === 'R' || s === 'L')) { g.fillStyle = css(spec.stripe); g.fillRect(r[0] + r[2] / 2 - 4, r[1], 8, hh); }
+      if (spec.socks) { g.fillStyle = css(spec.socks); g.fillRect(r[0], r[1] + r[3] - 16 - (spec.socksHigh ? 44 : 18), r[2], spec.socksHigh ? 44 : 18); if (spec.socksStripe) { g.fillStyle = css(spec.socksStripe); g.fillRect(r[0], r[1] + r[3] - 16 - (spec.socksHigh ? 44 : 18) + 4, r[2], 5); } }
+      if (spec.cuffs && cover >= 1) { g.fillStyle = css(shade(fab.color, 1.25)); g.fillRect(r[0], r[1] + r[3] - 30, r[2], 12); }
       // shoes
       const sh = 16;
       g.fillStyle = css(shoes); g.fillRect(r[0], r[1] + r[3] - sh, r[2], sh);
