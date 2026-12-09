@@ -1,0 +1,337 @@
+[
+{
+"text": "In",
+"start": 0,
+"end": 0.139
+},
+{
+"text": "this",
+"start": 0.186,
+"end": 0.337
+},
+{
+"text": "world,",
+"start": 0.406,
+"end": 0.789
+},
+{
+"text": "everyone",
+"start": 0.824,
+"end": 1.173
+},
+{
+"text": "gets",
+"start": 1.207,
+"end": 1.382
+},
+{
+"text": "only",
+"start": 1.44,
+"end": 1.672
+},
+{
+"text": "100",
+"start": 1.753,
+"end": 1.939
+},
+{
+"text": "smiles",
+"start": 1.974,
+"end": 2.67
+},
+{
+"text": "for",
+"start": 2.728,
+"end": 2.844
+},
+{
+"text": "life.",
+"start": 2.914,
+"end": 3.379
+},
+{
+"text": "So",
+"start": 3.506,
+"end": 3.657
+},
+{
+"text": "nobody",
+"start": 3.75,
+"end": 4.18
+},
+{
+"text": "smiles.",
+"start": 4.238,
+"end": 4.923
+},
+{
+"text": "Jake",
+"start": 5.306,
+"end": 5.584
+},
+{
+"text": "saves",
+"start": 5.619,
+"end": 5.944
+},
+{
+"text": "his.",
+"start": 5.991,
+"end": 6.525
+},
+{
+"text": "Mia",
+"start": 6.908,
+"end": 7.233
+},
+{
+"text": "has",
+"start": 7.303,
+"end": 7.488
+},
+{
+"text": "86.",
+"start": 7.546,
+"end": 8.348
+},
+{
+"text": "But",
+"start": 8.626,
+"end": 8.812
+},
+{
+"text": "Sam",
+"start": 8.882,
+"end": 9.242
+},
+{
+"text": "smiled",
+"start": 9.311,
+"end": 9.81
+},
+{
+"text": "at",
+"start": 9.857,
+"end": 9.927
+},
+{
+"text": "everything.",
+"start": 9.985,
+"end": 10.716
+},
+{
+"text": "Now",
+"start": 11.157,
+"end": 11.459
+},
+{
+"text": "he",
+"start": 11.575,
+"end": 11.656
+},
+{
+"text": "has",
+"start": 11.726,
+"end": 11.9
+},
+{
+"text": "three.",
+"start": 11.981,
+"end": 12.55
+},
+{
+"text": "Then",
+"start": 12.875,
+"end": 13.073
+},
+{
+"text": "a",
+"start": 13.131,
+"end": 13.154
+},
+{
+"text": "new",
+"start": 13.212,
+"end": 13.34
+},
+{
+"text": "kid",
+"start": 13.398,
+"end": 13.63
+},
+{
+"text": "moved",
+"start": 13.7,
+"end": 13.944
+},
+{
+"text": "in.",
+"start": 14.025,
+"end": 14.35
+},
+{
+"text": "He",
+"start": 14.524,
+"end": 14.652
+},
+{
+"text": "has",
+"start": 14.733,
+"end": 14.907
+},
+{
+"text": "zero.",
+"start": 14.977,
+"end": 15.604
+},
+{
+"text": "Sam",
+"start": 16.115,
+"end": 16.405
+},
+{
+"text": "walked",
+"start": 16.463,
+"end": 16.753
+},
+{
+"text": "over",
+"start": 16.8,
+"end": 16.985
+},
+{
+"text": "and",
+"start": 17.032,
+"end": 17.125
+},
+{
+"text": "smiled.",
+"start": 17.183,
+"end": 17.833
+},
+{
+"text": "And",
+"start": 18.007,
+"end": 18.17
+},
+{
+"text": "it",
+"start": 18.228,
+"end": 18.286
+},
+{
+"text": "cost",
+"start": 18.344,
+"end": 18.692
+},
+{
+"text": "nothing.",
+"start": 18.762,
+"end": 19.296
+},
+{
+"text": "A",
+"start": 19.505,
+"end": 19.586
+},
+{
+"text": "shared",
+"start": 19.679,
+"end": 20.039
+},
+{
+"text": "smile",
+"start": 20.074,
+"end": 20.434
+},
+{
+"text": "doesn't",
+"start": 20.469,
+"end": 20.736
+},
+{
+"text": "count.",
+"start": 20.782,
+"end": 21.316
+},
+{
+"text": "Now",
+"start": 21.56,
+"end": 21.722
+},
+{
+"text": "the",
+"start": 21.769,
+"end": 21.838
+},
+{
+"text": "whole",
+"start": 21.873,
+"end": 22.047
+},
+{
+"text": "town",
+"start": 22.082,
+"end": 22.314
+},
+{
+"text": "just",
+"start": 22.361,
+"end": 22.523
+},
+{
+"text": "stares",
+"start": 22.558,
+"end": 22.883
+},
+{
+"text": "at",
+"start": 22.93,
+"end": 22.999
+},
+{
+"text": "each",
+"start": 23.046,
+"end": 23.197
+},
+{
+"text": "other",
+"start": 23.255,
+"end": 23.452
+},
+{
+"text": "and",
+"start": 23.522,
+"end": 23.615
+},
+{
+"text": "grins.",
+"start": 23.684,
+"end": 24.462
+},
+{
+"text": "It's",
+"start": 24.904,
+"end": 25.101
+},
+{
+"text": "really",
+"start": 25.159,
+"end": 25.414
+},
+{
+"text": "weird.",
+"start": 25.484,
+"end": 26.041
+},
+{
+"text": "Worth",
+"start": 26.192,
+"end": 26.494
+},
+{
+"text": "it.",
+"start": 26.564,
+"end": 27.725
+}
+]

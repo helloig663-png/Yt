@@ -1,12 +1,19 @@
 # Story 02: "In This World, You Only Get 100 Smiles 😊" (trial)
 
-**Length:** 28 s trial · **Format:** 9:16 · **Map:** suburb street · **Mood:** deadpan → sad → warm twist → comedic sting
+**Length:** 28.5 s trial · **Format:** 9:16 · **Map:** suburb street · **Mood:** deadpan → sad → warm twist → comedic sting
 
 A short trial to check the look, models, map, camera and captions. It follows the structure the research
 found in both channels: a hook that states the rule, examples of the rule, someone who breaks it, a twist
 and an ending gag. The pacing follows it too, with cuts every 1–2.5 s.
 
-## Voiceover (fast, warm, about 150 words per minute)
+## Voiceover
+
+**Voice:** ElevenLabs **Adam** (built-in voice, ID `pNInz6obpgDQGcFmaJgB`, now listed as "Adam – Dominant, Firm"),
+model `eleven_multilingual_v2`. It runs 27.7 s, about 147 words per minute. Its word timings are in `vo_adam_words.json`.
+The shots, actions, SFX and captions have been re-timed to them with `tools/retime_to_vo.py`, so the MP3 lines up
+when placed at 0.0. In Studio, upload it as Audio and paste the ID into `Config.NARRATION_ID`.
+
+Script:
 
 > In this world, everyone gets only 100 smiles for life.
 > So nobody smiles. Jake saves his. Mia has 86.
@@ -18,6 +25,8 @@ and an ending gag. The pacing follows it too, with cuts every 1–2.5 s.
 > It's really weird. Worth it.
 
 ## Shot list
+
+The times below are from before the re-timing; `story.json` has the final times.
 
 | # | Time | Line | Shot | Action / FX |
 |---|---|---|---|---|
