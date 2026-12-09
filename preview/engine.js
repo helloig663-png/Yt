@@ -222,9 +222,11 @@ function buildMap(scene, map) {
     const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
     const back = face === 'Back';
     const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * 0.96, sy * 0.92), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }));
-    plane.position.set(p.pos[0], p.pos[1], p.pos[2] + (back ? 1 : -1) * (sz / 2 + 0.02));
-    plane.rotation.y = back ? 0 : Math.PI;
-    if (p.rot) plane.rotation.y += p.rot[1] * DEG;
+    // sit on the chosen face of the (possibly rotated) part: rotate the face offset and the plane by the part's rotation
+    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rot || [0, 0, 0]).map((d) => d * DEG), 'XYZ'));
+    const off = new THREE.Vector3(0, 0, (back ? 1 : -1) * (sz / 2 + 0.02)).applyQuaternion(q);
+    plane.position.set(p.pos[0] + off.x, p.pos[1] + off.y, p.pos[2] + off.z);
+    plane.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), back ? 0 : Math.PI));
     scene.add(plane);
   }
   const base = map.parts.find((p) => p.name === 'Baseplate');
@@ -620,7 +622,11 @@ export async function init() {
     day: { night: 0, sun: look.sun || 3.2, sunCol: new THREE.Color(...(look.sunColor || [1.0, 0.86, 0.68])), amb: look.ambient || 0.9, sky: new THREE.Color(0xcfe0ff), gnd: new THREE.Color(0x6b6a4a), fog: dayFog, near: 120, far: 650, exp: look.exposure || 1.15, lamps: 0, windows: 0 },
     dusk: { night: 0.45, sun: 1.6, sunCol: new THREE.Color(1.0, 0.55, 0.32), amb: 0.55, sky: new THREE.Color(0xb08fb8), gnd: new THREE.Color(0x3a3040), fog: new THREE.Color(0.45, 0.36, 0.42), near: 80, far: 420, exp: 1.1, lamps: 0.6, windows: 0.6 },
     night: { night: 1, sun: 1.7, sunCol: new THREE.Color(0.64, 0.74, 1.0), amb: 1.55, sky: new THREE.Color(0x7080c0), gnd: new THREE.Color(0x343a58), fog: new THREE.Color(0.10, 0.12, 0.22), near: 80, far: 380, exp: 1.42, lamps: 1, windows: 1 },
+    // deep in a spooky forest: thick cold fog close to the camera, desaturated, heavy vignette, ground mist
+    woods: { night: 1, sun: 0.9, sunCol: new THREE.Color(0.5, 0.62, 0.95), amb: 1.15, sky: new THREE.Color(0x4a6478), gnd: new THREE.Color(0x18241f), fog: new THREE.Color(0.05, 0.085, 0.09), near: 6, far: 62, exp: 1.38, lamps: 1, windows: 1, spook: 1 },
   };
+  for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; }
+  PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.woods.mist = 1;
   const lightKeys = story.actions.filter((a) => a.a === 'light').sort((a, b) => a.t - b.t);
   const lampLights = mapInfo.lamps.filter((p) => Math.abs(p[0]) < 260).map((p) => {
     const l = new THREE.PointLight(0xffd9a0, 0, 36, 1.2); l.position.set(p[0], p[1] - 0.6, p[2]); scene.add(l); return l;
@@ -630,7 +636,7 @@ export async function init() {
     let cur = PRESETS[story.lighting?.preset || 'day'], prev = cur, u = 1;
     for (const k of lightKeys) if (k.t <= t) { prev = cur; cur = PRESETS[k.preset]; u = clamp01((t - k.t) / (k.d || 0.01)); }
     const L = (a, b) => lerp(a, b, smooth(u)), C = (a, b) => a.clone().lerp(b, smooth(u));
-    return { night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows) };
+    return { night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist) };
   }
 
   // ---- props: story.props {id: {model, pos:[x,y,z], yaw, scale, visible, colors, hover:{amp,freq}, flap:{amp,freq}, light}}
@@ -765,6 +771,19 @@ export async function init() {
     s.visible = false; scene.add(s); sparkles.push(s);
   }
 
+  // ground mist: soft drifting sprites in story.mist = {x:[x0,x1], z:[z0,z1], n, color:[r,g,b], opacity, size:[a,b], avoid:[[x,z,r],...]}
+  const mistSprites = [];
+  if (story.mist) {
+    const M = story.mist, mt = puffTex;
+    let seed = 7; const RR = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let i = 0; i < (M.n || 150); i++) {
+      const sz = lerp(M.size?.[0] || 6, M.size?.[1] || 12, RR());
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: mt, color: new THREE.Color(...(M.color || [0.6, 0.7, 0.75])), transparent: true, depthWrite: false, fog: true, opacity: 0 }));
+      s.scale.set(sz, sz * 0.42, 1);
+      s.userData = { x: lerp(M.x[0], M.x[1], RR()), z: lerp(M.z[0], M.z[1], RR()), y: lerp(M.y?.[0] ?? 0.4, M.y?.[1] ?? 2.2, RR()), ph: RR() * 6.28, sp: 0.15 + RR() * 0.25 };
+      s.renderOrder = 2; scene.add(s); mistSprites.push(s);
+    }
+  }
   const camera = new THREE.PerspectiveCamera(60, W / H, 0.1, 2000);
   // soft fill light riding on the camera: keeps faces readable at night (film-style key/fill)
   const camFill = new THREE.PointLight(0xc8d4ff, 0, 0, 2); scene.add(camFill);
@@ -789,6 +808,13 @@ export async function init() {
     hemi.intensity = lt.amb; hemi.color.copy(lt.sky); hemi.groundColor.copy(lt.gnd);
     scene.fog.color.copy(lt.fog); scene.fog.near = lt.near; scene.fog.far = lt.far;
     renderer.toneMappingExposure = lt.exp;
+    for (const m of mistSprites) {
+      const u = m.userData;
+      m.position.set(u.x + Math.sin(t * u.sp + u.ph) * 1.6, u.y + Math.sin(t * 0.4 + u.ph) * 0.15, u.z + Math.cos(t * u.sp * 0.7 + u.ph) * 1.2);
+      m.material.opacity = (story.mist.opacity ?? 0.22) * lt.mist;
+      m.material.color.setRGB(...(story.mist.color || [0.6, 0.7, 0.75])).multiplyScalar(1 - 0.62 * lt.night); // sprites are unlit: dim them at night
+      m.visible = lt.mist > 0.01;
+    }
     for (const l of lampLights) l.intensity = 260 * lt.lamps;
     for (const g of mapInfo.glass) g.material.emissiveIntensity = 0.85 * lt.windows;
     let sparkIdx = 0;
@@ -914,13 +940,13 @@ export async function init() {
     renderer.render(scene, camera);
 
     // grade: warm, punchy, a little bloom (like the reference frames)
-    og.filter = look.grade || 'saturate(1.18) contrast(1.08) sepia(0.12)';
+    og.filter = (look.grade || 'saturate(1.18) contrast(1.08) sepia(0.12)') + (lt.spook > 0.01 ? ` saturate(${1 - 0.38 * lt.spook}) hue-rotate(${-10 * lt.spook}deg) contrast(${1 + 0.1 * lt.spook})` : '');
     og.drawImage(renderer.domElement, 0, 0);
     og.filter = 'none';
     gg.filter = 'blur(10px) brightness(1.15)'; gg.clearRect(0, 0, glow.width, glow.height); gg.drawImage(out, 0, 0, glow.width, glow.height);
     og.save(); og.globalCompositeOperation = 'screen'; og.globalAlpha = look.bloom ?? 0.22; og.drawImage(glow, 0, 0, W, H); og.restore();
     const vg = og.createRadialGradient(W / 2, H / 2, H * 0.38, W / 2, H / 2, H * 0.78);
-    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(0,0,0,0.25)');
+    vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${0.25 + 0.4 * (lt.spook || 0)})`);
     og.fillStyle = vg; og.fillRect(0, 0, W, H);
     let cap = null;
     for (const c of story.captions) if (c.t <= t) cap = c;
@@ -930,6 +956,8 @@ export async function init() {
 
   window.renderFrame = renderFrame;
   window.storyInfo = { duration: story.duration, fps: story.fps, title: story.title };
+  // QA helper: where every actor and visible prop is at time t (after renderFrame(t))
+  window.sceneState = () => ({ actors: Object.fromEntries(Object.entries(actors).map(([id, a]) => [id, [a.root.position.x, a.root.position.z, a.root.rotation.y / DEG].map((v) => +v.toFixed(2))])), props: Object.fromEntries(Object.entries(props).filter(([, p]) => p.holder.visible).map(([id]) => { const v = propWorld(id, [0, 0, 0]); return [id, [v.x, v.y, v.z].map((q) => +q.toFixed(2))]; })) });
   window.exportAssets = () => {
     const outA = [];
     const used = new Set();

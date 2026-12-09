@@ -168,9 +168,39 @@ M['egg_shell'] = [P('Ball', [1.0, 0.5, 1.0], [0, 0.25, 0], 'main'),
                   P('Wedge', [0.3, 0.35, 0.3], [-0.25, 0.6, 0], 'main'), P('Wedge', [0.3, 0.3, 0.3], [0.22, 0.58, 0.1], 'main', rot=[0, 90, 0])]
 
 # ---------------------------------------------------------------- carried props (origin = attach point)
-M['backpack'] = [P('Block', [1.6, 1.8, 0.8], [0, 0, 0], [120, 74, 40], 'Fabric'),
-                 P('Block', [1.2, 0.8, 0.3], [0, -0.35, 0.52], [98, 58, 30], 'Fabric'),
-                 P('Block', [1.62, 0.25, 0.82], [0, 0.62, 0], [80, 48, 26], 'Fabric')]
+def backpack():
+    """School backpack, open at the top so the egg peeks out. Origin = attach point (bone 'back' + [0,0,0.45]);
+    -Z faces Ren's back, +Z faces away. Straps go over the shoulders (torso top = y 1) down the chest."""
+    RED, DARK, NAVY, ZIP, BLK = [204, 48, 48], [150, 32, 36], [38, 52, 96], [222, 222, 228], [28, 28, 32]
+    b = [P('Block', [1.5, 1.3, 0.82], [0, -0.1, 0], RED, 'Fabric'),                     # body
+         P('Cylinder', [1.5, 0.82, 0.82], [0, -0.75, 0], RED, 'Fabric'),                # rounded bottom
+         P('Block', [1.3, 0.04, 0.62], [0, 0.57, 0], [34, 14, 16])]                    # dark inside
+    for (sz, pos) in [([1.5, 0.26, 0.1], [0, 0.68, 0.36]), ([1.5, 0.26, 0.1], [0, 0.68, -0.36]),
+                      ([0.1, 0.26, 0.82], [-0.7, 0.68, 0]), ([0.1, 0.26, 0.82], [0.7, 0.68, 0])]:
+        b.append(P('Block', sz, pos, DARK, 'Fabric'))                                  # open rim
+    for (sz, pos) in [([1.52, 0.05, 0.06], [0, 0.83, 0.36]), ([1.52, 0.05, 0.06], [0, 0.83, -0.36]),
+                      ([0.06, 0.05, 0.82], [-0.7, 0.83, 0]), ([0.06, 0.05, 0.82], [0.7, 0.83, 0])]:
+        b.append(P('Block', sz, pos, ZIP, 'Metal'))                                    # unzipped zipper
+    b += [P('Block', [0.08, 0.24, 0.04], [0.55, 0.68, 0.43], ZIP, 'Metal'), P('Block', [0.08, 0.24, 0.04], [-0.35, 0.68, 0.43], ZIP, 'Metal'),
+          P('Block', [1.16, 0.78, 0.24], [0, -0.42, 0.51], NAVY, 'Fabric'),             # front pocket
+          P('Block', [1.18, 0.12, 0.26], [0, -0.03, 0.52], DARK, 'Fabric'),
+          P('Block', [1.06, 0.04, 0.04], [0, -0.1, 0.64], ZIP, 'Metal'),
+          P('Block', [0.07, 0.2, 0.03], [0.42, -0.22, 0.65], ZIP, 'Metal'),
+          P('Ball', [0.34, 0.34, 0.06], [-0.3, -0.48, 0.64], [250, 206, 58]),          # yellow patch
+          P('Ball', [0.05, 0.08, 0.02], [-0.36, -0.45, 0.67], BLK), P('Ball', [0.05, 0.08, 0.02], [-0.24, -0.45, 0.67], BLK),
+          P('Block', [0.18, 0.56, 0.6], [-0.84, -0.5, 0], NAVY, 'Fabric'),           # side pockets
+          P('Block', [0.18, 0.56, 0.6], [0.84, -0.5, 0], NAVY, 'Fabric'),
+          P('Cylinder', [0.72, 0.3, 0.3], [0.86, -0.22, 0], [70, 196, 206], rot=[0, 0, 90]),   # water bottle
+          P('Cylinder', [0.14, 0.22, 0.22], [0.86, 0.2, 0], [245, 245, 245], rot=[0, 0, 90])]
+    for x in (-0.6, 0.6):                                                              # shoulder straps
+        b += [P('Block', [0.28, 0.3, 0.1], [x, 0.95, -0.44], BLK, 'Fabric'),
+              P('Block', [0.28, 0.1, 1.12], [x, 1.07, -0.96], BLK, 'Fabric'),
+              P('Block', [0.28, 1.25, 0.08], [x, 0.42, -1.5], BLK, 'Fabric'),
+              P('Block', [0.2, 0.16, 0.1], [x, 0.0, -1.54], [90, 90, 96], 'Metal')]
+    return b
+
+
+M['backpack'] = backpack()
 M['flashlight'] = [P('Cylinder', [1.0, 0.32, 0.32], [0, 0, -0.3], [40, 40, 44], 'Metal', rot=[0, 90, 0]),
                    P('Cylinder', [0.25, 0.46, 0.46], [0, 0, -0.85], [60, 60, 64], 'Metal', rot=[0, 90, 0]),
                    P('Cylinder', [0.05, 0.38, 0.38], [0, 0, -0.98], [255, 246, 200], 'Neon', rot=[0, 90, 0], tag='light')]

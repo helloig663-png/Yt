@@ -197,16 +197,16 @@ EGG_KID2 = E4((70, 40, 110), (140, 96, 200))
 EGG_DEMO = E4((96, 60, 36), (150, 100, 60))
 props = {
     'backpack': {'model': 'backpack', 'attach': {'actor': 'ren', 'bone': 'back', 'offset': [0, 0, 0.45], 'rot': [0, 0, 0]}},
-    'renegg': {'model': 'egg', 'scale': 0.75, 'colors': EGG_REN,
-               'attach': {'actor': 'ren', 'bone': 'back', 'offset': [0, 0.5, 0.5], 'rot': [0, 0, 0]}},
+    'renegg': {'model': 'egg', 'scale': 0.66, 'colors': EGG_REN,
+               'attach': {'actor': 'ren', 'bone': 'back', 'offset': [0, 0.4, 0.45], 'rot': [0, 0, 0]}},
     'handegg': {'model': 'egg', 'visible': False, 'colors': EGG_REN},
-    'renegg_bot': {'model': 'egg_bottom', 'visible': False, 'scale': 0.75, 'colors': EGG_REN},
-    'renegg_top': {'model': 'egg_top', 'visible': False, 'scale': 0.75, 'colors': EGG_REN},
+    'renegg_bot': {'model': 'egg_bottom', 'visible': False, 'scale': 0.66, 'colors': EGG_REN},
+    'renegg_top': {'model': 'egg_top', 'visible': False, 'scale': 0.66, 'colors': EGG_REN},
     'miaegg_bot': {'model': 'egg_bottom', 'visible': False, 'colors': EGG_MIA},
     'miaegg_top': {'model': 'egg_top', 'visible': False, 'colors': EGG_MIA},
     'kidegg_bot': {'model': 'egg_bottom', 'visible': False, 'colors': EGG_KID},
     'kidegg_top': {'model': 'egg_top', 'visible': False, 'colors': EGG_KID},
-    'flash': {'model': 'flashlight', 'visible': False, 'light': 320},
+    'flash': {'model': 'flashlight', 'visible': False, 'light': 80},
     'miaegg': {'model': 'egg', 'visible': False, 'colors': EGG_MIA},
     'kidegg': {'model': 'egg', 'visible': False, 'colors': EGG_KID},
     'kid2egg': {'model': 'egg', 'visible': False, 'colors': EGG_KID2},
@@ -353,7 +353,7 @@ P(tt2 - 0.02, 'place', 'mailtiny', pos=[41.8, 4.6, -10.5], yaw=180); P(tt2, 'sho
 P(tt2 - 0.02, 'place', 'letter', pos=[41.8, 4.4, -11.6], yaw=90); P(tt2, 'show', 'letter')
 P(W('The mailman', 'delivers'), 'move', 'mailtiny', to=[47, 4.0, -13.5], d=1.2)
 P(W('The mailman', 'delivers'), 'move', 'letter', to=[47, 3.8, -14.6], d=1.2)
-shot('S7 his tiny dragon delivers letters', tt2, cam([43.5, 4.8, -5.0], [42.5, 4.4, -11]), cam([46.5, 4.7, -7.0], [46, 4.1, -13]), fov=(44, 40))
+shot('S7 his tiny dragon delivers letters', tt2, cam([44.5, 5.2, -5.0], {'prop': 'mailtiny', 'y': 0}), cam([47.5, 5.0, -8.0], {'prop': 'mailtiny', 'y': 0}), fov=(44, 40))
 fx(tt2, 'sparkle')
 
 # ---------------------------------------------------------------- 4. 13 -> stone ; Mr. Hobbs
@@ -383,7 +383,7 @@ fx(tr, 'whoosh')
 td = S(i_dogs)
 P(td - 0.02, 'place', 'dog', pos=[-19.5, 0.2, -7.5], yaw=-125); P(td, 'show', 'dog')
 anim(td, 'ren', 'scared', 1.4); face(td, 'ren', 'scared')
-shot('S13 scared of dogs', td, cam([-10, 3.4, -1.5], [-17, 3.0, -9]), cam([-11, 3.4, -2.5], [-17, 3.2, -9]), fov=(52, 48), shake=0.05)
+shot('S13 scared of dogs', td, cam([-12.5, 3.8, 3.0], [-17, 2.6, -8.5]), cam([-13.0, 3.8, 1.6], [-17, 2.8, -8.8]), fov=(52, 50), shake=0.05)
 fx(td + 0.1, 'bark')
 tdk = S(i_dark)
 P(tdk, 'hide', 'dog')
@@ -399,7 +399,7 @@ shot('S15 scared of the diving board', tdv, cam([182, 2.6, -49], [194, 13, -40])
 tbg = S(i_bag)
 place(tbg, 'ren', -15, -10.5, 0)
 face(tbg, 'ren', 'sad')
-shot('S16 the egg in my backpack (from behind)', tbg, cam([-14.2, 4.4, -6.8], [-15, 3.9, -10.0]), cam([-14.5, 4.3, -7.6], [-15, 3.9, -10.0]), fov=(42, 36))
+shot('S16 the egg in my backpack (from behind)', tbg, cam([-12.6, 5.4, -4.4], [-15, 3.7, -10.5]), cam([-13.4, 5.2, -5.4], [-15, 3.8, -10.5]), fov=(40, 36))
 twig = W('My egg has been', 'wiggled')
 shot('S16b ...not even wiggled (static close)', W('My egg has been', 'hasn\'t'), cam([-15.5, 5.0, -7.2], [-15, 4.0, -10.0]), cam([-15.5, 5.0, -7.2], [-15, 4.0, -10.0]), fov=(34, 34), ease='linear')
 
@@ -418,7 +418,7 @@ shot('S18b Ren listens', W("It's being scared", 'doing'), cam(front_cam(-17.5, -
 tnv = S(i_never)
 place(tnv, 'grandma', -8, -5.5, 120)
 anim(tnv, 'grandma', 'laugh', 1.5); face(tnv, 'grandma', 'laugh')
-shot('S19 fearless grandma + her bus-sized dragon', tnv, cam([-3, 6, 15], [-1, 7, -4]), cam([-4, 7, 18], [0, 8, -4]), fov=(60, 64))
+shot('S19 fearless grandma + her bus-sized dragon', tnv, cam([-4, 5, 10], A('grandma', 4.5)), cam([-2, 7, 18], [4, 8, -2]), fov=(50, 62))
 fx(tnv + 0.3, 'roar')
 
 # ---------------------------------------------------------------- 8. the night before (dusk)
@@ -503,7 +503,7 @@ shot('S34 footprints into the Whisper Woods', tfp, cam([-12.6, 1.6, -47.5], [-12
 
 # ---------------------------------------------------------------- 11. nobody goes in
 tnb = S(i_nobody)
-shot('S35 KEEP OUT sign', tnb, cam([-16.5, 4.5, -50.6], [-17, 4.3, -57.4]), cam([-16.7, 4.4, -51.8], [-17, 4.3, -57.4]), fov=(44, 40))
+shot('S35 KEEP OUT sign', tnb, cam([-16.6, 4.6, -47.6], [-17.1, 4.2, -57.4]), cam([-16.7, 4.5, -48.6], [-17.1, 4.2, -57.4]), fov=(50, 46))
 fx(tnb, 'wind')
 tnd = S(i_notdrag)
 place(tnd, 'mailman', -30, -52, 0)
@@ -537,7 +537,7 @@ tcg = S(i_couldnt)
 P(tcg - 0.02, 'place', 'miadragon', pos=[7, 0.2, -46], yaw=0, scale=3.0)
 P(tcg, 'move', 'miadragon', to=[7, 0.2, -50.5], d=0.6, ease='out')
 act(tcg + 0.6, 'fx', kind='smoke', at=[7, 12, -63], d=0.6, n=24)
-shot("S40 Mia's dragon can't fit", tcg, cam([20, 12, -36], [7, 11, -58]), cam([19, 12, -37], [7, 11, -59]), fov=(60, 56), shake=0.07)
+shot("S40 Mia's dragon can't fit", tcg, cam([7, 34, -16], [7, 5, -60]), cam([7, 33, -18], [7, 5, -60]), fov=(50, 48), shake=0.07)
 fx(tcg + 0.6, 'crash')
 tex = S(i_except)
 face(tex, 'ren', 'scared'); anim(tex, 'ren', 'shiver', S(i_went) - tex)
@@ -546,9 +546,9 @@ fx(tex, 'riser')
 
 # ---------------------------------------------------------------- 13. shaking ; going in
 tl = S(i_legs)
-shot('S42 my legs were shaking', tl, cam([-11.0, 1.6, -54.2], [-12, 1.2, -50]), cam([-11.1, 1.5, -54.6], [-12, 1.2, -50]), fov=(44, 42), shake=0.06)
+shot('S42 my legs were shaking', tl, cam([-10.6, 1.8, -56.0], [-12, 1.8, -50]), cam([-10.7, 1.7, -56.6], [-12, 1.8, -50]), fov=(50, 48), shake=0.06)
 tfl = S(i_flash)
-shot('S43 my flashlight was shaking', tfl, cam([-8.2, 3.6, -50.8], [-10.6, 3.0, -52.4]), cam([-8.4, 3.5, -51.2], [-10.6, 3.0, -52.4]), fov=(40, 38), shake=0.08)
+shot('S43 my flashlight was shaking', tfl, cam([-9.5, 2.5, -53.6], {'prop': 'flash', 'y': 0.3}), cam([-9.7, 2.5, -53.2], {'prop': 'flash', 'y': 0.3}), fov=(42, 40), shake=0.08)
 tbr = S(i_breathe)
 shot("S44 so scared I couldn't breathe", tbr, cam(front_cam(-12, -50, 0, 3.0, 4.8), A('ren', 4.7)), cam(front_cam(-12, -50, 0, 2.4, 4.8), A('ren', 4.7)), fov=(40, 34), shake=0.05)
 fx(tbr, 'heartbeat')
@@ -561,6 +561,7 @@ fx(tw, 'whoosh')
 
 # ---------------------------------------------------------------- 14. inside the woods (night)
 th3 = S(i_heart)
+act(th3, 'light', preset='woods', d=0.5)
 place(th3, 'ren', -8, -68, 180 + 22)
 walk(th3 + 0.05, 'ren', -14, -78, 3.0)
 face(th3, 'ren', 'scared')
@@ -601,8 +602,8 @@ fx(W('And then, a tiny', 'Ren'), 'sparkle')
 
 # ---------------------------------------------------------------- 15. Pip by the well
 twl = S(i_well)
-shot('S52 Pip by the old well, crying', twl, cam(front_cam(5.0, -108.6, 210, 4.6, 3.2), [5.0, 2.4, -108.6]), cam(front_cam(5.0, -108.6, 210, 3.6, 3.0), [5.0, 2.4, -108.6]), fov=(46, 40))
-shot('S53 the lost baby owl', W('She was sitting', 'holding'), cam(front_cam(5.0, -108.6, 210, 3.4, 2.4), [5.0, 1.4, -108.6]), cam(front_cam(5.0, -108.6, 210, 3.0, 2.3), [5.0, 1.4, -108.6]), fov=(38, 34))
+shot('S52 Pip by the old well, crying', twl, cam(front_cam(5.0, -108.6, 210, 4.8, 3.5), [5.0, 2.9, -108.6]), cam(front_cam(5.0, -108.6, 210, 4.0, 3.3), [5.0, 2.9, -108.6]), fov=(46, 42))
+shot('S53 the lost baby owl', W('She was sitting', 'holding'), cam(front_cam(5.0, -108.6, 210, 4.2, 2.8), {'prop': 'owl', 'y': 0.4}), cam(front_cam(5.0, -108.6, 210, 3.6, 2.7), {'prop': 'owl', 'y': 0.4}), fov=(40, 36))
 fx(W('She was sitting', 'owl'), 'hoot')
 tpk = S(i_picked)
 place(tpk, 'ren', 3.0, -106.0, 210 - 180 + 180)
@@ -616,15 +617,16 @@ for (x, z) in run:
     walk(tt3, 'ren', x, z, 15)
     prev = run[run.index((x, z)) - 1] if run.index((x, z)) else (3.0, -106.0)
     tt3 += math.hypot(x - prev[0], z - prev[1]) / 15
-shot('S54 I picked her up and ran', tpk, cam([7.5, 4.4, -102], A('ren', 4.4)), cam([6.5, 4.4, -100], A('ren', 4.4)), fov=(48, 52))
+shot('S54 I picked her up and ran', tpk, cam([-1.0, 5.0, -95.0], A('ren', 4.0)), cam([-9.5, 5.0, -84.5], A('ren', 4.0)), fov=(50, 50), ease='linear')
 fx(tpk + 0.55, 'whoosh')
 two = S(i_wayout)
-shot('S55 running (side track)', two, cam([-9, 4.2, -84], A('ren', 4.2)), cam([-17, 4.2, -76], A('ren', 4.2)), fov=(50, 50), ease='linear', shake=0.05)
+shot('S55 running away into the dark (from behind)', two, cam([1.5, 5.2, -99.0], A('ren', 4.0)), cam([-1.0, 5.2, -95.5], A('ren', 4.0)), fov=(46, 40), ease='linear', shake=0.05)
 trm = S(i_remember)
 shot('S56 just running (low, passing)', trm, cam([-5.0, 1.2, -66], A('ren', 4)), cam([-6.0, 1.4, -64], A('ren', 4)), fov=(56, 56), ease='linear', shake=0.06)
 
 # ---------------------------------------------------------------- 16. burst out ; the town cheers
 tbu = S(i_burst)
+act(tbu, 'light', preset='night', d=0.35)
 cheer_pos = {'mom': (-17.5, -51.5, -90), 'grandma': (-20.5, -54, -70), 'hobbs': (-6.5, -51.5, 90), 'mailman': (-3.5, -54.5, 70), 'mia': (-7.0, -55.5, 110)}
 for who, (x, z, y) in cheer_pos.items():
     place(tbu, who, x, z, y)
@@ -659,24 +661,24 @@ fx(tq, 'silence')
 # ---------------------------------------------------------------- 17. the tiniest dragon
 tou = S(i_out)
 P(tou, 'hide', 'renegg')
-P(tou, 'attach', 'renegg_bot', actor='ren', bone='back', offset=[0, 0.5, 0.5], rot=[0, 0, 0]); P(tou, 'show', 'renegg_bot')
-P(tou - 0.02, 'place', 'renegg_top', pos=[-12, 3.7, -53.5], yaw=0, scale=0.75); P(tou, 'show', 'renegg_top')
+P(tou, 'attach', 'renegg_bot', actor='ren', bone='back', offset=[0, 0.4, 0.45], rot=[0, 0, 0]); P(tou, 'show', 'renegg_bot')
+P(tou - 0.02, 'place', 'renegg_top', pos=[-12, 3.7, -53.5], yaw=0, scale=0.66); P(tou, 'show', 'renegg_top')
 P(tou, 'move', 'renegg_top', to=[-12.8, 5.0, -54.4], pitch=140, roll=30, d=0.35, ease='out')
 P(tou + 0.35, 'move', 'renegg_top', to=[-13.3, 0.25, -55.2], pitch=175, roll=50, d=0.45, ease='in')
 act(tou, 'fx', kind='shards', at=[-12, 4.3, -53.5], d=0.7, n=20, color=[0.4, 0.55, 0.95])
 fx(tou, 'crack')
 P(tou, 'attach', 'tiny', actor='ren', bone='back', offset=[0, 0.92, 0.55], rot=[0, 180, 0]); P(tou, 'show', 'tiny')
-P(W('Out of my bag', 'anyone'), 'attach', 'tiny', actor='ren', bone='torso', offset=[0.62, 1.0, -0.1], rot=[0, 0, 0])
+P(W('Out of my bag', 'anyone'), 'attach', 'tiny', actor='ren', bone='torso', offset=[0.62, 1.13, -0.1], rot=[0, 0, 0])   # standing on the backpack strap
 face(tou, 'ren', 'shock')
 shot('S61 out of my bag crawled the tiniest dragon', tou, cam([-12.3, 5.0, -55.6], [-12, 4.2, -53.3]), cam([-12.2, 4.9, -55.1], [-12, 4.2, -53.3]), fov=(38, 34))
 act(W('Out of my bag', 'tiniest'), 'fx', kind='sparkle', at={'prop': 'tiny', 'local': [0, 0.5, 0]}, d=0.9, n=14, radius=1.2)
 fx(W('Out of my bag', 'tiniest'), 'sparkle')
 tms = S(i_mouse)
 face(tms, 'ren', 'happy')
-shot('S62 smaller than a mouse', tms, cam([-13.2, 4.55, -51.4], [-12.62, 4.3, -52.55]), cam([-13.0, 4.5, -51.7], [-12.62, 4.3, -52.55]), fov=(30, 26))
+shot('S62 smaller than a mouse', tms, cam([-13.2, 4.55, -51.4], [-12.62, 4.42, -52.5]), cam([-13.0, 4.5, -51.7], [-12.62, 4.42, -52.5]), fov=(30, 26))
 tbl = S(i_blue)
 act(tbl, 'fx', kind='sparkle', at={'prop': 'tiny', 'local': [0, 0.5, 0]}, d=0.9, n=10, radius=1)
-shot('S63 blue, with little yellow wings', tbl, cam([-13.25, 4.62, -52.1], [-12.62, 4.3, -52.55]), cam([-13.15, 4.6, -52.2], [-12.62, 4.3, -52.55]), fov=(30, 28))
+shot('S63 blue, with little yellow wings', tbl, cam([-13.25, 4.62, -52.1], [-12.62, 4.42, -52.5]), cam([-13.15, 4.6, -52.2], [-12.62, 4.42, -52.5]), fov=(30, 28))
 fx(tbl, 'flutter')
 tml2 = S(i_mialaugh)
 anim(tml2, 'mia', 'pointlaugh', sent_t[i_thats][1] - tml2); face(tml2, 'mia', 'laugh')
@@ -751,6 +753,7 @@ story = {
     'shots': shots,
     'actions': sorted(actions, key=lambda a: a['t']),
     'sfx': sorted(sfx, key=lambda e: e['t']),
+    'mist': {'x': [-60, 70], 'z': [-150, -61], 'y': [0.3, 2.4], 'n': 420, 'color': [0.62, 0.72, 0.78], 'opacity': 0.2, 'size': [7, 14]},
     'captionChunks': chunks,
     'captions': [],
 }

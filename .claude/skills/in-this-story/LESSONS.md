@@ -75,3 +75,23 @@ faces on both sides of the street are lit.
 
 **Workflow:** the full render takes about an hour, so before the voiceover render stills/QA only, then do one full render after re-timing
 to the voice. Keep the story as a generator script (`build_story.py`) so fixes are one-line edits.
+
+### Story 04: woods, backpack and second QA pass
+
+- **The plain brown box backpack was rejected ("wth is that bagpack").** Carried props need the same care as hero props:
+  `backpack` is now a red school bag with an open, unzipped top (the egg peeks out), a navy front pocket with a smiley patch,
+  side pockets with a water bottle, and straps over the shoulders that show from the front. Check front, back and side views.
+- **A new attached prop can hide another one.** The new shoulder straps covered the tiny dragon perched on Ren's shoulder.
+  After changing a model, re-render every shot that uses it.
+- **The user wanted Whisper Woods "more mysterious and scary".** Now: dark bark and near-black canopies, about 28% dead trees with
+  crooked bare limbs, roots, hanging moss, bare branches reaching over the trail above head height, thorny bushes, a muddy path,
+  glowing mushrooms (the only colour in there), pairs of eyes in the dark, rotten logs, mossy rocks, a broken fence, a crooked
+  KEEP OUT sign plus a red TURN BACK sign, a mossy well with a caved-in roof, and a giant dead tree over the clearing.
+  The engine has a `woods` light preset (thick cold fog 6–62 studs, desaturated, heavy vignette) and `story.mist` ground-mist
+  sprites. Sprites are unlit, so the mist colour is dimmed at night.
+- **Engine bug:** sign text ignored the part's rotation, so rotated signs hid their text inside the board. Fixed; face `Front` = -Z rotated by `rot`.
+- **The earlier QA missed a lot.** A full middle-frame pass found subjects out of frame (tiny mail dragon, the dog, Grandma's dragon, flashlight),
+  cameras inside a house or a bus-sized dragon, cameras too close in the running shots, and Pip washed out by the flashlight (now `light` 80).
+  Bus-sized (scale 3) dragons don't fit a 9:16 frame from close: shoot them from high and far.
+  Use `tools/qa_state.mjs` (where every actor and prop is at time t) and `tools/cam_check.py` (tree clearance and in-frame test)
+  before re-rendering, then render the **first, middle and last** frame of every changed shot.
