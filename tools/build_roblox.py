@@ -6,7 +6,7 @@ writes roblox/build/<story id>.rbxmx  - drag it into Studio (or right-click Work
 The .rbxmx is a Folder "StoryShort" containing:
   StoryServer   (Script)        builds map + lighting + actors on Play, hands out the Director
   StoryDirector (LocalScript)   camera, animation, faces, counters, captions, SFX
-  Shared/       (ModuleScripts) StoryData, MapData, HairData (the JSON, embedded), Config, Timeline,
+  Shared/       (ModuleScripts) StoryData, MapData, HairData, ModelData (the JSON, embedded), Config, Timeline,
                                 MapBuilder, ActorBuilder
 """
 import json
@@ -54,11 +54,15 @@ def main(story_path):
     map_data = json.loads(read(os.path.join(ROOT, "shared", "maps", f"{story['map']}.json")))
     hair = json.loads(read(os.path.join(ROOT, "shared", "hair.json")))
     hair.pop("_doc", None)
+    # only the prop models this story uses
+    all_models = json.loads(read(os.path.join(ROOT, "shared", "models.json")))
+    models = {p["model"]: all_models[p["model"]] for p in story.get("props", {}).values() if p.get("model") in all_models}
 
     shared = item("Folder", "Shared", [
         item("ModuleScript", "StoryData", source=json_module(story, "StoryData")),
         item("ModuleScript", "MapData", source=json_module(map_data, "MapData")),
         item("ModuleScript", "HairData", source=json_module(hair, "HairData")),
+        item("ModuleScript", "ModelData", source=json_module(models, "ModelData")),
         item("ModuleScript", "Config", source=read(os.path.join(SRC, "Config.lua"))),
         item("ModuleScript", "Timeline", source=read(os.path.join(SRC, "Timeline.lua"))),
         item("ModuleScript", "MapBuilder", source=read(os.path.join(SRC, "MapBuilder.lua"))),

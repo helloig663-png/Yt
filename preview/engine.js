@@ -163,7 +163,7 @@ function wedgeGeometry(sx, sy, sz) {
 function partGeometry(p) {
   let g;
   const [sx, sy, sz] = p.size;
-  if (p.shape === 'Ball') g = new THREE.SphereGeometry(sx / 2, 24, 16);
+  if (p.shape === 'Ball') { g = new THREE.SphereGeometry(0.5, 24, 16); g.scale(sx, sy, sz); } // ellipsoid (Studio: SpecialMesh Sphere)
   else if (p.shape === 'Cylinder') { g = new THREE.CylinderGeometry(sy / 2, sy / 2, sx, 20); g.rotateZ(-Math.PI / 2); }
   else if (p.shape === 'Wedge') g = wedgeGeometry(sx, sy, sz);
   else {
@@ -186,6 +186,8 @@ function partGeometry(p) {
 
 function buildMap(scene, map) {
   const groups = new Map();
+  const out = { glass: [], lamps: [] };
+  for (const p of map.parts) if (p.name && p.name.startsWith('LampHead')) out.lamps.push(p.pos);
   for (const p of map.parts) {
     if (p.name === 'Baseplate') continue;
     const key = `${p.color.join(',')}|${p.mat}|${p.transp || 0}|${p.noShadow ? 1 : 0}`;
@@ -197,6 +199,26 @@ function buildMap(scene, map) {
     mesh.castShadow = !p.noShadow && p.mat !== 'Glass';
     mesh.receiveShadow = true;
     scene.add(mesh);
+    if (p.mat === 'Glass' && !p.transp) out.glass.push(mesh);
+    if (p.mat === 'Neon') out.neon = (out.neon || []).concat(mesh);
+  }
+  // signs: parts with {text} get a text panel on one face (Studio: SurfaceGui + TextLabel)
+  for (const p of map.parts) {
+    if (!p.text) continue;
+    const [sx, sy, sz] = p.size, face = p.text.face || 'Front';
+    const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * sy / sx);
+    const g = c.getContext('2d');
+    g.fillStyle = css(p.text.bg || p.color); g.fillRect(0, 0, c.width, c.height);
+    const lines = p.text.text.split('\n'), fs = Math.min(c.height / (lines.length * 1.25), 90);
+    g.font = `900 ${fs}px "Source Sans 3", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = css(p.text.color || [255, 255, 255]);
+    lines.forEach((ln, i) => g.fillText(ln, c.width / 2, c.height / 2 + (i - (lines.length - 1) / 2) * fs * 1.15, c.width * 0.92));
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    const back = face === 'Back';
+    const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * 0.96, sy * 0.92), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }));
+    plane.position.set(p.pos[0], p.pos[1], p.pos[2] + (back ? 1 : -1) * (sz / 2 + 0.02));
+    plane.rotation.y = back ? 0 : Math.PI;
+    if (p.rot) plane.rotation.y += p.rot[1] * DEG;
+    scene.add(plane);
   }
   const base = map.parts.find((p) => p.name === 'Baseplate');
   if (base) {
@@ -208,15 +230,34 @@ function buildMap(scene, map) {
     ground.receiveShadow = true;
     scene.add(ground);
   }
+  return out;
+}
+
+// ---------------------------------------------------------------- prop models (shared/models.json)
+function buildModel(parts, colors = {}) {
+  const group = new THREE.Group(), wings = [], lights = [];
+  const col = (p) => (p.c ? (colors[p.c] || [200, 200, 200]) : p.color);
+  for (const p of parts) {
+    const pv = p.pivot || [0, 0, 0];
+    const q = { ...p, pos: p.tag && p.pivot ? [p.pos[0] - pv[0], p.pos[1] - pv[1], p.pos[2] - pv[2]] : p.pos };
+    const m = new THREE.Mesh(partGeometry(q), makeMaterial(col(p), p.mat, p.transp));
+    m.castShadow = !p.noShadow; m.receiveShadow = true;
+    if (p.tag === 'wingL' || p.tag === 'wingR') {
+      const piv = new THREE.Group(); piv.position.set(...pv); piv.add(m); group.add(piv);
+      wings.push({ piv, side: p.tag === 'wingL' ? -1 : 1, base: 0 });
+    } else group.add(m);
+    if (p.tag === 'light') lights.push(p.pos);
+  }
+  return { group, wings, lights };
 }
 
 // ---------------------------------------------------------------- sky: gradient + procedural cumulus
 function buildSky(scene, sunDir) {
   const mat = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { sunDir: { value: sunDir } },
+    uniforms: { sunDir: { value: sunDir }, night: { value: 0 } },
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);} ',
-    fragmentShader: `varying vec3 vP; uniform vec3 sunDir;
+    fragmentShader: `varying vec3 vP; uniform vec3 sunDir; uniform float night;
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
       float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
         return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
@@ -236,10 +277,18 @@ function buildSky(scene, sunDir) {
           vec3 cc = mix(vec3(0.62,0.66,0.74), vec3(1.0,0.97,0.92), clamp(0.6 + (c - lightside)*4.0, 0.0, 1.0));
           col = mix(col, cc, dens * smoothstep(0.0, 0.12, d.y) * 0.95);
         }
-        gl_FragColor = vec4(col, 1.0);
+        vec3 ncol = mix(vec3(0.03,0.04,0.09), vec3(0.01,0.015,0.04), pow(hgt, 0.4));
+        vec2 sg = floor(vec2(atan(d.z, d.x) * 180.0, d.y * 260.0));
+        float st = step(0.9965, h(sg)) * smoothstep(0.02, 0.2, d.y);
+        ncol += vec3(0.85,0.9,1.0) * st * (0.6 + 0.4 * h(sg + 3.0));
+        float moon = smoothstep(0.9993, 0.9996, dot(d, normalize(sunDir)));
+        ncol += vec3(0.9,0.93,1.0) * moon + vec3(0.25,0.3,0.45) * pow(max(dot(d, normalize(sunDir)), 0.0), 60.0) * 0.4;
+        gl_FragColor = vec4(mix(col, ncol, night), 1.0);
       }`,
   });
-  scene.add(new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), mat));
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 24), mat);
+  scene.add(sky);
+  return mat;
 }
 
 // ---------------------------------------------------------------- faces (classic catalog-style)
@@ -419,35 +468,53 @@ const ANIMS = {
   shock: () => ({ rSz: 1.2, lSz: -1.2, rSx: 0.3, lSx: 0.3, neckX: 0.15 }),
 };
 const CARRY = { rSx: 1.45, rSz: -0.05, lSx: 1.45, lSz: 0.05 };
+Object.assign(ANIMS, {
+  carry: () => ({ ...CARRY }),
+  hold: () => ({ rSx: 1.35, rSz: -0.1, neckX: 0.05 }),                     // one arm forward (flashlight)
+  point: () => ({ rSx: 1.57, neckY: -0.1 }),
+  sit: () => ({ rHx: 1.5, lHx: 1.5, rSx: 0.35, lSx: 0.35, rSz: -0.15, lSz: 0.15 }),
+  scared: (t) => { const j = Math.sin(t * 55) * 0.035; return { rSx: 0.55, lSx: 0.55, rSz: -0.35, lSz: 0.35, neckX: 0.12, twist: j, leanX: 0.05 + j }; },
+  shiver: (t) => { const j = Math.sin(t * 60) * 0.04; return { twist: j, neckY: j * 2, rSz: 0.12, lSz: -0.12 }; },
+  lookdown: () => ({ neckX: -0.42, leanX: -0.05 }),
+  lookup: () => ({ neckX: 0.35 }),
+  hug: () => ({ rSx: 1.3, lSx: 1.3, rSz: 0.6, lSz: -0.6 }),
+  crouch: () => ({ rHx: 0.9, lHx: 0.9, leanX: -0.35, bob: -0.7, rSx: 0.6, lSx: 0.6 }),
+  arms_out: () => ({ rSz: 1.4, lSz: -1.4 }),
+  facepalm: () => ({ rSx: 2.2, rSz: 0.5, neckX: -0.3 }),
+  nod: (t) => ({ neckX: -0.2 * Math.abs(Math.sin(t * 6)) }),
+  headshake: (t) => ({ neckY: 0.35 * Math.sin(t * 9) }),
+});
 
 // ---------------------------------------------------------------- story evaluation (mirrors roblox/src/Timeline.lua)
 function buildTracks(story) {
   const tracks = {};
   for (const [id, a] of Object.entries(story.actors)) {
-    tracks[id] = { segs: [{ t0: -1e9, t1: -1e9, p0: [a.start[0], a.start[1]], p1: [a.start[0], a.start[1]], y0: a.start[2], y1: a.start[2], walk: false }],
+    tracks[id] = { rides: [], segs: [{ t0: -1e9, t1: -1e9, p0: [a.start[0], a.start[1]], p1: [a.start[0], a.start[1]], y0: a.start[2], y1: a.start[2], h0: a.h || 0, h1: a.h || 0, walk: false }],
       anims: [], faces: [{ t: -1e9, face: a.face || 'smile' }], nums: [{ t: -1e9, value: a.num, fx: null, color: a.num === 0 ? 'red' : 'white' }],
       props: [] };
   }
   const acts = [...story.actions].sort((a, b) => a.t - b.t);
-  const lastPos = (tr) => { const s = tr.segs[tr.segs.length - 1]; return { p: s.p1, y: s.y1, t: s.t1 }; };
+  const lastPos = (tr) => { const s = tr.segs[tr.segs.length - 1]; return { p: s.p1, y: s.y1, t: s.t1, h: s.h1 }; };
   for (const a of acts) {
     const tr = tracks[a.actor];
     if (!tr) continue;
     if (a.a === 'walk') {
-      const { p } = lastPos(tr);
+      const { p, h } = lastPos(tr);
       const dx = a.to[0] - p[0], dz = a.to[1] - p[1], dist = Math.hypot(dx, dz);
-      const yaw = Math.atan2(-dx, -dz) / DEG; // look = (-sin y, 0, -cos y)
-      tr.segs.push({ t0: a.t, t1: a.t + dist / a.speed, p0: p, p1: a.to, y0: yaw, y1: yaw, walk: true, speed: a.speed });
+      const yaw = a.yaw ?? Math.atan2(-dx, -dz) / DEG; // look = (-sin y, 0, -cos y)
+      tr.segs.push({ t0: a.t, t1: a.t + Math.max(dist, 0.01) / a.speed, p0: p, p1: a.to, y0: yaw, y1: yaw, h0: h, h1: a.h ?? h, walk: true, speed: a.speed });
     } else if (a.a === 'place') {
-      tr.segs.push({ t0: a.t, t1: a.t, p0: a.pos, p1: a.pos, y0: a.yaw, y1: a.yaw, walk: false });
+      tr.segs.push({ t0: a.t, t1: a.t, p0: a.pos, p1: a.pos, y0: a.yaw, y1: a.yaw, h0: a.h || 0, h1: a.h || 0, walk: false });
     } else if (a.a === 'turn') {
-      const { p, y } = lastPos(tr);
-      tr.segs.push({ t0: a.t, t1: a.t + (a.d || 0.3), p0: p, p1: p, y0: y, y1: a.yaw, walk: false });
+      const { p, y, h } = lastPos(tr);
+      tr.segs.push({ t0: a.t, t1: a.t + (a.d || 0.3), p0: p, p1: p, y0: y, y1: a.yaw, h0: h, h1: h, walk: false });
     } else if (a.a === 'anim') tr.anims.push({ t0: a.t, t1: a.t + a.d, name: a.name });
     else if (a.a === 'face') tr.faces.push({ t: a.t, face: a.face });
     else if (a.a === 'num') tr.nums.push({ t: a.t, value: a.value, fx: a.fx, color: a.color || 'white' });
     else if (a.a === 'prop') tr.props.push({ t: a.t, on: a.on });
     else if (a.a === 'drop') tr.props.push({ t: a.t, on: false, drop: true });
+    else if (a.a === 'ride') tr.rides.push({ t: a.t, on: a.on, offset: a.offset || [0, 1.2, -1.3], yaw: a.yaw || 0 });
+    else if (a.a === 'unride') tr.rides.push({ t: a.t, on: null });
   }
   return tracks;
 }
@@ -462,7 +529,8 @@ function actorState(tr, t) {
   if (seg.walk && idx > 0) prevYaw = tr.segs[idx - 1].y1;
   const yaw = seg.walk ? shortestYaw(prevYaw, seg.y1, smooth(clamp01((t - seg.t0) / 0.2))) : shortestYaw(seg.y0, seg.y1, smooth(u));
   const walking = seg.walk && t < seg.t1;
-  return { x, z, yaw, walking, walkDist: walking ? (t - seg.t0) * seg.speed : 0, speed: seg.speed || 0, walkT: t - seg.t0, walkEnd: seg.t1 };
+  const h = lerp(seg.h0 || 0, seg.h1 || 0, u);
+  return { x, z, h, yaw, walking, walkDist: walking ? (t - seg.t0) * seg.speed : 0, speed: seg.speed || 0, walkT: t - seg.t0, walkEnd: seg.t1 };
 }
 const stepAt = (list, t) => { let r = list[0]; for (const e of list) if (e.t <= t) r = e; return r; };
 
@@ -521,10 +589,12 @@ export async function init() {
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(new THREE.Color(...(look.fog || [0.78, 0.8, 0.82])), 120, 650);
   const sunDir = new THREE.Vector3(...(look.sunDir || [-0.55, 0.5, 0.67])).normalize();
-  buildSky(scene, sunDir);
-  buildMap(scene, map);
+  const skyMat = buildSky(scene, sunDir);
+  const mapInfo = buildMap(scene, map);
+  const models = await fetch('/shared/models.json').then((r) => r.json()).catch(() => ({}));
 
-  scene.add(new THREE.HemisphereLight(0xcfe0ff, 0x6b6a4a, look.ambient || 0.9));
+  const hemi = new THREE.HemisphereLight(0xcfe0ff, 0x6b6a4a, look.ambient || 0.9);
+  scene.add(hemi);
   const sun = new THREE.DirectionalLight(new THREE.Color(...(look.sunColor || [1.0, 0.86, 0.68])), look.sun || 3.2);
   sun.castShadow = true;
   sun.shadow.mapSize.set(4096, 4096);
@@ -532,6 +602,138 @@ export async function init() {
   sun.shadow.camera.near = 1; sun.shadow.camera.far = 300;
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 2.5;
   scene.add(sun); scene.add(sun.target);
+
+  // ---- lighting presets (story actions {a:'light', preset, d}); 'day' is the story's look
+  const dayFog = new THREE.Color(...(look.fog || [0.78, 0.8, 0.82]));
+  const PRESETS = {
+    day: { night: 0, sun: look.sun || 3.2, sunCol: new THREE.Color(...(look.sunColor || [1.0, 0.86, 0.68])), amb: look.ambient || 0.9, sky: new THREE.Color(0xcfe0ff), gnd: new THREE.Color(0x6b6a4a), fog: dayFog, near: 120, far: 650, exp: look.exposure || 1.15, lamps: 0, windows: 0 },
+    dusk: { night: 0.45, sun: 1.6, sunCol: new THREE.Color(1.0, 0.55, 0.32), amb: 0.55, sky: new THREE.Color(0xb08fb8), gnd: new THREE.Color(0x3a3040), fog: new THREE.Color(0.45, 0.36, 0.42), near: 80, far: 420, exp: 1.1, lamps: 0.6, windows: 0.6 },
+    night: { night: 1, sun: 1.3, sunCol: new THREE.Color(0.62, 0.72, 1.0), amb: 0.95, sky: new THREE.Color(0x6070b0), gnd: new THREE.Color(0x262c44), fog: new THREE.Color(0.06, 0.07, 0.14), near: 55, far: 300, exp: 1.3, lamps: 1, windows: 1 },
+  };
+  const lightKeys = story.actions.filter((a) => a.a === 'light').sort((a, b) => a.t - b.t);
+  const lampLights = mapInfo.lamps.filter((p) => Math.abs(p[0]) < 260).map((p) => {
+    const l = new THREE.PointLight(0xffd9a0, 0, 36, 1.2); l.position.set(p[0], p[1] - 0.6, p[2]); scene.add(l); return l;
+  });
+  for (const g of mapInfo.glass) { g.material = g.material.clone(); g.material.emissive = new THREE.Color(1.0, 0.78, 0.45); g.material.emissiveIntensity = 0; }
+  function lightingAt(t) {
+    let cur = PRESETS[story.lighting?.preset || 'day'], prev = cur, u = 1;
+    for (const k of lightKeys) if (k.t <= t) { prev = cur; cur = PRESETS[k.preset]; u = clamp01((t - k.t) / (k.d || 0.01)); }
+    const L = (a, b) => lerp(a, b, smooth(u)), C = (a, b) => a.clone().lerp(b, smooth(u));
+    return { night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows) };
+  }
+
+  // ---- props: story.props {id: {model, pos:[x,y,z], yaw, scale, visible, colors, hover:{amp,freq}, flap:{amp,freq}, light}}
+  const props = {};
+  for (const [id, pd] of Object.entries(story.props || {})) {
+    const parts = models[pd.model];
+    if (!parts) { console.error('missing model ' + pd.model); continue; }
+    const m = buildModel(parts, pd.colors || {});
+    const holder = new THREE.Group(); holder.add(m.group); scene.add(holder);
+    holder.matrixAutoUpdate = false;
+    for (const lp of m.lights) {
+      const spot = new THREE.SpotLight(0xfff1c8, pd.light ?? 700, 55, 0.45, 0.5, 1.0);
+      spot.position.set(...lp); spot.castShadow = false;
+      const tgt = new THREE.Object3D(); tgt.position.set(lp[0], lp[1] - 0.5, lp[2] - 10);
+      m.group.add(spot); m.group.add(tgt); spot.target = tgt;
+      const cone = new THREE.Mesh(new THREE.ConeGeometry(2.6, 14, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xfff0c0, transparent: true, opacity: 0.09, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide }));
+      cone.rotation.x = Math.PI / 2; cone.position.set(lp[0], lp[1], lp[2] - 7); m.group.add(cone);
+      m.cone = cone; m.spot = spot;
+    }
+    const evs = story.actions.filter((a) => a.prop === id).sort((a, b) => a.t - b.t);
+    props[id] = { def: pd, m, holder, evs };
+  }
+  const BONES = { torso: (a) => [a.torsoPivot, [0, 1, 0]], back: (a) => [a.torsoPivot, [0, 1, 0.5]], chest: (a) => [a.torsoPivot, [0, 1.2, -0.5]],
+    rhand: (a) => [a.rS, [0, -1.6, 0]], lhand: (a) => [a.lS, [0, -1.6, 0]], head: (a) => [a.head, [0, 0, 0]], root: (a) => [a.root, [0, 0, 0]] };
+  function propState(P, t) {
+    const d = P.def;
+    const st = { pos: [...(d.pos || [0, 0, 0])], yaw: d.yaw || 0, scale: d.scale || 1, visible: d.visible !== false, attach: d.attach || null, pitch: 0 };
+    for (const e of P.evs) {
+      if (e.t > t) break;
+      if (e.a === 'show') st.visible = true;
+      else if (e.a === 'hide') st.visible = false;
+      else if (e.a === 'place') { st.pos = [...e.pos]; if (e.yaw !== undefined) st.yaw = e.yaw; st.attach = null; if (e.scale) st.scale = e.scale; }
+      else if (e.a === 'move') {
+        const u = (EASE[e.ease] || EASE.inout)(clamp01((t - e.t) / (e.d || 1)));
+        st.pos = st.pos.map((v, i) => lerp(v, e.to[i], u)); if (e.yaw !== undefined) st.yaw = lerp(st.yaw, e.yaw, u);
+        if (e.scale !== undefined) st.scale = lerp(st.scale, e.scale, u); st.attach = null;
+      } else if (e.a === 'scale') st.scale = lerp(st.scale, e.to, (EASE[e.ease] || EASE.out)(clamp01((t - e.t) / (e.d || 0.5))));
+      else if (e.a === 'attach') st.attach = { actor: e.actor, bone: e.bone || 'rhand', offset: e.offset || [0, 0, 0], rot: e.rot || [0, 0, 0] };
+      else if (e.a === 'detach') { st.attach = null; st.pos = [...e.pos]; if (e.yaw !== undefined) st.yaw = e.yaw; }
+    }
+    return st;
+  }
+  function updateProps(t) {
+    for (const P of Object.values(props)) {
+      const st = propState(P, t), d = P.def;
+      P.holder.visible = st.visible;
+      if (!st.visible) continue;
+      const hov = d.hover ? Math.sin(t * (d.hover.freq || 2) + (d.hover.phase || 0)) * (d.hover.amp || 0.3) : 0;
+      const local = new THREE.Matrix4().compose(new THREE.Vector3(0, hov, 0), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, st.yaw * DEG, 0)), new THREE.Vector3(st.scale, st.scale, st.scale));
+      if (st.attach && actors[st.attach.actor]) {
+        const [bone, off] = BONES[st.attach.bone](actors[st.attach.actor]);
+        bone.updateWorldMatrix(true, false);
+        const o = st.attach.offset;
+        const rel = new THREE.Matrix4().compose(new THREE.Vector3(off[0] + o[0], off[1] + o[1], off[2] + o[2]), new THREE.Quaternion().setFromEuler(new THREE.Euler(...st.attach.rot.map((r) => r * DEG), 'XYZ')), new THREE.Vector3(1, 1, 1));
+        P.holder.matrix.copy(bone.matrixWorld).multiply(rel).multiply(local);
+      } else {
+        P.holder.matrix.makeTranslation(...st.pos).multiply(local);
+      }
+      P.holder.matrixWorldNeedsUpdate = true;
+      if (d.flap) for (const w of P.m.wings) w.piv.rotation.z = w.side * (Math.sin(t * (d.flap.freq || 6)) * (d.flap.amp || 0.5));
+      if (P.m.spot) P.m.cone.material.opacity = 0.09 * (0.4 + lt.night);
+    }
+  }
+  function propWorld(id, localPos) {
+    const P = props[id]; P.holder.updateMatrixWorld(true);
+    return new THREE.Vector3(...(localPos || [0, 0, 0])).applyMatrix4(P.holder.matrixWorld);
+  }
+
+  // ---- particle FX: {a:'fx', kind:'fire'|'shards'|'sparkle'|'smoke', at:[x,y,z] | {prop, local} | {actor, y}, dir, d, n}
+  const fxKeys = story.actions.filter((a) => a.a === 'fx');
+  const fxPool = [];
+  const puffTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); return t; })();
+  for (let i = 0; i < 260; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.visible = false; scene.add(s); fxPool.push(s); }
+  const fxHash = (i) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
+  function fxOrigin(e) {
+    if (Array.isArray(e.at)) return new THREE.Vector3(...e.at);
+    if (e.at.prop) return propWorld(e.at.prop, e.at.local);
+    const st = actorState(tracks[e.at.actor], e.t); return new THREE.Vector3(st.x, 0.2 + st.h + (e.at.y || 3), st.z);
+  }
+  function updateFx(t) {
+    let k = 0;
+    for (const s of fxPool) s.visible = false;
+    for (const e of fxKeys) {
+      const life = e.d || 1, lt0 = t - e.t;
+      if (lt0 < 0 || lt0 > life + 1.2) continue;
+      const o = fxOrigin(e), dir = new THREE.Vector3(...(e.dir || [0, 0, -1])).normalize();
+      const n = e.n || (e.kind === 'fire' ? 70 : 30);
+      for (let i = 0; i < n && k < fxPool.length; i++) {
+        const born = (e.kind === 'fire' || e.kind === 'smoke') ? (i / n) * life : 0, age = lt0 - born;
+        const maxAge = e.kind === 'fire' ? 0.55 : e.kind === 'smoke' ? 1.2 : e.kind === 'shards' ? 0.9 : 1.0;
+        if (age < 0 || age > maxAge) continue;
+        const s = fxPool[k++], u = age / maxAge, r1 = fxHash(i + e.t * 13), r2 = fxHash(i * 3.1 + 1), r3 = fxHash(i * 7.7 + 2);
+        const spread = new THREE.Vector3(r1 - 0.5, r2 - 0.5, r3 - 0.5);
+        let pos, size, col, op;
+        if (e.kind === 'fire') {
+          const sp = (e.speed || 14);
+          pos = o.clone().addScaledVector(dir, sp * age).addScaledVector(spread, 2.2 * age * sp / 6); pos.y += age * 2;
+          size = (e.size || 1) * (0.6 + u * 2.4); col = new THREE.Color().setHSL(0.13 - u * 0.11, 1, 0.6 - u * 0.25); op = 1 - u;
+        } else if (e.kind === 'smoke') {
+          pos = o.clone().addScaledVector(spread, 1.5).add(new THREE.Vector3(0, age * 2.2, 0)); size = 0.8 + u * 2.5; col = new THREE.Color(0.5, 0.5, 0.52); op = 0.5 * (1 - u);
+        } else if (e.kind === 'shards') {
+          const v = spread.clone().multiplyScalar(7); v.y = 3 + r2 * 5;
+          pos = o.clone().addScaledVector(v, age); pos.y -= 9 * age * age; size = 0.22; col = new THREE.Color(...(e.color || [1, 0.96, 0.85])); op = 1 - u * u;
+        } else {
+          const a = i / n * Math.PI * 2 + r1, rr = 0.4 + age * (e.radius || 3);
+          pos = o.clone().add(new THREE.Vector3(Math.cos(a) * rr, Math.sin(a) * rr * 0.7, Math.sin(a * 1.3) * 0.3)); size = 0.5 * (1 - u); col = new THREE.Color(...(e.color || [1, 0.94, 0.45])); op = 1 - u;
+        }
+        s.visible = true; s.position.copy(pos); s.scale.set(size, size, size);
+        s.material.color.copy(col); s.material.opacity = op;
+        s.material.blending = e.kind === 'smoke' || e.kind === 'shards' ? THREE.NormalBlending : THREE.AdditiveBlending;
+      }
+    }
+  }
+  let lt = lightingAt(0);
 
   const actors = {};
   let seed = 1;
@@ -559,24 +761,37 @@ export async function init() {
 
   const resolveLook = (lk, t) => {
     if (Array.isArray(lk)) return new THREE.Vector3(...lk);
-    const st = actorState(tracks[lk.actor], t);
-    return new THREE.Vector3(st.x, 0.2 + lk.y, st.z);
+    if (lk.prop) { const v = propWorld(lk.prop, [0, 0, 0]); v.y += lk.y || 0; return v; }
+    const a = actors[lk.actor]; a.root.updateMatrixWorld(true);
+    return new THREE.Vector3(a.root.position.x, a.root.position.y + lk.y, a.root.position.z);
   };
   const noise = (t, s) => Math.sin(t * 13.1 + s) * 0.5 + Math.sin(t * 7.3 + s * 2.1) * 0.35 + Math.sin(t * 23.7 + s * 0.7) * 0.15;
 
   function renderFrame(t) {
+    lt = lightingAt(t);
+    skyMat.uniforms.night.value = lt.night;
+    sun.intensity = lt.sun; sun.color.copy(lt.sunCol);
+    hemi.intensity = lt.amb; hemi.color.copy(lt.sky); hemi.groundColor.copy(lt.gnd);
+    scene.fog.color.copy(lt.fog); scene.fog.near = lt.near; scene.fog.far = lt.far;
+    renderer.toneMappingExposure = lt.exp;
+    for (const l of lampLights) l.intensity = 260 * lt.lamps;
+    for (const g of mapInfo.glass) g.material.emissiveIntensity = 0.85 * lt.windows;
     let sparkIdx = 0;
     for (const sp of sparkles) sp.visible = false;
     for (const [id, a] of Object.entries(actors)) {
       const tr = tracks[id];
       const st = actorState(tr, t);
-      a.root.position.set(st.x, 0.2, st.z);
+      a.root.position.set(st.x, 0.2 + st.h, st.z);
       a.root.rotation.y = st.yaw * DEG;
+      const ride = tr.rides.filter((r) => r.t <= t).pop();
+      a.riding = ride && ride.on ? ride : null;
       const pose = zeroPose();
       if (st.walking) {
         const ramp = clamp01(st.walkT / 0.12) * clamp01((st.walkEnd - t) / 0.12);
+        const run = clamp01((st.speed - 9) / 6);
         addPose(pose, idlePose(t, a.seed), 1 - ramp);
-        addPose(pose, walkPose(st.walkDist / 4.6 * Math.PI * 2), ramp);
+        addPose(pose, walkPose(st.walkDist / (4.6 + run * 2.4) * Math.PI * 2), ramp * (1 + run * 0.35));
+        pose.leanX -= 0.22 * run * ramp; pose.bob += Math.abs(Math.sin(st.walkDist / (4.6 + run * 2.4) * Math.PI * 2)) * 0.25 * run * ramp;
       } else addPose(pose, idlePose(t, a.seed), 1);
       const propEv = tr.props.filter((p) => p.t <= t).pop();
       const carrying = propEv ? propEv.on : false;
@@ -652,6 +867,18 @@ export async function init() {
       a.sprite.scale.set(2.6 * scale, 0.975 * scale, 1);
       a.sprite.position.x = jitter ? (Math.random() - 0.5) * jitter * 2 : 0;
     }
+
+    for (const a of Object.values(actors)) {
+      if (!a.riding) continue;
+      const host = actors[a.riding.on]; host.root.updateMatrixWorld(true);
+      const o = a.riding.offset;
+      const m = new THREE.Matrix4().compose(new THREE.Vector3(...o), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, (a.riding.yaw || 0) * DEG, 0)), new THREE.Vector3(1, 1, 1));
+      m.premultiply(host.root.matrixWorld);
+      m.decompose(a.root.position, a.root.quaternion, a.root.scale);
+    }
+    for (const a of Object.values(actors)) a.root.updateMatrixWorld(true);
+    updateProps(t);
+    updateFx(t);
 
     let shot = story.shots[0];
     for (const s of story.shots) if (s.t <= t) shot = s;

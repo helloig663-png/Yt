@@ -3,49 +3,19 @@
 {
 "shape": "Ball",
 "size": [
-3.2,
-2.8,
-5.0
-],
-"pos": [
-0,
 3.0,
-0
-],
-"mat": "SmoothPlastic",
-"c": "main"
-},
-{
-"shape": "Ball",
-"size": [
-2.4,
-2.0,
-3.8
-],
-"pos": [
-0,
 2.6,
--0.2
-],
-"mat": "SmoothPlastic",
-"c": "belly"
-},
-{
-"shape": "Ball",
-"size": [
-1.4,
-2.4,
-1.4
+5.6
 ],
 "pos": [
 0,
-4.6,
--2.2
+3.2,
+0.3
 ],
 "mat": "SmoothPlastic",
 "c": "main",
 "rot": [
-25,
+-8,
 0,
 0
 ]
@@ -53,14 +23,44 @@
 {
 "shape": "Ball",
 "size": [
-2.0,
-1.7,
-2.2
+2.7,
+2.7,
+2.6
 ],
 "pos": [
 0,
-5.9,
--3.0
+3.7,
+-1.8
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+2.0,
+1.8,
+4.8
+],
+"pos": [
+0,
+2.75,
+-0.3
+],
+"mat": "SmoothPlastic",
+"c": "belly"
+},
+{
+"shape": "Ball",
+"size": [
+1.5,
+1.6,
+1.5
+],
+"pos": [
+0,
+4.8,
+-2.7
 ],
 "mat": "SmoothPlastic",
 "c": "main"
@@ -69,13 +69,13 @@
 "shape": "Ball",
 "size": [
 1.3,
-1.0,
-1.5
+1.4,
+1.3
 ],
 "pos": [
 0,
-5.6,
--4.1
+5.7,
+-3.1
 ],
 "mat": "SmoothPlastic",
 "c": "main"
@@ -83,14 +83,59 @@
 {
 "shape": "Ball",
 "size": [
+2.0,
+1.7,
+2.0
+],
+"pos": [
+0,
+6.6,
+-3.4
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+1.4,
+1.0,
+1.9
+],
+"pos": [
+0,
+6.3,
+-4.6
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+1.2,
 0.55,
-0.62,
+1.6
+],
+"pos": [
+0,
+5.85,
+-4.4
+],
+"mat": "SmoothPlastic",
+"c": "belly"
+},
+{
+"shape": "Ball",
+"size": [
+0.6,
+0.66,
 0.3
 ],
 "pos": [
 -0.55,
-6.25,
--3.95
+6.9,
+-4.25
 ],
 "mat": "SmoothPlastic",
 "color": [
@@ -102,14 +147,14 @@
 {
 "shape": "Ball",
 "size": [
-0.3,
-0.42,
+0.32,
+0.46,
 0.2
 ],
 "pos": [
--0.55,
-6.25,
--4.08
+-0.56,
+6.88,
+-4.38
 ],
 "mat": "SmoothPlastic",
 "color": [
@@ -127,8 +172,8 @@
 ],
 "pos": [
 -0.5,
-6.38,
--4.17
+7.02,
+-4.47
 ],
 "mat": "SmoothPlastic",
 "color": [
@@ -140,14 +185,14 @@
 {
 "shape": "Ball",
 "size": [
-0.18,
+0.2,
 0.12,
 0.1
 ],
 "pos": [
--0.3,
-5.7,
--4.82
+-0.32,
+6.45,
+-5.5
 ],
 "mat": "SmoothPlastic",
 "color": [
@@ -159,73 +204,195 @@
 {
 "shape": "Wedge",
 "size": [
-0.35,
-0.9,
-0.6
+0.3,
+1.1,
+0.7
 ],
 "pos": [
--0.6,
-6.85,
--2.6
+-0.55,
+7.55,
+-2.9
 ],
 "mat": "SmoothPlastic",
 "c": "accent",
 "rot": [
--25,
+-55,
 0,
 0
 ]
 },
 {
-"shape": "Cylinder",
+"shape": "Wedge",
 "size": [
-1.4,
+0.12,
 0.7,
-0.7
+0.8
 ],
 "pos": [
--0.9,
-1.0,
--1.5
+-1.0,
+6.9,
+-3.0
 ],
 "mat": "SmoothPlastic",
-"c": "main",
+"c": "accent",
 "rot": [
 0,
-0,
-90
+-30,
+-35
 ]
 },
 {
-"shape": "Cylinder",
+"shape": "Ball",
 "size": [
-1.6,
-0.9,
-0.9
+0.95,
+1.5,
+1.0
+],
+"pos": [
+-0.95,
+2.4,
+-1.6
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+0.7,
+1.2,
+0.7
 ],
 "pos": [
 -1.0,
 1.1,
+-1.75
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+0.95,
+0.5,
 1.3
+],
+"pos": [
+-1.0,
+0.28,
+-2.0
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+1.3,
+2.0,
+1.6
+],
+"pos": [
+-1.15,
+2.6,
+1.5
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+0.85,
+1.4,
+0.9
+],
+"pos": [
+-1.2,
+1.1,
+2.0
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+1.05,
+0.5,
+1.5
+],
+"pos": [
+-1.2,
+0.28,
+1.7
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Block",
+"size": [
+3.4,
+0.22,
+0.3
+],
+"pos": [
+-2.6,
+4.95,
+-0.95
 ],
 "mat": "SmoothPlastic",
 "c": "main",
 "rot": [
 0,
 0,
-90
+-8
+],
+"tag": "wingL",
+"pivot": [
+-1.0,
+4.6,
+-0.6
 ]
 },
 {
-"shape": "Block",
+"shape": "Wedge",
 "size": [
-3.6,
-0.18,
-2.6
+0.14,
+3.3,
+3.8
 ],
 "pos": [
 -2.6,
-4.3,
+4.75,
+0.9
+],
+"mat": "SmoothPlastic",
+"c": "accent",
+"rot": [
+0,
+0,
+-96
+],
+"tag": "wingL",
+"pivot": [
+-1.0,
+4.6,
+-0.6
+]
+},
+{
+"shape": "Wedge",
+"size": [
+0.14,
+1.8,
+2.6
+],
+"pos": [
+-4.4,
+5.7,
 0.2
 ],
 "mat": "SmoothPlastic",
@@ -233,52 +400,26 @@
 "rot": [
 0,
 0,
--18
+-104
 ],
 "tag": "wingL",
 "pivot": [
--0.9,
-3.9,
-0.2
-]
-},
-{
-"shape": "Block",
-"size": [
-3.8,
-0.35,
-0.35
-],
-"pos": [
--2.6,
-4.45,
--1.05
-],
-"mat": "SmoothPlastic",
-"c": "main",
-"rot": [
-0,
-0,
--18
-],
-"tag": "wingL",
-"pivot": [
--0.9,
-3.9,
-0.2
+-1.0,
+4.6,
+-0.6
 ]
 },
 {
 "shape": "Ball",
 "size": [
-0.55,
-0.62,
+0.6,
+0.66,
 0.3
 ],
 "pos": [
 0.55,
-6.25,
--3.95
+6.9,
+-4.25
 ],
 "mat": "SmoothPlastic",
 "color": [
@@ -290,14 +431,14 @@
 {
 "shape": "Ball",
 "size": [
-0.3,
-0.42,
+0.32,
+0.46,
 0.2
 ],
 "pos": [
-0.55,
-6.25,
--4.08
+0.56,
+6.88,
+-4.38
 ],
 "mat": "SmoothPlastic",
 "color": [
@@ -315,8 +456,8 @@
 ],
 "pos": [
 0.5,
-6.38,
--4.17
+7.02,
+-4.47
 ],
 "mat": "SmoothPlastic",
 "color": [
@@ -328,14 +469,14 @@
 {
 "shape": "Ball",
 "size": [
-0.18,
+0.2,
 0.12,
 0.1
 ],
 "pos": [
-0.3,
-5.7,
--4.82
+0.32,
+6.45,
+-5.5
 ],
 "mat": "SmoothPlastic",
 "color": [
@@ -347,73 +488,195 @@
 {
 "shape": "Wedge",
 "size": [
-0.35,
-0.9,
-0.6
+0.3,
+1.1,
+0.7
 ],
 "pos": [
-0.6,
-6.85,
--2.6
+0.55,
+7.55,
+-2.9
 ],
 "mat": "SmoothPlastic",
 "c": "accent",
 "rot": [
--25,
+-55,
 0,
 0
 ]
 },
 {
-"shape": "Cylinder",
+"shape": "Wedge",
 "size": [
-1.4,
+0.12,
 0.7,
-0.7
+0.8
 ],
 "pos": [
-0.9,
 1.0,
--1.5
+6.9,
+-3.0
 ],
 "mat": "SmoothPlastic",
-"c": "main",
+"c": "accent",
 "rot": [
 0,
-0,
-90
+30,
+35
 ]
 },
 {
-"shape": "Cylinder",
+"shape": "Ball",
 "size": [
-1.6,
-0.9,
-0.9
+0.95,
+1.5,
+1.0
+],
+"pos": [
+0.95,
+2.4,
+-1.6
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+0.7,
+1.2,
+0.7
 ],
 "pos": [
 1.0,
 1.1,
+-1.75
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+0.95,
+0.5,
 1.3
+],
+"pos": [
+1.0,
+0.28,
+-2.0
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+1.3,
+2.0,
+1.6
+],
+"pos": [
+1.15,
+2.6,
+1.5
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+0.85,
+1.4,
+0.9
+],
+"pos": [
+1.2,
+1.1,
+2.0
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+1.05,
+0.5,
+1.5
+],
+"pos": [
+1.2,
+0.28,
+1.7
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Block",
+"size": [
+3.4,
+0.22,
+0.3
+],
+"pos": [
+2.6,
+4.95,
+-0.95
 ],
 "mat": "SmoothPlastic",
 "c": "main",
 "rot": [
 0,
 0,
-90
+8
+],
+"tag": "wingR",
+"pivot": [
+1.0,
+4.6,
+-0.6
 ]
 },
 {
-"shape": "Block",
+"shape": "Wedge",
 "size": [
-3.6,
-0.18,
-2.6
+0.14,
+3.3,
+3.8
 ],
 "pos": [
 2.6,
-4.3,
+4.75,
+0.9
+],
+"mat": "SmoothPlastic",
+"c": "accent",
+"rot": [
+0,
+0,
+96
+],
+"tag": "wingR",
+"pivot": [
+1.0,
+4.6,
+-0.6
+]
+},
+{
+"shape": "Wedge",
+"size": [
+0.14,
+1.8,
+2.6
+],
+"pos": [
+4.4,
+5.7,
 0.2
 ],
 "mat": "SmoothPlastic",
@@ -421,52 +684,26 @@
 "rot": [
 0,
 0,
-18
+104
 ],
 "tag": "wingR",
 "pivot": [
-0.9,
-3.9,
-0.2
-]
-},
-{
-"shape": "Block",
-"size": [
-3.8,
-0.35,
-0.35
-],
-"pos": [
-2.6,
-4.45,
--1.05
-],
-"mat": "SmoothPlastic",
-"c": "main",
-"rot": [
-0,
-0,
-18
-],
-"tag": "wingR",
-"pivot": [
-0.9,
-3.9,
-0.2
+1.0,
+4.6,
+-0.6
 ]
 },
 {
 "shape": "Ball",
 "size": [
-1.4,
-1.4,
-1.8199999999999998
+1.6,
+1.4400000000000002,
+2.08
 ],
 "pos": [
 0,
-2.9,
-2.8
+3.0,
+3.1
 ],
 "mat": "SmoothPlastic",
 "c": "main"
@@ -474,14 +711,14 @@
 {
 "shape": "Ball",
 "size": [
-1.1,
-1.1,
-1.4300000000000002
+1.25,
+1.125,
+1.625
 ],
 "pos": [
 0,
 2.6,
-3.9
+4.3
 ],
 "mat": "SmoothPlastic",
 "c": "main"
@@ -489,29 +726,44 @@
 {
 "shape": "Ball",
 "size": [
-0.85,
-0.85,
-1.105
-],
-"pos": [
-0,
-2.4,
-4.9
-],
-"mat": "SmoothPlastic",
-"c": "main"
-},
-{
-"shape": "Ball",
-"size": [
-0.6,
-0.6,
-0.78
+0.95,
+0.855,
+1.2349999999999999
 ],
 "pos": [
 0,
 2.3,
-5.8
+5.4
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+0.7,
+0.63,
+0.9099999999999999
+],
+"pos": [
+0,
+2.1,
+6.4
+],
+"mat": "SmoothPlastic",
+"c": "main"
+},
+{
+"shape": "Ball",
+"size": [
+0.5,
+0.45,
+0.65
+],
+"pos": [
+0,
+2.0,
+7.2
 ],
 "mat": "SmoothPlastic",
 "c": "main"
@@ -519,14 +771,14 @@
 {
 "shape": "Wedge",
 "size": [
-0.2,
-0.8,
-0.9
+0.18,
+0.9,
+1.1
 ],
 "pos": [
 0,
-2.7,
-6.4
+2.05,
+8.0
 ],
 "mat": "SmoothPlastic",
 "c": "accent",
@@ -539,14 +791,34 @@
 {
 "shape": "Wedge",
 "size": [
-0.2,
-0.55,
+0.18,
+0.9,
+1.1
+],
+"pos": [
+0,
+2.05,
+8.0
+],
+"mat": "SmoothPlastic",
+"c": "accent",
+"rot": [
+-90,
+0,
+0
+]
+},
+{
+"shape": "Wedge",
+"size": [
+0.16,
+0.6,
 0.7
 ],
 "pos": [
 0,
-4.220000000000001,
--1.2
+4.566,
+-2.2
 ],
 "mat": "SmoothPlastic",
 "c": "accent"
@@ -554,14 +826,14 @@
 {
 "shape": "Wedge",
 "size": [
-0.2,
-0.55,
+0.16,
+0.6,
 0.7
 ],
 "pos": [
 0,
-4.4,
-0.0
+4.33,
+-1.0
 ],
 "mat": "SmoothPlastic",
 "c": "accent"
@@ -569,14 +841,14 @@
 {
 "shape": "Wedge",
 "size": [
-0.2,
-0.55,
+0.16,
+0.6,
 0.7
 ],
 "pos": [
 0,
-4.220000000000001,
-1.2
+4.506,
+0.2
 ],
 "mat": "SmoothPlastic",
 "c": "accent"
@@ -584,14 +856,44 @@
 {
 "shape": "Wedge",
 "size": [
-0.2,
-0.55,
+0.16,
+0.6,
 0.7
 ],
 "pos": [
 0,
-4.055000000000001,
-2.3
+4.242,
+1.4
+],
+"mat": "SmoothPlastic",
+"c": "accent"
+},
+{
+"shape": "Wedge",
+"size": [
+0.16,
+0.6,
+0.7
+],
+"pos": [
+0,
+3.9779999999999998,
+2.6
+],
+"mat": "SmoothPlastic",
+"c": "accent"
+},
+{
+"shape": "Wedge",
+"size": [
+0.16,
+0.6,
+0.7
+],
+"pos": [
+0,
+3.714,
+3.8
 ],
 "mat": "SmoothPlastic",
 "c": "accent"

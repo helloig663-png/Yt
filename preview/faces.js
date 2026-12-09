@@ -58,8 +58,9 @@ export function drawFace(g, style, kind, S = 256) {
     // brows
     const bc = F.browColor || ink, bw = F.brows === 'bushy' ? 8 : F.brows === 'thick' ? 6 : F.brows === 'thin' ? 3 : 4.5;
     const by = EY - (F.eyes === 'small' ? 20 : 26);
-    if (kind === 'angry') line([[x - s * 14, by - 2], [x + s * 10, by + 8]].map(([a, b]) => [a, b]), bw + 1, bc);
-    else if (kind === 'sad' || kind === 'scared') line([[x - s * 12, by + 4], [x + s * 10, by - 4]], bw, bc);
+    // inner end of the brow is the one nearer the face centre (x - s*…)
+    if (kind === 'angry') line([[x - s * 12, by + 8], [x + s * 12, by - 3]], bw + 1, bc);              // inner low  = cross
+    else if (kind === 'sad' || kind === 'scared') line([[x - s * 12, by - 5], [x + s * 12, by + 3]], bw, bc); // inner high = worried
     else if (kind === 'shock') arc(x, by - 2, 13, 1.15, 1.85, bw, bc);
     else if ((F.raisedOne || F.brows === 'raised') && s === 1 && kind !== 'sleep') arc(x, by - 6, 13, 1.15, 1.85, bw, bc);
     else if (F.brows === 'arch') arc(x, by + 4, 14, 1.2, 1.8, bw, bc);

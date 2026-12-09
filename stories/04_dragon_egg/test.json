@@ -1,0 +1,1011 @@
+{
+ "fps": 30,
+ "lighting": {
+  "clockTime": 16.4
+ },
+ "look": {
+  "_doc": "preview grading; Studio equivalents live in roblox/src/MapBuilder.lua applyLighting()",
+  "sunDir": [
+   -0.55,
+   0.5,
+   0.67
+  ],
+  "sunColor": [
+   1.0,
+   0.86,
+   0.68
+  ],
+  "sun": 3.2,
+  "ambient": 0.9,
+  "exposure": 1.15,
+  "grade": "saturate(1.05) contrast(1.12) sepia(0.08)",
+  "bloom": 0.22
+ },
+ "id": "04_test",
+ "title": "test",
+ "duration": 8.0,
+ "map": "dragon_town",
+ "captions": [],
+ "captionChunks": [],
+ "sfx": [],
+ "actors": {
+  "ren": {
+   "name": "Ren",
+   "role": "main character (MC) of every video",
+   "skin": [
+    245,
+    205,
+    48
+   ],
+   "faceStyle": "classic",
+   "face": "smile",
+   "hair": "bald",
+   "hairColor": [
+    0,
+    0,
+    0
+   ],
+   "bodyColors": {
+    "torso": [
+     13,
+     105,
+     172
+    ],
+    "arms": [
+     245,
+     205,
+     48
+    ],
+    "legs": [
+     164,
+     189,
+     71
+    ]
+   },
+   "shirt": {
+    "style": "none"
+   },
+   "pants": {
+    "style": "none"
+   },
+   "shoes": [
+    164,
+    189,
+    71
+   ],
+   "num": null,
+   "start": [
+    -12,
+    -56,
+    180
+   ],
+   "_roblox": "classic noob: BodyColors Head/Arms = Bright yellow (24), Torso = Bright blue (23), Legs = Br. yellowish green (119); no shirt/pants; classic smile face"
+  },
+  "pip": {
+   "name": "Pip",
+   "skin": [
+    241,
+    196,
+    160
+   ],
+   "faceStyle": "sparkle",
+   "face": "smile",
+   "hair": "pigtails",
+   "hairColor": [
+    120,
+    72,
+    36
+   ],
+   "shirt": {
+    "style": "tee",
+    "color": [
+     255,
+     255,
+     255
+    ],
+    "color2": [
+     250,
+     150,
+     190
+    ],
+    "pattern": "stripes",
+    "pinafore": {
+     "color": [
+      110,
+      150,
+      215
+     ],
+     "pattern": "denim"
+    },
+    "patch": {
+     "kind": "heart",
+     "color": [
+      245,
+      90,
+      140
+     ],
+     "x": 0.5,
+     "y": 0.62
+    }
+   },
+   "pants": {
+    "style": "skirt",
+    "color": [
+     110,
+     150,
+     215
+    ],
+    "pattern": "denim",
+    "socks": [
+     250,
+     190,
+     210
+    ],
+    "socksHigh": true
+   },
+   "shoes": [
+    240,
+    90,
+    140
+   ],
+   "num": null,
+   "start": [
+    400,
+    0,
+    0
+   ],
+   "hairColor2": [
+    250,
+    110,
+    170
+   ]
+  },
+  "mom": {
+   "name": "Mom",
+   "skin": [
+    236,
+    188,
+    150
+   ],
+   "faceStyle": "lady",
+   "face": "smile",
+   "hair": "ponytail",
+   "hairColor": [
+    70,
+    44,
+    30
+   ],
+   "shirt": {
+    "style": "tee",
+    "color": [
+     250,
+     248,
+     240
+    ],
+    "cardigan": {
+     "color": [
+      226,
+      172,
+      64
+     ],
+     "buttons": [
+      250,
+      240,
+      220
+     ]
+    },
+    "necklace": [
+     235,
+     200,
+     90
+    ],
+    "belt": {
+     "color": [
+      96,
+      58,
+      32
+     ]
+    }
+   },
+   "pants": {
+    "style": "jeans",
+    "color": [
+     46,
+     62,
+     110
+    ],
+    "cuffs": true
+   },
+   "shoes": [
+    150,
+    40,
+    50
+   ],
+   "num": null,
+   "start": [
+    400,
+    0,
+    0
+   ],
+   "hairColor2": [
+    230,
+    200,
+    90
+   ]
+  },
+  "grandma": {
+   "name": "Grandma",
+   "skin": [
+    240,
+    200,
+    168
+   ],
+   "faceStyle": "granny",
+   "face": "smile",
+   "hair": "granny_bun",
+   "hairColor": [
+    220,
+    220,
+    226
+   ],
+   "shirt": {
+    "style": "dress",
+    "color": [
+     170,
+     140,
+     200
+    ],
+    "color2": [
+     230,
+     200,
+     240
+    ],
+    "color3": [
+     250,
+     240,
+     220
+    ],
+    "pattern": "floral",
+    "cardigan": {
+     "color": [
+      236,
+      170,
+      190
+     ],
+     "buttons": [
+      255,
+      255,
+      255
+     ]
+    },
+    "necklace": [
+     250,
+     250,
+     245
+    ]
+   },
+   "pants": {
+    "style": "longskirt",
+    "color": [
+     170,
+     140,
+     200
+    ],
+    "color2": [
+     230,
+     200,
+     240
+    ],
+    "color3": [
+     250,
+     240,
+     220
+    ],
+    "pattern": "floral"
+   },
+   "shoes": [
+    110,
+    80,
+    70
+   ],
+   "num": null,
+   "start": [
+    400,
+    0,
+    0
+   ],
+   "hairColor2": [
+    140,
+    100,
+    180
+   ]
+  },
+  "mia": {
+   "name": "Mia",
+   "skin": [
+    244,
+    186,
+    146
+   ],
+   "faceStyle": "smug",
+   "face": "smile",
+   "hair": "buns",
+   "hairColor": [
+    214,
+    36,
+    24
+   ],
+   "shirt": {
+    "style": "tee",
+    "color": [
+     30,
+     30,
+     36
+    ],
+    "jacket": {
+     "color": [
+      196,
+      36,
+      48
+     ],
+     "sleeves": [
+      245,
+      245,
+      240
+     ],
+     "cuff": [
+      196,
+      36,
+      48
+     ],
+     "trim": [
+      245,
+      245,
+      240
+     ],
+     "letter": "M",
+     "letterColor": [
+      245,
+      200,
+      50
+     ],
+     "letterEdge": [
+      255,
+      255,
+      255
+     ]
+    }
+   },
+   "pants": {
+    "style": "skirt",
+    "color": [
+     30,
+     30,
+     36
+    ],
+    "color2": [
+     196,
+     36,
+     48
+    ],
+    "color3": [
+     240,
+     240,
+     240
+    ],
+    "pattern": "plaid",
+    "socks": [
+     250,
+     250,
+     250
+    ],
+    "socksHigh": true,
+    "socksStripe": [
+     196,
+     36,
+     48
+    ]
+   },
+   "shoes": [
+    245,
+    245,
+    245
+   ],
+   "num": null,
+   "start": [
+    196,
+    -26,
+    90
+   ]
+  },
+  "mailman": {
+   "name": "Mailman",
+   "skin": [
+    198,
+    140,
+    98
+   ],
+   "faceStyle": "confident",
+   "face": "smile",
+   "hair": "cap",
+   "hairColor": [
+    40,
+    30,
+    24
+   ],
+   "shirt": {
+    "style": "tee",
+    "color": [
+     150,
+     190,
+     230
+    ],
+    "collar": [
+     30,
+     50,
+     110
+    ],
+    "patch": {
+     "kind": "envelope",
+     "color": [
+      250,
+      250,
+      250
+     ],
+     "ink": [
+      200,
+      40,
+      40
+     ],
+     "x": 0.28,
+     "y": 0.3
+    },
+    "strap": [
+     120,
+     80,
+     44
+    ]
+   },
+   "pants": {
+    "style": "shorts",
+    "color": [
+     30,
+     40,
+     80
+    ],
+    "stripe": [
+     200,
+     40,
+     40
+    ],
+    "socks": [
+     30,
+     40,
+     80
+    ],
+    "socksHigh": true
+   },
+   "shoes": [
+    30,
+    30,
+    30
+   ],
+   "num": null,
+   "start": [
+    400,
+    0,
+    0
+   ],
+   "hatColor": [
+    30,
+    60,
+    140
+   ]
+  },
+  "hobbs": {
+   "name": "Mr. Hobbs",
+   "skin": [
+    232,
+    186,
+    152
+   ],
+   "faceStyle": "elder",
+   "face": "smile",
+   "hair": "horseshoe",
+   "hairColor": [
+    190,
+    190,
+    196
+   ],
+   "shirt": {
+    "style": "long",
+    "color": [
+     190,
+     214,
+     235
+    ],
+    "vest": {
+     "color": [
+      110,
+      80,
+      52
+     ],
+     "color2": [
+      180,
+      140,
+      90
+     ],
+     "color3": [
+      80,
+      56,
+      36
+     ],
+     "pattern": "argyle"
+    },
+    "collar": [
+     245,
+     245,
+     250
+    ],
+    "bowtie": [
+     170,
+     40,
+     40
+    ]
+   },
+   "pants": {
+    "style": "pants",
+    "color": [
+     110,
+     110,
+     116
+    ],
+    "cuffs": true
+   },
+   "shoes": [
+    60,
+    44,
+    32
+   ],
+   "num": null,
+   "start": [
+    400,
+    0,
+    0
+   ]
+  }
+ },
+ "props": {
+  "backpack": {
+   "model": "backpack",
+   "attach": {
+    "actor": "ren",
+    "bone": "back",
+    "offset": [
+     0,
+     0,
+     0.45
+    ],
+    "rot": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  "flash": {
+   "model": "flashlight",
+   "visible": false
+  },
+  "bigdragon": {
+   "model": "dragon",
+   "pos": [
+    214,
+    1.0,
+    -60
+   ],
+   "yaw": 150,
+   "scale": 2.6,
+   "colors": {
+    "main": [
+     200,
+     40,
+     40
+    ],
+    "accent": [
+     250,
+     190,
+     60
+    ],
+    "belly": [
+     240,
+     150,
+     90
+    ]
+   },
+   "flap": {
+    "amp": 0.35,
+    "freq": 3
+   }
+  },
+  "tiny": {
+   "model": "dragon",
+   "pos": [
+    -10,
+    0.2,
+    -59
+   ],
+   "yaw": 160,
+   "scale": 0.22,
+   "colors": {
+    "main": [
+     60,
+     120,
+     230
+    ],
+    "accent": [
+     250,
+     210,
+     50
+    ],
+    "belly": [
+     150,
+     200,
+     250
+    ]
+   },
+   "hover": {
+    "amp": 0.05,
+    "freq": 5
+   },
+   "flap": {
+    "amp": 0.6,
+    "freq": 14
+   }
+  },
+  "egg": {
+   "model": "egg",
+   "pos": [
+    -14,
+    0.2,
+    -59
+   ],
+   "colors": {
+    "main": [
+     240,
+     230,
+     200
+    ],
+    "accent": [
+     90,
+     140,
+     220
+    ]
+   }
+  },
+  "stone": {
+   "model": "egg_stone",
+   "pos": [
+    17.5,
+    0.8,
+    24.5
+   ]
+  },
+  "dog": {
+   "model": "dog_sleep",
+   "pos": [
+    -6,
+    0.2,
+    -54
+   ],
+   "yaw": 120
+  }
+ },
+ "actions": [
+  {
+   "t": 0,
+   "a": "face",
+   "actor": "ren",
+   "face": "scared"
+  },
+  {
+   "t": 0,
+   "a": "anim",
+   "actor": "ren",
+   "name": "scared",
+   "d": 2
+  },
+  {
+   "t": 2,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    202,
+    -40
+   ],
+   "yaw": -90,
+   "h": 12.13
+  },
+  {
+   "t": 2,
+   "a": "face",
+   "actor": "ren",
+   "face": "scared"
+  },
+  {
+   "t": 3.0,
+   "a": "fx",
+   "kind": "fire",
+   "at": {
+    "prop": "bigdragon",
+    "local": [
+     0,
+     5.6,
+     -4.6
+    ]
+   },
+   "dir": [
+    0.4,
+    0.2,
+    -1
+   ],
+   "d": 0.8,
+   "size": 2.2
+  },
+  {
+   "t": 4,
+   "a": "light",
+   "preset": "night",
+   "d": 0.01
+  },
+  {
+   "t": 4,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    -8,
+    -70
+   ],
+   "yaw": 200
+  },
+  {
+   "t": 4,
+   "a": "attach",
+   "prop": "flash",
+   "actor": "ren",
+   "bone": "rhand",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    -90,
+    0,
+    0
+   ]
+  },
+  {
+   "t": 4,
+   "a": "show",
+   "prop": "flash"
+  },
+  {
+   "t": 4,
+   "a": "anim",
+   "actor": "ren",
+   "name": "hold",
+   "d": 2
+  },
+  {
+   "t": 4,
+   "a": "face",
+   "actor": "ren",
+   "face": "scared"
+  },
+  {
+   "t": 6,
+   "a": "place",
+   "actor": "pip",
+   "pos": [
+    0,
+    0
+   ],
+   "yaw": 0
+  },
+  {
+   "t": 6,
+   "a": "ride",
+   "actor": "pip",
+   "on": "ren",
+   "offset": [
+    0,
+    0.9,
+    -1.4
+   ]
+  },
+  {
+   "t": 6,
+   "a": "anim",
+   "actor": "pip",
+   "name": "sit",
+   "d": 3
+  },
+  {
+   "t": 6,
+   "a": "anim",
+   "actor": "ren",
+   "name": "carry",
+   "d": 3
+  },
+  {
+   "t": 6,
+   "a": "hide",
+   "prop": "flash"
+  },
+  {
+   "t": 6,
+   "a": "walk",
+   "actor": "ren",
+   "to": [
+    -12,
+    -58
+   ],
+   "speed": 14
+  },
+  {
+   "t": 6,
+   "a": "face",
+   "actor": "pip",
+   "face": "sad"
+  },
+  {
+   "t": 7,
+   "a": "fx",
+   "kind": "shards",
+   "at": {
+    "prop": "egg",
+    "local": [
+     0,
+     0.8,
+     0
+    ]
+   },
+   "d": 0.8
+  }
+ ],
+ "shots": [
+  {
+   "id": "edge",
+   "t": 0,
+   "d": 2,
+   "ease": "linear",
+   "fov": [
+    45,
+    45
+   ],
+   "from": {
+    "pos": [
+     -6,
+     4.5,
+     -46
+    ],
+    "look": [
+     -12,
+     4,
+     -62
+    ]
+   },
+   "to": {
+    "pos": [
+     -6,
+     4.5,
+     -46
+    ],
+    "look": [
+     -12,
+     4,
+     -62
+    ]
+   }
+  },
+  {
+   "id": "pool",
+   "t": 2,
+   "d": 2,
+   "ease": "linear",
+   "fov": [
+    55,
+    55
+   ],
+   "from": {
+    "pos": [
+     226,
+     10,
+     -30
+    ],
+    "look": [
+     214,
+     7,
+     -58
+    ]
+   },
+   "to": {
+    "pos": [
+     226,
+     10,
+     -30
+    ],
+    "look": [
+     214,
+     7,
+     -58
+    ]
+   }
+  },
+  {
+   "id": "woods",
+   "t": 4,
+   "d": 2,
+   "ease": "linear",
+   "fov": [
+    48,
+    48
+   ],
+   "from": {
+    "pos": [
+     -7,
+     4.4,
+     -64
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.5
+    }
+   },
+   "to": {
+    "pos": [
+     -7,
+     4.4,
+     -64
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.5
+    }
+   }
+  },
+  {
+   "id": "carry",
+   "t": 6,
+   "d": 2,
+   "ease": "linear",
+   "fov": [
+    50,
+    50
+   ],
+   "from": {
+    "pos": [
+     -4,
+     4.5,
+     -48
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4
+    }
+   },
+   "to": {
+    "pos": [
+     -4,
+     4.5,
+     -48
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4
+    }
+   }
+  }
+ ]
+}

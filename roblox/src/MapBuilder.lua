@@ -11,44 +11,76 @@ local function material(name)
 	return (ok and m) or Enum.Material.SmoothPlastic
 end
 
+-- One JSON part -> one Roblox part. Shared by the map, the prop models and the sign texts.
+-- Ball with unequal sizes = ellipsoid: a block Part with a SpecialMesh Sphere (fills the part's box), like catalog hair.
+function MapBuilder.makePart(p, color)
+	local part
+	local ellipsoid = p.shape == "Ball" and not (p.size[1] == p.size[2] and p.size[2] == p.size[3])
+	if p.shape == "Ball" and not ellipsoid then
+		part = Instance.new("Part")
+		part.Shape = Enum.PartType.Ball
+	elseif p.shape == "Wedge" then
+		part = Instance.new("WedgePart") -- tall face at +Z, slope down toward -Z (same as the JSON)
+	elseif p.shape == "Cylinder" then
+		part = Instance.new("Part")
+		part.Shape = Enum.PartType.Cylinder -- length runs along X, same as the JSON
+	else
+		part = Instance.new("Part")
+	end
+	part.Name = p.name or "Part"
+	part.Anchored = true
+	part.CanCollide = false
+	part.Size = Vector3.new(p.size[1], p.size[2], p.size[3])
+	local r = p.rot or { 0, 0, 0 }
+	part.CFrame = CFrame.new(p.pos[1], p.pos[2], p.pos[3]) * CFrame.Angles(math.rad(r[1]), math.rad(r[2]), math.rad(r[3]))
+	local c = color or p.color or { 200, 200, 200 }
+	part.Color = Color3.fromRGB(c[1], c[2], c[3])
+	part.Material = material(p.mat)
+	part.Transparency = p.transp or 0
+	part.CastShadow = not p.noShadow
+	part.TopSurface = Enum.SurfaceType.Smooth
+	part.BottomSurface = Enum.SurfaceType.Smooth
+	if ellipsoid then
+		local mesh = Instance.new("SpecialMesh")
+		mesh.MeshType = Enum.MeshType.Sphere
+		mesh.Parent = part
+	end
+	if p.mat == "Neon" then
+		local light = Instance.new("PointLight")
+		light.Name = "NightLight"
+		light.Brightness = 1.2
+		light.Range = 22
+		light.Color = part.Color
+		light.Enabled = false -- turned on by the Director's night lighting
+		light.Parent = part
+	end
+	if p.text then
+		local gui = Instance.new("SurfaceGui")
+		gui.Face = Enum.NormalId[p.text.face or "Front"]
+		gui.SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud
+		gui.PixelsPerStud = 60
+		local label = Instance.new("TextLabel")
+		label.Size = UDim2.fromScale(1, 1)
+		local bg = p.text.bg or c
+		label.BackgroundColor3 = Color3.fromRGB(bg[1], bg[2], bg[3])
+		local tc = p.text.color or { 255, 255, 255 }
+		label.TextColor3 = Color3.fromRGB(tc[1], tc[2], tc[3])
+		label.Text = p.text.text
+		label.TextScaled = true
+		label.FontFace = Font.new("rbxasset://fonts/families/SourceSansPro.json", Enum.FontWeight.Heavy)
+		label.Parent = gui
+		gui.Parent = part
+	end
+	return part
+end
+
 function MapBuilder.build(mapData, parent)
 	local model = Instance.new("Model")
 	model.Name = "StoryMap"
 	for i, p in ipairs(mapData.parts) do
-		local part
-		if p.shape == "Ball" then
-			local b = Instance.new("Part")
-			b.Shape = Enum.PartType.Ball
-			part = b
-		elseif p.shape == "Wedge" then
-			part = Instance.new("WedgePart") -- tall face at +Z, slope down toward -Z (same as the JSON)
-		elseif p.shape == "Cylinder" then
-			local c = Instance.new("Part")
-			c.Shape = Enum.PartType.Cylinder -- length runs along X, same as the JSON
-			part = c
-		else
-			part = Instance.new("Part")
-		end
+		local part = MapBuilder.makePart(p)
 		part.Name = p.name or ("Part" .. i)
-		part.Anchored = true
-		part.Size = Vector3.new(p.size[1], p.size[2], p.size[3])
-		local r = p.rot or { 0, 0, 0 }
-		part.CFrame = CFrame.new(p.pos[1], p.pos[2], p.pos[3])
-			* CFrame.Angles(math.rad(r[1]), math.rad(r[2]), math.rad(r[3]))
-		part.Color = Color3.fromRGB(p.color[1], p.color[2], p.color[3])
-		part.Material = material(p.mat)
-		part.Transparency = p.transp or 0
-		part.CastShadow = not p.noShadow
-		part.TopSurface = Enum.SurfaceType.Smooth
-		part.BottomSurface = Enum.SurfaceType.Smooth
-		if p.mat == "Neon" then
-			local light = Instance.new("PointLight")
-			light.Brightness = 0.6
-			light.Range = 14
-			light.Color = part.Color
-			light.Enabled = false -- daytime; set true for night stories
-			light.Parent = part
-		end
+		part.CanCollide = true
 		part.Parent = model
 	end
 	model.Parent = parent
