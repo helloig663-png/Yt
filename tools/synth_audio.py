@@ -115,6 +115,95 @@ def sfx(name):
     if name == 'step':
         d = 0.06; n = int(d * SR); t = np.arange(n) / SR
         return bandnoise(n, 150, 1800) * np.exp(-t * 70) * 0.10
+    T = lambda d: (int(d * SR), np.arange(int(d * SR)) / SR)
+    if name == 'crack':  # egg shell crack: two sharp clicks + crunchy noise
+        n, t = T(0.35)
+        s = bandnoise(n, 1500, 7000) * np.exp(-t * 40) * 0.6
+        s[int(0.06 * SR):] += bandnoise(n - int(0.06 * SR), 900, 5000) * np.exp(-t[: n - int(0.06 * SR)] * 30) * 0.5
+        return s
+    if name == 'stone':  # grinding into stone
+        n, t = T(0.7)
+        return bandnoise(n, 80, 900) * np.minimum(1, t / 0.05) * np.exp(-t * 3) * 0.7
+    if name == 'splash':
+        n, t = T(0.9)
+        return (bandnoise(n, 400, 6000) * np.exp(-t * 4.5) + bandnoise(n, 80, 400) * np.exp(-t * 9)) * 0.55
+    if name in ('roar', 'fire'):  # rumbly breath / fire whoosh
+        d = 1.1 if name == 'roar' else 0.9
+        n, t = T(d)
+        env = np.minimum(1, t / 0.08) * np.exp(-t * 2.2)
+        rumble = np.sin(2 * np.pi * (70 + 30 * np.sin(2 * np.pi * 7 * t)) * t) * 0.5 if name == 'roar' else 0
+        return (sweep_noise(d, 300 if name == 'roar' else 700, 1200 if name == 'roar' else 3000, 0.8) + rumble) * env * 0.6
+    if name == 'bark':
+        out = np.zeros(int(0.7 * SR))
+        for st in (0.0, 0.3):
+            n, t = T(0.16)
+            f = 420 * np.exp(-t * 6) + 180
+            b = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.25 + bandnoise(n, 300, 2500) * 0.4
+            out[int(st * SR): int(st * SR) + n] += b * np.exp(-t * 14)
+        return out * 0.7
+    if name == 'snore':
+        n, t = T(1.4)
+        return bandnoise(n, 90, 500) * (0.5 + 0.5 * np.sin(2 * np.pi * 0.8 * t - 1.5)) * 0.35
+    if name == 'tick':
+        out = np.zeros(int(1.6 * SR))
+        for k in range(4):
+            n, t = T(0.04)
+            out[int(k * 0.4 * SR): int(k * 0.4 * SR) + n] += bandnoise(n, 2000, 8000) * np.exp(-t * 120) * 0.6
+        return out
+    if name == 'door':
+        n, t = T(0.5)
+        return (np.sin(2 * np.pi * 90 * t) * np.exp(-t * 14) + bandnoise(n, 200, 1600) * np.exp(-t * 20)) * 0.6
+    if name == 'wind':
+        return sweep_noise(2.0, 250, 700, 0.5) * np.sin(np.pi * np.arange(int(2.0 * SR)) / SR / 2.0) * 0.35
+    if name == 'stuck':  # boing + rustle
+        n, t = T(0.6)
+        f = 260 + 120 * np.sin(2 * np.pi * 9 * t) * np.exp(-t * 4)
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 5) * 0.35 + bandnoise(n, 1500, 6000) * np.exp(-t * 6) * 0.2
+    if name in ('yell', 'echo'):  # distant calls (a muffled tone with echo)
+        d = 1.6; n, t = T(d)
+        base = np.zeros(n)
+        for k, a in enumerate((1, 0.45, 0.2)):
+            st = int(k * 0.35 * SR); m = int(0.35 * SR)
+            tt = np.arange(m) / SR
+            base[st: st + m] += np.sin(2 * np.pi * (480 if name == 'echo' else 330) * tt) * np.sin(np.pi * tt / 0.35) * a
+        sos = butter(2, 900, fs=SR, output='sos')
+        return sosfilt(sos, base) * 0.25
+    if name == 'heartbeat':
+        out = np.zeros(int(0.9 * SR))
+        for st, a in ((0.0, 1.0), (0.22, 0.7)):
+            n, t = T(0.15)
+            out[int(st * SR): int(st * SR) + n] += np.sin(2 * np.pi * 55 * t) * np.exp(-t * 22) * a
+        return out * 0.9
+    if name == 'rustle':
+        n, t = T(0.8)
+        return bandnoise(n, 1200, 7000) * (np.abs(np.sin(2 * np.pi * 9 * t)) ** 3) * np.exp(-t * 2) * 0.4
+    if name == 'howl':
+        d = 2.2; n, t = T(d)
+        f = 380 + 260 * np.sin(np.pi * t / d) + 8 * np.sin(2 * np.pi * 5 * t)
+        s = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.sin(np.pi * t / d) ** 1.5
+        sos = butter(2, 1500, fs=SR, output='sos')
+        return sosfilt(sos, s) * 0.32
+    if name == 'hoot':
+        out = np.zeros(int(0.9 * SR))
+        for st in (0.0, 0.32):
+            n, t = T(0.22)
+            out[int(st * SR): int(st * SR) + n] += np.sin(2 * np.pi * 420 * t) * np.sin(np.pi * t / 0.22) * 0.35
+        return out
+    if name == 'cheer':  # crowd: many noisy voices
+        n, t = T(2.2)
+        s = bandnoise(n, 300, 3000) * (0.6 + 0.4 * np.sin(2 * np.pi * 3.3 * t) * np.sin(2 * np.pi * 1.7 * t))
+        return s * np.minimum(1, t / 0.2) * np.exp(-t * 0.9) * 0.45
+    if name == 'silence':
+        return np.zeros(int(0.1 * SR))
+    if name == 'flutter':
+        n, t = T(0.7)
+        return bandnoise(n, 600, 3000) * (np.abs(np.sin(2 * np.pi * 22 * t)) ** 4) * np.exp(-t * 2.5) * 0.35
+    if name == 'laugh':
+        out = np.zeros(int(1.0 * SR))
+        for k in range(5):
+            n, t = T(0.12)
+            out[int(k * 0.17 * SR): int(k * 0.17 * SR) + n] += np.sin(2 * np.pi * (520 - k * 25) * t) * np.sin(np.pi * t / 0.12) * 0.3
+        return out
     raise ValueError(name)
 
 
