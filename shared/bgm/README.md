@@ -8,5 +8,5 @@ the track in the YouTube app at upload.
 |---|---|---|
 | Imagination / fantasy | 7 Weeks & 3 Days | `fantasy_7_weeks_3_days.mp3` (3:01) |
 | Horror | Numbers | `horror_numbers.mp3` (3:03) |
-| Weird world / strange rules | Hey Kids | not sent yet |
-| My idea | whichever of the three fits the story's mood | |
+| Weird world / strange rules | Numbers (user's choice) | `horror_numbers.mp3` |
+| My idea | whichever fits the story's mood | |

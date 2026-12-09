@@ -93,7 +93,7 @@ Fold anything general into the skills, then commit.
 9. **Only some** videos end on a mystery that makes the audience want a part 2. Most end fully resolved.
 10. Learn from every session (`LESSONS.md`) and improve.
 11. **You add all SFX and the genre's BGM.** The user only gives the voice. BGM files are in `shared/bgm/` (see its README):
-    Fantasy → `fantasy_7_weeks_3_days.mp3`, Horror → `horror_numbers.mp3`, Weird world → "Hey Kids" (no file yet), My idea → pick
+    Fantasy → `fantasy_7_weeks_3_days.mp3`, Horror → `horror_numbers.mp3`, Weird world → `horror_numbers.mp3` (Numbers, same as horror), My idea → pick
     whichever fits. Mix with `tools/finish_short.sh <vo> <render> <thumb> <out> <speed> shared/bgm/<file>`: looped to length, about
     18% volume, ducked under the voice, fading in and out. Render with `"bgm": "youtube"` / `--no-music` so the synth music doesn't
     clash. If the genre's file is missing, ask the user to attach it. As a fallback, export voice + SFX only and tell them
