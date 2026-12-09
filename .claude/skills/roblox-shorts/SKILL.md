@@ -9,8 +9,8 @@ Everything here was taught by the user or learned while working with them. Follo
 
 ## How the user wants to work
 
-- **"Start vid" command:** when the user writes "Start vid", follow `.claude/skills/start-vid/SKILL.md`.
-  List 6 numbered topics (5 original ideas plus "6. Your idea") and wait for their pick.
+- **"Start vid" command:** when the user writes "start vid", follow the **in-this-story** skill
+  (`.claude/skills/in-this-story/SKILL.md`): genre, then topics, script approval, cast, video, voiceover, mix, QA, thumbnail frame and delivery.
 - **Length = the channels' average: about 2:36 (156 s)**, the mean of the 8 studied shorts
   (range 1:53–2:55). With Adam at 1.4× that's about 540 words. **Only make it longer or shorter when the user says so.**
   (The 15–30 s trials were for the first style check. Don't default to them any more.)

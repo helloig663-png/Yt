@@ -1,0 +1,96 @@
+---
+name: in-this-story
+description: In this story. The user's "start vid" workflow for making a Roblox "In this world" YouTube Short, from genre and topic through script, cast, video, voiceover, mix, frame-by-frame QA, thumbnail frame and delivery. Run it whenever the user writes "start vid" (any capitalisation) or asks to make a new Roblox story video.
+---
+
+# In this story: the "start vid" workflow for Roblox "In this world" Shorts
+
+The user writes **"start vid"**. Then work through the steps below **in order**, one at a time, waiting for the
+user wherever it says so. Use `.claude/skills/roblox-shorts/SKILL.md` for all style, story, pacing, pipeline and
+tool details. Before starting, read `LESSONS.md` in this folder and apply it.
+
+**When you talk to the user, don't announce step numbers.** Just ask plainly, e.g. "Choose genre:".
+
+## The steps
+
+1. **Genre.** Say "Choose genre:" and list:
+   1. Horror
+   2. Imagination / fantasy
+   3. Weird world / strange rules
+
+   Wait for their pick.
+
+2. **Topics.** List 6 options in that genre:
+   - **1–5:** original, interesting ideas, each with a title and a short summary (1–2 sentences: the rule
+     plus a hook, without giving away the twist). Titles start "In This World, …" plus one emoji.
+   - **6: My idea.** The user gives their own.
+
+   Wait for their pick.
+
+3. **Script.**
+   - If they picked 1–5, write the script.
+   - If they picked "My idea", **ask first** whether you should write the script from their idea or they'll give
+     their own script. If they give one, use it as written (only suggest fixes).
+   - Then present the script, **wait for approval**, and edit only what they ask until they approve.
+   - Once it's approved, **lay out the cast**: every named or speaking character with name, role, and look
+     (skin colour, face style, hair or hat, shirt and pants style and colours, accessories). Background NPCs aren't
+     listed but must stay consistent too. Save it in `stories/<id>/CAST.md`.
+
+4. **Generate the video** (story.json, map, shots, actions, SFX, render, Studio file). Don't send it yet.
+   Tell the user right away if anything goes wrong.
+
+5. **Ask for the voiceover:** "Send the voiceover." Give the narration as **one block with no blank lines** for
+   ElevenLabs Adam (`pNInz6obpgDQGcFmaJgB`). The user only provides the voice; you add every SFX and the music.
+
+6. **Speed it up 1.3×–1.4× with the pitch raised** (chipmunk style: speed and pitch together, using a resample, not a
+   time-stretch). Pick the rate that best fits the pacing.
+
+7. **Mix voice and video.** Re-time the shots, actions, SFX and captions to the voice's word timings
+   (`tools/retime_to_vo.py`), re-render, and mix (`tools/mix_vo.sh <raw.mp3> <video> <out> <speed>`). Adjust anything
+   that needs it. If a change would alter the story or the look, tell the user and ask.
+
+8. **Double-check frame by frame before sending.** At minimum:
+   - Look at contact sheets of **every shot**: its first, middle and last frame, plus every caption change.
+   - Check for: limbs or bodies **clipping** through walls, props, floors or each other; characters
+     **overlapping**; faces blocked by walkers or props; backs to camera on emotional lines.
+   - Check **subtitles**: every word matches the voice exactly, appears when it's said, has no typos, and doesn't
+     hang into the next shot or sit over a face.
+   - Check that the voiceover starts at the right time, isn't cut off at the end, and that music and SFX never drown it out.
+   - Check that characters look the same in every shot (cast sheet), that faces change with the emotion, and that
+     the camera moves (push-ins, pull-outs, orbits, snap zooms) rather than sitting still.
+   - Check the format: **1080×1920, 9:16, 30 fps, H.264 + AAC, under 3:00**.
+
+   Fix everything found, then check again.
+
+9. **Thumbnail frame.** Pick the most striking frame in the video (usually the monster, the reveal or the hook)
+   and put it as **the first frame only** (1 frame, 1/30 s) at the very start, so it can be chosen as the Shorts
+   thumbnail. The voice and captions start right after it.
+
+10. **Send the video** (SendUserFile, display: render) and ask if anything should be corrected or changed.
+    Then commit and push.
+
+**After every session, add what went wrong, what the user changed and what worked to `LESSONS.md`.**
+Fold anything general into the skills, then commit.
+
+## Rules (always)
+
+1. Don't announce steps. Just ask ("Choose genre:", "Choose a topic:", "Approve the script?", "Send the voiceover.").
+2. It's for **YouTube Shorts**: 1080×1920 vertical, 9:16, 30 fps, under 3 minutes. Default length is the channels'
+   average, **about 2:36**. Only make it longer or shorter if the user says so.
+3. Every story needs a **plot twist** and must be interesting all the way through (engagement rules in roblox-shorts).
+4. **Every video starts with "In this world, …"** plus the topic, as the first spoken line and first captions.
+5. If anything goes wrong while making the video, **tell the user**.
+6. Ideas must be **original**: copy the channels' style, never their stories.
+7. **As Roblox as possible:** R6, classic catalog look, classic faces, Studio materials, Future lighting, signs and props.
+8. Choose the characters yourself, following the learned style, unless the user asks for specific ones.
+9. **Only some** videos end on a mystery that makes the audience want a part 2. Most end fully resolved.
+10. Learn from every session (`LESSONS.md`) and improve.
+11. **You add all SFX and music.** The user only gives the voice.
+12. **Characters stay consistent** in every shot: same face style, hair, clothes, colours. Background NPCs too.
+13. **Lay out all characters** after the script is approved (`CAST.md`). Background NPCs don't need listing.
+14. **Subtitles must be correct**: exact words, exact timing.
+15. **The voiceover must be placed correctly**: synced to the actions and cuts, not cut off, not buried.
+16. **Expressive characters:** faces change with every emotion (happy, laugh, sad, shock, scared, angry, sleeping), with
+    matching animations (cheer, point, recoil, slump, run).
+17. **Camera:** always moving. Use push-ins and pull-outs, snap zooms on reactions, orbits, tracking, tilt-ups for
+    reveals, low angles on threats, high wides for scale, and shake on impacts.
