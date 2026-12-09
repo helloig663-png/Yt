@@ -29,3 +29,10 @@ Read before every "start vid". Add to it at the end of every session.
 - `tools/finish_short.sh` does mix + 1-frame thumbnail + format check in one step. The voice's word timings can come from
   silencedetect pauses on the user's MP3 (split the words in each phrase by length), which avoids extra ElevenLabs spend.
 - The user doesn't want "Hi, my name is…" / "My name is…" lines. Introduce the hero by what he does, not by name.
+
+## Session: story 04 "Dragon Egg"
+
+- The user wants **character sheets**: one full-body front picture per character with the name under it, in a grid (`cast.jpg`).
+- **Every character needs a different hairstyle.** Two characters with buns or long hair felt "too common". Available in `shared/hair.json`:
+  bald (Ren only), messy, short, buns, long, curly, cap, beanie, bucket, pigtails, ponytail, granny_bun, horseshoe. Add new ones as needed.
+- The user edits scripts themselves. Clean typos and keep their changes; point out anything that clashes with the look (Ren has no hoodie).

@@ -60,11 +60,11 @@
   ],
   "faceStyle": "lashes",
   "face": "smile",
-  "hair": "buns",
+  "hair": "pigtails",
   "hairColor": [
-   110,
-   70,
-   40
+   120,
+   72,
+   36
   ],
   "shirt": {
    "style": "dress",
@@ -92,6 +92,11 @@
    0,
    0,
    180
+  ],
+  "hairColor2": [
+   250,
+   110,
+   170
   ]
  },
  "mom": {
@@ -103,11 +108,11 @@
   ],
   "faceStyle": "lashes",
   "face": "smile",
-  "hair": "long",
+  "hair": "ponytail",
   "hairColor": [
-   100,
-   64,
-   38
+   70,
+   44,
+   30
   ],
   "shirt": {
    "style": "long",
@@ -135,6 +140,11 @@
    0,
    0,
    180
+  ],
+  "hairColor2": [
+   230,
+   200,
+   90
   ]
  },
  "grandma": {
@@ -146,11 +156,11 @@
   ],
   "faceStyle": "lashes",
   "face": "smile",
-  "hair": "curly",
+  "hair": "granny_bun",
   "hairColor": [
-   236,
-   236,
-   240
+   220,
+   220,
+   226
   ],
   "shirt": {
    "style": "dress",
@@ -199,6 +209,11 @@
   "start": [
    0,
    0,
+   180
+  ],
+  "hairColor2": [
+   140,
+   100,
    180
   ]
  },
@@ -314,11 +329,11 @@
   ],
   "faceStyle": "mustache",
   "face": "smile",
-  "hair": "bald",
+  "hair": "horseshoe",
   "hairColor": [
-   0,
-   0,
-   0
+   190,
+   190,
+   196
   ],
   "shirt": {
    "style": "sweater",
