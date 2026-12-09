@@ -1,6 +1,6 @@
 # Story 02: "In This World, You Only Get 100 Smiles 😊" (trial)
 
-**Length:** 28.5 s trial · **Format:** 9:16 · **Map:** suburb street · **Mood:** deadpan → sad → warm twist → comedic sting
+**Length:** 20.6 s trial · **Format:** 9:16 · **Map:** suburb street · **Mood:** deadpan → sad → warm twist → comedic sting
 
 A short trial to check the look, models, map, camera and captions. It follows the structure the research
 found in both channels: a hook that states the rule, examples of the rule, someone who breaks it, a twist
@@ -9,9 +9,14 @@ and an ending gag. The pacing follows it too, with cuts every 1–2.5 s.
 ## Voiceover
 
 **Voice:** ElevenLabs **Adam** (built-in voice, ID `pNInz6obpgDQGcFmaJgB`, now listed as "Adam – Dominant, Firm"),
-model `eleven_multilingual_v2`. It runs 27.7 s, about 147 words per minute. Its word timings are in `vo_adam_words.json`.
-The shots, actions, SFX and captions have been re-timed to them with `tools/retime_to_vo.py`, so the MP3 lines up
-when placed at 0.0. In Studio, upload it as Audio and paste the ID into `Config.NARRATION_ID`.
+model `eleven_multilingual_v2`, then **sped up 1.4× with the pitch raised**, the way the channels do it.
+The raw take runs 27.7 s; at 1.4× it runs 19.8 s, about 205 words per minute. Its word timings are in
+`vo_adam_1.4x_words.json` (the raw take's are in `vo_adam_words.json`). The shots, actions, SFX and captions are re-timed
+to the 1.4× version with `tools/retime_to_vo.py`.
+
+To make the 1.4× audio from the ElevenLabs MP3, change speed and pitch together (don't keep the pitch):
+`ffmpeg -i adam.mp3 -af "asetrate=44100*1.4,aresample=44100" adam_1.4x.mp3`
+(in CapCut: Speed 1.4×, with "Pitch" / "Keep pitch" turned off). Place it at 0.0. In Studio, upload it as Audio and paste the ID into `Config.NARRATION_ID`.
 
 Script:
 

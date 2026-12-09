@@ -1,7 +1,7 @@
 {
  "id": "02_hundred_smiles",
  "title": "In This World, You Only Get 100 Smiles 😊",
- "duration": 28.53,
+ "duration": 20.6,
  "fps": 30,
  "map": "suburb",
  "lighting": {
@@ -532,7 +532,7 @@
   {
    "id": "S1 hook: push-in on the straight-faced crowd",
    "t": 0.0,
-   "d": 3.506,
+   "d": 2.504,
    "ease": "out",
    "fov": [
     50,
@@ -565,8 +565,8 @@
   },
   {
    "id": "S2 straight face, tilt to the number",
-   "t": 3.506,
-   "d": 1.8,
+   "t": 2.504,
+   "d": 1.286,
    "ease": "inout",
    "fov": [
     48,
@@ -597,8 +597,8 @@
   },
   {
    "id": "S3 Jake saves his smiles",
-   "t": 5.306,
-   "d": 1.602,
+   "t": 3.79,
+   "d": 1.144,
    "ease": "out",
    "fov": [
     46,
@@ -629,8 +629,8 @@
   },
   {
    "id": "S4 Mia low angle",
-   "t": 6.908,
-   "d": 1.718,
+   "t": 4.934,
+   "d": 1.227,
    "ease": "inout",
    "fov": [
     50,
@@ -661,8 +661,8 @@
   },
   {
    "id": "S5a Sam grinning at everything",
-   "t": 8.626,
-   "d": 1.608,
+   "t": 6.161,
+   "d": 1.149,
    "ease": "out",
    "fov": [
     48,
@@ -693,8 +693,8 @@
   },
   {
    "id": "S5b snap in: counter hits 3",
-   "t": 10.234,
-   "d": 2.396,
+   "t": 7.31,
+   "d": 1.711,
    "ease": "out",
    "fov": [
     44,
@@ -725,8 +725,8 @@
   },
   {
    "id": "S6 wide: new kid moves in",
-   "t": 12.63,
-   "d": 1.894,
+   "t": 9.021,
+   "d": 1.353,
    "ease": "linear",
    "fov": [
     56,
@@ -759,8 +759,8 @@
   },
   {
    "id": "S7 new kid face, tilt to his 0",
-   "t": 14.524,
-   "d": 1.591,
+   "t": 10.374,
+   "d": 1.137,
    "ease": "inout",
    "fov": [
     48,
@@ -791,8 +791,8 @@
   },
   {
    "id": "S8 side track: Sam walks over",
-   "t": 16.115,
-   "d": 1.784,
+   "t": 11.511,
+   "d": 1.274,
    "ease": "linear",
    "fov": [
     46,
@@ -825,8 +825,8 @@
   },
   {
    "id": "S9 two-shot: shared smile, counters green",
-   "t": 17.899,
-   "d": 2.329,
+   "t": 12.785,
+   "d": 1.664,
    "ease": "inout",
    "fov": [
     52,
@@ -859,8 +859,8 @@
   },
   {
    "id": "S10 crane up + pull back",
-   "t": 20.228,
-   "d": 1.332,
+   "t": 14.449,
+   "d": 0.951,
    "ease": "inout",
    "fov": [
     48,
@@ -893,8 +893,8 @@
   },
   {
    "id": "S11 pull back: whole street grinning at each other",
-   "t": 21.56,
-   "d": 2.423,
+   "t": 15.4,
+   "d": 1.731,
    "ease": "out",
    "fov": [
     46,
@@ -927,8 +927,8 @@
   },
   {
    "id": "S12 Jake grins at Mia",
-   "t": 23.983,
-   "d": 1.297,
+   "t": 17.131,
+   "d": 0.927,
    "ease": "out",
    "fov": [
     46,
@@ -960,8 +960,8 @@
   },
   {
    "id": "S13 Mia grins back",
-   "t": 25.28,
-   "d": 0.805,
+   "t": 18.058,
+   "d": 0.575,
    "ease": "inout",
    "fov": [
     50,
@@ -993,8 +993,8 @@
   },
   {
    "id": "S14 end on the two friends",
-   "t": 26.085,
-   "d": 2.44,
+   "t": 18.633,
+   "d": 1.967,
    "ease": "out",
    "fov": [
     50,
@@ -1048,55 +1048,55 @@
    "speed": 4.5
   },
   {
-   "t": 3.872,
+   "t": 2.765,
    "a": "num",
    "actor": "j1",
    "value": 23,
    "fx": "pop"
   },
   {
-   "t": 5.535,
+   "t": 3.954,
    "a": "num",
    "actor": "jake",
    "value": 47,
    "fx": "pop"
   },
   {
-   "t": 7.194,
+   "t": 5.138,
    "a": "num",
    "actor": "mia",
    "value": 86,
    "fx": "pop"
   },
   {
-   "t": 8.683,
+   "t": 6.202,
    "a": "anim",
    "actor": "me",
    "name": "cheer",
-   "d": 1.628
+   "d": 1.163
   },
   {
-   "t": 8.683,
+   "t": 6.202,
    "a": "face",
    "actor": "me",
    "face": "laugh"
   },
   {
-   "t": 8.968,
+   "t": 6.406,
    "a": "num",
    "actor": "me",
    "value": 61,
    "fx": "pop"
   },
   {
-   "t": 9.465,
+   "t": 6.761,
    "a": "num",
    "actor": "me",
    "value": 27,
    "fx": "pop"
   },
   {
-   "t": 10.08,
+   "t": 7.2,
    "a": "num",
    "actor": "me",
    "value": 9,
@@ -1104,7 +1104,7 @@
    "color": "red"
   },
   {
-   "t": 10.696,
+   "t": 7.64,
    "a": "num",
    "actor": "me",
    "value": 3,
@@ -1112,20 +1112,20 @@
    "color": "red"
   },
   {
-   "t": 11.157,
+   "t": 7.969,
    "a": "face",
    "actor": "me",
    "face": "shock"
   },
   {
-   "t": 11.157,
+   "t": 7.969,
    "a": "anim",
    "actor": "me",
    "name": "shock",
-   "d": 1.473
+   "d": 1.052
   },
   {
-   "t": 12.605,
+   "t": 9.003,
    "a": "place",
    "actor": "me",
    "pos": [
@@ -1135,13 +1135,13 @@
    "yaw": -90
   },
   {
-   "t": 12.605,
+   "t": 9.003,
    "a": "face",
    "actor": "me",
    "face": "neutral"
   },
   {
-   "t": 12.605,
+   "t": 9.003,
    "a": "place",
    "actor": "leo",
    "pos": [
@@ -1151,14 +1151,14 @@
    "yaw": 90
   },
   {
-   "t": 12.605,
+   "t": 9.003,
    "a": "prop",
    "actor": "leo",
    "prop": "box",
    "on": true
   },
   {
-   "t": 12.63,
+   "t": 9.021,
    "a": "walk",
    "actor": "leo",
    "to": [
@@ -1168,7 +1168,7 @@
    "speed": 3.4
   },
   {
-   "t": 14.638,
+   "t": 10.455,
    "a": "num",
    "actor": "leo",
    "value": 0,
@@ -1176,7 +1176,7 @@
    "color": "red"
   },
   {
-   "t": 16.115,
+   "t": 11.511,
    "a": "walk",
    "actor": "me",
    "to": [
@@ -1186,39 +1186,39 @@
    "speed": 4.2
   },
   {
-   "t": 16.849,
+   "t": 12.035,
    "a": "drop",
    "actor": "leo",
    "prop": "box"
   },
   {
-   "t": 17.357,
+   "t": 12.398,
    "a": "face",
    "actor": "me",
    "face": "smile"
   },
   {
-   "t": 17.899,
+   "t": 12.785,
    "a": "turn",
    "actor": "me",
    "yaw": -55,
-   "d": 0.324
+   "d": 0.231
   },
   {
-   "t": 17.899,
+   "t": 12.785,
    "a": "turn",
    "actor": "leo",
    "yaw": 55,
-   "d": 0.324
+   "d": 0.231
   },
   {
-   "t": 18.331,
+   "t": 13.093,
    "a": "face",
    "actor": "leo",
    "face": "smile"
   },
   {
-   "t": 18.331,
+   "t": 13.093,
    "a": "num",
    "actor": "leo",
    "value": 1,
@@ -1226,7 +1226,7 @@
    "color": "green"
   },
   {
-   "t": 18.331,
+   "t": 13.093,
    "a": "num",
    "actor": "me",
    "value": 3,
@@ -1234,148 +1234,148 @@
    "color": "green"
   },
   {
-   "t": 18.836,
+   "t": 13.454,
    "a": "anim",
    "actor": "me",
    "name": "cheer",
-   "d": 1.03
+   "d": 0.736
   },
   {
-   "t": 18.836,
+   "t": 13.454,
    "a": "anim",
    "actor": "leo",
    "name": "cheer",
-   "d": 1.03
+   "d": 0.736
   },
   {
-   "t": 18.836,
+   "t": 13.454,
    "a": "face",
    "actor": "leo",
    "face": "happy"
   },
   {
-   "t": 18.836,
+   "t": 13.454,
    "a": "face",
    "actor": "me",
    "face": "happy"
   },
   {
-   "t": 21.694,
+   "t": 15.496,
    "a": "face",
    "actor": "jake",
    "face": "happy"
   },
   {
-   "t": 21.76,
+   "t": 15.543,
    "a": "anim",
    "actor": "jake",
    "name": "cheer",
-   "d": 0.943
+   "d": 0.673
   },
   {
-   "t": 21.774,
+   "t": 15.553,
    "a": "face",
    "actor": "mia",
    "face": "happy"
   },
   {
-   "t": 21.84,
+   "t": 15.6,
    "a": "anim",
    "actor": "mia",
    "name": "wave",
-   "d": 0.946
+   "d": 0.675
   },
   {
-   "t": 21.854,
+   "t": 15.61,
    "a": "face",
    "actor": "j1",
    "face": "happy"
   },
   {
-   "t": 21.92,
+   "t": 15.657,
    "a": "anim",
    "actor": "j1",
    "name": "cheer",
-   "d": 0.948
+   "d": 0.677
   },
   {
-   "t": 21.934,
+   "t": 15.667,
    "a": "face",
    "actor": "j2",
    "face": "happy"
   },
   {
-   "t": 22.001,
+   "t": 15.715,
    "a": "anim",
    "actor": "j2",
    "name": "wave",
-   "d": 0.949
+   "d": 0.677
   },
   {
-   "t": 22.014,
+   "t": 15.724,
    "a": "face",
    "actor": "m1",
    "face": "happy"
   },
   {
-   "t": 22.081,
+   "t": 15.772,
    "a": "anim",
    "actor": "m1",
    "name": "cheer",
-   "d": 0.951
+   "d": 0.679
   },
   {
-   "t": 22.094,
+   "t": 15.781,
    "a": "face",
    "actor": "m2",
    "face": "happy"
   },
   {
-   "t": 22.161,
+   "t": 15.829,
    "a": "anim",
    "actor": "m2",
    "name": "wave",
-   "d": 0.944
+   "d": 0.674
   },
   {
-   "t": 24.04,
+   "t": 17.171,
    "a": "face",
    "actor": "jake",
    "face": "laugh"
   },
   {
-   "t": 24.04,
+   "t": 17.171,
    "a": "anim",
    "actor": "jake",
    "name": "laugh",
-   "d": 1.213
+   "d": 0.867
   },
   {
-   "t": 25.306,
+   "t": 18.076,
    "a": "face",
    "actor": "mia",
    "face": "laugh"
   },
   {
-   "t": 25.306,
+   "t": 18.076,
    "a": "anim",
    "actor": "mia",
    "name": "laugh",
-   "d": 0.752
+   "d": 0.537
   },
   {
-   "t": 26.138,
+   "t": 18.67,
    "a": "anim",
    "actor": "me",
    "name": "laugh",
-   "d": 2.29
+   "d": 1.851
   },
   {
-   "t": 26.138,
+   "t": 18.67,
    "a": "anim",
    "actor": "leo",
    "name": "laugh",
-   "d": 2.29
+   "d": 1.851
   }
  ],
  "sfx": [
@@ -1384,95 +1384,95 @@
    "name": "riser"
   },
   {
-   "t": 3.506,
+   "t": 2.504,
    "name": "whoosh"
   },
   {
-   "t": 3.872,
+   "t": 2.765,
    "name": "pop"
   },
   {
-   "t": 5.306,
+   "t": 3.79,
    "name": "whoosh"
   },
   {
-   "t": 5.535,
+   "t": 3.954,
    "name": "pop"
   },
   {
-   "t": 6.908,
+   "t": 4.934,
    "name": "whoosh"
   },
   {
-   "t": 7.194,
+   "t": 5.138,
    "name": "pop"
   },
   {
-   "t": 8.626,
+   "t": 6.161,
    "name": "whoosh"
   },
   {
-   "t": 8.968,
+   "t": 6.406,
    "name": "pop"
   },
   {
-   "t": 9.465,
+   "t": 6.761,
    "name": "pop"
   },
   {
-   "t": 10.08,
+   "t": 7.2,
    "name": "pop"
   },
   {
-   "t": 10.696,
+   "t": 7.64,
    "name": "pop"
   },
   {
-   "t": 11.157,
+   "t": 7.969,
    "name": "womp"
   },
   {
-   "t": 12.63,
+   "t": 9.021,
    "name": "whoosh"
   },
   {
-   "t": 14.638,
+   "t": 10.455,
    "name": "pop"
   },
   {
-   "t": 16.115,
+   "t": 11.511,
    "name": "whoosh"
   },
   {
-   "t": 18.331,
+   "t": 13.093,
    "name": "ding"
   },
   {
-   "t": 18.331,
+   "t": 13.093,
    "name": "sparkle"
   },
   {
-   "t": 20.228,
+   "t": 14.449,
    "name": "whoosh"
   },
   {
-   "t": 21.56,
+   "t": 15.4,
    "name": "whoosh"
   },
   {
-   "t": 21.76,
+   "t": 15.543,
    "name": "sparkle"
   },
   {
-   "t": 23.983,
+   "t": 17.131,
    "name": "pop"
   },
   {
-   "t": 25.28,
+   "t": 18.058,
    "name": "pop"
   },
   {
-   "t": 26.085,
+   "t": 18.633,
    "name": "whoosh"
   }
  ],
@@ -1500,377 +1500,377 @@
    "text": "In this world,"
   },
   {
-   "t": 0.824,
+   "t": 0.589,
    "text": "everyone gets"
   },
   {
-   "t": 1.44,
+   "t": 1.029,
    "text": "only {y}100"
   },
   {
-   "t": 1.974,
+   "t": 1.41,
    "text": "smiles for life."
   },
   {
-   "t": 3.506,
+   "t": 2.504,
    "text": "So nobody"
   },
   {
-   "t": 4.238,
+   "t": 3.027,
    "text": "smiles."
   },
   {
-   "t": 5.306,
+   "t": 3.79,
    "text": "Jake saves his."
   },
   {
-   "t": 6.908,
+   "t": 4.934,
    "text": "Mia has {y}86."
   },
   {
-   "t": 8.626,
+   "t": 6.161,
    "text": "But Sam"
   },
   {
-   "t": 9.311,
+   "t": 6.651,
    "text": "smiled at {y}everything."
   },
   {
-   "t": 11.157,
+   "t": 7.969,
    "text": "Now he has {r}three."
   },
   {
-   "t": 12.875,
+   "t": 9.196,
    "text": "Then a new kid"
   },
   {
-   "t": 13.7,
+   "t": 9.786,
    "text": "moved in."
   },
   {
-   "t": 14.524,
+   "t": 10.374,
    "text": "He has {r}zero."
   },
   {
-   "t": 16.115,
+   "t": 11.511,
    "text": "Sam walked over"
   },
   {
-   "t": 17.032,
+   "t": 12.166,
    "text": "and smiled."
   },
   {
-   "t": 18.007,
+   "t": 12.862,
    "text": "And it cost"
   },
   {
-   "t": 18.762,
+   "t": 13.401,
    "text": "{g}nothing."
   },
   {
-   "t": 19.505,
+   "t": 13.932,
    "text": "A shared smile"
   },
   {
-   "t": 20.469,
+   "t": 14.621,
    "text": "doesn't count."
   },
   {
-   "t": 21.56,
+   "t": 15.4,
    "text": "Now the whole town"
   },
   {
-   "t": 22.361,
+   "t": 15.972,
    "text": "just stares at"
   },
   {
-   "t": 23.046,
+   "t": 16.461,
    "text": "each other"
   },
   {
-   "t": 23.522,
+   "t": 16.801,
    "text": "and grins."
   },
   {
-   "t": 24.904,
+   "t": 17.789,
    "text": "It's really weird."
   },
   {
-   "t": 26.192,
+   "t": 18.709,
    "text": "{g}Worth it."
   }
  ],
  "captions": [
   {
-   "t": 0,
+   "t": 0.0,
    "text": "In"
   },
   {
-   "t": 0.186,
+   "t": 0.133,
    "text": "this"
   },
   {
-   "t": 0.406,
+   "t": 0.29,
    "text": "world"
   },
   {
-   "t": 0.824,
+   "t": 0.589,
    "text": "everyone"
   },
   {
-   "t": 1.207,
+   "t": 0.862,
    "text": "gets"
   },
   {
-   "t": 1.44,
+   "t": 1.029,
    "text": "only"
   },
   {
-   "t": 1.753,
+   "t": 1.252,
    "text": "100"
   },
   {
-   "t": 1.974,
+   "t": 1.41,
    "text": "smiles"
   },
   {
-   "t": 2.728,
+   "t": 1.949,
    "text": "for"
   },
   {
-   "t": 2.914,
+   "t": 2.081,
    "text": "life"
   },
   {
-   "t": 3.506,
+   "t": 2.504,
    "text": "So"
   },
   {
-   "t": 3.75,
+   "t": 2.679,
    "text": "nobody"
   },
   {
-   "t": 4.238,
+   "t": 3.027,
    "text": "smiles"
   },
   {
-   "t": 5.306,
+   "t": 3.79,
    "text": "Jake"
   },
   {
-   "t": 5.619,
+   "t": 4.014,
    "text": "saves"
   },
   {
-   "t": 5.991,
+   "t": 4.279,
    "text": "his"
   },
   {
-   "t": 6.908,
+   "t": 4.934,
    "text": "Mia"
   },
   {
-   "t": 7.303,
+   "t": 5.216,
    "text": "has"
   },
   {
-   "t": 7.546,
+   "t": 5.39,
    "text": "86"
   },
   {
-   "t": 8.626,
+   "t": 6.161,
    "text": "But"
   },
   {
-   "t": 8.882,
+   "t": 6.344,
    "text": "Sam"
   },
   {
-   "t": 9.311,
+   "t": 6.651,
    "text": "smiled"
   },
   {
-   "t": 9.857,
+   "t": 7.041,
    "text": "at"
   },
   {
-   "t": 9.985,
+   "t": 7.132,
    "text": "everything"
   },
   {
-   "t": 11.157,
+   "t": 7.969,
    "text": "Now"
   },
   {
-   "t": 11.575,
+   "t": 8.268,
    "text": "he"
   },
   {
-   "t": 11.726,
+   "t": 8.376,
    "text": "has"
   },
   {
-   "t": 11.981,
+   "t": 8.558,
    "text": "three"
   },
   {
-   "t": 12.875,
+   "t": 9.196,
    "text": "Then"
   },
   {
-   "t": 13.131,
+   "t": 9.379,
    "text": "a"
   },
   {
-   "t": 13.212,
+   "t": 9.437,
    "text": "new"
   },
   {
-   "t": 13.398,
+   "t": 9.57,
    "text": "kid"
   },
   {
-   "t": 13.7,
+   "t": 9.786,
    "text": "moved"
   },
   {
-   "t": 14.025,
+   "t": 10.018,
    "text": "in"
   },
   {
-   "t": 14.524,
+   "t": 10.374,
    "text": "He"
   },
   {
-   "t": 14.733,
+   "t": 10.524,
    "text": "has"
   },
   {
-   "t": 14.977,
+   "t": 10.698,
    "text": "zero"
   },
   {
-   "t": 16.115,
+   "t": 11.511,
    "text": "Sam"
   },
   {
-   "t": 16.463,
+   "t": 11.759,
    "text": "walked"
   },
   {
-   "t": 16.8,
+   "t": 12.0,
    "text": "over"
   },
   {
-   "t": 17.032,
+   "t": 12.166,
    "text": "and"
   },
   {
-   "t": 17.183,
+   "t": 12.274,
    "text": "smiled"
   },
   {
-   "t": 18.007,
+   "t": 12.862,
    "text": "And"
   },
   {
-   "t": 18.228,
+   "t": 13.02,
    "text": "it"
   },
   {
-   "t": 18.344,
+   "t": 13.103,
    "text": "cost"
   },
   {
-   "t": 18.762,
+   "t": 13.401,
    "text": "nothing"
   },
   {
-   "t": 19.505,
+   "t": 13.932,
    "text": "A"
   },
   {
-   "t": 19.679,
+   "t": 14.056,
    "text": "shared"
   },
   {
-   "t": 20.074,
+   "t": 14.339,
    "text": "smile"
   },
   {
-   "t": 20.469,
+   "t": 14.621,
    "text": "doesn't"
   },
   {
-   "t": 20.782,
+   "t": 14.844,
    "text": "count"
   },
   {
-   "t": 21.56,
+   "t": 15.4,
    "text": "Now"
   },
   {
-   "t": 21.769,
+   "t": 15.549,
    "text": "the"
   },
   {
-   "t": 21.873,
+   "t": 15.624,
    "text": "whole"
   },
   {
-   "t": 22.082,
+   "t": 15.773,
    "text": "town"
   },
   {
-   "t": 22.361,
+   "t": 15.972,
    "text": "just"
   },
   {
-   "t": 22.558,
+   "t": 16.113,
    "text": "stares"
   },
   {
-   "t": 22.93,
+   "t": 16.379,
    "text": "at"
   },
   {
-   "t": 23.046,
+   "t": 16.461,
    "text": "each"
   },
   {
-   "t": 23.255,
+   "t": 16.611,
    "text": "other"
   },
   {
-   "t": 23.522,
+   "t": 16.801,
    "text": "and"
   },
   {
-   "t": 23.684,
+   "t": 16.917,
    "text": "grins"
   },
   {
-   "t": 24.904,
+   "t": 17.789,
    "text": "It's"
   },
   {
-   "t": 25.159,
+   "t": 17.971,
    "text": "really"
   },
   {
-   "t": 25.484,
+   "t": 18.203,
    "text": "weird"
   },
   {
-   "t": 26.192,
+   "t": 18.709,
    "text": "Worth"
   },
   {
-   "t": 26.564,
+   "t": 18.974,
    "text": "it"
   },
   {
-   "t": 27.725,
+   "t": 19.804,
    "text": ""
   }
  ]
