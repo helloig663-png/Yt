@@ -180,6 +180,19 @@ Timeline.POSES = {
 	sad = function()
 		return { neckX = -0.25, leanX = -0.06 }
 	end,
+	dust = function(t)
+		return { rSx = 1.15, rSz = -0.2 + 0.35 * math.sin(t * 9), neckX = -0.15 }
+	end,
+	yell = function()
+		return { rSx = 1.9, rSz = 0.55, lSx = 1.9, lSz = -0.55, neckX = 0.15, leanX = 0.06 }
+	end,
+	climb = function(t)
+		local c = math.sin(t * 7)
+		return { rSx = 2.7 + 0.35 * c, lSx = 2.7 - 0.35 * c, rHx = 0.6 + 0.5 * c, lHx = 0.6 - 0.5 * c }
+	end,
+	jump = function()
+		return { rSz = 2.6, lSz = -2.6, rHx = 0.4, lHx = -0.3 }
+	end,
 }
 
 -- prop state at time t (mirror of propState in preview/engine.js)

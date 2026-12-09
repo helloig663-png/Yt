@@ -483,6 +483,10 @@ Object.assign(ANIMS, {
   facepalm: () => ({ rSx: 2.2, rSz: 0.5, neckX: -0.3 }),
   nod: (t) => ({ neckX: -0.2 * Math.abs(Math.sin(t * 6)) }),
   headshake: (t) => ({ neckY: 0.35 * Math.sin(t * 9) }),
+  dust: (t) => ({ rSx: 1.15, rSz: -0.2 + 0.35 * Math.sin(t * 9), neckX: -0.15 }),
+  yell: () => ({ rSx: 1.9, rSz: 0.55, lSx: 1.9, lSz: -0.55, neckX: 0.15, leanX: 0.06 }),
+  climb: (t) => { const c = Math.sin(t * 7); return { rSx: 2.7 + 0.35 * c, lSx: 2.7 - 0.35 * c, rHx: 0.6 + 0.5 * c, lHx: 0.6 - 0.5 * c }; },
+  jump: () => ({ rSz: 2.6, lSz: -2.6, rHx: 0.4, lHx: -0.3 }),
 });
 
 // ---------------------------------------------------------------- story evaluation (mirrors roblox/src/Timeline.lua)

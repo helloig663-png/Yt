@@ -28,41 +28,45 @@ def P(shape, size, pos, color=None, mat='SmoothPlastic', rot=None, **kw):
 
 # ---------------------------------------------------------------- dragon (scale 1 = about pony size; bus-size ~ scale 2.6)
 def dragon():
+    """Brick-built, chibi Roblox-style dragon: blocks + wedges, big head, big eyes."""
     d = []
-    d.append(P('Ball', [3.0, 2.6, 5.6], [0, 3.2, 0.3], 'main', rot=[-8, 0, 0]))            # body
-    d.append(P('Ball', [2.7, 2.7, 2.6], [0, 3.7, -1.8], 'main'))                            # chest
-    d.append(P('Ball', [2.0, 1.8, 4.8], [0, 2.75, -0.3], 'belly'))                          # belly plates
-    d.append(P('Ball', [1.5, 1.6, 1.5], [0, 4.8, -2.7], 'main'))                            # neck
-    d.append(P('Ball', [1.3, 1.4, 1.3], [0, 5.7, -3.1], 'main'))
-    d.append(P('Ball', [2.0, 1.7, 2.0], [0, 6.6, -3.4], 'main'))                            # head
-    d.append(P('Ball', [1.4, 1.0, 1.9], [0, 6.3, -4.6], 'main'))                            # snout
-    d.append(P('Ball', [1.2, 0.55, 1.6], [0, 5.85, -4.4], 'belly'))                         # jaw
+    B = lambda size, pos, c, **kw: d.append(P('Block', size, pos, c, **kw))
+    Wg = lambda size, pos, c, **kw: d.append(P('Wedge', size, pos, c, **kw))
+    B([2.6, 2.3, 3.6], [0, 2.45, 0.3], 'main')                       # body
+    B([2.1, 0.14, 3.0], [0, 1.25, 0.3], 'belly')                     # belly underside
+    B([2.0, 1.5, 0.14], [0, 2.4, -1.52], 'belly')                    # chest plate
+    for k in range(3):
+        B([2.04, 0.08, 0.16], [0, 1.85 + k * 0.45, -1.6], [0, 0, 0], transp=0.82)  # belly plate lines
+    B([1.5, 1.7, 1.5], [0, 3.9, -1.25], 'main', rot=[-12, 0, 0])     # neck
+    B([2.5, 2.1, 2.4], [0, 5.15, -1.85], 'main')                     # head
+    B([1.9, 1.1, 1.3], [0, 4.65, -3.55], 'main')                     # snout
+    B([1.8, 0.35, 1.25], [0, 4.2, -3.5], 'belly')                    # lower jaw
+    B([0.5, 0.08, 0.06], [0, 4.42, -4.22], [40, 20, 20])             # smile line
     for s in (-1, 1):
-        d.append(P('Ball', [0.6, 0.66, 0.3], [s * 0.55, 6.9, -4.25], [255, 255, 255]))    # eye white
-        d.append(P('Ball', [0.32, 0.46, 0.2], [s * 0.56, 6.88, -4.38], [20, 20, 24]))     # pupil
-        d.append(P('Ball', [0.12, 0.12, 0.08], [s * 0.5, 7.02, -4.47], [255, 255, 255]))  # glint
-        d.append(P('Ball', [0.2, 0.12, 0.1], [s * 0.32, 6.45, -5.5], [40, 20, 20]))       # nostril
-        d.append(P('Wedge', [0.3, 1.1, 0.7], [s * 0.55, 7.55, -2.9], 'accent', rot=[-55, 0, 0]))  # horn
-        d.append(P('Wedge', [0.12, 0.7, 0.8], [s * 1.0, 6.9, -3.0], 'accent', rot=[0, s * 30, s * 35]))  # ear frill
-        # legs: thigh + shin + foot
-        d.append(P('Ball', [0.95, 1.5, 1.0], [s * 0.95, 2.4, -1.6], 'main'))
-        d.append(P('Ball', [0.7, 1.2, 0.7], [s * 1.0, 1.1, -1.75], 'main'))
-        d.append(P('Ball', [0.95, 0.5, 1.3], [s * 1.0, 0.28, -2.0], 'main'))
-        d.append(P('Ball', [1.3, 2.0, 1.6], [s * 1.15, 2.6, 1.5], 'main'))
-        d.append(P('Ball', [0.85, 1.4, 0.9], [s * 1.2, 1.1, 2.0], 'main'))
-        d.append(P('Ball', [1.05, 0.5, 1.5], [s * 1.2, 0.28, 1.7], 'main'))
-        # wing: bony arm + triangular membrane, pivoting at the shoulder
+        B([0.26, 0.2, 0.06], [s * 0.42, 4.95, -4.22], [30, 18, 18])          # nostril
+        B([0.78, 0.9, 0.08], [s * 0.62, 5.45, -3.06], [255, 255, 255])       # eye white
+        B([0.46, 0.64, 0.06], [s * 0.66, 5.4, -3.12], [22, 22, 28])          # pupil
+        B([0.18, 0.18, 0.04], [s * 0.56, 5.6, -3.16], [255, 255, 255])       # glint
+        B([0.5, 0.12, 0.06], [s * 0.62, 6.0, -3.08], 'accent', rot=[0, 0, s * -12])  # brow
+        Wg([0.4, 1.1, 0.8], [s * 0.75, 6.65, -1.35], 'accent', rot=[-15, 0, 0])     # horn
+        Wg([0.16, 0.8, 1.0], [s * 1.38, 5.35, -1.5], 'accent', rot=[0, 0, s * -70])  # ear fin
+        for z in (-0.95, 1.45):                                              # legs + feet + claws
+            B([0.95, 1.35, 0.95], [s * 0.85, 0.68, z], 'main')
+            B([1.05, 0.38, 1.3], [s * 0.85, 0.19, z - 0.2], 'main')
+            for c in (-0.3, 0.0, 0.3):
+                B([0.18, 0.18, 0.2], [s * 0.85 + c, 0.12, z - 0.9], [245, 240, 225])
         tag = 'wingR' if s > 0 else 'wingL'
-        piv = [s * 1.0, 4.6, -0.6]
-        d.append(P('Block', [3.4, 0.22, 0.3], [s * 2.6, 4.95, -0.95], 'main', rot=[0, 0, s * 8], tag=tag, pivot=piv))
-        d.append(P('Wedge', [0.14, 3.3, 3.8], [s * 2.6, 4.75, 0.9], 'accent', rot=[0, 0, s * 90 + s * 6], tag=tag, pivot=piv))
-        d.append(P('Wedge', [0.14, 1.8, 2.6], [s * 4.4, 5.7, 0.2], 'accent', rot=[0, 0, s * 90 + s * 14], tag=tag, pivot=piv))
-    for k, (z, y, r) in enumerate([(3.1, 3.0, 1.6), (4.3, 2.6, 1.25), (5.4, 2.3, 0.95), (6.4, 2.1, 0.7), (7.2, 2.0, 0.5)]):
-        d.append(P('Ball', [r, r * 0.9, r * 1.3], [0, y, z], 'main'))                    # tail
-    d.append(P('Wedge', [0.18, 0.9, 1.1], [0, 2.05, 8.0], 'accent', rot=[90, 0, 0]))      # tail spade
-    d.append(P('Wedge', [0.18, 0.9, 1.1], [0, 2.05, 8.0], 'accent', rot=[-90, 0, 0]))
-    for z in (-2.2, -1.0, 0.2, 1.4, 2.6, 3.8):
-        d.append(P('Wedge', [0.16, 0.6, 0.7], [0, 4.55 - abs(z) * 0.22 + (0.5 if z < -1.5 else 0), z], 'accent'))  # back spikes
+        piv = [s * 1.2, 3.4, 0.0]
+        B([2.6, 0.32, 0.32], [s * 2.1, 4.75, -0.35], 'main', rot=[0, 0, s * 52], tag=tag, pivot=piv)          # wing arm
+        B([2.5, 0.12, 2.3], [s * 2.05, 4.68, 0.85], 'accent', rot=[0, 0, s * 52], tag=tag, pivot=piv)       # membrane (in the arm's plane)
+        Wg([0.12, 1.3, 1.6], [s * 2.55, 5.25, 2.6], 'accent', rot=[0, 90 * s, s * 52], tag=tag, pivot=piv)  # trailing tip
+        B([1.6, 0.2, 0.2], [s * 2.8, 5.35, 0.55], 'main', rot=[0, -s * 35, s * 52], tag=tag, pivot=piv)    # finger bone
+    for k, (z, y, w, h) in enumerate([(2.55, 2.15, 1.35, 1.15), (3.75, 1.85, 1.0, 0.85), (4.85, 1.6, 0.7, 0.6)]):
+        B([w, h, 1.3], [0, y, z], 'main', rot=[8 + k * 4, 0, 0])      # tail
+    Wg([0.2, 1.0, 1.0], [0, 1.65, 5.75], 'accent', rot=[90, 0, 0])   # tail spade
+    Wg([0.2, 1.0, 1.0], [0, 1.45, 5.75], 'accent', rot=[-90, 0, 0])
+    for (z, y) in [(-0.6, 3.75), (0.5, 3.75), (1.6, 3.65), (2.6, 2.85), (3.7, 2.4), (-1.85, 6.3)]:
+        Wg([0.2, 0.6, 0.75], [0, y, z], 'accent')                    # back spikes
     return d
 
 
@@ -90,6 +94,8 @@ M['owl'] = [P('Ball', [0.7, 0.85, 0.7], [0, 0.42, 0], [140, 100, 60]),
             P('Ball', [0.18, 0.18, 0.1], [-0.13, 0.64, -0.37], [20, 20, 20]), P('Ball', [0.18, 0.18, 0.1], [0.13, 0.64, -0.37], [20, 20, 20]),
             P('Wedge', [0.12, 0.14, 0.14], [0, 0.5, -0.4], [230, 170, 40], rot=[180, 0, 0]),
             P('Wedge', [0.16, 0.25, 0.16], [-0.2, 0.9, 0], [140, 100, 60]), P('Wedge', [0.16, 0.25, 0.16], [0.2, 0.9, 0], [140, 100, 60])]
+M['letter'] = [P('Block', [0.9, 0.05, 0.6], [0, 0, 0], [250, 248, 240]), P('Block', [0.25, 0.06, 0.2], [0, 0.01, 0], [200, 40, 40])]
+M['eyes'] = [P('Ball', [0.35, 0.22, 0.1], [-0.35, 0, 0], [255, 220, 60], 'Neon'), P('Ball', [0.35, 0.22, 0.1], [0.35, 0, 0], [255, 220, 60], 'Neon')]
 M['shoes'] = [P('Block', [0.55, 0.3, 0.9], [-0.35, 0.15, 0], [250, 140, 180]), P('Block', [0.55, 0.3, 0.9], [0.4, 0.15, 0.15], [250, 140, 180], rot=[0, 14, 0])]
 
 
