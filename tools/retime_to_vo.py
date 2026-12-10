@@ -24,10 +24,16 @@ def warp(t):
     return round(new[i] + (t - old[i]) * (new[i + 1] - new[i]) / (old[i + 1] - old[i]), 3)
 for sh in s["shots"]:
     t0, t1 = warp(sh["t"]), warp(sh["t"] + sh["d"]); sh["t"], sh["d"] = t0, round(t1 - t0, 3)
+def slope(t):
+    i = min(max(bisect.bisect_right(old, t) - 1, 0), len(old) - 2)
+    return (new[i + 1] - new[i]) / (old[i + 1] - old[i])
 for key in ("actions", "sfx"):
     for a in s[key]:
-        if "d" in a and key == "actions" and a["a"] in ("anim", "turn"):
-            e = warp(a["t"] + a["d"]); a["t"] = warp(a["t"]); a["d"] = round(max(e - a["t"], 0.2), 3)
+        if key == "actions" and a["a"] == "walk" and "speed" in a:
+            a["speed"] = round(a["speed"] / max(slope(a["t"]), 0.05), 3)   # same path, same share of the shot
+            a["t"] = warp(a["t"])
+        elif "d" in a and key == "actions":   # anims, prop moves, wobbles, fx, light fades keep their place in the beat
+            e = warp(a["t"] + a["d"]); a["t"] = warp(a["t"]); a["d"] = round(max(e - a["t"], 0.2 if a["a"] in ("anim", "turn") else 0.01), 3)
         else: a["t"] = warp(a["t"])
 for c in s["captionChunks"]: c["t"] = warp(c["t"])
 s["captions"] = [{"t": round(w["start"], 3), "text": re.sub(r"[^\w']", "", w["text"])} for w in words]
