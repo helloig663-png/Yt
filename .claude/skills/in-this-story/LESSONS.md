@@ -95,3 +95,18 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   Bus-sized (scale 3) dragons don't fit a 9:16 frame from close: shoot them from high and far.
   Use `tools/qa_state.mjs` (where every actor and prop is at time t) and `tools/cam_check.py` (tree clearance and in-frame test)
   before re-rendering, then render the **first, middle and last** frame of every changed shot.
+
+### Story 04: voiceover and re-timing
+
+- Adam's raw take was 2:55; at 1.4× it's 2:05 (483 words). The estimate in `build_story.py` (3.45 words/s) was too slow:
+  Adam at 1.4× speaks about 3.9 words/s. Expect the real video to be roughly 20% shorter than the estimate.
+- **No speech model can be downloaded here (Hugging Face is blocked).** Word timings come from pauses: silencedetect
+  (-35 dB, 0.08 s) on the sped-up voice, short blips merged into neighbours, then the script's words are partitioned over
+  the speech phrases (DP: duration fit + a penalty for pauses away from punctuation and for sentence ends inside a phrase),
+  and words inside a phrase are spaced by length. Print the phrase table and look at every "mid-sentence" pause before using it.
+- **`retime_to_vo.py` used to keep walk speeds and prop-move durations**, so with a faster voice people arrived late in their
+  shots. It now scales walk speeds and every action duration with the local warp.
+- After re-timing, render first/middle/last of **every** shot before the full render (222 stills ≈ 9 min). It still found
+  6 bad shots, mostly "subject out of frame" and "carried character blocks the hero" (Pip rides in front of Ren:
+  shoot the carry from the side, never from behind).
+- The full render is about 1.5–2 s per frame here (~1.5–2 h for 2:05). Don't render stills at the same time: it slows the render.

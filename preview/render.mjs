@@ -1,5 +1,5 @@
 // Render a story to frames with headless Chromium, then mux with audio via ffmpeg.
-// usage: node preview/render.mjs [--story stories/01_friend_counter/story.json] [--out renders/x.mp4]
+// usage: node preview/render.mjs [--story stories/01_friend_counter/story.json] [--out renders/x.mp4] [--range a:b | --muxOnly 1]
 //        [--stills 0.5,4.9,...]  (write a few JPEG stills instead of the full video)
 import http from 'node:http';
 import fs from 'node:fs';
@@ -56,15 +56,19 @@ if (args.assets) {
     console.log('still', t);
   }
 } else {
-  fs.rmSync(frameDir, { recursive: true, force: true });
-  fs.mkdirSync(frameDir, { recursive: true });
+  // --range a:b renders only frames [a,b) into the frame dir (no wipe, no mux) so several processes can share a render;
+  // --muxOnly 1 then muxes the finished frame dir.
   const fps = story.fps, n = Math.round(story.duration * fps);
+  const [r0, r1] = args.range ? args.range.split(':').map(Number) : [0, n];
+  if (!args.range && !args.muxOnly) fs.rmSync(frameDir, { recursive: true, force: true });
+  fs.mkdirSync(frameDir, { recursive: true });
   const t0 = Date.now();
-  for (let i = 0; i < n; i++) {
+  for (let i = r0; i < Math.min(r1, n) && !args.muxOnly; i++) {
     const d = await page.evaluate((tt) => window.renderFrame(tt), i / fps);
     save(d, path.join(frameDir, `f_${String(i).padStart(5, '0')}.jpg`));
     if (i % 30 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   }
+  if (args.range) { console.log(`frames ${r0}-${Math.min(r1, n)} done`); await browser.close(); server.close(); process.exit(0); }
   const audio = path.join(ROOT, 'renders', `${story.id}_audio.wav`);
   const ff = ['-y', '-framerate', String(fps), '-i', path.join(frameDir, 'f_%05d.jpg')];
   if (fs.existsSync(audio)) ff.push('-i', audio, '-c:a', 'aac', '-b:a', '192k', '-shortest');
