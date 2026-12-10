@@ -1,2 +1,3 @@
 renders/*.wav
 __pycache__/
+renders/*_render.mp4
