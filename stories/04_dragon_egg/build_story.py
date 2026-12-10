@@ -435,17 +435,17 @@ shot('S16b ...not even wiggled (static close)', W('My egg has been', 'hasn\'t'),
 
 # ---------------------------------------------------------------- 7. grandma (front porch, day)
 tg = S(i_gma)
-place(tg, 'grandma', -13.7, -24.0, 160); place(tg, 'ren', -16.3, -23.5, 200)   # close enough for a 9:16 two-shot
+place(tg, 'grandma', -13.6, -24.4, 160); place(tg, 'ren', -16.0, -21.8, 200)   # staggered: Ren a step in front, so arms never meet (bodies are 4 wide)
 face(tg, 'grandma', 'smile'); face(tg, 'ren', 'neutral')
 P(tg - 0.02, 'place', 'grandragon', pos=[6, 0.2, -1], yaw=95); P(tg, 'show', 'grandragon')
-shot('S17 grandma on the porch', tg, cam([-15, 4.6, -13.2], [-15, 4.3, -24]), cam([-15, 4.6, -14.4], [-15, 4.4, -24]), fov=(48, 46))
-shot('S17c grandma says (medium, her line)', W('My grandma always', 'Being'), cam(front_cam(-13.7, -24.0, 160, 5.6, 4.8, 0.9), A('grandma', 4.4)), cam(front_cam(-13.7, -24.0, 160, 5.0, 4.8, 0.8), A('grandma', 4.4)), fov=(44, 42))
+shot('S17 grandma on the porch', tg, cam([-15.2, 4.8, -12.6], [-14.9, 4.0, -24]), cam([-15.2, 4.8, -13.8], [-14.9, 4.1, -24]), fov=(48, 46))
+shot('S17c grandma says (medium, her line)', W('My grandma always', 'Being'), cam(front_cam(-13.6, -24.4, 160, 5.6, 4.8, 0.9), A('grandma', 4.4)), cam(front_cam(-13.6, -24.4, 160, 5.0, 4.8, 0.8), A('grandma', 4.4)), fov=(44, 42))
 tk = S(i_kiddo)
 anim(tk, 'grandma', 'nod', 1.6); face(tk, 'grandma', 'happy')
-shot('S18 grandma close: scared and doing it anyway', tk, cam(front_cam(-13.7, -24.0, 160, 4.4, 4.8, -0.6), A('grandma', 4.6)),
-     cam(front_cam(-13.7, -24.0, 160, 3.7, 4.8, -0.5), A('grandma', 4.6)), fov=(42, 38))
+shot('S18 grandma close: scared and doing it anyway', tk, cam(front_cam(-13.6, -24.4, 160, 4.4, 4.8, -0.6), A('grandma', 4.6)),
+     cam(front_cam(-13.6, -24.4, 160, 3.7, 4.8, -0.5), A('grandma', 4.6)), fov=(42, 38))
 face(W("It's being scared", 'anyway'), 'ren', 'smile')
-shot('S18b Ren listens', W("It's being scared", 'doing'), cam(front_cam(-16.3, -23.5, 200, 4.0, 4.7, 0.6), A('ren', 4.6)), cam(front_cam(-16.3, -23.5, 200, 3.6, 4.7, 0.5), A('ren', 4.6)), fov=(42, 40))
+shot('S18b Ren listens', W("It's being scared", 'doing'), cam(front_cam(-16.0, -21.8, 200, 4.0, 4.7, 0.6), A('ren', 4.6)), cam(front_cam(-16.0, -21.8, 200, 3.6, 4.7, 0.5), A('ren', 4.6)), fov=(42, 40))
 tnv = S(i_never)
 place(tnv, 'grandma', -8, -5.5, 120)
 anim(tnv, 'grandma', 'laugh', 1.5); face(tnv, 'grandma', 'laugh')

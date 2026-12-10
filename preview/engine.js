@@ -979,11 +979,23 @@ export async function init() {
   window.qaOverlaps = () => {
     const out = [], R = 0.85, cam = camera.position;
     const vis = Object.entries(actors).filter(([, a]) => a.root.visible !== false && a.root.position.distanceTo(cam) < 45 && Math.abs(a.root.position.x) < 400);
+    // characters vs characters: each is a footprint rectangle 4 wide (arms) x 1.2 deep, turned to its yaw (2D SAT test)
+    const rect = (a) => { const y = a.root.rotation.y, c = Math.cos(y), s = Math.sin(y), p = a.root.position;
+      return { c: [p.x, p.z], ax: [[c, -s], [s, c]], h: [2.0, 0.6], y: p.y }; };
+    const sepDepth = (A, B) => {   // smallest penetration along the 4 axes (<= 0 means apart)
+      let best = 1e9;
+      for (const ax of [...A.ax, ...B.ax]) {
+        const proj = (R) => Math.abs(R.ax[0][0] * ax[0] + R.ax[0][1] * ax[1]) * R.h[0] + Math.abs(R.ax[1][0] * ax[0] + R.ax[1][1] * ax[1]) * R.h[1];
+        const d = Math.abs((A.c[0] - B.c[0]) * ax[0] + (A.c[1] - B.c[1]) * ax[1]);
+        best = Math.min(best, proj(A) + proj(B) - d);
+      }
+      return best;
+    };
     for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) {
       const [ia, a] = vis[i], [ib, b] = vis[j];
-      const d = Math.hypot(a.root.position.x - b.root.position.x, a.root.position.z - b.root.position.z);
-      const dy = Math.abs(a.root.position.y - b.root.position.y);
-      if (d < 2 * R && dy < 4.5) out.push(`${ia}~${ib} ${(2 * R - d).toFixed(2)}`);
+      if (a.riding?.on === ib || b.riding?.on === ia) continue;   // a carried child is meant to touch the carrier
+      const A = rect(a), B = rect(b), pen = sepDepth(A, B);
+      if (pen > 0.05 && Math.abs(A.y - B.y) < 4.5) out.push(`${ia}~${ib} ${pen.toFixed(2)}`);
     }
     for (const [pid, P] of Object.entries(props)) {
       if (!P.holder.visible || ['prints', 'flash'].includes(pid)) continue;   // the flashlight's AABB includes its light cone
