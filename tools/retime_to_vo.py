@@ -1,7 +1,9 @@
 """Re-time a story to a recorded voiceover.
 
-usage: python3 tools/retime_to_vo.py story.json words.json
+usage: python3 tools/retime_to_vo.py story.json words.json [voice.mp3]
 words.json: [{"text","start","end"}...] word timings (e.g. from ElevenLabs).
+voice.mp3 (optional): the sped-up voice on the story timeline -> story["voiceEnv"], a 0..3 mouth level per frame
+for lip sync (the engine opens a speaker's mouth by it inside their 'talk' spans).
 Each caption chunk's first word becomes an anchor (old chunk time -> new word start). Shots, actions
 and SFX are warped piecewise-linearly between anchors, and the one-word captions use the exact
 voiceover word times.
@@ -39,5 +41,15 @@ for c in s["captionChunks"]: c["t"] = warp(c["t"])
 s["captions"] = [{"t": round(w["start"], 3), "text": re.sub(r"[^\w']", "", w["text"])} for w in words]
 s["captions"].append({"t": round(words[-1]["end"], 3), "text": ""})
 s["duration"] = round(new[-1], 2)
+if len(sys.argv) > 3:
+    import subprocess, numpy as np
+    fps = s.get("fps", 30); sr = 16000
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", sys.argv[3], "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"], capture_output=True).stdout
+    x = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+    hop = sr // fps; n = len(x) // hop
+    rms = np.sqrt((x[:n * hop].reshape(n, hop) ** 2).mean(1))
+    ref = np.percentile(rms[rms > rms.max() * 0.05], 90)
+    lv = np.digitize(rms / ref, [0.12, 0.35, 0.7])          # 0 closed, 1 slightly open, 2 open, 3 wide
+    s["voiceEnv"] = {"fps": fps, "v": lv.astype(int).tolist()}
 json.dump(s, open(sp, "w"), indent=1, ensure_ascii=False)
 print("duration", s["duration"], "anchors", len(old))

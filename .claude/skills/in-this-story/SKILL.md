@@ -44,6 +44,13 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
 
 4. **Generate the video** (story.json, map, shots, actions, SFX, render, Studio file). Don't send it yet.
    Tell the user right away if anything goes wrong.
+   - Keep the story as a generator (`stories/<id>/build_story.py`) so every fix is a one-line edit.
+   - Every new model or prop gets a turnaround still (front, side, back, 3/4) and a sheet the user sees (cast, faces,
+     props, places). Fix the model before it goes in the video. Plain boxes get rejected.
+   - Hold props realistically (`cradle` for an egg, `sit_hold` for a carried child), break things in stages (crack →
+     cracks + glow → breaks), and give creatures a face for every beat (a laughing dragon gets a laughing face).
+   - Read every script line literally: "Mia's dragon laughed" shows the dragon laughing, not Mia.
+   - Every quoted line gets a `talk` span for its speaker (lip sync).
 
 5. **Ask for the voiceover:** "Send the voiceover." Give the narration as **one block with no blank lines** for
    ElevenLabs Adam (`pNInz6obpgDQGcFmaJgB`). The user only provides the voice; you add every SFX and the music.
@@ -51,14 +58,22 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
 6. **Speed it up 1.3×–1.4× with the pitch raised** (chipmunk style: speed and pitch together, using a resample, not a
    time-stretch). Pick the rate that best fits the pacing.
 
-7. **Mix voice and video.** Re-time the shots, actions, SFX and captions to the voice's word timings
-   (`tools/retime_to_vo.py`), re-render, and mix (`tools/mix_vo.sh <raw.mp3> <video> <out> <speed>`). Adjust anything
-   that needs it. If a change would alter the story or the look, tell the user and ask.
+7. **Mix voice and video.** Get word timings (`tools/align_words.py` on the sped-up voice if no speech model is
+   reachable), re-time everything to them with the voice envelope for lip sync
+   (`tools/retime_to_vo.py story.json words.json voice_fast.mp3`), run the QA in step 8 on stills, then do the full
+   render in 4 parallel `--range` parts and finish with
+   `tools/finish_short.sh <raw.mp3> <render.mp4> <thumb.jpg> <out.mp4> 1.4 shared/bgm/<track>.mp3`.
+   Adjust anything that needs it. If a change would alter the story or the look, tell the user and ask.
+   Give the user a time estimate up front (render ≈ 50 min for 2:05) and progress updates while it runs.
 
 8. **Double-check frame by frame before sending.** At minimum:
    - Look at contact sheets of **every shot**: its first, middle and last frame, plus every caption change.
    - Check for: limbs or bodies **clipping** through walls, props, floors or each other; characters
      **overlapping**; faces blocked by walkers or props; backs to camera on emotional lines.
+     Run `tools/qa_overlaps.mjs` over the whole story first. The user noticed "a lot of overlapping stuff" that stills missed.
+   - Check the subject of every line is actually in frame (the 9:16 frame is narrow; use `tools/cam_check.py`),
+     that no camera is inside a house, prop, tree or character, and that a carried or held thing doesn't hide the hero.
+   - Check that speakers' mouths move on their lines.
    - Check **subtitles**: every word matches the voice exactly, appears when it's said, has no typos, and doesn't
      hang into the next shot or sit over a face.
    - Check that the voiceover starts at the right time, isn't cut off at the end, and that music and SFX never drown it out.

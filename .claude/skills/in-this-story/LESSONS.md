@@ -127,3 +127,9 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   The crack is on the egg's -Z side: in a backpack attach it with yaw 180 so it faces out.
 - **Read the script literally:** "Mia's dragon laughed" means the dragon laughs, not Mia. `dragon_laugh` (^ ^ eyes, jaw open,
   tongue, tears) + prop action `laugh` (rocks back, bounces). Check cartoon faces in a still: a shadowed or hidden eye reads as angry.
+
+- **"Make the face move when they talk so it looks realistic."** Lip sync is now standard: `talk` spans over every quoted
+  line (speaker from `SPEAKERS`), mouth level from the voice's loudness per frame (`voiceEnv`). Narration doesn't move Ren's mouth.
+  Only the dialogue frames change, so re-render just those ranges (`--range`) and mux again.
+- **"Save everything you learned as a skill."** The tools and techniques are in `roblox-shorts/SKILL.md` ("Engine and
+  pipeline features"), the workflow changes in this skill's steps 4, 7 and 8, and the details in this file.

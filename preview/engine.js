@@ -302,11 +302,11 @@ function buildSky(scene, sunDir) {
 
 // ---------------------------------------------------------------- faces (classic catalog-style)
 const faceTex = new Map();
-function getFaceTex(style, kind) {
-  const key = style + '_' + kind;
+function getFaceTex(style, kind, talk = 0) {
+  const key = style + '_' + kind + '_' + talk;
   if (!faceTex.has(key)) {
     const c = document.createElement('canvas'); c.width = c.height = 256;
-    drawFace(c.getContext('2d'), style, kind);
+    drawFace(c.getContext('2d'), style, kind, 256, talk);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     faceTex.set(key, t);
   }
@@ -505,7 +505,7 @@ function buildTracks(story) {
   const tracks = {};
   for (const [id, a] of Object.entries(story.actors)) {
     tracks[id] = { rides: [], segs: [{ t0: -1e9, t1: -1e9, p0: [a.start[0], a.start[1]], p1: [a.start[0], a.start[1]], y0: a.start[2], y1: a.start[2], h0: a.h || 0, h1: a.h || 0, walk: false }],
-      anims: [], faces: [{ t: -1e9, face: a.face || 'smile' }], nums: [{ t: -1e9, value: a.num, fx: null, color: a.num === 0 ? 'red' : 'white' }],
+      anims: [], talks: [], faces: [{ t: -1e9, face: a.face || 'smile' }], nums: [{ t: -1e9, value: a.num, fx: null, color: a.num === 0 ? 'red' : 'white' }],
       props: [] };
   }
   const acts = [...story.actions].sort((a, b) => a.t - b.t);
@@ -525,6 +525,7 @@ function buildTracks(story) {
       tr.segs.push({ t0: a.t, t1: a.t + (a.d || 0.3), p0: p, p1: p, y0: y, y1: a.yaw, h0: h, h1: h, walk: false });
     } else if (a.a === 'anim') tr.anims.push({ t0: a.t, t1: a.t + a.d, name: a.name });
     else if (a.a === 'face') tr.faces.push({ t: a.t, face: a.face });
+    else if (a.a === 'talk') tr.talks.push({ t: a.t, d: a.d || 1 });
     else if (a.a === 'num') tr.nums.push({ t: a.t, value: a.value, fx: a.fx, color: a.color || 'white' });
     else if (a.a === 'prop') tr.props.push({ t: a.t, on: a.on });
     else if (a.a === 'drop') tr.props.push({ t: a.t, on: false, drop: true });
@@ -877,7 +878,14 @@ export async function init() {
       a.torsoPivot.rotation.set(pose.leanX, pose.twist, 0);
       a.body.position.y = pose.bob;
       const f = stepAt(tr.faces, t).face;
-      if (a.last.face !== f) { a.faceMat.map = getFaceTex(a.spec.faceStyle || 'classic', f); a.faceMat.needsUpdate = true; a.last.face = f; }
+      // lip sync: inside a 'talk' span the mouth follows the voice loudness (story.voiceEnv: 0..3 per frame)
+      let talk = 0;
+      if (tr.talks.some((k) => t >= k.t && t < k.t + k.d)) {
+        const env = story.voiceEnv, i = Math.floor(t * (env?.fps || 30));
+        talk = env ? (env.v[i] || 0) : [0, 2, 3, 1][Math.floor(t * 12) % 4];
+      }
+      const fk = f + '|' + talk;
+      if (a.last.face !== fk) { a.faceMat.map = getFaceTex(a.spec.faceStyle || 'classic', f, talk); a.faceMat.needsUpdate = true; a.last.face = fk; }
       const n = stepAt(tr.nums, t);
       const nt = t - n.t;
       let shown = n.value, color = n.color, glowOn = false, scale = 1, jitter = 0;

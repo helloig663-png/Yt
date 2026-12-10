@@ -13,7 +13,8 @@ export const FACE_STYLES = {
   confident: { eyes: 'oval', brows: 'thick', raisedOne: true, smirk: true, stubble: true },    // mailman
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
-export function drawFace(g, style, kind, S = 256) {
+// talk: 0 = the emotion's own mouth; 1..3 = talking mouth shapes (slightly open .. wide), eyes and brows keep the emotion
+export function drawFace(g, style, kind, S = 256, talk = 0) {
   g.clearRect(0, 0, S, S);
   g.lineCap = 'round'; g.lineJoin = 'round';
   const F = FACE_STYLES[style] || FACE_STYLES.classic;
@@ -86,6 +87,12 @@ export function drawFace(g, style, kind, S = 256) {
     g.fillStyle = '#e06b7d'; g.beginPath(); g.ellipse(cx, my + h - 8, w * 0.45, 5, 0, 0, 7); g.fill();
     if (F.lipFill) { g.strokeStyle = F.lip; g.lineWidth = 3; g.stroke(); }
   };
+  if (talk > 0) {   // lip sync: open / close with the voice
+    if (talk === 1) { fillE(cx, my + 2, 10, 5, '#2a0f12'); if (F.lipFill) { g.strokeStyle = F.lip; g.lineWidth = 3; g.stroke(); } }
+    else if (talk === 2) openMouth(15, 14);
+    else openMouth(19, 22);
+    return;
+  }
   if (smugK) { g.strokeStyle = lip; g.lineWidth = lw; g.beginPath(); g.moveTo(cx - 14, my + 2); g.quadraticCurveTo(cx + 6, my + 6, cx + 20, my - 8); g.stroke(); }
   else if (kind === 'smile') {
     if (F.lipFill) { g.fillStyle = F.lip; g.beginPath(); g.moveTo(cx - 20, my - 2); g.quadraticCurveTo(cx, my + 16, cx + 20, my - 2); g.quadraticCurveTo(cx, my + 6, cx - 20, my - 2); g.fill(); }

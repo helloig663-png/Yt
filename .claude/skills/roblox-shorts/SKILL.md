@@ -155,6 +155,12 @@ Rules of thumb:
      warps shots, actions and SFX to the voice and sets exact one-word captions.
   4. Re-render (below), then `tools/mix_vo.sh <raw.mp3> renders/<id>.mp4 renders/<id>_voiced.mp4 1.4`
      speeds the voice up 1.4× with pitch, ducks the music under it and muxes.
+- **Word timings without spending credits (used for story 04):** Hugging Face is blocked, so no speech model can be
+  downloaded. Speed the MP3 to 1.4× (`ffmpeg -af asetrate=44100*1.4,aresample=44100`), then
+  `python3 tools/align_words.py fast.mp3 stories/<id>/narration.txt stories/<id>/vo_adam_1.4x_words.json`.
+  It aligns the script to the pauses in the voice. Print the phrase table and check every pause that isn't at punctuation.
+  Words inside a phrase can be 0.1–0.2 s off, so tell the user.
+- Adam at 1.4× speaks about **3.9 words/s**. Estimates at 3.45 words/s come out ~20% too long.
 
 ## Pipeline (repo layout)
 
@@ -173,7 +179,54 @@ Rules of thumb:
   Put the voice in `Config.NARRATION_ID`.
 - Map: `shared/maps/suburb.json` (from `tools/gen_map_suburb.py`). North sidewalk is at z≈-10.5 and
   south at z≈10.5. Actors face the camera at +z with yaw 180. Story 01 and 02 shot positions are good templates.
-- Engine anims: wave, cheer, laugh, pointlaugh, sad, shock (preview/engine.js `ANIMS`, mirrored in Roblox).
+- Engine anims: see "Engine and pipeline features" below (preview/engine.js `ANIMS`).
+
+## Engine and pipeline features (built during story 04, reuse them)
+
+**Rendering**
+- `node preview/render.mjs --story S --range a:b` renders frames [a,b) into `preview/.frames/<id>/` without wiping it.
+  Run 4 ranges in parallel (4 cores; ~3.3 s/frame each, ~50 min for 2:05). Then `--out renders/<id>_render.mp4 --muxOnly 1`.
+  After a small fix, re-render only the affected frame ranges (e.g. one shot, or the dialogue spans), then mux again.
+- `tools/finish_short.sh <raw_vo.mp3> <render.mp4> <thumb.jpg> <out.mp4> 1.4 shared/bgm/<track>.mp3`: speed+pitch, mix
+  (music ducked under the voice, about 15 dB below it), 1-frame thumbnail first, format check. It ends at ≈ −13.5 LUFS.
+- Run `python3 tools/synth_audio.py story.json --no-music` when the user's music track goes in at the finish (`shared/bgm/`).
+
+**QA tools (run them before every full render)**
+- Stills of the **first, middle and last** frame of every shot (`--stills t1,t2,...`), tiled with ffmpeg `xstack`, numbered.
+- `node tools/qa_overlaps.mjs story.json t0 t1 0.25` (4 in parallel) lists bodies passing through each other: characters
+  closer than 1.7 studs, and props whose box reaches into a character. Big dragons' boxes include the wingspan (false alarms).
+- `node tools/qa_state.mjs story.json t1,t2` prints where every actor and visible prop is at each time.
+- `python3 -c "import sys; sys.path.insert(0,'tools'); from cam_check import *; frame(name, pos, look, fov, {pts}); check(name, pos)"`:
+  where points land in the 9:16 frame (|x|,|y| ≤ 1 = on screen) and how far a camera is from tree trunks and canopies.
+- `tools/retime_to_vo.py` scales walk speeds and every action duration with the voice, and with a 3rd argument
+  (the sped-up voice MP3) writes `voiceEnv` for lip sync. Re-run `build_story.py` and then `retime_to_vo.py` after every story edit.
+
+**Characters**
+- Poses (`ANIMS` in preview/engine.js): wave, cheer, laugh, pointlaugh, sad, shock, carry, hold (one arm, flashlight),
+  **cradle** (egg held in both arms against the belly, egg scale 0.75 at chest offset [0, -0.25, -0.45]), **sit_hold**
+  (sitting, hugging something; a carried child uses it so her arms stay inside the carrier's), point, sit, scared, shiver,
+  lookdown, lookup, hug, crouch, arms_out, facepalm, nod, headshake, dust, yell, climb, jump.
+- **Lip sync:** action `{a:'talk', actor, t, d}` over every quoted line, with the speaker. Inside it the mouth follows
+  `story.voiceEnv` (0 closed … 3 wide, from the voice's loudness per frame). Eyes and brows keep the emotion.
+  The narrator (Ren's inner voice) doesn't move his mouth. `build_story.py` finds quotes in the narration and pairs them with `SPEAKERS`.
+- Carrying someone: `ride` + carrier `carry`. The carrier drops what's in his hands (both arms carry).
+
+**Props and models** (`tools/gen_models.py` → `shared/models.json`)
+- Dragons: chunky brick-built `dragon` and `dragon_laugh` (^ ^ eyes, jaw open, tongue, tears). Swap the model for a laughing beat
+  and add prop action `laugh` {d, amp, bounce, freq} (rocks back nose-up and bounces).
+- Eggs: `egg` (scaled dragon egg), crack stages `egg_c1` (one zigzag crack on the -Z side) and `egg_c2` (cracks round the
+  break line, glowing light, chipped holes), then `egg_bottom` + `egg_top`. `hatch()` in stories/04_dragon_egg/build_story.py
+  runs the whole sequence. In a backpack, attach the cracked eggs with yaw 180 so the crack faces out.
+- `backpack`: red school bag, open top (the egg peeks out), pocket, bottle, straps visible from the front.
+- Prop actions: place, move (pos/yaw/pitch/roll/scale), attach/detach (bones torso, back, chest, rhand, lhand, head, root), show/hide,
+  wobble, scale, laugh. Props can have `hover`, `flap` (wings) and `light` (spotlight; keep it ≤ 80 near characters or it bleaches them).
+
+**Maps and light**
+- `shared/maps/dragon_town.json` (`tools/gen_map_dragon_town.py`): suburb + Whisper Woods (dark, dead trees, mist, glowing
+  mushrooms, eyes, TURN BACK sign, mossy well), town pool with a high dive. Its docstring lists the key coordinates.
+- Light presets (action `light`): day, dusk, night, **woods** (thick cold fog 6–62 studs, desaturated, heavy vignette).
+  `story.mist` adds drifting ground-mist sprites. A camera fill light scales with distance² so faces read at night.
+- Signs: part field `text` {text, color, bg, face}. The text follows the part's rotation; face `Front` = the part's -Z.
 
 ## Research tools that work here
 

@@ -244,6 +244,19 @@ props = {
     'tiny': {'model': 'dragon', 'visible': False, 'scale': 0.03, 'colors': C([60, 120, 235], [255, 214, 40], [160, 205, 255]), 'flap': {'amp': 0.7, 'freq': 16}},
 }
 
+# ---------------------------------------------------------------- dialogue: who says each quoted line (lip sync)
+SPEAKERS = ['grandma', 'mom', 'ren', 'pip', 'mia', 'grandma']   # in script order
+talk_spans, q_start = [], None
+for k, (si, w, tt) in enumerate(word_t):
+    if w.startswith('"'):
+        q_start = tt
+    if q_start is not None and w.endswith('"'):            # '"Pip!"' opens and closes on one word
+        nxt = word_t[k + 1][2] if k + 1 < len(word_t) else tt + 0.6
+        talk_spans.append((q_start, min(nxt, tt + 0.9)))
+        q_start = None
+assert len(talk_spans) == len(SPEAKERS), talk_spans
+
+
 # ================================================================ THE PLAN (sentence by sentence)
 i_hook = find('In this world')
 i_hatch = find('And it hatches')
@@ -720,6 +733,9 @@ face(tsm, 'grandma', 'smile'); anim(tsm, 'grandma', 'nod', 1.2)
 shot('S66 she just smiled', tsm, cam(front_cam(-20.5, -54, -70, 3.4, 4.8), A('grandma', 4.7)), cam(front_cam(-20.5, -54, -70, 3.0, 4.8), A('grandma', 4.7)), fov=(38, 36))
 face(W('She just smiled', 'tiny'), 'ren', 'happy')
 shot('S67 "the tiny ones fit in the woods" (Ren + tiny)', W('She just smiled', 'tiny'), cam([-12.7, 4.9, -49.6], [-12.3, 4.5, -52.5]), cam([-12.7, 4.85, -50.1], [-12.3, 4.5, -52.5]), fov=(38, 34))
+
+for who, (a, b) in zip(SPEAKERS, talk_spans):
+    act(a - 0.25, 'talk', actor=who, d=round(b - a + 0.25, 3))   # mouth opens only where the voice is loud anyway
 
 # ---------------------------------------------------------------- 18. ending (day): the town calls me
 tnw = S(i_now)
