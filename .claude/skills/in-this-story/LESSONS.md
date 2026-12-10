@@ -110,3 +110,20 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   6 bad shots, mostly "subject out of frame" and "carried character blocks the hero" (Pip rides in front of Ren:
   shoot the carry from the side, never from behind).
 - The full render is about 1.5–2 s per frame here (~1.5–2 h for 2:05). Don't render stills at the same time: it slows the render.
+
+### Story 04: feedback on the first full video
+
+- **"There's a lot of overlapping stuff."** Run `tools/qa_overlaps.mjs story.json t0 t1 0.25` (4 in parallel) before every full
+  render. It flags characters closer than 1.7 studs, and props whose box reaches into a character. Dragon AABBs include the
+  wingspan (false alarms for people standing clear of the body); everything else is usually real. Found: a carried child's
+  arms through the carrier's arms, a flashlight through the carried child, a dog inside Ren's legs, mom running through Ren,
+  a hatchling against a kid's legs.
+- **Carrying someone:** the carried child sits (`sit_hold`: legs forward, arms hugging what she holds, inside the carrier's
+  arms) and the carrier drops anything in his hands (both arms carry).
+- **Holding an egg "more realistic":** not arms straight out with the egg floating in front. `cradle`: both forearms angled
+  in, the egg (scale 0.75, `HOLD` offset) nestled between the hands against the belly. Check front, side and 3/4.
+- **Egg cracking "more realistic":** `egg_c1` (one zigzag crack on the front) → `egg_c2` (cracks right round the break line,
+  branches, glowing light inside, chipped holes) → the top breaks off. Each stage gets a wobble, chips and a crack sound.
+  The crack is on the egg's -Z side: in a backpack attach it with yaw 180 so it faces out.
+- **Read the script literally:** "Mia's dragon laughed" means the dragon laughs, not Mia. `dragon_laugh` (^ ^ eyes, jaw open,
+  tongue, tears) + prop action `laugh` (rocks back, bounces). Check cartoon faces in a still: a shadowed or hidden eye reads as angry.

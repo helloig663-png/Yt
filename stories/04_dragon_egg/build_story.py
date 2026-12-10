@@ -157,11 +157,19 @@ OFF = [500, 500]   # parking spot far away
 
 
 def hatch(t, egg, bot, top, pos, dragon, scale_to, scale=1.0, shell=(0.85, 0.7, 0.45)):
-    """wobble, wobble harder, then the cap pops off and tumbles while the dragon grows out of the broken shell"""
-    P(t - 1.0, 'wobble', egg, d=0.35, amp=7); fx(t - 1.0, 'crack')
-    P(t - 0.5, 'wobble', egg, d=0.42, amp=14); fx(t - 0.5, 'crack')
-    P(t, 'hide', egg)
+    """a real hatch: a first crack appears (wobble), cracks run round the shell with light leaking out and chips flying
+    (harder wobble), then the top breaks off and tumbles while the dragon grows out of the broken shell.
+    Needs props <egg>_c1 / <egg>_c2 (models egg_c1 / egg_c2) with the egg's colours."""
     x, y, z = pos
+    c1, c2 = egg + '_c1', egg + '_c2'
+    P(t - 1.15, 'place', c1, pos=[x, y, z], yaw=0, scale=scale); P(t - 1.1, 'hide', egg); P(t - 1.1, 'show', c1)
+    P(t - 1.1, 'wobble', c1, d=0.35, amp=6); fx(t - 1.1, 'crack')
+    act(t - 1.1, 'fx', kind='shards', at=[x, y + 0.8 * scale, z - 0.4 * scale], d=0.5, n=4, color=list(shell))
+    P(t - 0.6, 'place', c2, pos=[x, y, z], yaw=0, scale=scale); P(t - 0.55, 'hide', c1); P(t - 0.55, 'show', c2)
+    P(t - 0.55, 'wobble', c2, d=0.5, amp=13); fx(t - 0.55, 'crack')
+    act(t - 0.55, 'fx', kind='shards', at=[x, y + 0.75 * scale, z], d=0.6, n=10, color=list(shell))
+    act(t - 0.5, 'fx', kind='sparkle', at=[x, y + 0.75 * scale, z], d=0.5, n=6, radius=0.6 * scale, color=[1.0, 0.8, 0.4])
+    P(t, 'hide', c2)
     P(t - 0.02, 'place', bot, pos=[x, y, z], yaw=0, scale=scale); P(t, 'show', bot)
     P(t - 0.02, 'place', top, pos=[x, y, z], yaw=0, scale=scale); P(t, 'show', top)
     P(t, 'move', top, to=[x + 1.1 * scale, y + 1.6 * scale, z + 0.6 * scale], pitch=130, roll=40, d=0.32, ease='out')
@@ -193,23 +201,31 @@ E4 = lambda top, mid, base=(198, 168, 98), pit=(112, 88, 50): {'main': list(top)
 EGG_REN = E4((34, 52, 130), (66, 118, 210))
 EGG_MIA = E4((110, 26, 26), (178, 60, 44))
 EGG_KID = E4((30, 80, 40), (70, 150, 80))
+EGG_S = 0.75                      # held eggs: small enough to cradle in both arms
+HOLD = [0, -0.25, -0.45]          # egg against the belly, between the forearms (with anim 'cradle')
 EGG_KID2 = E4((70, 40, 110), (140, 96, 200))
 EGG_DEMO = E4((96, 60, 36), (150, 100, 60))
 props = {
     'backpack': {'model': 'backpack', 'attach': {'actor': 'ren', 'bone': 'back', 'offset': [0, 0, 0.45], 'rot': [0, 0, 0]}},
     'renegg': {'model': 'egg', 'scale': 0.66, 'colors': EGG_REN,
                'attach': {'actor': 'ren', 'bone': 'back', 'offset': [0, 0.4, 0.45], 'rot': [0, 0, 0]}},
-    'handegg': {'model': 'egg', 'visible': False, 'colors': EGG_REN},
+    'handegg': {'model': 'egg', 'visible': False, 'scale': 0.66, 'colors': EGG_REN},
+    'renegg_c1': {'model': 'egg_c1', 'visible': False, 'scale': 0.66, 'colors': EGG_REN},
+    'renegg_c2': {'model': 'egg_c2', 'visible': False, 'scale': 0.66, 'colors': EGG_REN},
+    'miaegg_c1': {'model': 'egg_c1', 'visible': False, 'scale': EGG_S, 'colors': EGG_MIA},
+    'miaegg_c2': {'model': 'egg_c2', 'visible': False, 'scale': EGG_S, 'colors': EGG_MIA},
+    'kidegg_c1': {'model': 'egg_c1', 'visible': False, 'scale': EGG_S, 'colors': EGG_KID},
+    'kidegg_c2': {'model': 'egg_c2', 'visible': False, 'scale': EGG_S, 'colors': EGG_KID},
     'renegg_bot': {'model': 'egg_bottom', 'visible': False, 'scale': 0.66, 'colors': EGG_REN},
     'renegg_top': {'model': 'egg_top', 'visible': False, 'scale': 0.66, 'colors': EGG_REN},
-    'miaegg_bot': {'model': 'egg_bottom', 'visible': False, 'colors': EGG_MIA},
-    'miaegg_top': {'model': 'egg_top', 'visible': False, 'colors': EGG_MIA},
-    'kidegg_bot': {'model': 'egg_bottom', 'visible': False, 'colors': EGG_KID},
-    'kidegg_top': {'model': 'egg_top', 'visible': False, 'colors': EGG_KID},
+    'miaegg_bot': {'model': 'egg_bottom', 'visible': False, 'scale': EGG_S, 'colors': EGG_MIA},
+    'miaegg_top': {'model': 'egg_top', 'visible': False, 'scale': EGG_S, 'colors': EGG_MIA},
+    'kidegg_bot': {'model': 'egg_bottom', 'visible': False, 'scale': EGG_S, 'colors': EGG_KID},
+    'kidegg_top': {'model': 'egg_top', 'visible': False, 'scale': EGG_S, 'colors': EGG_KID},
     'flash': {'model': 'flashlight', 'visible': False, 'light': 80},
-    'miaegg': {'model': 'egg', 'visible': False, 'colors': EGG_MIA},
-    'kidegg': {'model': 'egg', 'visible': False, 'colors': EGG_KID},
-    'kid2egg': {'model': 'egg', 'visible': False, 'colors': EGG_KID2},
+    'miaegg': {'model': 'egg', 'visible': False, 'scale': EGG_S, 'colors': EGG_MIA},
+    'kidegg': {'model': 'egg', 'visible': False, 'scale': EGG_S, 'colors': EGG_KID},
+    'kid2egg': {'model': 'egg', 'visible': False, 'scale': EGG_S, 'colors': EGG_KID2},
     'babygreen': {'model': 'dragon', 'visible': False, 'scale': 0.3, 'colors': C([90, 190, 90], [250, 220, 80], [200, 240, 170]), 'flap': {'amp': 0.5, 'freq': 9}},
     'miadragon': {'model': 'dragon', 'visible': False, 'scale': 3.0, 'colors': C([205, 40, 44], [250, 186, 56], [245, 150, 96]), 'flap': {'amp': 0.25, 'freq': 2.2}, 'hover': {'amp': 0.08, 'freq': 1.5}},
     'mailtiny': {'model': 'dragon', 'visible': False, 'scale': 0.25, 'colors': C([70, 170, 110], [240, 230, 120], [200, 240, 200]), 'flap': {'amp': 0.6, 'freq': 14}, 'hover': {'amp': 0.25, 'freq': 4}},
@@ -218,6 +234,7 @@ props = {
     'dogsleep': {'model': 'dog_sleep', 'visible': False},
     'demoegg': {'model': 'egg', 'visible': False, 'colors': EGG_DEMO},
     'stone': {'model': 'egg_stone', 'pos': [17.8, 0.8, 23.4], 'yaw': 180},
+    'miadragon_laugh': {'model': 'dragon_laugh', 'visible': False, 'scale': 3.0, 'colors': C([205, 40, 44], [250, 186, 56], [245, 150, 96]), 'flap': {'amp': 0.3, 'freq': 3}},
     'grandragon': {'model': 'dragon', 'visible': False, 'scale': 3.0, 'colors': C([150, 90, 200], [250, 200, 230], [220, 190, 250]), 'flap': {'amp': 0.2, 'freq': 1.6}, 'hover': {'amp': 0.06, 'freq': 1.2}},
     'momdragon': {'model': 'dragon', 'visible': False, 'scale': 3.0, 'colors': C([60, 150, 170], [240, 240, 200], [180, 230, 220]), 'flap': {'amp': 0.2, 'freq': 1.8}},
     'shoes': {'model': 'shoes', 'pos': [-14.4, 0.22, -46.7], 'yaw': -20, 'visible': False},
@@ -297,8 +314,8 @@ i_only = find('But only one')
 X0 = -44
 place(0, 'mia', X0, -10.5, 180); place(0, 'kid1', X0 - 4.5, -10.6, 185); place(0, 'kid2', X0 + 4.6, -10.4, 175)
 for who, egg in (('mia', 'miaegg'), ('kid1', 'kidegg'), ('kid2', 'kid2egg')):
-    P(0, 'attach', egg, actor=who, bone='chest', offset=[0, -0.6, -1.05], rot=[0, 0, 0]); P(0, 'show', egg)
-    anim(0, who, 'carry', S(i_hatch) - 0.05)
+    P(0, 'attach', egg, actor=who, bone='chest', offset=HOLD, rot=[0, 0, 0]); P(0, 'show', egg)
+    anim(0, who, 'cradle', S(i_hatch) - 0.05)
 face(0, 'mia', 'happy'); face(0, 'kid1', 'happy'); face(0, 'kid2', 'smile')
 shot('S1 hook: push in on kids holding eggs', 0, cam([X0, 4.2, 4], [X0, 3.8, -10.5]), cam([X0, 4.4, -3.2], [X0, 4.2, -10.5]), fov=(50, 44), ease='out')
 shot('S1b egg close-up', W('In this world', 'tenth'), cam([X0 - 0.6, 3.8, -4.8], [X0, 3.2, -10.5]), cam([X0 - 0.5, 3.7, -5.6], [X0, 3.2, -10.5]), fov=(40, 36))
@@ -306,10 +323,10 @@ fx(0, 'riser')
 # hatch demo on the kid1 egg -> baby green dragon
 th = W('And it hatches', 'brave')
 P(S(i_hatch) - 0.02, 'detach', 'kidegg', pos=[X0 - 4.5, 0.2, -8.6], yaw=0)
-place(S(i_hatch), 'kid1', X0 - 4.5, -11.0, 185)
+place(S(i_hatch), 'kid1', X0 - 4.5, -11.9, 185)   # step back so the hatchling doesn't touch his legs
 shot('S2 the egg on the ground', S(i_hatch), cam([X0 - 6.5, 2.6, -3.4], [X0 - 4.5, 1.0, -8.6]), cam([X0 - 6.2, 2.4, -4.0], [X0 - 4.5, 1.0, -8.6]), fov=(42, 38), ease='out')
 P(th - 0.02, 'place', 'babygreen', pos=[X0 - 4.5, 0.25, -8.6], yaw=200, scale=0.02)
-hatch(th, 'kidegg', 'kidegg_bot', 'kidegg_top', [X0 - 4.5, 0.2, -8.6], 'babygreen', 0.3)
+hatch(th, 'kidegg', 'kidegg_bot', 'kidegg_top', [X0 - 4.5, 0.2, -8.6], 'babygreen', 0.3, scale=EGG_S)
 face(th, 'kid1', 'happy'); anim(th, 'kid1', 'cheer', 1.2)
 
 # ---------------------------------------------------------------- 2. Mia's dive (pool, day)
@@ -333,7 +350,7 @@ place(tb - 0.4, 'mia', 200, -24, 160, 0.8)
 face(tb, 'mia', 'happy')
 P(tb - 1.2, 'place', 'miaegg', pos=[205, 1.0, -21.5], yaw=0); P(tb - 1.2, 'show', 'miaegg')
 P(tb + 0.2, 'place', 'miadragon', pos=[220, 1.0, -24], yaw=90, scale=0.3)
-hatch(tb + 0.25, 'miaegg', 'miaegg_bot', 'miaegg_top', [205, 1.0, -21.5], 'miadragon', 3.0)
+hatch(tb + 0.25, 'miaegg', 'miaegg_bot', 'miaegg_top', [205, 1.0, -21.5], 'miadragon', 3.0, scale=EGG_S)
 act(tb + 0.3, 'fx', kind='smoke', at=[214, 3, -24], d=0.8, n=40)
 fx(tb + 0.3, 'roar')
 anim(tb + 0.4, 'mia', 'cheer', 1.4)
@@ -447,9 +464,15 @@ shot('S23 ...and climbed right back', tbk, cam([206, 9, -28], A('ren', 4)), cam(
 tsz = S(i_sneeze)
 place(tsz, 'mia', 206, -25.5, 200, 0.8)
 P(tsz - 0.02, 'place', 'miadragon', pos=[226, 1.0, -24], yaw=90, scale=3.0); P(tsz, 'show', 'miadragon')
-anim(tsz, 'mia', 'pointlaugh', sent_t[i_sneeze][1] - tsz); face(tsz, 'mia', 'laugh')
-shot('S24 Mia laughs', tsz, cam(front_cam(206, -25.5, 200, 5, 5.0), A('mia', 4.8)), cam(front_cam(206, -25.5, 200, 4.2, 5.0), A('mia', 4.8)), fov=(44, 40))
+face(tsz, 'mia', 'laugh')
 tfi = W("Mia's dragon laughed", 'sneezed')
+# the dragon laughs: laughing face (eyes squeezed shut, jaw open), rocking back and bouncing, until it sneezes
+P(tsz - 0.03, 'place', 'miadragon_laugh', pos=[226, 1.0, -24], yaw=90, scale=3.0)
+P(tsz, 'hide', 'miadragon'); P(tsz, 'show', 'miadragon_laugh')
+P(tsz, 'laugh', 'miadragon_laugh', d=tfi - tsz, amp=9, bounce=0.9, freq=14)
+P(tfi - 0.03, 'hide', 'miadragon_laugh'); P(tfi - 0.03, 'show', 'miadragon')
+fx(tsz + 0.1, 'laugh')
+shot("S24 Mia's dragon laughs", tsz, cam([199, 17.5, -19], [218, 16.8, -24]), cam([201, 17.8, -20], [218, 16.8, -24]), fov=(50, 46))
 act(tfi, 'fx', kind='fire', at={'prop': 'miadragon', 'local': [0, 4.65, -4.4]}, dir=[-1, 0.2, 0.3], d=0.9, size=3.0, speed=20)
 fx(tfi, 'fire')
 shot('S25 ...it sneezed fire', W("Mia's dragon laughed", 'so'), cam([218, 12, 16], [212, 13, -24]), cam([216, 12.5, 18], [208, 13, -24]), fov=(62, 66), shake=0.08)
@@ -458,19 +481,19 @@ shot('S25 ...it sneezed fire', W("Mia's dragon laughed", 'so'), cam([218, 12, 16
 tdg = S(i_dog)
 P(tdg, 'hide', 'miadragon')
 place(tdg, 'ren', -20, -10.5, 180)
-P(tdg - 0.02, 'place', 'dog', pos=[-23.2, 0.2, -10.2], yaw=-90); P(tdg, 'show', 'dog')
+P(tdg - 0.02, 'place', 'dog', pos=[-24.0, 0.2, -10.2], yaw=-90); P(tdg, 'show', 'dog')
 face(tdg, 'ren', 'scared'); anim(tdg, 'ren', 'shiver', sent_t[i_dog][1] - tdg)
 shot('S26 stood next to the dog for a minute', tdg, cam([-21, 3.6, -2.5], [-21.6, 3.0, -10.4]), cam([-21.2, 3.6, -3.6], [-21.6, 3.2, -10.4]), fov=(48, 44), ease='linear')
 tas = S(i_asleep)
-P(tas, 'hide', 'dog'); P(tas - 0.02, 'place', 'dogsleep', pos=[-23.2, 0.2, -10.2], yaw=-90); P(tas, 'show', 'dogsleep')
+P(tas, 'hide', 'dog'); P(tas - 0.02, 'place', 'dogsleep', pos=[-24.0, 0.2, -10.2], yaw=-90); P(tas, 'show', 'dogsleep')
 face(tas, 'ren', 'neutral')
 act(tas + 0.2, 'fx', kind='sparkle', at=[-23.2, 2.0, -10.2], d=1.0, color=[0.8, 0.85, 1.0], n=10, radius=1.2)
 shot('S27 the dog fell asleep', tas, cam([-22.4, 2.8, -4.2], [-22.6, 1.0, -10.2]), cam([-22.4, 2.6, -4.8], [-22.6, 1.0, -10.2]), fov=(42, 38))
 fx(tas, 'snore')
 tnc = S(i_nocrack)
 P(tnc, 'hide', 'dogsleep'); P(tnc, 'hide', 'renegg')
-P(tnc, 'attach', 'handegg', actor='ren', bone='chest', offset=[0, -0.7, -1.0], rot=[0, 0, 0]); P(tnc, 'show', 'handegg')
-anim(tnc, 'ren', 'carry', S(i_mom) - tnc); face(tnc, 'ren', 'sad')
+P(tnc, 'attach', 'handegg', actor='ren', bone='chest', offset=HOLD, rot=[0, 0, 0]); P(tnc, 'show', 'handegg')
+anim(tnc, 'ren', 'cradle', S(i_mom) - tnc); face(tnc, 'ren', 'sad')
 place(tnc, 'ren', -15, -10.5, 180)
 shot('S28 my egg didn\'t even crack', tnc, cam([-14.6, 4.2, -6.2], [-15, 3.0, -11.4]), cam([-14.7, 4.0, -6.8], [-15, 3.0, -11.4]), fov=(38, 34))
 tmd = S(i_midnight)
@@ -481,7 +504,7 @@ fx(tmd, 'tick')
 
 # ---------------------------------------------------------------- 10. mom: have you seen Pip? (backyard, night)
 tmo = S(i_mom)
-place(tmo, 'ren', -12, -48.2, 0)
+place(tmo, 'ren', -13.6, -48.4, 0)   # beside the door, so mom doesn't run into him
 P(tmo, 'hide', 'handegg'); P(tmo, 'show', 'renegg')
 place(tmo, 'mom', -12, -44.6, 0)
 walk(tmo + 0.15, 'mom', -10.2, -49.5, 13)
@@ -493,7 +516,7 @@ anim(tse, 'mom', 'yell', sent_t[i_seen][1] - tse)
 shot('S31 "Have you seen Pip?"', tse, cam([-12.2, 4.8, -53.6], A('mom', 4.6)), cam([-12.0, 4.8, -52.8], A('mom', 4.6)), fov=(42, 36), shake=0.04)
 tgo = S(i_gone)
 face(tgo, 'ren', 'scared')
-shot('S32 my little sister was gone (snap on Ren)', tgo, cam(front_cam(-12, -48.2, 0, 6.5, 4.7), A('ren', 4.6)), cam(front_cam(-12, -48.2, 0, 3.2, 4.8), A('ren', 4.7)), fov=(44, 36), ease='out')
+shot('S32 my little sister was gone (snap on Ren)', tgo, cam(front_cam(-13.6, -48.4, 0, 6.5, 4.7), A('ren', 4.6)), cam(front_cam(-13.6, -48.4, 0, 3.2, 4.8), A('ren', 4.7)), fov=(44, 36), ease='out')
 fx(tgo, 'womp')
 tsh = S(i_shoes)
 P(tsh, 'show', 'shoes'); P(tsh, 'show', 'prints')
@@ -527,7 +550,7 @@ P(tgr - 0.02, 'place', 'miadragon', pos=[14, 0.2, -46], yaw=0, scale=3.0); P(tgr
 P(tgr - 0.02, 'place', 'momdragon', pos=[-39, 0.2, -50], yaw=-90, scale=3.0); P(tgr, 'show', 'momdragon')
 place(tgr, 'ren', -12, -50, 0)
 P(tgr, 'attach', 'flash', actor='ren', bone='rhand', offset=[0, 0, 0], rot=[-90, 0, 0]); P(tgr, 'show', 'flash')
-anim(tgr, 'ren', 'hold', END - tgr)
+anim(tgr, 'ren', 'hold', S(i_picked) + 0.3 - tgr)   # flashlight arm until he drops it to carry Pip
 anim(W('All the grown-ups', 'yelling'), 'mom', 'yell', 2.0); anim(W('All the grown-ups', 'yelling') + 0.2, 'grandma', 'yell', 1.8)
 face(W('All the grown-ups', 'yelling'), 'mom', 'shock')
 shot('S38 grown-ups with bus-sized dragons (pan, from behind)', tgr, cam([-28, 9, -46.5], [-23, 3.5, -57]), cam([-6, 9, -46.5], [-3, 3.5, -57]), fov=(64, 64), ease='linear')
@@ -595,8 +618,8 @@ tvc = S(i_voice)
 walk(tvc, 'ren', 2, -100, 4.0)
 face(tvc, 'ren', 'scared')
 place(tvc, 'pip', 5.0, -108.6, 210, -1.4)
-anim(tvc, 'pip', 'sit', S(i_burst) - tvc + 0.5); face(tvc, 'pip', 'sad')
-P(tvc, 'attach', 'owl', actor='pip', bone='chest', offset=[0, -1.05, -0.85], rot=[0, 0, 0]); P(tvc, 'show', 'owl')
+anim(tvc, 'pip', 'sit_hold', S(i_burst) - tvc + 0.5)   # arms around the owl, inside Ren's arms when carried; face(tvc, 'pip', 'sad')
+P(tvc, 'attach', 'owl', actor='pip', bone='chest', offset=[0, -0.5, -0.5], rot=[0, 0, 0]); P(tvc, 'show', 'owl')
 shot('S51 a tiny voice: "Ren?"', tvc, cam([-1.0, 4.4, -96], [5, 2.6, -108.6]), cam([1.2, 4.0, -100], [5, 2.6, -108.6]), fov=(46, 40), ease='linear')
 fx(W('And then, a tiny', 'Ren'), 'sparkle')
 
@@ -610,6 +633,7 @@ place(tpk, 'ren', 3.0, -106.0, 210 - 180 + 180)
 act(tpk + 0.35, 'ride', actor='pip', on='ren', offset=[0, 0.9, -1.35])
 face(tpk + 0.35, 'pip', 'scared')
 anim(tpk + 0.35, 'ren', 'carry', S(i_burst) + 2.0 - tpk)
+P(tpk + 0.3, 'hide', 'flash')   # he needs both arms to carry her
 face(tpk, 'ren', 'angry')
 run = [(2, -100), (-6, -90), (-14, -78), (-8, -68), (-12, -58), (-12, -52.5)]
 tt3 = tpk + 0.55
@@ -645,13 +669,17 @@ for who in cheer_pos:
     face(tc1 + 0.1, who, 'shock')
 place(tc1, 'ren', -12, -52.5, 180)
 twk = W('And then my egg cracked', 'cracked')
-act(twk, 'fx', kind='shards', at={'prop': 'renegg', 'local': [0, 1.0, 0]}, d=0.6, n=12)
-P(twk, 'wobble', 'renegg', d=0.4, amp=9)
+BAG = dict(actor='ren', bone='back', offset=[0, 0.4, 0.45], rot=[0, 180, 0])   # cracked side faces out of the bag (to camera)
+P(twk - 0.03, 'attach', 'renegg_c1', **BAG); P(twk, 'hide', 'renegg'); P(twk, 'show', 'renegg_c1')
+act(twk, 'fx', kind='shards', at={'prop': 'renegg_c1', 'local': [0, 0.8, -0.4]}, d=0.5, n=5)
+P(twk, 'wobble', 'renegg_c1', d=0.4, amp=9)
 shot('S58 crack', tc1, cam([-12, 4.4, -56.4], [-12, 3.9, -52.0]), cam([-12, 4.4, -55.8], [-12, 3.9, -52.0]), fov=(38, 34), shake=0.05)
 fx(twk, 'crack')
 tc2 = S(i_crack2)
-act(tc2 + 0.25, 'fx', kind='shards', at={'prop': 'renegg', 'local': [0, 1.0, 0]}, d=0.6, n=16)
-P(tc2 + 0.25, 'wobble', 'renegg', d=0.5, amp=15)
+P(tc2 + 0.22, 'attach', 'renegg_c2', **BAG); P(tc2 + 0.25, 'hide', 'renegg_c1'); P(tc2 + 0.25, 'show', 'renegg_c2')
+act(tc2 + 0.25, 'fx', kind='shards', at={'prop': 'renegg_c2', 'local': [0, 0.75, 0]}, d=0.6, n=12)
+act(tc2 + 0.3, 'fx', kind='sparkle', at={'prop': 'renegg_c2', 'local': [0, 0.75, 0]}, d=0.6, n=6, radius=0.5, color=[1.0, 0.8, 0.4])
+P(tc2 + 0.25, 'wobble', 'renegg_c2', d=0.5, amp=15)
 shot('S59 crack again (closer)', tc2, cam([-12, 4.4, -55.6], [-12, 4.0, -53.0]), cam([-12, 4.4, -55.2], [-12, 4.0, -53.0]), fov=(34, 30), shake=0.08)
 fx(tc2 + 0.25, 'crack')
 tq = S(i_quiet)
@@ -660,9 +688,9 @@ fx(tq, 'silence')
 
 # ---------------------------------------------------------------- 17. the tiniest dragon
 tou = S(i_out)
-P(tou, 'hide', 'renegg')
+P(tou, 'hide', 'renegg_c2')
 P(tou, 'attach', 'renegg_bot', actor='ren', bone='back', offset=[0, 0.4, 0.45], rot=[0, 0, 0]); P(tou, 'show', 'renegg_bot')
-P(tou - 0.02, 'place', 'renegg_top', pos=[-12, 3.7, -53.5], yaw=0, scale=0.66); P(tou, 'show', 'renegg_top')
+P(tou - 0.02, 'place', 'renegg_top', pos=[-12, 3.6, -53.45], yaw=0, scale=0.66); P(tou, 'show', 'renegg_top')
 P(tou, 'move', 'renegg_top', to=[-12.8, 5.0, -54.4], pitch=140, roll=30, d=0.35, ease='out')
 P(tou + 0.35, 'move', 'renegg_top', to=[-13.3, 0.25, -55.2], pitch=175, roll=50, d=0.45, ease='in')
 act(tou, 'fx', kind='shards', at=[-12, 4.3, -53.5], d=0.7, n=20, color=[0.4, 0.55, 0.95])

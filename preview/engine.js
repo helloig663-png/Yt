@@ -480,6 +480,8 @@ const CARRY = { rSx: 1.45, rSz: -0.05, lSx: 1.45, lSz: 0.05 };
 Object.assign(ANIMS, {
   carry: () => ({ ...CARRY }),
   hold: () => ({ rSx: 1.35, rSz: -0.1, neckX: 0.05 }),                     // one arm forward (flashlight)
+  cradle: () => ({ rSx: 1.05, rSz: -0.55, lSx: 1.05, lSz: 0.55, neckX: -0.12 }),   // both forearms meet under an egg held against the belly
+  sit_hold: () => ({ rHx: 1.5, lHx: 1.5, rSx: 1.05, rSz: -0.55, lSx: 1.05, lSz: 0.55, neckX: -0.05 }),   // sitting, hugging something in her lap
   point: () => ({ rSx: 1.57, neckY: -0.1 }),
   sit: () => ({ rHx: 1.5, lHx: 1.5, rSx: 0.35, lSx: 0.35, rSz: -0.15, lSz: 0.15 }),
   scared: (t) => { const j = Math.sin(t * 55) * 0.035; return { rSx: 0.55, lSx: 0.55, rSz: -0.35, lSz: 0.35, neckX: 0.12, twist: j, leanX: 0.05 + j }; },
@@ -667,6 +669,11 @@ export async function init() {
     for (const e of P.evs) {
       if (e.t > t) break;
       if (e.a === 'wobble') { const lt2 = t - e.t; if (lt2 < (e.d || 0.5)) { const k = 1 - lt2 / (e.d || 0.5); st.roll = (e.amp || 10) * Math.sin(lt2 * 34) * k; st.pitch = (e.amp || 10) * 0.5 * Math.sin(lt2 * 27 + 1) * k; } }
+      else if (e.a === 'laugh') {   // a big creature laughing: rocks back (nose up) and bounces, easing in and out
+        const lt2 = t - e.t, d2 = e.d || 1;
+        if (lt2 < d2) { const k = Math.min(1, lt2 / 0.2) * Math.min(1, (d2 - lt2) / 0.3), f = e.freq || 15;
+          st.pitch = (e.amp || 10) * k * (0.65 + 0.35 * Math.sin(lt2 * f)); st.pos = [...st.pos]; st.pos[1] += (e.bounce || 0.4) * k * Math.abs(Math.sin(lt2 * f)); }
+      }
       else if (e.a === 'show') st.visible = true;
       else if (e.a === 'hide') st.visible = false;
       else if (e.a === 'place') { st.pos = [...e.pos]; if (e.yaw !== undefined) st.yaw = e.yaw; st.attach = null; if (e.scale) st.scale = e.scale; }
@@ -801,7 +808,9 @@ export async function init() {
   };
   const noise = (t, s) => Math.sin(t * 13.1 + s) * 0.5 + Math.sin(t * 7.3 + s * 2.1) * 0.35 + Math.sin(t * 23.7 + s * 0.7) * 0.15;
 
+  let lastT = 0;
   function renderFrame(t) {
+    lastT = t;
     lt = lightingAt(t);
     skyMat.uniforms.night.value = lt.night;
     sun.intensity = lt.sun; sun.color.copy(lt.sunCol);
@@ -957,6 +966,32 @@ export async function init() {
   window.renderFrame = renderFrame;
   window.storyInfo = { duration: story.duration, fps: story.fps, title: story.title };
   // QA helper: where every actor and visible prop is at time t (after renderFrame(t))
+  // QA helper: bodies passing through each other at the current frame (call after renderFrame(t)).
+  // characters = upright cylinders (r 0.85, 5 tall); props = their world AABB. Props attached to an actor are skipped for that actor.
+  window.qaOverlaps = () => {
+    const out = [], R = 0.85, cam = camera.position;
+    const vis = Object.entries(actors).filter(([, a]) => a.root.visible !== false && a.root.position.distanceTo(cam) < 45 && Math.abs(a.root.position.x) < 400);
+    for (let i = 0; i < vis.length; i++) for (let j = i + 1; j < vis.length; j++) {
+      const [ia, a] = vis[i], [ib, b] = vis[j];
+      const d = Math.hypot(a.root.position.x - b.root.position.x, a.root.position.z - b.root.position.z);
+      const dy = Math.abs(a.root.position.y - b.root.position.y);
+      if (d < 2 * R && dy < 4.5) out.push(`${ia}~${ib} ${(2 * R - d).toFixed(2)}`);
+    }
+    for (const [pid, P] of Object.entries(props)) {
+      if (!P.holder.visible || ['prints', 'flash'].includes(pid)) continue;   // the flashlight's AABB includes its light cone
+      const st = propState(P, lastT);
+      const box = new THREE.Box3().setFromObject(P.holder);
+      if (box.isEmpty()) continue;
+      for (const [aid, a] of vis) {
+        if (st.attach && st.attach.actor === aid) continue;
+        const p = a.root.position;
+        const cx = Math.max(box.min.x, Math.min(p.x, box.max.x)), cz = Math.max(box.min.z, Math.min(p.z, box.max.z));
+        const d = Math.hypot(p.x - cx, p.z - cz);
+        if (d < R && box.max.y > p.y + 0.3 && box.min.y < p.y + 4.8) out.push(`${pid}>${aid} ${(R - d).toFixed(2)}`);
+      }
+    }
+    return out;
+  };
   window.sceneState = () => ({ actors: Object.fromEntries(Object.entries(actors).map(([id, a]) => [id, [a.root.position.x, a.root.position.z, a.root.rotation.y / DEG].map((v) => +v.toFixed(2))])), props: Object.fromEntries(Object.entries(props).filter(([, p]) => p.holder.visible).map(([id]) => { const v = propWorld(id, [0, 0, 0]); return [id, [v.x, v.y, v.z].map((q) => +q.toFixed(2))]; })) });
   window.exportAssets = () => {
     const outA = [];

@@ -28,8 +28,8 @@ def P(shape, size, pos, color=None, mat='SmoothPlastic', rot=None, **kw):
 
 
 # ---------------------------------------------------------------- dragon (scale 1 = about pony size; bus-size ~ scale 2.6)
-def dragon():
-    """Brick-built, chibi Roblox-style dragon: blocks + wedges, big head, big eyes."""
+def dragon(face='normal'):
+    """Brick-built, chibi Roblox-style dragon: blocks + wedges, big head, big eyes. face='laugh': eyes squeezed shut, jaw open."""
     d = []
     B = lambda size, pos, c, **kw: d.append(P('Block', size, pos, c, **kw))
     Wg = lambda size, pos, c, **kw: d.append(P('Wedge', size, pos, c, **kw))
@@ -41,14 +41,27 @@ def dragon():
     B([1.5, 1.7, 1.5], [0, 3.9, -1.25], 'main', rot=[-12, 0, 0])     # neck
     B([2.5, 2.1, 2.4], [0, 5.15, -1.85], 'main')                     # head
     B([1.9, 1.1, 1.3], [0, 4.65, -3.55], 'main')                     # snout
-    B([1.8, 0.35, 1.25], [0, 4.2, -3.5], 'belly')                    # lower jaw
-    B([0.5, 0.08, 0.06], [0, 4.42, -4.22], [40, 20, 20])             # smile line
+    if face == 'laugh':
+        B([1.8, 0.35, 1.25], [0, 3.85, -3.3], 'belly', rot=[-22, 0, 0])  # lower jaw dropped open
+        B([1.5, 0.62, 0.9], [0, 4.12, -3.45], [70, 16, 22])              # open mouth (dark red inside)
+        B([1.0, 0.16, 0.75], [0, 3.95, -3.6], [240, 110, 130], rot=[-18, 0, 0])   # big tongue
+    else:
+        B([1.8, 0.35, 1.25], [0, 4.2, -3.5], 'belly')                    # lower jaw
+        B([0.5, 0.08, 0.06], [0, 4.42, -4.22], [40, 20, 20])             # smile line
     for s in (-1, 1):
         B([0.26, 0.2, 0.06], [s * 0.42, 4.95, -4.22], [30, 18, 18])          # nostril
-        B([0.78, 0.9, 0.08], [s * 0.62, 5.45, -3.06], [255, 255, 255])       # eye white
-        B([0.46, 0.64, 0.06], [s * 0.66, 5.4, -3.12], [22, 22, 28])          # pupil
-        B([0.18, 0.18, 0.04], [s * 0.56, 5.6, -3.16], [255, 255, 255])       # glint
-        B([0.5, 0.12, 0.06], [s * 0.62, 6.0, -3.08], 'accent', rot=[0, 0, s * -12])  # brow
+        if face == 'laugh':   # ^ ^ eyes squeezed shut + happy tears + blush
+            # ^ eyes (two strokes meeting at the top)
+            B([0.58, 0.18, 0.08], [s * 0.62 - 0.19, 5.62, -3.07], [22, 22, 28], rot=[0, 0, 38])
+            B([0.58, 0.18, 0.08], [s * 0.62 + 0.19, 5.62, -3.07], [22, 22, 28], rot=[0, 0, -38])
+            B([0.14, 0.26, 0.05], [s * 1.05, 5.15, -3.08], [140, 210, 255])       # tear of laughter
+            B([0.4, 0.2, 0.04], [s * 0.85, 4.95, -3.1], [255, 140, 150], transp=0.3)  # blush
+            B([0.5, 0.12, 0.06], [s * 0.62, 6.08, -3.08], 'accent', rot=[0, 0, s * -12])  # brows relaxed, raised
+        else:
+            B([0.78, 0.9, 0.08], [s * 0.62, 5.45, -3.06], [255, 255, 255])       # eye white
+            B([0.46, 0.64, 0.06], [s * 0.66, 5.4, -3.12], [22, 22, 28])          # pupil
+            B([0.18, 0.18, 0.04], [s * 0.56, 5.6, -3.16], [255, 255, 255])       # glint
+            B([0.5, 0.12, 0.06], [s * 0.62, 6.0, -3.08], 'accent', rot=[0, 0, s * -12])  # brow
         Wg([0.4, 1.1, 0.8], [s * 0.75, 6.65, -1.35], 'accent', rot=[-15, 0, 0])     # horn
         Wg([0.16, 0.8, 1.0], [s * 1.38, 5.35, -1.5], 'accent', rot=[0, 0, s * -70])  # ear fin
         for z in (-0.95, 1.45):                                              # legs + feet + claws
@@ -72,6 +85,7 @@ def dragon():
 
 
 M['dragon'] = dragon()
+M['dragon_laugh'] = dragon('laugh')
 
 # ---------------------------------------------------------------- eggs
 def egg_r(u):
@@ -158,7 +172,64 @@ def egg_parts(mat='SmoothPlastic', H=1.3, Wd=1.0, part='all', seed=5, stone=Fals
     return e
 
 
+def _surf(u, th, H, Wd, out):
+    """point and outward normal on the egg surface (+out studs above it) at height u (0..1), angle th; th = -90 deg faces -Z (front)"""
+    rad = egg_r(u) * Wd
+    drdu = (egg_r(u + 0.01) - egg_r(u - 0.01)) / 0.02 * Wd / H
+    nx, nz, ny = math.cos(th), math.sin(th), -drdu
+    ln = math.sqrt(nx * nx + ny * ny + nz * nz)
+    nx, ny, nz = nx / ln, ny / ln, nz / ln
+    return [rad * math.cos(th) + nx * out, u * H + ny * out, rad * math.sin(th) + nz * out], [nx, ny, nz]
+
+
+def crack_path(pts, H=1.3, Wd=1.0, color=(24, 14, 10), w=0.045, out=0.075, mat='SmoothPlastic'):
+    """a crack drawn on the shell: thin plates through (u, th_degrees) points, lying on the surface over the scales"""
+    e = []
+    for (u1, t1), (u2, t2) in zip(pts, pts[1:]):
+        a, na = _surf(u1, math.radians(t1), H, Wd, out)
+        b, nb = _surf(u2, math.radians(t2), H, Wd, out)
+        d = [b[i] - a[i] for i in range(3)]
+        L = math.sqrt(sum(v * v for v in d))
+        X = [v / L for v in d]
+        nm = [(na[i] + nb[i]) / 2 for i in range(3)]
+        k = sum(nm[i] * X[i] for i in range(3))
+        Z = [nm[i] - k * X[i] for i in range(3)]
+        zl = math.sqrt(sum(v * v for v in Z)); Z = [v / zl for v in Z]
+        Y = [Z[1] * X[2] - Z[2] * X[1], Z[2] * X[0] - Z[0] * X[2], Z[0] * X[1] - Z[1] * X[0]]
+        m = [[X[0], Y[0], Z[0]], [X[1], Y[1], Z[1]], [X[2], Y[2], Z[2]]]
+        e.append(P('Block', [L + w * 0.6, w, 0.03], [(a[i] + b[i]) / 2 for i in range(3)], list(color), mat=mat, rot=_euler_xyz(m)))
+    return e
+
+
+# crack stages for a realistic hatch: one crack on the front -> cracks running all the way round the break line,
+# branches, glowing light inside and chipped holes -> the top breaks off (egg_top) at u = 0.56
+C1 = [(0.80, -96), (0.74, -88), (0.69, -97), (0.63, -86), (0.58, -95), (0.53, -89)]
+C1b = [(0.69, -97), (0.66, -108), (0.62, -114)]
+RING = [(0.56 + (0.035 if k % 2 else -0.03), -95 + k * 18) for k in range(21)]
+BR = [[(0.56, -59), (0.63, -52), (0.70, -60), (0.75, -51)], [(0.56, 31), (0.64, 38), (0.71, 30)],
+      [(0.56, 121), (0.62, 128), (0.69, 119), (0.74, 127)], [(0.56, -149), (0.50, -142), (0.45, -150)],
+      [(0.56, 211), (0.62, 218), (0.67, 210)]]
+GLOW = [255, 196, 90]
+
+
+def egg_cracked(stage, H=1.3, Wd=1.0):
+    e = egg_parts(H=H, Wd=Wd)
+    e += crack_path(C1, H, Wd) + crack_path(C1b, H, Wd, w=0.035)
+    if stage >= 2:
+        e += crack_path(RING, H, Wd)
+        for b in BR:
+            e += crack_path(b, H, Wd, w=0.035)
+        # light leaking out of the cracks (thin glowing line inside the dark one)
+        e += crack_path(C1, H, Wd, color=GLOW, w=0.018, out=0.082, mat='Neon') + crack_path(RING, H, Wd, color=GLOW, w=0.018, out=0.082, mat='Neon')
+        for (u, th) in [(0.57, -40), (0.55, 70), (0.58, 160)]:   # chipped-out holes on the break line
+            c, nrm = _surf(u, math.radians(th), H, Wd, 0.05)
+            e.append(P('Ball', [0.16, 0.12, 0.16], c, [255, 170, 70], 'Neon'))
+    return e
+
+
 egg = egg_parts()
+M['egg_c1'] = egg_cracked(1)
+M['egg_c2'] = egg_cracked(2)
 M['egg_bottom'] = egg_parts(part='bottom')
 M['egg_top'] = egg_parts(part='top')
 M['egg'] = egg
