@@ -210,6 +210,9 @@ Rules of thumb:
   `story.voiceEnv` (0 closed … 3 wide, from the voice's loudness per frame). Eyes and brows keep the emotion.
   The narrator (Ren's inner voice) doesn't move his mouth. `build_story.py` finds quotes in the narration and pairs them with `SPEAKERS`.
 - Carrying someone: `ride` + carrier `carry`. The carrier drops what's in his hands (both arms carry).
+- Jumps: `{a:'walk', actor, to, speed, h, arc}`. With `arc` the height follows a parabola (4·arc·u·(1−u) on top of the
+  straight line): leave from the edge (e.g. the dive board tip) so the jumper clears it.
+- 9:16 two-shots: keep the two people ≤ 2.6 studs apart, or the push-in pushes them out of frame.
 
 **Props and models** (`tools/gen_models.py` → `shared/models.json`)
 - Dragons: chunky brick-built `dragon` and `dragon_laugh` (^ ^ eyes, jaw open, tongue, tears). Swap the model for a laughing beat

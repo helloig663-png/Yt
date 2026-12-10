@@ -345,18 +345,18 @@ face(th, 'kid1', 'happy'); anim(th, 'kid1', 'cheer', 1.2)
 # ---------------------------------------------------------------- 2. Mia's dive (pool, day)
 tm = S(i_mia)
 P(tm - 0.03, 'hide', 'miaegg')
-place(tm, 'mia', 203.0, -40, -90, 12.13)
+place(tm, 'mia', 203.6, -40, -90, 12.13)   # at the tip of the board (tip x 204.25, top y 12.33)
 face(tm, 'mia', 'smug')
 shot('S3 low angle up the high dive', tm, cam([208, 2.5, -30], [201, 13, -40]), cam([207, 2.5, -31], [202, 14.5, -40]), fov=(55, 50), ease='out')
 tj = W('Mia jumped', 'jumped') + 0.25
-walk(tj, 'mia', 205.5, -40, 2.2, h=-1.0, yaw=-90)
+act(tj, 'walk', actor='mia', to=[208.0, -40], speed=3.8, h=-1.0, yaw=-90, arc=8)   # a real jump: up off the tip, then falls clear of the board
 anim(tj, 'mia', 'jump', 1.2)
 face(tj, 'mia', 'laugh')
 fx(tj, 'whoosh')
-ts = tj + 1.18
-act(ts, 'fx', kind='shards', at=[205.5, 1.0, -40], d=1.0, color=[0.6, 0.85, 1.0], n=40)
+ts = tj + 1.1
+act(ts, 'fx', kind='shards', at=[207.8, 1.0, -40], d=1.0, color=[0.6, 0.85, 1.0], n=40)
 fx(ts, 'splash')
-shot('S4 Mia jumps', W('Mia jumped', 'diving'), cam([214, 7, -24], [204, 8, -40]), cam([214, 5, -25], [205, 3, -40]), fov=(50, 46))
+shot('S4 Mia jumps', W('Mia jumped', 'diving'), cam([215, 7, -24], [206.5, 8, -40]), cam([215, 5, -25], [207.5, 3, -40]), fov=(50, 46))
 # her egg hatches into a bus-sized dragon on the deck
 tb = W('Mia jumped', 'dragon')
 place(tb - 0.4, 'mia', 200, -24, 160, 0.8)
@@ -435,16 +435,17 @@ shot('S16b ...not even wiggled (static close)', W('My egg has been', 'hasn\'t'),
 
 # ---------------------------------------------------------------- 7. grandma (front porch, day)
 tg = S(i_gma)
-place(tg, 'grandma', -12.5, -24.0, 160); place(tg, 'ren', -17.5, -23.5, 200)
+place(tg, 'grandma', -13.7, -24.0, 160); place(tg, 'ren', -16.3, -23.5, 200)   # close enough for a 9:16 two-shot
 face(tg, 'grandma', 'smile'); face(tg, 'ren', 'neutral')
 P(tg - 0.02, 'place', 'grandragon', pos=[6, 0.2, -1], yaw=95); P(tg, 'show', 'grandragon')
-shot('S17 grandma on the porch', tg, cam([-15, 4.6, -12], [-15, 4.3, -24]), cam([-15, 4.6, -14.5], [-15, 4.4, -24]), fov=(48, 44))
+shot('S17 grandma on the porch', tg, cam([-15, 4.6, -13.2], [-15, 4.3, -24]), cam([-15, 4.6, -14.4], [-15, 4.4, -24]), fov=(48, 46))
+shot('S17c grandma says (medium, her line)', W('My grandma always', 'Being'), cam(front_cam(-13.7, -24.0, 160, 5.6, 4.8, 0.9), A('grandma', 4.4)), cam(front_cam(-13.7, -24.0, 160, 5.0, 4.8, 0.8), A('grandma', 4.4)), fov=(44, 42))
 tk = S(i_kiddo)
 anim(tk, 'grandma', 'nod', 1.6); face(tk, 'grandma', 'happy')
-shot('S18 grandma close: scared and doing it anyway', tk, front_cam(-12.5, -24.0, 160, 4.2, 4.8, -0.6) and cam(front_cam(-12.5, -24.0, 160, 4.4, 4.8, -0.6), A('grandma', 4.6)),
-     cam(front_cam(-12.5, -24.0, 160, 3.7, 4.8, -0.5), A('grandma', 4.6)), fov=(42, 38))
+shot('S18 grandma close: scared and doing it anyway', tk, cam(front_cam(-13.7, -24.0, 160, 4.4, 4.8, -0.6), A('grandma', 4.6)),
+     cam(front_cam(-13.7, -24.0, 160, 3.7, 4.8, -0.5), A('grandma', 4.6)), fov=(42, 38))
 face(W("It's being scared", 'anyway'), 'ren', 'smile')
-shot('S18b Ren listens', W("It's being scared", 'doing'), cam(front_cam(-17.5, -23.5, 200, 4.0, 4.7, 0.6), A('ren', 4.6)), cam(front_cam(-17.5, -23.5, 200, 3.6, 4.7, 0.5), A('ren', 4.6)), fov=(42, 40))
+shot('S18b Ren listens', W("It's being scared", 'doing'), cam(front_cam(-16.3, -23.5, 200, 4.0, 4.7, 0.6), A('ren', 4.6)), cam(front_cam(-16.3, -23.5, 200, 3.6, 4.7, 0.5), A('ren', 4.6)), fov=(42, 40))
 tnv = S(i_never)
 place(tnv, 'grandma', -8, -5.5, 120)
 anim(tnv, 'grandma', 'laugh', 1.5); face(tnv, 'grandma', 'laugh')

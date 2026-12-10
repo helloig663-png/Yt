@@ -133,3 +133,11 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   Only the dialogue frames change, so re-render just those ranges (`--range`) and mux again.
 - **"Save everything you learned as a skill."** The tools and techniques are in `roblox-shorts/SKILL.md` ("Engine and
   pipeline features"), the workflow changes in this skill's steps 4, 7 and 8, and the details in this file.
+- **"Mia phases through the board."** A walk from the board top straight down to the water passes through the board.
+  Jumps are now walk actions with `arc` (h follows a parabola: up first, then falls): start at the board's tip and land
+  well past it. Check jumps, falls and climbs frame by frame against the thing they leave or land on.
+- **"Grandma and the MC glitched out of camera" (34–35 s).** Two people 5 studs apart with a camera pushing in between them
+  slid off both edges of the 9:16 frame and left only the door. Keep a two-shot's people ≤ 2.6 studs apart and check with
+  `cam_check.frame` at the shot's start and end. Long two-shots also look static: cut to the speaker when their line starts.
+- Middle-frame contact sheets miss things that happen during a shot (people sliding out of frame, passing through props).
+  For every shot with motion, also look at 5–10 frames across it.

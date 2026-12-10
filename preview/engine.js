@@ -517,7 +517,7 @@ function buildTracks(story) {
       const { p, h } = lastPos(tr);
       const dx = a.to[0] - p[0], dz = a.to[1] - p[1], dist = Math.hypot(dx, dz);
       const yaw = a.yaw ?? Math.atan2(-dx, -dz) / DEG; // look = (-sin y, 0, -cos y)
-      tr.segs.push({ t0: a.t, t1: a.t + Math.max(dist, 0.01) / a.speed, p0: p, p1: a.to, y0: yaw, y1: yaw, h0: h, h1: a.h ?? h, walk: true, speed: a.speed });
+      tr.segs.push({ t0: a.t, t1: a.t + Math.max(dist, 0.01) / a.speed, p0: p, p1: a.to, y0: yaw, y1: yaw, h0: h, h1: a.h ?? h, walk: !a.arc, speed: a.speed, arc: a.arc || 0 });
     } else if (a.a === 'place') {
       tr.segs.push({ t0: a.t, t1: a.t, p0: a.pos, p1: a.pos, y0: a.yaw, y1: a.yaw, h0: a.h || 0, h1: a.h || 0, walk: false });
     } else if (a.a === 'turn') {
@@ -545,7 +545,7 @@ function actorState(tr, t) {
   if (seg.walk && idx > 0) prevYaw = tr.segs[idx - 1].y1;
   const yaw = seg.walk ? shortestYaw(prevYaw, seg.y1, smooth(clamp01((t - seg.t0) / 0.2))) : shortestYaw(seg.y0, seg.y1, smooth(u));
   const walking = seg.walk && t < seg.t1;
-  const h = lerp(seg.h0 || 0, seg.h1 || 0, u);
+  const h = lerp(seg.h0 || 0, seg.h1 || 0, u) + 4 * (seg.arc || 0) * u * (1 - u);   // arc > 0: a jump (up first, then falls)
   return { x, z, h, yaw, walking, walkDist: walking ? (t - seg.t0) * seg.speed : 0, speed: seg.speed || 0, walkT: t - seg.t0, walkEnd: seg.t1 };
 }
 const stepAt = (list, t) => { let r = list[0]; for (const e of list) if (e.t <= t) r = e; return r; };

@@ -74,6 +74,7 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
    - Check the subject of every line is actually in frame (the 9:16 frame is narrow; use `tools/cam_check.py`),
      that no camera is inside a house, prop, tree or character, and that a carried or held thing doesn't hide the hero.
    - Check that speakers' mouths move on their lines.
+   - For every shot with motion (pushes, walks, jumps), look at 5–10 frames across it, not only first/middle/last.
    - Check **subtitles**: every word matches the voice exactly, appears when it's said, has no typos, and doesn't
      hang into the next shot or sit over a face.
    - Check that the voiceover starts at the right time, isn't cut off at the end, and that music and SFX never drown it out.
