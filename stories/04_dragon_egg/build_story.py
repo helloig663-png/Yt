@@ -520,7 +520,7 @@ shot('S32 my little sister was gone (snap on Ren)', tgo, cam(front_cam(-13.6, -4
 fx(tgo, 'womp')
 tsh = S(i_shoes)
 P(tsh, 'show', 'shoes'); P(tsh, 'show', 'prints')
-shot('S33 her shoes by the back door', tsh, cam([-15.8, 2.4, -50.6], [-14.4, 0.5, -46.7]), cam([-15.6, 2.2, -50.0], [-14.4, 0.5, -46.7]), fov=(44, 40))
+shot('S33 her shoes by the back door', tsh, cam([-17.8, 3.0, -49.0], [-14.4, 0.5, -46.7]), cam([-17.6, 2.8, -48.7], [-14.4, 0.5, -46.7]), fov=(44, 40))
 tfp = W('Her shoes', 'footprints')
 shot('S34 footprints into the Whisper Woods', tfp, cam([-12.6, 1.6, -47.5], [-12, 0.6, -70]), cam([-12.4, 1.8, -51.5], [-12, 1.5, -72]), fov=(50, 46), ease='linear')
 
