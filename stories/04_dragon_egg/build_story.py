@@ -555,7 +555,7 @@ fx(tsk, 'stuck')
 
 # ---------------------------------------------------------------- 12. the grown-ups at the edge
 tgr = S(i_grown)
-crowd = {'mom': (-24, -55.5), 'grandma': (-19.5, -55.5), 'hobbs': (-6, -55.5), 'mailman': (-2.5, -55.5), 'mia': (1, -55)}
+crowd = {'mom': (-24.5, -55.5), 'grandma': (-19.5, -55.5), 'hobbs': (-7.5, -55.5), 'mailman': (-3.0, -55.5), 'mia': (1.5, -55)}   # >= 4.5 apart: bodies are 4 wide with arms
 for who, (x, z) in crowd.items():
     place(tgr, who, x, z, 0)
     face(tgr, who, 'scared')
@@ -569,7 +569,7 @@ anim(W('All the grown-ups', 'yelling'), 'mom', 'yell', 2.0); anim(W('All the gro
 face(W('All the grown-ups', 'yelling'), 'mom', 'shock')
 shot('S38 grown-ups with bus-sized dragons (pan, from behind)', tgr, cam([-28, 9, -46.5], [-23, 3.5, -57]), cam([-6, 9, -46.5], [-3, 3.5, -57]), fov=(64, 64), ease='linear')
 fx(W('All the grown-ups', 'yelling'), 'yell')
-shot('S39 mom yells her name', W('All the grown-ups', 'yelling'), cam(front_cam(-24, -55.5, 0, 4.0, 4.8, 0.6), A('mom', 4.6)), cam(front_cam(-24, -55.5, 0, 3.4, 4.8, 0.5), A('mom', 4.6)), fov=(44, 40))
+shot('S39 mom yells her name', W('All the grown-ups', 'yelling'), cam(front_cam(-24.5, -55.5, 0, 4.0, 4.8, 0.6), A('mom', 4.6)), cam(front_cam(-24.5, -55.5, 0, 3.4, 4.8, 0.5), A('mom', 4.6)), fov=(44, 40))
 tcg = S(i_couldnt)
 P(tcg - 0.02, 'place', 'miadragon', pos=[7, 0.2, -46], yaw=0, scale=3.0)
 P(tcg, 'move', 'miadragon', to=[7, 0.2, -50.5], d=0.6, ease='out')
@@ -665,7 +665,7 @@ shot('S56 just running (low, passing)', trm, cam([-5.0, 1.2, -66], A('ren', 4)),
 # ---------------------------------------------------------------- 16. burst out ; the town cheers
 tbu = S(i_burst)
 act(tbu, 'light', preset='night', d=0.35)
-cheer_pos = {'mom': (-17.5, -51.5, -90), 'grandma': (-20.5, -54, -70), 'hobbs': (-6.5, -51.5, 90), 'mailman': (-3.5, -54.5, 70), 'mia': (-7.0, -55.5, 110)}
+cheer_pos = {'mom': (-17.5, -51.5, -90), 'grandma': (-20.5, -54, -70), 'hobbs': (-5.6, -51.5, 90), 'mailman': (-3.5, -54.5, 70), 'mia': (-6.5, -56.4, 110)}
 for who, (x, z, y) in cheer_pos.items():
     place(tbu, who, x, z, y)
     face(tbu + 0.6, who, 'happy')
@@ -677,7 +677,7 @@ act(tbu + 0.6, 'fx', kind='sparkle', at=[-12, 7.5, -52.5], d=1.4, n=30, radius=4
 fx(tbu + 0.6, 'cheer')
 tc1 = S(i_crack1)
 act(tc1 - 0.05, 'unride', actor='pip')
-place(tc1, 'pip', -9.8, -51.0, 150)
+place(tc1, 'pip', -9.3, -49.6, 150)   # a step away from Ren (no arm overlap)
 face(tc1, 'ren', 'shock'); face(tc1, 'pip', 'shock')
 for who in cheer_pos:
     face(tc1 + 0.1, who, 'shock')
@@ -724,7 +724,7 @@ shot('S63 blue, with little yellow wings', tbl, cam([-13.25, 4.62, -52.1], [-12.
 fx(tbl, 'flutter')
 tml2 = S(i_mialaugh)
 anim(tml2, 'mia', 'pointlaugh', sent_t[i_thats][1] - tml2); face(tml2, 'mia', 'laugh')
-shot('S64 Mia laughed: "That\'s it?"', tml2, cam(front_cam(-7.0, -55.5, 110, 4.6, 4.9), A('mia', 4.7)), cam(front_cam(-7.0, -55.5, 110, 3.8, 4.9), A('mia', 4.7)), fov=(44, 40))
+shot('S64 Mia laughed: "That\'s it?"', tml2, cam(front_cam(-6.5, -56.4, 110, 4.6, 4.9), A('mia', 4.7)), cam(front_cam(-6.5, -56.4, 110, 3.8, 4.9), A('mia', 4.7)), fov=(44, 40))
 fx(tml2, 'laugh')
 tgn = S(i_gmanot)
 face(tgn, 'grandma', 'neutral')

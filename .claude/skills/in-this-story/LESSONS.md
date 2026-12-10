@@ -141,3 +141,8 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   `cam_check.frame` at the shot's start and end. Long two-shots also look static: cut to the speaker when their line starts.
 - Middle-frame contact sheets miss things that happen during a shot (people sliding out of frame, passing through props).
   For every shot with motion, also look at 5–10 frames across it.
+- **"Grandma just overlapped with the MC" (again).** The overlap check treated characters as 1.7 studs wide; with arms a
+  Roblox character is **4 studs wide** (1.2 deep). `qaOverlaps` now tests turned 4×1.2 footprints. Side by side, people need
+  ≥ 4.5 studs between centres; for a tight 9:16 two-shot, **stagger them in depth** (one a step in front) instead of squeezing
+  them sideways. The stricter scan also caught the crowd at the woods' edge (3.5 apart), Pip next to Ren after being put down,
+  and Mia next to Hobbs. Moving one person can create a new overlap: re-scan after every move.

@@ -194,7 +194,7 @@ Rules of thumb:
 **QA tools (run them before every full render)**
 - Stills of the **first, middle and last** frame of every shot (`--stills t1,t2,...`), tiled with ffmpeg `xstack`, numbered.
 - `node tools/qa_overlaps.mjs story.json t0 t1 0.25` (4 in parallel) lists bodies passing through each other: characters
-  closer than 1.7 studs, and props whose box reaches into a character. Big dragons' boxes include the wingspan (false alarms).
+  whose turned 4×1.2 footprints overlap (arms included), and props whose box reaches into a character. Big dragons' boxes include the wingspan (false alarms).
 - `node tools/qa_state.mjs story.json t1,t2` prints where every actor and visible prop is at each time.
 - `python3 -c "import sys; sys.path.insert(0,'tools'); from cam_check import *; frame(name, pos, look, fov, {pts}); check(name, pos)"`:
   where points land in the 9:16 frame (|x|,|y| ≤ 1 = on screen) and how far a camera is from tree trunks and canopies.
@@ -212,7 +212,8 @@ Rules of thumb:
 - Carrying someone: `ride` + carrier `carry`. The carrier drops what's in his hands (both arms carry).
 - Jumps: `{a:'walk', actor, to, speed, h, arc}`. With `arc` the height follows a parabola (4·arc·u·(1−u) on top of the
   straight line): leave from the edge (e.g. the dive board tip) so the jumper clears it.
-- 9:16 two-shots: keep the two people ≤ 2.6 studs apart, or the push-in pushes them out of frame.
+- Characters are **4 studs wide with arms** (1.2 deep). Side by side they need ≥ 4.5 studs between centres. For a 9:16
+  two-shot that holds both, stagger them in depth (one a step in front, ~2.5 studs nearer the camera) instead of squeezing them sideways.
 
 **Props and models** (`tools/gen_models.py` → `shared/models.json`)
 - Dragons: chunky brick-built `dragon` and `dragon_laugh` (^ ^ eyes, jaw open, tongue, tears). Swap the model for a laughing beat
