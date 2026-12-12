@@ -185,3 +185,16 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Wedge geometry was wound inside-out in the engine (fixed); dragons from older stories now light correctly too.
 - Captions keep their chunk colours now ({y} yellow keywords, {r} red danger words) through retime_to_vo.py.
 - A 2:18 final at finish_short's bitrate is ~105 MB: over GitHub's 100 MB limit. Send it to the user, keep it out of git.
+- **Round-1 notes on story 05 (and the fixes):** "monster didn't duck" (it must visibly bump the ceiling, then bow under it);
+  "monster on paper not the same" (draw the page from the 3D model: `giant_picture()` flattens the real giant);
+  "house overlaps the monster" (keep drawn objects apart); "add light particles when a picture comes alive" (`alive()` =
+  fx `motes` + sparkle); "dog has 2 legs" (engine bug: parts sharing a tag also shared ONE pivot, so back legs swung from
+  the front hip; limbs are now grouped by tag+pivot); "lock far from the box" (hang it on a staple at the lid seam, flush);
+  "Leo in a sit pose while standing" (end anims exactly when the pose changes); "sleeping inside the chair" (chair back
+  must stay below a slumped head); "FOR REN not seen" (frame the whole sign); "hands disappear more realistic" (`partfade`:
+  named parts go grey, then fade, one segment after another, with dust); "walked past streetlights" (big creatures break
+  what they touch: the lamp is a prop that topples with sparks); "crying not realistic" (fx `tears` + `sob` anim);
+  "wipe tears realistic" (both forearms up to the eyes, rubbing: rSx 2.72, rSz -0.74 right / +0.74 left).
+- R6 arm angles: for the right arm, negative rSz swings it INWARD across the body (left arm: positive). Test poses with a
+  one-actor-per-shot still sheet before using them.
+- The user said: "Don't change the camera movement except for wrong ones." Once camera work is approved, only fix broken shots.
