@@ -236,6 +236,16 @@ Rules of thumb:
   `story.mist` adds drifting ground-mist sprites. A camera fill light scales with distance² so faces read at night.
 - Signs: part field `text` {text, color, bg, face}. The text follows the part's rotation; face `Front` = the part's -Z.
 
+## Channel art (Ren_story)
+
+- `python3 stories/channel/build_branding.py` writes `banner.json` (2560x1440) and `avatar.json` (800x800) scenes
+  (`story.frame` sets the render size). Render each with `--stills 0.5`, then
+  `node tools/compose_branding.mjs <banner.jpg> <avatar.jpg> branding [name] [tagline]` adds the name in Fredoka One
+  ("Ren" yellow, "_story" white, thick navy outline) and the profile ring. Output: `branding/`.
+- Banner rules: everything important inside the centre **1546x423** (what phones show); check a crop of it.
+  Ren with his arm up is ~6.7 studs: at 60 px/stud he fills the strip. Keep the camera clear of lamp posts.
+- Profile: Ren's face against open sky (pool deck), the tiny dragon on his shoulder, a yellow/blue ring for the circle crop. No text.
+
 ## Research tools that work here
 
 - **vidIQ connector:** `vidiq_channel_videos` (5 credits) lists shorts and stats.

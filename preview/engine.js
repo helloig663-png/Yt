@@ -9,7 +9,7 @@ import { drawShirt, drawPants, REG, TW, TH } from './clothing.js';
 import { drawFace, FACE_STYLES } from './faces.js';
 export { drawFace };
 
-const W = 1080, H = 1920;
+let W = 1080, H = 1920;   // story.frame = [w, h] overrides (e.g. a 2560x1440 channel banner)
 const DEG = Math.PI / 180;
 const rgb = (c) => new THREE.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace);
 const css = (c, a = 1) => `rgba(${c[0] | 0},${c[1] | 0},${c[2] | 0},${a})`;
@@ -592,6 +592,7 @@ export async function init() {
   const map = await fetch(`/shared/maps/${story.map}.json`).then((r) => r.json());
   await document.fonts.load(`900 100px "Source Sans 3"`);
   const look = story.look || {};
+  if (story.frame) [W, H] = story.frame;
 
   const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
   renderer.setPixelRatio(1);
