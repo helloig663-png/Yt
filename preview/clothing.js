@@ -72,6 +72,10 @@ function fillFabricInner(g, r, spec, seed) {
     }
     g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 1;
     for (let i = -h; i < w + h; i += dw) { g.beginPath(); g.moveTo(x + i, y); g.lineTo(x + i + h * dw / dh / 1.4, y + h); g.stroke(); g.beginPath(); g.moveTo(x + i, y); g.lineTo(x + i - h * dw / dh / 1.4, y + h); g.stroke(); }
+  } else if (p === 'stars') {   // pajama print: little 5-point stars
+    const star = (px, py, r) => { g.beginPath(); for (let k = 0; k < 10; k++) { const rr = k % 2 ? r * 0.45 : r, a = -Math.PI / 2 + k * Math.PI / 5; g.lineTo(px + Math.cos(a) * rr, py + Math.sin(a) * rr); } g.closePath(); g.fill(); };
+    g.fillStyle = css(c2, 0.95);
+    for (let j = 0, row = 0; j < h + 22; j += 22, row++) for (let i = (row % 2) * 13; i < w + 26; i += 26) star(x + i + (R() - 0.5) * 6, y + j + (R() - 0.5) * 6, 4.5 + R() * 3);
   } else if (p === 'denim') {
     g.strokeStyle = 'rgba(255,255,255,0.07)'; g.lineWidth = 1;
     for (let i = -h; i < w; i += 3) { g.beginPath(); g.moveTo(x + i, y + h); g.lineTo(x + i + h, y); g.stroke(); }

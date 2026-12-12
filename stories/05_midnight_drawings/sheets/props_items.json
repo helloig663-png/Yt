@@ -1,0 +1,300 @@
+[
+ {
+  "label": "PAPER BOX (locked / open)",
+  "prop": {
+   "model": "paper_box"
+  },
+  "h": 3,
+  "dist": 8,
+  "views": [
+   "front",
+   "3/4"
+  ]
+ },
+ {
+  "label": "PAPER BOX open",
+  "prop": {
+   "model": "paper_box"
+  },
+  "h": 3,
+  "dist": 8,
+  "views": [
+   "3/4",
+   "high"
+  ],
+  "limbs": {
+   "lid": [
+    105,
+    0,
+    0
+   ]
+  }
+ },
+ {
+  "label": "GIANT ERASER",
+  "prop": {
+   "model": "eraser"
+  },
+  "y": 0.6,
+  "h": 1.6,
+  "dist": 5,
+  "views": [
+   "front",
+   "3/4",
+   "side",
+   "back"
+  ]
+ },
+ {
+  "label": "CRAYON BOX (yellow, blue, green)",
+  "prop": {
+   "model": "crayon_box"
+  },
+  "h": 1.7,
+  "dist": 4,
+  "views": [
+   "front",
+   "3/4",
+   "side",
+   "back"
+  ]
+ },
+ {
+  "label": "WALL CLOCK at 11:58",
+  "prop": {
+   "model": "wall_clock"
+  },
+  "y": 2.0,
+  "h": 2.6,
+  "cy": 0.0,
+  "dist": 5,
+  "views": [
+   "front"
+  ],
+  "limbs": {
+   "min": [
+    0,
+    0,
+    -12
+   ],
+   "hour": [
+    0,
+    0,
+    -1
+   ]
+  }
+ },
+ {
+  "label": "SCHOOL BAG (creek mud)",
+  "prop": {
+   "model": "school_bag_noStraps"
+  },
+  "y": 1.0,
+  "h": 2.8,
+  "dist": 6.5,
+  "views": [
+   "front",
+   "3/4",
+   "side",
+   "back"
+  ],
+  "yaw": 180
+ },
+ {
+  "label": "DRAWING: Scribbles",
+  "prop": {
+   "model": "paper_scribbles"
+  },
+  "y": 0.6,
+  "h": 2.4,
+  "cy": 0.2,
+  "dist": 4.2,
+  "views": [
+   "top"
+  ],
+  "props_extra": []
+ },
+ {
+  "label": "after Scribbles peels off",
+  "prop": {
+   "model": "paper_outline"
+  },
+  "y": 0.6,
+  "h": 2.4,
+  "cy": 0.2,
+  "dist": 4.2,
+  "views": [
+   "top"
+  ]
+ },
+ {
+  "label": "\"FOR REN\" drawing",
+  "prop": {
+   "model": "paper_giant"
+  },
+  "y": 0.6,
+  "h": 2.4,
+  "cy": 0.2,
+  "dist": 4.2,
+  "views": [
+   "top"
+  ]
+ },
+ {
+  "label": "ripped open at midnight",
+  "prop": {
+   "model": "paper_ripped"
+  },
+  "y": 0.6,
+  "h": 2.4,
+  "cy": 0.2,
+  "dist": 4.6,
+  "views": [
+   "top"
+  ]
+ },
+ {
+  "label": "REN'S HAND: erased (grey) / coloured back",
+  "actor": {
+   "name": "Ren",
+   "role": "main character (MC) of every video",
+   "skin": [
+    245,
+    205,
+    48
+   ],
+   "faceStyle": "classic",
+   "face": "smile",
+   "hair": "bald",
+   "hairColor": [
+    0,
+    0,
+    0
+   ],
+   "bodyColors": {
+    "torso": [
+     13,
+     105,
+     172
+    ],
+    "arms": [
+     245,
+     205,
+     48
+    ],
+    "legs": [
+     164,
+     189,
+     71
+    ]
+   },
+   "shirt": {
+    "style": "none"
+   },
+   "pants": {
+    "style": "none"
+   },
+   "shoes": [
+    164,
+    189,
+    71
+   ],
+   "num": null,
+   "start": [
+    0,
+    -9.0,
+    180
+   ],
+   "_roblox": "classic noob: BodyColors Head/Arms = Bright yellow (24), Torso = Bright blue (23), Legs = Br. yellowish green (119); no shirt/pants; classic smile face"
+  },
+  "face": "shock",
+  "h": 5.5,
+  "views": [
+   "front",
+   "3/4"
+  ],
+  "attach": [
+   {
+    "model": "hand_grey",
+    "bone": "rhand",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ },
+ {
+  "label": "REN'S HAND coloured back in",
+  "actor": {
+   "name": "Ren",
+   "role": "main character (MC) of every video",
+   "skin": [
+    245,
+    205,
+    48
+   ],
+   "faceStyle": "classic",
+   "face": "smile",
+   "hair": "bald",
+   "hairColor": [
+    0,
+    0,
+    0
+   ],
+   "bodyColors": {
+    "torso": [
+     13,
+     105,
+     172
+    ],
+    "arms": [
+     245,
+     205,
+     48
+    ],
+    "legs": [
+     164,
+     189,
+     71
+    ]
+   },
+   "shirt": {
+    "style": "none"
+   },
+   "pants": {
+    "style": "none"
+   },
+   "shoes": [
+    164,
+    189,
+    71
+   ],
+   "num": null,
+   "start": [
+    0,
+    -9.0,
+    180
+   ],
+   "_roblox": "classic noob: BodyColors Head/Arms = Bright yellow (24), Torso = Bright blue (23), Legs = Br. yellowish green (119); no shirt/pants; classic smile face"
+  },
+  "face": "happy",
+  "h": 5.5,
+  "views": [
+   "front",
+   "3/4"
+  ],
+  "attach": [
+   {
+    "model": "hand_crayon",
+    "bone": "rhand",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   }
+  ]
+ }
+]

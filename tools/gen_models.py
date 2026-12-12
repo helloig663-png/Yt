@@ -318,6 +318,399 @@ def dog(sleep=False):
 M['dog'] = dog()
 M['dog_sleep'] = dog(True)
 
+
+# ================================================================ story 05: drawings that come alive
+import random as _random
+INK = [24, 22, 28]
+
+
+def outlined(d, size, pos, color, e=0.26, tag=None, pivot=None, mat='SmoothPlastic', strokes=None, seed=1, faces='FBLR'):
+    """A block with crayon-black bars on all 12 edges (a drawing come alive) and optional crayon strokes on its faces."""
+    kw = {'tag': tag, 'pivot': pivot} if tag else {}
+    sx, sy, sz = size
+    x, y, z = pos
+    d.append(P('Block', size, pos, color, mat, **kw))
+    for a in (-1, 1):
+        for b in (-1, 1):
+            d.append(P('Block', [sx + e, e, e], [x, y + a * sy / 2, z + b * sz / 2], INK, **kw))
+            d.append(P('Block', [e, sy + e, e], [x + a * sx / 2, y, z + b * sz / 2], INK, **kw))
+            d.append(P('Block', [e, e, sz + e], [x + a * sx / 2, y + b * sy / 2, z], INK, **kw))
+    if strokes:
+        R = _random.Random(seed)
+        col = strokes
+        for f in faces:
+            n = max(2, int((sx if f in 'FB' else sz) * sy / 9))
+            for _ in range(n):
+                w = sx if f in 'FB' else sz
+                ln = min(w * 0.7, 1.2 + R.random() * 2.2)
+                u = (R.random() - 0.5) * (w - ln * 0.9 - 0.6)
+                v = (R.random() - 0.5) * (sy - 1.4)
+                ang = 25 + R.random() * 14
+                if f == 'F':
+                    d.append(P('Block', [ln, 0.16, 0.05], [x + u, y + v, z - sz / 2 - 0.03], col, rot=[0, 0, ang], noShadow=True, **kw))
+                elif f == 'B':
+                    d.append(P('Block', [ln, 0.16, 0.05], [x + u, y + v, z + sz / 2 + 0.03], col, rot=[0, 0, ang], noShadow=True, **kw))
+                elif f == 'L':
+                    d.append(P('Block', [0.05, 0.16, ln], [x - sx / 2 - 0.03, y + v, z + u], col, rot=[ang, 0, 0], noShadow=True, **kw))
+                else:
+                    d.append(P('Block', [0.05, 0.16, ln], [x + sx / 2 + 0.03, y + v, z + u], col, rot=[ang, 0, 0], noShadow=True, **kw))
+
+
+def tri(d, cx, cy, z, w, h, color, down=False, thick=0.06, **kw):
+    """an isosceles triangle facing -Z (apex up, or down), built from two mirrored wedges"""
+    for side in (-1, 1):
+        rot = [180 if down else 0, 90 if side < 0 else -90, 0]
+        d.append(P('Wedge', [thick, h, w / 2], [cx + side * w / 4, cy, z], color, rot=rot, **kw))
+
+
+def giant(face='grin', arm='full', pose='stand'):
+    """The crayon Giant ("FOR REN"): ~22 studs to the spike tips. Brick-built, crayon purple, black crayon outline, scribble strokes.
+    face: grin | roar | sad | happy | soft.  arm (its right arm, +X): full | fingers (erased to grey dust) | gone.
+    pose: stand | kneel (one knee down; arms still swing from the shoulders).  Limb tags: armL armR legL legR (pivots)."""
+    PU, DK, LT = [124, 78, 178], [86, 50, 132], [150, 104, 206]
+    TOOTH, MOUTH, GREY = [250, 250, 244], [92, 18, 36], [150, 150, 150]
+    d = []
+    drop = 2.6 if pose == 'kneel' else 0.0
+    # legs (stubby)
+    if pose == 'stand':
+        for s, tag in ((-1, 'legL'), (1, 'legR')):
+            outlined(d, [3.2, 6.0, 3.2], [s * 2.3, 3.0, 0], PU, tag=tag, pivot=[s * 2.3, 6.0, 0], strokes=DK, seed=3 + s)
+            d.append(P('Block', [3.4, 0.6, 3.9], [s * 2.3, 0.3, -0.3], DK, tag=tag, pivot=[s * 2.3, 6.0, 0]))   # big flat feet
+    else:
+        # both knees on the ground: short upright thighs, shins lying flat behind, toes up
+        for sgn in (-1, 1):
+            outlined(d, [3.2, 4.4, 3.2], [sgn * 2.3, 3.6, 0.0], PU, strokes=DK, seed=7 + sgn)
+            outlined(d, [3.2, 1.6, 4.6], [sgn * 2.3, 0.8, 2.6], PU, strokes=DK, seed=9 + sgn, faces='LR')
+            d.append(P('Block', [3.4, 1.8, 0.7], [sgn * 2.3, 1.1, 5.0], DK))
+    by = 10.0 - drop                    # body centre
+    outlined(d, [9.0, 8.0, 5.0], [0, by, 0], PU, strokes=DK, seed=11)
+    hy = by + 4.0 + 3.25                # head centre
+    outlined(d, [8.0, 6.5, 6.0], [0, hy, -0.2], PU, strokes=DK, seed=12, faces='BLR')
+    for k in range(5):                  # zig-zag crayon spikes
+        tri(d, -3.2 + k * 1.6, hy + 3.25 + 1.0, -0.2, 1.6, 2.0, DK, thick=2.2)
+    fz = -0.2 - 3.0 - 0.06               # front of the head
+    # a few crayon strokes on the face (kept clear of the eyes and mouth)
+    for (u, v, ang) in [(-3.0, 2.6, 28), (2.9, 2.5, 32), (-3.2, -2.6, 30), (3.1, -2.7, 26)]:
+        d.append(P('Block', [1.4, 0.16, 0.05], [u, hy + v, fz - 0.02], DK, rot=[0, 0, ang], noShadow=True))
+    ey = hy + 1.0
+    for s in (-1, 1):
+        ex = s * 1.7
+        if face == 'happy':        # ^ ^ eyes
+            d.append(P('Block', [0.95, 0.3, 0.08], [ex - 0.32, ey + 0.1, fz - 0.04], INK, rot=[0, 0, 35]))
+            d.append(P('Block', [0.95, 0.3, 0.08], [ex + 0.32, ey + 0.1, fz - 0.04], INK, rot=[0, 0, -35]))
+        else:
+            big = 1.25 if face == 'roar' else 1.0
+            d.append(P('Ball', [0.95 * big, 1.25 * big, 0.12], [ex, ey, fz - 0.04], INK))
+            d.append(P('Ball', [0.3, 0.3, 0.06], [ex - 0.17, ey + 0.28, fz - 0.11], [255, 255, 255]))   # glint
+        if face == 'roar':         # angry brows: inner end low
+            d.append(P('Block', [1.5, 0.34, 0.1], [ex, ey + 1.15, fz - 0.05], INK, rot=[0, 0, s * 22]))
+        elif face == 'sad':        # worried brows: inner end high
+            d.append(P('Block', [1.4, 0.3, 0.1], [ex, ey + 1.05, fz - 0.05], INK, rot=[0, 0, -s * 18]))
+    if face == 'sad':
+        d.append(P('Ball', [0.42, 0.75, 0.1], [2.15, ey - 1.15, fz - 0.06], [90, 180, 255]))         # tear
+        for k in range(7):         # frown
+            u = -1.5 + k * 0.5
+            d.append(P('Block', [0.56, 0.28, 0.08], [u, hy - 1.55 + 0.11 * (9 - (u * u) * 4) / 9 * 3 - 0.3, fz - 0.04], INK, rot=[0, 0, -u * 14]))
+    else:
+        open_ = {'grin': 1.25, 'roar': 2.1, 'happy': 1.0, 'soft': 0.0}[face]
+        if open_ > 0:
+            mw = 5.2 if face != 'happy' else 4.4
+            my = hy - 1.55
+            d.append(P('Block', [mw, open_, 0.1], [0, my, fz - 0.03], MOUTH))
+            n = 9 if face != 'happy' else 8
+            tw = mw / n
+            for k in range(n):     # jagged white teeth, top and bottom
+                x = -mw / 2 + tw * (k + 0.5)
+                th_ = min(0.75, open_ * 0.45)
+                tri(d, x, my + open_ / 2 - th_ / 2, fz - 0.1, tw * 0.98, th_, TOOTH, down=True)
+                tri(d, x, my - open_ / 2 + th_ / 2, fz - 0.1, tw * 0.98, th_, TOOTH)
+            for k in (-1, 1):
+                d.append(P('Block', [mw + 0.3, 0.24, 0.12], [0, my + k * (open_ / 2 + 0.08), fz - 0.05], INK))
+        else:                      # soft: a gentle closed smile
+            for k in range(7):
+                u = -1.5 + k * 0.5
+                d.append(P('Block', [0.56, 0.28, 0.08], [u, hy - 1.6 + 0.12 * u * u, fz - 0.04], INK, rot=[0, 0, u * 14]))
+    # long scratchy arms reaching the knees, claws at the ends
+    sy_ = by + 3.4                      # shoulder height
+    for s, tag in ((-1, 'armL'), (1, 'armR')):
+        piv = [s * 5.9, sy_, 0]
+        if s == 1 and arm == 'gone':
+            d.append(P('Block', [1.9, 2.0, 2.4], [5.3, sy_ - 0.6, 0], [120, 116, 124], 'Slate'))   # a grey, crumbling stump
+            for k in range(4):
+                d.append(P('Block', [0.5, 0.5, 0.5], [5.0 + k * 0.35, sy_ - 2.0 - k * 0.55, (k % 2 - 0.5) * 0.8], [150, 148, 154], 'Slate', transp=0.2 + k * 0.15))
+            continue
+        ln = 10.5
+        top_col = PU
+        outlined(d, [2.6, ln, 2.6], [s * 5.9, sy_ - ln / 2 + 0.6, 0], top_col, tag=tag, pivot=piv, strokes=DK, seed=20 + s)
+        hand_y = sy_ - ln + 0.6
+        if s == 1 and arm == 'fingers':
+            # erased fingers: the hand end goes grey and dusty, the claws are gone
+            d.append(P('Block', [2.66, 2.4, 2.66], [s * 5.9, hand_y + 1.1, 0], GREY, 'Slate', tag=tag, pivot=piv, transp=0.15))
+            for k in range(5):
+                d.append(P('Block', [0.4, 0.4, 0.4], [s * 5.9 + (k - 2) * 0.5, hand_y - 0.4 - (k % 2) * 0.5, (k % 3 - 1) * 0.5], [185, 185, 185], 'Slate', tag=tag, pivot=piv, transp=0.4))
+        else:
+            for k in (-1, 0, 1):
+                d.append(P('Wedge', [0.6, 1.3, 0.6], [s * 5.9 + k * 0.85, hand_y - 0.65, -0.4], TOOTH, rot=[180, 0, 0], tag=tag, pivot=piv))
+    return d
+
+
+for f in ('grin', 'roar', 'sad', 'happy', 'soft'):
+    M['giant_' + f] = giant(f)
+M['giant_roar_fingers'] = giant('roar', 'fingers')
+M['giant_roar_gone'] = giant('roar', 'gone')
+M['giant_sad_gone'] = giant('sad', 'gone')
+M['giant_sad_kneel'] = giant('sad', 'gone', 'kneel')
+M['giant_soft_kneel'] = giant('soft', 'gone', 'kneel')
+M['giant_happy_gone'] = giant('happy', 'gone')
+M['giant_happy_kneel'] = giant('happy', 'gone', 'kneel')
+
+
+def scribbles(face='smile'):
+    """Scribbles, a kid's stick-figure drawing come alive. Model is 7 studs tall: use scale 0.1 (palm-sized, ~0.7 studs).
+    Flat (paper-thin) like a cut-out: white round head with a thick black crayon ring, black stick body.
+    Limb tags armL/armR (pivot at the shoulder) and legL/legR (pivot at the hip)."""
+    WHITE = [250, 248, 238]
+    d = []
+    hy = 5.2
+    d.append(P('Cylinder', [0.3, 3.0, 3.0], [0, hy, 0], INK, rot=[0, 90, 0]))               # crayon ring
+    d.append(P('Cylinder', [0.36, 2.45, 2.45], [0, hy, 0], WHITE, rot=[0, 90, 0]))          # paper face
+    for (x, ang, h) in [(-0.55, 22, 1.2), (0.0, 0, 1.35), (0.55, -22, 1.2)]:                   # three crayon hair sprouts
+        d.append(P('Block', [0.28, h, 0.26], [x + ang * -0.012, hy + 1.45 + h / 2 - 0.1, 0], INK, rot=[0, 0, ang]))
+    d.append(P('Block', [0.3, 2.3, 0.26], [0, 2.55, 0], INK))                                 # body
+    for s, tag in ((-1, 'armL'), (1, 'armR')):
+        d.append(P('Block', [1.7, 0.28, 0.26], [s * 0.85, 3.45, 0], INK, rot=[0, 0, s * 28], tag=tag, pivot=[0, 3.6, 0]))
+    for s, tag in ((-1, 'legL'), (1, 'legR')):
+        d.append(P('Block', [0.3, 2.0, 0.26], [s * 0.42, 0.95, 0], INK, rot=[0, 0, s * 22], tag=tag, pivot=[0, 1.45, 0]))
+    fz = -0.2
+    ey = hy + 0.25
+    for s in (-1, 1):
+        ex = s * 0.48
+        if face in ('happy', 'laugh'):
+            d.append(P('Block', [0.38, 0.12, 0.05], [ex - 0.13, ey, fz], INK, rot=[0, 0, 35]))
+            d.append(P('Block', [0.38, 0.12, 0.05], [ex + 0.13, ey, fz], INK, rot=[0, 0, -35]))
+        else:
+            big = 1.45 if face in ('scared', 'shock') else 1.0
+            d.append(P('Ball', [0.32 * big, 0.48 * big, 0.06], [ex, ey, fz], INK))
+            if big > 1:
+                d.append(P('Ball', [0.12, 0.12, 0.04], [ex - 0.05, ey + 0.1, fz - 0.03], [255, 255, 255]))
+        if face == 'scared':
+            d.append(P('Block', [0.45, 0.1, 0.05], [ex, ey + 0.55, fz], INK, rot=[0, 0, -s * 16]))
+    my = hy - 0.55
+    if face == 'smile':     # huge wobbly crayon smile
+        for k in range(9):
+            u = -0.8 + k * 0.2
+            d.append(P('Block', [0.26, 0.12, 0.05], [u, my + 0.4 * u * u + 0.03 * (k % 2), fz], INK, rot=[0, 0, u * 40]))
+    elif face in ('happy', 'laugh'):
+        h = 0.7 if face == 'laugh' else 0.5
+        d.append(P('Ball', [1.5, h, 0.05], [0, my - 0.05, fz], [92, 22, 36]))
+        d.append(P('Block', [1.4, 0.12, 0.06], [0, my + h / 2 - 0.12, fz - 0.01], INK))
+        d.append(P('Ball', [0.6, 0.22, 0.04], [0, my - h / 2 + 0.12, fz - 0.02], [235, 110, 130]))
+    elif face == 'shock':
+        d.append(P('Ball', [0.42, 0.55, 0.05], [0, my - 0.05, fz], [92, 22, 36]))
+    elif face == 'scared':
+        for k in range(6):
+            d.append(P('Block', [0.22, 0.1, 0.05], [-0.55 + k * 0.22, my + (0.06 if k % 2 else -0.06), fz], INK, rot=[0, 0, 35 if k % 2 else -35]))
+    return d
+
+
+for f in ('smile', 'happy', 'laugh', 'shock', 'scared'):
+    M['scribbles_' + f] = scribbles(f)
+
+
+# ---------------------------------------------------------------- papers and drawings (lie flat; origin at the paper's centre)
+PAPER = [252, 250, 240]
+
+
+def paper(drawing='blank', w=1.7, h=2.3):
+    """A sheet of drawing paper lying flat (front edge toward -Z). drawing: blank | scribbles | outline | giant | ripped."""
+    d = [P('Block', [w, 0.03, h], [0, 0.015, 0], PAPER)]
+    for k in range(7):         # faint ruled lines
+        d.append(P('Block', [w * 0.94, 0.005, 0.02], [0, 0.032, -h / 2 + 0.25 + k * (h - 0.4) / 6], [190, 205, 230], noShadow=True))
+    G = lambda size, pos, c, **kw: d.append(P('Block', size, [pos[0], 0.04 + pos[1], pos[2]], c, noShadow=True, **kw))
+    if drawing in ('scribbles', 'outline'):
+        ink = INK if drawing == 'scribbles' else [200, 200, 200]
+        d.append(P('Cylinder', [0.02, 0.62, 0.62], [0, 0.045, -0.55], ink, rot=[0, 0, 90]))
+        d.append(P('Cylinder', [0.022, 0.5, 0.5], [0, 0.05, -0.55], PAPER, rot=[0, 0, 90]))
+        G([0.07, 0.01, 0.6], [0, 0, -0.03], ink)
+        for s in (-1, 1):
+            G([0.42, 0.01, 0.06], [s * 0.2, 0, -0.12], ink, rot=[0, s * 25, 0])
+            G([0.07, 0.01, 0.5], [s * 0.12, 0, 0.47], ink, rot=[0, s * 22, 0])
+        if drawing == 'scribbles':
+            for s in (-1, 1):
+                G([0.07, 0.01, 0.1], [s * 0.1, 0.03, -0.6], ink)
+                G([0.05, 0.01, 0.25], [s * 0.14, 0.0, -0.98], ink, rot=[0, s * 25, 0])
+            G([0.05, 0.01, 0.25], [0, 0.0, -1.0], ink)
+            for k in range(5):
+                u = -0.16 + k * 0.08
+                G([0.08, 0.01, 0.035], [u, 0.03, -0.45 - 0.9 * u * u], ink)
+    if drawing in ('giant', 'ripped'):
+        PU, DK = [124, 78, 178], [86, 50, 132]
+        for half in ((-1, 1) if drawing == 'ripped' else (0,)):
+            off = half * 0.22
+            G([0.62, 0.012, 0.52], [off, 0, -0.62], PU); G([0.6, 0.012, 0.12], [off, 0.002, -0.55], [92, 18, 36])
+            for k in range(6):
+                G([0.07, 0.014, 0.08], [off - 0.25 + k * 0.1, 0.004, -0.55], [250, 250, 244])
+            for s in (-1, 1):
+                G([0.1, 0.014, 0.1], [off + s * 0.15, 0.004, -0.72], INK)
+            G([0.7, 0.012, 0.6], [off, 0, -0.05], PU)
+            for s in (-1, 1):
+                G([0.15, 0.012, 0.75], [off + s * 0.44, 0, 0.05], PU)
+                G([0.2, 0.012, 0.35], [off + s * 0.17, 0, 0.42], PU)
+            for k in range(5):
+                d.append(P('Wedge', [0.1, 0.012, 0.14], [off - 0.24 + k * 0.12, 0.05, -0.93], DK, rot=[90, 0, 0], noShadow=True))
+        d.append(P('Block', [1.3, 0.02, 0.36], [0, 0.04, 0.85], PAPER, text={'text': 'FOR REN', 'color': [214, 40, 40], 'bg': None, 'face': 'Top', 'font': '900 {fs}px "Fredoka One", "Source Sans 3", sans-serif'}))
+    for q in d[8:]:   # flip the picture so its top is at +Z (away from someone sitting at the -Z edge)
+        q['pos'] = [q['pos'][0], q['pos'][1], -q['pos'][2]]
+        if q.get('rot'):
+            q['rot'] = [-q['rot'][0], -q['rot'][1], q['rot'][2]]
+    if drawing == 'ripped':     # torn open: two halves pulled apart, glowing gap
+        d = [dict(p, pos=[p['pos'][0] + (0.45 if p['pos'][0] > 0 else -0.45), p['pos'][1], p['pos'][2]]) for p in d]
+        d.append(P('Block', [0.5, 0.02, h], [0, 0.02, 0], [255, 236, 140], 'Neon', transp=0.2))
+    return d
+
+
+M['paper_blank'] = paper('blank')
+M['paper_scribbles'] = paper('scribbles')
+M['paper_outline'] = paper('outline')
+M['paper_giant'] = paper('giant')
+M['paper_ripped'] = paper('ripped')
+
+
+def paper_box():
+    """The Paper Box: a wooden chest with a hinged lid (tag 'lid', pivot at the back top edge), brass padlock and a label.
+    Open it with prop action {a:'limb', limb:'lid', rot:[105,0,0]}."""
+    WOOD, DKW, BR = [150, 98, 56], [110, 70, 38], [214, 176, 70]
+    d = [P('Block', [3.0, 1.9, 2.0], [0, 0.95, 0], WOOD, 'WoodPlanks')]
+    for y in (0.5, 1.15):
+        d.append(P('Block', [3.04, 0.06, 2.04], [0, y, 0], DKW, 'WoodPlanks'))
+    for s in (-1, 1):
+        d.append(P('Block', [0.14, 1.94, 2.06], [s * 1.46, 0.95, 0], DKW, 'Wood'))
+    d.append(P('Block', [3.12, 0.2, 2.12], [0, 0.1, 0], DKW, 'Wood'))
+    d.append(P('Block', [2.9, 0.06, 1.9], [0, 1.88, 0], [60, 40, 26]))                   # dark inside
+    lid = dict(tag='lid', pivot=[0, 1.9, 1.0])
+    d.append(P('Block', [3.1, 0.38, 2.1], [0, 2.09, 0], WOOD, 'WoodPlanks', **lid))
+    d.append(P('Block', [3.14, 0.1, 2.14], [0, 2.3, 0], DKW, 'Wood', **lid))
+    d.append(P('Block', [0.5, 0.42, 0.1], [0, 2.0, -1.07], BR, 'Metal', **lid))          # hasp
+    d.append(P('Block', [1.9, 0.5, 0.05], [0, 1.45, -1.03], [246, 232, 196], text={'text': 'PAPER BOX', 'color': [170, 30, 30], 'bg': [246, 232, 196]}))
+    d.append(P('Block', [0.5, 0.45, 0.22], [0, 0.82, -1.1], BR, 'Metal'))                 # padlock body
+    d.append(P('Block', [0.08, 0.3, 0.08], [-0.16, 1.15, -1.1], [150, 150, 156], 'Metal'))
+    d.append(P('Block', [0.08, 0.3, 0.08], [0.16, 1.15, -1.1], [150, 150, 156], 'Metal'))
+    d.append(P('Block', [0.4, 0.08, 0.08], [0, 1.3, -1.1], [150, 150, 156], 'Metal'))
+    return d
+
+
+M['paper_box'] = paper_box()
+
+
+def eraser():
+    """Mom's huge eraser (2.2 studs long): pink rubber with a blue sleeve that says ERASE. Held by the middle (origin)."""
+    return [P('Block', [2.2, 0.75, 1.05], [0, 0, 0], [246, 160, 176]),
+            P('Wedge', [1.05, 0.2, 0.2], [-1.0, 0.28, 0], [246, 160, 176], rot=[0, 90, 0]),
+            P('Block', [0.9, 0.79, 1.09], [0.25, 0, 0], [60, 110, 210], text={'text': 'ERASE', 'color': [255, 255, 255], 'bg': [60, 110, 210]}),
+            P('Block', [0.9, 0.79, 1.09], [0.25, 0, 0], [60, 110, 210], text={'text': 'ERASE', 'color': [255, 255, 255], 'bg': [60, 110, 210], 'face': 'Back'}),
+            P('Block', [0.3, 0.6, 0.9], [-1.08, -0.05, 0], [200, 200, 200], transp=0.3)]        # grey eraser dust worn edge
+
+
+M['eraser'] = eraser()
+
+
+def crayon(color, L=0.6):
+    return [P('Cylinder', [L, 0.13, 0.13], [0, L / 2, 0], color, rot=[0, 0, 90]),
+            P('Cylinder', [L * 0.5, 0.14, 0.14], [0, L * 0.45, 0], [250, 250, 240], rot=[0, 0, 90]),
+            P('Cylinder', [L * 0.44, 0.145, 0.145], [0, L * 0.45, 0], color, rot=[0, 0, 90], transp=0.0),
+            P('Ball', [0.1, 0.2, 0.1], [0, L + 0.06, 0], color)]
+
+
+YEL, BLU, GRN = [245, 205, 48], [13, 105, 172], [164, 189, 71]
+M['crayon_yellow'] = crayon(YEL)
+
+
+def crayon_box():
+    """Leo's crayon box: only yellow, blue and green left (Ren's colours)."""
+    d = [P('Block', [1.0, 0.75, 0.42], [0, 0.375, 0], [240, 200, 40], text={'text': 'CRAYONS', 'color': [30, 120, 50], 'bg': [240, 200, 40], 'size': 60})]
+    for s in (-1, 1):
+        d.append(P('Wedge', [0.44, 0.28, 0.5], [s * 0.25, 0.89, -0.0], [40, 140, 60], rot=[0, 90 * s, 0]))
+    for k, c in enumerate((YEL, BLU, GRN)):
+        for p in crayon(c, 0.7):
+            d.append(dict(p, pos=[p['pos'][0] + (k - 1) * 0.28, p['pos'][1] + 0.45, p['pos'][2]]))
+    return d
+
+
+M['crayon_box'] = crayon_box()
+
+
+def wall_clock():
+    """Round wall clock facing -Z, centre at the origin. Hands are tags 'hour'/'min' (pivot at the centre, pointing up = 12):
+    set the time with {a:'limb', limb:'min', rot:[0,0,deg]} (deg = 6 per minute, clockwise is positive)."""
+    d = [P('Cylinder', [0.25, 2.2, 2.2], [0, 0, 0], [40, 40, 46], rot=[0, 90, 0]),
+         P('Cylinder', [0.28, 1.95, 1.95], [0, 0, -0.02], [250, 250, 245], rot=[0, 90, 0])]
+    for k in range(12):
+        a = math.radians(k * 30)
+        L = 0.24 if k % 3 == 0 else 0.13
+        d.append(P('Block', [0.07, L, 0.03], [0.82 * math.sin(a), 0.82 * math.cos(a), -0.17], [30, 30, 34], rot=[0, 0, -k * 30]))
+    d.append(P('Block', [0.11, 0.55, 0.03], [0, 0.24, -0.2], [30, 30, 34], tag='hour', pivot=[0, 0, -0.2]))
+    d.append(P('Block', [0.07, 0.8, 0.03], [0, 0.36, -0.23], [200, 30, 30], tag='min', pivot=[0, 0, -0.23]))
+    d.append(P('Cylinder', [0.05, 0.14, 0.14], [0, 0, -0.26], [30, 30, 34], rot=[0, 90, 0]))
+    return d
+
+
+M['wall_clock'] = wall_clock()
+
+
+def school_bag(mud=True):
+    """Ren's school bag (approved redesign): red, a top handle sewn into tabs, a zip arc round the top, a navy front pocket
+    with its own zip and a smiley patch, side pockets with a water bottle, creek mud on the bottom. Origin = attach point
+    (bone 'back' + [0,0,0.45]); -Z faces the wearer's back. Straps go over the shoulders."""
+    RED, DARK, NAVY, ZIP, BLK, MUD = [204, 48, 48], [150, 32, 36], [38, 52, 96], [245, 200, 60], [28, 28, 32], [98, 74, 44]
+    b = [P('Block', [1.5, 1.6, 0.82], [0, 0.0, 0], RED, 'Fabric'),
+         P('Cylinder', [1.5, 0.82, 0.82], [0, 0.8, 0], RED, 'Fabric'),                 # rounded top
+         P('Block', [1.5, 0.3, 0.82], [0, -0.85, 0], RED, 'Fabric')]
+    for k in range(9):                                                                  # zip arc over the top
+        a = math.radians(-80 + k * 20)
+        b.append(P('Block', [0.08, 0.1, 0.06], [-0.6 + k * 0.15, 0.8 + 0.42 * math.cos(a) * 0.9, 0.42], ZIP, 'Metal', rot=[0, 0, -(-80 + k * 20) * 0.6]))
+    b.append(P('Block', [0.08, 0.22, 0.04], [0.55, 0.62, 0.45], ZIP, 'Metal'))          # zip pull
+    # top handle sewn into two tabs that overlap the bag
+    for x in (-0.32, 0.32):
+        b.append(P('Block', [0.22, 0.24, 0.3], [x, 1.25, 0], BLK, 'Fabric'))
+    b.append(P('Block', [0.22, 0.32, 0.12], [-0.32, 1.47, 0], BLK, 'Fabric'))
+    b.append(P('Block', [0.22, 0.32, 0.12], [0.32, 1.47, 0], BLK, 'Fabric'))
+    b.append(P('Block', [0.86, 0.14, 0.12], [0, 1.62, 0], BLK, 'Fabric'))
+    b += [P('Block', [1.16, 0.85, 0.26], [0, -0.42, 0.52], NAVY, 'Fabric'),             # front pocket
+          P('Block', [1.04, 0.05, 0.05], [0, -0.02, 0.66], ZIP, 'Metal'),
+          P('Block', [0.07, 0.2, 0.03], [0.42, -0.12, 0.67], ZIP, 'Metal'),
+          P('Ball', [0.36, 0.36, 0.06], [-0.28, -0.45, 0.66], [250, 206, 58]),
+          P('Ball', [0.05, 0.08, 0.02], [-0.34, -0.42, 0.69], BLK), P('Ball', [0.05, 0.08, 0.02], [-0.22, -0.42, 0.69], BLK)]
+    for k in range(5):                                                                  # the patch's smile
+        u = -0.12 + k * 0.06
+        b.append(P('Block', [0.07, 0.03, 0.02], [-0.28 + u, -0.55 + 1.6 * u * u, 0.7], BLK, rot=[0, 0, u * 300]))
+    b += [P('Block', [0.18, 0.6, 0.62], [-0.84, -0.45, 0], NAVY, 'Fabric'),           # side pockets
+          P('Block', [0.18, 0.6, 0.62], [0.84, -0.45, 0], NAVY, 'Fabric'),
+          P('Cylinder', [0.72, 0.3, 0.3], [0.86, -0.18, 0], [70, 196, 206], rot=[0, 0, 90]),
+          P('Cylinder', [0.14, 0.22, 0.22], [0.86, 0.24, 0], [40, 140, 60], rot=[0, 0, 90])]
+    if mud:   # dried creek mud on the bottom
+        for (x, z, w) in [(-0.5, 0.2, 0.5), (0.1, 0.3, 0.6), (0.55, 0.0, 0.4), (-0.1, -0.25, 0.7), (0.4, 0.66, 0.35)]:
+            b.append(P('Block', [w, 0.18, 0.3], [x, -0.92, z], MUD, 'Slate'))
+        for x in (-0.45, 0.05, 0.5):
+            b.append(P('Block', [0.12, 0.32, 0.04], [x, -0.72, 0.67], MUD, 'Slate'))
+    for x in (-0.6, 0.6):                                                              # shoulder straps
+        b += [P('Block', [0.28, 0.3, 0.1], [x, 0.95, -0.44], BLK, 'Fabric'),
+              P('Block', [0.28, 0.1, 1.12], [x, 1.07, -0.96], BLK, 'Fabric'),
+              P('Block', [0.28, 1.25, 0.08], [x, 0.42, -1.5], BLK, 'Fabric'),
+              P('Block', [0.2, 0.16, 0.1], [x, 0.0, -1.54], [90, 90, 96], 'Metal')]
+    return b
+
+
+M['school_bag'] = school_bag()
+M['school_bag_noStraps'] = [p for p in school_bag() if p['pos'][2] > -0.5]
+
+# Ren's hand fading: worn over his right hand (bone rhand). grey = erased (dusty grey), crayon = coloured back in
+M['hand_grey'] = [P('Block', [1.04, 0.75, 1.04], [0, 0.15, 0], [168, 168, 168], 'Slate', transp=0.1),
+                  P('Block', [1.06, 0.12, 1.06], [0, 0.55, 0], [205, 190, 120], 'Slate', transp=0.3)]
+M['hand_crayon'] = [P('Block', [1.03, 0.75, 1.03], [0, 0.15, 0], [245, 205, 48])] + \
+    [P('Block', [1.06, 0.07, 0.07], [0, -0.15 + k * 0.14, -0.52], [214, 168, 20], rot=[0, 0, 18], noShadow=True) for k in range(5)] + \
+    [P('Block', [0.07, 0.07, 1.06], [0.52, -0.15 + k * 0.14, 0], [214, 168, 20], rot=[18, 0, 0], noShadow=True) for k in range(5)]
+
+
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
 json.dump(M, open(out, 'w'), indent=0)
 print('models:', ', '.join(f'{k}({len(v)})' for k, v in M.items()))

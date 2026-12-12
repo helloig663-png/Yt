@@ -145,7 +145,7 @@ function wedgeGeometry(sx, sy, sz) {
   ];
   const pos = [], uv = [];
   for (const t of tris) {
-    const p = t.map((k) => v[k]);
+    const p = [...t].reverse().map((k) => v[k]);   // outward winding (the table above is listed inside-out)
     const n = new THREE.Vector3().crossVectors(new THREE.Vector3(...p[1]).sub(new THREE.Vector3(...p[0])), new THREE.Vector3(...p[2]).sub(new THREE.Vector3(...p[0]))).normalize();
     for (const q of p) {
       pos.push(...q);
@@ -191,6 +191,28 @@ function partGeometry(p) {
   return g;
 }
 
+// a text panel on one face of a (possibly rotated) part: {text, color, bg, face, font, size}
+function signPlane(p) {
+  const [sx, sy, sz] = p.size, face = p.text.face || 'Front';
+  const top0 = face === 'Top';
+  const c = document.createElement('canvas'); c.width = 512; c.height = Math.max(8, Math.round(512 * (top0 ? sz : sy) / sx));
+  const g = c.getContext('2d');
+  if (p.text.bg !== null) { g.fillStyle = css(p.text.bg || p.color || [255, 255, 255]); g.fillRect(0, 0, c.width, c.height); }
+  const lines = p.text.text.split('\n'), fs = Math.min(c.height / (lines.length * 1.25), p.text.size || 90);
+  g.font = p.text.font ? p.text.font.replace('{fs}', fs) : `900 ${fs}px "Source Sans 3", sans-serif`;
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = css(p.text.color || [255, 255, 255]);
+  lines.forEach((ln, i) => g.fillText(ln, c.width / 2, c.height / 2 + (i - (lines.length - 1) / 2) * fs * 1.15, c.width * 0.92));
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const back = face === 'Back', top = face === 'Top';
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * 0.96, (top ? sz : sy) * 0.92), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, transparent: p.text.bg === null, polygonOffset: true, polygonOffsetFactor: -2 }));
+  const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rot || [0, 0, 0]).map((d) => d * DEG), 'XYZ'));
+  const off = new THREE.Vector3(0, top ? sy / 2 + 0.01 : 0, top ? 0 : (back ? 1 : -1) * (sz / 2 + 0.02)).applyQuaternion(q);
+  plane.position.set(p.pos[0] + off.x, p.pos[1] + off.y, p.pos[2] + off.z);
+  const faceRot = top ? new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, Math.PI)) : new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), back ? 0 : Math.PI);
+  plane.quaternion.copy(q).multiply(faceRot);
+  return plane;
+}
+
 function buildMap(scene, map) {
   const groups = new Map();
   const out = { glass: [], lamps: [] };
@@ -210,25 +232,7 @@ function buildMap(scene, map) {
     if (p.mat === 'Neon') out.neon = (out.neon || []).concat(mesh);
   }
   // signs: parts with {text} get a text panel on one face (Studio: SurfaceGui + TextLabel)
-  for (const p of map.parts) {
-    if (!p.text) continue;
-    const [sx, sy, sz] = p.size, face = p.text.face || 'Front';
-    const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * sy / sx);
-    const g = c.getContext('2d');
-    g.fillStyle = css(p.text.bg || p.color); g.fillRect(0, 0, c.width, c.height);
-    const lines = p.text.text.split('\n'), fs = Math.min(c.height / (lines.length * 1.25), 90);
-    g.font = `900 ${fs}px "Source Sans 3", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = css(p.text.color || [255, 255, 255]);
-    lines.forEach((ln, i) => g.fillText(ln, c.width / 2, c.height / 2 + (i - (lines.length - 1) / 2) * fs * 1.15, c.width * 0.92));
-    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-    const back = face === 'Back';
-    const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * 0.96, sy * 0.92), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }));
-    // sit on the chosen face of the (possibly rotated) part: rotate the face offset and the plane by the part's rotation
-    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rot || [0, 0, 0]).map((d) => d * DEG), 'XYZ'));
-    const off = new THREE.Vector3(0, 0, (back ? 1 : -1) * (sz / 2 + 0.02)).applyQuaternion(q);
-    plane.position.set(p.pos[0] + off.x, p.pos[1] + off.y, p.pos[2] + off.z);
-    plane.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), back ? 0 : Math.PI));
-    scene.add(plane);
-  }
+  for (const p of map.parts) if (p.text) scene.add(signPlane(p));
   const base = map.parts.find((p) => p.name === 'Baseplate');
   if (base) {
     const t = materialTexture('Grass', base.color).clone(); t.needsUpdate = true;
@@ -244,20 +248,25 @@ function buildMap(scene, map) {
 
 // ---------------------------------------------------------------- prop models (shared/models.json)
 function buildModel(parts, colors = {}) {
-  const group = new THREE.Group(), wings = [], lights = [];
+  const group = new THREE.Group(), wings = [], lights = [], limbs = {};
   const col = (p) => (p.c ? (colors[p.c] || [200, 200, 200]) : p.color);
   for (const p of parts) {
     const pv = p.pivot || [0, 0, 0];
     const q = { ...p, pos: p.tag && p.pivot ? [p.pos[0] - pv[0], p.pos[1] - pv[1], p.pos[2] - pv[2]] : p.pos };
     const m = new THREE.Mesh(partGeometry(q), makeMaterial(col(p), p.mat, p.transp));
     m.castShadow = !p.noShadow; m.receiveShadow = true;
+    let parent = group;
     if (p.tag === 'wingL' || p.tag === 'wingR') {
-      const piv = new THREE.Group(); piv.position.set(...pv); piv.add(m); group.add(piv);
+      const piv = new THREE.Group(); piv.position.set(...pv); piv.add(m); group.add(piv); parent = piv;
       wings.push({ piv, side: p.tag === 'wingL' ? -1 : 1, base: 0 });
+    } else if (p.tag && p.pivot && p.tag !== 'light') {   // limbs: armL/armR/legL/legR/head... all parts with one tag share a pivot
+      if (!limbs[p.tag]) { const piv = new THREE.Group(); piv.position.set(...pv); group.add(piv); limbs[p.tag] = piv; }
+      limbs[p.tag].add(m); parent = limbs[p.tag];
     } else group.add(m);
+    if (p.text) { const pl = signPlane({ ...q, color: col(p) }); parent.add(pl); }
     if (p.tag === 'light') lights.push(p.pos);
   }
-  return { group, wings, lights };
+  return { group, wings, lights, limbs };
 }
 
 // ---------------------------------------------------------------- sky: gradient + procedural cumulus
@@ -651,6 +660,12 @@ export async function init() {
     const m = buildModel(parts, pd.colors || {});
     const holder = new THREE.Group(); holder.add(m.group); scene.add(holder);
     holder.matrixAutoUpdate = false;
+    // alternate models (faces, erase stages, poses): story action {a:'model', prop, model}
+    const alts = { [pd.model]: m };
+    for (const e of story.actions) if (e.prop === id && e.a === 'model' && !alts[e.model]) {
+      if (!models[e.model]) { console.error('missing model ' + e.model); continue; }
+      alts[e.model] = buildModel(models[e.model], pd.colors || {}); holder.add(alts[e.model].group); alts[e.model].group.visible = false;
+    }
     for (const lp of m.lights) {
       const spot = new THREE.SpotLight(0xfff1c8, pd.light ?? 700, 55, 0.45, 0.5, 1.0);
       spot.position.set(...lp); spot.castShadow = false;
@@ -661,15 +676,22 @@ export async function init() {
       m.cone = cone; m.spot = spot;
     }
     const evs = story.actions.filter((a) => a.prop === id).sort((a, b) => a.t - b.t);
-    props[id] = { def: pd, m, holder, evs };
+    props[id] = { def: pd, m, holder, evs, alts };
   }
   const BONES = { torso: (a) => [a.torsoPivot, [0, 1, 0]], back: (a) => [a.torsoPivot, [0, 1, 0.5]], chest: (a) => [a.torsoPivot, [0, 1.2, -0.5]],
     rhand: (a) => [a.rS, [0, -1.6, 0]], lhand: (a) => [a.lS, [0, -1.6, 0]], head: (a) => [a.head, [0, 0, 0]], root: (a) => [a.root, [0, 0, 0]] };
   function propState(P, t) {
     const d = P.def;
-    const st = { pos: [...(d.pos || [0, 0, 0])], yaw: d.yaw || 0, scale: d.scale || 1, visible: d.visible !== false, attach: d.attach || null, pitch: 0, roll: 0 };
+    const st = { pos: [...(d.pos || [0, 0, 0])], yaw: d.yaw || 0, scale: d.scale || 1, visible: d.visible !== false, attach: d.attach || null, pitch: 0, roll: 0, model: d.model, limbs: {}, stomp: null, opacity: d.opacity ?? 1 };
     for (const e of P.evs) {
       if (e.t > t) break;
+      if (e.a === 'model') { st.model = e.model; continue; }
+      if (e.a === 'fade') { st.opacity = lerp(st.opacity, e.to, clamp01((t - e.t) / (e.d || 0.5))); continue; }
+      if (e.a === 'limb') {   // ease a limb pivot to rot (degrees, XYZ) over d
+        const prev = st.limbs[e.limb] || [0, 0, 0], u = (EASE[e.ease] || EASE.inout)(clamp01((t - e.t) / (e.d || 0.4)));
+        st.limbs[e.limb] = prev.map((v, i) => lerp(v, e.rot[i], u)); continue;
+      }
+      if (e.a === 'move' && e.stomp && t < e.t + (e.d || 1)) st.stomp = { ph: (t - e.t) * (e.freq || 4.5) * Math.PI, amp: e.stomp };
       if (e.a === 'wobble') { const lt2 = t - e.t; if (lt2 < (e.d || 0.5)) { const k = 1 - lt2 / (e.d || 0.5); st.roll = (e.amp || 10) * Math.sin(lt2 * 34) * k; st.pitch = (e.amp || 10) * 0.5 * Math.sin(lt2 * 27 + 1) * k; } }
       else if (e.a === 'laugh') {   // a big creature laughing: rocks back (nose up) and bounces, easing in and out
         const lt2 = t - e.t, d2 = e.d || 1;
@@ -695,7 +717,21 @@ export async function init() {
       const st = propState(P, t), d = P.def;
       P.holder.visible = st.visible;
       if (!st.visible) continue;
-      const hov = d.hover ? Math.sin(t * (d.hover.freq || 2) + (d.hover.phase || 0)) * (d.hover.amp || 0.3) : 0;
+      for (const [name, alt] of Object.entries(P.alts)) alt.group.visible = name === st.model;
+      P.m = P.alts[st.model] || P.m;
+      for (const [tag, piv] of Object.entries(P.m.limbs)) {
+        const r = st.limbs[tag] || [0, 0, 0];
+        let sx = 0;
+        if (st.stomp) { const sn = Math.sin(st.stomp.ph), A = st.stomp.amp * DEG; sx = tag === 'legL' ? A * sn : tag === 'legR' ? -A * sn : tag === 'armL' ? -0.6 * A * sn : tag === 'armR' ? 0.6 * A * sn : 0; }
+        piv.rotation.set(r[0] * DEG + sx, r[1] * DEG, r[2] * DEG);
+      }
+      if ((P.m.lastOpacity ?? 1) !== st.opacity) {   // fade a whole prop (e.g. dissolving into dust)
+        P.m.group.traverse((o) => { if (o.material) {
+          if (!o.userData.ownMat) { o.material = o.material.clone(); o.userData.ownMat = true; o.userData.baseOp = o.material.opacity; o.userData.baseTr = o.material.transparent; }
+          o.material.transparent = o.userData.baseTr || st.opacity < 1; o.material.opacity = st.opacity * o.userData.baseOp; o.material.depthWrite = st.opacity > 0.98; } });
+        P.m.lastOpacity = st.opacity;
+      }
+      const hov = (d.hover ? Math.sin(t * (d.hover.freq || 2) + (d.hover.phase || 0)) * (d.hover.amp || 0.3) : 0) + (st.stomp ? Math.abs(Math.sin(st.stomp.ph)) * 0.25 : 0);
       const local = new THREE.Matrix4().compose(new THREE.Vector3(0, hov, 0), new THREE.Quaternion().setFromEuler(new THREE.Euler(st.pitch * DEG, st.yaw * DEG, st.roll * DEG, 'YXZ')), new THREE.Vector3(st.scale, st.scale, st.scale));
       if (st.attach && actors[st.attach.actor]) {
         const [bone, off] = BONES[st.attach.bone](actors[st.attach.actor]);
@@ -797,6 +833,7 @@ export async function init() {
   for (const [id, spec] of Object.entries(story.actors)) {
     const a = buildActor(spec, hair, seed * 101);
     a.seed = seed++ * 1.7;
+    a.scale = spec.scale || 1;
     scene.add(a.root);
     actors[id] = a;
   }
@@ -864,6 +901,7 @@ export async function init() {
       const st = actorState(tr, t);
       a.root.position.set(st.x, 0.2 + st.h, st.z);
       a.root.rotation.y = st.yaw * DEG;
+      a.root.scale.setScalar(a.scale);
       const ride = tr.rides.filter((r) => r.t <= t).pop();
       a.riding = ride && ride.on ? ride : null;
       const pose = zeroPose();
@@ -963,6 +1001,7 @@ export async function init() {
       const m = new THREE.Matrix4().compose(new THREE.Vector3(...o), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, (a.riding.yaw || 0) * DEG, 0)), new THREE.Vector3(1, 1, 1));
       m.premultiply(host.root.matrixWorld);
       m.decompose(a.root.position, a.root.quaternion, a.root.scale);
+      a.root.scale.setScalar(a.scale);
     }
     for (const a of Object.values(actors)) a.root.updateMatrixWorld(true);
     updateProps(t);

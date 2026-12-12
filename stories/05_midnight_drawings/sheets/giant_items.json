@@ -1,0 +1,108 @@
+[
+ {
+  "label": "climbs out (grin)",
+  "prop": {
+   "model": "giant_grin"
+  },
+  "h": 23,
+  "dist": 44,
+  "views": [
+   "front"
+  ]
+ },
+ {
+  "label": "roar",
+  "prop": {
+   "model": "giant_roar"
+  },
+  "h": 23,
+  "dist": 44,
+  "views": [
+   "front"
+  ]
+ },
+ {
+  "label": "fingers erased",
+  "prop": {
+   "model": "giant_roar_fingers"
+  },
+  "h": 23,
+  "dist": 44,
+  "views": [
+   "front"
+  ]
+ },
+ {
+  "label": "whole arm erased",
+  "prop": {
+   "model": "giant_roar_gone"
+  },
+  "h": 23,
+  "dist": 44,
+  "views": [
+   "front"
+  ]
+ },
+ {
+  "label": "sad (arm gone)",
+  "prop": {
+   "model": "giant_sad_gone"
+  },
+  "h": 23,
+  "dist": 44,
+  "views": [
+   "front"
+  ]
+ },
+ {
+  "label": "kneels, holds out its hand",
+  "prop": {
+   "model": "giant_sad_kneel"
+  },
+  "h": 23,
+  "dist": 44,
+  "views": [
+   "front"
+  ],
+  "limbs": {
+   "armL": [
+    75,
+    0,
+    0
+   ]
+  },
+  "props_extra": [
+   {
+    "model": "school_bag_noStraps",
+    "dpos": [
+     -5.9,
+     5.2,
+     -9.0
+    ],
+    "yaw": 180
+   }
+  ]
+ },
+ {
+  "label": "soft (kneeling)",
+  "prop": {
+   "model": "giant_soft_kneel"
+  },
+  "h": 23,
+  "dist": 44,
+  "views": [
+   "front"
+  ]
+ },
+ {
+  "label": "bodyguard (ending)",
+  "prop": {
+   "model": "giant_happy_gone"
+  },
+  "h": 23,
+  "dist": 44,
+  "views": [
+   "front"
+  ]
+ }
+]

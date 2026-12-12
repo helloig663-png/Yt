@@ -1,0 +1,177 @@
+{
+ "ren": {
+  "name": "Ren",
+  "role": "main character (MC) of every video",
+  "skin": [
+   245,
+   205,
+   48
+  ],
+  "faceStyle": "classic",
+  "face": "smile",
+  "hair": "bald",
+  "hairColor": [
+   0,
+   0,
+   0
+  ],
+  "bodyColors": {
+   "torso": [
+    13,
+    105,
+    172
+   ],
+   "arms": [
+    245,
+    205,
+    48
+   ],
+   "legs": [
+    164,
+    189,
+    71
+   ]
+  },
+  "shirt": {
+   "style": "none"
+  },
+  "pants": {
+   "style": "none"
+  },
+  "shoes": [
+   164,
+   189,
+   71
+  ],
+  "num": null,
+  "start": [
+   0,
+   -9.0,
+   180
+  ],
+  "_roblox": "classic noob: BodyColors Head/Arms = Bright yellow (24), Torso = Bright blue (23), Legs = Br. yellowish green (119); no shirt/pants; classic smile face"
+ },
+ "leo": {
+  "name": "Leo",
+  "skin": [
+   160,
+   105,
+   70
+  ],
+  "faceStyle": "sparkle",
+  "face": "smile",
+  "hair": "spiky_crayon",
+  "hairColor": [
+   58,
+   38,
+   26
+  ],
+  "scale": 0.8,
+  "shirt": {
+   "style": "tee",
+   "color": [
+    240,
+    128,
+    40
+   ],
+   "color2": [
+    255,
+    255,
+    255
+   ],
+   "pattern": "stripes",
+   "pinafore": {
+    "color": [
+     62,
+     98,
+     164
+    ],
+    "pattern": "denim"
+   },
+   "patch": {
+    "kind": "star",
+    "color": [
+     250,
+     210,
+     60
+    ],
+    "x": 0.5,
+    "y": 0.62
+   }
+  },
+  "pants": {
+   "style": "jeans",
+   "color": [
+    62,
+    98,
+    164
+   ],
+   "cuffs": true
+  },
+  "shoes": [
+   245,
+   245,
+   245
+  ]
+ },
+ "leo_pj": {
+  "name": "Leo",
+  "skin": [
+   160,
+   105,
+   70
+  ],
+  "faceStyle": "sparkle",
+  "face": "smile",
+  "hair": "spiky",
+  "hairColor": [
+   58,
+   38,
+   26
+  ],
+  "scale": 0.8,
+  "shirt": {
+   "style": "long",
+   "color": [
+    30,
+    42,
+    96
+   ],
+   "color2": [
+    250,
+    214,
+    70
+   ],
+   "pattern": "stars",
+   "collar": [
+    250,
+    214,
+    70
+   ]
+  },
+  "pants": {
+   "style": "pants",
+   "color": [
+    30,
+    42,
+    96
+   ],
+   "color2": [
+    250,
+    214,
+    70
+   ],
+   "pattern": "stars",
+   "socks": [
+    214,
+    40,
+    40
+   ]
+  },
+  "shoes": [
+   214,
+   40,
+   40
+  ]
+ }
+}
