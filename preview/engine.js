@@ -20,6 +20,9 @@ const EASE = {
   out: (u) => 1 - Math.pow(1 - u, 3),
   in: (u) => u * u * u,
   inout: (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),
+  snap: (u) => 1 - Math.pow(1 - u, 6),                       // snap zoom: almost all of the move in the first beat, then a slow settle
+  whip: (u) => u * u * u * (u * (u * 6 - 15) + 10),          // quintic: lazy start, fast middle, soft landing
+  drift: (u) => 0.5 - 0.5 * Math.cos(u * Math.PI),           // gentle sine
 };
 const smooth = (u) => u * u * (3 - 2 * u);
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
@@ -891,6 +894,16 @@ export async function init() {
     const a = actors[lk.actor]; a.root.updateMatrixWorld(true);
     return new THREE.Vector3(a.root.position.x, a.root.position.y + lk.y, a.root.position.z);
   };
+  // camera position: [x,y,z] or {actor, off:[dx,dy,dz]} (a tracking camera that rides along with a walker) or {prop, off}
+  const resolvePos = (p, t) => {
+    if (Array.isArray(p)) return new THREE.Vector3(...p);
+    const o = p.off || [0, 0, 0];
+    if (p.prop) return propWorld(p.prop, [0, 0, 0]).add(new THREE.Vector3(...o));
+    const a = actors[p.actor]; a.root.updateMatrixWorld(true);
+    return new THREE.Vector3(a.root.position.x + o[0], a.root.position.y + o[1], a.root.position.z + o[2]);
+  };
+  // impact kicks: actions {a:'camkick', t, amp, d} add a sharp decaying shake on stomps, roars, crashes
+  const camKicks = story.actions.filter((e) => e.a === 'camkick');
   const noise = (t, s) => Math.sin(t * 13.1 + s) * 0.5 + Math.sin(t * 7.3 + s * 2.1) * 0.35 + Math.sin(t * 23.7 + s * 0.7) * 0.15;
 
   let lastT = 0;
@@ -1028,15 +1041,28 @@ export async function init() {
     let shot = story.shots[0];
     for (const s of story.shots) if (s.t <= t) shot = s;
     const u = (EASE[shot.ease] || EASE.inout)(clamp01((t - shot.t) / shot.d));
-    const p0 = new THREE.Vector3(...shot.from.pos), p1 = new THREE.Vector3(...shot.to.pos);
+    const p0 = resolvePos(shot.from.pos, t), p1 = resolvePos(shot.to.pos, t);
     camera.position.lerpVectors(p0, p1, u);
     const lk = resolveLook(shot.from.look, t).lerp(resolveLook(shot.to.look, t), u);
+    if (shot.orbit) {   // arc around the subject instead of sliding in a straight line (degrees over the shot)
+      const v = camera.position.clone().sub(lk).applyAxisAngle(new THREE.Vector3(0, 1, 0), shot.orbit * u * DEG);
+      camera.position.copy(lk).add(v);
+    }
     const sh = shot.shake || 0.012;
     camera.position.x += noise(t, 1) * sh; camera.position.y += noise(t, 2) * sh;
     lk.x += noise(t, 3) * sh * 0.5; lk.y += noise(t, 4) * sh * 0.5;
-    camera.fov = lerp(shot.fov[0], shot.fov[1], u);
+    if (shot.hand) {    // handheld: slow, breathing sway
+      const hA = shot.hand;
+      camera.position.x += hA * (Math.sin(t * 1.7) * 0.6 + Math.sin(t * 3.1 + 1) * 0.4); camera.position.y += hA * 0.7 * Math.sin(t * 2.3 + 2);
+      lk.x += hA * 0.5 * Math.sin(t * 1.3 + 0.5); lk.y += hA * 0.4 * Math.sin(t * 1.9 + 3);
+    }
+    let kick = 0;
+    for (const k of camKicks) { const dt = t - k.t; if (dt >= 0 && dt < (k.d || 0.5)) kick += (k.amp || 0.3) * Math.pow(1 - dt / (k.d || 0.5), 2); }
+    if (kick) { camera.position.x += kick * Math.sin(t * 71); camera.position.y += kick * Math.sin(t * 89 + 1); lk.y += kick * 0.6 * Math.sin(t * 63 + 2); }
+    camera.fov = lerp(shot.fov[0], shot.fov[1], u) - kick * 2.5;   // punch in a touch on impact
     camera.updateProjectionMatrix();
     camera.lookAt(lk);
+    if (shot.roll) camera.rotateZ(lerp(shot.roll[0], shot.roll[1], u) * DEG);   // dutch angle
     camFill.position.copy(camera.position); { const dd = camera.position.distanceTo(lk); camFill.intensity = Math.min(260, 1.6 * dd * dd) * lt.night; } // same gentle fill at any distance
     sun.target.position.copy(lk);
     sun.position.copy(lk).addScaledVector(sunDir, 150);
