@@ -153,3 +153,13 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - **"Make the water splash."** 40 tiny light-blue specks don't read on blue water. fx kind `splash`: a tall white column, a crown
   of big droplets with gravity, thick foam spreading on the surface, and three ripple rings (`size`, `height`, `n` ≈ 160).
   Effects must be big, white and opaque enough to read at phone size: check them frame by frame.
+
+## Session: story 05 "Drawings Come to Life at Midnight" (script + cast)
+
+- **"Make all of them one paragraph"**: present the script as **one block with no blank lines** (same as the voiceover block).
+  "Shorten it" plus "what's up with the blank" meant the blank lines, not the story. Ask before cutting content.
+- Bag feedback: a rounded red rectangle with blobs read as "weird". A school bag needs a top handle, a zip arc, a front
+  pocket with its own zip, side pockets and a bottle. **Attached parts must visibly connect** ("why is the handle floating"):
+  handles, straps and hinges get tabs/anchors that overlap the body. Check every joint on a still.
+- `preview/node_modules` is not committed. In a session without package installs the engine can't run: check for
+  `preview/node_modules/three` at the very start of "start vid" and tell the user right away if it's missing.
