@@ -1,7 +1,7 @@
 {
  "id": "05_midnight_drawings",
  "title": "In This World, Drawings Come to Life at Midnight ✏️",
- "duration": 160.75,
+ "duration": 138.08,
  "fps": 30,
  "map": "midnight_town",
  "bgm": "file",
@@ -510,7 +510,7 @@
  "shots": [
   {
    "id": "S1 hook: a puppy drawing on the desk (top, push in)",
-   "t": 0,
+   "t": 0.0,
    "ease": "out",
    "fov": [
     50,
@@ -540,12 +540,13 @@
      -1.0
     ]
    },
-   "d": 1.687
+   "orbit": 28,
+   "d": 1.339
   },
   {
    "id": "S1b the clock: 11:59 -> 12",
-   "t": 1.687,
-   "ease": "out",
+   "t": 1.339,
+   "ease": "snap",
    "fov": [
     34,
     30
@@ -574,11 +575,15 @@
      -12.85
     ]
    },
-   "d": 0.945
+   "roll": [
+    -5,
+    0
+   ],
+   "d": 0.809
   },
   {
    "id": "S1c the puppy walks off the paper",
-   "t": 2.632,
+   "t": 2.148,
    "ease": "inout",
    "fov": [
     50,
@@ -608,11 +613,12 @@
      3.4
     ]
    },
-   "d": 2.217
+   "hand": 0.04,
+   "d": 1.99
   },
   {
    "id": "S2 every house has a Paper Box (track along the porches)",
-   "t": 4.849,
+   "t": 4.138,
    "ease": "linear",
    "fov": [
     56,
@@ -642,11 +648,12 @@
      -25.6
     ]
    },
-   "d": 2.204
+   "hand": 0.04,
+   "d": 1.876
   },
   {
    "id": "S3 at eleven, every sheet gets locked inside",
-   "t": 7.053,
+   "t": 6.014,
    "ease": "inout",
    "fov": [
     52,
@@ -676,12 +683,13 @@
      -24.2
     ]
    },
-   "d": 2.341
+   "orbit": 18,
+   "d": 2.048
   },
   {
    "id": "S4 NO EXCEPTIONS (snap to the padlock)",
-   "t": 9.394,
-   "ease": "out",
+   "t": 8.062,
+   "ease": "snap",
    "fov": [
     38,
     30
@@ -711,12 +719,12 @@
     ]
    },
    "shake": 0.04,
-   "d": 0.922
+   "d": 1.119
   },
   {
    "id": "S5 most kids draw something small (wide)",
-   "t": 10.316,
-   "ease": "inout",
+   "t": 9.181,
+   "ease": "drift",
    "fov": [
     60,
     56
@@ -745,12 +753,13 @@
      -10
     ]
    },
-   "d": 1.731
+   "orbit": 10,
+   "d": 1.449
   },
   {
    "id": "S6 a puppy",
-   "t": 12.047,
-   "ease": "inout",
+   "t": 10.63,
+   "ease": "whip",
    "fov": [
     44,
     42
@@ -779,12 +788,13 @@
      -7.4
     ]
    },
-   "d": 0.695
+   "orbit": 14,
+   "d": 0.568
   },
   {
    "id": "S7 a bird",
-   "t": 12.742,
-   "ease": "inout",
+   "t": 11.198,
+   "ease": "whip",
    "fov": [
     46,
     42
@@ -813,11 +823,11 @@
      -11.0
     ]
    },
-   "d": 0.657
+   "d": 0.613
   },
   {
    "id": "S8 a sandwich, if they're hungry",
-   "t": 13.399,
+   "t": 11.811,
    "ease": "inout",
    "fov": [
     48,
@@ -847,11 +857,12 @@
      -8.4
     ]
    },
-   "d": 1.776
+   "orbit": -14,
+   "d": 1.354
   },
   {
    "id": "S9 I'd never drawn anything",
-   "t": 15.175,
+   "t": 13.165,
    "ease": "inout",
    "fov": [
     46,
@@ -879,11 +890,12 @@
      "y": 3.9
     }
    },
-   "d": 1.449
+   "hand": 0.04,
+   "d": 1.307
   },
   {
    "id": "S10 the pencil slips out of my hand",
-   "t": 16.624,
+   "t": 14.472,
    "ease": "inout",
    "fov": [
     48,
@@ -913,11 +925,12 @@
      3.8
     ]
    },
-   "d": 3.605
+   "orbit": 18,
+   "d": 2.54
   },
   {
    "id": "S11 Mom said I'd get it one day",
-   "t": 20.229,
+   "t": 17.012,
    "ease": "inout",
    "fov": [
     42,
@@ -945,11 +958,12 @@
      "y": 4.0
     }
    },
-   "d": 1.732
+   "hand": 0.04,
+   "d": 1.397
   },
   {
    "id": "S12 Leo is the opposite (over the desk, at his face)",
-   "t": 21.961,
+   "t": 18.409,
    "ease": "inout",
    "fov": [
     48,
@@ -977,11 +991,12 @@
      "y": 3.6
     }
    },
-   "d": 2.109
+   "orbit": -18,
+   "d": 1.577
   },
   {
    "id": "S13 he draws everything (pan across the walls)",
-   "t": 24.07,
+   "t": 19.986,
    "ease": "linear",
    "fov": [
     56,
@@ -1011,11 +1026,11 @@
      -6
     ]
    },
-   "d": 2.059
+   "d": 1.722
   },
   {
    "id": "S14 one night I asked him for a favour (Ren walks in)",
-   "t": 26.129,
+   "t": 21.708,
    "ease": "inout",
    "fov": [
     54,
@@ -1045,11 +1060,12 @@
      -3.4
     ]
    },
-   "d": 2.342
+   "hand": 0.05,
+   "d": 1.618
   },
   {
    "id": "S15 \"Leo, can you draw me a friend?\" (on Ren)",
-   "t": 28.471,
+   "t": 23.326,
    "ease": "inout",
    "fov": [
     44,
@@ -1077,11 +1093,13 @@
      "y": 4.4
     }
    },
-   "d": 1.89
+   "orbit": 10,
+   "hand": 0.03,
+   "d": 1.514
   },
   {
    "id": "S15b \"Something tiny?\" (Leo listens)",
-   "t": 30.361,
+   "t": 24.84,
    "ease": "inout",
    "fov": [
     42,
@@ -1109,12 +1127,13 @@
      "y": 3.7
     }
    },
-   "d": 0.958
+   "orbit": -8,
+   "d": 1.037
   },
   {
    "id": "S16 he grinned (Leo)",
-   "t": 31.319,
-   "ease": "inout",
+   "t": 25.877,
+   "ease": "snap",
    "fov": [
     40,
     36
@@ -1141,11 +1160,11 @@
      "y": 3.6
     }
    },
-   "d": 1.233
+   "d": 0.947
   },
   {
    "id": "S16b a little stick guy with a huge smile (top)",
-   "t": 32.552,
+   "t": 26.824,
    "ease": "inout",
    "fov": [
     40,
@@ -1175,11 +1194,12 @@
      -1.0
     ]
    },
-   "d": 1.875
+   "orbit": 22,
+   "d": 1.592
   },
   {
    "id": "S17 we named him Scribbles (drawing, close)",
-   "t": 34.427,
+   "t": 28.416,
    "ease": "inout",
    "fov": [
     36,
@@ -1209,12 +1229,13 @@
      -1.0
     ]
    },
-   "d": 1.374
+   "orbit": -14,
+   "d": 1.183
   },
   {
    "id": "S18 at midnight (clock)",
-   "t": 35.801,
-   "ease": "out",
+   "t": 29.599,
+   "ease": "snap",
    "fov": [
     34,
     30
@@ -1243,11 +1264,15 @@
      -12.85
     ]
    },
-   "d": 1.076
+   "roll": [
+    6,
+    0
+   ],
+   "d": 0.795
   },
   {
    "id": "S18b the paper wiggled",
-   "t": 36.877,
+   "t": 30.394,
    "ease": "inout",
    "fov": [
     40,
@@ -1278,12 +1303,16 @@
     ]
    },
    "shake": 0.03,
-   "d": 0.738
+   "roll": [
+    -6,
+    6
+   ],
+   "d": 0.632
   },
   {
    "id": "S19 Scribbles peels off the page (desk level)",
-   "t": 37.615,
-   "ease": "inout",
+   "t": 31.026,
+   "ease": "drift",
    "fov": [
     40,
     36
@@ -1312,12 +1341,13 @@
      -1.0
     ]
    },
-   "d": 2.748
+   "orbit": 10,
+   "d": 2.191
   },
   {
    "id": "S19b ... and waved at me",
-   "t": 40.363,
-   "ease": "inout",
+   "t": 33.217,
+   "ease": "snap",
    "fov": [
     36,
     32
@@ -1346,11 +1376,11 @@
      -1.0
     ]
    },
-   "d": 1.052
+   "d": 1.036
   },
   {
    "id": "S20 best night of my life",
-   "t": 41.415,
+   "t": 34.253,
    "ease": "inout",
    "fov": [
     48,
@@ -1378,44 +1408,53 @@
      "y": 4.1
     }
    },
-   "d": 1.393
+   "orbit": 24,
+   "hand": 0.04,
+   "d": 1.166
   },
   {
    "id": "S21 Scribbles came everywhere with me (track)",
-   "t": 42.808,
+   "t": 35.419,
    "ease": "linear",
    "fov": [
     46,
     44
    ],
    "from": {
-    "pos": [
-     -87.5,
-     5.0,
-     -5.2
-    ],
+    "pos": {
+     "actor": "ren",
+     "off": [
+      -3.6,
+      4.9,
+      5.4
+     ]
+    },
     "look": {
      "actor": "ren",
      "y": 4.4
     }
    },
    "to": {
-    "pos": [
-     -98.5,
-     5.0,
-     -5.2
-    ],
+    "pos": {
+     "actor": "ren",
+     "off": [
+      -2.2,
+      4.7,
+      4.4
+     ]
+    },
     "look": {
      "actor": "ren",
      "y": 4.4
     }
    },
-   "d": 1.845
+   "hand": 0.04,
+   "d": 1.34
   },
   {
    "id": "S22 School.",
-   "t": 44.653,
-   "ease": "inout",
+   "t": 36.759,
+   "ease": "whip",
    "fov": [
     54,
     50
@@ -1444,11 +1483,12 @@
      -26.5
     ]
    },
-   "d": 0.6
+   "orbit": 10,
+   "d": 0.389
   },
   {
    "id": "S23 the park",
-   "t": 45.253,
+   "t": 37.148,
    "ease": "inout",
    "fov": [
     48,
@@ -1476,11 +1516,12 @@
      "y": 4.4
     }
    },
-   "d": 0.733
+   "orbit": -14,
+   "d": 0.797
   },
   {
    "id": "S24 he even sat on my shoulder at dinner",
-   "t": 45.986,
+   "t": 37.945,
    "ease": "inout",
    "fov": [
     48,
@@ -1510,11 +1551,12 @@
      2.8
     ]
    },
-   "d": 2.127
+   "orbit": 14,
+   "d": 1.661
   },
   {
    "id": "S25 but then I noticed something weird (Ren at the door)",
-   "t": 48.113,
+   "t": 39.606,
    "ease": "inout",
    "fov": [
     46,
@@ -1542,11 +1584,16 @@
      "y": 4.2
     }
    },
-   "d": 1.939
+   "roll": [
+    0,
+    -5
+   ],
+   "hand": 0.04,
+   "d": 1.515
   },
   {
    "id": "S26 Leo had stopped drawing (wide)",
-   "t": 50.052,
+   "t": 41.121,
    "ease": "inout",
    "fov": [
     50,
@@ -1574,11 +1621,12 @@
      "y": 3.0
     }
    },
-   "d": 1.412
+   "hand": 0.04,
+   "d": 1.269
   },
   {
    "id": "S27 staring at a blank page",
-   "t": 51.464,
+   "t": 42.39,
    "ease": "inout",
    "fov": [
     42,
@@ -1606,11 +1654,16 @@
      "y": 3.6
     }
    },
-   "d": 2.832
+   "hand": 0.03,
+   "roll": [
+    -2,
+    -4
+   ],
+   "d": 2.355
   },
   {
    "id": "S28 \"Leo, what's wrong?\"",
-   "t": 54.296,
+   "t": 44.745,
    "ease": "inout",
    "fov": [
     44,
@@ -1638,11 +1691,12 @@
      "y": 4.4
     }
    },
-   "d": 1.21
+   "hand": 0.04,
+   "d": 1.141
   },
   {
    "id": "S29 \"Nothing,\" ... hid the page behind his back",
-   "t": 55.506,
+   "t": 45.886,
    "ease": "inout",
    "fov": [
     50,
@@ -1670,11 +1724,12 @@
      "y": 2.5
     }
    },
-   "d": 2.814
+   "orbit": 18,
+   "d": 2.586
   },
   {
    "id": "S30 11:58 (clock)",
-   "t": 58.32,
+   "t": 48.472,
    "ease": "out",
    "fov": [
     34,
@@ -1704,11 +1759,16 @@
      -12.85
     ]
    },
-   "d": 1.314
+   "roll": [
+    -8,
+    -8
+   ],
+   "hand": 0.03,
+   "d": 1.499
   },
   {
    "id": "S30b I heard a pencil scratching (Ren on the landing)",
-   "t": 59.634,
+   "t": 49.971,
    "ease": "inout",
    "fov": [
     48,
@@ -1736,11 +1796,16 @@
      "y": 4.3
     }
    },
-   "d": 2.109
+   "roll": [
+    -6,
+    -6
+   ],
+   "hand": 0.06,
+   "d": 1.72
   },
   {
    "id": "S31 the Paper Box was still open",
-   "t": 61.743,
+   "t": 51.691,
    "ease": "inout",
    "fov": [
     46,
@@ -1770,12 +1835,17 @@
      -10.8
     ]
    },
-   "d": 1.713
+   "orbit": 14,
+   "roll": [
+    -5,
+    -5
+   ],
+   "d": 1.334
   },
   {
    "id": "S32 I ran in",
-   "t": 63.456,
-   "ease": "inout",
+   "t": 53.025,
+   "ease": "whip",
    "fov": [
     54,
     50
@@ -1803,11 +1873,12 @@
     }
    },
    "shake": 0.03,
-   "d": 0.789
+   "hand": 0.06,
+   "d": 0.818
   },
   {
    "id": "S33 Leo asleep on his desk, a drawing under his arm",
-   "t": 64.245,
+   "t": 53.843,
    "ease": "inout",
    "fov": [
     48,
@@ -1835,12 +1906,14 @@
      "y": 2.4
     }
    },
-   "d": 3.36
+   "orbit": 18,
+   "hand": 0.03,
+   "d": 2.635
   },
   {
    "id": "S34 A giant. (the drawing, top)",
-   "t": 67.605,
-   "ease": "out",
+   "t": 56.478,
+   "ease": "snap",
    "fov": [
     42,
     38
@@ -1869,11 +1942,11 @@
      -1.0
     ]
    },
-   "d": 0.695
+   "d": 0.777
   },
   {
    "id": "S35 taller than our house",
-   "t": 68.3,
+   "t": 57.255,
    "ease": "inout",
    "fov": [
     36,
@@ -1903,12 +1976,12 @@
      -0.55
     ]
    },
-   "d": 1.336
+   "d": 1.035
   },
   {
    "id": "S36 too many teeth",
-   "t": 69.636,
-   "ease": "out",
+   "t": 58.29,
+   "ease": "snap",
    "fov": [
     32,
     26
@@ -1938,11 +2011,15 @@
     ]
    },
    "shake": 0.02,
-   "d": 1.015
+   "roll": [
+    -5,
+    5
+   ],
+   "d": 0.8
   },
   {
    "id": "S37 long, scratchy arms",
-   "t": 70.651,
+   "t": 59.09,
    "ease": "linear",
    "fov": [
     34,
@@ -1972,11 +2049,11 @@
      -0.55
     ]
    },
-   "d": 1.286
+   "d": 1.467
   },
   {
    "id": "S38 at the bottom, in crayon: FOR REN",
-   "t": 71.937,
+   "t": 60.557,
    "ease": "out",
    "fov": [
     34,
@@ -2006,12 +2083,13 @@
      -1.0
     ]
    },
-   "d": 2.865
+   "hand": 0.03,
+   "d": 2.753
   },
   {
    "id": "S39 the clock hit twelve",
-   "t": 74.802,
-   "ease": "out",
+   "t": 63.31,
+   "ease": "snap",
    "fov": [
     34,
     30
@@ -2041,11 +2119,15 @@
     ]
    },
    "shake": 0.03,
-   "d": 1.298
+   "roll": [
+    8,
+    0
+   ],
+   "d": 1.108
   },
   {
    "id": "S40 the paper ripped open",
-   "t": 76.1,
+   "t": 64.418,
    "ease": "inout",
    "fov": [
     42,
@@ -2076,11 +2158,12 @@
     ]
    },
    "shake": 0.05,
-   "d": 2.223
+   "orbit": 14,
+   "d": 1.827
   },
   {
    "id": "S40b ... climbed out, ducking under our ceiling (low)",
-   "t": 78.323,
+   "t": 66.245,
    "ease": "inout",
    "fov": [
     62,
@@ -2111,12 +2194,17 @@
     ]
    },
    "shake": 0.06,
-   "d": 2.275
+   "orbit": -18,
+   "roll": [
+    -8,
+    -3
+   ],
+   "d": 1.863
   },
   {
    "id": "S41 it looked straight at me (from Ren)",
-   "t": 80.598,
-   "ease": "out",
+   "t": 68.108,
+   "ease": "snap",
    "fov": [
     54,
     46
@@ -2145,11 +2233,15 @@
      -2.4
     ]
    },
-   "d": 1.506
+   "roll": [
+    -6,
+    -6
+   ],
+   "d": 1.106
   },
   {
    "id": "S42 I grabbed Scribbles and ran",
-   "t": 82.104,
+   "t": 69.214,
    "ease": "inout",
    "fov": [
     54,
@@ -2178,11 +2270,12 @@
      3.5
     ]
    },
-   "d": 1.618
+   "hand": 0.08,
+   "d": 1.478
   },
   {
    "id": "S43 down the stairs",
-   "t": 83.722,
+   "t": 70.692,
    "ease": "inout",
    "fov": [
     56,
@@ -2210,12 +2303,13 @@
      "y": 3.5
     }
    },
-   "d": 1.308
+   "hand": 0.08,
+   "d": 0.893
   },
   {
    "id": "S43b out the door",
-   "t": 85.03,
-   "ease": "inout",
+   "t": 71.585,
+   "ease": "whip",
    "fov": [
     54,
     50
@@ -2244,12 +2338,13 @@
      -16.0
     ]
    },
-   "d": 0.818
+   "hand": 0.08,
+   "d": 0.598
   },
   {
    "id": "S43c into the street",
-   "t": 85.848,
-   "ease": "inout",
+   "t": 72.183,
+   "ease": "whip",
    "fov": [
     58,
     52
@@ -2276,11 +2371,12 @@
      "y": 4.0
     }
    },
-   "d": 0.6
+   "hand": 0.08,
+   "d": 0.468
   },
   {
    "id": "S44 the giant crashed through the hedge (low, street)",
-   "t": 86.448,
+   "t": 72.651,
    "ease": "inout",
    "fov": [
     66,
@@ -2311,11 +2407,15 @@
     ]
    },
    "shake": 0.09,
-   "d": 2.75
+   "roll": [
+    -6,
+    -3
+   ],
+   "d": 2.115
   },
   {
    "id": "S45 \"Ren! An eraser!\" (Scribbles on my shoulder)",
-   "t": 89.198,
+   "t": 74.766,
    "ease": "inout",
    "fov": [
     44,
@@ -2345,11 +2445,12 @@
      -4.75
     ]
    },
-   "d": 2.367
+   "hand": 0.05,
+   "d": 2.154
   },
   {
    "id": "S46 \"the only thing that can stop a drawing!\"",
-   "t": 91.565,
+   "t": 76.92,
    "ease": "inout",
    "fov": [
     46,
@@ -2379,11 +2480,12 @@
      -4.75
     ]
    },
-   "d": 2.448
+   "hand": 0.05,
+   "d": 1.924
   },
   {
    "id": "S47 ran back inside, grabbed the eraser from Mom's desk",
-   "t": 94.013,
+   "t": 78.844,
    "ease": "inout",
    "fov": [
     52,
@@ -2413,11 +2515,12 @@
      2.0
     ]
    },
-   "d": 3.297
+   "hand": 0.06,
+   "d": 2.841
   },
   {
    "id": "S48 the giant reached for me (low, behind Ren)",
-   "t": 97.31,
+   "t": 81.685,
    "ease": "inout",
    "fov": [
     64,
@@ -2448,11 +2551,15 @@
     ]
    },
    "shake": 0.03,
-   "d": 1.505
+   "roll": [
+    -8,
+    -8
+   ],
+   "d": 1.11
   },
   {
    "id": "S49 I swung: its fingers faded into grey dust (side)",
-   "t": 98.815,
+   "t": 82.795,
    "ease": "inout",
    "fov": [
     56,
@@ -2483,12 +2590,13 @@
     ]
    },
    "shake": 0.04,
-   "d": 2.606
+   "orbit": 10,
+   "d": 2.605
   },
   {
    "id": "S50 it roared (low on the face)",
-   "t": 101.421,
-   "ease": "out",
+   "t": 85.4,
+   "ease": "snap",
    "fov": [
     54,
     48
@@ -2518,11 +2626,15 @@
     ]
    },
    "shake": 0.12,
-   "d": 0.77
+   "roll": [
+    0,
+    5
+   ],
+   "d": 0.815
   },
   {
    "id": "S51 I swung again (side)",
-   "t": 102.191,
+   "t": 86.215,
    "ease": "inout",
    "fov": [
     56,
@@ -2553,11 +2665,11 @@
     ]
    },
    "shake": 0.04,
-   "d": 0.978
+   "d": 0.892
   },
   {
    "id": "S52 its whole arm disappeared (wide)",
-   "t": 103.169,
+   "t": 87.107,
    "ease": "inout",
    "fov": [
     50,
@@ -2588,11 +2700,12 @@
     ]
    },
    "shake": 0.06,
-   "d": 1.487
+   "orbit": 12,
+   "d": 1.498
   },
   {
    "id": "S53 then the eraser brushed my hand (side)",
-   "t": 104.656,
+   "t": 88.605,
    "ease": "inout",
    "fov": [
     46,
@@ -2622,11 +2735,13 @@
      -2.645
     ]
    },
-   "d": 1.826
+   "orbit": 14,
+   "hand": 0.03,
+   "d": 1.608
   },
   {
    "id": "S54 and my fingers faded too",
-   "t": 106.482,
+   "t": 90.213,
    "ease": "inout",
    "fov": [
     46,
@@ -2656,11 +2771,13 @@
      -2.645
     ]
    },
-   "d": 1.505
+   "orbit": -10,
+   "hand": 0.03,
+   "d": 1.418
   },
   {
    "id": "S55 grey dust floated off my yellow skin",
-   "t": 107.987,
+   "t": 91.631,
    "ease": "inout",
    "fov": [
     46,
@@ -2690,11 +2807,13 @@
      -2.645
     ]
    },
-   "d": 2.071
+   "orbit": 14,
+   "hand": 0.03,
+   "d": 2.167
   },
   {
    "id": "S56 Leo came running out in his pajamas, crying",
-   "t": 110.058,
+   "t": 93.798,
    "ease": "inout",
    "fov": [
     54,
@@ -2722,11 +2841,12 @@
      "y": 3.4
     }
    },
-   "d": 2.474
+   "hand": 0.06,
+   "d": 2.715
   },
   {
    "id": "S57 \"Stop! Ren, stop! He's not bad!\"",
-   "t": 112.532,
+   "t": 96.513,
    "ease": "inout",
    "fov": [
     42,
@@ -2754,11 +2874,13 @@
      "y": 3.7
     }
    },
-   "d": 2.318
+   "hand": 0.04,
+   "orbit": 8,
+   "d": 1.887
   },
   {
    "id": "S58 \"Leo, it was coming for me!\"",
-   "t": 114.85,
+   "t": 98.4,
    "ease": "inout",
    "fov": [
     42,
@@ -2786,11 +2908,13 @@
      "y": 4.4
     }
    },
-   "d": 1.682
+   "hand": 0.04,
+   "orbit": -8,
+   "d": 1.407
   },
   {
    "id": "S59 \"No! I drew him to protect you!\"",
-   "t": 116.532,
+   "t": 99.807,
    "ease": "inout",
    "fov": [
     40,
@@ -2818,11 +2942,13 @@
      "y": 3.7
     }
    },
-   "d": 2.049
+   "hand": 0.04,
+   "orbit": 8,
+   "d": 1.938
   },
   {
    "id": "S60 \"The big kids at school keep pushing you.\" (on Ren)",
-   "t": 118.581,
+   "t": 101.745,
    "ease": "inout",
    "fov": [
     40,
@@ -2850,11 +2976,13 @@
      "y": 4.5
     }
    },
-   "d": 2.241
+   "hand": 0.04,
+   "orbit": -8,
+   "d": 1.772
   },
   {
    "id": "S61 \"I wanted you to have a bodyguard.\" (the giant, sad)",
-   "t": 120.822,
+   "t": 103.517,
    "ease": "inout",
    "fov": [
     46,
@@ -2884,11 +3012,12 @@
      -12.5
     ]
    },
-   "d": 1.92
+   "hand": 0.03,
+   "d": 1.589
   },
   {
    "id": "S62 the giant knelt down and held out its last hand",
-   "t": 122.742,
+   "t": 105.106,
    "ease": "inout",
    "fov": [
     56,
@@ -2919,12 +3048,13 @@
     ]
    },
    "shake": 0.04,
-   "d": 2.656
+   "orbit": -14,
+   "d": 2.263
   },
   {
    "id": "S63 in its palm was my backpack (creek mud)",
-   "t": 125.398,
-   "ease": "inout",
+   "t": 107.369,
+   "ease": "drift",
    "fov": [
     44,
     40
@@ -2953,11 +3083,12 @@
      -4.1
     ]
    },
-   "d": 4.302
+   "orbit": 20,
+   "d": 3.475
   },
   {
    "id": "S64 I looked at my fading fingers again",
-   "t": 129.7,
+   "t": 110.844,
    "ease": "inout",
    "fov": [
     46,
@@ -2987,11 +3118,13 @@
      -3.051
     ]
    },
-   "d": 2.279
+   "orbit": 12,
+   "hand": 0.03,
+   "d": 1.768
   },
   {
    "id": "S65 \"Leo... why does the eraser work on me?\"",
-   "t": 131.979,
+   "t": 112.612,
    "ease": "inout",
    "fov": [
     40,
@@ -3019,11 +3152,12 @@
      "y": 4.5
     }
    },
-   "d": 2.332
+   "hand": 0.04,
+   "d": 2.302
   },
   {
    "id": "S66 he wiped his eyes",
-   "t": 134.311,
+   "t": 114.914,
    "ease": "inout",
    "fov": [
     44,
@@ -3051,11 +3185,12 @@
      "y": 3.2
     }
    },
-   "d": 1.185
+   "hand": 0.04,
+   "d": 0.904
   },
   {
    "id": "S67 \"Because I drew you too.\" (Leo)",
-   "t": 135.496,
+   "t": 115.818,
    "ease": "inout",
    "fov": [
     38,
@@ -3083,12 +3218,13 @@
      "y": 3.7
     }
    },
-   "d": 1.093
+   "hand": 0.03,
+   "d": 0.989
   },
   {
    "id": "S67b (snap zoom on Ren)",
-   "t": 136.589,
-   "ease": "out",
+   "t": 116.807,
+   "ease": "snap",
    "fov": [
     42,
     34
@@ -3116,12 +3252,12 @@
     }
    },
    "shake": 0.05,
-   "d": 0.337
+   "d": 0.389
   },
   {
    "id": "S68 two years ago, Leo was lonely (alone at his desk)",
-   "t": 136.926,
-   "ease": "inout",
+   "t": 117.196,
+   "ease": "drift",
    "fov": [
     54,
     46
@@ -3148,11 +3284,12 @@
      "y": 3.2
     }
    },
-   "d": 2.655
+   "orbit": 14,
+   "d": 2.334
   },
   {
    "id": "S68b so he drew himself a big brother (the drawing)",
-   "t": 139.581,
+   "t": 119.53,
    "ease": "inout",
    "fov": [
     42,
@@ -3182,11 +3319,12 @@
      -1.0
     ]
    },
-   "d": 0.938
+   "orbit": 18,
+   "d": 0.832
   },
   {
    "id": "S69 he only had three crayons left",
-   "t": 140.519,
+   "t": 120.362,
    "ease": "inout",
    "fov": [
     46,
@@ -3216,11 +3354,12 @@
      -3.2
     ]
    },
-   "d": 1.789
+   "orbit": -18,
+   "d": 1.499
   },
   {
    "id": "S70 Yellow, blue and green (tilt down Ren)",
-   "t": 142.308,
+   "t": 121.861,
    "ease": "inout",
    "fov": [
     44,
@@ -3228,9 +3367,9 @@
    ],
    "from": {
     "pos": [
-     409.15,
-     18.6,
-     -3.2
+     407.938,
+     18.8,
+     -2.5
     ],
     "look": {
      "actor": "ren",
@@ -3239,20 +3378,20 @@
    },
    "to": {
     "pos": [
-     409.67,
-     16.0,
-     -3.5
+     408.284,
+     15.8,
+     -2.7
     ],
     "look": {
      "actor": "ren",
-     "y": 1.2
+     "y": 1.4
     }
    },
-   "d": 1.455
+   "d": 1.5
   },
   {
    "id": "S71 that's why I can't draw",
-   "t": 143.763,
+   "t": 123.361,
    "ease": "inout",
    "fov": [
     42,
@@ -3280,11 +3419,12 @@
      "y": 4.4
     }
    },
-   "d": 1.468
+   "hand": 0.04,
+   "d": 1.214
   },
   {
    "id": "S72 drawings can't make drawings (the grey hand)",
-   "t": 145.231,
+   "t": 124.575,
    "ease": "inout",
    "fov": [
     46,
@@ -3314,11 +3454,12 @@
      -3.051
     ]
    },
-   "d": 1.6
+   "orbit": 14,
+   "d": 1.445
   },
   {
    "id": "S73 I should have been scared (Ren, the giant behind)",
-   "t": 146.831,
+   "t": 126.02,
    "ease": "inout",
    "fov": [
     58,
@@ -3348,11 +3489,12 @@
      -7.4
     ]
    },
-   "d": 1.543
+   "hand": 0.03,
+   "d": 1.121
   },
   {
    "id": "S74 Leo picked up his crayons (two-shot)",
-   "t": 148.374,
+   "t": 127.141,
    "ease": "inout",
    "fov": [
     46,
@@ -3360,33 +3502,34 @@
    ],
    "from": {
     "pos": [
-     -9.6,
+     -10.2,
      4.6,
      12.6
     ],
     "look": [
-     -9.6,
+     -10.2,
      3.2,
      -1.4
     ]
    },
    "to": {
     "pos": [
-     -9.6,
+     -10.2,
      4.4,
      11.1
     ],
     "look": [
-     -9.6,
+     -10.2,
      3.2,
      -1.4
     ]
    },
-   "d": 2.357
+   "orbit": 14,
+   "d": 1.809
   },
   {
    "id": "S74b ... coloured my fingers back in (close)",
-   "t": 150.731,
+   "t": 128.95,
    "ease": "inout",
    "fov": [
     46,
@@ -3416,11 +3559,12 @@
      -3.051
     ]
    },
-   "d": 1.619
+   "orbit": -10,
+   "d": 1.366
   },
   {
    "id": "S75 \"There,\" he said.",
-   "t": 152.35,
+   "t": 130.316,
    "ease": "inout",
    "fov": [
     40,
@@ -3448,12 +3592,13 @@
      "y": 3.7
     }
    },
-   "d": 0.977
+   "hand": 0.04,
+   "d": 1.131
   },
   {
    "id": "S76 \"Good as new.\" (wide: Ren, Leo, the giant)",
-   "t": 153.327,
-   "ease": "inout",
+   "t": 131.447,
+   "ease": "drift",
    "fov": [
     58,
     58
@@ -3482,12 +3627,13 @@
      -7.4
     ]
    },
-   "d": 0.902
+   "orbit": 6,
+   "d": 0.926
   },
   {
    "id": "S77 now our Paper Box stays open",
-   "t": 154.229,
-   "ease": "inout",
+   "t": 132.373,
+   "ease": "drift",
    "fov": [
     46,
     42
@@ -3516,11 +3662,12 @@
      -10.6
     ]
    },
-   "d": 1.713
+   "orbit": 22,
+   "d": 1.544
   },
   {
    "id": "S78 the giant walks us to school every morning (low, ahead of us)",
-   "t": 155.942,
+   "t": 133.917,
    "ease": "linear",
    "fov": [
     46,
@@ -3550,11 +3697,11 @@
      -4.5
     ]
    },
-   "d": 2.354
+   "d": 2.008
   },
   {
    "id": "S79 and nobody pushes me anymore (pull back: the giant waves)",
-   "t": 158.296,
+   "t": 135.925,
    "ease": "inout",
    "fov": [
     44,
@@ -3583,18 +3730,18 @@
      -20.5
     ]
    },
-   "d": 2.456
+   "d": 2.154
   }
  ],
  "actions": [
   {
-   "t": 0,
+   "t": 0.0,
    "a": "light",
    "preset": "nightin",
    "d": 0.01
   },
   {
-   "t": 0,
+   "t": 0.0,
    "a": "limb",
    "prop": "clock",
    "limb": "min",
@@ -3607,7 +3754,7 @@
    "ease": "inout"
   },
   {
-   "t": 0,
+   "t": 0.0,
    "a": "limb",
    "prop": "clock",
    "limb": "hour",
@@ -3620,18 +3767,18 @@
    "ease": "inout"
   },
   {
-   "t": 0,
+   "t": 0.0,
    "a": "model",
    "prop": "paper",
    "model": "paper_puppy"
   },
   {
-   "t": 0,
+   "t": 0.0,
    "a": "show",
    "prop": "paper"
   },
   {
-   "t": 2.382,
+   "t": 1.934,
    "a": "limb",
    "prop": "clock",
    "limb": "min",
@@ -3640,11 +3787,11 @@
     0,
     0
    ],
-   "d": 0.12,
+   "d": 0.103,
    "ease": "out"
   },
   {
-   "t": 2.382,
+   "t": 1.934,
    "a": "limb",
    "prop": "clock",
    "limb": "hour",
@@ -3653,11 +3800,11 @@
     0,
     0
    ],
-   "d": 0.12,
+   "d": 0.103,
    "ease": "inout"
   },
   {
-   "t": 2.712,
+   "t": 2.216,
    "a": "place",
    "prop": "puppy",
    "pos": [
@@ -3669,18 +3816,18 @@
    "scale": 0.42
   },
   {
-   "t": 2.732,
+   "t": 2.233,
    "a": "model",
    "prop": "paper",
    "model": "paper_puppy_gone"
   },
   {
-   "t": 2.732,
+   "t": 2.233,
    "a": "show",
    "prop": "puppy"
   },
   {
-   "t": 2.732,
+   "t": 2.233,
    "a": "fx",
    "kind": "sparkle",
    "at": [
@@ -3688,12 +3835,12 @@
     16.6,
     -1.0
    ],
-   "d": 0.8,
+   "d": 0.684,
    "n": 16,
    "radius": 0.9
   },
   {
-   "t": 2.832,
+   "t": 2.319,
    "a": "move",
    "prop": "puppy",
    "to": [
@@ -3703,13 +3850,13 @@
    ],
    "yaw": -90,
    "scale": 0.55,
-   "d": 1.1,
+   "d": 0.94,
    "ease": "linear",
    "stomp": 30,
    "freq": 10
   },
   {
-   "t": 3.982,
+   "t": 3.302,
    "a": "move",
    "prop": "puppy",
    "to": [
@@ -3719,11 +3866,11 @@
    ],
    "yaw": -45,
    "scale": 0.6,
-   "d": 0.45,
+   "d": 0.418,
    "ease": "in"
   },
   {
-   "t": 4.482,
+   "t": 3.77,
    "a": "move",
    "prop": "puppy",
    "to": [
@@ -3733,29 +3880,29 @@
    ],
    "yaw": 0,
    "scale": 0.6,
-   "d": 1.2,
+   "d": 1.072,
    "ease": "linear",
    "stomp": 30,
    "freq": 10
   },
   {
-   "t": 4.849,
+   "t": 4.138,
    "a": "light",
    "preset": "moon",
    "d": 0.01
   },
   {
-   "t": 4.849,
+   "t": 4.138,
    "a": "hide",
    "prop": "puppy"
   },
   {
-   "t": 4.849,
+   "t": 4.138,
    "a": "hide",
    "prop": "paper"
   },
   {
-   "t": 7.033,
+   "t": 5.997,
    "a": "place",
    "actor": "kid1",
    "pos": [
@@ -3766,7 +3913,7 @@
    "h": 0.0
   },
   {
-   "t": 7.033,
+   "t": 5.997,
    "a": "attach",
    "prop": "sheets",
    "actor": "kid1",
@@ -3783,7 +3930,7 @@
    ]
   },
   {
-   "t": 7.033,
+   "t": 5.997,
    "a": "limb",
    "prop": "nbox",
    "limb": "lid",
@@ -3796,31 +3943,31 @@
    "ease": "inout"
   },
   {
-   "t": 7.053,
+   "t": 6.014,
    "a": "show",
    "prop": "sheets"
   },
   {
-   "t": 7.053,
+   "t": 6.014,
    "a": "model",
    "prop": "sheets",
    "model": "paper_scribbles"
   },
   {
-   "t": 7.053,
+   "t": 6.014,
    "a": "anim",
    "actor": "kid1",
    "name": "hold",
-   "d": 1.0
+   "d": 0.872
   },
   {
-   "t": 7.053,
+   "t": 6.014,
    "a": "face",
    "actor": "kid1",
    "face": "neutral"
   },
   {
-   "t": 7.603,
+   "t": 6.452,
    "a": "detach",
    "prop": "sheets",
    "pos": [
@@ -3831,7 +3978,7 @@
    "yaw": 0
   },
   {
-   "t": 7.623,
+   "t": 6.468,
    "a": "move",
    "prop": "sheets",
    "to": [
@@ -3839,16 +3986,16 @@
     1.1,
     -25.6
    ],
-   "d": 0.3,
+   "d": 0.289,
    "ease": "in"
   },
   {
-   "t": 7.953,
+   "t": 6.787,
    "a": "hide",
    "prop": "sheets"
   },
   {
-   "t": 8.003,
+   "t": 6.837,
    "a": "limb",
    "prop": "nbox",
    "limb": "lid",
@@ -3857,11 +4004,23 @@
     0,
     0
    ],
-   "d": 0.3,
+   "d": 0.297,
    "ease": "in"
   },
   {
-   "t": 10.296,
+   "t": 7.134,
+   "a": "camkick",
+   "amp": 0.05,
+   "d": 0.247
+  },
+  {
+   "t": 8.062,
+   "a": "camkick",
+   "amp": 0.07,
+   "d": 0.303
+  },
+  {
+   "t": 9.157,
    "a": "place",
    "actor": "kid1",
    "pos": [
@@ -3872,7 +4031,7 @@
    "h": 0.0
   },
   {
-   "t": 10.296,
+   "t": 9.157,
    "a": "place",
    "actor": "kid2",
    "pos": [
@@ -3883,7 +4042,7 @@
    "h": 0.0
   },
   {
-   "t": 10.296,
+   "t": 9.157,
    "a": "place",
    "actor": "kid3",
    "pos": [
@@ -3894,7 +4053,7 @@
    "h": 0.0
   },
   {
-   "t": 10.296,
+   "t": 9.157,
    "a": "place",
    "prop": "puppy",
    "pos": [
@@ -3906,7 +4065,7 @@
    "scale": 1.0
   },
   {
-   "t": 10.296,
+   "t": 9.157,
    "a": "place",
    "prop": "bird",
    "pos": [
@@ -3918,7 +4077,7 @@
    "scale": 1.0
   },
   {
-   "t": 10.296,
+   "t": 9.157,
    "a": "place",
    "prop": "sandwich",
    "pos": [
@@ -3930,46 +4089,46 @@
    "scale": 1.0
   },
   {
-   "t": 10.316,
+   "t": 9.181,
    "a": "light",
    "preset": "day",
    "d": 0.01
   },
   {
-   "t": 10.316,
+   "t": 9.181,
    "a": "face",
    "actor": "kid1",
    "face": "happy"
   },
   {
-   "t": 10.316,
+   "t": 9.181,
    "a": "face",
    "actor": "kid2",
    "face": "smile"
   },
   {
-   "t": 10.316,
+   "t": 9.181,
    "a": "face",
    "actor": "kid3",
    "face": "smug"
   },
   {
-   "t": 10.316,
+   "t": 9.181,
    "a": "show",
    "prop": "puppy"
   },
   {
-   "t": 10.316,
+   "t": 9.181,
    "a": "show",
    "prop": "bird"
   },
   {
-   "t": 10.316,
+   "t": 9.181,
    "a": "show",
    "prop": "sandwich"
   },
   {
-   "t": 12.047,
+   "t": 10.63,
    "a": "move",
    "prop": "puppy",
    "to": [
@@ -3977,39 +4136,39 @@
     0.2,
     -7.2
    ],
-   "d": 1.0,
+   "d": 0.853,
    "ease": "linear",
    "stomp": 25,
    "freq": 10
   },
   {
-   "t": 12.047,
+   "t": 10.63,
    "a": "face",
    "actor": "kid1",
    "face": "laugh"
   },
   {
-   "t": 12.047,
+   "t": 10.63,
    "a": "anim",
    "actor": "kid1",
    "name": "laugh",
-   "d": 1.0
+   "d": 0.853
   },
   {
-   "t": 12.742,
+   "t": 11.198,
    "a": "face",
    "actor": "kid2",
    "face": "happy"
   },
   {
-   "t": 12.742,
+   "t": 11.198,
    "a": "anim",
    "actor": "kid2",
    "name": "lookup",
-   "d": 1.2
+   "d": 0.935
   },
   {
-   "t": 13.399,
+   "t": 11.811,
    "a": "limb",
    "prop": "sandwich",
    "limb": "armL",
@@ -4018,18 +4177,18 @@
     0,
     -40
    ],
-   "d": 0.2,
+   "d": 0.119,
    "ease": "inout"
   },
   {
-   "t": 13.399,
+   "t": 11.811,
    "a": "anim",
    "actor": "kid3",
    "name": "point",
-   "d": 1.2
+   "d": 0.859
   },
   {
-   "t": 13.649,
+   "t": 11.959,
    "a": "limb",
    "prop": "sandwich",
    "limb": "armL",
@@ -4038,11 +4197,11 @@
     0,
     20
    ],
-   "d": 0.2,
+   "d": 0.119,
    "ease": "inout"
   },
   {
-   "t": 13.899,
+   "t": 12.107,
    "a": "limb",
    "prop": "sandwich",
    "limb": "armL",
@@ -4051,17 +4210,17 @@
     0,
     -40
    ],
-   "d": 0.2,
+   "d": 0.133,
    "ease": "inout"
   },
   {
-   "t": 14.575,
+   "t": 12.649,
    "a": "face",
    "actor": "kid3",
    "face": "laugh"
   },
   {
-   "t": 15.155,
+   "t": 13.148,
    "a": "place",
    "actor": "kid1",
    "pos": [
@@ -4072,7 +4231,7 @@
    "h": 0.0
   },
   {
-   "t": 15.155,
+   "t": 13.148,
    "a": "place",
    "actor": "kid2",
    "pos": [
@@ -4083,7 +4242,7 @@
    "h": 0.0
   },
   {
-   "t": 15.155,
+   "t": 13.148,
    "a": "place",
    "actor": "kid3",
    "pos": [
@@ -4094,7 +4253,7 @@
    "h": 0.0
   },
   {
-   "t": 15.155,
+   "t": 13.148,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -4105,7 +4264,7 @@
    "h": 0.25
   },
   {
-   "t": 15.155,
+   "t": 13.148,
    "a": "place",
    "prop": "note",
    "pos": [
@@ -4117,40 +4276,40 @@
    "scale": 0.7
   },
   {
-   "t": 15.175,
+   "t": 13.165,
    "a": "hide",
    "prop": "puppy"
   },
   {
-   "t": 15.175,
+   "t": 13.165,
    "a": "hide",
    "prop": "bird"
   },
   {
-   "t": 15.175,
+   "t": 13.165,
    "a": "hide",
    "prop": "sandwich"
   },
   {
-   "t": 15.175,
+   "t": 13.165,
    "a": "anim",
    "actor": "ren",
    "name": "sit",
-   "d": 7.086
+   "d": 5.464
   },
   {
-   "t": 15.175,
+   "t": 13.165,
    "a": "face",
    "actor": "ren",
    "face": "sad"
   },
   {
-   "t": 15.175,
+   "t": 13.165,
    "a": "show",
    "prop": "note"
   },
   {
-   "t": 16.604,
+   "t": 14.454,
    "a": "attach",
    "prop": "pencil",
    "actor": "ren",
@@ -4167,20 +4326,20 @@
    ]
   },
   {
-   "t": 16.624,
+   "t": 14.472,
    "a": "anim",
    "actor": "ren",
    "name": "hold",
-   "d": 3.605,
+   "d": 2.54,
    "arms": true
   },
   {
-   "t": 16.624,
+   "t": 14.472,
    "a": "show",
    "prop": "pencil"
   },
   {
-   "t": 18.517,
+   "t": 15.679,
    "a": "detach",
    "prop": "pencil",
    "pos": [
@@ -4191,13 +4350,13 @@
    "yaw": 40
   },
   {
-   "t": 18.517,
+   "t": 15.679,
    "a": "face",
    "actor": "ren",
    "face": "shock"
   },
   {
-   "t": 18.537,
+   "t": 15.692,
    "a": "move",
    "prop": "pencil",
    "to": [
@@ -4207,17 +4366,17 @@
    ],
    "yaw": 80,
    "roll": 10,
-   "d": 0.3,
+   "d": 0.205,
    "ease": "in"
   },
   {
-   "t": 20.229,
+   "t": 17.012,
    "a": "face",
    "actor": "ren",
    "face": "smile"
   },
   {
-   "t": 21.941,
+   "t": 18.391,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -4228,7 +4387,7 @@
    "h": 0.0
   },
   {
-   "t": 21.941,
+   "t": 18.391,
    "a": "place",
    "actor": "leo",
    "pos": [
@@ -4239,7 +4398,7 @@
    "h": 13.4
   },
   {
-   "t": 21.941,
+   "t": 18.391,
    "a": "attach",
    "prop": "crayon",
    "actor": "leo",
@@ -4256,46 +4415,46 @@
    ]
   },
   {
-   "t": 21.961,
+   "t": 18.409,
    "a": "hide",
    "prop": "pencil"
   },
   {
-   "t": 21.961,
+   "t": 18.409,
    "a": "hide",
    "prop": "note"
   },
   {
-   "t": 21.961,
+   "t": 18.409,
    "a": "anim",
    "actor": "leo",
    "name": "draw",
-   "d": 4.368
+   "d": 3.412
   },
   {
-   "t": 21.961,
+   "t": 18.409,
    "a": "face",
    "actor": "leo",
    "face": "happy"
   },
   {
-   "t": 21.961,
+   "t": 18.409,
    "a": "model",
    "prop": "paper",
    "model": "paper_ren"
   },
   {
-   "t": 21.961,
+   "t": 18.409,
    "a": "show",
    "prop": "paper"
   },
   {
-   "t": 21.961,
+   "t": 18.409,
    "a": "show",
    "prop": "crayon"
   },
   {
-   "t": 26.109,
+   "t": 21.69,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -4306,54 +4465,54 @@
    "h": 13.2
   },
   {
-   "t": 26.129,
+   "t": 21.708,
    "a": "light",
    "preset": "nightin",
    "d": 0.01
   },
   {
-   "t": 26.129,
+   "t": 21.708,
    "a": "model",
    "prop": "paper",
    "model": "paper_blank"
   },
   {
-   "t": 26.129,
+   "t": 21.708,
    "a": "face",
    "actor": "ren",
    "face": "smile"
   },
   {
-   "t": 26.129,
+   "t": 21.708,
    "a": "face",
    "actor": "leo",
    "face": "smile"
   },
   {
-   "t": 26.129,
+   "t": 21.708,
    "a": "anim",
    "actor": "leo",
    "name": "sit",
-   "d": 5.19
+   "d": 4.169
   },
   {
-   "t": 26.229,
+   "t": 21.764,
    "a": "walk",
    "actor": "ren",
    "to": [
     414.0,
     -3.4
    ],
-   "speed": 7
+   "speed": 12.437
   },
   {
-   "t": 28.221,
+   "t": 23.112,
    "a": "talk",
    "actor": "ren",
-   "d": 3.098
+   "d": 2.765
   },
   {
-   "t": 28.451,
+   "t": 23.309,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -4364,32 +4523,32 @@
    "h": 13.2
   },
   {
-   "t": 30.361,
+   "t": 24.84,
    "a": "face",
    "actor": "leo",
    "face": "happy"
   },
   {
-   "t": 31.319,
+   "t": 25.877,
    "a": "face",
    "actor": "leo",
    "face": "laugh"
   },
   {
-   "t": 31.319,
+   "t": 25.877,
    "a": "anim",
    "actor": "leo",
    "name": "draw",
-   "d": 3.108
+   "d": 2.539
   },
   {
-   "t": 32.752,
+   "t": 26.997,
    "a": "model",
    "prop": "paper",
    "model": "paper_scribbles"
   },
   {
-   "t": 32.752,
+   "t": 26.997,
    "a": "fx",
    "kind": "sparkle",
    "at": [
@@ -4397,12 +4556,12 @@
     16.4,
     -1.0
    ],
-   "d": 0.6,
+   "d": 0.515,
    "n": 8,
    "radius": 0.5
   },
   {
-   "t": 35.781,
+   "t": 29.582,
    "a": "limb",
    "prop": "clock",
    "limb": "min",
@@ -4415,7 +4574,7 @@
    "ease": "inout"
   },
   {
-   "t": 35.781,
+   "t": 29.582,
    "a": "limb",
    "prop": "clock",
    "limb": "hour",
@@ -4428,25 +4587,25 @@
    "ease": "inout"
   },
   {
-   "t": 35.801,
+   "t": 29.599,
    "a": "hide",
    "prop": "crayon"
   },
   {
-   "t": 35.801,
+   "t": 29.599,
    "a": "anim",
    "actor": "leo",
    "name": "sleepdesk",
-   "d": 7.007
+   "d": 5.82
   },
   {
-   "t": 35.801,
+   "t": 29.599,
    "a": "face",
    "actor": "leo",
    "face": "sleep"
   },
   {
-   "t": 35.951,
+   "t": 29.7,
    "a": "limb",
    "prop": "clock",
    "limb": "min",
@@ -4455,11 +4614,11 @@
     0,
     0
    ],
-   "d": 0.12,
+   "d": 0.08,
    "ease": "out"
   },
   {
-   "t": 35.951,
+   "t": 29.7,
    "a": "limb",
    "prop": "clock",
    "limb": "hour",
@@ -4468,18 +4627,18 @@
     0,
     0
    ],
-   "d": 0.12,
+   "d": 0.08,
    "ease": "inout"
   },
   {
-   "t": 36.977,
+   "t": 30.48,
    "a": "wobble",
    "prop": "paper",
-   "d": 0.7,
+   "d": 0.6,
    "amp": 9
   },
   {
-   "t": 37.595,
+   "t": 31.009,
    "a": "place",
    "prop": "scrib",
    "pos": [
@@ -4491,7 +4650,7 @@
    "scale": 0.1
   },
   {
-   "t": 37.605,
+   "t": 31.017,
    "a": "move",
    "prop": "scrib",
    "to": [
@@ -4503,18 +4662,18 @@
    "d": 0.01
   },
   {
-   "t": 37.615,
+   "t": 31.026,
    "a": "model",
    "prop": "paper",
    "model": "paper_outline"
   },
   {
-   "t": 37.615,
+   "t": 31.026,
    "a": "show",
    "prop": "scrib"
   },
   {
-   "t": 37.665,
+   "t": 31.07,
    "a": "move",
    "prop": "scrib",
    "to": [
@@ -4523,11 +4682,11 @@
     -1.0
    ],
    "pitch": 0,
-   "d": 0.7,
+   "d": 0.61,
    "ease": "out"
   },
   {
-   "t": 37.665,
+   "t": 31.07,
    "a": "fx",
    "kind": "sparkle",
    "at": [
@@ -4535,12 +4694,12 @@
     16.56,
     -1.0
    ],
-   "d": 0.8,
+   "d": 0.697,
    "n": 10,
    "radius": 0.6
   },
   {
-   "t": 39.752,
+   "t": 32.783,
    "a": "limb",
    "prop": "scrib",
    "limb": "armL",
@@ -4549,11 +4708,11 @@
     0,
     -50
    ],
-   "d": 0.3,
+   "d": 0.205,
    "ease": "inout"
   },
   {
-   "t": 39.752,
+   "t": 32.783,
    "a": "limb",
    "prop": "scrib",
    "limb": "armR",
@@ -4562,11 +4721,11 @@
     0,
     50
    ],
-   "d": 0.3,
+   "d": 0.205,
    "ease": "inout"
   },
   {
-   "t": 40.252,
+   "t": 33.124,
    "a": "limb",
    "prop": "scrib",
    "limb": "armL",
@@ -4575,11 +4734,11 @@
     0,
     0
    ],
-   "d": 0.25,
+   "d": 0.23,
    "ease": "inout"
   },
   {
-   "t": 40.252,
+   "t": 33.124,
    "a": "limb",
    "prop": "scrib",
    "limb": "armR",
@@ -4588,17 +4747,17 @@
     0,
     0
    ],
-   "d": 0.25,
+   "d": 0.23,
    "ease": "inout"
   },
   {
-   "t": 40.513,
+   "t": 33.365,
    "a": "model",
    "prop": "scrib",
    "model": "scribbles_happy"
   },
   {
-   "t": 40.513,
+   "t": 33.365,
    "a": "limb",
    "prop": "scrib",
    "limb": "armR",
@@ -4607,11 +4766,11 @@
     0,
     95
    ],
-   "d": 0.2,
+   "d": 0.197,
    "ease": "inout"
   },
   {
-   "t": 40.733,
+   "t": 33.581,
    "a": "limb",
    "prop": "scrib",
    "limb": "armR",
@@ -4620,11 +4779,11 @@
     0,
     60
    ],
-   "d": 0.2,
+   "d": 0.197,
    "ease": "inout"
   },
   {
-   "t": 40.953,
+   "t": 33.798,
    "a": "limb",
    "prop": "scrib",
    "limb": "armR",
@@ -4633,11 +4792,11 @@
     0,
     95
    ],
-   "d": 0.2,
+   "d": 0.197,
    "ease": "inout"
   },
   {
-   "t": 41.173,
+   "t": 34.015,
    "a": "limb",
    "prop": "scrib",
    "limb": "armR",
@@ -4646,11 +4805,11 @@
     0,
     60
    ],
-   "d": 0.2,
+   "d": 0.197,
    "ease": "inout"
   },
   {
-   "t": 41.395,
+   "t": 34.233,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -4661,20 +4820,20 @@
    "h": 13.2
   },
   {
-   "t": 41.415,
+   "t": 34.253,
    "a": "face",
    "actor": "ren",
    "face": "laugh"
   },
   {
-   "t": 41.415,
+   "t": 34.253,
    "a": "anim",
    "actor": "ren",
    "name": "laugh",
-   "d": 1.393
+   "d": 1.166
   },
   {
-   "t": 42.778,
+   "t": 35.392,
    "a": "place",
    "prop": "scrib",
    "pos": [
@@ -4685,7 +4844,7 @@
    "scale": 0.13
   },
   {
-   "t": 42.788,
+   "t": 35.401,
    "a": "place",
    "actor": "leo",
    "pos": [
@@ -4696,7 +4855,7 @@
    "h": 0.0
   },
   {
-   "t": 42.788,
+   "t": 35.401,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -4707,24 +4866,24 @@
    "h": 0.0
   },
   {
-   "t": 42.808,
+   "t": 35.419,
    "a": "light",
    "preset": "day",
    "d": 0.01
   },
   {
-   "t": 42.808,
+   "t": 35.419,
    "a": "hide",
    "prop": "paper"
   },
   {
-   "t": 42.808,
+   "t": 35.419,
    "a": "model",
    "prop": "scrib",
    "model": "scribbles_smile"
   },
   {
-   "t": 42.808,
+   "t": 35.419,
    "a": "attach",
    "prop": "scrib",
    "actor": "ren",
@@ -4741,23 +4900,23 @@
    ]
   },
   {
-   "t": 42.808,
+   "t": 35.419,
    "a": "face",
    "actor": "ren",
    "face": "happy"
   },
   {
-   "t": 42.858,
+   "t": 35.458,
    "a": "walk",
    "actor": "ren",
    "to": [
     -100,
     -10.5
    ],
-   "speed": 5.5
+   "speed": 7.071
   },
   {
-   "t": 44.633,
+   "t": 36.748,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -4768,7 +4927,7 @@
    "h": 0.0
   },
   {
-   "t": 44.633,
+   "t": 36.748,
    "a": "place",
    "actor": "kid1",
    "pos": [
@@ -4779,7 +4938,7 @@
    "h": 0.0
   },
   {
-   "t": 44.633,
+   "t": 36.748,
    "a": "place",
    "actor": "kid2",
    "pos": [
@@ -4790,7 +4949,7 @@
    "h": 0.0
   },
   {
-   "t": 45.233,
+   "t": 37.135,
    "a": "place",
    "actor": "kid1",
    "pos": [
@@ -4801,7 +4960,7 @@
    "h": 0.0
   },
   {
-   "t": 45.233,
+   "t": 37.135,
    "a": "place",
    "actor": "kid2",
    "pos": [
@@ -4812,7 +4971,7 @@
    "h": 0.6
   },
   {
-   "t": 45.233,
+   "t": 37.135,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -4823,26 +4982,26 @@
    "h": 0.0
   },
   {
-   "t": 45.253,
+   "t": 37.148,
    "a": "anim",
    "actor": "kid2",
    "name": "sit",
-   "d": 2.0
+   "d": 1.738
   },
   {
-   "t": 45.253,
+   "t": 37.148,
    "a": "face",
    "actor": "ren",
    "face": "laugh"
   },
   {
-   "t": 45.253,
+   "t": 37.148,
    "a": "face",
    "actor": "kid2",
    "face": "happy"
   },
   {
-   "t": 45.966,
+   "t": 37.923,
    "a": "place",
    "actor": "kid2",
    "pos": [
@@ -4853,7 +5012,7 @@
    "h": 0.0
   },
   {
-   "t": 45.966,
+   "t": 37.923,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -4864,32 +5023,32 @@
    "h": 0.25
   },
   {
-   "t": 45.986,
+   "t": 37.945,
    "a": "light",
    "preset": "nightin",
    "d": 0.01
   },
   {
-   "t": 45.986,
+   "t": 37.945,
    "a": "anim",
    "actor": "ren",
    "name": "sit",
-   "d": 2.327
+   "d": 1.804
   },
   {
-   "t": 45.986,
+   "t": 37.945,
    "a": "face",
    "actor": "ren",
    "face": "happy"
   },
   {
-   "t": 45.986,
+   "t": 37.945,
    "a": "model",
    "prop": "scrib",
    "model": "scribbles_laugh"
   },
   {
-   "t": 48.093,
+   "t": 39.589,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -4900,7 +5059,7 @@
    "h": 13.2
   },
   {
-   "t": 48.093,
+   "t": 39.589,
    "a": "place",
    "actor": "leo",
    "pos": [
@@ -4911,49 +5070,49 @@
    "h": 13.4
   },
   {
-   "t": 48.113,
+   "t": 39.606,
    "a": "model",
    "prop": "scrib",
    "model": "scribbles_smile"
   },
   {
-   "t": 48.113,
+   "t": 39.606,
    "a": "face",
    "actor": "ren",
    "face": "neutral"
   },
   {
-   "t": 48.113,
+   "t": 39.606,
    "a": "anim",
    "actor": "leo",
    "name": "sit",
-   "d": 10.207
+   "d": 8.866
   },
   {
-   "t": 48.113,
+   "t": 39.606,
    "a": "face",
    "actor": "leo",
    "face": "sad"
   },
   {
-   "t": 48.113,
+   "t": 39.606,
    "a": "model",
    "prop": "paper",
    "model": "paper_blank"
   },
   {
-   "t": 48.113,
+   "t": 39.606,
    "a": "show",
    "prop": "paper"
   },
   {
-   "t": 54.046,
+   "t": 44.507,
    "a": "talk",
    "actor": "ren",
-   "d": 1.46
+   "d": 1.379
   },
   {
-   "t": 54.276,
+   "t": 44.726,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -4964,19 +5123,19 @@
    "h": 13.2
   },
   {
-   "t": 54.296,
+   "t": 44.745,
    "a": "face",
    "actor": "ren",
    "face": "sad"
   },
   {
-   "t": 55.256,
+   "t": 45.621,
    "a": "talk",
    "actor": "leo",
-   "d": 0.609
+   "d": 0.801
   },
   {
-   "t": 55.486,
+   "t": 45.865,
    "a": "place",
    "actor": "leo",
    "pos": [
@@ -4987,13 +5146,13 @@
    "h": 13.2
   },
   {
-   "t": 55.506,
+   "t": 45.886,
    "a": "face",
    "actor": "leo",
    "face": "neutral"
   },
   {
-   "t": 55.506,
+   "t": 45.886,
    "a": "attach",
    "prop": "paper",
    "actor": "leo",
@@ -5010,14 +5169,14 @@
    ]
   },
   {
-   "t": 55.506,
+   "t": 45.886,
    "a": "anim",
    "actor": "leo",
    "name": "hold",
-   "d": 1.101
+   "d": 1.177
   },
   {
-   "t": 56.607,
+   "t": 47.063,
    "a": "attach",
    "prop": "paper",
    "actor": "leo",
@@ -5034,7 +5193,7 @@
    ]
   },
   {
-   "t": 58.3,
+   "t": 48.454,
    "a": "place",
    "actor": "leo",
    "pos": [
@@ -5045,7 +5204,7 @@
    "h": 0.0
   },
   {
-   "t": 58.3,
+   "t": 48.454,
    "a": "limb",
    "prop": "clock",
    "limb": "min",
@@ -5058,7 +5217,7 @@
    "ease": "inout"
   },
   {
-   "t": 58.3,
+   "t": 48.454,
    "a": "limb",
    "prop": "clock",
    "limb": "hour",
@@ -5071,12 +5230,12 @@
    "ease": "inout"
   },
   {
-   "t": 58.32,
+   "t": 48.472,
    "a": "hide",
    "prop": "paper"
   },
   {
-   "t": 58.32,
+   "t": 48.472,
    "a": "place",
    "prop": "paper",
    "pos": [
@@ -5087,7 +5246,7 @@
    "yaw": -90
   },
   {
-   "t": 59.614,
+   "t": 49.955,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -5098,13 +5257,13 @@
    "h": 13.2
   },
   {
-   "t": 59.634,
+   "t": 49.971,
    "a": "face",
    "actor": "ren",
    "face": "scared"
   },
   {
-   "t": 61.723,
+   "t": 51.674,
    "a": "limb",
    "prop": "box",
    "limb": "lid",
@@ -5117,7 +5276,7 @@
    "ease": "inout"
   },
   {
-   "t": 61.723,
+   "t": 51.674,
    "a": "place",
    "actor": "leo_pj",
    "pos": [
@@ -5128,31 +5287,31 @@
    "h": 13.4
   },
   {
-   "t": 61.743,
+   "t": 51.691,
    "a": "anim",
    "actor": "leo_pj",
    "name": "sleepdesk",
-   "d": 15.357
+   "d": 13.508
   },
   {
-   "t": 61.743,
+   "t": 51.691,
    "a": "face",
    "actor": "leo_pj",
    "face": "sleep"
   },
   {
-   "t": 61.743,
+   "t": 51.691,
    "a": "model",
    "prop": "paper",
    "model": "paper_giant"
   },
   {
-   "t": 61.743,
+   "t": 51.691,
    "a": "show",
    "prop": "paper"
   },
   {
-   "t": 63.436,
+   "t": 53.009,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -5163,23 +5322,23 @@
    "h": 13.2
   },
   {
-   "t": 63.456,
+   "t": 53.025,
    "a": "face",
    "actor": "ren",
    "face": "shock"
   },
   {
-   "t": 63.506,
+   "t": 53.077,
    "a": "walk",
    "actor": "ren",
    "to": [
     413.5,
     -4.2
    ],
-   "speed": 13
+   "speed": 12.539
   },
   {
-   "t": 64.225,
+   "t": 53.822,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -5190,13 +5349,19 @@
    "h": 13.2
   },
   {
-   "t": 74.315,
+   "t": 62.782,
    "a": "face",
    "actor": "ren",
    "face": "shock"
   },
   {
-   "t": 74.782,
+   "t": 62.782,
+   "a": "camkick",
+   "amp": 0.12,
+   "d": 0.434
+  },
+  {
+   "t": 63.288,
    "a": "limb",
    "prop": "clock",
    "limb": "min",
@@ -5205,11 +5370,11 @@
     0,
     -6
    ],
-   "d": 0.01,
+   "d": 0.011,
    "ease": "inout"
   },
   {
-   "t": 75.002,
+   "t": 63.481,
    "a": "limb",
    "prop": "clock",
    "limb": "min",
@@ -5218,11 +5383,11 @@
     0,
     0
    ],
-   "d": 0.12,
+   "d": 0.102,
    "ease": "out"
   },
   {
-   "t": 75.002,
+   "t": 63.481,
    "a": "limb",
    "prop": "clock",
    "limb": "hour",
@@ -5231,17 +5396,17 @@
     0,
     0
    ],
-   "d": 0.12,
+   "d": 0.102,
    "ease": "inout"
   },
   {
-   "t": 76.1,
+   "t": 64.418,
    "a": "model",
    "prop": "paper",
    "model": "paper_ripped"
   },
   {
-   "t": 76.1,
+   "t": 64.418,
    "a": "fx",
    "kind": "sparkle",
    "at": [
@@ -5249,7 +5414,7 @@
     16.6,
     -1.0
    ],
-   "d": 1.0,
+   "d": 0.781,
    "n": 22,
    "radius": 1.4,
    "color": [
@@ -5259,7 +5424,7 @@
    ]
   },
   {
-   "t": 76.1,
+   "t": 64.418,
    "a": "fx",
    "kind": "smoke",
    "at": [
@@ -5267,7 +5432,7 @@
     17.0,
     -1.0
    ],
-   "d": 0.9,
+   "d": 0.703,
    "n": 20,
    "color": [
     0.55,
@@ -5276,7 +5441,13 @@
    ]
   },
   {
-   "t": 77.953,
+   "t": 64.418,
+   "a": "camkick",
+   "amp": 0.22,
+   "d": 0.39
+  },
+  {
+   "t": 65.924,
    "a": "place",
    "prop": "giant",
    "pos": [
@@ -5288,7 +5459,7 @@
    "scale": 0.04
   },
   {
-   "t": 77.953,
+   "t": 65.924,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -5299,18 +5470,18 @@
    "h": 13.2
   },
   {
-   "t": 77.973,
+   "t": 65.941,
    "a": "show",
    "prop": "giant"
   },
   {
-   "t": 77.973,
+   "t": 65.941,
    "a": "model",
    "prop": "giant",
    "model": "giant_grin"
   },
   {
-   "t": 77.973,
+   "t": 65.941,
    "a": "move",
    "prop": "giant",
    "to": [
@@ -5321,24 +5492,36 @@
    "yaw": -70,
    "scale": 0.56,
    "pitch": -10,
-   "d": 1.3,
+   "d": 1.025,
    "ease": "out"
   },
   {
-   "t": 77.973,
+   "t": 65.941,
    "a": "face",
    "actor": "ren",
    "face": "scared"
   },
   {
-   "t": 77.973,
+   "t": 65.941,
    "a": "anim",
    "actor": "ren",
    "name": "scared",
-   "d": 4.131
+   "d": 3.273
   },
   {
-   "t": 80.598,
+   "t": 66.276,
+   "a": "camkick",
+   "amp": 0.16,
+   "d": 0.299
+  },
+  {
+   "t": 66.923,
+   "a": "camkick",
+   "amp": 0.16,
+   "d": 0.391
+  },
+  {
+   "t": 68.108,
    "a": "move",
    "prop": "giant",
    "to": [
@@ -5349,10 +5532,10 @@
    "yaw": -112,
    "scale": 0.56,
    "pitch": -12,
-   "d": 0.5
+   "d": 0.354
   },
   {
-   "t": 82.084,
+   "t": 69.198,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -5363,7 +5546,7 @@
    "h": 13.2
   },
   {
-   "t": 82.104,
+   "t": 69.214,
    "a": "attach",
    "prop": "scrib",
    "actor": "ren",
@@ -5380,29 +5563,29 @@
    ]
   },
   {
-   "t": 82.104,
+   "t": 69.214,
    "a": "model",
    "prop": "scrib",
    "model": "scribbles_scared"
   },
   {
-   "t": 82.104,
+   "t": 69.214,
    "a": "face",
    "actor": "ren",
    "face": "scared"
   },
   {
-   "t": 82.454,
+   "t": 69.536,
    "a": "walk",
    "actor": "ren",
    "to": [
     430.5,
     3.5
    ],
-   "speed": 15
+   "speed": 16.281
   },
   {
-   "t": 83.702,
+   "t": 70.674,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -5413,18 +5596,18 @@
    "h": 13.2
   },
   {
-   "t": 83.742,
+   "t": 70.706,
    "a": "walk",
    "actor": "ren",
    "to": [
     432.5,
     -8.6
    ],
-   "speed": 18,
+   "speed": 26.179,
    "h": 0.0
   },
   {
-   "t": 85.01,
+   "t": 71.571,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -5435,17 +5618,23 @@
    "h": 0.0
   },
   {
-   "t": 85.05,
+   "t": 71.598,
    "a": "walk",
    "actor": "ren",
    "to": [
     412.0,
     -18.0
    ],
-   "speed": 16
+   "speed": 23.817
   },
   {
-   "t": 85.828,
+   "t": 71.857,
+   "a": "camkick",
+   "amp": 0.05,
+   "d": 0.195
+  },
+  {
+   "t": 72.168,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -5456,23 +5645,23 @@
    "h": 0.0
   },
   {
-   "t": 85.848,
+   "t": 72.183,
    "a": "light",
    "preset": "moon",
    "d": 0.01
   },
   {
-   "t": 85.868,
+   "t": 72.199,
    "a": "walk",
    "actor": "ren",
    "to": [
     -15.4,
     -12.0
    ],
-   "speed": 15
+   "speed": 19.239
   },
   {
-   "t": 86.428,
+   "t": 72.635,
    "a": "place",
    "prop": "giant",
    "pos": [
@@ -5486,13 +5675,13 @@
    "roll": 0
   },
   {
-   "t": 86.428,
+   "t": 72.635,
    "a": "model",
    "prop": "giant",
    "model": "giant_grin"
   },
   {
-   "t": 86.428,
+   "t": 72.635,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -5503,7 +5692,7 @@
    "h": 0.0
   },
   {
-   "t": 86.448,
+   "t": 72.651,
    "a": "move",
    "prop": "giant",
    "to": [
@@ -5512,45 +5701,57 @@
     -12.5
    ],
    "yaw": 180,
-   "d": 1.6,
+   "d": 1.223,
    "ease": "linear",
    "stomp": 22,
    "freq": 4.0
   },
   {
-   "t": 86.448,
+   "t": 72.651,
    "a": "face",
    "actor": "ren",
    "face": "scared"
   },
   {
-   "t": 86.498,
+   "t": 72.689,
    "a": "walk",
    "actor": "ren",
    "to": [
     9.0,
     -4.0
    ],
-   "speed": 9
+   "speed": 11.769
   },
   {
-   "t": 86.548,
+   "t": 72.727,
    "a": "walk",
    "actor": "ren",
    "to": [
     9.0,
     -10.5
    ],
-   "speed": 15
+   "speed": 19.615
   },
   {
-   "t": 86.998,
+   "t": 72.727,
+   "a": "camkick",
+   "amp": 0.16,
+   "d": 0.345
+  },
+  {
+   "t": 72.804,
+   "a": "camkick",
+   "amp": 0.32,
+   "d": 0.688
+  },
+  {
+   "t": 73.072,
    "a": "model",
    "prop": "hedge",
    "model": "hedge_broken"
   },
   {
-   "t": 86.998,
+   "t": 73.072,
    "a": "fx",
    "kind": "shards",
    "at": [
@@ -5558,7 +5759,7 @@
     2.0,
     -16.0
    ],
-   "d": 0.9,
+   "d": 0.688,
    "n": 30,
    "color": [
     0.25,
@@ -5567,7 +5768,7 @@
    ]
   },
   {
-   "t": 86.998,
+   "t": 73.072,
    "a": "fx",
    "kind": "smoke",
    "at": [
@@ -5575,7 +5776,7 @@
     1.5,
     -16.0
    ],
-   "d": 0.8,
+   "d": 0.611,
    "n": 18,
    "color": [
     0.45,
@@ -5584,14 +5785,32 @@
    ]
   },
   {
-   "t": 89.098,
+   "t": 73.072,
+   "a": "camkick",
+   "amp": 0.5,
+   "d": 0.611
+  },
+  {
+   "t": 73.11,
+   "a": "camkick",
+   "amp": 0.16,
+   "d": 0.344
+  },
+  {
+   "t": 73.492,
+   "a": "camkick",
+   "amp": 0.16,
+   "d": 0.344
+  },
+  {
+   "t": 74.687,
    "a": "talk",
    "prop": "scrib",
-   "d": 1.358,
+   "d": 1.357,
    "open": "scribbles_laugh"
   },
   {
-   "t": 89.178,
+   "t": 74.75,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -5602,7 +5821,7 @@
    "h": 0.0
   },
   {
-   "t": 89.198,
+   "t": 74.766,
    "a": "attach",
    "prop": "scrib",
    "actor": "ren",
@@ -5619,32 +5838,32 @@
    ]
   },
   {
-   "t": 89.198,
+   "t": 74.766,
    "a": "model",
    "prop": "scrib",
    "model": "scribbles_shock"
   },
   {
-   "t": 89.198,
+   "t": 74.766,
    "a": "face",
    "actor": "ren",
    "face": "shock"
   },
   {
-   "t": 91.465,
+   "t": 76.841,
    "a": "talk",
    "prop": "scrib",
-   "d": 2.548,
+   "d": 2.003,
    "open": "scribbles_laugh"
   },
   {
-   "t": 91.565,
+   "t": 76.92,
    "a": "model",
    "prop": "scrib",
    "model": "scribbles_scared"
   },
   {
-   "t": 93.993,
+   "t": 78.826,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -5655,34 +5874,34 @@
    "h": 0.0
   },
   {
-   "t": 94.013,
+   "t": 78.844,
    "a": "light",
    "preset": "nightin",
    "d": 0.01
   },
   {
-   "t": 94.013,
+   "t": 78.844,
    "a": "hide",
    "prop": "giant"
   },
   {
-   "t": 94.013,
+   "t": 78.844,
    "a": "face",
    "actor": "ren",
    "face": "angry"
   },
   {
-   "t": 94.033,
+   "t": 78.861,
    "a": "walk",
    "actor": "ren",
    "to": [
     409.7,
     2.0
    ],
-   "speed": 16
+   "speed": 18.517
   },
   {
-   "t": 95.226,
+   "t": 79.892,
    "a": "attach",
    "prop": "eraser",
    "actor": "ren",
@@ -5699,14 +5918,14 @@
    ]
   },
   {
-   "t": 95.226,
+   "t": 79.892,
    "a": "anim",
    "actor": "ren",
    "name": "hold",
-   "d": 0.8
+   "d": 0.691
   },
   {
-   "t": 97.29,
+   "t": 81.668,
    "a": "place",
    "prop": "giant",
    "pos": [
@@ -5719,7 +5938,7 @@
    "pitch": 0
   },
   {
-   "t": 97.29,
+   "t": 81.668,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -5730,30 +5949,30 @@
    "h": 0.0
   },
   {
-   "t": 97.31,
+   "t": 81.685,
    "a": "light",
    "preset": "moon",
    "d": 0.01
   },
   {
-   "t": 97.31,
+   "t": 81.685,
    "a": "show",
    "prop": "giant"
   },
   {
-   "t": 97.31,
+   "t": 81.685,
    "a": "model",
    "prop": "giant",
    "model": "giant_grin"
   },
   {
-   "t": 97.31,
+   "t": 81.685,
    "a": "model",
    "prop": "hedge",
    "model": "hedge_broken"
   },
   {
-   "t": 97.31,
+   "t": 81.685,
    "a": "move",
    "prop": "giant",
    "to": [
@@ -5763,10 +5982,10 @@
    ],
    "yaw": 180,
    "pitch": -14,
-   "d": 0.8
+   "d": 0.593
   },
   {
-   "t": 97.31,
+   "t": 81.685,
    "a": "limb",
    "prop": "giant",
    "limb": "armR",
@@ -5775,37 +5994,49 @@
     0,
     8
    ],
-   "d": 0.8,
+   "d": 0.593,
    "ease": "inout"
   },
   {
-   "t": 97.31,
+   "t": 81.685,
    "a": "anim",
    "actor": "ren",
    "name": "hold",
-   "d": 1.505
+   "d": 1.11
   },
   {
-   "t": 97.31,
+   "t": 81.685,
    "a": "face",
    "actor": "ren",
    "face": "angry"
   },
   {
-   "t": 98.815,
+   "t": 81.833,
+   "a": "camkick",
+   "amp": 0.16,
+   "d": 0.334
+  },
+  {
+   "t": 82.795,
    "a": "anim",
    "actor": "ren",
    "name": "swing",
-   "d": 0.6
+   "d": 0.518
   },
   {
-   "t": 99.115,
+   "t": 82.962,
+   "a": "camkick",
+   "amp": 0.14,
+   "d": 0.297
+  },
+  {
+   "t": 83.046,
    "a": "model",
    "prop": "giant",
    "model": "giant_roar_fingers"
   },
   {
-   "t": 99.115,
+   "t": 83.046,
    "a": "fx",
    "kind": "smoke",
    "at": [
@@ -5813,7 +6044,7 @@
     6.2,
     -3.4
    ],
-   "d": 1.2,
+   "d": 1.239,
    "n": 26,
    "color": [
     0.62,
@@ -5822,7 +6053,7 @@
    ]
   },
   {
-   "t": 99.115,
+   "t": 83.046,
    "a": "fx",
    "kind": "sparkle",
    "at": [
@@ -5830,7 +6061,7 @@
     6.2,
     -3.4
    ],
-   "d": 0.9,
+   "d": 0.915,
    "n": 10,
    "radius": 1.2,
    "color": [
@@ -5840,7 +6071,13 @@
    ]
   },
   {
-   "t": 101.421,
+   "t": 83.046,
+   "a": "camkick",
+   "amp": 0.06,
+   "d": 0.375
+  },
+  {
+   "t": 85.4,
    "a": "limb",
    "prop": "giant",
    "limb": "armR",
@@ -5849,11 +6086,11 @@
     0,
     30
    ],
-   "d": 0.3,
+   "d": 0.318,
    "ease": "inout"
   },
   {
-   "t": 101.421,
+   "t": 85.4,
    "a": "move",
    "prop": "giant",
    "to": [
@@ -5863,10 +6100,16 @@
    ],
    "yaw": 180,
    "pitch": 6,
-   "d": 0.3
+   "d": 0.318
   },
   {
-   "t": 102.191,
+   "t": 85.4,
+   "a": "camkick",
+   "amp": 0.32,
+   "d": 0.934
+  },
+  {
+   "t": 86.215,
    "a": "limb",
    "prop": "giant",
    "limb": "armR",
@@ -5875,11 +6118,11 @@
     0,
     8
    ],
-   "d": 0.3,
+   "d": 0.274,
    "ease": "inout"
   },
   {
-   "t": 102.191,
+   "t": 86.215,
    "a": "move",
    "prop": "giant",
    "to": [
@@ -5889,23 +6132,29 @@
    ],
    "yaw": 180,
    "pitch": -14,
-   "d": 0.3
+   "d": 0.274
   },
   {
-   "t": 102.291,
+   "t": 86.306,
    "a": "anim",
    "actor": "ren",
    "name": "swing",
-   "d": 0.6
+   "d": 0.547
   },
   {
-   "t": 103.169,
+   "t": 86.489,
+   "a": "camkick",
+   "amp": 0.14,
+   "d": 0.319
+  },
+  {
+   "t": 87.107,
    "a": "model",
    "prop": "giant",
    "model": "giant_roar_gone"
   },
   {
-   "t": 103.169,
+   "t": 87.107,
    "a": "fx",
    "kind": "smoke",
    "at": [
@@ -5913,7 +6162,7 @@
     13.0,
     -12.5
    ],
-   "d": 1.4,
+   "d": 1.41,
    "n": 22,
    "color": [
     0.62,
@@ -5922,7 +6171,7 @@
    ]
   },
   {
-   "t": 103.169,
+   "t": 87.107,
    "a": "fx",
    "kind": "sparkle",
    "at": [
@@ -5930,7 +6179,7 @@
     9.0,
     -10.0
    ],
-   "d": 1.2,
+   "d": 1.209,
    "n": 16,
    "radius": 3.0,
    "color": [
@@ -5940,7 +6189,7 @@
    ]
   },
   {
-   "t": 103.169,
+   "t": 87.107,
    "a": "move",
    "prop": "giant",
    "to": [
@@ -5950,10 +6199,22 @@
    ],
    "yaw": 180,
    "pitch": 0,
-   "d": 0.5
+   "d": 0.504
   },
   {
-   "t": 103.229,
+   "t": 87.107,
+   "a": "camkick",
+   "amp": 0.06,
+   "d": 0.403
+  },
+  {
+   "t": 87.157,
+   "a": "camkick",
+   "amp": 0.32,
+   "d": 0.907
+  },
+  {
+   "t": 87.167,
    "a": "fx",
    "kind": "smoke",
    "at": [
@@ -5961,7 +6222,7 @@
     11.0,
     -11.3
    ],
-   "d": 1.4,
+   "d": 1.411,
    "n": 22,
    "color": [
     0.62,
@@ -5970,7 +6231,7 @@
    ]
   },
   {
-   "t": 103.289,
+   "t": 87.228,
    "a": "fx",
    "kind": "smoke",
    "at": [
@@ -5978,7 +6239,7 @@
     9.0,
     -10.1
    ],
-   "d": 1.4,
+   "d": 1.406,
    "n": 22,
    "color": [
     0.62,
@@ -5987,7 +6248,7 @@
    ]
   },
   {
-   "t": 103.349,
+   "t": 87.288,
    "a": "fx",
    "kind": "smoke",
    "at": [
@@ -5995,7 +6256,7 @@
     7.0,
     -8.9
    ],
-   "d": 1.4,
+   "d": 1.399,
    "n": 22,
    "color": [
     0.62,
@@ -6004,7 +6265,7 @@
    ]
   },
   {
-   "t": 103.409,
+   "t": 87.349,
    "a": "fx",
    "kind": "smoke",
    "at": [
@@ -6012,7 +6273,7 @@
     5.0,
     -7.7
    ],
-   "d": 1.4,
+   "d": 1.391,
    "n": 22,
    "color": [
     0.62,
@@ -6021,7 +6282,7 @@
    ]
   },
   {
-   "t": 104.636,
+   "t": 88.585,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -6032,20 +6293,26 @@
    "h": 0.0
   },
   {
-   "t": 104.656,
+   "t": 88.605,
    "a": "anim",
    "actor": "ren",
    "name": "hand_out",
-   "d": 5.702
+   "d": 5.519
   },
   {
-   "t": 104.656,
+   "t": 88.605,
    "a": "face",
    "actor": "ren",
    "face": "shock"
   },
   {
-   "t": 104.906,
+   "t": 88.781,
+   "a": "camkick",
+   "amp": 0.14,
+   "d": 0.309
+  },
+  {
+   "t": 88.825,
    "a": "detach",
    "prop": "eraser",
    "pos": [
@@ -6056,7 +6323,7 @@
    "yaw": 30
   },
   {
-   "t": 104.926,
+   "t": 88.843,
    "a": "move",
    "prop": "eraser",
    "to": [
@@ -6066,11 +6333,11 @@
    ],
    "yaw": 60,
    "roll": 20,
-   "d": 0.45,
+   "d": 0.397,
    "ease": "in"
   },
   {
-   "t": 106.462,
+   "t": 90.195,
    "a": "attach",
    "prop": "hand",
    "actor": "ren",
@@ -6087,32 +6354,38 @@
    ]
   },
   {
-   "t": 106.462,
+   "t": 90.195,
    "a": "model",
    "prop": "hand",
    "model": "hand_grey"
   },
   {
-   "t": 106.472,
+   "t": 90.204,
    "a": "fade",
    "prop": "hand",
    "to": 0.0,
    "d": 0.01
   },
   {
-   "t": 106.482,
+   "t": 90.213,
    "a": "show",
    "prop": "hand"
   },
   {
-   "t": 106.502,
+   "t": 90.213,
+   "a": "camkick",
+   "amp": 0.06,
+   "d": 0.369
+  },
+  {
+   "t": 90.231,
    "a": "fade",
    "prop": "hand",
    "to": 1.0,
-   "d": 0.6
+   "d": 0.554
   },
   {
-   "t": 107.987,
+   "t": 91.631,
    "a": "fx",
    "kind": "smoke",
    "at": {
@@ -6123,7 +6396,7 @@
      0
     ]
    },
-   "d": 1.0,
+   "d": 1.058,
    "n": 8,
    "color": [
     0.66,
@@ -6132,7 +6405,7 @@
    ]
   },
   {
-   "t": 108.287,
+   "t": 91.948,
    "a": "fx",
    "kind": "smoke",
    "at": {
@@ -6143,7 +6416,7 @@
      0
     ]
    },
-   "d": 1.0,
+   "d": 1.052,
    "n": 8,
    "color": [
     0.66,
@@ -6152,7 +6425,7 @@
    ]
   },
   {
-   "t": 108.587,
+   "t": 92.266,
    "a": "fx",
    "kind": "smoke",
    "at": {
@@ -6163,7 +6436,7 @@
      0
     ]
    },
-   "d": 1.0,
+   "d": 1.045,
    "n": 8,
    "color": [
     0.66,
@@ -6172,7 +6445,7 @@
    ]
   },
   {
-   "t": 108.887,
+   "t": 92.583,
    "a": "fx",
    "kind": "smoke",
    "at": {
@@ -6183,7 +6456,7 @@
      0
     ]
    },
-   "d": 1.0,
+   "d": 1.038,
    "n": 8,
    "color": [
     0.66,
@@ -6192,7 +6465,7 @@
    ]
   },
   {
-   "t": 110.038,
+   "t": 93.777,
    "a": "place",
    "actor": "leo_pj",
    "pos": [
@@ -6203,39 +6476,39 @@
    "h": 0.0
   },
   {
-   "t": 110.058,
+   "t": 93.798,
    "a": "face",
    "actor": "leo_pj",
    "face": "sad"
   },
   {
-   "t": 110.078,
+   "t": 93.82,
    "a": "walk",
    "actor": "leo_pj",
    "to": [
     -15.4,
     -12.0
    ],
-   "speed": 12
+   "speed": 11.035
   },
   {
-   "t": 111.108,
+   "t": 94.942,
    "a": "walk",
    "actor": "leo_pj",
    "to": [
     -12.5,
     0.6
    ],
-   "speed": 12
+   "speed": 10.241
   },
   {
-   "t": 112.282,
+   "t": 96.261,
    "a": "talk",
    "actor": "leo_pj",
-   "d": 2.568
+   "d": 2.139
   },
   {
-   "t": 112.512,
+   "t": 96.493,
    "a": "place",
    "actor": "leo_pj",
    "pos": [
@@ -6246,7 +6519,7 @@
    "h": 0.0
   },
   {
-   "t": 112.512,
+   "t": 96.493,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -6257,58 +6530,58 @@
    "h": 0.0
   },
   {
-   "t": 112.532,
+   "t": 96.513,
    "a": "anim",
    "actor": "leo_pj",
    "name": "yell",
-   "d": 0.525
+   "d": 0.245
   },
   {
-   "t": 114.6,
+   "t": 98.123,
    "a": "talk",
    "actor": "ren",
-   "d": 1.932
+   "d": 1.684
   },
   {
-   "t": 114.85,
+   "t": 98.4,
    "a": "face",
    "actor": "ren",
    "face": "angry"
   },
   {
-   "t": 114.85,
+   "t": 98.4,
    "a": "anim",
    "actor": "ren",
    "name": "point",
-   "d": 1.0
+   "d": 0.825
   },
   {
-   "t": 116.282,
+   "t": 99.605,
    "a": "talk",
    "actor": "leo_pj",
-   "d": 6.46
+   "d": 5.501
   },
   {
-   "t": 116.532,
+   "t": 99.807,
    "a": "anim",
    "actor": "leo_pj",
    "name": "yell",
-   "d": 0.8
+   "d": 0.596
   },
   {
-   "t": 118.581,
+   "t": 101.745,
    "a": "face",
    "actor": "ren",
    "face": "sad"
   },
   {
-   "t": 120.822,
+   "t": 103.517,
    "a": "model",
    "prop": "giant",
    "model": "giant_sad_gone"
   },
   {
-   "t": 122.722,
+   "t": 105.089,
    "a": "place",
    "prop": "bag",
    "pos": [
@@ -6320,13 +6593,13 @@
    "scale": 1.0
   },
   {
-   "t": 122.742,
+   "t": 105.106,
    "a": "model",
    "prop": "giant",
    "model": "giant_sad_kneel"
   },
   {
-   "t": 122.742,
+   "t": 105.106,
    "a": "move",
    "prop": "giant",
    "to": [
@@ -6339,7 +6612,13 @@
    "d": 0.01
   },
   {
-   "t": 122.942,
+   "t": 105.106,
+   "a": "camkick",
+   "amp": 0.16,
+   "d": 0.378
+  },
+  {
+   "t": 105.274,
    "a": "limb",
    "prop": "giant",
    "limb": "armL",
@@ -6348,22 +6627,22 @@
     0,
     0
    ],
-   "d": 0.9,
+   "d": 0.756,
    "ease": "inout"
   },
   {
-   "t": 123.742,
+   "t": 105.946,
    "a": "model",
    "prop": "giant",
    "model": "giant_soft_kneel"
   },
   {
-   "t": 123.792,
+   "t": 105.988,
    "a": "show",
    "prop": "bag"
   },
   {
-   "t": 129.68,
+   "t": 110.827,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -6374,51 +6653,57 @@
    "h": 0.0
   },
   {
-   "t": 129.7,
+   "t": 110.844,
    "a": "anim",
    "actor": "ren",
    "name": "hand_out",
-   "d": 5.211
+   "d": 4.528
   },
   {
-   "t": 129.7,
+   "t": 110.844,
    "a": "face",
    "actor": "ren",
    "face": "sad"
   },
   {
-   "t": 131.729,
+   "t": 112.41,
    "a": "talk",
    "actor": "ren",
-   "d": 2.582
+   "d": 2.504
   },
   {
-   "t": 134.311,
+   "t": 114.914,
    "a": "anim",
    "actor": "leo_pj",
    "name": "wipe",
-   "d": 1.385
+   "d": 1.077
   },
   {
-   "t": 135.246,
+   "t": 115.627,
    "a": "talk",
    "actor": "leo_pj",
-   "d": 1.68
+   "d": 1.569
   },
   {
-   "t": 135.496,
+   "t": 115.818,
    "a": "face",
    "actor": "leo_pj",
    "face": "sad"
   },
   {
-   "t": 136.439,
+   "t": 116.634,
    "a": "face",
    "actor": "ren",
    "face": "shock"
   },
   {
-   "t": 136.896,
+   "t": 116.865,
+   "a": "camkick",
+   "amp": 0.12,
+   "d": 0.423
+  },
+  {
+   "t": 117.161,
    "a": "place",
    "prop": "paper",
    "pos": [
@@ -6429,7 +6714,7 @@
    "yaw": -90
   },
   {
-   "t": 136.906,
+   "t": 117.173,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -6440,7 +6725,7 @@
    "h": 0.0
   },
   {
-   "t": 136.906,
+   "t": 117.173,
    "a": "place",
    "actor": "leo_pj",
    "pos": [
@@ -6451,7 +6736,7 @@
    "h": 0.0
   },
   {
-   "t": 136.906,
+   "t": 117.173,
    "a": "place",
    "actor": "leo",
    "pos": [
@@ -6462,7 +6747,7 @@
    "h": 13.4
   },
   {
-   "t": 136.906,
+   "t": 117.173,
    "a": "attach",
    "prop": "crayon",
    "actor": "leo",
@@ -6479,7 +6764,7 @@
    ]
   },
   {
-   "t": 136.906,
+   "t": 117.173,
    "a": "place",
    "prop": "cbox",
    "pos": [
@@ -6490,73 +6775,73 @@
    "yaw": -90
   },
   {
-   "t": 136.926,
+   "t": 117.196,
    "a": "light",
    "preset": "memory",
-   "d": 0.3
+   "d": 0.245
   },
   {
-   "t": 136.926,
+   "t": 117.196,
    "a": "hide",
    "prop": "giant"
   },
   {
-   "t": 136.926,
+   "t": 117.196,
    "a": "hide",
    "prop": "bag"
   },
   {
-   "t": 136.926,
+   "t": 117.196,
    "a": "hide",
    "prop": "hand"
   },
   {
-   "t": 136.926,
+   "t": 117.196,
    "a": "hide",
    "prop": "scrib"
   },
   {
-   "t": 136.926,
+   "t": 117.196,
    "a": "anim",
    "actor": "leo",
    "name": "draw",
-   "d": 5.382
+   "d": 4.665
   },
   {
-   "t": 136.926,
+   "t": 117.196,
    "a": "face",
    "actor": "leo",
    "face": "sad"
   },
   {
-   "t": 136.926,
+   "t": 117.196,
    "a": "model",
    "prop": "paper",
    "model": "paper_ren"
   },
   {
-   "t": 136.926,
+   "t": 117.196,
    "a": "show",
    "prop": "paper"
   },
   {
-   "t": 136.926,
+   "t": 117.196,
    "a": "show",
    "prop": "crayon"
   },
   {
-   "t": 136.926,
+   "t": 117.196,
    "a": "show",
    "prop": "cbox"
   },
   {
-   "t": 139.881,
+   "t": 119.796,
    "a": "face",
    "actor": "leo",
    "face": "happy"
   },
   {
-   "t": 142.288,
+   "t": 121.845,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -6567,7 +6852,7 @@
    "h": 13.2
   },
   {
-   "t": 142.288,
+   "t": 121.845,
    "a": "place",
    "actor": "leo",
    "pos": [
@@ -6578,18 +6863,18 @@
    "h": 0.0
   },
   {
-   "t": 142.308,
+   "t": 121.861,
    "a": "face",
    "actor": "ren",
    "face": "smile"
   },
   {
-   "t": 142.308,
+   "t": 121.861,
    "a": "hide",
    "prop": "crayon"
   },
   {
-   "t": 143.743,
+   "t": 123.339,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -6600,7 +6885,7 @@
    "h": 0.0
   },
   {
-   "t": 143.743,
+   "t": 123.339,
    "a": "place",
    "actor": "leo_pj",
    "pos": [
@@ -6611,57 +6896,57 @@
    "h": 0.0
   },
   {
-   "t": 143.763,
+   "t": 123.361,
    "a": "light",
    "preset": "moon",
-   "d": 0.3
+   "d": 0.233
   },
   {
-   "t": 143.763,
+   "t": 123.361,
    "a": "hide",
    "prop": "paper"
   },
   {
-   "t": 143.763,
+   "t": 123.361,
    "a": "hide",
    "prop": "cbox"
   },
   {
-   "t": 143.763,
+   "t": 123.361,
    "a": "show",
    "prop": "giant"
   },
   {
-   "t": 143.763,
+   "t": 123.361,
    "a": "show",
    "prop": "bag"
   },
   {
-   "t": 143.763,
+   "t": 123.361,
    "a": "show",
    "prop": "hand"
   },
   {
-   "t": 143.763,
+   "t": 123.361,
    "a": "anim",
    "actor": "ren",
    "name": "hand_out",
-   "d": 3.368
+   "d": 2.854
   },
   {
-   "t": 143.763,
+   "t": 123.361,
    "a": "face",
    "actor": "ren",
    "face": "sad"
   },
   {
-   "t": 146.831,
+   "t": 126.02,
    "a": "face",
    "actor": "ren",
    "face": "neutral"
   },
   {
-   "t": 148.354,
+   "t": 127.124,
    "a": "place",
    "actor": "leo_pj",
    "pos": [
@@ -6672,7 +6957,7 @@
    "h": 0.0
   },
   {
-   "t": 148.354,
+   "t": 127.124,
    "a": "attach",
    "prop": "crayon",
    "actor": "leo_pj",
@@ -6689,41 +6974,41 @@
    ]
   },
   {
-   "t": 148.374,
+   "t": 127.141,
    "a": "show",
    "prop": "crayon"
   },
   {
-   "t": 148.374,
+   "t": 127.141,
    "a": "face",
    "actor": "leo_pj",
    "face": "smile"
   },
   {
-   "t": 148.394,
+   "t": 127.156,
    "a": "walk",
    "actor": "leo_pj",
    "to": [
     -11.2,
     -0.8
    ],
-   "speed": 7
+   "speed": 9.12
   },
   {
-   "t": 150.431,
+   "t": 128.72,
    "a": "anim",
    "actor": "leo_pj",
    "name": "colour_in",
-   "d": 2.119
+   "d": 1.987
   },
   {
-   "t": 151.131,
+   "t": 129.258,
    "a": "model",
    "prop": "hand",
    "model": "hand_crayon"
   },
   {
-   "t": 151.131,
+   "t": 129.258,
    "a": "fx",
    "kind": "sparkle",
    "at": {
@@ -6734,7 +7019,7 @@
      0
     ]
    },
-   "d": 1.0,
+   "d": 0.851,
    "n": 14,
    "radius": 0.8,
    "color": [
@@ -6744,13 +7029,13 @@
    ]
   },
   {
-   "t": 152.1,
+   "t": 130.08,
    "a": "talk",
    "actor": "leo_pj",
-   "d": 0.532
+   "d": 0.787
   },
   {
-   "t": 152.33,
+   "t": 130.297,
    "a": "place",
    "actor": "leo_pj",
    "pos": [
@@ -6761,38 +7046,38 @@
    "h": 0.0
   },
   {
-   "t": 152.35,
+   "t": 130.316,
    "a": "face",
    "actor": "leo_pj",
    "face": "happy"
   },
   {
-   "t": 153.077,
+   "t": 131.238,
    "a": "talk",
    "actor": "leo_pj",
-   "d": 1.152
+   "d": 1.135
   },
   {
-   "t": 153.327,
+   "t": 131.447,
    "a": "face",
    "actor": "ren",
    "face": "happy"
   },
   {
-   "t": 153.327,
+   "t": 131.447,
    "a": "anim",
    "actor": "ren",
    "name": "cheer",
-   "d": 1.0
+   "d": 1.014
   },
   {
-   "t": 153.327,
+   "t": 131.447,
    "a": "model",
    "prop": "giant",
    "model": "giant_happy_kneel"
   },
   {
-   "t": 154.209,
+   "t": 132.352,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -6803,7 +7088,7 @@
    "h": 0.0
   },
   {
-   "t": 154.209,
+   "t": 132.352,
    "a": "place",
    "actor": "leo_pj",
    "pos": [
@@ -6814,7 +7099,7 @@
    "h": 0.0
   },
   {
-   "t": 154.209,
+   "t": 132.352,
    "a": "limb",
    "prop": "box",
    "limb": "lid",
@@ -6823,11 +7108,11 @@
     0,
     0
    ],
-   "d": 0.01,
+   "d": 0.011,
    "ease": "inout"
   },
   {
-   "t": 154.209,
+   "t": 132.352,
    "a": "place",
    "prop": "scrib",
    "pos": [
@@ -6839,55 +7124,55 @@
    "scale": 0.13
   },
   {
-   "t": 154.229,
+   "t": 132.373,
    "a": "light",
    "preset": "day",
    "d": 0.01
   },
   {
-   "t": 154.229,
+   "t": 132.373,
    "a": "hide",
    "prop": "giant"
   },
   {
-   "t": 154.229,
+   "t": 132.373,
    "a": "hide",
    "prop": "bag"
   },
   {
-   "t": 154.229,
+   "t": 132.373,
    "a": "hide",
    "prop": "hand"
   },
   {
-   "t": 154.229,
+   "t": 132.373,
    "a": "hide",
    "prop": "crayon"
   },
   {
-   "t": 154.229,
+   "t": 132.373,
    "a": "hide",
    "prop": "eraser"
   },
   {
-   "t": 154.229,
+   "t": 132.373,
    "a": "model",
    "prop": "hedge",
    "model": "hedge"
   },
   {
-   "t": 154.229,
+   "t": 132.373,
    "a": "show",
    "prop": "scrib"
   },
   {
-   "t": 154.229,
+   "t": 132.373,
    "a": "model",
    "prop": "scrib",
    "model": "scribbles_happy"
   },
   {
-   "t": 154.429,
+   "t": 132.553,
    "a": "limb",
    "prop": "scrib",
    "limb": "armR",
@@ -6896,11 +7181,11 @@
     0,
     95
    ],
-   "d": 0.2,
+   "d": 0.179,
    "ease": "inout"
   },
   {
-   "t": 154.649,
+   "t": 132.75,
    "a": "limb",
    "prop": "scrib",
    "limb": "armR",
@@ -6909,11 +7194,11 @@
     0,
     60
    ],
-   "d": 0.2,
+   "d": 0.18,
    "ease": "inout"
   },
   {
-   "t": 154.869,
+   "t": 132.948,
    "a": "limb",
    "prop": "scrib",
    "limb": "armR",
@@ -6922,11 +7207,11 @@
     0,
     95
    ],
-   "d": 0.2,
+   "d": 0.18,
    "ease": "inout"
   },
   {
-   "t": 155.089,
+   "t": 133.146,
    "a": "limb",
    "prop": "scrib",
    "limb": "armR",
@@ -6935,11 +7220,11 @@
     0,
     60
    ],
-   "d": 0.2,
+   "d": 0.18,
    "ease": "inout"
   },
   {
-   "t": 155.922,
+   "t": 133.899,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -6950,7 +7235,7 @@
    "h": 0.0
   },
   {
-   "t": 155.922,
+   "t": 133.899,
    "a": "place",
    "actor": "leo",
    "pos": [
@@ -6961,7 +7246,7 @@
    "h": 0.0
   },
   {
-   "t": 155.922,
+   "t": 133.899,
    "a": "attach",
    "prop": "scrib",
    "actor": "ren",
@@ -6978,7 +7263,7 @@
    ]
   },
   {
-   "t": 155.922,
+   "t": 133.899,
    "a": "attach",
    "prop": "bag",
    "actor": "ren",
@@ -6995,13 +7280,13 @@
    ]
   },
   {
-   "t": 155.922,
+   "t": 133.899,
    "a": "model",
    "prop": "giant",
    "model": "giant_happy"
   },
   {
-   "t": 155.922,
+   "t": 133.899,
    "a": "limb",
    "prop": "giant",
    "limb": "armL",
@@ -7014,7 +7299,7 @@
    "ease": "inout"
   },
   {
-   "t": 155.922,
+   "t": 133.899,
    "a": "limb",
    "prop": "giant",
    "limb": "armR",
@@ -7027,7 +7312,7 @@
    "ease": "inout"
   },
   {
-   "t": 155.922,
+   "t": 133.899,
    "a": "place",
    "prop": "giant",
    "pos": [
@@ -7040,65 +7325,65 @@
    "pitch": 0
   },
   {
-   "t": 155.942,
+   "t": 133.917,
    "a": "hide",
    "prop": "scrib"
   },
   {
-   "t": 155.942,
+   "t": 133.917,
    "a": "show",
    "prop": "scrib"
   },
   {
-   "t": 155.942,
+   "t": 133.917,
    "a": "model",
    "prop": "scrib",
    "model": "scribbles_smile"
   },
   {
-   "t": 155.942,
+   "t": 133.917,
    "a": "show",
    "prop": "bag"
   },
   {
-   "t": 155.942,
+   "t": 133.917,
    "a": "show",
    "prop": "giant"
   },
   {
-   "t": 155.942,
+   "t": 133.917,
    "a": "face",
    "actor": "ren",
    "face": "happy"
   },
   {
-   "t": 155.942,
+   "t": 133.917,
    "a": "face",
    "actor": "leo",
    "face": "happy"
   },
   {
-   "t": 155.992,
+   "t": 133.96,
    "a": "walk",
    "actor": "ren",
    "to": [
     -80,
     -10.8
    ],
-   "speed": 5.0
+   "speed": 5.872
   },
   {
-   "t": 155.992,
+   "t": 133.96,
    "a": "walk",
    "actor": "leo",
    "to": [
     -76,
     -10.4
    ],
-   "speed": 5.0
+   "speed": 5.872
   },
   {
-   "t": 155.992,
+   "t": 133.96,
    "a": "move",
    "prop": "giant",
    "to": [
@@ -7107,13 +7392,37 @@
     2.5
    ],
    "yaw": 90,
-   "d": 2.353999999999985,
+   "d": 2.014,
    "ease": "linear",
    "stomp": 20,
    "freq": 3.2
   },
   {
-   "t": 158.276,
+   "t": 134.172,
+   "a": "camkick",
+   "amp": 0.16,
+   "d": 0.384
+  },
+  {
+   "t": 134.7,
+   "a": "camkick",
+   "amp": 0.16,
+   "d": 0.385
+  },
+  {
+   "t": 135.23,
+   "a": "camkick",
+   "amp": 0.16,
+   "d": 0.384
+  },
+  {
+   "t": 135.759,
+   "a": "camkick",
+   "amp": 0.16,
+   "d": 0.417
+  },
+  {
+   "t": 135.908,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -7124,7 +7433,7 @@
    "h": 0.0
   },
   {
-   "t": 158.276,
+   "t": 135.908,
    "a": "place",
    "actor": "leo",
    "pos": [
@@ -7135,7 +7444,7 @@
    "h": 0.0
   },
   {
-   "t": 158.276,
+   "t": 135.908,
    "a": "place",
    "actor": "kid1",
    "pos": [
@@ -7146,7 +7455,7 @@
    "h": 0.0
   },
   {
-   "t": 158.276,
+   "t": 135.908,
    "a": "place",
    "actor": "kid2",
    "pos": [
@@ -7157,7 +7466,7 @@
    "h": 0.0
   },
   {
-   "t": 158.276,
+   "t": 135.908,
    "a": "place",
    "actor": "kid3",
    "pos": [
@@ -7168,7 +7477,7 @@
    "h": 0.0
   },
   {
-   "t": 158.276,
+   "t": 135.908,
    "a": "place",
    "prop": "giant",
    "pos": [
@@ -7176,47 +7485,47 @@
     0.0,
     -8.5
    ],
-   "yaw": 120,
+   "yaw": 165,
    "scale": 1.0,
    "pitch": 0
   },
   {
-   "t": 158.296,
+   "t": 135.925,
    "a": "face",
    "actor": "kid3",
    "face": "scared"
   },
   {
-   "t": 158.296,
+   "t": 135.925,
    "a": "face",
    "actor": "kid1",
    "face": "shock"
   },
   {
-   "t": 158.296,
+   "t": 135.925,
    "a": "face",
    "actor": "kid2",
    "face": "happy"
   },
   {
-   "t": 158.296,
+   "t": 135.925,
    "a": "face",
    "actor": "ren",
    "face": "smug"
   },
   {
-   "t": 158.596,
+   "t": 136.22,
    "a": "walk",
    "actor": "kid3",
    "to": [
     -200.5,
     -20.0
    ],
-   "speed": 6,
+   "speed": 6.108,
    "yaw": 240
   },
   {
-   "t": 158.596,
+   "t": 136.22,
    "a": "limb",
    "prop": "giant",
    "limb": "armL",
@@ -7225,11 +7534,11 @@
     0,
     -150
    ],
-   "d": 0.28,
+   "d": 0.275,
    "ease": "inout"
   },
   {
-   "t": 158.896,
+   "t": 136.514,
    "a": "limb",
    "prop": "giant",
    "limb": "armL",
@@ -7238,11 +7547,11 @@
     0,
     -120
    ],
-   "d": 0.28,
+   "d": 0.275,
    "ease": "inout"
   },
   {
-   "t": 159.196,
+   "t": 136.809,
    "a": "limb",
    "prop": "giant",
    "limb": "armL",
@@ -7251,11 +7560,11 @@
     0,
     -150
    ],
-   "d": 0.28,
+   "d": 0.246,
    "ease": "inout"
   },
   {
-   "t": 159.496,
+   "t": 137.071,
    "a": "limb",
    "prop": "giant",
    "limb": "armL",
@@ -7264,11 +7573,11 @@
     0,
     -120
    ],
-   "d": 0.28,
+   "d": 0.225,
    "ease": "inout"
   },
   {
-   "t": 159.796,
+   "t": 137.312,
    "a": "limb",
    "prop": "giant",
    "limb": "armL",
@@ -7277,273 +7586,273 @@
     0,
     -150
    ],
-   "d": 0.28,
+   "d": 0.224,
    "ease": "inout"
   }
  ],
  "sfx": [
   {
-   "t": 0,
+   "t": 0.0,
    "name": "tick"
   },
   {
-   "t": 2.382,
+   "t": 1.934,
    "name": "chime"
   },
   {
-   "t": 2.732,
+   "t": 2.233,
    "name": "sparkle"
   },
   {
-   "t": 2.932,
+   "t": 2.404,
    "name": "bark"
   },
   {
-   "t": 4.432,
+   "t": 3.72,
    "name": "pop"
   },
   {
-   "t": 8.303,
+   "t": 7.134,
    "name": "door"
   },
   {
-   "t": 9.394,
+   "t": 8.062,
    "name": "lock"
   },
   {
-   "t": 12.047,
+   "t": 10.63,
    "name": "bark"
   },
   {
-   "t": 12.742,
+   "t": 11.198,
    "name": "flutter"
   },
   {
-   "t": 14.575,
+   "t": 12.649,
    "name": "laugh"
   },
   {
-   "t": 18.837,
+   "t": 15.897,
    "name": "tick"
   },
   {
-   "t": 21.961,
+   "t": 18.409,
    "name": "scratch"
   },
   {
-   "t": 31.319,
+   "t": 25.877,
    "name": "scratch"
   },
   {
-   "t": 35.951,
+   "t": 29.7,
    "name": "chime"
   },
   {
-   "t": 36.977,
+   "t": 30.48,
    "name": "rustle"
   },
   {
-   "t": 37.665,
+   "t": 31.07,
    "name": "rustle"
   },
   {
-   "t": 40.513,
+   "t": 33.365,
    "name": "squeak"
   },
   {
-   "t": 41.415,
+   "t": 34.253,
    "name": "laugh"
   },
   {
-   "t": 48.113,
+   "t": 39.606,
    "name": "womp"
   },
   {
-   "t": 56.607,
+   "t": 47.063,
    "name": "rustle"
   },
   {
-   "t": 58.32,
+   "t": 48.472,
    "name": "tick"
   },
   {
-   "t": 59.934,
+   "t": 50.199,
    "name": "scratch"
   },
   {
-   "t": 61.743,
+   "t": 51.691,
    "name": "heartbeat"
   },
   {
-   "t": 64.245,
+   "t": 53.843,
    "name": "snore"
   },
   {
-   "t": 67.605,
+   "t": 56.478,
    "name": "heartbeat"
   },
   {
-   "t": 74.315,
+   "t": 62.782,
    "name": "sting"
   },
   {
-   "t": 75.002,
+   "t": 63.481,
    "name": "chime"
   },
   {
-   "t": 76.1,
+   "t": 64.418,
    "name": "rip"
   },
   {
-   "t": 78.373,
+   "t": 66.276,
    "name": "stomp"
   },
   {
-   "t": 79.223,
+   "t": 66.923,
    "name": "stomp"
   },
   {
-   "t": 80.598,
+   "t": 68.108,
    "name": "heartbeat"
   },
   {
-   "t": 82.454,
+   "t": 69.536,
    "name": "whoosh"
   },
   {
-   "t": 85.43,
+   "t": 71.857,
    "name": "door"
   },
   {
-   "t": 86.548,
+   "t": 72.727,
    "name": "stomp"
   },
   {
-   "t": 86.648,
+   "t": 72.804,
    "name": "roar"
   },
   {
-   "t": 86.998,
+   "t": 73.072,
    "name": "crash"
   },
   {
-   "t": 86.998,
+   "t": 73.072,
    "name": "rustle"
   },
   {
-   "t": 87.048,
+   "t": 73.11,
    "name": "stomp"
   },
   {
-   "t": 87.548,
+   "t": 73.492,
    "name": "stomp"
   },
   {
-   "t": 89.198,
+   "t": 74.766,
    "name": "squeak"
   },
   {
-   "t": 95.226,
+   "t": 79.892,
    "name": "pop"
   },
   {
-   "t": 97.51,
+   "t": 81.833,
    "name": "stomp"
   },
   {
-   "t": 99.015,
+   "t": 82.962,
    "name": "erase"
   },
   {
-   "t": 99.115,
+   "t": 83.046,
    "name": "dust"
   },
   {
-   "t": 101.421,
+   "t": 85.4,
    "name": "roar"
   },
   {
-   "t": 102.491,
+   "t": 86.489,
    "name": "erase"
   },
   {
-   "t": 103.169,
+   "t": 87.107,
    "name": "dust"
   },
   {
-   "t": 103.219,
+   "t": 87.157,
    "name": "roar"
   },
   {
-   "t": 104.856,
+   "t": 88.781,
    "name": "erase"
   },
   {
-   "t": 105.356,
+   "t": 89.222,
    "name": "step"
   },
   {
-   "t": 106.482,
+   "t": 90.213,
    "name": "dust"
   },
   {
-   "t": 122.742,
+   "t": 105.106,
    "name": "stomp"
   },
   {
-   "t": 125.398,
+   "t": 107.369,
    "name": "sparkle"
   },
   {
-   "t": 136.639,
+   "t": 116.865,
    "name": "sting"
   },
   {
-   "t": 136.926,
+   "t": 117.196,
    "name": "riser"
   },
   {
-   "t": 140.519,
+   "t": 120.362,
    "name": "pop"
   },
   {
-   "t": 142.308,
+   "t": 121.861,
    "name": "pop"
   },
   {
-   "t": 142.748,
+   "t": 122.228,
    "name": "pop"
   },
   {
-   "t": 143.201,
+   "t": 122.734,
    "name": "pop"
   },
   {
-   "t": 151.131,
+   "t": 129.258,
    "name": "sparkle"
   },
   {
-   "t": 153.327,
+   "t": 131.447,
    "name": "sparkle"
   },
   {
-   "t": 156.242,
+   "t": 134.172,
    "name": "stomp"
   },
   {
-   "t": 156.862,
+   "t": 134.7,
    "name": "stomp"
   },
   {
-   "t": 157.482,
+   "t": 135.23,
    "name": "stomp"
   },
   {
-   "t": 158.102,
+   "t": 135.759,
    "name": "stomp"
   },
   {
-   "t": 158.296,
+   "t": 135.925,
    "name": "cheer"
   }
  ],
@@ -7553,737 +7862,6995 @@
    "text": "In this world,"
   },
   {
-   "t": 0.818,
+   "t": 0.596,
    "text": "whatever you {y}draw before"
   },
   {
-   "t": 1.987,
+   "t": 1.596,
    "text": "{y}midnight walks off the"
   },
   {
-   "t": 3.08,
+   "t": 2.531,
    "text": "paper at exactly {y}twelve"
   },
   {
-   "t": 4.211,
+   "t": 3.498,
    "text": "o'clock."
   },
   {
-   "t": 4.849,
+   "t": 4.138,
    "text": "That's why every {y}house"
   },
   {
-   "t": 5.943,
+   "t": 5.063,
    "text": "has a {y}Paper {y}Box."
   },
   {
-   "t": 7.053,
+   "t": 6.014,
    "text": "At {y}eleven,"
   },
   {
-   "t": 7.663,
+   "t": 6.5,
    "text": "every sheet gets {y}locked"
   },
   {
-   "t": 8.794,
+   "t": 7.62,
    "text": "inside."
   },
   {
-   "t": 9.394,
+   "t": 8.062,
    "text": "No exceptions."
   },
   {
-   "t": 10.316,
+   "t": 9.181,
    "text": "Most kids {y}draw something"
   },
   {
-   "t": 11.484,
+   "t": 10.167,
    "text": "small."
   },
   {
-   "t": 12.047,
+   "t": 10.63,
    "text": "A {y}puppy."
   },
   {
-   "t": 12.742,
+   "t": 11.198,
    "text": "A {y}bird."
   },
   {
-   "t": 13.399,
+   "t": 11.811,
    "text": "A {y}sandwich,"
   },
   {
-   "t": 14.047,
+   "t": 12.195,
    "text": "if they're hungry."
   },
   {
-   "t": 15.175,
+   "t": 13.165,
    "text": "I'd never {y}drawn anything."
   },
   {
-   "t": 16.624,
+   "t": 14.472,
    "text": "Every time I picked"
   },
   {
-   "t": 17.605,
+   "t": 15.139,
    "text": "up a {y}pencil,"
   },
   {
-   "t": 18.347,
+   "t": 15.563,
    "text": "it slipped right out"
   },
   {
-   "t": 19.365,
+   "t": 16.256,
    "text": "of my hand."
   },
   {
-   "t": 20.229,
+   "t": 17.012,
    "text": "Mom said I'd get"
   },
   {
-   "t": 21.097,
+   "t": 17.638,
    "text": "it one day."
   },
   {
-   "t": 21.961,
+   "t": 18.409,
    "text": "My little {y}brother {y}Leo"
   },
   {
-   "t": 23.017,
+   "t": 19.184,
    "text": "is the opposite."
   },
   {
-   "t": 24.07,
+   "t": 19.986,
    "text": "He's {y}seven,"
   },
   {
-   "t": 24.718,
+   "t": 20.442,
    "text": "and he draws {y}everything."
   },
   {
-   "t": 26.129,
+   "t": 21.708,
    "text": "So one night,"
   },
   {
-   "t": 26.909,
+   "t": 22.147,
    "text": "I asked him for"
   },
   {
-   "t": 27.739,
+   "t": 22.7,
    "text": "a favour."
   },
   {
-   "t": 28.471,
+   "t": 23.326,
    "text": "{y}\"Leo,"
   },
   {
-   "t": 28.798,
+   "t": 23.811,
    "text": "can you {y}draw me"
   },
   {
-   "t": 29.628,
+   "t": 24.367,
    "text": "a {y}friend?"
   },
   {
-   "t": 30.361,
+   "t": 24.84,
    "text": "Something {y}tiny?\""
   },
   {
-   "t": 31.319,
+   "t": 25.877,
    "text": "He grinned and drew"
   },
   {
-   "t": 32.3,
+   "t": 26.606,
    "text": "a little stick guy"
   },
   {
-   "t": 33.242,
+   "t": 27.42,
    "text": "with a huge smile."
   },
   {
-   "t": 34.427,
+   "t": 28.416,
    "text": "We named him {y}Scribbles."
   },
   {
-   "t": 35.801,
+   "t": 29.599,
    "text": "At {y}midnight,"
   },
   {
-   "t": 36.486,
+   "t": 30.059,
    "text": "the paper {y}wiggled."
   },
   {
-   "t": 37.615,
+   "t": 31.026,
    "text": "Then {y}Scribbles peeled himself"
   },
   {
-   "t": 38.972,
+   "t": 32.209,
    "text": "off the page,"
   },
   {
-   "t": 39.752,
+   "t": 32.783,
    "text": "stretched,"
   },
   {
-   "t": 40.306,
+   "t": 33.161,
    "text": "and {y}waved at me."
   },
   {
-   "t": 41.415,
+   "t": 34.253,
    "text": "Best night of my"
   },
   {
-   "t": 42.283,
+   "t": 34.946,
    "text": "life."
   },
   {
-   "t": 42.808,
+   "t": 35.419,
    "text": "{y}Scribbles came everywhere with"
   },
   {
-   "t": 44.203,
+   "t": 36.504,
    "text": "me."
   },
   {
-   "t": 44.653,
+   "t": 36.759,
    "text": "{y}School."
   },
   {
-   "t": 45.253,
+   "t": 37.148,
    "text": "The {y}park."
   },
   {
-   "t": 45.986,
+   "t": 37.945,
    "text": "He even sat on"
   },
   {
-   "t": 46.777,
+   "t": 38.487,
    "text": "my {y}shoulder at dinner."
   },
   {
-   "t": 48.113,
+   "t": 39.606,
    "text": "But then I noticed"
   },
   {
-   "t": 49.056,
+   "t": 40.279,
    "text": "something {y}weird."
   },
   {
-   "t": 50.052,
+   "t": 41.121,
    "text": "{y}Leo had stopped {y}drawing."
   },
   {
-   "t": 51.464,
+   "t": 42.39,
    "text": "He just sat at"
   },
   {
-   "t": 52.255,
+   "t": 43.062,
    "text": "his desk,"
   },
   {
-   "t": 52.828,
+   "t": 43.445,
    "text": "staring at a {y}blank"
   },
   {
-   "t": 53.771,
+   "t": 44.245,
    "text": "page."
   },
   {
-   "t": 54.296,
+   "t": 44.745,
    "text": "{y}\"Leo,"
   },
   {
-   "t": 54.623,
+   "t": 44.95,
    "text": "what's wrong?\""
   },
   {
-   "t": 55.506,
+   "t": 45.886,
    "text": "{y}\"Nothing,\""
   },
   {
-   "t": 55.865,
+   "t": 46.422,
    "text": "he said,"
   },
   {
-   "t": 56.399,
+   "t": 46.912,
    "text": "and hid the page"
   },
   {
-   "t": 57.267,
+   "t": 47.543,
    "text": "behind his back."
   },
   {
-   "t": 58.32,
+   "t": 48.472,
    "text": "That night,"
   },
   {
-   "t": 58.968,
+   "t": 49.16,
    "text": "at {y}11:58,"
   },
   {
-   "t": 59.502,
+   "t": 49.87,
    "text": "I heard a {y}pencil"
   },
   {
-   "t": 60.37,
+   "t": 50.532,
    "text": "scratching in his room."
   },
   {
-   "t": 61.743,
+   "t": 51.691,
    "text": "The {y}Paper {y}Box was"
   },
   {
-   "t": 62.648,
+   "t": 52.389,
    "text": "still {y}open."
   },
   {
-   "t": 63.456,
+   "t": 53.025,
    "text": "I {r}ran in."
   },
   {
-   "t": 64.245,
+   "t": 53.843,
    "text": "{y}Leo was {y}asleep on"
   },
   {
-   "t": 65.15,
+   "t": 54.596,
    "text": "his desk,"
   },
   {
-   "t": 65.723,
+   "t": 54.973,
    "text": "and under his arm"
   },
   {
-   "t": 66.628,
+   "t": 55.726,
    "text": "was a {y}drawing."
   },
   {
-   "t": 67.605,
+   "t": 56.478,
    "text": "A {r}giant."
   },
   {
-   "t": 68.3,
+   "t": 57.255,
    "text": "Taller than our {y}house."
   },
   {
-   "t": 69.636,
+   "t": 58.29,
    "text": "Too many {r}teeth."
   },
   {
-   "t": 70.651,
+   "t": 59.09,
    "text": "Long,"
   },
   {
-   "t": 71.016,
+   "t": 59.438,
    "text": "scratchy {y}arms."
   },
   {
-   "t": 71.937,
+   "t": 60.557,
    "text": "And at the bottom,"
   },
   {
-   "t": 72.962,
+   "t": 61.47,
    "text": "in crayon,"
   },
   {
-   "t": 73.572,
+   "t": 62.187,
    "text": "it said:"
   },
   {
-   "t": 74.107,
+   "t": 62.557,
    "text": "\"FOR {y}REN.\""
   },
   {
-   "t": 74.802,
+   "t": 63.31,
    "text": "The clock hit {y}twelve."
   },
   {
-   "t": 76.1,
+   "t": 64.418,
    "text": "The paper {y}ripped {y}open,"
   },
   {
-   "t": 77.276,
+   "t": 65.336,
    "text": "and the thing climbed"
   },
   {
-   "t": 78.332,
+   "t": 66.253,
    "text": "out,"
   },
   {
-   "t": 78.659,
+   "t": 66.433,
    "text": "ducking its head under"
   },
   {
-   "t": 79.753,
+   "t": 67.383,
    "text": "our ceiling."
   },
   {
-   "t": 80.598,
+   "t": 68.108,
    "text": "It looked straight at"
   },
   {
-   "t": 81.654,
+   "t": 68.856,
    "text": "me."
   },
   {
-   "t": 82.104,
+   "t": 69.214,
    "text": "I grabbed {y}Scribbles and"
   },
   {
-   "t": 83.235,
+   "t": 70.256,
    "text": "{r}ran."
   },
   {
-   "t": 83.722,
+   "t": 70.692,
    "text": "Down the stairs,"
   },
   {
-   "t": 84.615,
+   "t": 71.306,
    "text": "out the door,"
   },
   {
-   "t": 85.395,
+   "t": 71.83,
    "text": "into the street."
   },
   {
-   "t": 86.448,
+   "t": 72.651,
    "text": "The {r}giant {r}crashed through"
   },
   {
-   "t": 87.655,
+   "t": 73.574,
    "text": "the hedge right behind"
   },
   {
-   "t": 88.748,
+   "t": 74.409,
    "text": "us."
   },
   {
-   "t": 89.198,
+   "t": 74.766,
    "text": "{y}\"Ren!"
   },
   {
-   "t": 89.685,
+   "t": 75.293,
    "text": "An {y}eraser!\""
   },
   {
-   "t": 90.456,
+   "t": 76.044,
    "text": "{y}Scribbles squeaked."
   },
   {
-   "t": 91.565,
+   "t": 76.92,
    "text": "\"It's the only thing"
   },
   {
-   "t": 92.545,
+   "t": 77.648,
    "text": "that can stop a"
   },
   {
-   "t": 93.375,
+   "t": 78.264,
    "text": "{y}drawing!\""
   },
   {
-   "t": 94.013,
+   "t": 78.844,
    "text": "I {r}ran back inside"
   },
   {
-   "t": 94.918,
+   "t": 79.626,
    "text": "and grabbed the huge"
   },
   {
-   "t": 95.936,
+   "t": 80.506,
    "text": "{y}eraser from Mom's desk."
   },
   {
-   "t": 97.31,
+   "t": 81.685,
    "text": "The {r}giant reached for"
   },
   {
-   "t": 98.366,
+   "t": 82.468,
    "text": "me."
   },
   {
-   "t": 98.815,
+   "t": 82.795,
    "text": "I swung,"
   },
   {
-   "t": 99.35,
+   "t": 83.243,
    "text": "and its {y}fingers faded"
   },
   {
-   "t": 100.406,
+   "t": 84.383,
    "text": "into {y}grey {y}dust."
   },
   {
-   "t": 101.421,
+   "t": 85.4,
    "text": "It {r}roared."
   },
   {
-   "t": 102.191,
+   "t": 86.215,
    "text": "I swung again."
   },
   {
-   "t": 103.169,
+   "t": 87.107,
    "text": "Its whole arm {r}disappeared."
   },
   {
-   "t": 104.656,
+   "t": 88.605,
    "text": "Then the {y}eraser brushed"
   },
   {
-   "t": 105.787,
+   "t": 89.602,
    "text": "my hand."
   },
   {
-   "t": 106.482,
+   "t": 90.213,
    "text": "And my {y}fingers faded"
   },
   {
-   "t": 107.5,
+   "t": 91.152,
    "text": "{y}too."
   },
   {
-   "t": 107.987,
+   "t": 91.631,
    "text": "Grey {y}dust floated off"
   },
   {
-   "t": 109.043,
+   "t": 92.748,
    "text": "my {y}yellow skin."
   },
   {
-   "t": 110.058,
+   "t": 93.798,
    "text": "{y}Leo came running out"
   },
   {
-   "t": 111.076,
+   "t": 94.905,
    "text": "in his {y}pajamas,"
   },
   {
-   "t": 111.932,
+   "t": 95.908,
    "text": "crying."
   },
   {
-   "t": 112.532,
+   "t": 96.513,
    "text": "{r}\"Stop!"
   },
   {
-   "t": 113.057,
+   "t": 96.758,
    "text": "{y}Ren,"
   },
   {
-   "t": 113.385,
+   "t": 96.966,
    "text": "stop!"
   },
   {
-   "t": 113.91,
+   "t": 97.357,
    "text": "He's not bad!\""
   },
   {
-   "t": 114.85,
+   "t": 98.4,
    "text": "{y}\"Leo,"
   },
   {
-   "t": 115.177,
+   "t": 98.594,
    "text": "it was coming for"
   },
   {
-   "t": 116.082,
+   "t": 99.443,
    "text": "me!\""
   },
   {
-   "t": 116.532,
+   "t": 99.807,
    "text": "\"No!"
   },
   {
-   "t": 116.981,
+   "t": 100.001,
    "text": "I drew him to"
   },
   {
-   "t": 117.736,
+   "t": 100.865,
    "text": "{y}protect you!"
   },
   {
-   "t": 118.581,
+   "t": 101.745,
    "text": "The big kids at"
   },
   {
-   "t": 119.411,
+   "t": 102.405,
    "text": "{y}school keep pushing you."
   },
   {
-   "t": 120.822,
+   "t": 103.517,
    "text": "I wanted you to"
   },
   {
-   "t": 121.651,
+   "t": 104.166,
    "text": "have a {y}bodyguard.\""
   },
   {
-   "t": 122.742,
+   "t": 105.106,
    "text": "The {r}giant knelt down"
   },
   {
-   "t": 123.76,
+   "t": 105.961,
    "text": "and held out its"
   },
   {
-   "t": 124.628,
+   "t": 106.689,
    "text": "last hand."
   },
   {
-   "t": 125.398,
+   "t": 107.369,
    "text": "In its palm was"
   },
   {
-   "t": 126.227,
+   "t": 107.929,
    "text": "my {y}backpack,"
   },
   {
-   "t": 126.913,
+   "t": 108.396,
    "text": "the one the big"
   },
   {
-   "t": 127.742,
+   "t": 109.301,
    "text": "kids threw in the"
   },
   {
-   "t": 128.647,
+   "t": 109.972,
    "text": "{y}creek last week."
   },
   {
-   "t": 129.7,
+   "t": 110.844,
    "text": "Then I looked at"
   },
   {
-   "t": 130.568,
+   "t": 111.472,
    "text": "my fading {y}fingers again."
   },
   {
-   "t": 131.979,
+   "t": 112.612,
    "text": "{y}\"Leo..."
   },
   {
-   "t": 132.466,
+   "t": 113.297,
    "text": "why does the {y}eraser"
   },
   {
-   "t": 133.447,
+   "t": 114.088,
    "text": "work on me?\""
   },
   {
-   "t": 134.311,
+   "t": 114.914,
    "text": "He wiped his eyes."
   },
   {
-   "t": 135.496,
+   "t": 115.818,
    "text": "\"Because I drew you"
   },
   {
-   "t": 136.439,
+   "t": 116.634,
    "text": "{y}too.\""
   },
   {
-   "t": 136.926,
+   "t": 117.196,
    "text": "Two years ago,"
   },
   {
-   "t": 137.744,
+   "t": 117.864,
    "text": "{y}Leo was {y}lonely,"
   },
   {
-   "t": 138.599,
+   "t": 118.782,
    "text": "so he drew himself"
   },
   {
-   "t": 139.542,
+   "t": 119.495,
    "text": "a big {y}brother."
   },
   {
-   "t": 140.519,
+   "t": 120.362,
    "text": "He only had {y}three"
   },
   {
-   "t": 141.424,
+   "t": 121.164,
    "text": "{y}crayons left."
   },
   {
-   "t": 142.308,
+   "t": 121.861,
    "text": "{y}Yellow,"
   },
   {
-   "t": 142.748,
+   "t": 122.228,
    "text": "{y}blue and {y}green."
   },
   {
-   "t": 143.763,
+   "t": 123.361,
    "text": "That's why I can't"
   },
   {
-   "t": 144.706,
+   "t": 124.094,
    "text": "{y}draw."
   },
   {
-   "t": 145.231,
+   "t": 124.575,
    "text": "{y}Drawings can't make drawings."
   },
   {
-   "t": 146.831,
+   "t": 126.02,
    "text": "I should have been"
   },
   {
-   "t": 147.774,
+   "t": 126.633,
    "text": "{r}scared."
   },
   {
-   "t": 148.374,
+   "t": 127.141,
    "text": "But {y}Leo just picked"
   },
   {
-   "t": 149.355,
+   "t": 127.894,
    "text": "up his {y}crayons and"
   },
   {
-   "t": 150.297,
+   "t": 128.617,
    "text": "carefully coloured my {y}fingers"
   },
   {
-   "t": 151.655,
+   "t": 129.66,
    "text": "back in."
   },
   {
-   "t": 152.35,
+   "t": 130.316,
    "text": "\"There,\""
   },
   {
-   "t": 152.632,
+   "t": 130.867,
    "text": "he said."
   },
   {
-   "t": 153.327,
+   "t": 131.447,
    "text": "\"Good as {y}new.\""
   },
   {
-   "t": 154.229,
+   "t": 132.373,
    "text": "Now our {y}Paper {y}Box"
   },
   {
-   "t": 155.134,
+   "t": 133.186,
    "text": "stays {y}open."
   },
   {
-   "t": 155.942,
+   "t": 133.917,
    "text": "The {r}giant walks us"
   },
   {
-   "t": 156.885,
+   "t": 134.72,
    "text": "to {y}school every morning."
   },
   {
-   "t": 158.296,
+   "t": 135.925,
    "text": "And nobody {y}pushes me"
   },
   {
-   "t": 159.314,
+   "t": 136.925,
    "text": "anymore."
   }
  ],
- "captions": []
+ "captions": [
+  {
+   "t": 0.0,
+   "text": "In"
+  },
+  {
+   "t": 0.145,
+   "text": "this"
+  },
+  {
+   "t": 0.355,
+   "text": "world"
+  },
+  {
+   "t": 0.596,
+   "text": "whatever"
+  },
+  {
+   "t": 0.935,
+   "text": "you"
+  },
+  {
+   "t": 1.112,
+   "text": "{y}draw"
+  },
+  {
+   "t": 1.322,
+   "text": "before"
+  },
+  {
+   "t": 1.596,
+   "text": "{y}midnight"
+  },
+  {
+   "t": 1.934,
+   "text": "walks"
+  },
+  {
+   "t": 2.176,
+   "text": "off"
+  },
+  {
+   "t": 2.353,
+   "text": "the"
+  },
+  {
+   "t": 2.531,
+   "text": "paper"
+  },
+  {
+   "t": 2.773,
+   "text": "at"
+  },
+  {
+   "t": 2.918,
+   "text": "exactly"
+  },
+  {
+   "t": 3.224,
+   "text": "{y}twelve"
+  },
+  {
+   "t": 3.498,
+   "text": "o'clock"
+  },
+  {
+   "t": 4.138,
+   "text": "That's"
+  },
+  {
+   "t": 4.409,
+   "text": "why"
+  },
+  {
+   "t": 4.585,
+   "text": "every"
+  },
+  {
+   "t": 4.824,
+   "text": "{y}house"
+  },
+  {
+   "t": 5.063,
+   "text": "has"
+  },
+  {
+   "t": 5.239,
+   "text": "a"
+  },
+  {
+   "t": 5.35,
+   "text": "{y}Paper"
+  },
+  {
+   "t": 5.59,
+   "text": "{y}Box"
+  },
+  {
+   "t": 6.014,
+   "text": "At"
+  },
+  {
+   "t": 6.182,
+   "text": "{y}eleven"
+  },
+  {
+   "t": 6.5,
+   "text": "every"
+  },
+  {
+   "t": 6.78,
+   "text": "sheet"
+  },
+  {
+   "t": 7.06,
+   "text": "gets"
+  },
+  {
+   "t": 7.303,
+   "text": "{y}locked"
+  },
+  {
+   "t": 7.62,
+   "text": "inside"
+  },
+  {
+   "t": 8.062,
+   "text": "No"
+  },
+  {
+   "t": 8.257,
+   "text": "exceptions"
+  },
+  {
+   "t": 9.181,
+   "text": "Most"
+  },
+  {
+   "t": 9.387,
+   "text": "kids"
+  },
+  {
+   "t": 9.594,
+   "text": "{y}draw"
+  },
+  {
+   "t": 9.801,
+   "text": "something"
+  },
+  {
+   "t": 10.167,
+   "text": "small"
+  },
+  {
+   "t": 10.63,
+   "text": "A"
+  },
+  {
+   "t": 10.752,
+   "text": "{y}puppy"
+  },
+  {
+   "t": 11.198,
+   "text": "A"
+  },
+  {
+   "t": 11.358,
+   "text": "{y}bird"
+  },
+  {
+   "t": 11.811,
+   "text": "A"
+  },
+  {
+   "t": 11.907,
+   "text": "{y}sandwich"
+  },
+  {
+   "t": 12.195,
+   "text": "if"
+  },
+  {
+   "t": 12.319,
+   "text": "they're"
+  },
+  {
+   "t": 12.58,
+   "text": "hungry"
+  },
+  {
+   "t": 13.165,
+   "text": "I'd"
+  },
+  {
+   "t": 13.344,
+   "text": "never"
+  },
+  {
+   "t": 13.588,
+   "text": "{y}drawn"
+  },
+  {
+   "t": 13.832,
+   "text": "anything"
+  },
+  {
+   "t": 14.472,
+   "text": "Every"
+  },
+  {
+   "t": 14.664,
+   "text": "time"
+  },
+  {
+   "t": 14.831,
+   "text": "I"
+  },
+  {
+   "t": 14.921,
+   "text": "picked"
+  },
+  {
+   "t": 15.139,
+   "text": "up"
+  },
+  {
+   "t": 15.255,
+   "text": "a"
+  },
+  {
+   "t": 15.345,
+   "text": "{y}pencil"
+  },
+  {
+   "t": 15.563,
+   "text": "it"
+  },
+  {
+   "t": 15.678,
+   "text": "slipped"
+  },
+  {
+   "t": 15.922,
+   "text": "right"
+  },
+  {
+   "t": 16.115,
+   "text": "out"
+  },
+  {
+   "t": 16.256,
+   "text": "of"
+  },
+  {
+   "t": 16.371,
+   "text": "my"
+  },
+  {
+   "t": 16.487,
+   "text": "hand"
+  },
+  {
+   "t": 17.012,
+   "text": "Mom"
+  },
+  {
+   "t": 17.162,
+   "text": "said"
+  },
+  {
+   "t": 17.339,
+   "text": "I'd"
+  },
+  {
+   "t": 17.488,
+   "text": "get"
+  },
+  {
+   "t": 17.638,
+   "text": "it"
+  },
+  {
+   "t": 17.761,
+   "text": "one"
+  },
+  {
+   "t": 17.91,
+   "text": "day"
+  },
+  {
+   "t": 18.409,
+   "text": "My"
+  },
+  {
+   "t": 18.533,
+   "text": "little"
+  },
+  {
+   "t": 18.769,
+   "text": "{y}brother"
+  },
+  {
+   "t": 19.032,
+   "text": "{y}Leo"
+  },
+  {
+   "t": 19.184,
+   "text": "is"
+  },
+  {
+   "t": 19.309,
+   "text": "the"
+  },
+  {
+   "t": 19.461,
+   "text": "opposite"
+  },
+  {
+   "t": 19.986,
+   "text": "He's"
+  },
+  {
+   "t": 20.198,
+   "text": "{y}seven"
+  },
+  {
+   "t": 20.442,
+   "text": "and"
+  },
+  {
+   "t": 20.621,
+   "text": "he"
+  },
+  {
+   "t": 20.768,
+   "text": "draws"
+  },
+  {
+   "t": 21.012,
+   "text": "{y}everything"
+  },
+  {
+   "t": 21.708,
+   "text": "So"
+  },
+  {
+   "t": 21.821,
+   "text": "one"
+  },
+  {
+   "t": 21.959,
+   "text": "night"
+  },
+  {
+   "t": 22.147,
+   "text": "I"
+  },
+  {
+   "t": 22.235,
+   "text": "asked"
+  },
+  {
+   "t": 22.424,
+   "text": "him"
+  },
+  {
+   "t": 22.562,
+   "text": "for"
+  },
+  {
+   "t": 22.7,
+   "text": "a"
+  },
+  {
+   "t": 22.788,
+   "text": "favour"
+  },
+  {
+   "t": 23.326,
+   "text": "{y}Leo"
+  },
+  {
+   "t": 23.811,
+   "text": "can"
+  },
+  {
+   "t": 23.95,
+   "text": "you"
+  },
+  {
+   "t": 24.089,
+   "text": "{y}draw"
+  },
+  {
+   "t": 24.253,
+   "text": "me"
+  },
+  {
+   "t": 24.367,
+   "text": "a"
+  },
+  {
+   "t": 24.455,
+   "text": "{y}friend"
+  },
+  {
+   "t": 24.84,
+   "text": "Something"
+  },
+  {
+   "t": 25.263,
+   "text": "{y}tiny"
+  },
+  {
+   "t": 25.877,
+   "text": "He"
+  },
+  {
+   "t": 26.003,
+   "text": "grinned"
+  },
+  {
+   "t": 26.269,
+   "text": "and"
+  },
+  {
+   "t": 26.423,
+   "text": "drew"
+  },
+  {
+   "t": 26.606,
+   "text": "a"
+  },
+  {
+   "t": 26.704,
+   "text": "little"
+  },
+  {
+   "t": 27.038,
+   "text": "stick"
+  },
+  {
+   "t": 27.259,
+   "text": "guy"
+  },
+  {
+   "t": 27.42,
+   "text": "with"
+  },
+  {
+   "t": 27.611,
+   "text": "a"
+  },
+  {
+   "t": 27.714,
+   "text": "huge"
+  },
+  {
+   "t": 27.905,
+   "text": "smile"
+  },
+  {
+   "t": 28.416,
+   "text": "We"
+  },
+  {
+   "t": 28.557,
+   "text": "named"
+  },
+  {
+   "t": 28.793,
+   "text": "him"
+  },
+  {
+   "t": 28.966,
+   "text": "{y}Scribbles"
+  },
+  {
+   "t": 29.599,
+   "text": "At"
+  },
+  {
+   "t": 29.737,
+   "text": "{y}midnight"
+  },
+  {
+   "t": 30.059,
+   "text": "the"
+  },
+  {
+   "t": 30.227,
+   "text": "paper"
+  },
+  {
+   "t": 30.457,
+   "text": "{y}wiggled"
+  },
+  {
+   "t": 31.026,
+   "text": "Then"
+  },
+  {
+   "t": 31.24,
+   "text": "{y}Scribbles"
+  },
+  {
+   "t": 31.618,
+   "text": "peeled"
+  },
+  {
+   "t": 31.897,
+   "text": "himself"
+  },
+  {
+   "t": 32.209,
+   "text": "off"
+  },
+  {
+   "t": 32.389,
+   "text": "the"
+  },
+  {
+   "t": 32.57,
+   "text": "page"
+  },
+  {
+   "t": 32.783,
+   "text": "stretched"
+  },
+  {
+   "t": 33.161,
+   "text": "and"
+  },
+  {
+   "t": 33.342,
+   "text": "{y}waved"
+  },
+  {
+   "t": 33.588,
+   "text": "at"
+  },
+  {
+   "t": 33.736,
+   "text": "me"
+  },
+  {
+   "t": 34.253,
+   "text": "Best"
+  },
+  {
+   "t": 34.449,
+   "text": "night"
+  },
+  {
+   "t": 34.675,
+   "text": "of"
+  },
+  {
+   "t": 34.81,
+   "text": "my"
+  },
+  {
+   "t": 34.946,
+   "text": "life"
+  },
+  {
+   "t": 35.419,
+   "text": "{y}Scribbles"
+  },
+  {
+   "t": 35.756,
+   "text": "came"
+  },
+  {
+   "t": 35.947,
+   "text": "everywhere"
+  },
+  {
+   "t": 36.313,
+   "text": "with"
+  },
+  {
+   "t": 36.504,
+   "text": "me"
+  },
+  {
+   "t": 36.759,
+   "text": "{y}School"
+  },
+  {
+   "t": 37.148,
+   "text": "The"
+  },
+  {
+   "t": 37.4,
+   "text": "{y}park"
+  },
+  {
+   "t": 37.945,
+   "text": "He"
+  },
+  {
+   "t": 38.062,
+   "text": "even"
+  },
+  {
+   "t": 38.229,
+   "text": "sat"
+  },
+  {
+   "t": 38.371,
+   "text": "on"
+  },
+  {
+   "t": 38.487,
+   "text": "my"
+  },
+  {
+   "t": 38.604,
+   "text": "{y}shoulder"
+  },
+  {
+   "t": 38.875,
+   "text": "at"
+  },
+  {
+   "t": 38.991,
+   "text": "dinner"
+  },
+  {
+   "t": 39.606,
+   "text": "But"
+  },
+  {
+   "t": 39.754,
+   "text": "then"
+  },
+  {
+   "t": 39.929,
+   "text": "I"
+  },
+  {
+   "t": 40.024,
+   "text": "noticed"
+  },
+  {
+   "t": 40.279,
+   "text": "something"
+  },
+  {
+   "t": 40.589,
+   "text": "{y}weird"
+  },
+  {
+   "t": 41.121,
+   "text": "{y}Leo"
+  },
+  {
+   "t": 41.307,
+   "text": "had"
+  },
+  {
+   "t": 41.493,
+   "text": "stopped"
+  },
+  {
+   "t": 41.813,
+   "text": "{y}drawing"
+  },
+  {
+   "t": 42.39,
+   "text": "He"
+  },
+  {
+   "t": 42.534,
+   "text": "just"
+  },
+  {
+   "t": 42.742,
+   "text": "sat"
+  },
+  {
+   "t": 42.918,
+   "text": "at"
+  },
+  {
+   "t": 43.062,
+   "text": "his"
+  },
+  {
+   "t": 43.238,
+   "text": "desk"
+  },
+  {
+   "t": 43.445,
+   "text": "staring"
+  },
+  {
+   "t": 43.749,
+   "text": "at"
+  },
+  {
+   "t": 43.893,
+   "text": "a"
+  },
+  {
+   "t": 44.005,
+   "text": "{y}blank"
+  },
+  {
+   "t": 44.245,
+   "text": "page"
+  },
+  {
+   "t": 44.745,
+   "text": "{y}Leo"
+  },
+  {
+   "t": 44.95,
+   "text": "what's"
+  },
+  {
+   "t": 45.268,
+   "text": "wrong"
+  },
+  {
+   "t": 45.886,
+   "text": "{y}Nothing"
+  },
+  {
+   "t": 46.422,
+   "text": "he"
+  },
+  {
+   "t": 46.556,
+   "text": "said"
+  },
+  {
+   "t": 46.912,
+   "text": "and"
+  },
+  {
+   "t": 47.063,
+   "text": "hid"
+  },
+  {
+   "t": 47.214,
+   "text": "the"
+  },
+  {
+   "t": 47.365,
+   "text": "page"
+  },
+  {
+   "t": 47.543,
+   "text": "behind"
+  },
+  {
+   "t": 47.777,
+   "text": "his"
+  },
+  {
+   "t": 47.928,
+   "text": "back"
+  },
+  {
+   "t": 48.472,
+   "text": "That"
+  },
+  {
+   "t": 48.792,
+   "text": "night"
+  },
+  {
+   "t": 49.16,
+   "text": "at"
+  },
+  {
+   "t": 49.381,
+   "text": "{y}1158"
+  },
+  {
+   "t": 49.87,
+   "text": "I"
+  },
+  {
+   "t": 49.971,
+   "text": "heard"
+  },
+  {
+   "t": 50.187,
+   "text": "a"
+  },
+  {
+   "t": 50.288,
+   "text": "{y}pencil"
+  },
+  {
+   "t": 50.532,
+   "text": "scratching"
+  },
+  {
+   "t": 50.892,
+   "text": "in"
+  },
+  {
+   "t": 51.021,
+   "text": "his"
+  },
+  {
+   "t": 51.179,
+   "text": "room"
+  },
+  {
+   "t": 51.691,
+   "text": "The"
+  },
+  {
+   "t": 51.851,
+   "text": "{y}Paper"
+  },
+  {
+   "t": 52.069,
+   "text": "{y}Box"
+  },
+  {
+   "t": 52.229,
+   "text": "was"
+  },
+  {
+   "t": 52.389,
+   "text": "still"
+  },
+  {
+   "t": 52.607,
+   "text": "{y}open"
+  },
+  {
+   "t": 53.025,
+   "text": "I"
+  },
+  {
+   "t": 53.16,
+   "text": "{r}ran"
+  },
+  {
+   "t": 53.372,
+   "text": "in"
+  },
+  {
+   "t": 53.843,
+   "text": "{y}Leo"
+  },
+  {
+   "t": 54.016,
+   "text": "was"
+  },
+  {
+   "t": 54.189,
+   "text": "{y}asleep"
+  },
+  {
+   "t": 54.455,
+   "text": "on"
+  },
+  {
+   "t": 54.596,
+   "text": "his"
+  },
+  {
+   "t": 54.769,
+   "text": "desk"
+  },
+  {
+   "t": 54.973,
+   "text": "and"
+  },
+  {
+   "t": 55.145,
+   "text": "under"
+  },
+  {
+   "t": 55.381,
+   "text": "his"
+  },
+  {
+   "t": 55.553,
+   "text": "arm"
+  },
+  {
+   "t": 55.726,
+   "text": "was"
+  },
+  {
+   "t": 55.898,
+   "text": "a"
+  },
+  {
+   "t": 56.008,
+   "text": "{y}drawing"
+  },
+  {
+   "t": 56.478,
+   "text": "A"
+  },
+  {
+   "t": 56.657,
+   "text": "{r}giant"
+  },
+  {
+   "t": 57.255,
+   "text": "Taller"
+  },
+  {
+   "t": 57.513,
+   "text": "than"
+  },
+  {
+   "t": 57.71,
+   "text": "our"
+  },
+  {
+   "t": 57.877,
+   "text": "{y}house"
+  },
+  {
+   "t": 58.29,
+   "text": "Too"
+  },
+  {
+   "t": 58.47,
+   "text": "many"
+  },
+  {
+   "t": 58.683,
+   "text": "{r}teeth"
+  },
+  {
+   "t": 59.09,
+   "text": "Long"
+  },
+  {
+   "t": 59.438,
+   "text": "scratchy"
+  },
+  {
+   "t": 60.0,
+   "text": "{y}arms"
+  },
+  {
+   "t": 60.557,
+   "text": "And"
+  },
+  {
+   "t": 60.766,
+   "text": "at"
+  },
+  {
+   "t": 60.937,
+   "text": "the"
+  },
+  {
+   "t": 61.147,
+   "text": "bottom"
+  },
+  {
+   "t": 61.47,
+   "text": "in"
+  },
+  {
+   "t": 61.641,
+   "text": "crayon"
+  },
+  {
+   "t": 62.187,
+   "text": "it"
+  },
+  {
+   "t": 62.338,
+   "text": "said"
+  },
+  {
+   "t": 62.557,
+   "text": "FOR"
+  },
+  {
+   "t": 62.741,
+   "text": "{y}REN"
+  },
+  {
+   "t": 63.31,
+   "text": "The"
+  },
+  {
+   "t": 63.49,
+   "text": "clock"
+  },
+  {
+   "t": 63.736,
+   "text": "hit"
+  },
+  {
+   "t": 63.917,
+   "text": "{y}twelve"
+  },
+  {
+   "t": 64.418,
+   "text": "The"
+  },
+  {
+   "t": 64.598,
+   "text": "paper"
+  },
+  {
+   "t": 64.844,
+   "text": "{y}ripped"
+  },
+  {
+   "t": 65.123,
+   "text": "{y}open"
+  },
+  {
+   "t": 65.336,
+   "text": "and"
+  },
+  {
+   "t": 65.516,
+   "text": "the"
+  },
+  {
+   "t": 65.696,
+   "text": "thing"
+  },
+  {
+   "t": 65.942,
+   "text": "climbed"
+  },
+  {
+   "t": 66.253,
+   "text": "out"
+  },
+  {
+   "t": 66.433,
+   "text": "ducking"
+  },
+  {
+   "t": 66.744,
+   "text": "its"
+  },
+  {
+   "t": 66.925,
+   "text": "head"
+  },
+  {
+   "t": 67.137,
+   "text": "under"
+  },
+  {
+   "t": 67.383,
+   "text": "our"
+  },
+  {
+   "t": 67.563,
+   "text": "ceiling"
+  },
+  {
+   "t": 68.108,
+   "text": "It"
+  },
+  {
+   "t": 68.228,
+   "text": "looked"
+  },
+  {
+   "t": 68.455,
+   "text": "straight"
+  },
+  {
+   "t": 68.735,
+   "text": "at"
+  },
+  {
+   "t": 68.856,
+   "text": "me"
+  },
+  {
+   "t": 69.214,
+   "text": "I"
+  },
+  {
+   "t": 69.336,
+   "text": "grabbed"
+  },
+  {
+   "t": 69.666,
+   "text": "{y}Scribbles"
+  },
+  {
+   "t": 70.065,
+   "text": "and"
+  },
+  {
+   "t": 70.256,
+   "text": "{r}ran"
+  },
+  {
+   "t": 70.692,
+   "text": "Down"
+  },
+  {
+   "t": 70.886,
+   "text": "the"
+  },
+  {
+   "t": 71.051,
+   "text": "stairs"
+  },
+  {
+   "t": 71.306,
+   "text": "out"
+  },
+  {
+   "t": 71.471,
+   "text": "the"
+  },
+  {
+   "t": 71.636,
+   "text": "door"
+  },
+  {
+   "t": 71.83,
+   "text": "into"
+  },
+  {
+   "t": 72.025,
+   "text": "the"
+  },
+  {
+   "t": 72.19,
+   "text": "street"
+  },
+  {
+   "t": 72.651,
+   "text": "The"
+  },
+  {
+   "t": 72.81,
+   "text": "{r}giant"
+  },
+  {
+   "t": 73.026,
+   "text": "{r}crashed"
+  },
+  {
+   "t": 73.3,
+   "text": "through"
+  },
+  {
+   "t": 73.574,
+   "text": "the"
+  },
+  {
+   "t": 73.732,
+   "text": "hedge"
+  },
+  {
+   "t": 73.948,
+   "text": "right"
+  },
+  {
+   "t": 74.164,
+   "text": "behind"
+  },
+  {
+   "t": 74.409,
+   "text": "us"
+  },
+  {
+   "t": 74.766,
+   "text": "{y}Ren"
+  },
+  {
+   "t": 75.293,
+   "text": "An"
+  },
+  {
+   "t": 75.506,
+   "text": "{y}eraser"
+  },
+  {
+   "t": 76.044,
+   "text": "{y}Scribbles"
+  },
+  {
+   "t": 76.404,
+   "text": "squeaked"
+  },
+  {
+   "t": 76.92,
+   "text": "It's"
+  },
+  {
+   "t": 77.102,
+   "text": "the"
+  },
+  {
+   "t": 77.256,
+   "text": "only"
+  },
+  {
+   "t": 77.438,
+   "text": "thing"
+  },
+  {
+   "t": 77.648,
+   "text": "that"
+  },
+  {
+   "t": 77.83,
+   "text": "can"
+  },
+  {
+   "t": 77.984,
+   "text": "stop"
+  },
+  {
+   "t": 78.166,
+   "text": "a"
+  },
+  {
+   "t": 78.264,
+   "text": "{y}drawing"
+  },
+  {
+   "t": 78.844,
+   "text": "I"
+  },
+  {
+   "t": 78.958,
+   "text": "{r}ran"
+  },
+  {
+   "t": 79.138,
+   "text": "back"
+  },
+  {
+   "t": 79.349,
+   "text": "inside"
+  },
+  {
+   "t": 79.626,
+   "text": "and"
+  },
+  {
+   "t": 79.806,
+   "text": "grabbed"
+  },
+  {
+   "t": 80.115,
+   "text": "the"
+  },
+  {
+   "t": 80.294,
+   "text": "huge"
+  },
+  {
+   "t": 80.506,
+   "text": "{y}eraser"
+  },
+  {
+   "t": 80.783,
+   "text": "from"
+  },
+  {
+   "t": 80.995,
+   "text": "Mom's"
+  },
+  {
+   "t": 81.239,
+   "text": "desk"
+  },
+  {
+   "t": 81.685,
+   "text": "The"
+  },
+  {
+   "t": 81.838,
+   "text": "{r}giant"
+  },
+  {
+   "t": 82.048,
+   "text": "reached"
+  },
+  {
+   "t": 82.314,
+   "text": "for"
+  },
+  {
+   "t": 82.468,
+   "text": "me"
+  },
+  {
+   "t": 82.795,
+   "text": "I"
+  },
+  {
+   "t": 82.937,
+   "text": "swung"
+  },
+  {
+   "t": 83.243,
+   "text": "and"
+  },
+  {
+   "t": 83.467,
+   "text": "its"
+  },
+  {
+   "t": 83.691,
+   "text": "{y}fingers"
+  },
+  {
+   "t": 84.077,
+   "text": "faded"
+  },
+  {
+   "t": 84.383,
+   "text": "into"
+  },
+  {
+   "t": 84.647,
+   "text": "{y}grey"
+  },
+  {
+   "t": 84.912,
+   "text": "{y}dust"
+  },
+  {
+   "t": 85.4,
+   "text": "It"
+  },
+  {
+   "t": 85.615,
+   "text": "{r}roared"
+  },
+  {
+   "t": 86.215,
+   "text": "I"
+  },
+  {
+   "t": 86.352,
+   "text": "swung"
+  },
+  {
+   "t": 86.645,
+   "text": "again"
+  },
+  {
+   "t": 87.107,
+   "text": "Its"
+  },
+  {
+   "t": 87.315,
+   "text": "whole"
+  },
+  {
+   "t": 87.599,
+   "text": "arm"
+  },
+  {
+   "t": 87.807,
+   "text": "{r}disappeared"
+  },
+  {
+   "t": 88.605,
+   "text": "Then"
+  },
+  {
+   "t": 88.821,
+   "text": "the"
+  },
+  {
+   "t": 89.004,
+   "text": "{y}eraser"
+  },
+  {
+   "t": 89.286,
+   "text": "brushed"
+  },
+  {
+   "t": 89.602,
+   "text": "my"
+  },
+  {
+   "t": 89.752,
+   "text": "hand"
+  },
+  {
+   "t": 90.213,
+   "text": "And"
+  },
+  {
+   "t": 90.404,
+   "text": "my"
+  },
+  {
+   "t": 90.56,
+   "text": "{y}fingers"
+  },
+  {
+   "t": 90.891,
+   "text": "faded"
+  },
+  {
+   "t": 91.152,
+   "text": "{y}too"
+  },
+  {
+   "t": 91.631,
+   "text": "Grey"
+  },
+  {
+   "t": 91.89,
+   "text": "{y}dust"
+  },
+  {
+   "t": 92.15,
+   "text": "floated"
+  },
+  {
+   "t": 92.529,
+   "text": "off"
+  },
+  {
+   "t": 92.748,
+   "text": "my"
+  },
+  {
+   "t": 92.928,
+   "text": "{y}yellow"
+  },
+  {
+   "t": 93.267,
+   "text": "skin"
+  },
+  {
+   "t": 93.798,
+   "text": "{y}Leo"
+  },
+  {
+   "t": 94.023,
+   "text": "came"
+  },
+  {
+   "t": 94.29,
+   "text": "running"
+  },
+  {
+   "t": 94.679,
+   "text": "out"
+  },
+  {
+   "t": 94.905,
+   "text": "in"
+  },
+  {
+   "t": 95.089,
+   "text": "his"
+  },
+  {
+   "t": 95.315,
+   "text": "{y}pajamas"
+  },
+  {
+   "t": 95.908,
+   "text": "crying"
+  },
+  {
+   "t": 96.513,
+   "text": "{r}Stop"
+  },
+  {
+   "t": 96.758,
+   "text": "{y}Ren"
+  },
+  {
+   "t": 96.966,
+   "text": "stop"
+  },
+  {
+   "t": 97.357,
+   "text": "He's"
+  },
+  {
+   "t": 97.635,
+   "text": "not"
+  },
+  {
+   "t": 97.87,
+   "text": "bad"
+  },
+  {
+   "t": 98.4,
+   "text": "{y}Leo"
+  },
+  {
+   "t": 98.594,
+   "text": "it"
+  },
+  {
+   "t": 98.754,
+   "text": "was"
+  },
+  {
+   "t": 98.948,
+   "text": "coming"
+  },
+  {
+   "t": 99.249,
+   "text": "for"
+  },
+  {
+   "t": 99.443,
+   "text": "me"
+  },
+  {
+   "t": 99.807,
+   "text": "No"
+  },
+  {
+   "t": 100.001,
+   "text": "I"
+  },
+  {
+   "t": 100.152,
+   "text": "drew"
+  },
+  {
+   "t": 100.433,
+   "text": "him"
+  },
+  {
+   "t": 100.671,
+   "text": "to"
+  },
+  {
+   "t": 100.865,
+   "text": "{y}protect"
+  },
+  {
+   "t": 101.275,
+   "text": "you"
+  },
+  {
+   "t": 101.745,
+   "text": "The"
+  },
+  {
+   "t": 101.91,
+   "text": "big"
+  },
+  {
+   "t": 102.075,
+   "text": "kids"
+  },
+  {
+   "t": 102.27,
+   "text": "at"
+  },
+  {
+   "t": 102.405,
+   "text": "{y}school"
+  },
+  {
+   "t": 102.66,
+   "text": "keep"
+  },
+  {
+   "t": 102.855,
+   "text": "pushing"
+  },
+  {
+   "t": 103.14,
+   "text": "you"
+  },
+  {
+   "t": 103.517,
+   "text": "I"
+  },
+  {
+   "t": 103.62,
+   "text": "wanted"
+  },
+  {
+   "t": 103.871,
+   "text": "you"
+  },
+  {
+   "t": 104.034,
+   "text": "to"
+  },
+  {
+   "t": 104.166,
+   "text": "have"
+  },
+  {
+   "t": 104.358,
+   "text": "a"
+  },
+  {
+   "t": 104.462,
+   "text": "{y}bodyguard"
+  },
+  {
+   "t": 105.106,
+   "text": "The"
+  },
+  {
+   "t": 105.28,
+   "text": "{r}giant"
+  },
+  {
+   "t": 105.518,
+   "text": "knelt"
+  },
+  {
+   "t": 105.755,
+   "text": "down"
+  },
+  {
+   "t": 105.961,
+   "text": "and"
+  },
+  {
+   "t": 106.135,
+   "text": "held"
+  },
+  {
+   "t": 106.341,
+   "text": "out"
+  },
+  {
+   "t": 106.515,
+   "text": "its"
+  },
+  {
+   "t": 106.689,
+   "text": "last"
+  },
+  {
+   "t": 106.895,
+   "text": "hand"
+  },
+  {
+   "t": 107.369,
+   "text": "In"
+  },
+  {
+   "t": 107.483,
+   "text": "its"
+  },
+  {
+   "t": 107.623,
+   "text": "palm"
+  },
+  {
+   "t": 107.789,
+   "text": "was"
+  },
+  {
+   "t": 107.929,
+   "text": "my"
+  },
+  {
+   "t": 108.043,
+   "text": "{y}backpack"
+  },
+  {
+   "t": 108.396,
+   "text": "the"
+  },
+  {
+   "t": 108.839,
+   "text": "one"
+  },
+  {
+   "t": 108.993,
+   "text": "the"
+  },
+  {
+   "t": 109.147,
+   "text": "big"
+  },
+  {
+   "t": 109.301,
+   "text": "kids"
+  },
+  {
+   "t": 109.483,
+   "text": "threw"
+  },
+  {
+   "t": 109.693,
+   "text": "in"
+  },
+  {
+   "t": 109.818,
+   "text": "the"
+  },
+  {
+   "t": 109.972,
+   "text": "{y}creek"
+  },
+  {
+   "t": 110.182,
+   "text": "last"
+  },
+  {
+   "t": 110.364,
+   "text": "week"
+  },
+  {
+   "t": 110.844,
+   "text": "Then"
+  },
+  {
+   "t": 111.022,
+   "text": "I"
+  },
+  {
+   "t": 111.117,
+   "text": "looked"
+  },
+  {
+   "t": 111.349,
+   "text": "at"
+  },
+  {
+   "t": 111.472,
+   "text": "my"
+  },
+  {
+   "t": 111.595,
+   "text": "fading"
+  },
+  {
+   "t": 111.828,
+   "text": "{y}fingers"
+  },
+  {
+   "t": 112.087,
+   "text": "again"
+  },
+  {
+   "t": 112.612,
+   "text": "{y}Leo"
+  },
+  {
+   "t": 113.297,
+   "text": "why"
+  },
+  {
+   "t": 113.464,
+   "text": "does"
+  },
+  {
+   "t": 113.662,
+   "text": "the"
+  },
+  {
+   "t": 113.829,
+   "text": "{y}eraser"
+  },
+  {
+   "t": 114.088,
+   "text": "work"
+  },
+  {
+   "t": 114.285,
+   "text": "on"
+  },
+  {
+   "t": 114.422,
+   "text": "me"
+  },
+  {
+   "t": 114.914,
+   "text": "He"
+  },
+  {
+   "t": 115.056,
+   "text": "wiped"
+  },
+  {
+   "t": 115.294,
+   "text": "his"
+  },
+  {
+   "t": 115.467,
+   "text": "eyes"
+  },
+  {
+   "t": 115.818,
+   "text": "Because"
+  },
+  {
+   "t": 116.128,
+   "text": "I"
+  },
+  {
+   "t": 116.243,
+   "text": "drew"
+  },
+  {
+   "t": 116.455,
+   "text": "you"
+  },
+  {
+   "t": 116.634,
+   "text": "{y}too"
+  },
+  {
+   "t": 117.196,
+   "text": "Two"
+  },
+  {
+   "t": 117.395,
+   "text": "years"
+  },
+  {
+   "t": 117.666,
+   "text": "ago"
+  },
+  {
+   "t": 117.864,
+   "text": "{y}Leo"
+  },
+  {
+   "t": 118.063,
+   "text": "was"
+  },
+  {
+   "t": 118.262,
+   "text": "{y}lonely"
+  },
+  {
+   "t": 118.782,
+   "text": "so"
+  },
+  {
+   "t": 118.91,
+   "text": "he"
+  },
+  {
+   "t": 119.039,
+   "text": "drew"
+  },
+  {
+   "t": 119.224,
+   "text": "himself"
+  },
+  {
+   "t": 119.495,
+   "text": "a"
+  },
+  {
+   "t": 119.594,
+   "text": "big"
+  },
+  {
+   "t": 119.751,
+   "text": "{y}brother"
+  },
+  {
+   "t": 120.362,
+   "text": "He"
+  },
+  {
+   "t": 120.512,
+   "text": "only"
+  },
+  {
+   "t": 120.729,
+   "text": "had"
+  },
+  {
+   "t": 120.913,
+   "text": "{y}three"
+  },
+  {
+   "t": 121.164,
+   "text": "{y}crayons"
+  },
+  {
+   "t": 121.481,
+   "text": "left"
+  },
+  {
+   "t": 121.861,
+   "text": "{y}Yellow"
+  },
+  {
+   "t": 122.228,
+   "text": "{y}blue"
+  },
+  {
+   "t": 122.509,
+   "text": "and"
+  },
+  {
+   "t": 122.746,
+   "text": "{y}green"
+  },
+  {
+   "t": 123.361,
+   "text": "That's"
+  },
+  {
+   "t": 123.61,
+   "text": "why"
+  },
+  {
+   "t": 123.771,
+   "text": "I"
+  },
+  {
+   "t": 123.874,
+   "text": "can't"
+  },
+  {
+   "t": 124.094,
+   "text": "{y}draw"
+  },
+  {
+   "t": 124.575,
+   "text": "{y}Drawings"
+  },
+  {
+   "t": 124.932,
+   "text": "can't"
+  },
+  {
+   "t": 125.187,
+   "text": "make"
+  },
+  {
+   "t": 125.408,
+   "text": "drawings"
+  },
+  {
+   "t": 126.02,
+   "text": "I"
+  },
+  {
+   "t": 126.106,
+   "text": "should"
+  },
+  {
+   "t": 126.314,
+   "text": "have"
+  },
+  {
+   "t": 126.473,
+   "text": "been"
+  },
+  {
+   "t": 126.633,
+   "text": "{r}scared"
+  },
+  {
+   "t": 127.141,
+   "text": "But"
+  },
+  {
+   "t": 127.3,
+   "text": "{y}Leo"
+  },
+  {
+   "t": 127.459,
+   "text": "just"
+  },
+  {
+   "t": 127.648,
+   "text": "picked"
+  },
+  {
+   "t": 127.894,
+   "text": "up"
+  },
+  {
+   "t": 128.024,
+   "text": "his"
+  },
+  {
+   "t": 128.183,
+   "text": "{y}crayons"
+  },
+  {
+   "t": 128.458,
+   "text": "and"
+  },
+  {
+   "t": 128.617,
+   "text": "carefully"
+  },
+  {
+   "t": 128.95,
+   "text": "coloured"
+  },
+  {
+   "t": 129.254,
+   "text": "my"
+  },
+  {
+   "t": 129.385,
+   "text": "{y}fingers"
+  },
+  {
+   "t": 129.66,
+   "text": "back"
+  },
+  {
+   "t": 129.848,
+   "text": "in"
+  },
+  {
+   "t": 130.316,
+   "text": "There"
+  },
+  {
+   "t": 130.867,
+   "text": "he"
+  },
+  {
+   "t": 130.998,
+   "text": "said"
+  },
+  {
+   "t": 131.447,
+   "text": "Good"
+  },
+  {
+   "t": 131.659,
+   "text": "as"
+  },
+  {
+   "t": 131.806,
+   "text": "{y}new"
+  },
+  {
+   "t": 132.373,
+   "text": "Now"
+  },
+  {
+   "t": 132.559,
+   "text": "our"
+  },
+  {
+   "t": 132.746,
+   "text": "{y}Paper"
+  },
+  {
+   "t": 133.0,
+   "text": "{y}Box"
+  },
+  {
+   "t": 133.186,
+   "text": "stays"
+  },
+  {
+   "t": 133.44,
+   "text": "{y}open"
+  },
+  {
+   "t": 133.917,
+   "text": "The"
+  },
+  {
+   "t": 134.094,
+   "text": "{r}giant"
+  },
+  {
+   "t": 134.334,
+   "text": "walks"
+  },
+  {
+   "t": 134.575,
+   "text": "us"
+  },
+  {
+   "t": 134.72,
+   "text": "to"
+  },
+  {
+   "t": 134.864,
+   "text": "{y}school"
+  },
+  {
+   "t": 135.137,
+   "text": "every"
+  },
+  {
+   "t": 135.378,
+   "text": "morning"
+  },
+  {
+   "t": 135.925,
+   "text": "And"
+  },
+  {
+   "t": 136.129,
+   "text": "nobody"
+  },
+  {
+   "t": 136.444,
+   "text": "{y}pushes"
+  },
+  {
+   "t": 136.758,
+   "text": "me"
+  },
+  {
+   "t": 136.925,
+   "text": "anymore"
+  },
+  {
+   "t": 137.277,
+   "text": ""
+  }
+ ],
+ "voiceEnv": {
+  "fps": 30,
+  "v": [
+   0,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   2,
+   2,
+   3,
+   2,
+   1,
+   1,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   0,
+   0,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   3,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   1,
+   3,
+   3,
+   3,
+   2,
+   0,
+   1,
+   1,
+   3,
+   3,
+   2,
+   0,
+   0,
+   3,
+   1,
+   0,
+   1,
+   3,
+   3,
+   2,
+   0,
+   1,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   3,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   2,
+   1,
+   0,
+   1,
+   0,
+   3,
+   3,
+   3,
+   3,
+   1,
+   2,
+   0,
+   0,
+   0,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   2,
+   1,
+   2,
+   3,
+   3,
+   3,
+   1,
+   0,
+   3,
+   3,
+   3,
+   1,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   3,
+   2,
+   2,
+   1,
+   1,
+   1,
+   2,
+   2,
+   1,
+   3,
+   0,
+   0,
+   1,
+   3,
+   3,
+   0,
+   1,
+   3,
+   1,
+   1,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   3,
+   2,
+   2,
+   1,
+   0,
+   2,
+   3,
+   3,
+   1,
+   1,
+   1,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   2,
+   3,
+   2,
+   0,
+   0,
+   1,
+   3,
+   2,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   2,
+   0,
+   0,
+   1,
+   3,
+   2,
+   2,
+   1,
+   1,
+   2,
+   3,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   1,
+   2,
+   3,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   1,
+   0,
+   0,
+   1,
+   3,
+   3,
+   1,
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   3,
+   2,
+   0,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   1,
+   0,
+   1,
+   2,
+   3,
+   2,
+   0,
+   1,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   2,
+   1,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   2,
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   0,
+   1,
+   2,
+   1,
+   0,
+   2,
+   2,
+   2,
+   1,
+   2,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   2,
+   1,
+   3,
+   3,
+   2,
+   2,
+   3,
+   1,
+   1,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   0,
+   1,
+   2,
+   3,
+   3,
+   3,
+   1,
+   0,
+   0,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   2,
+   3,
+   2,
+   1,
+   2,
+   3,
+   3,
+   2,
+   3,
+   3,
+   1,
+   0,
+   3,
+   2,
+   0,
+   2,
+   3,
+   0,
+   2,
+   2,
+   0,
+   0,
+   2,
+   3,
+   2,
+   2,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   3,
+   0,
+   0,
+   1,
+   2,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   3,
+   3,
+   2,
+   3,
+   2,
+   1,
+   1,
+   2,
+   3,
+   2,
+   3,
+   2,
+   1,
+   1,
+   2,
+   1,
+   2,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   2,
+   3,
+   3,
+   2,
+   3,
+   3,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   0,
+   2,
+   3,
+   3,
+   3,
+   2,
+   1,
+   0,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   2,
+   1,
+   1,
+   1,
+   1,
+   3,
+   3,
+   2,
+   1,
+   2,
+   1,
+   1,
+   2,
+   2,
+   3,
+   3,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   0,
+   1,
+   3,
+   3,
+   1,
+   1,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   3,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   0,
+   2,
+   2,
+   1,
+   0,
+   2,
+   3,
+   3,
+   1,
+   0,
+   1,
+   3,
+   3,
+   3,
+   2,
+   1,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   2,
+   1,
+   2,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   3,
+   2,
+   0,
+   0,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   2,
+   1,
+   2,
+   3,
+   2,
+   1,
+   1,
+   1,
+   1,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   2,
+   1,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   3,
+   2,
+   0,
+   0,
+   0,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   1,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   3,
+   3,
+   1,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   2,
+   1,
+   3,
+   3,
+   3,
+   1,
+   2,
+   3,
+   2,
+   2,
+   2,
+   0,
+   0,
+   2,
+   0,
+   0,
+   2,
+   3,
+   2,
+   0,
+   1,
+   3,
+   2,
+   2,
+   2,
+   3,
+   3,
+   1,
+   1,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   0,
+   2,
+   3,
+   2,
+   2,
+   3,
+   2,
+   1,
+   0,
+   0,
+   1,
+   1,
+   2,
+   3,
+   3,
+   2,
+   2,
+   3,
+   2,
+   2,
+   1,
+   3,
+   3,
+   3,
+   1,
+   1,
+   3,
+   3,
+   2,
+   0,
+   0,
+   2,
+   0,
+   0,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   3,
+   3,
+   2,
+   1,
+   0,
+   1,
+   1,
+   0,
+   1,
+   2,
+   3,
+   2,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   2,
+   2,
+   0,
+   1,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   2,
+   3,
+   2,
+   2,
+   3,
+   2,
+   1,
+   1,
+   2,
+   3,
+   3,
+   2,
+   1,
+   0,
+   2,
+   3,
+   3,
+   1,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   0,
+   0,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   1,
+   2,
+   2,
+   0,
+   0,
+   0,
+   1,
+   3,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   1,
+   1,
+   1,
+   3,
+   3,
+   2,
+   3,
+   2,
+   2,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   2,
+   2,
+   3,
+   3,
+   2,
+   0,
+   0,
+   2,
+   3,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   0,
+   1,
+   3,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   1,
+   1,
+   1,
+   2,
+   3,
+   2,
+   0,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   2,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0,
+   1,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   1,
+   3,
+   2,
+   1,
+   1,
+   1,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   3,
+   2,
+   1,
+   0,
+   1,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   2,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0,
+   0,
+   2,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   3,
+   3,
+   0,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3,
+   2,
+   0,
+   2,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   2,
+   1,
+   1,
+   1,
+   3,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   2,
+   2,
+   3,
+   2,
+   1,
+   3,
+   2,
+   0,
+   1,
+   2,
+   3,
+   3,
+   2,
+   2,
+   1,
+   0,
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   3,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   1,
+   1,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   1,
+   3,
+   2,
+   3,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   0,
+   2,
+   3,
+   0,
+   0,
+   1,
+   2,
+   2,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   0,
+   0,
+   1,
+   3,
+   3,
+   2,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   0,
+   3,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   0,
+   1,
+   3,
+   3,
+   1,
+   1,
+   3,
+   1,
+   2,
+   3,
+   2,
+   2,
+   0,
+   1,
+   0,
+   2,
+   2,
+   1,
+   1,
+   0,
+   3,
+   3,
+   2,
+   3,
+   3,
+   3,
+   1,
+   0,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   3,
+   3,
+   2,
+   0,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   2,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   3,
+   2,
+   3,
+   3,
+   2,
+   3,
+   3,
+   3,
+   3,
+   1,
+   3,
+   2,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   3,
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   2,
+   1,
+   1,
+   2,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   2,
+   3,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   0,
+   1,
+   1,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   2,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   0,
+   2,
+   3,
+   1,
+   0,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   0,
+   0,
+   1,
+   2,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   0,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   0,
+   2,
+   2,
+   3,
+   3,
+   3,
+   1,
+   0,
+   0,
+   3,
+   3,
+   0,
+   0,
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   1,
+   1,
+   3,
+   3,
+   2,
+   0,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   3,
+   3,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   1,
+   0,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   3,
+   3,
+   2,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3,
+   2,
+   0,
+   2,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   3,
+   3,
+   1,
+   0,
+   2,
+   2,
+   3,
+   3,
+   2,
+   0,
+   1,
+   1,
+   2,
+   3,
+   3,
+   2,
+   3,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   1,
+   2,
+   3,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   2,
+   2,
+   0,
+   1,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   2,
+   1,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   1,
+   1,
+   1,
+   0,
+   3,
+   3,
+   2,
+   2,
+   3,
+   2,
+   1,
+   3,
+   3,
+   3,
+   2,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   1,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   2,
+   3,
+   3,
+   1,
+   0,
+   2,
+   2,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   3,
+   3,
+   2,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   3,
+   3,
+   2,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   2,
+   1,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   1,
+   0,
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   3,
+   3,
+   2,
+   0,
+   1,
+   3,
+   2,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   3,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   0,
+   2,
+   3,
+   2,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   3,
+   3,
+   3,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   2,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   3,
+   2,
+   2,
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   0,
+   3,
+   2,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   3,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   3,
+   3,
+   2,
+   0,
+   1,
+   3,
+   2,
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   3,
+   2,
+   0,
+   0,
+   1,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   3,
+   2,
+   2,
+   3,
+   3,
+   2,
+   1,
+   1,
+   3,
+   2,
+   0,
+   2,
+   3,
+   2,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   2,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   2,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   2,
+   3,
+   3,
+   2,
+   1,
+   2,
+   0,
+   1,
+   0,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   2,
+   1,
+   1,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   1,
+   1,
+   1,
+   0,
+   0,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   2,
+   1,
+   1,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   2,
+   2,
+   1,
+   2,
+   2,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   2,
+   2,
+   1,
+   0,
+   2,
+   3,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   2,
+   1,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   1,
+   1,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   2,
+   1,
+   1,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   0,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   1,
+   3,
+   2,
+   1,
+   2,
+   2,
+   0,
+   1,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   2,
+   1,
+   1,
+   2,
+   3,
+   2,
+   1,
+   0,
+   1,
+   3,
+   3,
+   1,
+   1,
+   0,
+   0,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   2,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   0,
+   2,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   3,
+   3,
+   2,
+   3,
+   2,
+   3,
+   3,
+   2,
+   1,
+   0,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   1,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   3,
+   3,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   2,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   3,
+   1,
+   1,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   1,
+   1,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   1,
+   1,
+   0,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   2,
+   2,
+   3,
+   3,
+   3,
+   2,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   2,
+   3,
+   1,
+   0,
+   1,
+   2,
+   3,
+   3,
+   2,
+   3,
+   3,
+   2,
+   2,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   2,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   3,
+   2,
+   0,
+   3,
+   2,
+   0,
+   1,
+   3,
+   3,
+   3,
+   0,
+   0,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   1,
+   0,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   3,
+   3,
+   2,
+   1,
+   2,
+   3,
+   0,
+   1,
+   1,
+   1,
+   0,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   1,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   2,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   1,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   1,
+   0,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   2,
+   1,
+   2,
+   3,
+   3,
+   3,
+   2,
+   3,
+   2,
+   1,
+   1,
+   3,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   3,
+   2,
+   1,
+   3,
+   3,
+   2,
+   2,
+   2,
+   0,
+   1,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   1,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   0,
+   0,
+   1,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   2,
+   2,
+   2,
+   0,
+   2,
+   3,
+   2,
+   2,
+   0,
+   0,
+   0,
+   1,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   0,
+   3,
+   3,
+   1,
+   1,
+   1,
+   1,
+   3,
+   3,
+   1,
+   1,
+   1,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   0,
+   0,
+   0,
+   2,
+   3,
+   2,
+   0,
+   0,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   3,
+   0,
+   0,
+   3,
+   1,
+   1,
+   2,
+   2,
+   1,
+   0,
+   0,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   2,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   2,
+   3,
+   3,
+   2,
+   2,
+   1,
+   0,
+   2,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   3,
+   3,
+   2,
+   1,
+   3,
+   3,
+   3,
+   1,
+   0,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   2,
+   2,
+   3,
+   2,
+   2,
+   0,
+   0,
+   1,
+   2,
+   1,
+   1,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   1,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   1,
+   3,
+   3,
+   1,
+   3,
+   3,
+   3,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   2,
+   0,
+   1,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   3,
+   3,
+   2,
+   3,
+   3,
+   3,
+   3,
+   1,
+   3,
+   2,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   3,
+   2,
+   1,
+   2,
+   2,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   3,
+   3,
+   1,
+   1,
+   3,
+   1,
+   1,
+   0,
+   3,
+   3,
+   2,
+   1,
+   1,
+   0,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   1,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   2,
+   3,
+   3,
+   1,
+   1,
+   2,
+   3,
+   3,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   2,
+   1,
+   1,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   0,
+   1,
+   3,
+   2,
+   2,
+   1,
+   0,
+   1,
+   2,
+   3,
+   3,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   1,
+   3,
+   3,
+   2,
+   1,
+   1,
+   3,
+   3,
+   2,
+   1,
+   0,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   2,
+   2,
+   2,
+   3,
+   2,
+   3,
+   1,
+   1,
+   3,
+   2,
+   1,
+   1,
+   1,
+   1,
+   0,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   3,
+   1,
+   0,
+   0,
+   0,
+   3,
+   1,
+   0,
+   2,
+   3,
+   1,
+   1,
+   2,
+   1,
+   1,
+   0,
+   0,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   3,
+   2,
+   1,
+   0,
+   0,
+   3,
+   3,
+   2,
+   0,
+   0,
+   2,
+   3,
+   2,
+   0,
+   1,
+   1,
+   2,
+   3,
+   2,
+   3,
+   2,
+   1,
+   2,
+   2,
+   2,
+   1,
+   0,
+   2,
+   3,
+   2,
+   2,
+   2,
+   2,
+   1,
+   0,
+   1,
+   3,
+   2,
+   2,
+   1,
+   0,
+   1,
+   3,
+   2,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   2,
+   1,
+   1,
+   1,
+   3,
+   2,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   2,
+   0,
+   1,
+   3,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   3,
+   3,
+   2,
+   0,
+   1,
+   1,
+   1,
+   1,
+   3,
+   2,
+   2,
+   2,
+   1,
+   3,
+   3,
+   2,
+   0,
+   0,
+   2,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   3,
+   2,
+   1,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   1,
+   2,
+   3,
+   3,
+   3,
+   1,
+   1,
+   1,
+   2,
+   2,
+   1,
+   0,
+   1,
+   1,
+   1,
+   1,
+   0,
+   2,
+   3,
+   3,
+   3,
+   3,
+   2,
+   0,
+   1,
+   3,
+   3,
+   1,
+   1,
+   2,
+   3,
+   3,
+   2,
+   3,
+   3,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   1,
+   2,
+   2,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   3,
+   1,
+   2,
+   3,
+   1,
+   2,
+   1,
+   0,
+   0,
+   2,
+   3,
+   2,
+   1,
+   2,
+   2,
+   1,
+   1,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   2,
+   1,
+   1,
+   1,
+   1,
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ }
 }

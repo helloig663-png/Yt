@@ -39,6 +39,10 @@ for key in ("actions", "sfx"):
         else: a["t"] = warp(a["t"])
 for c in s["captionChunks"]: c["t"] = warp(c["t"])
 s["captions"] = [{"t": round(w["start"], 3), "text": re.sub(r"[^\w']", "", w["text"])} for w in words]
+# keep the chunks' keyword colours ({y} yellow, {r} red, {g} green) on the one-word captions
+marks = [re.match(r"(\{[yrg]\})?", t).group(0) for c in s["captionChunks"] for t in c["text"].split() if norm(t)]
+if len(marks) == len(s["captions"]):
+    for c, m in zip(s["captions"], marks): c["text"] = m + c["text"]
 s["captions"].append({"t": round(words[-1]["end"], 3), "text": ""})
 s["duration"] = round(new[-1], 2)
 if len(sys.argv) > 3:

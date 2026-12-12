@@ -594,7 +594,8 @@ function drawCaption(g, cap, t) {
   g.strokeText(word, cx + CAPTION.shadow[0], cy + CAPTION.shadow[1]); g.fillText(word, cx + CAPTION.shadow[0], cy + CAPTION.shadow[1]);
   g.restore();
   g.lineWidth = CAPTION.stroke; g.strokeStyle = '#000'; g.strokeText(word, cx, cy);
-  g.fillStyle = '#fff'; g.fillText(word, cx, cy);
+  g.fillStyle = cap.text.startsWith('{y}') ? '#ffe14d' : cap.text.startsWith('{r}') ? '#ff5a4a' : cap.text.startsWith('{g}') ? '#7dff6a' : '#fff';   // keyword colours
+  g.fillText(word, cx, cy);
   g.restore();
 }
 

@@ -845,7 +845,7 @@ t = S(i['ybg'])
 place(t, 'ren', X0 - 6.0, -6.0, 120, H1)
 face(t, 'ren', 'smile'); place(t, 'leo', *OFF, 0); Pp(t, 'hide', 'crayon')
 tb_ = W('Yellow, blue', 'blue'); tg_ = W('Yellow, blue', 'green')
-shot("S70 Yellow, blue and green (tilt down Ren)", t, cam(front_cam(X0 - 6.0, -6.0, 120, 5.6, 18.6), A('ren', 4.6)), cam(front_cam(X0 - 6.0, -6.0, 120, 5.0, 16.0), A('ren', 1.2)), fov=(44, 44), ease='inout')
+shot("S70 Yellow, blue and green (tilt down Ren)", t, cam(front_cam(X0 - 6.0, -6.0, 120, 7.0, 18.8), A('ren', 4.6)), cam(front_cam(X0 - 6.0, -6.0, 120, 6.6, 15.8), A('ren', 1.4)), fov=(44, 44), ease='inout')
 
 
 fx(t, 'pop'); fx(tb_, 'pop'); fx(tg_, 'pop')
@@ -876,7 +876,7 @@ face(t, 'leo_pj', 'smile')
 model(tcol + 0.4, 'hand', 'hand_crayon')
 act(tcol + 0.4, 'fx', kind='sparkle', at={'prop': 'hand', 'local': [0, 0, 0]}, d=1.0, n=14, radius=0.8, color=[1.0, 0.9, 0.4])
 fx(tcol + 0.4, 'sparkle')
-shot('S74 Leo picked up his crayons (two-shot)', t, cam([RF[0] - 1.6, 4.6, RF[1] + 14.0], [RF[0] - 1.6, 3.2, RF[1]]), cam([RF[0] - 1.6, 4.4, RF[1] + 12.5], [RF[0] - 1.6, 3.2, RF[1]]), fov=(46, 42))
+shot('S74 Leo picked up his crayons (two-shot)', t, cam([RF[0] - 2.2, 4.6, RF[1] + 14.0], [RF[0] - 2.2, 3.2, RF[1]]), cam([RF[0] - 2.2, 4.4, RF[1] + 12.5], [RF[0] - 2.2, 3.2, RF[1]]), fov=(46, 42))
 side_hand('S74b ... coloured my fingers back in (close)', tcol, 80, 5.2, 4.4)
 t = S(i['there'])
 face(t, 'leo_pj', 'happy'); place(t, 'leo_pj', LC[0], LC[1], -95)
@@ -920,7 +920,7 @@ place(t, 'kid3', SCHOOL[0] + 7.5, SCHOOL[1] + 7.5, 240)
 walk(t + 0.3, 'kid3', SCHOOL[0] + 11.5, SCHOOL[1] + 6.5, 6, yaw=240)
 face(t, 'kid3', 'scared'); face(t, 'kid1', 'shock'); face(t, 'kid2', 'happy')
 face(t, 'ren', 'smug')
-Pp(t - 0.02, 'place', 'giant', pos=[SCHOOL[0] - 13.0, 0.0, SCHOOL[1] + 18.0], yaw=120, scale=1.0, pitch=0)
+Pp(t - 0.02, 'place', 'giant', pos=[SCHOOL[0] - 13.0, 0.0, SCHOOL[1] + 18.0], yaw=165, scale=1.0, pitch=0)
 for k in range(5):
     limb(t + 0.3 + k * 0.3, 'giant', 'armL', [0, 0, -150 if k % 2 == 0 else -120], d=0.28)
 fx(t, 'cheer')
@@ -934,6 +934,54 @@ for who, (a, b) in zip(SPEAKERS, talk_spans):
         Pp(a - 0.1, 'talk', 'scrib', d=round(b - a + 0.1, 3), open='scribbles_laugh')
     else:
         act(a - 0.25, 'talk', actor=who, d=round(b - a + 0.25, 3))
+
+# ---------------------------------------------------------------- camera polish: orbits, dutch angles, handheld, snap zooms, impact kicks
+# per shot (matched by id prefix): orbit = degrees arced around the subject, roll = dutch [from, to], hand = handheld sway,
+# ease = override ('snap' snap zoom, 'whip' fast middle, 'drift' gentle)
+CAMFX = {
+    'S1 hook': dict(orbit=28, ease='out'), 'S1b': dict(ease='snap', roll=[-5, 0]), 'S1c': dict(hand=0.04),
+    'S2 ': dict(hand=0.04), 'S3 ': dict(orbit=18), 'S4 ': dict(ease='snap'), 'S5 ': dict(orbit=10, ease='drift'),
+    'S6 ': dict(orbit=14, ease='whip'), 'S7 ': dict(ease='whip'), 'S8 ': dict(orbit=-14),
+    'S9 ': dict(hand=0.04), 'S10 ': dict(orbit=18), 'S11 ': dict(hand=0.04), 'S12 ': dict(orbit=-18),
+    'S14 ': dict(hand=0.05), 'S15 ': dict(orbit=10, hand=0.03), 'S15b': dict(orbit=-8), 'S16 ': dict(ease='snap'),
+    'S16b': dict(orbit=22), 'S17 ': dict(orbit=-14), 'S18 ': dict(ease='snap', roll=[6, 0]), 'S18b': dict(roll=[-6, 6]),
+    'S19 ': dict(orbit=10, ease='drift'), 'S19b': dict(ease='snap'), 'S20 ': dict(orbit=24, hand=0.04),
+    'S22 ': dict(orbit=10, ease='whip'), 'S23 ': dict(orbit=-14), 'S24 ': dict(orbit=14),
+    'S25 ': dict(roll=[0, -5], hand=0.04), 'S26 ': dict(hand=0.04), 'S27 ': dict(hand=0.03, roll=[-2, -4]), 'S28 ': dict(hand=0.04),
+    'S29 ': dict(orbit=18), 'S30 ': dict(roll=[-8, -8], hand=0.03), 'S30b': dict(roll=[-6, -6], hand=0.06),
+    'S31 ': dict(orbit=14, roll=[-5, -5]), 'S32 ': dict(ease='whip', hand=0.06), 'S33 ': dict(orbit=18, hand=0.03),
+    'S34 ': dict(ease='snap'), 'S36 ': dict(ease='snap', roll=[-5, 5]), 'S38 ': dict(hand=0.03),
+    'S39 ': dict(ease='snap', roll=[8, 0]), 'S40 ': dict(orbit=14), 'S40b': dict(orbit=-18, roll=[-8, -3]),
+    'S41 ': dict(ease='snap', roll=[-6, -6]), 'S42 ': dict(hand=0.08), 'S43 ': dict(hand=0.08), 'S43b': dict(hand=0.08, ease='whip'),
+    'S43c': dict(hand=0.08, ease='whip'), 'S44 ': dict(roll=[-6, -3]), 'S45 ': dict(hand=0.05), 'S46 ': dict(hand=0.05),
+    'S47 ': dict(hand=0.06), 'S48 ': dict(roll=[-8, -8]), 'S49 ': dict(orbit=10), 'S50 ': dict(ease='snap', roll=[0, 5]),
+    'S52 ': dict(orbit=12), 'S53 ': dict(orbit=14, hand=0.03), 'S54 ': dict(orbit=-10, hand=0.03), 'S55 ': dict(orbit=14, hand=0.03),
+    'S56 ': dict(hand=0.06), 'S57 ': dict(hand=0.04, orbit=8), 'S58 ': dict(hand=0.04, orbit=-8), 'S59 ': dict(hand=0.04, orbit=8),
+    'S60 ': dict(hand=0.04, orbit=-8), 'S61 ': dict(hand=0.03), 'S62 ': dict(orbit=-14), 'S63 ': dict(orbit=20, ease='drift'),
+    'S64 ': dict(orbit=12, hand=0.03), 'S65 ': dict(hand=0.04), 'S66 ': dict(hand=0.04), 'S67 ': dict(hand=0.03), 'S67b': dict(ease='snap'),
+    'S68 ': dict(orbit=14, ease='drift'), 'S68b': dict(orbit=18), 'S69 ': dict(orbit=-18), 'S71 ': dict(hand=0.04),
+    'S72 ': dict(orbit=14), 'S73 ': dict(hand=0.03), 'S74 ': dict(orbit=14), 'S74b': dict(orbit=-10), 'S75 ': dict(hand=0.04),
+    'S76 ': dict(orbit=6, ease='drift'), 'S77 ': dict(orbit=22, ease='drift'),
+}
+for sh in shots:
+    for k, v in CAMFX.items():
+        if sh['id'].startswith(k):
+            sh.update(v)
+            break
+# Scribbles came everywhere with me: the camera rides along with Ren
+for sh in shots:
+    if sh['id'].startswith('S21 '):
+        sh['from']['pos'] = {'actor': 'ren', 'off': [-3.6, 4.9, 5.4]}
+        sh['to']['pos'] = {'actor': 'ren', 'off': [-2.2, 4.7, 4.4]}
+        sh['ease'] = 'linear'
+        sh['hand'] = 0.04
+# impact kicks on every hit the sound makes
+KICK = {'stomp': (0.16, 0.45), 'crash': (0.5, 0.8), 'roar': (0.32, 0.9), 'rip': (0.22, 0.5), 'erase': (0.14, 0.35),
+        'sting': (0.12, 0.4), 'lock': (0.07, 0.25), 'door': (0.05, 0.25), 'dust': (0.06, 0.4)}
+for e in sfx:
+    if e['name'] in KICK:
+        amp, d = KICK[e['name']]
+        actions.append({'t': e['t'], 'a': 'camkick', 'amp': amp, 'd': d})
 
 # ---------------------------------------------------------------- assemble
 actions = [a for a in actions if a]
