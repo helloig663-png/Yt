@@ -354,7 +354,7 @@ anim(tj, 'mia', 'jump', 1.2)
 face(tj, 'mia', 'laugh')
 fx(tj, 'whoosh')
 ts = tj + 1.1
-act(ts, 'fx', kind='shards', at=[207.8, 1.0, -40], d=1.0, color=[0.6, 0.85, 1.0], n=40)
+act(ts, 'fx', kind='splash', at=[207.8, 0.9, -40], d=1.4, n=160, size=1.6, height=1.0)   # crown of droplets + foam + ripple rings on the water
 fx(ts, 'splash')
 shot('S4 Mia jumps', W('Mia jumped', 'diving'), cam([215, 7, -24], [206.5, 8, -40]), cam([215, 5, -25], [207.5, 3, -40]), fov=(50, 46))
 # her egg hatches into a bus-sized dragon on the deck

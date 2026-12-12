@@ -78,6 +78,8 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
    - Check **subtitles**: every word matches the voice exactly, appears when it's said, has no typos, and doesn't
      hang into the next shot or sit over a face.
    - Check that the voiceover starts at the right time, isn't cut off at the end, and that music and SFX never drown it out.
+   - Check that the **music can be heard**: measure the ducked music's LUFS against the voice (target 14–16 dB under).
+   - Check that every effect the script implies is there and readable (splashes, fire, cracks, sparkles).
    - Check that characters look the same in every shot (cast sheet), that faces change with the emotion, and that
      the camera moves (push-ins, pull-outs, orbits, snap zooms) rather than sitting still.
    - Check the format: **1080×1920, 9:16, 30 fps, H.264 + AAC, under 3:00**.

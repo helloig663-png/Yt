@@ -720,6 +720,12 @@ export async function init() {
   const fxPool = [];
   const puffTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); return t; })();
   for (let i = 0; i < 260; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.visible = false; scene.add(s); fxPool.push(s); }
+  // ripple rings for kind 'splash' (flat rings growing on the water surface)
+  const ripples = [];
+  for (let i = 0; i < 6; i++) {
+    const m = new THREE.Mesh(new THREE.RingGeometry(0.72, 1, 64), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, depthWrite: false, side: THREE.DoubleSide }));
+    m.rotation.x = -Math.PI / 2; m.visible = false; scene.add(m); ripples.push(m);
+  }
   const fxHash = (i) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
   function fxOrigin(e) {
     if (Array.isArray(e.at)) return new THREE.Vector3(...e.at);
@@ -727,16 +733,22 @@ export async function init() {
     const st = actorState(tracks[e.at.actor], e.t); return new THREE.Vector3(st.x, 0.2 + st.h + (e.at.y || 3), st.z);
   }
   function updateFx(t) {
-    let k = 0;
+    let k = 0, rk = 0;
     for (const s of fxPool) s.visible = false;
+    for (const r of ripples) r.visible = false;
     for (const e of fxKeys) {
       const life = e.d || 1, lt0 = t - e.t;
       if (lt0 < 0 || lt0 > life + 1.2) continue;
       const o = fxOrigin(e), dir = new THREE.Vector3(...(e.dir || [0, 0, -1])).normalize();
-      const n = e.n || (e.kind === 'fire' ? 70 : 30);
+      const n = e.n || (e.kind === 'fire' ? 70 : e.kind === 'splash' ? 110 : 30);
+      if (e.kind === 'splash') for (let j = 0; j < 3 && rk < ripples.length; j++) {   // three rings, one after another
+        const ra = lt0 - j * 0.2; if (ra < 0 || ra > 1.8) continue;
+        const r = ripples[rk++], rad = (e.size || 1) * (0.8 + ra * 4.2);
+        r.visible = true; r.position.set(o.x, o.y + 0.03, o.z); r.scale.set(rad, rad, rad); r.material.opacity = 0.95 * (1 - ra / 1.8);
+      }
       for (let i = 0; i < n && k < fxPool.length; i++) {
         const born = (e.kind === 'fire' || e.kind === 'smoke') ? (i / n) * life : 0, age = lt0 - born;
-        const maxAge = e.kind === 'fire' ? 0.55 : e.kind === 'smoke' ? 1.2 : e.kind === 'shards' ? 0.9 : 1.0;
+        const maxAge = e.kind === 'fire' ? 0.55 : e.kind === 'smoke' ? 1.2 : e.kind === 'shards' ? 0.9 : e.kind === 'splash' ? 1.4 : 1.0;
         if (age < 0 || age > maxAge) continue;
         const s = fxPool[k++], u = age / maxAge, r1 = fxHash(i + e.t * 13), r2 = fxHash(i * 3.1 + 1), r3 = fxHash(i * 7.7 + 2);
         const spread = new THREE.Vector3(r1 - 0.5, r2 - 0.5, r3 - 0.5);
@@ -747,6 +759,23 @@ export async function init() {
           size = (e.size || 1) * (0.6 + u * 2.4); col = new THREE.Color().setHSL(0.13 - u * 0.11, 1, 0.6 - u * 0.25); op = 1 - u;
         } else if (e.kind === 'smoke') {
           pos = o.clone().addScaledVector(spread, 1.5).add(new THREE.Vector3(0, age * 2.2, 0)); size = 0.8 + u * 2.5; col = new THREE.Color(0.5, 0.5, 0.52); op = 0.5 * (1 - u);
+        } else if (e.kind === 'splash') {   // water: a tall column + a crown of big droplets (gravity) + thick foam on the surface
+          const a = r1 * Math.PI * 2, S = e.size || 1, H = e.height || 1, g = i % 4;
+          if (g === 0) {          // foam / spray mist spreading on the surface
+            const rr = S * (0.5 + age * (2.5 + 2.5 * r2));
+            pos = o.clone().add(new THREE.Vector3(Math.cos(a) * rr, 0.3 + 0.6 * r3 * (1 - u), Math.sin(a) * rr));
+            size = S * (1.8 + u * 3.0); col = new THREE.Color(1, 1, 1); op = 0.9 * (1 - u);
+          } else if (g === 1) {   // central column shooting straight up
+            const up = H * (10 + r3 * 9);
+            pos = o.clone().add(new THREE.Vector3((r2 - 0.5) * 0.9 * S, up * age - 13 * age * age, (r3 - 0.5) * 0.9 * S));
+            size = S * (0.9 + 0.6 * r2) * (1 - 0.3 * u); col = new THREE.Color(0.95, 0.98, 1); op = 1 - u * u;
+            if (pos.y < o.y - 0.05) op = 0;
+          } else {                // crown droplets thrown up and out
+            const out = S * (2 + r2 * 4.5), up = H * (5 + r3 * 8);
+            pos = o.clone().add(new THREE.Vector3(Math.cos(a) * out * age, up * age - 13 * age * age, Math.sin(a) * out * age));
+            size = S * (0.5 + 0.6 * r2) * (1 - 0.35 * u); col = new THREE.Color(0.92, 0.97, 1); op = 1 - u * u;
+            if (pos.y < o.y - 0.05) op = 0;   // back in the water
+          }
         } else if (e.kind === 'shards') {
           const v = spread.clone().multiplyScalar(7); v.y = 3 + r2 * 5;
           pos = o.clone().addScaledVector(v, age); pos.y -= 9 * age * age; size = 0.22; col = new THREE.Color(...(e.color || [1, 0.96, 0.85])); op = 1 - u * u;
@@ -756,7 +785,7 @@ export async function init() {
         }
         s.visible = true; s.position.copy(pos); s.scale.set(size, size, size);
         s.material.color.copy(col); s.material.opacity = op;
-        s.material.blending = e.kind === 'smoke' || e.kind === 'shards' ? THREE.NormalBlending : THREE.AdditiveBlending;
+        s.material.blending = e.kind === 'smoke' || e.kind === 'shards' || e.kind === 'splash' ? THREE.NormalBlending : THREE.AdditiveBlending;
       }
     }
   }

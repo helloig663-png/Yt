@@ -146,3 +146,10 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   ≥ 4.5 studs between centres; for a tight 9:16 two-shot, **stagger them in depth** (one a step in front) instead of squeezing
   them sideways. The stricter scan also caught the crowd at the woods' edge (3.5 apart), Pip next to Ren after being put down,
   and Mia next to Hobbs. Moving one person can create a new overlap: re-scan after every move.
+- **"Where's the music?"** It was in the mix but 32 dB under the voice (music at 0.18 then hard-ducked, ratio 6 from 0.02):
+  inaudible. `mix_vo.sh` now uses volume 0.5 and a gentle duck (threshold 0.08, ratio 2.5), which puts it about 16 dB under
+  the voice. **Measure it:** run the ducked music alone through the same filter and compare its LUFS with the voice (×1.6).
+  Target 14–16 dB under. A good overall loudness (−13.5 LUFS) says nothing about whether the music can be heard.
+- **"Make the water splash."** 40 tiny light-blue specks don't read on blue water. fx kind `splash`: a tall white column, a crown
+  of big droplets with gravity, thick foam spreading on the surface, and three ripple rings (`size`, `height`, `n` ≈ 160).
+  Effects must be big, white and opaque enough to read at phone size: check them frame by frame.

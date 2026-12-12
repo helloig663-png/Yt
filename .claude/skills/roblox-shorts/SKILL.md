@@ -190,6 +190,10 @@ Rules of thumb:
 - `tools/finish_short.sh <raw_vo.mp3> <render.mp4> <thumb.jpg> <out.mp4> 1.4 shared/bgm/<track>.mp3`: speed+pitch, mix
   (music ducked under the voice, about 15 dB below it), 1-frame thumbnail first, format check. It ends at ≈ −13.5 LUFS.
 - Run `python3 tools/synth_audio.py story.json --no-music` when the user's music track goes in at the finish (`shared/bgm/`).
+- **Music level:** about 14–16 dB under the voice during speech (mix_vo.sh: volume 0.5, sidechain threshold 0.08, ratio 2.5).
+  Measure the ducked music alone in LUFS against the voice; don't trust the overall loudness.
+- Particle fx kinds (action `fx`): fire, smoke, shards, sparkle, **splash** (water column + droplet crown + foam + ripple rings;
+  put it at the water surface, `size` ≈ 1.6).
 
 **QA tools (run them before every full render)**
 - Stills of the **first, middle and last** frame of every shot (`--stills t1,t2,...`), tiled with ffmpeg `xstack`, numbered.
