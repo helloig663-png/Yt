@@ -558,6 +558,11 @@ def paper(drawing='blank', w=1.7, h=2.3):
                 G([0.2, 0.012, 0.35], [off + s * 0.17, 0, 0.42], PU)
             for k in range(5):
                 d.append(P('Wedge', [0.1, 0.012, 0.14], [off - 0.24 + k * 0.12, 0.05, -0.93], DK, rot=[90, 0, 0], noShadow=True))
+        if drawing == 'giant':
+            G([0.34, 0.012, 0.28], [0.66, 0, 0.42], [214, 80, 60])                   # a little house (shorter than the giant)
+            for k, w in enumerate((0.46, 0.32, 0.18)):                               # stepped crayon roof
+                G([w, 0.012, 0.07], [0.66, 0, 0.245 - k * 0.07], [120, 70, 50])
+            G([0.09, 0.014, 0.13], [0.66, 0.002, 0.5], [120, 80, 40])
         d.append(P('Block', [1.3, 0.02, 0.36], [0, 0.04, 0.85], PAPER, text={'text': 'FOR REN', 'color': [214, 40, 40], 'bg': None, 'face': 'Top', 'font': '900 {fs}px "Fredoka One", "Source Sans 3", sans-serif'}))
     for q in d[8:]:   # flip the picture so its top is at +Z (away from someone sitting at the -Z edge)
         q['pos'] = [q['pos'][0], q['pos'][1], -q['pos'][2]]
@@ -704,12 +709,129 @@ M['school_bag'] = school_bag()
 M['school_bag_noStraps'] = [p for p in school_bag() if p['pos'][2] > -0.5]
 
 # Ren's hand fading: worn over his right hand (bone rhand). grey = erased (dusty grey), crayon = coloured back in
-M['hand_grey'] = [P('Block', [1.04, 0.75, 1.04], [0, 0.15, 0], [168, 168, 168], 'Slate', transp=0.1),
+M['hand_grey'] = [P('Block', [1.04, 0.75, 1.04], [0, 0.15, 0], [132, 132, 138], 'Slate'),
                   P('Block', [1.06, 0.12, 1.06], [0, 0.55, 0], [205, 190, 120], 'Slate', transp=0.3)]
 M['hand_crayon'] = [P('Block', [1.03, 0.75, 1.03], [0, 0.15, 0], [245, 205, 48])] + \
     [P('Block', [1.06, 0.07, 0.07], [0, -0.15 + k * 0.14, -0.52], [214, 168, 20], rot=[0, 0, 18], noShadow=True) for k in range(5)] + \
     [P('Block', [0.07, 0.07, 1.06], [0.52, -0.15 + k * 0.14, 0], [214, 168, 20], rot=[18, 0, 0], noShadow=True) for k in range(5)]
 
+
+
+# ---------------------------------------------------------------- crayon critters (drawings come alive): flat cut-outs, side profile faces -Z
+def critter(kind):
+    d = []
+    T = 0.3                                   # paper-thin
+    if kind == 'puppy':                       # facing -X (walks toward -X), ~1.7 long
+        O = [236, 150, 60]; DKO = [190, 100, 34]
+        outlined(d, [1.5, 0.75, T], [0.1, 1.0, 0], O, e=0.1)
+        for k in range(3):
+            d.append(P('Block', [0.35, 0.07, T + 0.04], [-0.3 + k * 0.4, 1.05 + (k % 2) * 0.12, 0], DKO, rot=[0, 0, 30]))
+        outlined(d, [0.8, 0.75, T], [-0.85, 1.55, 0], O, e=0.1)
+        d.append(P('Block', [0.32, 0.5, T + 0.04], [-0.6, 1.85, 0], DKO, rot=[0, 0, -20]))      # ear
+        d.append(P('Ball', [0.14, 0.18, T + 0.06], [-1.05, 1.65, 0], INK))                   # eye
+        d.append(P('Ball', [0.16, 0.12, T + 0.06], [-1.28, 1.45, 0], INK))                   # nose
+        d.append(P('Block', [0.3, 0.06, T + 0.06], [-1.05, 1.32, 0], INK, rot=[0, 0, -15]))   # smile
+        d.append(P('Block', [0.2, 0.08, T + 0.05], [-0.98, 1.27, 0], [235, 110, 130]))       # tongue
+        for k, x in enumerate((-0.45, -0.15, 0.35, 0.65)):
+            d.append(P('Block', [0.16, 0.7, T], [x, 0.38, 0], O, tag=('legL' if k % 2 else 'legR'), pivot=[x, 0.7, 0]))
+            d.append(P('Block', [0.2, 0.1, T + 0.02], [x - 0.03, 0.05, 0], INK, tag=('legL' if k % 2 else 'legR'), pivot=[x, 0.7, 0]))
+        d.append(P('Block', [0.5, 0.14, T], [0.95, 1.45, 0], O, rot=[0, 0, 40], tag='tail', pivot=[0.8, 1.3, 0]))
+    elif kind == 'bird':                      # round little bird, wings flap in the picture plane
+        B = [80, 160, 235]; DKB = [40, 100, 190]
+        d.append(P('Cylinder', [T, 1.0, 1.0], [0, 0, 0], INK, rot=[0, 90, 0]))
+        d.append(P('Cylinder', [T + 0.04, 0.86, 0.86], [0, 0, 0], B, rot=[0, 90, 0]))
+        d.append(P('Ball', [0.14, 0.18, T + 0.1], [-0.2, 0.12, 0], INK))
+        d.append(P('Block', [0.3, 0.14, T + 0.08], [-0.52, -0.02, 0], [250, 190, 40]))       # beak
+        for s, tag in ((-1, 'wingL'), (1, 'wingR')):
+            d.append(P('Block', [0.7, 0.3, T * 0.6], [0.05, 0.3, -0.24 - 0.02 * s], DKB, rot=[0, 0, 25 * s], tag=tag, pivot=[0.05, 0.25, 0]))
+        d.append(P('Block', [0.36, 0.14, T], [0.55, -0.05, 0], DKB, rot=[0, 0, -20]))          # tail
+        for x in (-0.12, 0.12):
+            d.append(P('Block', [0.05, 0.3, T], [x, -0.58, 0], [250, 160, 40]))
+    elif kind == 'sandwich':                  # a sandwich with a face, on little stick legs (front view)
+        BR = [222, 178, 110]
+        layers = [(0.0, 0.32, BR), (0.3, 0.14, [240, 210, 60]), (0.44, 0.12, [220, 60, 50]), (0.56, 0.14, [100, 190, 70]), (0.74, 0.34, BR)]
+        for (y, h, c) in layers:
+            outlined(d, [1.4, h, T], [0, 0.95 + y + h / 2, 0], c, e=0.07)
+        d.append(P('Ball', [0.16, 0.2, T + 0.08], [-0.28, 2.0, 0], INK)); d.append(P('Ball', [0.16, 0.2, T + 0.08], [0.28, 2.0, 0], INK))
+        d.append(P('Ball', [0.4, 0.18, T + 0.08], [0, 1.18, 0], [92, 22, 36]))
+        for s, tag in ((-1, 'legL'), (1, 'legR')):
+            d.append(P('Block', [0.08, 0.95, T], [s * 0.3, 0.48, 0], INK, tag=tag, pivot=[s * 0.3, 0.95, 0]))
+            d.append(P('Block', [0.08, 0.6, T], [s * 0.85, 1.3, 0], INK, rot=[0, 0, s * 40], tag=('armL' if s < 0 else 'armR'), pivot=[s * 0.7, 1.45, 0]))
+    return d
+
+
+M['crayon_puppy'] = critter('puppy')
+M['crayon_bird'] = critter('bird')
+M['crayon_sandwich'] = critter('sandwich')
+
+
+def flatten(parts, s, dx=0.0, dz=0.0, lift=0.045):
+    """lay a picture-plane model flat on a sheet of paper (picture up = +Z), scaled by s"""
+    out = []
+    for p in parts:
+        if p['shape'] == 'Wedge':
+            continue
+        rz = (p.get('rot') or [0, 0, 0])[2]
+        q = dict(p)
+        q.pop('tag', None); q.pop('pivot', None)
+        q['pos'] = [round(dx + p['pos'][0] * s, 3), lift + 0.001 * len(out) % 0.01, round(dz + p['pos'][1] * s, 3)]
+        if p['shape'] == 'Cylinder':
+            q['shape'] = 'Cylinder'; q['size'] = [0.01, p['size'][1] * s, p['size'][2] * s]; q['rot'] = [0, 0, 90]
+        else:
+            q['shape'] = 'Block' if p['shape'] != 'Ball' else 'Ball'
+            q['size'] = [round(p['size'][0] * s, 3), 0.01, round(p['size'][1] * s, 3)]
+            q['rot'] = [0, -rz, 0]
+        q['noShadow'] = True
+        out.append(q)
+    return out
+
+
+M['paper_puppy'] = paper('blank') + flatten(critter('puppy'), 0.42, dz=-0.55)
+M['paper_puppy_gone'] = paper('blank') + [dict(q, color=[205, 205, 205]) for q in flatten(critter('puppy'), 0.42, dz=-0.55) if q['color'] in ([24, 22, 28],)]
+
+
+def ren_drawing():
+    """Leo's crayon drawing of a big brother (yellow, blue, green: the only three crayons left), picture-plane parts"""
+    d = []
+    outlined(d, [1.0, 1.0, 0.3], [0, 4.6, 0], YEL, e=0.1)
+    outlined(d, [2.0, 2.0, 0.3], [0, 3.0, 0], BLU, e=0.1, strokes=[10, 80, 140], seed=4, faces='F')
+    for s in (-1, 1):
+        outlined(d, [1.0, 2.0, 0.3], [s * 1.5, 3.0, 0], YEL, e=0.1)
+        outlined(d, [1.0, 2.0, 0.3], [s * 0.5, 1.0, 0], GRN, e=0.1)
+    d += [P('Ball', [0.16, 0.24, 0.34], [-0.22, 4.7, 0], INK), P('Ball', [0.16, 0.24, 0.34], [0.22, 4.7, 0], INK)]
+    for k in range(5):
+        u = -0.3 + k * 0.15
+        d.append(P('Block', [0.17, 0.07, 0.34], [u, 4.35 + 0.8 * u * u, 0], INK, rot=[0, 0, u * 60]))
+    return d
+
+
+M['paper_ren'] = paper('blank') + flatten(ren_drawing(), 0.2, dz=-0.55)
+M['pencil'] = [P('Cylinder', [1.1, 0.16, 0.16], [0, 0, 0], [250, 200, 40], rot=[0, 90, 0]),
+               P('Cylinder', [0.18, 0.17, 0.17], [0, 0, 0.6], [200, 200, 205], 'Metal', rot=[0, 90, 0]),
+               P('Cylinder', [0.16, 0.16, 0.16], [0, 0, 0.75], [245, 150, 170], rot=[0, 90, 0]),
+               P('Ball', [0.15, 0.15, 0.3], [0, 0, -0.62], [230, 200, 160]), P('Ball', [0.05, 0.05, 0.12], [0, 0, -0.76], [40, 40, 44])]
+
+
+def hedge(broken=False):
+    """the hedge in front of Ren's house, x -4..4 around the origin (8 long). broken = smashed through: stumps + clumps"""
+    G = [52, 112, 52]
+    if not broken:
+        d = [P('Block', [8.0, 3.2, 2.4], [0, 1.6, 0], G, 'Grass')]
+        for k in range(5):
+            d.append(P('Ball', [1.9, 1.3, 2.5], [-3.3 + k * 1.4 + 0.25, 3.15, 0], [58, 124, 56], 'Grass'))
+        return d
+    d = [P('Block', [1.6, 3.0, 2.4], [-3.2, 1.5, 0], G, 'Grass'), P('Block', [1.4, 2.6, 2.4], [3.3, 1.3, 0], G, 'Grass', rot=[0, 0, -12]),
+         P('Block', [4.8, 0.5, 2.2], [0, 0.25, 0], [90, 70, 40], 'Grass')]
+    R = _random.Random(9)
+    for k in range(9):
+        d.append(P('Ball', [1.2 + R.random(), 0.8 + R.random() * 0.5, 1.3 + R.random()], [R.uniform(-5, 5), 0.4, R.uniform(-4, 3)], [58 + R.randint(-10, 10), 124, 56], 'Grass'))
+    for k in range(6):
+        d.append(P('Block', [0.15, 1.4, 0.15], [R.uniform(-2.5, 2.5), 0.7, R.uniform(-1, 1)], [100, 70, 40], 'Wood', rot=[R.uniform(-60, 60), 0, R.uniform(-60, 60)]))
+    return d
+
+
+M['hedge'] = hedge()
+M['hedge_broken'] = hedge(True)
 
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
 json.dump(M, open(out, 'w'), indent=0)

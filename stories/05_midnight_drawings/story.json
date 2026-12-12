@@ -1,0 +1,8289 @@
+{
+ "id": "05_midnight_drawings",
+ "title": "In This World, Drawings Come to Life at Midnight ✏️",
+ "duration": 160.75,
+ "fps": 30,
+ "map": "midnight_town",
+ "bgm": "file",
+ "lighting": {
+  "clockTime": 14.5
+ },
+ "look": {
+  "_doc": "preview grading; Studio equivalents live in roblox/src/MapBuilder.lua applyLighting()",
+  "sunDir": [
+   -0.35,
+   0.85,
+   0.3
+  ],
+  "sunColor": [
+   1.0,
+   0.86,
+   0.68
+  ],
+  "sun": 3.2,
+  "ambient": 0.9,
+  "exposure": 1.15,
+  "grade": "saturate(1.15) contrast(1.08) sepia(0.08)",
+  "bloom": 0.22
+ },
+ "actors": {
+  "ren": {
+   "name": "Ren",
+   "role": "main character (MC) of every video",
+   "skin": [
+    245,
+    205,
+    48
+   ],
+   "faceStyle": "classic",
+   "face": "smile",
+   "hair": "bald",
+   "hairColor": [
+    0,
+    0,
+    0
+   ],
+   "bodyColors": {
+    "torso": [
+     13,
+     105,
+     172
+    ],
+    "arms": [
+     245,
+     205,
+     48
+    ],
+    "legs": [
+     164,
+     189,
+     71
+    ]
+   },
+   "shirt": {
+    "style": "none"
+   },
+   "pants": {
+    "style": "none"
+   },
+   "shoes": [
+    164,
+    189,
+    71
+   ],
+   "num": null,
+   "start": [
+    600,
+    600,
+    0
+   ],
+   "_roblox": "classic noob: BodyColors Head/Arms = Bright yellow (24), Torso = Bright blue (23), Legs = Br. yellowish green (119); no shirt/pants; classic smile face"
+  },
+  "leo": {
+   "name": "Leo",
+   "skin": [
+    160,
+    105,
+    70
+   ],
+   "faceStyle": "sparkle",
+   "face": "smile",
+   "hair": "spiky_crayon",
+   "hairColor": [
+    58,
+    38,
+    26
+   ],
+   "scale": 0.8,
+   "shirt": {
+    "style": "tee",
+    "color": [
+     240,
+     128,
+     40
+    ],
+    "color2": [
+     255,
+     255,
+     255
+    ],
+    "pattern": "stripes",
+    "pinafore": {
+     "color": [
+      62,
+      98,
+      164
+     ],
+     "pattern": "denim"
+    },
+    "patch": {
+     "kind": "star",
+     "color": [
+      250,
+      210,
+      60
+     ],
+     "x": 0.5,
+     "y": 0.62
+    }
+   },
+   "pants": {
+    "style": "jeans",
+    "color": [
+     62,
+     98,
+     164
+    ],
+    "cuffs": true
+   },
+   "shoes": [
+    245,
+    245,
+    245
+   ],
+   "start": [
+    600,
+    600,
+    0
+   ],
+   "num": null
+  },
+  "leo_pj": {
+   "name": "Leo",
+   "skin": [
+    160,
+    105,
+    70
+   ],
+   "faceStyle": "sparkle",
+   "face": "smile",
+   "hair": "spiky",
+   "hairColor": [
+    58,
+    38,
+    26
+   ],
+   "scale": 0.8,
+   "shirt": {
+    "style": "long",
+    "color": [
+     30,
+     42,
+     96
+    ],
+    "color2": [
+     250,
+     214,
+     70
+    ],
+    "pattern": "stars",
+    "collar": [
+     250,
+     214,
+     70
+    ]
+   },
+   "pants": {
+    "style": "pants",
+    "color": [
+     30,
+     42,
+     96
+    ],
+    "color2": [
+     250,
+     214,
+     70
+    ],
+    "pattern": "stars",
+    "socks": [
+     214,
+     40,
+     40
+    ]
+   },
+   "shoes": [
+    214,
+    40,
+    40
+   ],
+   "start": [
+    600,
+    600,
+    0
+   ],
+   "num": null
+  },
+  "kid1": {
+   "name": "Kid",
+   "skin": [
+    228,
+    180,
+    140
+   ],
+   "faceStyle": "anime",
+   "face": "smile",
+   "hair": "short",
+   "hairColor": [
+    200,
+    120,
+    50
+   ],
+   "shirt": {
+    "style": "hoodie",
+    "color": [
+     60,
+     170,
+     120
+    ],
+    "patch": {
+     "kind": "star",
+     "color": [
+      255,
+      255,
+      255
+     ],
+     "x": 0.5,
+     "y": 0.45
+    }
+   },
+   "pants": {
+    "style": "jeans",
+    "color": [
+     70,
+     80,
+     110
+    ]
+   },
+   "shoes": [
+    240,
+    240,
+    240
+   ],
+   "start": [
+    600,
+    600,
+    0
+   ],
+   "num": null
+  },
+  "kid2": {
+   "name": "Kid",
+   "skin": [
+    110,
+    70,
+    50
+   ],
+   "faceStyle": "lashes",
+   "face": "smile",
+   "hair": "pigtails",
+   "hairColor": [
+    30,
+    22,
+    20
+   ],
+   "shirt": {
+    "style": "tee",
+    "color": [
+     250,
+     170,
+     200
+    ],
+    "color2": [
+     255,
+     255,
+     255
+    ],
+    "pattern": "polka",
+    "collar": [
+     255,
+     255,
+     255
+    ]
+   },
+   "pants": {
+    "style": "skirt",
+    "color": [
+     90,
+     80,
+     160
+    ],
+    "socks": [
+     255,
+     255,
+     255
+    ]
+   },
+   "shoes": [
+    250,
+    120,
+    160
+   ],
+   "start": [
+    600,
+    600,
+    0
+   ],
+   "num": null
+  },
+  "kid3": {
+   "name": "Kid",
+   "skin": [
+    196,
+    140,
+    100
+   ],
+   "faceStyle": "smug",
+   "face": "smug",
+   "hair": "cap",
+   "hairColor": [
+    60,
+    40,
+    30
+   ],
+   "hatColor": [
+    220,
+    50,
+    50
+   ],
+   "shirt": {
+    "style": "tee",
+    "color": [
+     250,
+     210,
+     70
+    ],
+    "vest": {
+     "color": [
+      60,
+      90,
+      170
+     ]
+    }
+   },
+   "pants": {
+    "style": "shorts",
+    "color": [
+     120,
+     100,
+     80
+    ],
+    "socks": [
+     250,
+     250,
+     250
+    ]
+   },
+   "shoes": [
+    40,
+    40,
+    44
+   ],
+   "start": [
+    600,
+    600,
+    0
+   ],
+   "num": null
+  }
+ },
+ "props": {
+  "giant": {
+   "model": "giant_grin",
+   "visible": false
+  },
+  "scrib": {
+   "model": "scribbles_smile",
+   "visible": false,
+   "scale": 0.1
+  },
+  "paper": {
+   "model": "paper_blank",
+   "pos": [
+    406.0,
+    16.2,
+    -1.0
+   ],
+   "yaw": -90,
+   "visible": false
+  },
+  "clock": {
+   "model": "wall_clock",
+   "pos": [
+    411.0,
+    22.4,
+    -12.85
+   ],
+   "yaw": 180
+  },
+  "box": {
+   "model": "paper_box",
+   "pos": [
+    415.0,
+    13.399999999999999,
+    -10.6
+   ],
+   "yaw": 180
+  },
+  "nbox": {
+   "model": "paper_box",
+   "pos": [
+    25.64,
+    0.2,
+    -25.6
+   ],
+   "yaw": 180
+  },
+  "sheets": {
+   "model": "paper_blank",
+   "visible": false,
+   "scale": 0.8
+  },
+  "puppy": {
+   "model": "crayon_puppy",
+   "visible": false
+  },
+  "bird": {
+   "model": "crayon_bird",
+   "visible": false,
+   "flap": {
+    "amp": 0.6,
+    "freq": 12
+   },
+   "hover": {
+    "amp": 0.25,
+    "freq": 3
+   }
+  },
+  "sandwich": {
+   "model": "crayon_sandwich",
+   "visible": false,
+   "scale": 0.7
+  },
+  "pencil": {
+   "model": "pencil",
+   "visible": false
+  },
+  "note": {
+   "model": "paper_blank",
+   "visible": false
+  },
+  "eraser": {
+   "model": "eraser",
+   "pos": [
+    406.8,
+    3.78,
+    3.6
+   ],
+   "yaw": 90
+  },
+  "crayon": {
+   "model": "crayon_yellow",
+   "visible": false
+  },
+  "cbox": {
+   "model": "crayon_box",
+   "visible": false
+  },
+  "hand": {
+   "model": "hand_grey",
+   "visible": false
+  },
+  "bag": {
+   "model": "school_bag",
+   "visible": false
+  },
+  "hedge": {
+   "model": "hedge",
+   "pos": [
+    -2.5,
+    0.0,
+    -16.5
+   ],
+   "yaw": 0
+  },
+  "fren": {
+   "model": "paper_ren",
+   "visible": false
+  }
+ },
+ "shots": [
+  {
+   "id": "S1 hook: a puppy drawing on the desk (top, push in)",
+   "t": 0,
+   "ease": "out",
+   "fov": [
+    50,
+    42
+   ],
+   "from": {
+    "pos": [
+     408.4,
+     20.6,
+     1.6
+    ],
+    "look": [
+     406.0,
+     16.2,
+     -1.0
+    ]
+   },
+   "to": {
+    "pos": [
+     407.3,
+     18.9,
+     -0.2
+    ],
+    "look": [
+     406.0,
+     16.2,
+     -1.0
+    ]
+   },
+   "d": 1.687
+  },
+  {
+   "id": "S1b the clock: 11:59 -> 12",
+   "t": 1.687,
+   "ease": "out",
+   "fov": [
+    34,
+    30
+   ],
+   "from": {
+    "pos": [
+     411.4,
+     21.8,
+     -3.85
+    ],
+    "look": [
+     411.0,
+     22.3,
+     -12.85
+    ]
+   },
+   "to": {
+    "pos": [
+     411.2,
+     22.0,
+     -5.85
+    ],
+    "look": [
+     411.0,
+     22.3,
+     -12.85
+    ]
+   },
+   "d": 0.945
+  },
+  {
+   "id": "S1c the puppy walks off the paper",
+   "t": 2.632,
+   "ease": "inout",
+   "fov": [
+    50,
+    54
+   ],
+   "from": {
+    "pos": [
+     411.5,
+     17.4,
+     1.6
+    ],
+    "look": [
+     406.0,
+     16.5,
+     -0.7
+    ]
+   },
+   "to": {
+    "pos": [
+     412.5,
+     16.2,
+     6.8
+    ],
+    "look": [
+     408.5,
+     14.0,
+     3.4
+    ]
+   },
+   "d": 2.217
+  },
+  {
+   "id": "S2 every house has a Paper Box (track along the porches)",
+   "t": 4.849,
+   "ease": "linear",
+   "fov": [
+    56,
+    52
+   ],
+   "from": {
+    "pos": [
+     -60,
+     5.0,
+     -6
+    ],
+    "look": [
+     -66,
+     5.0,
+     -25
+    ]
+   },
+   "to": {
+    "pos": [
+     -46,
+     5.0,
+     -6
+    ],
+    "look": [
+     -52,
+     4.6,
+     -25.6
+    ]
+   },
+   "d": 2.204
+  },
+  {
+   "id": "S3 at eleven, every sheet gets locked inside",
+   "t": 7.053,
+   "ease": "inout",
+   "fov": [
+    52,
+    48
+   ],
+   "from": {
+    "pos": [
+     30.04,
+     5.6,
+     -12.6
+    ],
+    "look": [
+     24.64,
+     2.4,
+     -24.2
+    ]
+   },
+   "to": {
+    "pos": [
+     29.24,
+     5.0,
+     -14.6
+    ],
+    "look": [
+     24.64,
+     2.2,
+     -24.2
+    ]
+   },
+   "d": 2.341
+  },
+  {
+   "id": "S4 NO EXCEPTIONS (snap to the padlock)",
+   "t": 9.394,
+   "ease": "out",
+   "fov": [
+    38,
+    30
+   ],
+   "from": {
+    "pos": [
+     26.24,
+     2.6,
+     -16.1
+    ],
+    "look": [
+     25.64,
+     1.6,
+     -24.6
+    ]
+   },
+   "to": {
+    "pos": [
+     26.04,
+     2.2,
+     -17.6
+    ],
+    "look": [
+     25.64,
+     1.6,
+     -24.6
+    ]
+   },
+   "shake": 0.04,
+   "d": 0.922
+  },
+  {
+   "id": "S5 most kids draw something small (wide)",
+   "t": 10.316,
+   "ease": "inout",
+   "fov": [
+    60,
+    56
+   ],
+   "from": {
+    "pos": [
+     -53,
+     5.6,
+     9.0
+    ],
+    "look": [
+     -53.0,
+     3.2,
+     -10
+    ]
+   },
+   "to": {
+    "pos": [
+     -53,
+     5.2,
+     6.5
+    ],
+    "look": [
+     -53.0,
+     3.2,
+     -10
+    ]
+   },
+   "d": 1.731
+  },
+  {
+   "id": "S6 a puppy",
+   "t": 12.047,
+   "ease": "inout",
+   "fov": [
+    44,
+    42
+   ],
+   "from": {
+    "pos": [
+     -58.2,
+     1.7,
+     2.1
+    ],
+    "look": [
+     -57.8,
+     1.9,
+     -7.4
+    ]
+   },
+   "to": {
+    "pos": [
+     -56.8,
+     1.6,
+     1.1
+    ],
+    "look": [
+     -56.6,
+     1.9,
+     -7.4
+    ]
+   },
+   "d": 0.695
+  },
+  {
+   "id": "S7 a bird",
+   "t": 12.742,
+   "ease": "inout",
+   "fov": [
+    46,
+    42
+   ],
+   "from": {
+    "pos": [
+     -51.6,
+     4.6,
+     -5.4
+    ],
+    "look": [
+     -52.2,
+     5.6,
+     -11.0
+    ]
+   },
+   "to": {
+    "pos": [
+     -52.0,
+     4.8,
+     -6.2
+    ],
+    "look": [
+     -52.2,
+     5.8,
+     -11.0
+    ]
+   },
+   "d": 0.657
+  },
+  {
+   "id": "S8 a sandwich, if they're hungry",
+   "t": 13.399,
+   "ease": "inout",
+   "fov": [
+    48,
+    44
+   ],
+   "from": {
+    "pos": [
+     -48.0,
+     2.6,
+     0.1
+    ],
+    "look": [
+     -48.2,
+     2.4,
+     -8.4
+    ]
+   },
+   "to": {
+    "pos": [
+     -48.1,
+     2.5,
+     -1.4
+    ],
+    "look": [
+     -48.2,
+     2.4,
+     -8.4
+    ]
+   },
+   "d": 1.776
+  },
+  {
+   "id": "S9 I'd never drawn anything",
+   "t": 15.175,
+   "ease": "inout",
+   "fov": [
+    46,
+    42
+   ],
+   "from": {
+    "pos": [
+     417.0,
+     5.6,
+     9.8
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 3.9
+    }
+   },
+   "to": {
+    "pos": [
+     417.0,
+     5.4,
+     8.4
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 3.9
+    }
+   },
+   "d": 1.449
+  },
+  {
+   "id": "S10 the pencil slips out of my hand",
+   "t": 16.624,
+   "ease": "inout",
+   "fov": [
+    48,
+    44
+   ],
+   "from": {
+    "pos": [
+     413.6,
+     4.7,
+     7.8
+    ],
+    "look": [
+     416.4,
+     3.7,
+     3.7
+    ]
+   },
+   "to": {
+    "pos": [
+     414.0,
+     4.5,
+     7.3
+    ],
+    "look": [
+     416.5,
+     3.5,
+     3.8
+    ]
+   },
+   "d": 3.605
+  },
+  {
+   "id": "S11 Mom said I'd get it one day",
+   "t": 20.229,
+   "ease": "inout",
+   "fov": [
+    42,
+    38
+   ],
+   "from": {
+    "pos": [
+     415.8,
+     4.8,
+     9.2
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.0
+    }
+   },
+   "to": {
+    "pos": [
+     416.0,
+     4.8,
+     8.4
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.0
+    }
+   },
+   "d": 1.732
+  },
+  {
+   "id": "S12 Leo is the opposite (over the desk, at his face)",
+   "t": 21.961,
+   "ease": "inout",
+   "fov": [
+    48,
+    42
+   ],
+   "from": {
+    "pos": [
+     404.4,
+     18.3,
+     -1.6
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 3.7
+    }
+   },
+   "to": {
+    "pos": [
+     404.6,
+     18.1,
+     -0.6
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 3.6
+    }
+   },
+   "d": 2.109
+  },
+  {
+   "id": "S13 he draws everything (pan across the walls)",
+   "t": 24.07,
+   "ease": "linear",
+   "fov": [
+    56,
+    56
+   ],
+   "from": {
+    "pos": [
+     424.0,
+     20.5,
+     4.0
+    ],
+    "look": [
+     418.0,
+     21.5,
+     -13
+    ]
+   },
+   "to": {
+    "pos": [
+     424.0,
+     20.5,
+     2.0
+    ],
+    "look": [
+     404.0,
+     21.0,
+     -6
+    ]
+   },
+   "d": 2.059
+  },
+  {
+   "id": "S14 one night I asked him for a favour (Ren walks in)",
+   "t": 26.129,
+   "ease": "inout",
+   "fov": [
+    54,
+    50
+   ],
+   "from": {
+    "pos": [
+     409.6,
+     19.2,
+     5.2
+    ],
+    "look": [
+     424.0,
+     17.6,
+     1.0
+    ]
+   },
+   "to": {
+    "pos": [
+     409.4,
+     19.0,
+     5.0
+    ],
+    "look": [
+     414.0,
+     17.6,
+     -3.4
+    ]
+   },
+   "d": 2.342
+  },
+  {
+   "id": "S15 \"Leo, can you draw me a friend?\" (on Ren)",
+   "t": 28.471,
+   "ease": "inout",
+   "fov": [
+    44,
+    40
+   ],
+   "from": {
+    "pos": [
+     410.06,
+     18.6,
+     -0.018
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "to": {
+    "pos": [
+     410.61,
+     18.6,
+     -0.495
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "d": 1.89
+  },
+  {
+   "id": "S15b \"Something tiny?\" (Leo listens)",
+   "t": 30.361,
+   "ease": "inout",
+   "fov": [
+    42,
+    38
+   ],
+   "from": {
+    "pos": [
+     404.4,
+     18.2,
+     -1.8
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 3.7
+    }
+   },
+   "to": {
+    "pos": [
+     404.5,
+     18.1,
+     -1.2
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 3.7
+    }
+   },
+   "d": 0.958
+  },
+  {
+   "id": "S16 he grinned (Leo)",
+   "t": 31.319,
+   "ease": "inout",
+   "fov": [
+    40,
+    36
+   ],
+   "from": {
+    "pos": [
+     404.4,
+     18.2,
+     -1.2
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 3.7
+    }
+   },
+   "to": {
+    "pos": [
+     404.5,
+     18.0,
+     -0.8
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 3.6
+    }
+   },
+   "d": 1.233
+  },
+  {
+   "id": "S16b a little stick guy with a huge smile (top)",
+   "t": 32.552,
+   "ease": "inout",
+   "fov": [
+    40,
+    36
+   ],
+   "from": {
+    "pos": [
+     407.4,
+     19.4,
+     -1.0
+    ],
+    "look": [
+     405.9,
+     16.2,
+     -1.0
+    ]
+   },
+   "to": {
+    "pos": [
+     407.0,
+     18.7,
+     -1.0
+    ],
+    "look": [
+     405.8,
+     16.2,
+     -1.0
+    ]
+   },
+   "d": 1.875
+  },
+  {
+   "id": "S17 we named him Scribbles (drawing, close)",
+   "t": 34.427,
+   "ease": "inout",
+   "fov": [
+    36,
+    32
+   ],
+   "from": {
+    "pos": [
+     406.8,
+     18.0,
+     -1.0
+    ],
+    "look": [
+     405.6,
+     16.2,
+     -1.0
+    ]
+   },
+   "to": {
+    "pos": [
+     406.6,
+     17.6,
+     -1.0
+    ],
+    "look": [
+     405.6,
+     16.2,
+     -1.0
+    ]
+   },
+   "d": 1.374
+  },
+  {
+   "id": "S18 at midnight (clock)",
+   "t": 35.801,
+   "ease": "out",
+   "fov": [
+    34,
+    30
+   ],
+   "from": {
+    "pos": [
+     411.4,
+     21.8,
+     -3.85
+    ],
+    "look": [
+     411.0,
+     22.3,
+     -12.85
+    ]
+   },
+   "to": {
+    "pos": [
+     411.2,
+     22.0,
+     -5.85
+    ],
+    "look": [
+     411.0,
+     22.3,
+     -12.85
+    ]
+   },
+   "d": 1.076
+  },
+  {
+   "id": "S18b the paper wiggled",
+   "t": 36.877,
+   "ease": "inout",
+   "fov": [
+    40,
+    36
+   ],
+   "from": {
+    "pos": [
+     407.6,
+     18.6,
+     -3.2
+    ],
+    "look": [
+     406.0,
+     16.2,
+     -1.0
+    ]
+   },
+   "to": {
+    "pos": [
+     407.4,
+     18.3,
+     -2.8
+    ],
+    "look": [
+     406.0,
+     16.2,
+     -1.0
+    ]
+   },
+   "shake": 0.03,
+   "d": 0.738
+  },
+  {
+   "id": "S19 Scribbles peels off the page (desk level)",
+   "t": 37.615,
+   "ease": "inout",
+   "fov": [
+    40,
+    36
+   ],
+   "from": {
+    "pos": [
+     407.4,
+     16.9,
+     -2.4
+    ],
+    "look": [
+     406.3,
+     16.51,
+     -1.0
+    ]
+   },
+   "to": {
+    "pos": [
+     407.1,
+     16.85,
+     -2.0
+    ],
+    "look": [
+     406.4,
+     16.61,
+     -1.0
+    ]
+   },
+   "d": 2.748
+  },
+  {
+   "id": "S19b ... and waved at me",
+   "t": 40.363,
+   "ease": "inout",
+   "fov": [
+    36,
+    32
+   ],
+   "from": {
+    "pos": [
+     407.6,
+     17.0,
+     -1.3
+    ],
+    "look": [
+     406.45,
+     16.66,
+     -1.0
+    ]
+   },
+   "to": {
+    "pos": [
+     407.4,
+     16.95,
+     -1.2
+    ],
+    "look": [
+     406.45,
+     16.66,
+     -1.0
+    ]
+   },
+   "d": 1.052
+  },
+  {
+   "id": "S20 best night of my life",
+   "t": 41.415,
+   "ease": "inout",
+   "fov": [
+    48,
+    44
+   ],
+   "from": {
+    "pos": [
+     407.0,
+     18.8,
+     -1.6
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.0
+    }
+   },
+   "to": {
+    "pos": [
+     407.2,
+     18.6,
+     -2.0
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.1
+    }
+   },
+   "d": 1.393
+  },
+  {
+   "id": "S21 Scribbles came everywhere with me (track)",
+   "t": 42.808,
+   "ease": "linear",
+   "fov": [
+    46,
+    44
+   ],
+   "from": {
+    "pos": [
+     -87.5,
+     5.0,
+     -5.2
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "to": {
+    "pos": [
+     -98.5,
+     5.0,
+     -5.2
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "d": 1.845
+  },
+  {
+   "id": "S22 School.",
+   "t": 44.653,
+   "ease": "inout",
+   "fov": [
+    54,
+    50
+   ],
+   "from": {
+    "pos": [
+     -211.0,
+     5.2,
+     -9.5
+    ],
+    "look": [
+     -210.5,
+     6.0,
+     -26.5
+    ]
+   },
+   "to": {
+    "pos": [
+     -210.5,
+     4.8,
+     -12.5
+    ],
+    "look": [
+     -210.0,
+     5.4,
+     -26.5
+    ]
+   },
+   "d": 0.6
+  },
+  {
+   "id": "S23 the park",
+   "t": 45.253,
+   "ease": "inout",
+   "fov": [
+    48,
+    44
+   ],
+   "from": {
+    "pos": [
+     212.5,
+     4.6,
+     -14.5
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "to": {
+    "pos": [
+     213.0,
+     4.4,
+     -15.5
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "d": 0.733
+  },
+  {
+   "id": "S24 he even sat on my shoulder at dinner",
+   "t": 45.986,
+   "ease": "inout",
+   "fov": [
+    48,
+    44
+   ],
+   "from": {
+    "pos": [
+     412.6,
+     6.0,
+     8.4
+    ],
+    "look": [
+     416.2,
+     4.4,
+     2.8
+    ]
+   },
+   "to": {
+    "pos": [
+     413.2,
+     5.8,
+     7.8
+    ],
+    "look": [
+     416.2,
+     4.5,
+     2.8
+    ]
+   },
+   "d": 2.127
+  },
+  {
+   "id": "S25 but then I noticed something weird (Ren at the door)",
+   "t": 48.113,
+   "ease": "inout",
+   "fov": [
+    46,
+    42
+   ],
+   "from": {
+    "pos": [
+     423.7,
+     18.2,
+     3.5
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.2
+    }
+   },
+   "to": {
+    "pos": [
+     424.7,
+     18.2,
+     3.5
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.2
+    }
+   },
+   "d": 1.939
+  },
+  {
+   "id": "S26 Leo had stopped drawing (wide)",
+   "t": 50.052,
+   "ease": "inout",
+   "fov": [
+    50,
+    46
+   ],
+   "from": {
+    "pos": [
+     405.8,
+     19.6,
+     5.0
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 3.0
+    }
+   },
+   "to": {
+    "pos": [
+     405.6,
+     19.2,
+     4.0
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 3.0
+    }
+   },
+   "d": 1.412
+  },
+  {
+   "id": "S27 staring at a blank page",
+   "t": 51.464,
+   "ease": "inout",
+   "fov": [
+    42,
+    36
+   ],
+   "from": {
+    "pos": [
+     404.4,
+     18.1,
+     -2.0
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 3.6
+    }
+   },
+   "to": {
+    "pos": [
+     404.5,
+     18.0,
+     -1.2
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 3.6
+    }
+   },
+   "d": 2.832
+  },
+  {
+   "id": "S28 \"Leo, what's wrong?\"",
+   "t": 54.296,
+   "ease": "inout",
+   "fov": [
+    44,
+    40
+   ],
+   "from": {
+    "pos": [
+     410.06,
+     18.6,
+     -0.018
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "to": {
+    "pos": [
+     410.519,
+     18.6,
+     -0.453
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "d": 1.21
+  },
+  {
+   "id": "S29 \"Nothing,\" ... hid the page behind his back",
+   "t": 55.506,
+   "ease": "inout",
+   "fov": [
+    50,
+    46
+   ],
+   "from": {
+    "pos": [
+     412.199,
+     18.2,
+     7.081
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 2.6
+    }
+   },
+   "to": {
+    "pos": [
+     412.107,
+     18.0,
+     6.305
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 2.5
+    }
+   },
+   "d": 2.814
+  },
+  {
+   "id": "S30 11:58 (clock)",
+   "t": 58.32,
+   "ease": "out",
+   "fov": [
+    34,
+    30
+   ],
+   "from": {
+    "pos": [
+     411.4,
+     21.8,
+     -4.85
+    ],
+    "look": [
+     411.0,
+     22.3,
+     -12.85
+    ]
+   },
+   "to": {
+    "pos": [
+     411.2,
+     22.0,
+     -6.35
+    ],
+    "look": [
+     411.0,
+     22.3,
+     -12.85
+    ]
+   },
+   "d": 1.314
+  },
+  {
+   "id": "S30b I heard a pencil scratching (Ren on the landing)",
+   "t": 59.634,
+   "ease": "inout",
+   "fov": [
+    48,
+    42
+   ],
+   "from": {
+    "pos": [
+     432.8,
+     18.6,
+     12.6
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.2
+    }
+   },
+   "to": {
+    "pos": [
+     432.6,
+     18.5,
+     11.8
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.3
+    }
+   },
+   "d": 2.109
+  },
+  {
+   "id": "S31 the Paper Box was still open",
+   "t": 61.743,
+   "ease": "inout",
+   "fov": [
+    46,
+    42
+   ],
+   "from": {
+    "pos": [
+     416.4,
+     18.8,
+     -5.0
+    ],
+    "look": [
+     415.0,
+     14.6,
+     -10.8
+    ]
+   },
+   "to": {
+    "pos": [
+     416.0,
+     18.4,
+     -5.8
+    ],
+    "look": [
+     415.0,
+     14.4,
+     -10.8
+    ]
+   },
+   "d": 1.713
+  },
+  {
+   "id": "S32 I ran in",
+   "t": 63.456,
+   "ease": "inout",
+   "fov": [
+    54,
+    50
+   ],
+   "from": {
+    "pos": [
+     412.0,
+     19.0,
+     6.0
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.2
+    }
+   },
+   "to": {
+    "pos": [
+     411.0,
+     18.8,
+     4.0
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.2
+    }
+   },
+   "shake": 0.03,
+   "d": 0.789
+  },
+  {
+   "id": "S33 Leo asleep on his desk, a drawing under his arm",
+   "t": 64.245,
+   "ease": "inout",
+   "fov": [
+    48,
+    44
+   ],
+   "from": {
+    "pos": [
+     404.4,
+     18.6,
+     0.6
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 2.6
+    }
+   },
+   "to": {
+    "pos": [
+     404.5,
+     18.2,
+     0.0
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 2.4
+    }
+   },
+   "d": 3.36
+  },
+  {
+   "id": "S34 A giant. (the drawing, top)",
+   "t": 67.605,
+   "ease": "out",
+   "fov": [
+    42,
+    38
+   ],
+   "from": {
+    "pos": [
+     407.6,
+     19.6,
+     -1.0
+    ],
+    "look": [
+     406.0,
+     16.2,
+     -1.0
+    ]
+   },
+   "to": {
+    "pos": [
+     407.1,
+     18.9,
+     -1.0
+    ],
+    "look": [
+     406.0,
+     16.2,
+     -1.0
+    ]
+   },
+   "d": 0.695
+  },
+  {
+   "id": "S35 taller than our house",
+   "t": 68.3,
+   "ease": "inout",
+   "fov": [
+    36,
+    32
+   ],
+   "from": {
+    "pos": [
+     406.8,
+     18.2,
+     -0.1
+    ],
+    "look": [
+     406.1,
+     16.2,
+     -0.5
+    ]
+   },
+   "to": {
+    "pos": [
+     406.7,
+     18.0,
+     -0.2
+    ],
+    "look": [
+     406.0,
+     16.2,
+     -0.55
+    ]
+   },
+   "d": 1.336
+  },
+  {
+   "id": "S36 too many teeth",
+   "t": 69.636,
+   "ease": "out",
+   "fov": [
+    32,
+    26
+   ],
+   "from": {
+    "pos": [
+     406.3,
+     17.4,
+     -1.0
+    ],
+    "look": [
+     405.45,
+     16.2,
+     -1.0
+    ]
+   },
+   "to": {
+    "pos": [
+     406.1,
+     17.2,
+     -1.0
+    ],
+    "look": [
+     405.45,
+     16.2,
+     -1.0
+    ]
+   },
+   "shake": 0.02,
+   "d": 1.015
+  },
+  {
+   "id": "S37 long, scratchy arms",
+   "t": 70.651,
+   "ease": "linear",
+   "fov": [
+    34,
+    34
+   ],
+   "from": {
+    "pos": [
+     406.6,
+     17.6,
+     -1.6
+    ],
+    "look": [
+     406.05,
+     16.2,
+     -1.45
+    ]
+   },
+   "to": {
+    "pos": [
+     406.6,
+     17.6,
+     -0.4
+    ],
+    "look": [
+     406.05,
+     16.2,
+     -0.55
+    ]
+   },
+   "d": 1.286
+  },
+  {
+   "id": "S38 at the bottom, in crayon: FOR REN",
+   "t": 71.937,
+   "ease": "out",
+   "fov": [
+    34,
+    26
+   ],
+   "from": {
+    "pos": [
+     407.2,
+     17.6,
+     -1.0
+    ],
+    "look": [
+     406.85,
+     16.2,
+     -1.0
+    ]
+   },
+   "to": {
+    "pos": [
+     407.0,
+     17.2,
+     -1.0
+    ],
+    "look": [
+     406.85,
+     16.2,
+     -1.0
+    ]
+   },
+   "d": 2.865
+  },
+  {
+   "id": "S39 the clock hit twelve",
+   "t": 74.802,
+   "ease": "out",
+   "fov": [
+    34,
+    30
+   ],
+   "from": {
+    "pos": [
+     411.4,
+     21.8,
+     -3.85
+    ],
+    "look": [
+     411.0,
+     22.3,
+     -12.85
+    ]
+   },
+   "to": {
+    "pos": [
+     411.2,
+     22.0,
+     -6.85
+    ],
+    "look": [
+     411.0,
+     22.3,
+     -12.85
+    ]
+   },
+   "shake": 0.03,
+   "d": 1.298
+  },
+  {
+   "id": "S40 the paper ripped open",
+   "t": 76.1,
+   "ease": "inout",
+   "fov": [
+    42,
+    46
+   ],
+   "from": {
+    "pos": [
+     407.8,
+     18.8,
+     -2.6
+    ],
+    "look": [
+     406.0,
+     16.6,
+     -1.0
+    ]
+   },
+   "to": {
+    "pos": [
+     408.2,
+     19.0,
+     -2.9
+    ],
+    "look": [
+     406.0,
+     17.0,
+     -1.0
+    ]
+   },
+   "shake": 0.05,
+   "d": 2.223
+  },
+  {
+   "id": "S40b ... climbed out, ducking under our ceiling (low)",
+   "t": 78.323,
+   "ease": "inout",
+   "fov": [
+    62,
+    66
+   ],
+   "from": {
+    "pos": [
+     421.5,
+     14.6,
+     4.0
+    ],
+    "look": [
+     412.0,
+     21.0,
+     -2.5
+    ]
+   },
+   "to": {
+    "pos": [
+     422.2,
+     14.3,
+     5.0
+    ],
+    "look": [
+     412.5,
+     22.5,
+     -2.6
+    ]
+   },
+   "shake": 0.06,
+   "d": 2.275
+  },
+  {
+   "id": "S41 it looked straight at me (from Ren)",
+   "t": 80.598,
+   "ease": "out",
+   "fov": [
+    54,
+    46
+   ],
+   "from": {
+    "pos": [
+     422.4,
+     18.4,
+     2.0
+    ],
+    "look": [
+     412.8,
+     23.0,
+     -2.4
+    ]
+   },
+   "to": {
+    "pos": [
+     421.6,
+     18.6,
+     1.6
+    ],
+    "look": [
+     412.8,
+     23.4,
+     -2.4
+    ]
+   },
+   "d": 1.506
+  },
+  {
+   "id": "S42 I grabbed Scribbles and ran",
+   "t": 82.104,
+   "ease": "inout",
+   "fov": [
+    54,
+    50
+   ],
+   "from": {
+    "pos": [
+     418.0,
+     18.8,
+     5.6
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.0
+    }
+   },
+   "to": {
+    "pos": [
+     419.0,
+     18.6,
+     5.2
+    ],
+    "look": [
+     428.5,
+     17.4,
+     3.5
+    ]
+   },
+   "d": 1.618
+  },
+  {
+   "id": "S43 down the stairs",
+   "t": 83.722,
+   "ease": "inout",
+   "fov": [
+    56,
+    54
+   ],
+   "from": {
+    "pos": [
+     426.0,
+     9.0,
+     -10.5
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.0
+    }
+   },
+   "to": {
+    "pos": [
+     426.5,
+     4.5,
+     -11.0
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 3.5
+    }
+   },
+   "d": 1.308
+  },
+  {
+   "id": "S43b out the door",
+   "t": 85.03,
+   "ease": "inout",
+   "fov": [
+    54,
+    50
+   ],
+   "from": {
+    "pos": [
+     412.0,
+     5.0,
+     -23.0
+    ],
+    "look": [
+     412.0,
+     4.0,
+     -12.0
+    ]
+   },
+   "to": {
+    "pos": [
+     412.0,
+     4.6,
+     -24.5
+    ],
+    "look": [
+     412.0,
+     3.8,
+     -16.0
+    ]
+   },
+   "d": 0.818
+  },
+  {
+   "id": "S43c into the street",
+   "t": 85.848,
+   "ease": "inout",
+   "fov": [
+    58,
+    52
+   ],
+   "from": {
+    "pos": [
+     -6.0,
+     5.0,
+     2.0
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.0
+    }
+   },
+   "to": {
+    "pos": [
+     -2.0,
+     4.6,
+     0.0
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.0
+    }
+   },
+   "d": 0.6
+  },
+  {
+   "id": "S44 the giant crashed through the hedge (low, street)",
+   "t": 86.448,
+   "ease": "inout",
+   "fov": [
+    66,
+    66
+   ],
+   "from": {
+    "pos": [
+     4.5,
+     2.2,
+     6.0
+    ],
+    "look": [
+     -2.5,
+     11.0,
+     -16.0
+    ]
+   },
+   "to": {
+    "pos": [
+     5.5,
+     2.0,
+     7.5
+    ],
+    "look": [
+     -2.5,
+     12.5,
+     -13.0
+    ]
+   },
+   "shake": 0.09,
+   "d": 2.75
+  },
+  {
+   "id": "S45 \"Ren! An eraser!\" (Scribbles on my shoulder)",
+   "t": 89.198,
+   "ease": "inout",
+   "fov": [
+    44,
+    40
+   ],
+   "from": {
+    "pos": [
+     5.868,
+     5.0,
+     -2.575
+    ],
+    "look": [
+     7.701,
+     4.9,
+     -4.75
+    ]
+   },
+   "to": {
+    "pos": [
+     6.205,
+     4.9,
+     -2.958
+    ],
+    "look": [
+     7.701,
+     4.9,
+     -4.75
+    ]
+   },
+   "d": 2.367
+  },
+  {
+   "id": "S46 \"the only thing that can stop a drawing!\"",
+   "t": 91.565,
+   "ease": "inout",
+   "fov": [
+    46,
+    42
+   ],
+   "from": {
+    "pos": [
+     5.421,
+     5.0,
+     0.4
+    ],
+    "look": [
+     8.101,
+     4.3,
+     -4.75
+    ]
+   },
+   "to": {
+    "pos": [
+     5.907,
+     5.0,
+     -0.243
+    ],
+    "look": [
+     8.101,
+     4.3,
+     -4.75
+    ]
+   },
+   "d": 2.448
+  },
+  {
+   "id": "S47 ran back inside, grabbed the eraser from Mom's desk",
+   "t": 94.013,
+   "ease": "inout",
+   "fov": [
+    52,
+    48
+   ],
+   "from": {
+    "pos": [
+     413.5,
+     6.0,
+     9.0
+    ],
+    "look": [
+     409.0,
+     3.8,
+     1.0
+    ]
+   },
+   "to": {
+    "pos": [
+     412.4,
+     5.6,
+     7.0
+    ],
+    "look": [
+     408.0,
+     4.2,
+     2.0
+    ]
+   },
+   "d": 3.297
+  },
+  {
+   "id": "S48 the giant reached for me (low, behind Ren)",
+   "t": 97.31,
+   "ease": "inout",
+   "fov": [
+    64,
+    62
+   ],
+   "from": {
+    "pos": [
+     -5.0,
+     2.0,
+     4.6
+    ],
+    "look": [
+     -8.4,
+     7.0,
+     -5.4
+    ]
+   },
+   "to": {
+    "pos": [
+     -5.4,
+     1.9,
+     3.8
+    ],
+    "look": [
+     -8.4,
+     7.4,
+     -4.4
+    ]
+   },
+   "shake": 0.03,
+   "d": 1.505
+  },
+  {
+   "id": "S49 I swung: its fingers faded into grey dust (side)",
+   "t": 98.815,
+   "ease": "inout",
+   "fov": [
+    56,
+    52
+   ],
+   "from": {
+    "pos": [
+     -17.0,
+     5.6,
+     0.1
+    ],
+    "look": [
+     -8.2,
+     6.2,
+     -3.0
+    ]
+   },
+   "to": {
+    "pos": [
+     -16.2,
+     5.8,
+     -0.2
+    ],
+    "look": [
+     -8.2,
+     6.6,
+     -3.0
+    ]
+   },
+   "shake": 0.04,
+   "d": 2.606
+  },
+  {
+   "id": "S50 it roared (low on the face)",
+   "t": 101.421,
+   "ease": "out",
+   "fov": [
+    54,
+    48
+   ],
+   "from": {
+    "pos": [
+     -2.5,
+     6.0,
+     3.0
+    ],
+    "look": [
+     -2.5,
+     16.0,
+     -12.0
+    ]
+   },
+   "to": {
+    "pos": [
+     -2.5,
+     5.0,
+     1.5
+    ],
+    "look": [
+     -2.5,
+     16.4,
+     -12.0
+    ]
+   },
+   "shake": 0.12,
+   "d": 0.77
+  },
+  {
+   "id": "S51 I swung again (side)",
+   "t": 102.191,
+   "ease": "inout",
+   "fov": [
+    56,
+    52
+   ],
+   "from": {
+    "pos": [
+     -16.6,
+     4.8,
+     1.6
+    ],
+    "look": [
+     -8.2,
+     6.0,
+     -3.0
+    ]
+   },
+   "to": {
+    "pos": [
+     -16.0,
+     5.0,
+     1.2
+    ],
+    "look": [
+     -8.2,
+     6.4,
+     -3.0
+    ]
+   },
+   "shake": 0.04,
+   "d": 0.978
+  },
+  {
+   "id": "S52 its whole arm disappeared (wide)",
+   "t": 103.169,
+   "ease": "inout",
+   "fov": [
+    50,
+    50
+   ],
+   "from": {
+    "pos": [
+     12.0,
+     9.0,
+     18.0
+    ],
+    "look": [
+     -3.0,
+     10.0,
+     -12.0
+    ]
+   },
+   "to": {
+    "pos": [
+     10.0,
+     8.5,
+     15.0
+    ],
+    "look": [
+     -3.0,
+     10.0,
+     -12.0
+    ]
+   },
+   "shake": 0.06,
+   "d": 1.487
+  },
+  {
+   "id": "S53 then the eraser brushed my hand (side)",
+   "t": 104.656,
+   "ease": "inout",
+   "fov": [
+    46,
+    42
+   ],
+   "from": {
+    "pos": [
+     -2.253,
+     4.6,
+     -3.936
+    ],
+    "look": [
+     -6.696,
+     4.4,
+     -2.645
+    ]
+   },
+   "to": {
+    "pos": [
+     -2.96,
+     4.5,
+     -3.913
+    ],
+    "look": [
+     -6.696,
+     4.4,
+     -2.645
+    ]
+   },
+   "d": 1.826
+  },
+  {
+   "id": "S54 and my fingers faded too",
+   "t": 106.482,
+   "ease": "inout",
+   "fov": [
+    46,
+    42
+   ],
+   "from": {
+    "pos": [
+     -2.844,
+     4.6,
+     -3.832
+    ],
+    "look": [
+     -6.696,
+     4.4,
+     -2.645
+    ]
+   },
+   "to": {
+    "pos": [
+     -3.452,
+     4.5,
+     -3.827
+    ],
+    "look": [
+     -6.696,
+     4.4,
+     -2.645
+    ]
+   },
+   "d": 1.505
+  },
+  {
+   "id": "S55 grey dust floated off my yellow skin",
+   "t": 107.987,
+   "ease": "inout",
+   "fov": [
+    46,
+    42
+   ],
+   "from": {
+    "pos": [
+     -2.056,
+     4.6,
+     -3.971
+    ],
+    "look": [
+     -6.696,
+     4.4,
+     -2.645
+    ]
+   },
+   "to": {
+    "pos": [
+     -2.664,
+     4.5,
+     -3.965
+    ],
+    "look": [
+     -6.696,
+     4.4,
+     -2.645
+    ]
+   },
+   "d": 2.071
+  },
+  {
+   "id": "S56 Leo came running out in his pajamas, crying",
+   "t": 110.058,
+   "ease": "inout",
+   "fov": [
+    54,
+    50
+   ],
+   "from": {
+    "pos": [
+     -9.0,
+     4.8,
+     -3.0
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 3.4
+    }
+   },
+   "to": {
+    "pos": [
+     -10.5,
+     4.4,
+     2.0
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 3.4
+    }
+   },
+   "d": 2.474
+  },
+  {
+   "id": "S57 \"Stop! Ren, stop! He's not bad!\"",
+   "t": 112.532,
+   "ease": "inout",
+   "fov": [
+    42,
+    38
+   ],
+   "from": {
+    "pos": [
+     -8.064,
+     4.0,
+     0.386
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 3.7
+    }
+   },
+   "to": {
+    "pos": [
+     -8.779,
+     4.0,
+     0.524
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 3.7
+    }
+   },
+   "d": 2.318
+  },
+  {
+   "id": "S58 \"Leo, it was coming for me!\"",
+   "t": 114.85,
+   "ease": "inout",
+   "fov": [
+    42,
+    38
+   ],
+   "from": {
+    "pos": [
+     -12.194,
+     4.6,
+     -2.952
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "to": {
+    "pos": [
+     -11.638,
+     4.6,
+     -2.651
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "d": 1.682
+  },
+  {
+   "id": "S59 \"No! I drew him to protect you!\"",
+   "t": 116.532,
+   "ease": "inout",
+   "fov": [
+    40,
+    36
+   ],
+   "from": {
+    "pos": [
+     -8.658,
+     3.9,
+     1.438
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 3.7
+    }
+   },
+   "to": {
+    "pos": [
+     -9.139,
+     3.9,
+     1.195
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 3.7
+    }
+   },
+   "d": 2.049
+  },
+  {
+   "id": "S60 \"The big kids at school keep pushing you.\" (on Ren)",
+   "t": 118.581,
+   "ease": "inout",
+   "fov": [
+    40,
+    36
+   ],
+   "from": {
+    "pos": [
+     -11.684,
+     4.6,
+     -1.237
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.5
+    }
+   },
+   "to": {
+    "pos": [
+     -11.157,
+     4.6,
+     -1.347
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.5
+    }
+   },
+   "d": 2.241
+  },
+  {
+   "id": "S61 \"I wanted you to have a bodyguard.\" (the giant, sad)",
+   "t": 120.822,
+   "ease": "inout",
+   "fov": [
+    46,
+    40
+   ],
+   "from": {
+    "pos": [
+     -2.5,
+     9.0,
+     4.0
+    ],
+    "look": [
+     -2.5,
+     17.2,
+     -12.5
+    ]
+   },
+   "to": {
+    "pos": [
+     -2.5,
+     9.6,
+     2.5
+    ],
+    "look": [
+     -2.5,
+     17.2,
+     -12.5
+    ]
+   },
+   "d": 1.92
+  },
+  {
+   "id": "S62 the giant knelt down and held out its last hand",
+   "t": 122.742,
+   "ease": "inout",
+   "fov": [
+    56,
+    52
+   ],
+   "from": {
+    "pos": [
+     10.0,
+     3.0,
+     8.0
+    ],
+    "look": [
+     -1.0,
+     9.0,
+     -9.0
+    ]
+   },
+   "to": {
+    "pos": [
+     9.0,
+     3.2,
+     6.5
+    ],
+    "look": [
+     0.0,
+     8.5,
+     -7.0
+    ]
+   },
+   "shake": 0.04,
+   "d": 2.656
+  },
+  {
+   "id": "S63 in its palm was my backpack (creek mud)",
+   "t": 125.398,
+   "ease": "inout",
+   "fov": [
+    44,
+    40
+   ],
+   "from": {
+    "pos": [
+     1.0,
+     8.9,
+     3.5
+    ],
+    "look": [
+     3.4,
+     7.4,
+     -4.1
+    ]
+   },
+   "to": {
+    "pos": [
+     1.6,
+     8.6,
+     2.3
+    ],
+    "look": [
+     3.4,
+     7.4,
+     -4.1
+    ]
+   },
+   "d": 4.302
+  },
+  {
+   "id": "S64 I looked at my fading fingers again",
+   "t": 129.7,
+   "ease": "inout",
+   "fov": [
+    46,
+    42
+   ],
+   "from": {
+    "pos": [
+     -8.453,
+     4.6,
+     -7.471
+    ],
+    "look": [
+     -8.724,
+     4.4,
+     -3.051
+    ]
+   },
+   "to": {
+    "pos": [
+     -8.655,
+     4.5,
+     -6.897
+    ],
+    "look": [
+     -8.724,
+     4.4,
+     -3.051
+    ]
+   },
+   "d": 2.279
+  },
+  {
+   "id": "S65 \"Leo... why does the eraser work on me?\"",
+   "t": 131.979,
+   "ease": "inout",
+   "fov": [
+    40,
+    36
+   ],
+   "from": {
+    "pos": [
+     -11.818,
+     4.6,
+     -2.784
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.5
+    }
+   },
+   "to": {
+    "pos": [
+     -11.262,
+     4.6,
+     -2.483
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.5
+    }
+   },
+   "d": 2.332
+  },
+  {
+   "id": "S66 he wiped his eyes",
+   "t": 134.311,
+   "ease": "inout",
+   "fov": [
+    44,
+    40
+   ],
+   "from": {
+    "pos": [
+     -7.355,
+     3.8,
+     1.452
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 3.2
+    }
+   },
+   "to": {
+    "pos": [
+     -7.944,
+     3.8,
+     1.3
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 3.2
+    }
+   },
+   "d": 1.185
+  },
+  {
+   "id": "S67 \"Because I drew you too.\" (Leo)",
+   "t": 135.496,
+   "ease": "inout",
+   "fov": [
+    38,
+    34
+   ],
+   "from": {
+    "pos": [
+     -9.33,
+     3.9,
+     1.078
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 3.7
+    }
+   },
+   "to": {
+    "pos": [
+     -9.529,
+     3.9,
+     1.061
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 3.7
+    }
+   },
+   "d": 1.093
+  },
+  {
+   "id": "S67b (snap zoom on Ren)",
+   "t": 136.589,
+   "ease": "out",
+   "fov": [
+    42,
+    34
+   ],
+   "from": {
+    "pos": [
+     -14.401,
+     4.6,
+     -2.529
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "to": {
+    "pos": [
+     -11.742,
+     4.6,
+     -2.06
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.5
+    }
+   },
+   "shake": 0.05,
+   "d": 0.337
+  },
+  {
+   "id": "S68 two years ago, Leo was lonely (alone at his desk)",
+   "t": 136.926,
+   "ease": "inout",
+   "fov": [
+    54,
+    46
+   ],
+   "from": {
+    "pos": [
+     404.4,
+     18.9,
+     -2.0
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 3.2
+    }
+   },
+   "to": {
+    "pos": [
+     404.5,
+     18.3,
+     -1.0
+    ],
+    "look": {
+     "actor": "leo",
+     "y": 3.2
+    }
+   },
+   "d": 2.655
+  },
+  {
+   "id": "S68b so he drew himself a big brother (the drawing)",
+   "t": 139.581,
+   "ease": "inout",
+   "fov": [
+    42,
+    38
+   ],
+   "from": {
+    "pos": [
+     407.6,
+     19.6,
+     -1.0
+    ],
+    "look": [
+     406.0,
+     16.2,
+     -1.0
+    ]
+   },
+   "to": {
+    "pos": [
+     407.1,
+     18.9,
+     -1.0
+    ],
+    "look": [
+     406.0,
+     16.2,
+     -1.0
+    ]
+   },
+   "d": 0.938
+  },
+  {
+   "id": "S69 he only had three crayons left",
+   "t": 140.519,
+   "ease": "inout",
+   "fov": [
+    46,
+    40
+   ],
+   "from": {
+    "pos": [
+     408.2,
+     18.1,
+     -3.0
+    ],
+    "look": [
+     405.7,
+     16.8,
+     -3.2
+    ]
+   },
+   "to": {
+    "pos": [
+     407.9,
+     17.8,
+     -3.1
+    ],
+    "look": [
+     405.7,
+     16.8,
+     -3.2
+    ]
+   },
+   "d": 1.789
+  },
+  {
+   "id": "S70 Yellow, blue and green (tilt down Ren)",
+   "t": 142.308,
+   "ease": "inout",
+   "fov": [
+    44,
+    44
+   ],
+   "from": {
+    "pos": [
+     409.15,
+     18.6,
+     -3.2
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.6
+    }
+   },
+   "to": {
+    "pos": [
+     409.67,
+     16.0,
+     -3.5
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 1.2
+    }
+   },
+   "d": 1.455
+  },
+  {
+   "id": "S71 that's why I can't draw",
+   "t": 143.763,
+   "ease": "inout",
+   "fov": [
+    42,
+    38
+   ],
+   "from": {
+    "pos": [
+     -11.632,
+     4.7,
+     -1.533
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "to": {
+    "pos": [
+     -11.221,
+     4.7,
+     -1.562
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "d": 1.468
+  },
+  {
+   "id": "S72 drawings can't make drawings (the grey hand)",
+   "t": 145.231,
+   "ease": "inout",
+   "fov": [
+    46,
+    42
+   ],
+   "from": {
+    "pos": [
+     -8.418,
+     4.6,
+     -7.668
+    ],
+    "look": [
+     -8.724,
+     4.4,
+     -3.051
+    ]
+   },
+   "to": {
+    "pos": [
+     -8.638,
+     4.5,
+     -6.996
+    ],
+    "look": [
+     -8.724,
+     4.4,
+     -3.051
+    ]
+   },
+   "d": 1.6
+  },
+  {
+   "id": "S73 I should have been scared (Ren, the giant behind)",
+   "t": 146.831,
+   "ease": "inout",
+   "fov": [
+    58,
+    54
+   ],
+   "from": {
+    "pos": [
+     -12.0,
+     3.2,
+     8.1
+    ],
+    "look": [
+     -6.0,
+     6.6,
+     -7.4
+    ]
+   },
+   "to": {
+    "pos": [
+     -11.4,
+     3.4,
+     6.6
+    ],
+    "look": [
+     -6.0,
+     7.2,
+     -7.4
+    ]
+   },
+   "d": 1.543
+  },
+  {
+   "id": "S74 Leo picked up his crayons (two-shot)",
+   "t": 148.374,
+   "ease": "inout",
+   "fov": [
+    46,
+    42
+   ],
+   "from": {
+    "pos": [
+     -9.6,
+     4.6,
+     12.6
+    ],
+    "look": [
+     -9.6,
+     3.2,
+     -1.4
+    ]
+   },
+   "to": {
+    "pos": [
+     -9.6,
+     4.4,
+     11.1
+    ],
+    "look": [
+     -9.6,
+     3.2,
+     -1.4
+    ]
+   },
+   "d": 2.357
+  },
+  {
+   "id": "S74b ... coloured my fingers back in (close)",
+   "t": 150.731,
+   "ease": "inout",
+   "fov": [
+    46,
+    42
+   ],
+   "from": {
+    "pos": [
+     -8.314,
+     4.6,
+     -8.259
+    ],
+    "look": [
+     -8.724,
+     4.4,
+     -3.051
+    ]
+   },
+   "to": {
+    "pos": [
+     -8.551,
+     4.5,
+     -7.488
+    ],
+    "look": [
+     -8.724,
+     4.4,
+     -3.051
+    ]
+   },
+   "d": 1.619
+  },
+  {
+   "id": "S75 \"There,\" he said.",
+   "t": 152.35,
+   "ease": "inout",
+   "fov": [
+    40,
+    36
+   ],
+   "from": {
+    "pos": [
+     -7.778,
+     3.9,
+     -0.902
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 3.7
+    }
+   },
+   "to": {
+    "pos": [
+     -8.185,
+     3.9,
+     -0.837
+    ],
+    "look": {
+     "actor": "leo_pj",
+     "y": 3.7
+    }
+   },
+   "d": 0.977
+  },
+  {
+   "id": "S76 \"Good as new.\" (wide: Ren, Leo, the giant)",
+   "t": 153.327,
+   "ease": "inout",
+   "fov": [
+    58,
+    58
+   ],
+   "from": {
+    "pos": [
+     -7.5,
+     5.0,
+     15.6
+    ],
+    "look": [
+     -5.5,
+     7.4,
+     -7.4
+    ]
+   },
+   "to": {
+    "pos": [
+     -7.5,
+     6.0,
+     18.6
+    ],
+    "look": [
+     -5.5,
+     8.4,
+     -7.4
+    ]
+   },
+   "d": 0.902
+  },
+  {
+   "id": "S77 now our Paper Box stays open",
+   "t": 154.229,
+   "ease": "inout",
+   "fov": [
+    46,
+    42
+   ],
+   "from": {
+    "pos": [
+     417.0,
+     19.0,
+     -4.2
+    ],
+    "look": [
+     415.0,
+     15.0,
+     -10.6
+    ]
+   },
+   "to": {
+    "pos": [
+     416.5,
+     18.4,
+     -5.2
+    ],
+    "look": [
+     415.0,
+     15.0,
+     -10.6
+    ]
+   },
+   "d": 1.713
+  },
+  {
+   "id": "S78 the giant walks us to school every morning (low, ahead of us)",
+   "t": 155.942,
+   "ease": "linear",
+   "fov": [
+    54,
+    52
+   ],
+   "from": {
+    "pos": [
+     -92,
+     3.0,
+     -6.5
+    ],
+    "look": [
+     -68,
+     8.5,
+     -6.0
+    ]
+   },
+   "to": {
+    "pos": [
+     -90,
+     3.4,
+     -6.5
+    ],
+    "look": [
+     -74,
+     9.0,
+     -6.0
+    ]
+   },
+   "d": 2.354
+  },
+  {
+   "id": "S79 and nobody pushes me anymore (pull back: the giant waves)",
+   "t": 158.296,
+   "ease": "inout",
+   "fov": [
+    44,
+    64
+   ],
+   "from": {
+    "pos": [
+     -209.6,
+     5.0,
+     -12.5
+    ],
+    "look": {
+     "actor": "ren",
+     "y": 4.4
+    }
+   },
+   "to": {
+    "pos": [
+     -206.0,
+     10.0,
+     25.5
+    ],
+    "look": [
+     -218.0,
+     9.0,
+     -20.5
+    ]
+   },
+   "d": 2.456
+  }
+ ],
+ "actions": [
+  {
+   "t": 0,
+   "a": "light",
+   "preset": "nightin",
+   "d": 0.01
+  },
+  {
+   "t": 0,
+   "a": "limb",
+   "prop": "clock",
+   "limb": "min",
+   "rot": [
+    0,
+    0,
+    -6
+   ],
+   "d": 0.01,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "a": "limb",
+   "prop": "clock",
+   "limb": "hour",
+   "rot": [
+    0,
+    0,
+    -0.5
+   ],
+   "d": 0.01,
+   "ease": "inout"
+  },
+  {
+   "t": 0,
+   "a": "model",
+   "prop": "paper",
+   "model": "paper_puppy"
+  },
+  {
+   "t": 0,
+   "a": "show",
+   "prop": "paper"
+  },
+  {
+   "t": 2.382,
+   "a": "limb",
+   "prop": "clock",
+   "limb": "min",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "d": 0.12,
+   "ease": "out"
+  },
+  {
+   "t": 2.382,
+   "a": "limb",
+   "prop": "clock",
+   "limb": "hour",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "d": 0.12,
+   "ease": "inout"
+  },
+  {
+   "t": 2.712,
+   "a": "place",
+   "prop": "puppy",
+   "pos": [
+    406.0,
+    16.24,
+    -1.2
+   ],
+   "yaw": -90,
+   "scale": 0.42
+  },
+  {
+   "t": 2.732,
+   "a": "model",
+   "prop": "paper",
+   "model": "paper_puppy_gone"
+  },
+  {
+   "t": 2.732,
+   "a": "show",
+   "prop": "puppy"
+  },
+  {
+   "t": 2.732,
+   "a": "fx",
+   "kind": "sparkle",
+   "at": [
+    406.0,
+    16.6,
+    -1.0
+   ],
+   "d": 0.8,
+   "n": 16,
+   "radius": 0.9
+  },
+  {
+   "t": 2.832,
+   "a": "move",
+   "prop": "puppy",
+   "to": [
+    406.0,
+    16.24,
+    1.6
+   ],
+   "yaw": -90,
+   "scale": 0.55,
+   "d": 1.1,
+   "ease": "linear",
+   "stomp": 30,
+   "freq": 10
+  },
+  {
+   "t": 3.982,
+   "a": "move",
+   "prop": "puppy",
+   "to": [
+    406.2,
+    13.45,
+    3.3
+   ],
+   "yaw": -45,
+   "scale": 0.6,
+   "d": 0.45,
+   "ease": "in"
+  },
+  {
+   "t": 4.482,
+   "a": "move",
+   "prop": "puppy",
+   "to": [
+    411.5,
+    13.45,
+    3.6
+   ],
+   "yaw": 0,
+   "scale": 0.6,
+   "d": 1.2,
+   "ease": "linear",
+   "stomp": 30,
+   "freq": 10
+  },
+  {
+   "t": 4.849,
+   "a": "light",
+   "preset": "moon",
+   "d": 0.01
+  },
+  {
+   "t": 4.849,
+   "a": "hide",
+   "prop": "puppy"
+  },
+  {
+   "t": 4.849,
+   "a": "hide",
+   "prop": "paper"
+  },
+  {
+   "t": 7.033,
+   "a": "place",
+   "actor": "kid1",
+   "pos": [
+    23.74,
+    -22.4
+   ],
+   "yaw": -30,
+   "h": 0.0
+  },
+  {
+   "t": 7.033,
+   "a": "attach",
+   "prop": "sheets",
+   "actor": "kid1",
+   "bone": "rhand",
+   "offset": [
+    0.3,
+    -0.3,
+    -0.7
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "t": 7.033,
+   "a": "limb",
+   "prop": "nbox",
+   "limb": "lid",
+   "rot": [
+    105,
+    0,
+    0
+   ],
+   "d": 0.01,
+   "ease": "inout"
+  },
+  {
+   "t": 7.053,
+   "a": "show",
+   "prop": "sheets"
+  },
+  {
+   "t": 7.053,
+   "a": "model",
+   "prop": "sheets",
+   "model": "paper_scribbles"
+  },
+  {
+   "t": 7.053,
+   "a": "anim",
+   "actor": "kid1",
+   "name": "hold",
+   "d": 1.0
+  },
+  {
+   "t": 7.053,
+   "a": "face",
+   "actor": "kid1",
+   "face": "neutral"
+  },
+  {
+   "t": 7.603,
+   "a": "detach",
+   "prop": "sheets",
+   "pos": [
+    25.64,
+    2.5,
+    -25.2
+   ],
+   "yaw": 0
+  },
+  {
+   "t": 7.623,
+   "a": "move",
+   "prop": "sheets",
+   "to": [
+    25.64,
+    1.1,
+    -25.6
+   ],
+   "d": 0.3,
+   "ease": "in"
+  },
+  {
+   "t": 7.953,
+   "a": "hide",
+   "prop": "sheets"
+  },
+  {
+   "t": 8.003,
+   "a": "limb",
+   "prop": "nbox",
+   "limb": "lid",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "d": 0.3,
+   "ease": "in"
+  },
+  {
+   "t": 10.296,
+   "a": "place",
+   "actor": "kid1",
+   "pos": [
+    -57.0,
+    -10.4
+   ],
+   "yaw": 180,
+   "h": 0.0
+  },
+  {
+   "t": 10.296,
+   "a": "place",
+   "actor": "kid2",
+   "pos": [
+    -53.0,
+    -11.4
+   ],
+   "yaw": 180,
+   "h": 0.0
+  },
+  {
+   "t": 10.296,
+   "a": "place",
+   "actor": "kid3",
+   "pos": [
+    -49.0,
+    -10.4
+   ],
+   "yaw": 180,
+   "h": 0.0
+  },
+  {
+   "t": 10.296,
+   "a": "place",
+   "prop": "puppy",
+   "pos": [
+    -59.2,
+    0.2,
+    -7.2
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "t": 10.296,
+   "a": "place",
+   "prop": "bird",
+   "pos": [
+    -51.8,
+    6.6,
+    -10.6
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "t": 10.296,
+   "a": "place",
+   "prop": "sandwich",
+   "pos": [
+    -47.8,
+    0.2,
+    -7.4
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "t": 10.316,
+   "a": "light",
+   "preset": "day",
+   "d": 0.01
+  },
+  {
+   "t": 10.316,
+   "a": "face",
+   "actor": "kid1",
+   "face": "happy"
+  },
+  {
+   "t": 10.316,
+   "a": "face",
+   "actor": "kid2",
+   "face": "smile"
+  },
+  {
+   "t": 10.316,
+   "a": "face",
+   "actor": "kid3",
+   "face": "smug"
+  },
+  {
+   "t": 10.316,
+   "a": "show",
+   "prop": "puppy"
+  },
+  {
+   "t": 10.316,
+   "a": "show",
+   "prop": "bird"
+  },
+  {
+   "t": 10.316,
+   "a": "show",
+   "prop": "sandwich"
+  },
+  {
+   "t": 12.047,
+   "a": "move",
+   "prop": "puppy",
+   "to": [
+    -55.4,
+    0.2,
+    -7.2
+   ],
+   "d": 1.0,
+   "ease": "linear",
+   "stomp": 25,
+   "freq": 10
+  },
+  {
+   "t": 12.047,
+   "a": "face",
+   "actor": "kid1",
+   "face": "laugh"
+  },
+  {
+   "t": 12.047,
+   "a": "anim",
+   "actor": "kid1",
+   "name": "laugh",
+   "d": 1.0
+  },
+  {
+   "t": 12.742,
+   "a": "face",
+   "actor": "kid2",
+   "face": "happy"
+  },
+  {
+   "t": 12.742,
+   "a": "anim",
+   "actor": "kid2",
+   "name": "lookup",
+   "d": 1.2
+  },
+  {
+   "t": 13.399,
+   "a": "limb",
+   "prop": "sandwich",
+   "limb": "armL",
+   "rot": [
+    0,
+    0,
+    -40
+   ],
+   "d": 0.2,
+   "ease": "inout"
+  },
+  {
+   "t": 13.399,
+   "a": "anim",
+   "actor": "kid3",
+   "name": "point",
+   "d": 1.2
+  },
+  {
+   "t": 13.649,
+   "a": "limb",
+   "prop": "sandwich",
+   "limb": "armL",
+   "rot": [
+    0,
+    0,
+    20
+   ],
+   "d": 0.2,
+   "ease": "inout"
+  },
+  {
+   "t": 13.899,
+   "a": "limb",
+   "prop": "sandwich",
+   "limb": "armL",
+   "rot": [
+    0,
+    0,
+    -40
+   ],
+   "d": 0.2,
+   "ease": "inout"
+  },
+  {
+   "t": 14.575,
+   "a": "face",
+   "actor": "kid3",
+   "face": "laugh"
+  },
+  {
+   "t": 15.155,
+   "a": "place",
+   "actor": "kid1",
+   "pos": [
+    600,
+    600
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 15.155,
+   "a": "place",
+   "actor": "kid2",
+   "pos": [
+    600,
+    600
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 15.155,
+   "a": "place",
+   "actor": "kid3",
+   "pos": [
+    600,
+    600
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 15.155,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    417.0,
+    2.8
+   ],
+   "yaw": 180,
+   "h": 0.25
+  },
+  {
+   "t": 15.155,
+   "a": "place",
+   "prop": "note",
+   "pos": [
+    417.0,
+    3.02,
+    4.9
+   ],
+   "yaw": 180,
+   "scale": 0.7
+  },
+  {
+   "t": 15.175,
+   "a": "hide",
+   "prop": "puppy"
+  },
+  {
+   "t": 15.175,
+   "a": "hide",
+   "prop": "bird"
+  },
+  {
+   "t": 15.175,
+   "a": "hide",
+   "prop": "sandwich"
+  },
+  {
+   "t": 15.175,
+   "a": "anim",
+   "actor": "ren",
+   "name": "sit",
+   "d": 7.086
+  },
+  {
+   "t": 15.175,
+   "a": "face",
+   "actor": "ren",
+   "face": "sad"
+  },
+  {
+   "t": 15.175,
+   "a": "show",
+   "prop": "note"
+  },
+  {
+   "t": 16.604,
+   "a": "attach",
+   "prop": "pencil",
+   "actor": "ren",
+   "bone": "rhand",
+   "offset": [
+    0,
+    -0.1,
+    -0.4
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "t": 16.624,
+   "a": "anim",
+   "actor": "ren",
+   "name": "hold",
+   "d": 3.605,
+   "arms": true
+  },
+  {
+   "t": 16.624,
+   "a": "show",
+   "prop": "pencil"
+  },
+  {
+   "t": 18.517,
+   "a": "detach",
+   "prop": "pencil",
+   "pos": [
+    417.5,
+    4.1,
+    4.6
+   ],
+   "yaw": 40
+  },
+  {
+   "t": 18.517,
+   "a": "face",
+   "actor": "ren",
+   "face": "shock"
+  },
+  {
+   "t": 18.537,
+   "a": "move",
+   "prop": "pencil",
+   "to": [
+    417.9,
+    3.1,
+    5.0
+   ],
+   "yaw": 80,
+   "roll": 10,
+   "d": 0.3,
+   "ease": "in"
+  },
+  {
+   "t": 20.229,
+   "a": "face",
+   "actor": "ren",
+   "face": "smile"
+  },
+  {
+   "t": 21.941,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    600,
+    600
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 21.941,
+   "a": "place",
+   "actor": "leo",
+   "pos": [
+    408.4,
+    -1.0
+   ],
+   "yaw": 90,
+   "h": 13.4
+  },
+  {
+   "t": 21.941,
+   "a": "attach",
+   "prop": "crayon",
+   "actor": "leo",
+   "bone": "rhand",
+   "offset": [
+    0,
+    -0.15,
+    -0.1
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "t": 21.961,
+   "a": "hide",
+   "prop": "pencil"
+  },
+  {
+   "t": 21.961,
+   "a": "hide",
+   "prop": "note"
+  },
+  {
+   "t": 21.961,
+   "a": "anim",
+   "actor": "leo",
+   "name": "draw",
+   "d": 4.368
+  },
+  {
+   "t": 21.961,
+   "a": "face",
+   "actor": "leo",
+   "face": "happy"
+  },
+  {
+   "t": 21.961,
+   "a": "model",
+   "prop": "paper",
+   "model": "paper_ren"
+  },
+  {
+   "t": 21.961,
+   "a": "show",
+   "prop": "paper"
+  },
+  {
+   "t": 21.961,
+   "a": "show",
+   "prop": "crayon"
+  },
+  {
+   "t": 26.109,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    430.0,
+    3.5
+   ],
+   "yaw": 90,
+   "h": 13.2
+  },
+  {
+   "t": 26.129,
+   "a": "light",
+   "preset": "nightin",
+   "d": 0.01
+  },
+  {
+   "t": 26.129,
+   "a": "model",
+   "prop": "paper",
+   "model": "paper_blank"
+  },
+  {
+   "t": 26.129,
+   "a": "face",
+   "actor": "ren",
+   "face": "smile"
+  },
+  {
+   "t": 26.129,
+   "a": "face",
+   "actor": "leo",
+   "face": "smile"
+  },
+  {
+   "t": 26.129,
+   "a": "anim",
+   "actor": "leo",
+   "name": "sit",
+   "d": 5.19
+  },
+  {
+   "t": 26.229,
+   "a": "walk",
+   "actor": "ren",
+   "to": [
+    414.0,
+    -3.4
+   ],
+   "speed": 7
+  },
+  {
+   "t": 28.221,
+   "a": "talk",
+   "actor": "ren",
+   "d": 3.098
+  },
+  {
+   "t": 28.451,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    414.0,
+    -3.4
+   ],
+   "yaw": 115,
+   "h": 13.2
+  },
+  {
+   "t": 30.361,
+   "a": "face",
+   "actor": "leo",
+   "face": "happy"
+  },
+  {
+   "t": 31.319,
+   "a": "face",
+   "actor": "leo",
+   "face": "laugh"
+  },
+  {
+   "t": 31.319,
+   "a": "anim",
+   "actor": "leo",
+   "name": "draw",
+   "d": 3.108
+  },
+  {
+   "t": 32.752,
+   "a": "model",
+   "prop": "paper",
+   "model": "paper_scribbles"
+  },
+  {
+   "t": 32.752,
+   "a": "fx",
+   "kind": "sparkle",
+   "at": [
+    406.0,
+    16.4,
+    -1.0
+   ],
+   "d": 0.6,
+   "n": 8,
+   "radius": 0.5
+  },
+  {
+   "t": 35.781,
+   "a": "limb",
+   "prop": "clock",
+   "limb": "min",
+   "rot": [
+    0,
+    0,
+    -6
+   ],
+   "d": 0.01,
+   "ease": "inout"
+  },
+  {
+   "t": 35.781,
+   "a": "limb",
+   "prop": "clock",
+   "limb": "hour",
+   "rot": [
+    0,
+    0,
+    -0.5
+   ],
+   "d": 0.01,
+   "ease": "inout"
+  },
+  {
+   "t": 35.801,
+   "a": "hide",
+   "prop": "crayon"
+  },
+  {
+   "t": 35.801,
+   "a": "anim",
+   "actor": "leo",
+   "name": "sleepdesk",
+   "d": 7.007
+  },
+  {
+   "t": 35.801,
+   "a": "face",
+   "actor": "leo",
+   "face": "sleep"
+  },
+  {
+   "t": 35.951,
+   "a": "limb",
+   "prop": "clock",
+   "limb": "min",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "d": 0.12,
+   "ease": "out"
+  },
+  {
+   "t": 35.951,
+   "a": "limb",
+   "prop": "clock",
+   "limb": "hour",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "d": 0.12,
+   "ease": "inout"
+  },
+  {
+   "t": 36.977,
+   "a": "wobble",
+   "prop": "paper",
+   "d": 0.7,
+   "amp": 9
+  },
+  {
+   "t": 37.595,
+   "a": "place",
+   "prop": "scrib",
+   "pos": [
+    406.3,
+    16.26,
+    -1.0
+   ],
+   "yaw": -90,
+   "scale": 0.1
+  },
+  {
+   "t": 37.605,
+   "a": "move",
+   "prop": "scrib",
+   "to": [
+    406.3,
+    16.26,
+    -1.0
+   ],
+   "pitch": 90,
+   "d": 0.01
+  },
+  {
+   "t": 37.615,
+   "a": "model",
+   "prop": "paper",
+   "model": "paper_outline"
+  },
+  {
+   "t": 37.615,
+   "a": "show",
+   "prop": "scrib"
+  },
+  {
+   "t": 37.665,
+   "a": "move",
+   "prop": "scrib",
+   "to": [
+    406.45,
+    16.26,
+    -1.0
+   ],
+   "pitch": 0,
+   "d": 0.7,
+   "ease": "out"
+  },
+  {
+   "t": 37.665,
+   "a": "fx",
+   "kind": "sparkle",
+   "at": [
+    406.3,
+    16.56,
+    -1.0
+   ],
+   "d": 0.8,
+   "n": 10,
+   "radius": 0.6
+  },
+  {
+   "t": 39.752,
+   "a": "limb",
+   "prop": "scrib",
+   "limb": "armL",
+   "rot": [
+    0,
+    0,
+    -50
+   ],
+   "d": 0.3,
+   "ease": "inout"
+  },
+  {
+   "t": 39.752,
+   "a": "limb",
+   "prop": "scrib",
+   "limb": "armR",
+   "rot": [
+    0,
+    0,
+    50
+   ],
+   "d": 0.3,
+   "ease": "inout"
+  },
+  {
+   "t": 40.252,
+   "a": "limb",
+   "prop": "scrib",
+   "limb": "armL",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "d": 0.25,
+   "ease": "inout"
+  },
+  {
+   "t": 40.252,
+   "a": "limb",
+   "prop": "scrib",
+   "limb": "armR",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "d": 0.25,
+   "ease": "inout"
+  },
+  {
+   "t": 40.513,
+   "a": "model",
+   "prop": "scrib",
+   "model": "scribbles_happy"
+  },
+  {
+   "t": 40.513,
+   "a": "limb",
+   "prop": "scrib",
+   "limb": "armR",
+   "rot": [
+    0,
+    0,
+    95
+   ],
+   "d": 0.2,
+   "ease": "inout"
+  },
+  {
+   "t": 40.733,
+   "a": "limb",
+   "prop": "scrib",
+   "limb": "armR",
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "d": 0.2,
+   "ease": "inout"
+  },
+  {
+   "t": 40.953,
+   "a": "limb",
+   "prop": "scrib",
+   "limb": "armR",
+   "rot": [
+    0,
+    0,
+    95
+   ],
+   "d": 0.2,
+   "ease": "inout"
+  },
+  {
+   "t": 41.173,
+   "a": "limb",
+   "prop": "scrib",
+   "limb": "armR",
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "d": 0.2,
+   "ease": "inout"
+  },
+  {
+   "t": 41.395,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    410.2,
+    -4.4
+   ],
+   "yaw": 110,
+   "h": 13.2
+  },
+  {
+   "t": 41.415,
+   "a": "face",
+   "actor": "ren",
+   "face": "laugh"
+  },
+  {
+   "t": 41.415,
+   "a": "anim",
+   "actor": "ren",
+   "name": "laugh",
+   "d": 1.393
+  },
+  {
+   "t": 42.778,
+   "a": "place",
+   "prop": "scrib",
+   "pos": [
+    600,
+    0,
+    600
+   ],
+   "scale": 0.13
+  },
+  {
+   "t": 42.788,
+   "a": "place",
+   "actor": "leo",
+   "pos": [
+    600,
+    600
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 42.788,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    -84,
+    -10.5
+   ],
+   "yaw": 90,
+   "h": 0.0
+  },
+  {
+   "t": 42.808,
+   "a": "light",
+   "preset": "day",
+   "d": 0.01
+  },
+  {
+   "t": 42.808,
+   "a": "hide",
+   "prop": "paper"
+  },
+  {
+   "t": 42.808,
+   "a": "model",
+   "prop": "scrib",
+   "model": "scribbles_smile"
+  },
+  {
+   "t": 42.808,
+   "a": "attach",
+   "prop": "scrib",
+   "actor": "ren",
+   "bone": "torso",
+   "offset": [
+    1.5,
+    1.0,
+    0.05
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "t": 42.808,
+   "a": "face",
+   "actor": "ren",
+   "face": "happy"
+  },
+  {
+   "t": 42.858,
+   "a": "walk",
+   "actor": "ren",
+   "to": [
+    -100,
+    -10.5
+   ],
+   "speed": 5.5
+  },
+  {
+   "t": 44.633,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    -209.0,
+    -20.5
+   ],
+   "yaw": 160,
+   "h": 0.0
+  },
+  {
+   "t": 44.633,
+   "a": "place",
+   "actor": "kid1",
+   "pos": [
+    -218.0,
+    -22.5
+   ],
+   "yaw": 200,
+   "h": 0.0
+  },
+  {
+   "t": 44.633,
+   "a": "place",
+   "actor": "kid2",
+   "pos": [
+    -203.5,
+    -24.0
+   ],
+   "yaw": 150,
+   "h": 0.0
+  },
+  {
+   "t": 45.233,
+   "a": "place",
+   "actor": "kid1",
+   "pos": [
+    600,
+    600
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 45.233,
+   "a": "place",
+   "actor": "kid2",
+   "pos": [
+    223.5,
+    -27.4
+   ],
+   "yaw": 180,
+   "h": 0.6
+  },
+  {
+   "t": 45.233,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    216.5,
+    -21.0
+   ],
+   "yaw": 200,
+   "h": 0.0
+  },
+  {
+   "t": 45.253,
+   "a": "anim",
+   "actor": "kid2",
+   "name": "sit",
+   "d": 2.0
+  },
+  {
+   "t": 45.253,
+   "a": "face",
+   "actor": "ren",
+   "face": "laugh"
+  },
+  {
+   "t": 45.253,
+   "a": "face",
+   "actor": "kid2",
+   "face": "happy"
+  },
+  {
+   "t": 45.966,
+   "a": "place",
+   "actor": "kid2",
+   "pos": [
+    600,
+    600
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 45.966,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    417.0,
+    2.8
+   ],
+   "yaw": 180,
+   "h": 0.25
+  },
+  {
+   "t": 45.986,
+   "a": "light",
+   "preset": "nightin",
+   "d": 0.01
+  },
+  {
+   "t": 45.986,
+   "a": "anim",
+   "actor": "ren",
+   "name": "sit",
+   "d": 2.327
+  },
+  {
+   "t": 45.986,
+   "a": "face",
+   "actor": "ren",
+   "face": "happy"
+  },
+  {
+   "t": 45.986,
+   "a": "model",
+   "prop": "scrib",
+   "model": "scribbles_laugh"
+  },
+  {
+   "t": 48.093,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    430.1,
+    3.5
+   ],
+   "yaw": 90,
+   "h": 13.2
+  },
+  {
+   "t": 48.093,
+   "a": "place",
+   "actor": "leo",
+   "pos": [
+    408.4,
+    -1.0
+   ],
+   "yaw": 90,
+   "h": 13.4
+  },
+  {
+   "t": 48.113,
+   "a": "model",
+   "prop": "scrib",
+   "model": "scribbles_smile"
+  },
+  {
+   "t": 48.113,
+   "a": "face",
+   "actor": "ren",
+   "face": "neutral"
+  },
+  {
+   "t": 48.113,
+   "a": "anim",
+   "actor": "leo",
+   "name": "sit",
+   "d": 10.207
+  },
+  {
+   "t": 48.113,
+   "a": "face",
+   "actor": "leo",
+   "face": "sad"
+  },
+  {
+   "t": 48.113,
+   "a": "model",
+   "prop": "paper",
+   "model": "paper_blank"
+  },
+  {
+   "t": 48.113,
+   "a": "show",
+   "prop": "paper"
+  },
+  {
+   "t": 54.046,
+   "a": "talk",
+   "actor": "ren",
+   "d": 1.46
+  },
+  {
+   "t": 54.276,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    414.0,
+    -3.4
+   ],
+   "yaw": 115,
+   "h": 13.2
+  },
+  {
+   "t": 54.296,
+   "a": "face",
+   "actor": "ren",
+   "face": "sad"
+  },
+  {
+   "t": 55.256,
+   "a": "talk",
+   "actor": "leo",
+   "d": 0.609
+  },
+  {
+   "t": 55.486,
+   "a": "place",
+   "actor": "leo",
+   "pos": [
+    411.4,
+    0.6
+   ],
+   "yaw": -33,
+   "h": 13.2
+  },
+  {
+   "t": 55.506,
+   "a": "face",
+   "actor": "leo",
+   "face": "neutral"
+  },
+  {
+   "t": 55.506,
+   "a": "attach",
+   "prop": "paper",
+   "actor": "leo",
+   "bone": "rhand",
+   "offset": [
+    0,
+    -0.3,
+    -0.5
+   ],
+   "rot": [
+    0,
+    0,
+    90
+   ]
+  },
+  {
+   "t": 55.506,
+   "a": "anim",
+   "actor": "leo",
+   "name": "hold",
+   "d": 1.101
+  },
+  {
+   "t": 56.607,
+   "a": "attach",
+   "prop": "paper",
+   "actor": "leo",
+   "bone": "back",
+   "offset": [
+    0,
+    -0.4,
+    0.2
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "t": 58.3,
+   "a": "place",
+   "actor": "leo",
+   "pos": [
+    600,
+    600
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 58.3,
+   "a": "limb",
+   "prop": "clock",
+   "limb": "min",
+   "rot": [
+    0,
+    0,
+    -12
+   ],
+   "d": 0.01,
+   "ease": "inout"
+  },
+  {
+   "t": 58.3,
+   "a": "limb",
+   "prop": "clock",
+   "limb": "hour",
+   "rot": [
+    0,
+    0,
+    -1
+   ],
+   "d": 0.01,
+   "ease": "inout"
+  },
+  {
+   "t": 58.32,
+   "a": "hide",
+   "prop": "paper"
+  },
+  {
+   "t": 58.32,
+   "a": "place",
+   "prop": "paper",
+   "pos": [
+    406.0,
+    16.2,
+    -1.0
+   ],
+   "yaw": -90
+  },
+  {
+   "t": 59.614,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    432.8,
+    7.0
+   ],
+   "yaw": 180,
+   "h": 13.2
+  },
+  {
+   "t": 59.634,
+   "a": "face",
+   "actor": "ren",
+   "face": "scared"
+  },
+  {
+   "t": 61.723,
+   "a": "limb",
+   "prop": "box",
+   "limb": "lid",
+   "rot": [
+    105,
+    0,
+    0
+   ],
+   "d": 0.01,
+   "ease": "inout"
+  },
+  {
+   "t": 61.723,
+   "a": "place",
+   "actor": "leo_pj",
+   "pos": [
+    408.4,
+    -1.0
+   ],
+   "yaw": 90,
+   "h": 13.4
+  },
+  {
+   "t": 61.743,
+   "a": "anim",
+   "actor": "leo_pj",
+   "name": "sleepdesk",
+   "d": 15.357
+  },
+  {
+   "t": 61.743,
+   "a": "face",
+   "actor": "leo_pj",
+   "face": "sleep"
+  },
+  {
+   "t": 61.743,
+   "a": "model",
+   "prop": "paper",
+   "model": "paper_giant"
+  },
+  {
+   "t": 61.743,
+   "a": "show",
+   "prop": "paper"
+  },
+  {
+   "t": 63.436,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    429.7,
+    3.5
+   ],
+   "yaw": 90,
+   "h": 13.2
+  },
+  {
+   "t": 63.456,
+   "a": "face",
+   "actor": "ren",
+   "face": "shock"
+  },
+  {
+   "t": 63.506,
+   "a": "walk",
+   "actor": "ren",
+   "to": [
+    413.5,
+    -4.2
+   ],
+   "speed": 13
+  },
+  {
+   "t": 64.225,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    413.5,
+    -4.2
+   ],
+   "yaw": 120,
+   "h": 13.2
+  },
+  {
+   "t": 74.315,
+   "a": "face",
+   "actor": "ren",
+   "face": "shock"
+  },
+  {
+   "t": 74.782,
+   "a": "limb",
+   "prop": "clock",
+   "limb": "min",
+   "rot": [
+    0,
+    0,
+    -6
+   ],
+   "d": 0.01,
+   "ease": "inout"
+  },
+  {
+   "t": 75.002,
+   "a": "limb",
+   "prop": "clock",
+   "limb": "min",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "d": 0.12,
+   "ease": "out"
+  },
+  {
+   "t": 75.002,
+   "a": "limb",
+   "prop": "clock",
+   "limb": "hour",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "d": 0.12,
+   "ease": "inout"
+  },
+  {
+   "t": 76.1,
+   "a": "model",
+   "prop": "paper",
+   "model": "paper_ripped"
+  },
+  {
+   "t": 76.1,
+   "a": "fx",
+   "kind": "sparkle",
+   "at": [
+    406.0,
+    16.6,
+    -1.0
+   ],
+   "d": 1.0,
+   "n": 22,
+   "radius": 1.4,
+   "color": [
+    0.75,
+    0.5,
+    1.0
+   ]
+  },
+  {
+   "t": 76.1,
+   "a": "fx",
+   "kind": "smoke",
+   "at": [
+    406.0,
+    17.0,
+    -1.0
+   ],
+   "d": 0.9,
+   "n": 20,
+   "color": [
+    0.55,
+    0.4,
+    0.75
+   ]
+  },
+  {
+   "t": 77.953,
+   "a": "place",
+   "prop": "giant",
+   "pos": [
+    406.0,
+    16.25,
+    -1.0
+   ],
+   "yaw": -90,
+   "scale": 0.04
+  },
+  {
+   "t": 77.953,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    423.0,
+    2.6
+   ],
+   "yaw": 110,
+   "h": 13.2
+  },
+  {
+   "t": 77.973,
+   "a": "show",
+   "prop": "giant"
+  },
+  {
+   "t": 77.973,
+   "a": "model",
+   "prop": "giant",
+   "model": "giant_grin"
+  },
+  {
+   "t": 77.973,
+   "a": "move",
+   "prop": "giant",
+   "to": [
+    412.6,
+    13.399999999999999,
+    -2.6
+   ],
+   "yaw": -70,
+   "scale": 0.56,
+   "pitch": -10,
+   "d": 1.3,
+   "ease": "out"
+  },
+  {
+   "t": 77.973,
+   "a": "face",
+   "actor": "ren",
+   "face": "scared"
+  },
+  {
+   "t": 77.973,
+   "a": "anim",
+   "actor": "ren",
+   "name": "scared",
+   "d": 4.131
+  },
+  {
+   "t": 80.598,
+   "a": "move",
+   "prop": "giant",
+   "to": [
+    412.6,
+    13.399999999999999,
+    -2.6
+   ],
+   "yaw": -112,
+   "scale": 0.56,
+   "pitch": -12,
+   "d": 0.5
+  },
+  {
+   "t": 82.084,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    423.0,
+    2.6
+   ],
+   "yaw": 110,
+   "h": 13.2
+  },
+  {
+   "t": 82.104,
+   "a": "attach",
+   "prop": "scrib",
+   "actor": "ren",
+   "bone": "rhand",
+   "offset": [
+    0,
+    -0.25,
+    -0.2
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "t": 82.104,
+   "a": "model",
+   "prop": "scrib",
+   "model": "scribbles_scared"
+  },
+  {
+   "t": 82.104,
+   "a": "face",
+   "actor": "ren",
+   "face": "scared"
+  },
+  {
+   "t": 82.454,
+   "a": "walk",
+   "actor": "ren",
+   "to": [
+    430.5,
+    3.5
+   ],
+   "speed": 15
+  },
+  {
+   "t": 83.702,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    432.5,
+    9.5
+   ],
+   "yaw": 180,
+   "h": 13.2
+  },
+  {
+   "t": 83.742,
+   "a": "walk",
+   "actor": "ren",
+   "to": [
+    432.5,
+    -8.6
+   ],
+   "speed": 18,
+   "h": 0.0
+  },
+  {
+   "t": 85.01,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    416.0,
+    -6.0
+   ],
+   "yaw": -130,
+   "h": 0.0
+  },
+  {
+   "t": 85.05,
+   "a": "walk",
+   "actor": "ren",
+   "to": [
+    412.0,
+    -18.0
+   ],
+   "speed": 16
+  },
+  {
+   "t": 85.828,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    -15.4,
+    -22.0
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 85.848,
+   "a": "light",
+   "preset": "moon",
+   "d": 0.01
+  },
+  {
+   "t": 85.868,
+   "a": "walk",
+   "actor": "ren",
+   "to": [
+    -15.4,
+    -12.0
+   ],
+   "speed": 15
+  },
+  {
+   "t": 86.428,
+   "a": "place",
+   "prop": "giant",
+   "pos": [
+    -2.5,
+    0.0,
+    -25.0
+   ],
+   "yaw": 180,
+   "scale": 1.0,
+   "pitch": 0,
+   "roll": 0
+  },
+  {
+   "t": 86.428,
+   "a": "model",
+   "prop": "giant",
+   "model": "giant_grin"
+  },
+  {
+   "t": 86.428,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    3.0,
+    -9.0
+   ],
+   "yaw": 160,
+   "h": 0.0
+  },
+  {
+   "t": 86.448,
+   "a": "move",
+   "prop": "giant",
+   "to": [
+    -2.5,
+    0.0,
+    -12.5
+   ],
+   "yaw": 180,
+   "d": 1.6,
+   "ease": "linear",
+   "stomp": 22,
+   "freq": 4.0
+  },
+  {
+   "t": 86.448,
+   "a": "face",
+   "actor": "ren",
+   "face": "scared"
+  },
+  {
+   "t": 86.498,
+   "a": "walk",
+   "actor": "ren",
+   "to": [
+    9.0,
+    -4.0
+   ],
+   "speed": 9
+  },
+  {
+   "t": 86.548,
+   "a": "walk",
+   "actor": "ren",
+   "to": [
+    9.0,
+    -10.5
+   ],
+   "speed": 15
+  },
+  {
+   "t": 86.998,
+   "a": "model",
+   "prop": "hedge",
+   "model": "hedge_broken"
+  },
+  {
+   "t": 86.998,
+   "a": "fx",
+   "kind": "shards",
+   "at": [
+    -2.5,
+    2.0,
+    -16.0
+   ],
+   "d": 0.9,
+   "n": 30,
+   "color": [
+    0.25,
+    0.5,
+    0.2
+   ]
+  },
+  {
+   "t": 86.998,
+   "a": "fx",
+   "kind": "smoke",
+   "at": [
+    -2.5,
+    1.5,
+    -16.0
+   ],
+   "d": 0.8,
+   "n": 18,
+   "color": [
+    0.45,
+    0.5,
+    0.35
+   ]
+  },
+  {
+   "t": 89.098,
+   "a": "talk",
+   "prop": "scrib",
+   "d": 1.358,
+   "open": "scribbles_laugh"
+  },
+  {
+   "t": 89.178,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    9.0,
+    -4.0
+   ],
+   "yaw": 150,
+   "h": 0.0
+  },
+  {
+   "t": 89.198,
+   "a": "attach",
+   "prop": "scrib",
+   "actor": "ren",
+   "bone": "torso",
+   "offset": [
+    1.5,
+    1.0,
+    0.05
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "t": 89.198,
+   "a": "model",
+   "prop": "scrib",
+   "model": "scribbles_shock"
+  },
+  {
+   "t": 89.198,
+   "a": "face",
+   "actor": "ren",
+   "face": "shock"
+  },
+  {
+   "t": 91.465,
+   "a": "talk",
+   "prop": "scrib",
+   "d": 2.548,
+   "open": "scribbles_laugh"
+  },
+  {
+   "t": 91.565,
+   "a": "model",
+   "prop": "scrib",
+   "model": "scribbles_scared"
+  },
+  {
+   "t": 93.993,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    412.0,
+    -10.5
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 94.013,
+   "a": "light",
+   "preset": "nightin",
+   "d": 0.01
+  },
+  {
+   "t": 94.013,
+   "a": "hide",
+   "prop": "giant"
+  },
+  {
+   "t": 94.013,
+   "a": "face",
+   "actor": "ren",
+   "face": "angry"
+  },
+  {
+   "t": 94.033,
+   "a": "walk",
+   "actor": "ren",
+   "to": [
+    409.7,
+    2.0
+   ],
+   "speed": 16
+  },
+  {
+   "t": 95.226,
+   "a": "attach",
+   "prop": "eraser",
+   "actor": "ren",
+   "bone": "rhand",
+   "offset": [
+    0,
+    -0.3,
+    -0.3
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "t": 95.226,
+   "a": "anim",
+   "actor": "ren",
+   "name": "hold",
+   "d": 0.8
+  },
+  {
+   "t": 97.29,
+   "a": "place",
+   "prop": "giant",
+   "pos": [
+    -2.5,
+    0.0,
+    -12.5
+   ],
+   "yaw": 180,
+   "scale": 1.0,
+   "pitch": 0
+  },
+  {
+   "t": 97.29,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    -8.0,
+    -1.4
+   ],
+   "yaw": 10,
+   "h": 0.0
+  },
+  {
+   "t": 97.31,
+   "a": "light",
+   "preset": "moon",
+   "d": 0.01
+  },
+  {
+   "t": 97.31,
+   "a": "show",
+   "prop": "giant"
+  },
+  {
+   "t": 97.31,
+   "a": "model",
+   "prop": "giant",
+   "model": "giant_grin"
+  },
+  {
+   "t": 97.31,
+   "a": "model",
+   "prop": "hedge",
+   "model": "hedge_broken"
+  },
+  {
+   "t": 97.31,
+   "a": "move",
+   "prop": "giant",
+   "to": [
+    -2.5,
+    0.0,
+    -12.5
+   ],
+   "yaw": 180,
+   "pitch": -14,
+   "d": 0.8
+  },
+  {
+   "t": 97.31,
+   "a": "limb",
+   "prop": "giant",
+   "limb": "armR",
+   "rot": [
+    62,
+    0,
+    8
+   ],
+   "d": 0.8,
+   "ease": "inout"
+  },
+  {
+   "t": 97.31,
+   "a": "anim",
+   "actor": "ren",
+   "name": "hold",
+   "d": 1.505
+  },
+  {
+   "t": 97.31,
+   "a": "face",
+   "actor": "ren",
+   "face": "angry"
+  },
+  {
+   "t": 98.815,
+   "a": "anim",
+   "actor": "ren",
+   "name": "swing",
+   "d": 0.6
+  },
+  {
+   "t": 99.115,
+   "a": "model",
+   "prop": "giant",
+   "model": "giant_roar_fingers"
+  },
+  {
+   "t": 99.115,
+   "a": "fx",
+   "kind": "smoke",
+   "at": [
+    -7.8,
+    6.2,
+    -3.4
+   ],
+   "d": 1.2,
+   "n": 26,
+   "color": [
+    0.62,
+    0.62,
+    0.62
+   ]
+  },
+  {
+   "t": 99.115,
+   "a": "fx",
+   "kind": "sparkle",
+   "at": [
+    -7.8,
+    6.2,
+    -3.4
+   ],
+   "d": 0.9,
+   "n": 10,
+   "radius": 1.2,
+   "color": [
+    0.8,
+    0.8,
+    0.8
+   ]
+  },
+  {
+   "t": 101.421,
+   "a": "limb",
+   "prop": "giant",
+   "limb": "armR",
+   "rot": [
+    30,
+    0,
+    30
+   ],
+   "d": 0.3,
+   "ease": "inout"
+  },
+  {
+   "t": 101.421,
+   "a": "move",
+   "prop": "giant",
+   "to": [
+    -2.5,
+    0.0,
+    -12.5
+   ],
+   "yaw": 180,
+   "pitch": 6,
+   "d": 0.3
+  },
+  {
+   "t": 102.191,
+   "a": "limb",
+   "prop": "giant",
+   "limb": "armR",
+   "rot": [
+    62,
+    0,
+    8
+   ],
+   "d": 0.3,
+   "ease": "inout"
+  },
+  {
+   "t": 102.191,
+   "a": "move",
+   "prop": "giant",
+   "to": [
+    -2.5,
+    0.0,
+    -12.5
+   ],
+   "yaw": 180,
+   "pitch": -14,
+   "d": 0.3
+  },
+  {
+   "t": 102.291,
+   "a": "anim",
+   "actor": "ren",
+   "name": "swing",
+   "d": 0.6
+  },
+  {
+   "t": 103.169,
+   "a": "model",
+   "prop": "giant",
+   "model": "giant_roar_gone"
+  },
+  {
+   "t": 103.169,
+   "a": "fx",
+   "kind": "smoke",
+   "at": [
+    -8.4,
+    13.0,
+    -12.5
+   ],
+   "d": 1.4,
+   "n": 22,
+   "color": [
+    0.62,
+    0.62,
+    0.62
+   ]
+  },
+  {
+   "t": 103.169,
+   "a": "fx",
+   "kind": "sparkle",
+   "at": [
+    -8.4,
+    9.0,
+    -10.0
+   ],
+   "d": 1.2,
+   "n": 16,
+   "radius": 3.0,
+   "color": [
+    0.85,
+    0.85,
+    0.85
+   ]
+  },
+  {
+   "t": 103.169,
+   "a": "move",
+   "prop": "giant",
+   "to": [
+    -2.5,
+    0.0,
+    -12.5
+   ],
+   "yaw": 180,
+   "pitch": 0,
+   "d": 0.5
+  },
+  {
+   "t": 103.229,
+   "a": "fx",
+   "kind": "smoke",
+   "at": [
+    -8.200000000000001,
+    11.0,
+    -11.3
+   ],
+   "d": 1.4,
+   "n": 22,
+   "color": [
+    0.62,
+    0.62,
+    0.62
+   ]
+  },
+  {
+   "t": 103.289,
+   "a": "fx",
+   "kind": "smoke",
+   "at": [
+    -8.0,
+    9.0,
+    -10.1
+   ],
+   "d": 1.4,
+   "n": 22,
+   "color": [
+    0.62,
+    0.62,
+    0.62
+   ]
+  },
+  {
+   "t": 103.349,
+   "a": "fx",
+   "kind": "smoke",
+   "at": [
+    -7.800000000000001,
+    7.0,
+    -8.9
+   ],
+   "d": 1.4,
+   "n": 22,
+   "color": [
+    0.62,
+    0.62,
+    0.62
+   ]
+  },
+  {
+   "t": 103.409,
+   "a": "fx",
+   "kind": "smoke",
+   "at": [
+    -7.6000000000000005,
+    5.0,
+    -7.7
+   ],
+   "d": 1.4,
+   "n": 22,
+   "color": [
+    0.62,
+    0.62,
+    0.62
+   ]
+  },
+  {
+   "t": 104.636,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    -8.0,
+    -1.4
+   ],
+   "yaw": 10,
+   "h": 0.0
+  },
+  {
+   "t": 104.656,
+   "a": "anim",
+   "actor": "ren",
+   "name": "hand_out",
+   "d": 5.702
+  },
+  {
+   "t": 104.656,
+   "a": "face",
+   "actor": "ren",
+   "face": "shock"
+  },
+  {
+   "t": 104.906,
+   "a": "detach",
+   "prop": "eraser",
+   "pos": [
+    -6.853,
+    3.7,
+    -3.532
+   ],
+   "yaw": 30
+  },
+  {
+   "t": 104.926,
+   "a": "move",
+   "prop": "eraser",
+   "to": [
+    -6.452719908048856,
+    0.45,
+    -2.9316069972235907
+   ],
+   "yaw": 60,
+   "roll": 20,
+   "d": 0.45,
+   "ease": "in"
+  },
+  {
+   "t": 106.462,
+   "a": "attach",
+   "prop": "hand",
+   "actor": "ren",
+   "bone": "rhand",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "rot": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "t": 106.462,
+   "a": "model",
+   "prop": "hand",
+   "model": "hand_grey"
+  },
+  {
+   "t": 106.472,
+   "a": "fade",
+   "prop": "hand",
+   "to": 0.0,
+   "d": 0.01
+  },
+  {
+   "t": 106.482,
+   "a": "show",
+   "prop": "hand"
+  },
+  {
+   "t": 106.502,
+   "a": "fade",
+   "prop": "hand",
+   "to": 1.0,
+   "d": 0.6
+  },
+  {
+   "t": 107.987,
+   "a": "fx",
+   "kind": "smoke",
+   "at": {
+    "prop": "hand",
+    "local": [
+     0,
+     0,
+     0
+    ]
+   },
+   "d": 1.0,
+   "n": 8,
+   "color": [
+    0.66,
+    0.66,
+    0.66
+   ]
+  },
+  {
+   "t": 108.287,
+   "a": "fx",
+   "kind": "smoke",
+   "at": {
+    "prop": "hand",
+    "local": [
+     0,
+     0,
+     0
+    ]
+   },
+   "d": 1.0,
+   "n": 8,
+   "color": [
+    0.66,
+    0.66,
+    0.66
+   ]
+  },
+  {
+   "t": 108.587,
+   "a": "fx",
+   "kind": "smoke",
+   "at": {
+    "prop": "hand",
+    "local": [
+     0,
+     0,
+     0
+    ]
+   },
+   "d": 1.0,
+   "n": 8,
+   "color": [
+    0.66,
+    0.66,
+    0.66
+   ]
+  },
+  {
+   "t": 108.887,
+   "a": "fx",
+   "kind": "smoke",
+   "at": {
+    "prop": "hand",
+    "local": [
+     0,
+     0,
+     0
+    ]
+   },
+   "d": 1.0,
+   "n": 8,
+   "color": [
+    0.66,
+    0.66,
+    0.66
+   ]
+  },
+  {
+   "t": 110.038,
+   "a": "place",
+   "actor": "leo_pj",
+   "pos": [
+    -15.4,
+    -24.0
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 110.058,
+   "a": "face",
+   "actor": "leo_pj",
+   "face": "sad"
+  },
+  {
+   "t": 110.078,
+   "a": "walk",
+   "actor": "leo_pj",
+   "to": [
+    -15.4,
+    -12.0
+   ],
+   "speed": 12
+  },
+  {
+   "t": 111.108,
+   "a": "walk",
+   "actor": "leo_pj",
+   "to": [
+    -12.5,
+    0.6
+   ],
+   "speed": 12
+  },
+  {
+   "t": 112.282,
+   "a": "talk",
+   "actor": "leo_pj",
+   "d": 2.568
+  },
+  {
+   "t": 112.512,
+   "a": "place",
+   "actor": "leo_pj",
+   "pos": [
+    -12.5,
+    0.6
+   ],
+   "yaw": -95,
+   "h": 0.0
+  },
+  {
+   "t": 112.512,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    -8.0,
+    -1.4
+   ],
+   "yaw": 80,
+   "h": 0.0
+  },
+  {
+   "t": 112.532,
+   "a": "anim",
+   "actor": "leo_pj",
+   "name": "yell",
+   "d": 0.525
+  },
+  {
+   "t": 114.6,
+   "a": "talk",
+   "actor": "ren",
+   "d": 1.932
+  },
+  {
+   "t": 114.85,
+   "a": "face",
+   "actor": "ren",
+   "face": "angry"
+  },
+  {
+   "t": 114.85,
+   "a": "anim",
+   "actor": "ren",
+   "name": "point",
+   "d": 1.0
+  },
+  {
+   "t": 116.282,
+   "a": "talk",
+   "actor": "leo_pj",
+   "d": 6.46
+  },
+  {
+   "t": 116.532,
+   "a": "anim",
+   "actor": "leo_pj",
+   "name": "yell",
+   "d": 0.8
+  },
+  {
+   "t": 118.581,
+   "a": "face",
+   "actor": "ren",
+   "face": "sad"
+  },
+  {
+   "t": 120.822,
+   "a": "model",
+   "prop": "giant",
+   "model": "giant_sad_gone"
+  },
+  {
+   "t": 122.722,
+   "a": "place",
+   "prop": "bag",
+   "pos": [
+    3.4,
+    7.7,
+    -4.1
+   ],
+   "yaw": 0,
+   "scale": 1.0
+  },
+  {
+   "t": 122.742,
+   "a": "model",
+   "prop": "giant",
+   "model": "giant_sad_kneel"
+  },
+  {
+   "t": 122.742,
+   "a": "move",
+   "prop": "giant",
+   "to": [
+    -2.5,
+    0.0,
+    -12.5
+   ],
+   "yaw": 180,
+   "pitch": 0,
+   "d": 0.01
+  },
+  {
+   "t": 122.942,
+   "a": "limb",
+   "prop": "giant",
+   "limb": "armL",
+   "rot": [
+    60,
+    0,
+    0
+   ],
+   "d": 0.9,
+   "ease": "inout"
+  },
+  {
+   "t": 123.742,
+   "a": "model",
+   "prop": "giant",
+   "model": "giant_soft_kneel"
+  },
+  {
+   "t": 123.792,
+   "a": "show",
+   "prop": "bag"
+  },
+  {
+   "t": 129.68,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    -8.0,
+    -1.4
+   ],
+   "yaw": 80,
+   "h": 0.0
+  },
+  {
+   "t": 129.7,
+   "a": "anim",
+   "actor": "ren",
+   "name": "hand_out",
+   "d": 5.211
+  },
+  {
+   "t": 129.7,
+   "a": "face",
+   "actor": "ren",
+   "face": "sad"
+  },
+  {
+   "t": 131.729,
+   "a": "talk",
+   "actor": "ren",
+   "d": 2.582
+  },
+  {
+   "t": 134.311,
+   "a": "anim",
+   "actor": "leo_pj",
+   "name": "wipe",
+   "d": 1.385
+  },
+  {
+   "t": 135.246,
+   "a": "talk",
+   "actor": "leo_pj",
+   "d": 1.68
+  },
+  {
+   "t": 135.496,
+   "a": "face",
+   "actor": "leo_pj",
+   "face": "sad"
+  },
+  {
+   "t": 136.439,
+   "a": "face",
+   "actor": "ren",
+   "face": "shock"
+  },
+  {
+   "t": 136.896,
+   "a": "place",
+   "prop": "paper",
+   "pos": [
+    406.0,
+    16.2,
+    -1.0
+   ],
+   "yaw": -90
+  },
+  {
+   "t": 136.906,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    600,
+    600
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 136.906,
+   "a": "place",
+   "actor": "leo_pj",
+   "pos": [
+    600,
+    600
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 136.906,
+   "a": "place",
+   "actor": "leo",
+   "pos": [
+    408.4,
+    -1.0
+   ],
+   "yaw": 90,
+   "h": 13.4
+  },
+  {
+   "t": 136.906,
+   "a": "attach",
+   "prop": "crayon",
+   "actor": "leo",
+   "bone": "rhand",
+   "offset": [
+    0,
+    -0.15,
+    -0.1
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "t": 136.906,
+   "a": "place",
+   "prop": "cbox",
+   "pos": [
+    405.7,
+    16.2,
+    -3.2
+   ],
+   "yaw": -90
+  },
+  {
+   "t": 136.926,
+   "a": "light",
+   "preset": "memory",
+   "d": 0.3
+  },
+  {
+   "t": 136.926,
+   "a": "hide",
+   "prop": "giant"
+  },
+  {
+   "t": 136.926,
+   "a": "hide",
+   "prop": "bag"
+  },
+  {
+   "t": 136.926,
+   "a": "hide",
+   "prop": "hand"
+  },
+  {
+   "t": 136.926,
+   "a": "hide",
+   "prop": "scrib"
+  },
+  {
+   "t": 136.926,
+   "a": "anim",
+   "actor": "leo",
+   "name": "draw",
+   "d": 5.382
+  },
+  {
+   "t": 136.926,
+   "a": "face",
+   "actor": "leo",
+   "face": "sad"
+  },
+  {
+   "t": 136.926,
+   "a": "model",
+   "prop": "paper",
+   "model": "paper_ren"
+  },
+  {
+   "t": 136.926,
+   "a": "show",
+   "prop": "paper"
+  },
+  {
+   "t": 136.926,
+   "a": "show",
+   "prop": "crayon"
+  },
+  {
+   "t": 136.926,
+   "a": "show",
+   "prop": "cbox"
+  },
+  {
+   "t": 139.881,
+   "a": "face",
+   "actor": "leo",
+   "face": "happy"
+  },
+  {
+   "t": 142.288,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    414.0,
+    -6.0
+   ],
+   "yaw": 120,
+   "h": 13.2
+  },
+  {
+   "t": 142.288,
+   "a": "place",
+   "actor": "leo",
+   "pos": [
+    600,
+    600
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 142.308,
+   "a": "face",
+   "actor": "ren",
+   "face": "smile"
+  },
+  {
+   "t": 142.308,
+   "a": "hide",
+   "prop": "crayon"
+  },
+  {
+   "t": 143.743,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    -8.0,
+    -1.4
+   ],
+   "yaw": 80,
+   "h": 0.0
+  },
+  {
+   "t": 143.743,
+   "a": "place",
+   "actor": "leo_pj",
+   "pos": [
+    -12.5,
+    0.6
+   ],
+   "yaw": -95,
+   "h": 0.0
+  },
+  {
+   "t": 143.763,
+   "a": "light",
+   "preset": "moon",
+   "d": 0.3
+  },
+  {
+   "t": 143.763,
+   "a": "hide",
+   "prop": "paper"
+  },
+  {
+   "t": 143.763,
+   "a": "hide",
+   "prop": "cbox"
+  },
+  {
+   "t": 143.763,
+   "a": "show",
+   "prop": "giant"
+  },
+  {
+   "t": 143.763,
+   "a": "show",
+   "prop": "bag"
+  },
+  {
+   "t": 143.763,
+   "a": "show",
+   "prop": "hand"
+  },
+  {
+   "t": 143.763,
+   "a": "anim",
+   "actor": "ren",
+   "name": "hand_out",
+   "d": 3.368
+  },
+  {
+   "t": 143.763,
+   "a": "face",
+   "actor": "ren",
+   "face": "sad"
+  },
+  {
+   "t": 146.831,
+   "a": "face",
+   "actor": "ren",
+   "face": "neutral"
+  },
+  {
+   "t": 148.354,
+   "a": "place",
+   "actor": "leo_pj",
+   "pos": [
+    -12.5,
+    0.6
+   ],
+   "yaw": -95,
+   "h": 0.0
+  },
+  {
+   "t": 148.354,
+   "a": "attach",
+   "prop": "crayon",
+   "actor": "leo_pj",
+   "bone": "rhand",
+   "offset": [
+    0,
+    -0.15,
+    -0.1
+   ],
+   "rot": [
+    90,
+    0,
+    0
+   ]
+  },
+  {
+   "t": 148.374,
+   "a": "show",
+   "prop": "crayon"
+  },
+  {
+   "t": 148.374,
+   "a": "face",
+   "actor": "leo_pj",
+   "face": "smile"
+  },
+  {
+   "t": 148.394,
+   "a": "walk",
+   "actor": "leo_pj",
+   "to": [
+    -11.2,
+    -0.8
+   ],
+   "speed": 7
+  },
+  {
+   "t": 150.431,
+   "a": "anim",
+   "actor": "leo_pj",
+   "name": "colour_in",
+   "d": 2.119
+  },
+  {
+   "t": 151.131,
+   "a": "model",
+   "prop": "hand",
+   "model": "hand_crayon"
+  },
+  {
+   "t": 151.131,
+   "a": "fx",
+   "kind": "sparkle",
+   "at": {
+    "prop": "hand",
+    "local": [
+     0,
+     0,
+     0
+    ]
+   },
+   "d": 1.0,
+   "n": 14,
+   "radius": 0.8,
+   "color": [
+    1.0,
+    0.9,
+    0.4
+   ]
+  },
+  {
+   "t": 152.1,
+   "a": "talk",
+   "actor": "leo_pj",
+   "d": 0.532
+  },
+  {
+   "t": 152.33,
+   "a": "place",
+   "actor": "leo_pj",
+   "pos": [
+    -11.2,
+    -0.8
+   ],
+   "yaw": -95,
+   "h": 0.0
+  },
+  {
+   "t": 152.35,
+   "a": "face",
+   "actor": "leo_pj",
+   "face": "happy"
+  },
+  {
+   "t": 153.077,
+   "a": "talk",
+   "actor": "leo_pj",
+   "d": 1.152
+  },
+  {
+   "t": 153.327,
+   "a": "face",
+   "actor": "ren",
+   "face": "happy"
+  },
+  {
+   "t": 153.327,
+   "a": "anim",
+   "actor": "ren",
+   "name": "cheer",
+   "d": 1.0
+  },
+  {
+   "t": 153.327,
+   "a": "model",
+   "prop": "giant",
+   "model": "giant_happy_kneel"
+  },
+  {
+   "t": 154.209,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    600,
+    600
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 154.209,
+   "a": "place",
+   "actor": "leo_pj",
+   "pos": [
+    600,
+    600
+   ],
+   "yaw": 0,
+   "h": 0.0
+  },
+  {
+   "t": 154.209,
+   "a": "limb",
+   "prop": "box",
+   "limb": "lid",
+   "rot": [
+    105,
+    0,
+    0
+   ],
+   "d": 0.01,
+   "ease": "inout"
+  },
+  {
+   "t": 154.209,
+   "a": "place",
+   "prop": "scrib",
+   "pos": [
+    415.9,
+    15.76,
+    -9.75
+   ],
+   "yaw": 180,
+   "scale": 0.13
+  },
+  {
+   "t": 154.229,
+   "a": "light",
+   "preset": "day",
+   "d": 0.01
+  },
+  {
+   "t": 154.229,
+   "a": "hide",
+   "prop": "giant"
+  },
+  {
+   "t": 154.229,
+   "a": "hide",
+   "prop": "bag"
+  },
+  {
+   "t": 154.229,
+   "a": "hide",
+   "prop": "hand"
+  },
+  {
+   "t": 154.229,
+   "a": "hide",
+   "prop": "crayon"
+  },
+  {
+   "t": 154.229,
+   "a": "hide",
+   "prop": "eraser"
+  },
+  {
+   "t": 154.229,
+   "a": "model",
+   "prop": "hedge",
+   "model": "hedge"
+  },
+  {
+   "t": 154.229,
+   "a": "show",
+   "prop": "scrib"
+  },
+  {
+   "t": 154.229,
+   "a": "model",
+   "prop": "scrib",
+   "model": "scribbles_happy"
+  },
+  {
+   "t": 154.429,
+   "a": "limb",
+   "prop": "scrib",
+   "limb": "armR",
+   "rot": [
+    0,
+    0,
+    95
+   ],
+   "d": 0.2,
+   "ease": "inout"
+  },
+  {
+   "t": 154.649,
+   "a": "limb",
+   "prop": "scrib",
+   "limb": "armR",
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "d": 0.2,
+   "ease": "inout"
+  },
+  {
+   "t": 154.869,
+   "a": "limb",
+   "prop": "scrib",
+   "limb": "armR",
+   "rot": [
+    0,
+    0,
+    95
+   ],
+   "d": 0.2,
+   "ease": "inout"
+  },
+  {
+   "t": 155.089,
+   "a": "limb",
+   "prop": "scrib",
+   "limb": "armR",
+   "rot": [
+    0,
+    0,
+    60
+   ],
+   "d": 0.2,
+   "ease": "inout"
+  },
+  {
+   "t": 155.922,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    -64,
+    -10.8
+   ],
+   "yaw": 90,
+   "h": 0.0
+  },
+  {
+   "t": 155.922,
+   "a": "place",
+   "actor": "leo",
+   "pos": [
+    -60,
+    -10.4
+   ],
+   "yaw": 90,
+   "h": 0.0
+  },
+  {
+   "t": 155.922,
+   "a": "attach",
+   "prop": "scrib",
+   "actor": "ren",
+   "bone": "torso",
+   "offset": [
+    1.5,
+    1.0,
+    0.05
+   ],
+   "rot": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "t": 155.922,
+   "a": "attach",
+   "prop": "bag",
+   "actor": "ren",
+   "bone": "back",
+   "offset": [
+    0,
+    0,
+    0.45
+   ],
+   "rot": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "t": 155.922,
+   "a": "model",
+   "prop": "giant",
+   "model": "giant_happy"
+  },
+  {
+   "t": 155.922,
+   "a": "limb",
+   "prop": "giant",
+   "limb": "armL",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "d": 0.01,
+   "ease": "inout"
+  },
+  {
+   "t": 155.922,
+   "a": "limb",
+   "prop": "giant",
+   "limb": "armR",
+   "rot": [
+    0,
+    0,
+    0
+   ],
+   "d": 0.01,
+   "ease": "inout"
+  },
+  {
+   "t": 155.922,
+   "a": "place",
+   "prop": "giant",
+   "pos": [
+    -50,
+    0.0,
+    -2.0
+   ],
+   "yaw": 90,
+   "scale": 1.0,
+   "pitch": 0
+  },
+  {
+   "t": 155.942,
+   "a": "hide",
+   "prop": "scrib"
+  },
+  {
+   "t": 155.942,
+   "a": "show",
+   "prop": "scrib"
+  },
+  {
+   "t": 155.942,
+   "a": "model",
+   "prop": "scrib",
+   "model": "scribbles_smile"
+  },
+  {
+   "t": 155.942,
+   "a": "show",
+   "prop": "bag"
+  },
+  {
+   "t": 155.942,
+   "a": "show",
+   "prop": "giant"
+  },
+  {
+   "t": 155.942,
+   "a": "face",
+   "actor": "ren",
+   "face": "happy"
+  },
+  {
+   "t": 155.942,
+   "a": "face",
+   "actor": "leo",
+   "face": "happy"
+  },
+  {
+   "t": 155.992,
+   "a": "walk",
+   "actor": "ren",
+   "to": [
+    -80,
+    -10.8
+   ],
+   "speed": 5.0
+  },
+  {
+   "t": 155.992,
+   "a": "walk",
+   "actor": "leo",
+   "to": [
+    -76,
+    -10.4
+   ],
+   "speed": 5.0
+  },
+  {
+   "t": 155.992,
+   "a": "move",
+   "prop": "giant",
+   "to": [
+    -66,
+    0.0,
+    -2.0
+   ],
+   "yaw": 90,
+   "d": 2.353999999999985,
+   "ease": "linear",
+   "stomp": 20,
+   "freq": 3.2
+  },
+  {
+   "t": 158.276,
+   "a": "place",
+   "actor": "ren",
+   "pos": [
+    -210.0,
+    -18.5
+   ],
+   "yaw": 150,
+   "h": 0.0
+  },
+  {
+   "t": 158.276,
+   "a": "place",
+   "actor": "leo",
+   "pos": [
+    -215.0,
+    -17.5
+   ],
+   "yaw": 200,
+   "h": 0.0
+  },
+  {
+   "t": 158.276,
+   "a": "place",
+   "actor": "kid1",
+   "pos": [
+    -221.0,
+    -22.5
+   ],
+   "yaw": 160,
+   "h": 0.0
+  },
+  {
+   "t": 158.276,
+   "a": "place",
+   "actor": "kid2",
+   "pos": [
+    -202.5,
+    -23.5
+   ],
+   "yaw": 200,
+   "h": 0.0
+  },
+  {
+   "t": 158.276,
+   "a": "place",
+   "actor": "kid3",
+   "pos": [
+    -204.5,
+    -19.0
+   ],
+   "yaw": 240,
+   "h": 0.0
+  },
+  {
+   "t": 158.276,
+   "a": "place",
+   "prop": "giant",
+   "pos": [
+    -225.0,
+    0.0,
+    -8.5
+   ],
+   "yaw": 120,
+   "scale": 1.0,
+   "pitch": 0
+  },
+  {
+   "t": 158.296,
+   "a": "face",
+   "actor": "kid3",
+   "face": "scared"
+  },
+  {
+   "t": 158.296,
+   "a": "face",
+   "actor": "kid1",
+   "face": "shock"
+  },
+  {
+   "t": 158.296,
+   "a": "face",
+   "actor": "kid2",
+   "face": "happy"
+  },
+  {
+   "t": 158.296,
+   "a": "face",
+   "actor": "ren",
+   "face": "smug"
+  },
+  {
+   "t": 158.596,
+   "a": "walk",
+   "actor": "kid3",
+   "to": [
+    -200.5,
+    -20.0
+   ],
+   "speed": 6,
+   "yaw": 240
+  },
+  {
+   "t": 158.596,
+   "a": "limb",
+   "prop": "giant",
+   "limb": "armL",
+   "rot": [
+    0,
+    0,
+    -150
+   ],
+   "d": 0.28,
+   "ease": "inout"
+  },
+  {
+   "t": 158.896,
+   "a": "limb",
+   "prop": "giant",
+   "limb": "armL",
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "d": 0.28,
+   "ease": "inout"
+  },
+  {
+   "t": 159.196,
+   "a": "limb",
+   "prop": "giant",
+   "limb": "armL",
+   "rot": [
+    0,
+    0,
+    -150
+   ],
+   "d": 0.28,
+   "ease": "inout"
+  },
+  {
+   "t": 159.496,
+   "a": "limb",
+   "prop": "giant",
+   "limb": "armL",
+   "rot": [
+    0,
+    0,
+    -120
+   ],
+   "d": 0.28,
+   "ease": "inout"
+  },
+  {
+   "t": 159.796,
+   "a": "limb",
+   "prop": "giant",
+   "limb": "armL",
+   "rot": [
+    0,
+    0,
+    -150
+   ],
+   "d": 0.28,
+   "ease": "inout"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0,
+   "name": "tick"
+  },
+  {
+   "t": 2.382,
+   "name": "chime"
+  },
+  {
+   "t": 2.732,
+   "name": "sparkle"
+  },
+  {
+   "t": 2.932,
+   "name": "bark"
+  },
+  {
+   "t": 4.432,
+   "name": "pop"
+  },
+  {
+   "t": 8.303,
+   "name": "door"
+  },
+  {
+   "t": 9.394,
+   "name": "lock"
+  },
+  {
+   "t": 12.047,
+   "name": "bark"
+  },
+  {
+   "t": 12.742,
+   "name": "flutter"
+  },
+  {
+   "t": 14.575,
+   "name": "laugh"
+  },
+  {
+   "t": 18.837,
+   "name": "tick"
+  },
+  {
+   "t": 21.961,
+   "name": "scratch"
+  },
+  {
+   "t": 31.319,
+   "name": "scratch"
+  },
+  {
+   "t": 35.951,
+   "name": "chime"
+  },
+  {
+   "t": 36.977,
+   "name": "rustle"
+  },
+  {
+   "t": 37.665,
+   "name": "rustle"
+  },
+  {
+   "t": 40.513,
+   "name": "squeak"
+  },
+  {
+   "t": 41.415,
+   "name": "laugh"
+  },
+  {
+   "t": 48.113,
+   "name": "womp"
+  },
+  {
+   "t": 56.607,
+   "name": "rustle"
+  },
+  {
+   "t": 58.32,
+   "name": "tick"
+  },
+  {
+   "t": 59.934,
+   "name": "scratch"
+  },
+  {
+   "t": 61.743,
+   "name": "heartbeat"
+  },
+  {
+   "t": 64.245,
+   "name": "snore"
+  },
+  {
+   "t": 67.605,
+   "name": "heartbeat"
+  },
+  {
+   "t": 74.315,
+   "name": "sting"
+  },
+  {
+   "t": 75.002,
+   "name": "chime"
+  },
+  {
+   "t": 76.1,
+   "name": "rip"
+  },
+  {
+   "t": 78.373,
+   "name": "stomp"
+  },
+  {
+   "t": 79.223,
+   "name": "stomp"
+  },
+  {
+   "t": 80.598,
+   "name": "heartbeat"
+  },
+  {
+   "t": 82.454,
+   "name": "whoosh"
+  },
+  {
+   "t": 85.43,
+   "name": "door"
+  },
+  {
+   "t": 86.548,
+   "name": "stomp"
+  },
+  {
+   "t": 86.648,
+   "name": "roar"
+  },
+  {
+   "t": 86.998,
+   "name": "crash"
+  },
+  {
+   "t": 86.998,
+   "name": "rustle"
+  },
+  {
+   "t": 87.048,
+   "name": "stomp"
+  },
+  {
+   "t": 87.548,
+   "name": "stomp"
+  },
+  {
+   "t": 89.198,
+   "name": "squeak"
+  },
+  {
+   "t": 95.226,
+   "name": "pop"
+  },
+  {
+   "t": 97.51,
+   "name": "stomp"
+  },
+  {
+   "t": 99.015,
+   "name": "erase"
+  },
+  {
+   "t": 99.115,
+   "name": "dust"
+  },
+  {
+   "t": 101.421,
+   "name": "roar"
+  },
+  {
+   "t": 102.491,
+   "name": "erase"
+  },
+  {
+   "t": 103.169,
+   "name": "dust"
+  },
+  {
+   "t": 103.219,
+   "name": "roar"
+  },
+  {
+   "t": 104.856,
+   "name": "erase"
+  },
+  {
+   "t": 105.356,
+   "name": "step"
+  },
+  {
+   "t": 106.482,
+   "name": "dust"
+  },
+  {
+   "t": 122.742,
+   "name": "stomp"
+  },
+  {
+   "t": 125.398,
+   "name": "sparkle"
+  },
+  {
+   "t": 136.639,
+   "name": "sting"
+  },
+  {
+   "t": 136.926,
+   "name": "riser"
+  },
+  {
+   "t": 140.519,
+   "name": "pop"
+  },
+  {
+   "t": 142.308,
+   "name": "pop"
+  },
+  {
+   "t": 142.748,
+   "name": "pop"
+  },
+  {
+   "t": 143.201,
+   "name": "pop"
+  },
+  {
+   "t": 151.131,
+   "name": "sparkle"
+  },
+  {
+   "t": 153.327,
+   "name": "sparkle"
+  },
+  {
+   "t": 156.242,
+   "name": "stomp"
+  },
+  {
+   "t": 156.862,
+   "name": "stomp"
+  },
+  {
+   "t": 157.482,
+   "name": "stomp"
+  },
+  {
+   "t": 158.102,
+   "name": "stomp"
+  },
+  {
+   "t": 158.296,
+   "name": "cheer"
+  }
+ ],
+ "captionChunks": [
+  {
+   "t": 0.0,
+   "text": "In this world,"
+  },
+  {
+   "t": 0.818,
+   "text": "whatever you {y}draw before"
+  },
+  {
+   "t": 1.987,
+   "text": "{y}midnight walks off the"
+  },
+  {
+   "t": 3.08,
+   "text": "paper at exactly {y}twelve"
+  },
+  {
+   "t": 4.211,
+   "text": "o'clock."
+  },
+  {
+   "t": 4.849,
+   "text": "That's why every {y}house"
+  },
+  {
+   "t": 5.943,
+   "text": "has a {y}Paper {y}Box."
+  },
+  {
+   "t": 7.053,
+   "text": "At {y}eleven,"
+  },
+  {
+   "t": 7.663,
+   "text": "every sheet gets {y}locked"
+  },
+  {
+   "t": 8.794,
+   "text": "inside."
+  },
+  {
+   "t": 9.394,
+   "text": "No exceptions."
+  },
+  {
+   "t": 10.316,
+   "text": "Most kids {y}draw something"
+  },
+  {
+   "t": 11.484,
+   "text": "small."
+  },
+  {
+   "t": 12.047,
+   "text": "A {y}puppy."
+  },
+  {
+   "t": 12.742,
+   "text": "A {y}bird."
+  },
+  {
+   "t": 13.399,
+   "text": "A {y}sandwich,"
+  },
+  {
+   "t": 14.047,
+   "text": "if they're hungry."
+  },
+  {
+   "t": 15.175,
+   "text": "I'd never {y}drawn anything."
+  },
+  {
+   "t": 16.624,
+   "text": "Every time I picked"
+  },
+  {
+   "t": 17.605,
+   "text": "up a {y}pencil,"
+  },
+  {
+   "t": 18.347,
+   "text": "it slipped right out"
+  },
+  {
+   "t": 19.365,
+   "text": "of my hand."
+  },
+  {
+   "t": 20.229,
+   "text": "Mom said I'd get"
+  },
+  {
+   "t": 21.097,
+   "text": "it one day."
+  },
+  {
+   "t": 21.961,
+   "text": "My little {y}brother {y}Leo"
+  },
+  {
+   "t": 23.017,
+   "text": "is the opposite."
+  },
+  {
+   "t": 24.07,
+   "text": "He's {y}seven,"
+  },
+  {
+   "t": 24.718,
+   "text": "and he draws {y}everything."
+  },
+  {
+   "t": 26.129,
+   "text": "So one night,"
+  },
+  {
+   "t": 26.909,
+   "text": "I asked him for"
+  },
+  {
+   "t": 27.739,
+   "text": "a favour."
+  },
+  {
+   "t": 28.471,
+   "text": "{y}\"Leo,"
+  },
+  {
+   "t": 28.798,
+   "text": "can you {y}draw me"
+  },
+  {
+   "t": 29.628,
+   "text": "a {y}friend?"
+  },
+  {
+   "t": 30.361,
+   "text": "Something {y}tiny?\""
+  },
+  {
+   "t": 31.319,
+   "text": "He grinned and drew"
+  },
+  {
+   "t": 32.3,
+   "text": "a little stick guy"
+  },
+  {
+   "t": 33.242,
+   "text": "with a huge smile."
+  },
+  {
+   "t": 34.427,
+   "text": "We named him {y}Scribbles."
+  },
+  {
+   "t": 35.801,
+   "text": "At {y}midnight,"
+  },
+  {
+   "t": 36.486,
+   "text": "the paper {y}wiggled."
+  },
+  {
+   "t": 37.615,
+   "text": "Then {y}Scribbles peeled himself"
+  },
+  {
+   "t": 38.972,
+   "text": "off the page,"
+  },
+  {
+   "t": 39.752,
+   "text": "stretched,"
+  },
+  {
+   "t": 40.306,
+   "text": "and {y}waved at me."
+  },
+  {
+   "t": 41.415,
+   "text": "Best night of my"
+  },
+  {
+   "t": 42.283,
+   "text": "life."
+  },
+  {
+   "t": 42.808,
+   "text": "{y}Scribbles came everywhere with"
+  },
+  {
+   "t": 44.203,
+   "text": "me."
+  },
+  {
+   "t": 44.653,
+   "text": "{y}School."
+  },
+  {
+   "t": 45.253,
+   "text": "The {y}park."
+  },
+  {
+   "t": 45.986,
+   "text": "He even sat on"
+  },
+  {
+   "t": 46.777,
+   "text": "my {y}shoulder at dinner."
+  },
+  {
+   "t": 48.113,
+   "text": "But then I noticed"
+  },
+  {
+   "t": 49.056,
+   "text": "something {y}weird."
+  },
+  {
+   "t": 50.052,
+   "text": "{y}Leo had stopped {y}drawing."
+  },
+  {
+   "t": 51.464,
+   "text": "He just sat at"
+  },
+  {
+   "t": 52.255,
+   "text": "his desk,"
+  },
+  {
+   "t": 52.828,
+   "text": "staring at a {y}blank"
+  },
+  {
+   "t": 53.771,
+   "text": "page."
+  },
+  {
+   "t": 54.296,
+   "text": "{y}\"Leo,"
+  },
+  {
+   "t": 54.623,
+   "text": "what's wrong?\""
+  },
+  {
+   "t": 55.506,
+   "text": "{y}\"Nothing,\""
+  },
+  {
+   "t": 55.865,
+   "text": "he said,"
+  },
+  {
+   "t": 56.399,
+   "text": "and hid the page"
+  },
+  {
+   "t": 57.267,
+   "text": "behind his back."
+  },
+  {
+   "t": 58.32,
+   "text": "That night,"
+  },
+  {
+   "t": 58.968,
+   "text": "at {y}11:58,"
+  },
+  {
+   "t": 59.502,
+   "text": "I heard a {y}pencil"
+  },
+  {
+   "t": 60.37,
+   "text": "scratching in his room."
+  },
+  {
+   "t": 61.743,
+   "text": "The {y}Paper {y}Box was"
+  },
+  {
+   "t": 62.648,
+   "text": "still {y}open."
+  },
+  {
+   "t": 63.456,
+   "text": "I {r}ran in."
+  },
+  {
+   "t": 64.245,
+   "text": "{y}Leo was {y}asleep on"
+  },
+  {
+   "t": 65.15,
+   "text": "his desk,"
+  },
+  {
+   "t": 65.723,
+   "text": "and under his arm"
+  },
+  {
+   "t": 66.628,
+   "text": "was a {y}drawing."
+  },
+  {
+   "t": 67.605,
+   "text": "A {r}giant."
+  },
+  {
+   "t": 68.3,
+   "text": "Taller than our {y}house."
+  },
+  {
+   "t": 69.636,
+   "text": "Too many {r}teeth."
+  },
+  {
+   "t": 70.651,
+   "text": "Long,"
+  },
+  {
+   "t": 71.016,
+   "text": "scratchy {y}arms."
+  },
+  {
+   "t": 71.937,
+   "text": "And at the bottom,"
+  },
+  {
+   "t": 72.962,
+   "text": "in crayon,"
+  },
+  {
+   "t": 73.572,
+   "text": "it said:"
+  },
+  {
+   "t": 74.107,
+   "text": "\"FOR {y}REN.\""
+  },
+  {
+   "t": 74.802,
+   "text": "The clock hit {y}twelve."
+  },
+  {
+   "t": 76.1,
+   "text": "The paper {y}ripped {y}open,"
+  },
+  {
+   "t": 77.276,
+   "text": "and the thing climbed"
+  },
+  {
+   "t": 78.332,
+   "text": "out,"
+  },
+  {
+   "t": 78.659,
+   "text": "ducking its head under"
+  },
+  {
+   "t": 79.753,
+   "text": "our ceiling."
+  },
+  {
+   "t": 80.598,
+   "text": "It looked straight at"
+  },
+  {
+   "t": 81.654,
+   "text": "me."
+  },
+  {
+   "t": 82.104,
+   "text": "I grabbed {y}Scribbles and"
+  },
+  {
+   "t": 83.235,
+   "text": "{r}ran."
+  },
+  {
+   "t": 83.722,
+   "text": "Down the stairs,"
+  },
+  {
+   "t": 84.615,
+   "text": "out the door,"
+  },
+  {
+   "t": 85.395,
+   "text": "into the street."
+  },
+  {
+   "t": 86.448,
+   "text": "The {r}giant {r}crashed through"
+  },
+  {
+   "t": 87.655,
+   "text": "the hedge right behind"
+  },
+  {
+   "t": 88.748,
+   "text": "us."
+  },
+  {
+   "t": 89.198,
+   "text": "{y}\"Ren!"
+  },
+  {
+   "t": 89.685,
+   "text": "An {y}eraser!\""
+  },
+  {
+   "t": 90.456,
+   "text": "{y}Scribbles squeaked."
+  },
+  {
+   "t": 91.565,
+   "text": "\"It's the only thing"
+  },
+  {
+   "t": 92.545,
+   "text": "that can stop a"
+  },
+  {
+   "t": 93.375,
+   "text": "{y}drawing!\""
+  },
+  {
+   "t": 94.013,
+   "text": "I {r}ran back inside"
+  },
+  {
+   "t": 94.918,
+   "text": "and grabbed the huge"
+  },
+  {
+   "t": 95.936,
+   "text": "{y}eraser from Mom's desk."
+  },
+  {
+   "t": 97.31,
+   "text": "The {r}giant reached for"
+  },
+  {
+   "t": 98.366,
+   "text": "me."
+  },
+  {
+   "t": 98.815,
+   "text": "I swung,"
+  },
+  {
+   "t": 99.35,
+   "text": "and its {y}fingers faded"
+  },
+  {
+   "t": 100.406,
+   "text": "into {y}grey {y}dust."
+  },
+  {
+   "t": 101.421,
+   "text": "It {r}roared."
+  },
+  {
+   "t": 102.191,
+   "text": "I swung again."
+  },
+  {
+   "t": 103.169,
+   "text": "Its whole arm {r}disappeared."
+  },
+  {
+   "t": 104.656,
+   "text": "Then the {y}eraser brushed"
+  },
+  {
+   "t": 105.787,
+   "text": "my hand."
+  },
+  {
+   "t": 106.482,
+   "text": "And my {y}fingers faded"
+  },
+  {
+   "t": 107.5,
+   "text": "{y}too."
+  },
+  {
+   "t": 107.987,
+   "text": "Grey {y}dust floated off"
+  },
+  {
+   "t": 109.043,
+   "text": "my {y}yellow skin."
+  },
+  {
+   "t": 110.058,
+   "text": "{y}Leo came running out"
+  },
+  {
+   "t": 111.076,
+   "text": "in his {y}pajamas,"
+  },
+  {
+   "t": 111.932,
+   "text": "crying."
+  },
+  {
+   "t": 112.532,
+   "text": "{r}\"Stop!"
+  },
+  {
+   "t": 113.057,
+   "text": "{y}Ren,"
+  },
+  {
+   "t": 113.385,
+   "text": "stop!"
+  },
+  {
+   "t": 113.91,
+   "text": "He's not bad!\""
+  },
+  {
+   "t": 114.85,
+   "text": "{y}\"Leo,"
+  },
+  {
+   "t": 115.177,
+   "text": "it was coming for"
+  },
+  {
+   "t": 116.082,
+   "text": "me!\""
+  },
+  {
+   "t": 116.532,
+   "text": "\"No!"
+  },
+  {
+   "t": 116.981,
+   "text": "I drew him to"
+  },
+  {
+   "t": 117.736,
+   "text": "{y}protect you!"
+  },
+  {
+   "t": 118.581,
+   "text": "The big kids at"
+  },
+  {
+   "t": 119.411,
+   "text": "{y}school keep pushing you."
+  },
+  {
+   "t": 120.822,
+   "text": "I wanted you to"
+  },
+  {
+   "t": 121.651,
+   "text": "have a {y}bodyguard.\""
+  },
+  {
+   "t": 122.742,
+   "text": "The {r}giant knelt down"
+  },
+  {
+   "t": 123.76,
+   "text": "and held out its"
+  },
+  {
+   "t": 124.628,
+   "text": "last hand."
+  },
+  {
+   "t": 125.398,
+   "text": "In its palm was"
+  },
+  {
+   "t": 126.227,
+   "text": "my {y}backpack,"
+  },
+  {
+   "t": 126.913,
+   "text": "the one the big"
+  },
+  {
+   "t": 127.742,
+   "text": "kids threw in the"
+  },
+  {
+   "t": 128.647,
+   "text": "{y}creek last week."
+  },
+  {
+   "t": 129.7,
+   "text": "Then I looked at"
+  },
+  {
+   "t": 130.568,
+   "text": "my fading {y}fingers again."
+  },
+  {
+   "t": 131.979,
+   "text": "{y}\"Leo..."
+  },
+  {
+   "t": 132.466,
+   "text": "why does the {y}eraser"
+  },
+  {
+   "t": 133.447,
+   "text": "work on me?\""
+  },
+  {
+   "t": 134.311,
+   "text": "He wiped his eyes."
+  },
+  {
+   "t": 135.496,
+   "text": "\"Because I drew you"
+  },
+  {
+   "t": 136.439,
+   "text": "{y}too.\""
+  },
+  {
+   "t": 136.926,
+   "text": "Two years ago,"
+  },
+  {
+   "t": 137.744,
+   "text": "{y}Leo was {y}lonely,"
+  },
+  {
+   "t": 138.599,
+   "text": "so he drew himself"
+  },
+  {
+   "t": 139.542,
+   "text": "a big {y}brother."
+  },
+  {
+   "t": 140.519,
+   "text": "He only had {y}three"
+  },
+  {
+   "t": 141.424,
+   "text": "{y}crayons left."
+  },
+  {
+   "t": 142.308,
+   "text": "{y}Yellow,"
+  },
+  {
+   "t": 142.748,
+   "text": "{y}blue and {y}green."
+  },
+  {
+   "t": 143.763,
+   "text": "That's why I can't"
+  },
+  {
+   "t": 144.706,
+   "text": "{y}draw."
+  },
+  {
+   "t": 145.231,
+   "text": "{y}Drawings can't make drawings."
+  },
+  {
+   "t": 146.831,
+   "text": "I should have been"
+  },
+  {
+   "t": 147.774,
+   "text": "{r}scared."
+  },
+  {
+   "t": 148.374,
+   "text": "But {y}Leo just picked"
+  },
+  {
+   "t": 149.355,
+   "text": "up his {y}crayons and"
+  },
+  {
+   "t": 150.297,
+   "text": "carefully coloured my {y}fingers"
+  },
+  {
+   "t": 151.655,
+   "text": "back in."
+  },
+  {
+   "t": 152.35,
+   "text": "\"There,\""
+  },
+  {
+   "t": 152.632,
+   "text": "he said."
+  },
+  {
+   "t": 153.327,
+   "text": "\"Good as {y}new.\""
+  },
+  {
+   "t": 154.229,
+   "text": "Now our {y}Paper {y}Box"
+  },
+  {
+   "t": 155.134,
+   "text": "stays {y}open."
+  },
+  {
+   "t": 155.942,
+   "text": "The {r}giant walks us"
+  },
+  {
+   "t": 156.885,
+   "text": "to {y}school every morning."
+  },
+  {
+   "t": 158.296,
+   "text": "And nobody {y}pushes me"
+  },
+  {
+   "t": 159.314,
+   "text": "anymore."
+  }
+ ],
+ "captions": []
+}

@@ -204,6 +204,37 @@ def sfx(name):
             n, t = T(0.12)
             out[int(k * 0.17 * SR): int(k * 0.17 * SR) + n] += np.sin(2 * np.pi * (520 - k * 25) * t) * np.sin(np.pi * t / 0.12) * 0.3
         return out
+    # ---- story 05
+    if name == 'chime':  # clock strikes twelve: a deep bell with a long tail
+        n, t = T(2.2)
+        f = 196.0
+        out = sum(a * np.sin(2 * np.pi * f * m * t) * np.exp(-t * dcy) for (m, a, dcy) in ((1, 0.5, 1.6), (2.0, 0.25, 2.4), (2.76, 0.18, 3.2), (5.4, 0.08, 5)))
+        return out * np.clip(t / 0.004, 0, 1) * 0.6
+    if name == 'scratch':  # pencil scratching on paper
+        n, t = T(1.4)
+        return bandnoise(n, 2500, 7000) * (0.35 + 0.65 * np.abs(np.sin(2 * np.pi * 3.2 * t)) ** 3) * np.sin(np.pi * t / 1.4) * 0.3
+    if name == 'rip':  # paper ripping open
+        n, t = T(0.6)
+        crackle = (np.random.rand(n) < 0.08) * np.random.randn(n)
+        return (bandnoise(n, 900, 6000) * 0.6 + crackle * 0.5) * np.exp(-t * 3) * np.clip(t / 0.01, 0, 1) * 0.5
+    if name == 'stomp':  # giant footstep: low thud
+        n, t = T(0.5)
+        return (np.sin(2 * np.pi * (55 - 20 * t) * t) * np.exp(-t * 9) + bandnoise(n, 40, 300) * np.exp(-t * 14) * 0.6) * 0.8
+    if name == 'erase':  # rubbery eraser swoosh
+        n, t = T(0.45)
+        return sweep_noise(0.45, 400, 1800) * np.sin(np.pi * t / 0.45) ** 2 * 0.5
+    if name == 'dust':  # soft dissolving shimmer
+        n, t = T(1.2)
+        return (bandnoise(n, 3000, 9000) * 0.5 + np.sin(2 * np.pi * 1800 * t) * 0.1 * (np.random.rand(n) < 0.02)) * np.exp(-t * 2.2) * 0.4
+    if name == 'lock':  # padlock click
+        n, t = T(0.18)
+        return (np.sin(2 * np.pi * 2400 * t) * np.exp(-t * 60) + bandnoise(n, 1500, 5000) * np.exp(-t * 40) * 0.5) * 0.6
+    if name == 'squeak':  # tiny voice blip
+        n, t = T(0.22)
+        return np.sin(2 * np.pi * (1100 + 500 * np.sin(np.pi * t / 0.22)) * t) * np.sin(np.pi * t / 0.22) * 0.25
+    if name == 'sting':  # twist sting: low hit + high shimmer
+        n, t = T(1.8)
+        return (np.sin(2 * np.pi * 73 * t) * np.exp(-t * 2.5) * 0.7 + np.sin(2 * np.pi * 1318 * t) * np.exp(-t * 3) * 0.15 + bandnoise(n, 60, 400) * np.exp(-t * 6) * 0.4) * 0.8
     raise ValueError(name)
 
 

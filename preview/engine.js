@@ -233,6 +233,8 @@ function buildMap(scene, map) {
   }
   // signs: parts with {text} get a text panel on one face (Studio: SurfaceGui + TextLabel)
   for (const p of map.parts) if (p.text) scene.add(signPlane(p));
+  // always-on point lights (interiors): part field light {color, i, r}  (Studio: PointLight)
+  for (const p of map.parts) if (p.light) { const L = new THREE.PointLight(new THREE.Color(...(p.light.color || [255, 220, 170]).map((v) => v / 255)), p.light.i || 30, p.light.r || 20, 1.2); L.position.set(p.pos[0], p.pos[1] - 0.6, p.pos[2]); scene.add(L); }
   const base = map.parts.find((p) => p.name === 'Baseplate');
   if (base) {
     const t = materialTexture('Grass', base.color).clone(); t.needsUpdate = true;
@@ -507,6 +509,16 @@ Object.assign(ANIMS, {
   yell: () => ({ rSx: 1.9, rSz: 0.55, lSx: 1.9, lSz: -0.55, neckX: 0.15, leanX: 0.06 }),
   climb: (t) => { const c = Math.sin(t * 7); return { rSx: 2.7 + 0.35 * c, lSx: 2.7 - 0.35 * c, rHx: 0.6 + 0.5 * c, lHx: 0.6 - 0.5 * c }; },
   jump: () => ({ rSz: 2.6, lSz: -2.6, rHx: 0.4, lHx: -0.3 }),
+  // story 05
+  swing: (t) => { const u = Math.min(1, t / 0.45), k = u < 0.4 ? u / 0.4 : 1 - (u - 0.4) / 0.6;   // wind up over the head, then chop down
+    return { rSx: lerp(2.9, 0.9, smooth(Math.min(1, Math.max(0, (u - 0.35) / 0.4)))) * (0.6 + 0.4 * Math.min(1, u * 3)), rSz: -0.15, lSx: 0.4, leanX: 0.12 * k, twist: 0.25 * (1 - u) }; },
+  sleepdesk: () => ({ leanX: 0.75, neckX: -0.45, rSx: 1.6, rSz: 0.5, lSx: 1.6, lSz: -0.5, rHx: 1.5, lHx: 1.5 }),   // asleep on the desk (sitting)
+  draw: (t) => ({ rSx: 1.2, rSz: -0.15 + 0.12 * Math.sin(t * 14), lSx: 0.9, lSz: 0.35, neckX: -0.35, leanX: 0.18, rHx: 1.5, lHx: 1.5 }),   // sitting, drawing
+  wipe: (t) => ({ rSx: 2.3, rSz: 0.75 + 0.12 * Math.sin(t * 10), neckX: -0.15 }),
+  hand_out: () => ({ rSx: 1.45, rSz: 0.12, neckX: -0.3 }),           // holds out his hand, looking at it
+  colour_in: (t) => ({ rSx: 1.35, rSz: 0.35 + 0.15 * Math.sin(t * 12), lSx: 1.1, lSz: -0.25, neckX: -0.25 }),
+  stomp_run: (t) => ({ leanX: 0.25 }),
+  shrug: () => ({ rSz: 0.5, lSz: -0.5, rSx: 0.5, lSx: 0.5, neckX: -0.1 }),
 });
 
 // ---------------------------------------------------------------- story evaluation (mirrors roblox/src/Timeline.lua)
@@ -532,7 +544,7 @@ function buildTracks(story) {
     } else if (a.a === 'turn') {
       const { p, y, h } = lastPos(tr);
       tr.segs.push({ t0: a.t, t1: a.t + (a.d || 0.3), p0: p, p1: p, y0: y, y1: a.yaw, h0: h, h1: h, walk: false });
-    } else if (a.a === 'anim') tr.anims.push({ t0: a.t, t1: a.t + a.d, name: a.name });
+    } else if (a.a === 'anim') tr.anims.push({ t0: a.t, t1: a.t + a.d, name: a.name, arms: !!a.arms });   // arms: only the arms/neck (layer on a sit)
     else if (a.a === 'face') tr.faces.push({ t: a.t, face: a.face });
     else if (a.a === 'talk') tr.talks.push({ t: a.t, d: a.d || 1 });
     else if (a.a === 'num') tr.nums.push({ t: a.t, value: a.value, fx: a.fx, color: a.color || 'white' });
@@ -638,8 +650,11 @@ export async function init() {
     // deep in a spooky forest: thick cold fog close to the camera, desaturated, heavy vignette, ground mist
     woods: { night: 1, sun: 0.9, sunCol: new THREE.Color(0.5, 0.62, 0.95), amb: 1.15, sky: new THREE.Color(0x4a6478), gnd: new THREE.Color(0x18241f), fog: new THREE.Color(0.05, 0.085, 0.09), near: 6, far: 62, exp: 1.38, lamps: 1, windows: 1, spook: 1 },
   };
-  for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; }
-  PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.woods.mist = 1;
+  PRESETS.memory = { ...PRESETS.day, memory: 1, amb: (look.ambient || 0.9) * 0.9, exp: (look.exposure || 1.15) * 0.9 };   // warm sepia flashback
+  PRESETS.nightin = { ...PRESETS.night, amb: 0.3, sun: 0.3, exp: 0.95 };   // indoors at night: the room's lamps do the work
+  PRESETS.moon = { ...PRESETS.night, amb: 0.7, sun: 0.9, exp: 1.05 };       // a darker moonlit street than 'night'
+  for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; }
+  PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.woods.mist = 1;
   const lightKeys = story.actions.filter((a) => a.a === 'light').sort((a, b) => a.t - b.t);
   const lampLights = mapInfo.lamps.filter((p) => Math.abs(p[0]) < 260).map((p) => {
     const l = new THREE.PointLight(0xffd9a0, 0, 36, 1.2); l.position.set(p[0], p[1] - 0.6, p[2]); scene.add(l); return l;
@@ -649,7 +664,7 @@ export async function init() {
     let cur = PRESETS[story.lighting?.preset || 'day'], prev = cur, u = 1;
     for (const k of lightKeys) if (k.t <= t) { prev = cur; cur = PRESETS[k.preset]; u = clamp01((t - k.t) / (k.d || 0.01)); }
     const L = (a, b) => lerp(a, b, smooth(u)), C = (a, b) => a.clone().lerp(b, smooth(u));
-    return { night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist) };
+    return { night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist), memory: L(prev.memory, cur.memory) };
   }
 
   // ---- props: story.props {id: {model, pos:[x,y,z], yaw, scale, visible, colors, hover:{amp,freq}, flap:{amp,freq}, light}}
@@ -662,9 +677,9 @@ export async function init() {
     holder.matrixAutoUpdate = false;
     // alternate models (faces, erase stages, poses): story action {a:'model', prop, model}
     const alts = { [pd.model]: m };
-    for (const e of story.actions) if (e.prop === id && e.a === 'model' && !alts[e.model]) {
-      if (!models[e.model]) { console.error('missing model ' + e.model); continue; }
-      alts[e.model] = buildModel(models[e.model], pd.colors || {}); holder.add(alts[e.model].group); alts[e.model].group.visible = false;
+    for (const e of story.actions) for (const mn of (e.prop === id && (e.a === 'model' || e.a === 'talk')) ? [e.model || e.open] : []) if (!alts[mn]) {
+      if (!models[mn]) { console.error('missing model ' + mn); continue; }
+      alts[mn] = buildModel(models[mn], pd.colors || {}); holder.add(alts[mn].group); alts[mn].group.visible = false;
     }
     for (const lp of m.lights) {
       const spot = new THREE.SpotLight(0xfff1c8, pd.light ?? 700, 55, 0.45, 0.5, 1.0);
@@ -686,6 +701,7 @@ export async function init() {
     for (const e of P.evs) {
       if (e.t > t) break;
       if (e.a === 'model') { st.model = e.model; continue; }
+      if (e.a === 'talk') { if (t < e.t + (e.d || 1)) { const env = story.voiceEnv, i = Math.floor(t * (env?.fps || 30)); const open = env ? (env.v[i] || 0) >= 2 : Math.floor(t * 9) % 2 === 0; if (open) st.talkModel = e.open; } continue; }
       if (e.a === 'fade') { st.opacity = lerp(st.opacity, e.to, clamp01((t - e.t) / (e.d || 0.5))); continue; }
       if (e.a === 'limb') {   // ease a limb pivot to rot (degrees, XYZ) over d
         const prev = st.limbs[e.limb] || [0, 0, 0], u = (EASE[e.ease] || EASE.inout)(clamp01((t - e.t) / (e.d || 0.4)));
@@ -700,7 +716,7 @@ export async function init() {
       }
       else if (e.a === 'show') st.visible = true;
       else if (e.a === 'hide') st.visible = false;
-      else if (e.a === 'place') { st.pos = [...e.pos]; if (e.yaw !== undefined) st.yaw = e.yaw; st.attach = null; if (e.scale) st.scale = e.scale; }
+      else if (e.a === 'place') { st.pos = [...e.pos]; if (e.yaw !== undefined) st.yaw = e.yaw; st.attach = null; if (e.scale) st.scale = e.scale; if (e.pitch !== undefined) st.pitch = e.pitch; if (e.roll !== undefined) st.roll = e.roll; }
       else if (e.a === 'move') {
         const u = (EASE[e.ease] || EASE.inout)(clamp01((t - e.t) / (e.d || 1)));
         st.pos = st.pos.map((v, i) => lerp(v, e.to[i], u)); if (e.yaw !== undefined) st.yaw = lerp(st.yaw, e.yaw, u);
@@ -717,8 +733,9 @@ export async function init() {
       const st = propState(P, t), d = P.def;
       P.holder.visible = st.visible;
       if (!st.visible) continue;
-      for (const [name, alt] of Object.entries(P.alts)) alt.group.visible = name === st.model;
-      P.m = P.alts[st.model] || P.m;
+      const showM = st.talkModel && P.alts[st.talkModel] ? st.talkModel : st.model;
+      for (const [name, alt] of Object.entries(P.alts)) alt.group.visible = name === showM;
+      P.m = P.alts[showM] || P.m;
       for (const [tag, piv] of Object.entries(P.m.limbs)) {
         const r = st.limbs[tag] || [0, 0, 0];
         let sx = 0;
@@ -931,6 +948,7 @@ export async function init() {
           const ww = t < an.t1 ? clamp01(lt / 0.15) : clamp01(1 - (t - an.t1) / 0.2);
           const target = { ...zeroPose(), ...ANIMS[an.name](lt) };
           for (const k in pose) {
+            if (an.arms && !/^(rS|lS|neck)/.test(k)) continue;
             if (/H[x]/.test(k) && st.walking) continue;
             if (/S[xz]/.test(k) && an.name === 'sad' && st.walking) continue;
             if (/S[xz]/.test(k) && an.name === 'sad') continue;
@@ -1026,7 +1044,7 @@ export async function init() {
     renderer.render(scene, camera);
 
     // grade: warm, punchy, a little bloom (like the reference frames)
-    og.filter = (look.grade || 'saturate(1.18) contrast(1.08) sepia(0.12)') + (lt.spook > 0.01 ? ` saturate(${1 - 0.38 * lt.spook}) hue-rotate(${-10 * lt.spook}deg) contrast(${1 + 0.1 * lt.spook})` : '');
+    og.filter = (look.grade || 'saturate(1.18) contrast(1.08) sepia(0.12)') + (lt.spook > 0.01 ? ` saturate(${1 - 0.38 * lt.spook}) hue-rotate(${-10 * lt.spook}deg) contrast(${1 + 0.1 * lt.spook})` : '') + (lt.memory > 0.01 ? ` sepia(${0.55 * lt.memory}) brightness(${1 + 0.06 * lt.memory})` : '');
     og.drawImage(renderer.domElement, 0, 0);
     og.filter = 'none';
     gg.filter = 'blur(10px) brightness(1.15)'; gg.clearRect(0, 0, glow.width, glow.height); gg.drawImage(out, 0, 0, glow.width, glow.height);
