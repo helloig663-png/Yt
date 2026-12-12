@@ -1,10 +1,12 @@
 // Channel art: put the channel name on the rendered banner and finish the profile picture.
 // usage: node tools/compose_branding.mjs <banner_render.jpg> <avatar_render.jpg> <out_dir> [name=Ren_story] [tagline]
+//        node tools/compose_branding.mjs --avatar <render.jpg> <size> <out.png>   (profile picture only, any square size)
 // Banner 2560x1440 (text stays inside the centre 1546x423 every device shows), avatar 800x800 with a ring for the circle crop.
 import fs from 'node:fs'; import path from 'node:path'; import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const [bannerImg, avatarImg, outDir, name = 'Ren_story', tagline = 'In this world, anything can happen…'] = process.argv.slice(2);
+const avatarOnly = bannerImg === '--avatar';
 const font = fs.readFileSync(path.join(ROOT, 'preview/node_modules/@fontsource/fredoka-one/files/fredoka-one-latin-400-normal.woff2')).toString('base64');
 const b64 = (f) => 'data:image/jpeg;base64,' + fs.readFileSync(f).toString('base64');
 const browser = await chromium.launch();
@@ -31,14 +33,19 @@ const draw = async (img, W, H, fn) => page.evaluate(async ({ img, W, H, fn, name
     outlined(tagline, X0 + w / 2, 858, 54, [[tagline, '#ffffff']], '#1b1f3b', 13, 'center');
   } else {
     // ring in Ren's colours just inside the circle YouTube crops to
-    g.lineWidth = 22; g.strokeStyle = '#ffd43b'; g.beginPath(); g.arc(W / 2, H / 2, W / 2 - 13, 0, 7); g.stroke();
-    g.lineWidth = 8; g.strokeStyle = '#1e64c8'; g.beginPath(); g.arc(W / 2, H / 2, W / 2 - 28, 0, 7); g.stroke();
+    const k = W / 800;   // ring scales with the picture
+    g.lineWidth = 22 * k; g.strokeStyle = '#ffd43b'; g.beginPath(); g.arc(W / 2, H / 2, W / 2 - 13 * k, 0, 7); g.stroke();
+    g.lineWidth = 8 * k; g.strokeStyle = '#1e64c8'; g.beginPath(); g.arc(W / 2, H / 2, W / 2 - 28 * k, 0, 7); g.stroke();
   }
   return c.toDataURL('image/png');
 }, { img, W, H, fn, name, tagline });
-fs.mkdirSync(outDir, { recursive: true });
-const save = (d, f) => fs.writeFileSync(path.join(outDir, f), Buffer.from(d.split(',')[1], 'base64'));
-save(await draw(b64(bannerImg), 2560, 1440, 'banner'), 'banner_2560x1440.png');
-save(await draw(b64(avatarImg), 800, 800, 'avatar'), 'profile_800x800.png');
+const save = (d, f) => { fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, Buffer.from(d.split(',')[1], 'base64')); };
+if (avatarOnly) {
+  const [, img, size, out] = process.argv.slice(2);
+  save(await draw(b64(img), +size, +size, 'avatar'), out);
+} else {
+  save(await draw(b64(bannerImg), 2560, 1440, 'banner'), path.join(outDir, 'banner_2560x1440.png'));
+  save(await draw(b64(avatarImg), 800, 800, 'avatar'), path.join(outDir, 'profile_800x800.png'));
+}
 await browser.close();
-console.log('wrote', outDir);
+console.log('done');

@@ -245,6 +245,8 @@ Rules of thumb:
 - Banner rules: everything important inside the centre **1546x423** (what phones show); check a crop of it.
   Ren with his arm up is ~6.7 studs: at 60 px/stud he fills the strip. Keep the camera clear of lamp posts.
 - Profile: Ren's face against open sky (pool deck), the tiny dragon on his shoulder, a yellow/blue ring for the circle crop. No text.
+- TikTok and Instagram use the same picture at 1080x1080 (`avatar_1080.json`, then
+  `node tools/compose_branding.mjs --avatar <render.jpg> 1080 branding/profile_<platform>_1080x1080.png`). Both crop to a circle.
 
 ## Research tools that work here
 

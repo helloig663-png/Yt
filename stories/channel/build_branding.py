@@ -46,4 +46,7 @@ RA = [214.0, -58.0]
 avatar = scene([800, 800], [{'id': 'avatar', 'fov': [27, 27], 'from': {'pos': [RA[0] + 0.1, 3.6, RA[1] + 8.5], 'look': [RA[0] + 0.25, 5.55, RA[1]]}}],
                ren_acts(RA, 0.8), {'tiny': dict(TINY)})
 json.dump(avatar, open(os.path.join(HERE, 'avatar.json'), 'w'))
-print('wrote banner.json, avatar.json')
+# the same picture at 1080x1080 for TikTok and Instagram (both crop to a circle)
+avatar_hd = copy.deepcopy(avatar); avatar_hd['frame'] = [1080, 1080]
+json.dump(avatar_hd, open(os.path.join(HERE, 'avatar_1080.json'), 'w'))
+print('wrote banner.json, avatar.json, avatar_1080.json')
