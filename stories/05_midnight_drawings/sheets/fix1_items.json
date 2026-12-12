@@ -1,0 +1,9 @@
+[
+ {"label": "PAPER: the giant drawing (matches the 3D giant)", "prop": {"model": "paper_giant", "yaw": 0}, "y": 0.5, "h": 2.6, "dist": 3.2, "views": ["top"]},
+ {"label": "3D GIANT (for comparison)", "prop": {"model": "giant_grin"}, "h": 23, "dist": 40, "views": ["front"]},
+ {"label": "PAPER ripped (it climbed out)", "prop": {"model": "paper_ripped", "yaw": 0}, "y": 0.5, "h": 2.6, "dist": 3.6, "views": ["top"]},
+ {"label": "PAPER BOX: lock at the seam", "prop": {"model": "paper_box"}, "h": 3, "dist": 7, "views": ["front", "3/4"]},
+ {"label": "PAPER BOX open (lock hangs on the staple)", "prop": {"model": "paper_box"}, "h": 3, "dist": 7, "views": ["3/4"], "limbs": {"lid": [105, 0, 0]}},
+ {"label": "STREET LAMP / knocked down", "prop": {"model": "streetlight"}, "h": 13, "dist": 22, "views": ["3/4"]},
+ {"label": "STREET LAMP broken", "prop": {"model": "streetlight_broken"}, "h": 13, "dist": 22, "views": ["3/4"]}
+]

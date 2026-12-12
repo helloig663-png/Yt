@@ -324,9 +324,11 @@ import random as _random
 INK = [24, 22, 28]
 
 
-def outlined(d, size, pos, color, e=0.26, tag=None, pivot=None, mat='SmoothPlastic', strokes=None, seed=1, faces='FBLR'):
+def outlined(d, size, pos, color, e=0.26, tag=None, pivot=None, mat='SmoothPlastic', strokes=None, seed=1, faces='FBLR', name=None):
     """A block with crayon-black bars on all 12 edges (a drawing come alive) and optional crayon strokes on its faces."""
     kw = {'tag': tag, 'pivot': pivot} if tag else {}
+    if name:
+        kw['name'] = name
     sx, sy, sz = size
     x, y, z = pos
     d.append(P('Block', size, pos, color, mat, **kw))
@@ -440,8 +442,10 @@ def giant(face='grin', arm='full', pose='stand'):
                 d.append(P('Block', [0.5, 0.5, 0.5], [5.0 + k * 0.35, sy_ - 2.0 - k * 0.55, (k % 2 - 0.5) * 0.8], [150, 148, 154], 'Slate', transp=0.2 + k * 0.15))
             continue
         ln = 10.5
-        top_col = PU
-        outlined(d, [2.6, ln, 2.6], [s * 5.9, sy_ - ln / 2 + 0.6, 0], top_col, tag=tag, pivot=piv, strokes=DK, seed=20 + s)
+        top = sy_ + 0.6
+        for seg, sl in (('up', 5.0), ('fore', 3.8), ('hand', 1.7)):   # upper arm, forearm, hand (named armR_up ... for erasing)
+            outlined(d, [2.6, sl, 2.6], [s * 5.9, top - sl / 2, 0], PU, tag=tag, pivot=piv, strokes=DK, seed=20 + s + len(seg), name=f'{tag}_{seg}')
+            top -= sl
         hand_y = sy_ - ln + 0.6
         if s == 1 and arm == 'fingers':
             # erased fingers: the hand end goes grey and dusty, the claws are gone
@@ -450,7 +454,7 @@ def giant(face='grin', arm='full', pose='stand'):
                 d.append(P('Block', [0.4, 0.4, 0.4], [s * 5.9 + (k - 2) * 0.5, hand_y - 0.4 - (k % 2) * 0.5, (k % 3 - 1) * 0.5], [185, 185, 185], 'Slate', tag=tag, pivot=piv, transp=0.4))
         else:
             for k in (-1, 0, 1):
-                d.append(P('Wedge', [0.6, 1.3, 0.6], [s * 5.9 + k * 0.85, hand_y - 0.65, -0.4], TOOTH, rot=[180, 0, 0], tag=tag, pivot=piv))
+                d.append(P('Wedge', [0.6, 1.3, 0.6], [s * 5.9 + k * 0.85, hand_y - 0.65, -0.4], TOOTH, rot=[180, 0, 0], tag=tag, pivot=piv, name=f'{tag}_hand_claw'))
     return d
 
 
@@ -543,7 +547,7 @@ def paper(drawing='blank', w=1.7, h=2.3):
             for k in range(5):
                 u = -0.16 + k * 0.08
                 G([0.08, 0.01, 0.035], [u, 0.03, -0.45 - 0.9 * u * u], ink)
-    if drawing in ('giant', 'ripped'):
+    if False:
         PU, DK = [124, 78, 178], [86, 50, 132]
         for half in ((-1, 1) if drawing == 'ripped' else (0,)):
             off = half * 0.22
@@ -558,20 +562,71 @@ def paper(drawing='blank', w=1.7, h=2.3):
                 G([0.2, 0.012, 0.35], [off + s * 0.17, 0, 0.42], PU)
             for k in range(5):
                 d.append(P('Wedge', [0.1, 0.012, 0.14], [off - 0.24 + k * 0.12, 0.05, -0.93], DK, rot=[90, 0, 0], noShadow=True))
-        if drawing == 'giant':
+        if False:
             G([0.34, 0.012, 0.28], [0.66, 0, 0.42], [214, 80, 60])                   # a little house (shorter than the giant)
             for k, w in enumerate((0.46, 0.32, 0.18)):                               # stepped crayon roof
                 G([w, 0.012, 0.07], [0.66, 0, 0.245 - k * 0.07], [120, 70, 50])
             G([0.09, 0.014, 0.13], [0.66, 0.002, 0.5], [120, 80, 40])
+    if drawing in ('giant', 'ripped'):
         d.append(P('Block', [1.3, 0.02, 0.36], [0, 0.04, 0.85], PAPER, text={'text': 'FOR REN', 'color': [214, 40, 40], 'bg': None, 'face': 'Top', 'font': '900 {fs}px "Fredoka One", "Source Sans 3", sans-serif'}))
     for q in d[8:]:   # flip the picture so its top is at +Z (away from someone sitting at the -Z edge)
         q['pos'] = [q['pos'][0], q['pos'][1], -q['pos'][2]]
         if q.get('rot'):
             q['rot'] = [-q['rot'][0], -q['rot'][1], q['rot'][2]]
-    if drawing == 'ripped':     # torn open: two halves pulled apart, glowing gap
-        d = [dict(p, pos=[p['pos'][0] + (0.45 if p['pos'][0] > 0 else -0.45), p['pos'][1], p['pos'][2]]) for p in d]
-        d.append(P('Block', [0.5, 0.02, h], [0, 0.02, 0], [255, 236, 140], 'Neon', transp=0.2))
+    if drawing in ('giant', 'ripped'):
+        GX, FEET = -0.24, -0.55                       # the giant stands left of centre, the house on the right (no overlap)
+        pic = giant_picture(0.064, GX, FEET)
+        if drawing == 'ripped':                      # it climbed out: only a faint grey ghost of it is left on the page
+            pic = [dict(q, color=[214, 214, 214]) for q in pic if q['color'] == INK]
+        d += pic + house_picture(0.62, FEET)
+    if drawing == 'ripped':     # torn open down the middle of where the giant was: two halves pulled apart, glowing gap
+        cut = -0.24
+        out = []
+        for p in d:
+            if p['pos'][0] == 0 and p['size'][0] >= w * 0.9:          # the sheet and its ruled lines: split in two
+                for side in (-1, 1):
+                    lo, hi = (-p['size'][0] / 2, cut) if side < 0 else (cut, p['size'][0] / 2)
+                    out.append(dict(p, size=[hi - lo, p['size'][1], p['size'][2]], pos=[(lo + hi) / 2 + side * 0.45, p['pos'][1], p['pos'][2]]))
+            else:
+                out.append(dict(p, pos=[p['pos'][0] + (0.45 if p['pos'][0] > cut else -0.45), p['pos'][1], p['pos'][2]]))
+        d = out + [P('Block', [0.5, 0.02, h], [cut, 0.02, 0], [255, 236, 140], 'Neon', transp=0.2)]
     return d
+
+
+def giant_picture(s, dx, feet):
+    """the 3D giant flattened into a crayon picture on the page (picture up = +Z, already in final page coordinates)"""
+    parts = [p for p in giant('grin') if p['pos'][2] <= 0.2 or p['shape'] == 'Wedge']   # what you see from the front
+    parts.sort(key=lambda p: -p['pos'][2])                                                # back first, front on top
+    out = []
+    for i, p in enumerate(parts):
+        x, y = p['pos'][0] * s + dx, p['pos'][1] * s + feet
+        lift = 0.042 + i * 0.00012
+        q = {k: v for k, v in p.items() if k not in ('tag', 'pivot', 'rot', 'name')}
+        q['noShadow'] = True
+        if p['shape'] == 'Wedge':                     # each triangle (two mirrored wedges) -> one crayon diamond point
+            if (p.get('rot') or [0, 0, 0])[1] != 90:
+                continue
+            wt, ht = p['size'][2] * 2, p['size'][1]
+            a = max(0.02, min(ht, wt) * s * 0.74)
+            q.update(shape='Block', size=[a, 0.006, a], pos=[x + p['size'][2] / 2 * s, lift, y], rot=[0, 45, 0])
+        elif p['shape'] in ('Ball', 'Cylinder'):
+            q.update(shape='Ball', size=[p['size'][0] * s, 0.006, p['size'][1] * s], pos=[x, lift, y])
+        else:
+            rz = (p.get('rot') or [0, 0, 0])[2]
+            q.update(shape='Block', size=[max(0.008, p['size'][0] * s), 0.006, max(0.008, p['size'][1] * s)], pos=[x, lift, y], rot=[0, -rz, 0])
+        out.append(q)
+    return out
+
+
+def house_picture(cx, feet):
+    """a little crayon house beside the giant (much shorter than it)"""
+    G = lambda size, pos, c: P('Block', [size[0], 0.006, size[1]], [pos[0], 0.044, pos[1]], c, noShadow=True)
+    out = [G([0.28, 0.24], [cx, feet + 0.12], [214, 80, 60])]
+    for k, w_ in enumerate((0.36, 0.26, 0.15)):        # stepped crayon roof
+        out.append(G([w_, 0.065], [cx, feet + 0.27 + k * 0.065], [120, 70, 50]))
+    out.append(G([0.07, 0.12], [cx, feet + 0.06], [120, 80, 40]))
+    out.append(G([0.07, 0.06], [cx + 0.08, feet + 0.16], [250, 230, 120]))
+    return out
 
 
 M['paper_blank'] = paper('blank')
@@ -595,16 +650,34 @@ def paper_box():
     lid = dict(tag='lid', pivot=[0, 1.9, 1.0])
     d.append(P('Block', [3.1, 0.38, 2.1], [0, 2.09, 0], WOOD, 'WoodPlanks', **lid))
     d.append(P('Block', [3.14, 0.1, 2.14], [0, 2.3, 0], DKW, 'Wood', **lid))
-    d.append(P('Block', [0.5, 0.42, 0.1], [0, 2.0, -1.07], BR, 'Metal', **lid))          # hasp
-    d.append(P('Block', [1.9, 0.5, 0.05], [0, 1.45, -1.03], [246, 232, 196], text={'text': 'PAPER BOX', 'color': [170, 30, 30], 'bg': [246, 232, 196]}))
-    d.append(P('Block', [0.5, 0.45, 0.22], [0, 0.82, -1.1], BR, 'Metal'))                 # padlock body
-    d.append(P('Block', [0.08, 0.3, 0.08], [-0.16, 1.15, -1.1], [150, 150, 156], 'Metal'))
-    d.append(P('Block', [0.08, 0.3, 0.08], [0.16, 1.15, -1.1], [150, 150, 156], 'Metal'))
-    d.append(P('Block', [0.4, 0.08, 0.08], [0, 1.3, -1.1], [150, 150, 156], 'Metal'))
+    d.append(P('Block', [0.46, 0.5, 0.06], [0, 1.98, -1.08], BR, 'Metal', **lid))         # hasp plate on the lid, over the staple
+    d.append(P('Block', [0.3, 0.16, 0.12], [0, 1.74, -1.06], [150, 150, 156], 'Metal'))     # staple on the box
+    d.append(P('Block', [1.9, 0.46, 0.05], [0, 0.82, -1.03], [246, 232, 196], text={'text': 'PAPER BOX', 'color': [170, 30, 30], 'bg': [246, 232, 196]}))
+    d.append(P('Block', [0.42, 0.38, 0.16], [0, 1.4, -1.09], BR, 'Metal'))                 # padlock body, flush against the front
+    d.append(P('Block', [0.07, 0.2, 0.07], [-0.12, 1.66, -1.09], [150, 150, 156], 'Metal'))  # shackle through the staple
+    d.append(P('Block', [0.07, 0.2, 0.07], [0.12, 1.66, -1.09], [150, 150, 156], 'Metal'))
+    d.append(P('Block', [0.31, 0.07, 0.07], [0, 1.77, -1.09], [150, 150, 156], 'Metal'))
+    d.append(P('Block', [0.06, 0.12, 0.02], [0, 1.38, -1.18], [60, 50, 30], 'Metal'))      # keyhole
     return d
 
 
 M['paper_box'] = paper_box()
+
+
+def streetlight(broken=False):
+    """the street lamp by Ren's hedge (same as the map's), origin at the foot of the pole; the head points to -Z... arm toward +Z"""
+    d = [P('Cylinder', [12, 0.5, 0.5], [0, 6, 0], [54, 56, 60], 'Metal', rot=[0, 0, 90]),
+         P('Block', [0.4, 0.4, 2.4], [0, 11.8, 1.0], [54, 56, 60], 'Metal')]
+    if broken:
+        d.append(P('Block', [1.3, 0.5, 1.3], [0, 11.5, 2.0], [70, 72, 78], 'Metal', rot=[0, 0, 14]))
+        d.append(P('Block', [0.9, 0.08, 0.9], [0.1, 11.2, 2.0], [140, 160, 180], 'Glass', transp=0.4, rot=[12, 0, 20]))
+    else:
+        d.append(P('Block', [1.3, 0.5, 1.3], [0, 11.5, 2.0], [255, 244, 214], 'Neon'))
+    return d
+
+
+M['streetlight'] = streetlight()
+M['streetlight_broken'] = streetlight(True)
 
 
 def eraser():

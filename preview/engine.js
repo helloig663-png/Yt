@@ -264,10 +264,12 @@ function buildModel(parts, colors = {}) {
     if (p.tag === 'wingL' || p.tag === 'wingR') {
       const piv = new THREE.Group(); piv.position.set(...pv); piv.add(m); group.add(piv); parent = piv;
       wings.push({ piv, side: p.tag === 'wingL' ? -1 : 1, base: 0 });
-    } else if (p.tag && p.pivot && p.tag !== 'light') {   // limbs: armL/armR/legL/legR/head... all parts with one tag share a pivot
-      if (!limbs[p.tag]) { const piv = new THREE.Group(); piv.position.set(...pv); group.add(piv); limbs[p.tag] = piv; }
-      limbs[p.tag].add(m); parent = limbs[p.tag];
+    } else if (p.tag && p.pivot && p.tag !== 'light') {   // limbs: armL/armR/legL/legR/head... parts with one tag and pivot share a group
+      const key = limbs[p.tag] && limbs[p.tag].userData.pv.join() !== pv.join() ? `${p.tag}@${pv.join()}` : p.tag;
+      if (!limbs[key]) { const piv = new THREE.Group(); piv.position.set(...pv); piv.userData = { tag: p.tag, pv }; group.add(piv); limbs[key] = piv; }
+      limbs[key].add(m); parent = limbs[key];
     } else group.add(m);
+    if (p.name) { m.userData.part = p.name; m.userData.baseColor = col(p); }
     if (p.text) { const pl = signPlane({ ...q, color: col(p) }); parent.add(pl); }
     if (p.tag === 'light') lights.push(p.pos);
   }
@@ -517,7 +519,11 @@ Object.assign(ANIMS, {
     return { rSx: lerp(2.9, 0.9, smooth(Math.min(1, Math.max(0, (u - 0.35) / 0.4)))) * (0.6 + 0.4 * Math.min(1, u * 3)), rSz: -0.15, lSx: 0.4, leanX: 0.12 * k, twist: 0.25 * (1 - u) }; },
   sleepdesk: () => ({ leanX: 0.75, neckX: -0.45, rSx: 1.6, rSz: 0.5, lSx: 1.6, lSz: -0.5, rHx: 1.5, lHx: 1.5 }),   // asleep on the desk (sitting)
   draw: (t) => ({ rSx: 1.2, rSz: -0.15 + 0.12 * Math.sin(t * 14), lSx: 0.9, lSz: 0.35, neckX: -0.35, leanX: 0.18, rHx: 1.5, lHx: 1.5 }),   // sitting, drawing
-  wipe: (t) => ({ rSx: 2.3, rSz: 0.75 + 0.12 * Math.sin(t * 10), neckX: -0.15 }),
+  wipe: (t) => { const r = Math.sin(t * 9), k = Math.min(1, t / 0.25);   // both forearms up to the eyes, rubbing in turn, head down, a sniff
+    return { rSx: 2.72 * k, rSz: (-0.74 + 0.1 * r) * k, lSx: 2.72 * k, lSz: (0.74 + 0.1 * r) * k, neckX: -0.2, leanX: 0.06, bob: 0.06 * Math.abs(Math.sin(t * 6)) }; },
+  sob: (t) => { const h = Math.abs(Math.sin(t * 7.5));   // crying: shoulders hunched and jerking with each sob, head dropping
+    return { rSx: 0.25, lSx: 0.25, rSz: -0.18, lSz: 0.18, neckX: -0.28 - 0.1 * h, leanX: 0.1 + 0.05 * h, bob: 0.12 * h }; },
+  sobrun: (t) => ({ neckX: -0.22 - 0.08 * Math.abs(Math.sin(t * 7.5)) }),
   hand_out: () => ({ rSx: 1.45, rSz: 0.12, neckX: -0.3 }),           // holds out his hand, looking at it
   colour_in: (t) => ({ rSx: 1.35, rSz: 0.35 + 0.15 * Math.sin(t * 12), lSx: 1.1, lSz: -0.25, neckX: -0.25 }),
   stomp_run: (t) => ({ leanX: 0.25 }),
@@ -701,11 +707,12 @@ export async function init() {
     rhand: (a) => [a.rS, [0, -1.6, 0]], lhand: (a) => [a.lS, [0, -1.6, 0]], head: (a) => [a.head, [0, 0, 0]], root: (a) => [a.root, [0, 0, 0]] };
   function propState(P, t) {
     const d = P.def;
-    const st = { pos: [...(d.pos || [0, 0, 0])], yaw: d.yaw || 0, scale: d.scale || 1, visible: d.visible !== false, attach: d.attach || null, pitch: 0, roll: 0, model: d.model, limbs: {}, stomp: null, opacity: d.opacity ?? 1 };
+    const st = { pos: [...(d.pos || [0, 0, 0])], yaw: d.yaw || 0, scale: d.scale || 1, visible: d.visible !== false, attach: d.attach || null, pitch: 0, roll: 0, model: d.model, limbs: {}, stomp: null, opacity: d.opacity ?? 1, parts: {} };
     for (const e of P.evs) {
       if (e.t > t) break;
       if (e.a === 'model') { st.model = e.model; continue; }
       if (e.a === 'talk') { if (t < e.t + (e.d || 1)) { const env = story.voiceEnv, i = Math.floor(t * (env?.fps || 30)); const open = env ? (env.v[i] || 0) >= 2 : Math.floor(t * 9) % 2 === 0; if (open) st.talkModel = e.open; } continue; }
+      if (e.a === 'partfade') { const u = clamp01((t - e.t) / (e.d || 0.8)); st.parts[e.part] = u; continue; }
       if (e.a === 'fade') { st.opacity = lerp(st.opacity, e.to, clamp01((t - e.t) / (e.d || 0.5))); continue; }
       if (e.a === 'limb') {   // ease a limb pivot to rot (degrees, XYZ) over d
         const prev = st.limbs[e.limb] || [0, 0, 0], u = (EASE[e.ease] || EASE.inout)(clamp01((t - e.t) / (e.d || 0.4)));
@@ -740,11 +747,22 @@ export async function init() {
       const showM = st.talkModel && P.alts[st.talkModel] ? st.talkModel : st.model;
       for (const [name, alt] of Object.entries(P.alts)) alt.group.visible = name === showM;
       P.m = P.alts[showM] || P.m;
-      for (const [tag, piv] of Object.entries(P.m.limbs)) {
+      for (const [key, piv] of Object.entries(P.m.limbs)) {
+        const tag = piv.userData.tag || key;
         const r = st.limbs[tag] || [0, 0, 0];
         let sx = 0;
         if (st.stomp) { const sn = Math.sin(st.stomp.ph), A = st.stomp.amp * DEG; sx = tag === 'legL' ? A * sn : tag === 'legR' ? -A * sn : tag === 'armL' ? -0.6 * A * sn : tag === 'armR' ? 0.6 * A * sn : 0; }
         piv.rotation.set(r[0] * DEG + sx, r[1] * DEG, r[2] * DEG);
+      }
+      const pkey = JSON.stringify(st.parts);
+      if (P.m.lastParts !== pkey) {   // named parts being erased: grey first (first 45%), then fade out
+        P.m.group.traverse((o) => { const nm = o.userData.part; if (!nm || !o.material) return;
+          let u = 0; for (const [k, v] of Object.entries(st.parts)) if (nm.startsWith(k)) u = Math.max(u, v);
+          if (!o.userData.ownMat) { o.material = o.material.clone(); o.userData.ownMat = true; o.userData.baseOp = o.material.opacity; o.userData.baseTr = o.material.transparent; }
+          const g = clamp01(u / 0.45), f = clamp01((u - 0.45) / 0.55), bc = o.userData.baseColor;
+          o.material.color.setRGB(...bc.map((c) => (c / 255) * (1 - g) + 0.6 * g));
+          o.material.transparent = f > 0 || o.userData.baseTr; o.material.opacity = (1 - f) * o.userData.baseOp; o.material.depthWrite = f < 0.5; o.visible = f < 0.999; });
+        P.m.lastParts = pkey;
       }
       if ((P.m.lastOpacity ?? 1) !== st.opacity) {   // fade a whole prop (e.g. dissolving into dust)
         P.m.group.traverse((o) => { if (o.material) {
@@ -786,6 +804,7 @@ export async function init() {
   }
   const fxHash = (i) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
   function fxOrigin(e) {
+    if (e.kind === 'tears' && e.at.actor) { const a = actors[e.at.actor]; a.head.updateWorldMatrix(true, false); return new THREE.Vector3(0, 0, 0).applyMatrix4(a.head.matrixWorld); }
     if (Array.isArray(e.at)) return new THREE.Vector3(...e.at);
     if (e.at.prop) return propWorld(e.at.prop, e.at.local);
     const st = actorState(tracks[e.at.actor], e.t); return new THREE.Vector3(st.x, 0.2 + st.h + (e.at.y || 3), st.z);
@@ -805,8 +824,8 @@ export async function init() {
         r.visible = true; r.position.set(o.x, o.y + 0.03, o.z); r.scale.set(rad, rad, rad); r.material.opacity = 0.95 * (1 - ra / 1.8);
       }
       for (let i = 0; i < n && k < fxPool.length; i++) {
-        const born = (e.kind === 'fire' || e.kind === 'smoke') ? (i / n) * life : 0, age = lt0 - born;
-        const maxAge = e.kind === 'fire' ? 0.55 : e.kind === 'smoke' ? 1.2 : e.kind === 'shards' ? 0.9 : e.kind === 'splash' ? 1.4 : 1.0;
+        const born = (e.kind === 'fire' || e.kind === 'smoke' || e.kind === 'motes' || e.kind === 'tears') ? (i / n) * life : 0, age = lt0 - born;
+        const maxAge = e.kind === 'fire' ? 0.55 : e.kind === 'smoke' ? 1.2 : e.kind === 'shards' ? 0.9 : e.kind === 'splash' ? 1.4 : e.kind === 'motes' ? 1.6 : e.kind === 'tears' ? 0.75 : 1.0;
         if (age < 0 || age > maxAge) continue;
         const s = fxPool[k++], u = age / maxAge, r1 = fxHash(i + e.t * 13), r2 = fxHash(i * 3.1 + 1), r3 = fxHash(i * 7.7 + 2);
         const spread = new THREE.Vector3(r1 - 0.5, r2 - 0.5, r3 - 0.5);
@@ -834,6 +853,17 @@ export async function init() {
             size = S * (0.5 + 0.6 * r2) * (1 - 0.35 * u); col = new THREE.Color(0.92, 0.97, 1); op = 1 - u * u;
             if (pos.y < o.y - 0.05) op = 0;   // back in the water
           }
+        } else if (e.kind === 'motes') {   // soft glowing light motes spiralling up out of a picture coming alive
+          const a = r1 * Math.PI * 2 + age * (2 + r2 * 2), rr = (e.radius || 0.8) * (0.3 + 0.7 * r3) * (1 + age * 0.6), S = e.size || 1;
+          pos = o.clone().add(new THREE.Vector3(Math.cos(a) * rr, age * (1.2 + r2 * 1.6) * S, Math.sin(a) * rr));
+          size = S * (0.16 + 0.22 * r3) * (u < 0.2 ? u / 0.2 : 1 - (u - 0.2) / 0.8) * (0.8 + 0.4 * Math.sin(t * 20 + i));
+          col = new THREE.Color(...(e.color || [1, 0.92, 0.55])); op = 1;
+        } else if (e.kind === 'tears') {   // drops from both eyes: run down the cheek, then fall
+          const a = actors[e.at.actor], sc = a.scale, side = i % 2 ? 1 : -1;
+          a.head.updateWorldMatrix(true, false);
+          const cheek = new THREE.Vector3(side * 0.32 * (e.spread || 1), 0.12 - Math.min(age, 0.3) * 1.6, -0.62).applyMatrix4(a.head.matrixWorld);
+          pos = cheek; if (age > 0.3) pos.y -= 9 * (age - 0.3) * (age - 0.3) * sc;
+          size = 0.24 * sc * (e.size || 1) * (age < 0.3 ? 0.8 : 1); col = new THREE.Color(0.3, 0.6, 1); op = 1 - u * u * u;
         } else if (e.kind === 'shards') {
           const v = spread.clone().multiplyScalar(7); v.y = 3 + r2 * 5;
           pos = o.clone().addScaledVector(v, age); pos.y -= 9 * age * age; size = 0.22; col = new THREE.Color(...(e.color || [1, 0.96, 0.85])); op = 1 - u * u;
@@ -843,7 +873,7 @@ export async function init() {
         }
         s.visible = true; s.position.copy(pos); s.scale.set(size, size, size);
         s.material.color.copy(col); s.material.opacity = op;
-        s.material.blending = e.kind === 'smoke' || e.kind === 'shards' || e.kind === 'splash' ? THREE.NormalBlending : THREE.AdditiveBlending;
+        s.material.blending = e.kind === 'smoke' || e.kind === 'shards' || e.kind === 'splash' || e.kind === 'tears' ? THREE.NormalBlending : THREE.AdditiveBlending;
       }
     }
   }

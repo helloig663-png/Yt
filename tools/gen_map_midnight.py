@@ -243,7 +243,7 @@ box((0.9, 0.5, 0.9), (LDX - 0.5, H1 + 4.8, LDZ + 2.2), (255, 230, 150), 'Neon', 
 box((1.0, 1.2, 0.8), (LDX - 0.8, H1 + 3.4, LDZ - 2.6), (250, 200, 40), name='CrayonCup')
 CX_ = -11.6
 box((2.2, 0.3, 2.2), (CX_, H1 + 1.65, LDZ), (230, 90, 70), name='LeoChair')
-box((0.3, 2.8, 2.2), (CX_ + 1.0, H1 + 3.0, LDZ), (230, 90, 70), name='LeoChairBack')
+box((0.3, 1.7, 2.2), (CX_ + 1.0, H1 + 2.45, LDZ), (230, 90, 70), name='LeoChairBack')
 for sx in (-1, 1):
     for sz in (-1, 1):
         box((0.25, 1.6, 0.25), (CX_ + sx * 0.9, H1 + 0.8, LDZ + sz * 0.9), (60, 60, 66), 'Metal', name='ChairLeg2')
@@ -283,5 +283,7 @@ box((1.8, 0.5, 1.8), (-4, H1 + 12.9, 0), (255, 236, 190), 'Neon', name='CeilingL
 box((1.2, 0.4, 1.2), (12.8, H1 + 12.9, 6), (255, 236, 190), 'Neon', name='HallLamp', light={'color': [255, 214, 160], 'i': 30, 'r': 20})
 
 out = os.path.join(here, '..', 'shared', 'maps', 'midnight_town.json')
+# the street lamp by Ren's hedge is a story prop ('streetlight'): the giant knocks it down
+parts = [q for q in parts if not (q.get('name', '').startswith('Lamp') and q['pos'][0] == -5 and q['pos'][2] < -10)]
 json.dump({'name': 'midnight_town', 'parts': parts}, open(out, 'w'), separators=(',', ':'))
 print(f'wrote {len(parts)} parts -> {os.path.normpath(out)}')
