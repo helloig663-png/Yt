@@ -1,0 +1,87 @@
+[
+ {
+  "label": "PIGGY BANK",
+  "prop": {
+   "model": "piggy_bank"
+  },
+  "h": 1.8,
+  "dist": 4,
+  "views": [
+   "front",
+   "3/4",
+   "side",
+   "back"
+  ]
+ },
+ {
+  "label": "PIGGY BANK (smashed)",
+  "prop": {
+   "model": "piggy_broken"
+  },
+  "h": 2,
+  "dist": 4.5,
+  "views": [
+   "high",
+   "3/4"
+  ]
+ },
+ {
+  "label": "LEMONADE STAND",
+  "prop": {
+   "model": "lemonade_stand"
+  },
+  "h": 5.5,
+  "dist": 12,
+  "views": [
+   "front",
+   "3/4",
+   "side"
+  ]
+ },
+ {
+  "label": "FLASHBACK: HOSPITAL BED",
+  "prop": {
+   "model": "hospital_bed"
+  },
+  "h": 6,
+  "dist": 16,
+  "views": [
+   "3/4",
+   "high"
+  ]
+ },
+ {
+  "label": "FLASHBACK: LUNCHBOXES",
+  "prop": {
+   "model": "lunchbox_red"
+  },
+  "props_extra": [
+   {
+    "model": "lunchbox_blue",
+    "dpos": [
+     -2.2,
+     0,
+     0
+    ]
+   }
+  ],
+  "h": 1.6,
+  "dist": 5,
+  "views": [
+   "3/4"
+  ]
+ },
+ {
+  "label": "BAKER'S FIXED TRUCK",
+  "prop": {
+   "model": "truck"
+  },
+  "h": 6,
+  "dist": 22,
+  "views": [
+   "front",
+   "3/4",
+   "side"
+  ]
+ }
+]

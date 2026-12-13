@@ -906,6 +906,260 @@ def hedge(broken=False):
 M['hedge'] = hedge()
 M['hedge_broken'] = hedge(True)
 
+
+# ================================================================ story 06: the memory pawn shop
+GLASS = [214, 232, 244]
+CORK = [176, 130, 84]
+MEM = {'gold': [255, 168, 0], 'blue': [20, 110, 255], 'red': [235, 20, 30], 'white': [255, 226, 130]}
+
+
+def jar(kind='gold', H=0.85, tag=None, tag_size=(0.42, 0.28), fill=1.0, seed=3, bright=1.0):
+    """A memory jar: a glass jar full of glowing light (a Neon light volume that fills from the bottom: fill 0..1),
+    a hot core, a swirl of sparkles, cork lid, twine and an optional paper tag hanging from the neck on a string.
+    Origin = the bottom centre."""
+    col = MEM.get(kind, kind)
+    hot = [min(255, int(c + (255 - c) * min(1.0, 0.55 * bright))) for c in col]
+    d = []
+    if fill > 0:
+        lv = H * 0.74 * fill
+        d.append(P('Cylinder', [lv, 0.6, 0.6], [0, 0.04 + lv / 2, 0], col, 'Neon', rot=[0, 0, 90], transp=0.3, noShadow=True))
+        if fill > 0.5:
+            d.append(P('Ball', [0.6, 0.26, 0.6], [0, 0.04 + lv, 0], col, 'Neon', transp=0.3, noShadow=True))   # rounded top of the light
+        k = min(1.0, fill * 1.3)
+        d.append(P('Ball', [0.36 * k, 0.42 * k, 0.36 * k], [0, 0.04 + lv * 0.55, 0], [255, 250, 230], 'Neon', noShadow=True))
+        d.append(P('Ball', [0.5 * k, 0.56 * k, 0.5 * k], [0, 0.04 + lv * 0.55, 0], hot, 'Neon', transp=0.35, noShadow=True))
+        n = int(12 * fill)
+        for i in range(n):   # swirl of sparkles spiralling up inside
+            a = i * 1.05 + seed
+            y = 0.1 + (lv - 0.05) * i / max(1, n - 1)
+            r = 0.2 + 0.05 * math.sin(i * 1.7)
+            d.append(P('Ball', [0.08, 0.08, 0.08], [math.cos(a) * (r + 0.1), y, math.sin(a) * (r + 0.1)], [255, 255, 255], 'Neon', noShadow=True))
+    d += [P('Cylinder', [H * 0.8, 0.72, 0.72], [0, H * 0.4, 0], GLASS, 'Glass', rot=[0, 0, 90], transp=0.86),
+          P('Ball', [0.72, 0.3, 0.72], [0, H * 0.8, 0], GLASS, 'Glass', transp=0.86),
+          P('Cylinder', [0.12, 0.44, 0.44], [0, H * 0.93, 0], GLASS, 'Glass', rot=[0, 0, 90], transp=0.55),
+          P('Cylinder', [0.05, 0.47, 0.47], [0, H * 0.91, 0], [206, 176, 120], 'Fabric', rot=[0, 0, 90]),       # twine
+          P('Cylinder', [0.2, 0.4, 0.4], [0, H + 0.06, 0], CORK, 'Wood', rot=[0, 0, 90]),                      # cork
+          P('Block', [0.05, H * 0.5, 0.02], [-0.2, H * 0.42, -0.36], [255, 255, 255], transp=0.4, noShadow=True)]  # glass glint
+    if tag:
+        w, h = tag_size
+        ty = H * 0.62                                   # tag top, hanging in front of the jar from the twine
+        d.append(P('Block', [0.02, H * 0.91 - ty + 0.02, 0.02], [0.1, (H * 0.91 + ty) / 2, -0.25], [206, 176, 120]))   # string
+        d.append(P('Block', [w, h, 0.02], [0.1, ty - h / 2, -0.4], [246, 236, 206], rot=[0, 0, 4],
+                   text={'text': tag, 'color': [60, 30, 20], 'bg': [246, 236, 206], 'size': 60}))
+        d.append(P('Ball', [0.05, 0.05, 0.03], [0.1, ty - 0.04, -0.42], [120, 90, 60]))                 # punched hole
+    return d
+
+
+for k in ('gold', 'blue', 'red'):
+    M[f'jar_{k}'] = jar(k, seed={'gold': 3, 'blue': 4, 'red': 5}[k])
+    M[f'jar_{k}_5'] = jar(k, tag='$5', seed={'gold': 6, 'blue': 7, 'red': 8}[k])
+M['jar_ren'] = jar('gold', H=1.05, tag='REN\nBEST MEMORY\n$500', tag_size=(0.78, 0.56), seed=11, bright=1.4)
+M['jar_mia'] = jar('white', H=1.05, seed=12, bright=2.0)
+M['jar_empty'] = jar('gold', H=1.05, fill=0)
+M['jar_fill1'] = jar('white', H=1.05, fill=0.35, seed=12)
+M['jar_fill2'] = jar('white', H=1.05, fill=0.7, seed=12)
+
+
+def jar_shards():
+    """a memory jar that broke the rule: glass shards, the cork, a last wisp of light"""
+    import random
+    R = random.Random(21)
+    d = [P('Cylinder', [0.2, 0.4, 0.4], [0.5, 0.2, 0.3], CORK, 'Wood', rot=[70, 0, 20])]
+    for i in range(12):
+        sz = R.uniform(0.12, 0.3)
+        d.append(P('Wedge', [sz, R.uniform(0.03, 0.06), sz * 1.4], [R.uniform(-0.8, 0.8), 0.03, R.uniform(-0.7, 0.7)], GLASS, 'Glass',
+                   rot=[R.uniform(-15, 15), R.uniform(0, 360), R.uniform(-15, 15)], transp=0.45))
+    d.append(P('Ball', [0.3, 0.12, 0.3], [0, 0.06, 0], [255, 220, 120], 'Neon', transp=0.5))
+    return d
+
+
+M['jar_shards'] = jar_shards()
+
+
+def plank_sign(text, w, h, bg, fg, frame=None, size=90):
+    d = [P('Block', [w, h, 0.18], [0, 0, 0], bg, 'Wood', text={'text': text, 'color': fg, 'bg': bg, 'size': size})]
+    if frame:
+        for sx, sy, px, py in ((w + 0.16, 0.14, 0, h / 2), (w + 0.16, 0.14, 0, -h / 2), (0.14, h, w / 2, 0), (0.14, h, -w / 2, 0)):
+            d.append(P('Block', [sx, sy, 0.24], [px, py, 0], frame, 'Metal'))
+    return d
+
+
+# the only rule, painted on a board above Gus's counter (centre origin, faces -Z)
+M['rule_sign'] = plank_sign('THE ONLY RULE\nNEVER TELL ANYONE ABOUT\nA MEMORY THEY SOLD', 7.0, 2.0, [64, 38, 26], [250, 226, 168], frame=[200, 160, 70], size=70)
+
+
+def shop_sign():
+    """Old Gus's sign over the shop door + the pawnbroker's three gold balls on a bracket (centre origin, faces -Z)"""
+    d = plank_sign("OLD GUS'S PAWN\nMEMORIES BOUGHT & SOLD", 9.0, 2.2, [30, 70, 52], [250, 214, 110], frame=[200, 160, 70], size=80)
+    d += [P('Block', [0.16, 0.16, 2.4], [5.6, 0.6, -1.1], [60, 50, 40], 'Metal'),
+          P('Block', [0.08, 0.9, 0.08], [5.6, 0.1, -2.2], [60, 50, 40], 'Metal'),
+          P('Block', [1.3, 0.08, 0.08], [5.6, -0.35, -2.2], [60, 50, 40], 'Metal')]
+    for dx, dy in ((-0.55, -0.85), (0.55, -0.85), (0, -1.45)):
+        d.append(P('Ball', [0.6, 0.6, 0.6], [5.6 + dx, dy, -2.2], [230, 186, 60], 'Metal'))
+    return d
+
+
+M['shop_sign'] = shop_sign()
+
+
+def door_bell():
+    """brass shop bell hanging from a curled wall bracket (origin at the wall mount, faces -Z).
+    Swing it with limb 'bell' (pivot where it hangs)."""
+    BR, DK = [214, 176, 70], [60, 50, 40]
+    sw = dict(tag='bell', pivot=[0, -0.1, -0.62])
+    d = [P('Block', [0.3, 0.3, 0.06], [0, 0, 0], DK, 'Metal'), P('Block', [0.08, 0.08, 0.66], [0, 0, -0.33], DK, 'Metal'),
+         P('Ball', [0.16, 0.16, 0.16], [0, -0.02, -0.66], DK, 'Metal'),
+         P('Block', [0.03, 0.16, 0.03], [0, -0.16, -0.62], DK, 'Metal', **sw),
+         P('Ball', [0.3, 0.24, 0.3], [0, -0.28, -0.62], BR, 'Metal', **sw)]                 # crown
+    for k, (h, w) in enumerate(((0.12, 0.32), (0.12, 0.38), (0.1, 0.44), (0.08, 0.52))):   # flaring body
+        d.append(P('Cylinder', [h, w, w], [0, -0.38 - k * 0.1, -0.62], BR, 'Metal', rot=[0, 0, 90], **sw))
+    d.append(P('Cylinder', [0.05, 0.58, 0.58], [0, -0.7, -0.62], [236, 200, 96], 'Metal', rot=[0, 0, 90], **sw))   # lip
+    d.append(P('Ball', [0.12, 0.12, 0.12], [0, -0.76, -0.62], [120, 96, 40], 'Metal', **sw))                       # clapper
+    return d
+
+
+M['door_bell'] = door_bell()
+
+
+def piggy_bank(broken=False):
+    """pink piggy bank (origin on the ground, snout to -Z). broken = smashed: pink shards, coins and a few bills."""
+    PK, DK = [246, 150, 176], [220, 110, 140]
+    import random
+    R = random.Random(31)
+    coins = [P('Cylinder', [0.05, 0.26, 0.26], [R.uniform(-1.1, 1.1), 0.03, R.uniform(-0.9, 0.9)], [232, 190, 70], 'Metal', rot=[0, 0, 90]) for _ in range(14)]
+    if broken:
+        d = []
+        for i in range(10):
+            sz = R.uniform(0.25, 0.55)
+            d.append(P('Wedge', [sz, R.uniform(0.08, 0.16), sz], [R.uniform(-1.2, 1.2), 0.06, R.uniform(-1.0, 1.0)], PK,
+                       rot=[R.uniform(-20, 20), R.uniform(0, 360), R.uniform(-20, 20)]))
+        d.append(P('Cylinder', [0.18, 0.4, 0.4], [0.3, 0.2, -0.6], DK, rot=[0, 60, 90]))      # snout piece
+        d.append(P('Ball', [0.16, 0.16, 0.08], [0.25, 0.32, -0.75], [20, 20, 24]))
+        for i in range(3):
+            d.append(P('Block', [0.62, 0.02, 0.3], [R.uniform(-0.8, 0.8), 0.04, R.uniform(-0.6, 0.6)], [120, 170, 100], rot=[0, R.uniform(0, 180), 0]))
+        return d + coins
+    d = [P('Ball', [1.05, 0.9, 1.35], [0, 0.62, 0], PK),
+         P('Cylinder', [0.24, 0.46, 0.46], [0, 0.62, -0.7], DK, rot=[0, 90, 0]),
+         P('Block', [0.36, 0.05, 0.06], [0, 1.07, 0.05], [40, 20, 28])]                   # coin slot
+    for s in (-1, 1):
+        d += [P('Ball', [0.08, 0.12, 0.05], [s * 0.09, 0.62, -0.83], [120, 50, 70]),     # nostrils
+              P('Ball', [0.12, 0.14, 0.06], [s * 0.26, 0.86, -0.56], [20, 20, 24]),      # eyes
+              P('Wedge', [0.24, 0.26, 0.14], [s * 0.3, 1.1, -0.3], PK, rot=[-20, 0, s * 20]),  # ears
+              P('Cylinder', [0.3, 0.22, 0.22], [s * 0.3, 0.15, -0.35], PK, rot=[0, 0, 90]),
+              P('Cylinder', [0.3, 0.22, 0.22], [s * 0.3, 0.15, 0.35], PK, rot=[0, 0, 90])]
+    d.append(P('Ball', [0.14, 0.14, 0.14], [0, 0.75, 0.7], DK))                             # curly tail
+    return d
+
+
+M['piggy_bank'] = piggy_bank()
+M['piggy_broken'] = piggy_bank(True)
+
+
+def cash_stack():
+    """Mr. Vale's fat stack of cash (origin bottom centre): banded green bills"""
+    G = [118, 170, 100]
+    d = [P('Block', [1.1, 0.5, 0.55], [0, 0.25, 0], G)]
+    for k in range(5):
+        d.append(P('Block', [1.12, 0.012, 0.57], [0, 0.06 + k * 0.09, 0], [90, 140, 80]))
+    d.append(P('Block', [0.3, 0.52, 0.58], [0, 0.25, 0], [250, 246, 230], text={'text': '$', 'color': [40, 100, 50], 'bg': [250, 246, 230], 'size': 90}))
+    return d
+
+
+M['cash_stack'] = cash_stack()
+M['bills_37'] = [P('Block', [0.62, 0.02, 0.3], [-0.3, 0.01, 0], [118, 170, 100], text={'text': '$20', 'color': [40, 90, 40], 'bg': [118, 170, 100], 'face': 'Top', 'size': 60}),
+                 P('Block', [0.62, 0.02, 0.3], [0.25, 0.03, 0.15], [118, 170, 100], rot=[0, 25, 0], text={'text': '$10', 'color': [40, 90, 40], 'bg': [118, 170, 100], 'face': 'Top', 'size': 60}),
+                 P('Block', [0.62, 0.02, 0.3], [0.1, 0.05, -0.2], [118, 170, 100], rot=[0, -15, 0], text={'text': '$5', 'color': [40, 90, 40], 'bg': [118, 170, 100], 'face': 'Top', 'size': 60})] + \
+                [P('Cylinder', [0.05, 0.24, 0.24], [x, 0.03, z], [232, 190, 70], 'Metal', rot=[0, 0, 90]) for x, z in ((0.6, -0.1), (0.75, 0.2), (-0.7, 0.25))]
+
+
+def cane():
+    """Mr. Vale's cane: glossy black shaft, gold knob and tip. Origin = the grip (attach to rhand); the shaft hangs down."""
+    return [P('Ball', [0.3, 0.3, 0.3], [0, 0.12, 0], [226, 186, 70], 'Metal'),
+            P('Cylinder', [0.12, 0.2, 0.2], [0, -0.06, 0], [226, 186, 70], 'Metal', rot=[0, 0, 90]),
+            P('Cylinder', [1.9, 0.13, 0.13], [0, -1.05, 0], [20, 20, 24], rot=[0, 0, 90]),
+            P('Cylinder', [0.12, 0.15, 0.15], [0, -2.0, 0], [226, 186, 70], 'Metal', rot=[0, 0, 90])]
+
+
+M['cane'] = cane()
+
+
+def lemonade_stand():
+    """Ren's lemonade stand on the corner (origin ground centre, faces -Z): table, painted front, striped canopy,
+    pitcher, cups and a money jar."""
+    W, Y, WH = [196, 150, 100], [250, 214, 70], [252, 250, 240]
+    d = [P('Block', [4.2, 0.2, 1.8], [0, 2.4, 0], W, 'WoodPlanks'),
+         P('Block', [4.2, 1.9, 0.14], [0, 1.4, -0.86], Y, 'WoodPlanks', text={'text': 'LEMONADE\n25¢', 'color': [220, 60, 50], 'bg': Y, 'size': 90})]
+    for x in (-1.95, 1.95):
+        d += [P('Block', [0.2, 2.4, 0.2], [x, 1.2, 0.8], W, 'Wood'), P('Block', [0.2, 4.6, 0.2], [x, 2.3, -0.8], W, 'Wood'),
+              P('Block', [0.14, 1.9, 1.6], [x + (0.07 if x > 0 else -0.07), 1.4, 0], Y, 'WoodPlanks')]
+    for k in range(7):
+        d.append(P('Block', [0.62, 0.12, 2.0], [-1.86 + k * 0.62, 4.7, -0.3], [230, 60, 60] if k % 2 else WH, 'Fabric', rot=[14, 0, 0]))
+    d += [P('Cylinder', [0.8, 0.55, 0.55], [-0.8, 2.9, 0.1], GLASS, 'Glass', rot=[0, 0, 90], transp=0.5),
+          P('Cylinder', [0.6, 0.5, 0.5], [-0.8, 2.82, 0.1], [250, 226, 90], rot=[0, 0, 90]),
+          P('Block', [0.08, 0.4, 0.22], [-0.48, 2.95, 0.1], GLASS, 'Glass', transp=0.4)]
+    for k, x in enumerate((0.0, 0.45, 0.9)):
+        d.append(P('Cylinder', [0.34, 0.26, 0.26], [x, 2.67, -0.2], [230, 60, 60] if k % 2 else WH, rot=[0, 0, 90]))
+    d += [P('Cylinder', [0.5, 0.42, 0.42], [1.5, 2.75, 0.2], GLASS, 'Glass', rot=[0, 0, 90], transp=0.55)] + \
+         [P('Cylinder', [0.04, 0.2, 0.2], [1.5 + dx, 2.55 + k * 0.05, 0.2], [232, 190, 70], 'Metal', rot=[0, 0, 90]) for k, dx in enumerate((-0.05, 0.05, 0.0))]
+    return d
+
+
+M['lemonade_stand'] = lemonade_stand()
+
+
+def hospital_bed():
+    """flashback: Mia's hospital bed (origin ground centre, head end at +Z), IV stand and a heart monitor"""
+    MT, BL = [200, 204, 212], [150, 196, 230]
+    d = [P('Block', [3.4, 0.4, 7.0], [0, 1.6, 0], MT, 'Metal'), P('Block', [3.2, 0.5, 6.8], [0, 2.05, 0], [246, 246, 250], 'Fabric'),
+         P('Block', [3.3, 0.18, 4.6], [0, 2.38, -1.1], BL, 'Fabric'), P('Block', [2.4, 0.5, 1.2], [0, 2.5, 2.7], [252, 252, 255], 'Fabric'),
+         P('Block', [3.4, 2.4, 0.2], [0, 2.2, 3.5], MT, 'Metal'), P('Block', [3.4, 1.4, 0.2], [0, 1.7, -3.5], MT, 'Metal')]
+    for x in (-1.6, 1.6):
+        for z in (-3.2, 3.2):
+            d += [P('Block', [0.2, 1.4, 0.2], [x, 0.7, z], MT, 'Metal'), P('Ball', [0.3, 0.3, 0.3], [x, 0.15, z], [40, 40, 44])]
+        d.append(P('Block', [0.1, 0.5, 3.0], [x * 1.04, 2.6, 1.2], MT, 'Metal'))
+    d += [P('Cylinder', [5.6, 0.12, 0.12], [-2.6, 2.8, 2.6], MT, 'Metal', rot=[0, 0, 90]), P('Block', [1.2, 0.08, 0.08], [-2.6, 5.6, 2.6], MT, 'Metal'),
+          P('Block', [0.5, 0.8, 0.2], [-2.3, 5.1, 2.6], [220, 240, 255], 'Glass', transp=0.35),
+          P('Block', [1.6, 1.2, 0.9], [2.7, 4.2, 3.0], [70, 74, 82], 'Metal'), P('Block', [1.6, 3.2, 0.2], [2.7, 1.6, 3.2], MT, 'Metal'),
+          P('Block', [1.4, 1.0, 0.05], [2.7, 4.2, 2.53], [20, 30, 28], 'Neon', text={'text': '♥ 72', 'color': [80, 255, 120], 'bg': [16, 30, 22], 'size': 80})]
+    return d
+
+
+M['hospital_bed'] = hospital_bed()
+
+
+def lunchbox(color, sandwich=True):
+    d = [P('Block', [1.0, 0.7, 0.45], [0, 0.35, 0], color, text={'text': '★', 'color': [255, 255, 255], 'bg': color, 'size': 70}),
+         P('Block', [0.5, 0.08, 0.08], [0, 0.88, 0], [60, 60, 66]), P('Block', [0.08, 0.2, 0.08], [-0.24, 0.78, 0], [60, 60, 66]),
+         P('Block', [0.08, 0.2, 0.08], [0.24, 0.78, 0], [60, 60, 66])]
+    if sandwich:
+        d += [P('Block', [0.6, 0.08, 0.6], [1.0, 0.04, 0], [236, 200, 140]), P('Block', [0.64, 0.05, 0.62], [1.0, 0.1, 0], [110, 190, 80]),
+              P('Block', [0.6, 0.06, 0.58], [1.0, 0.15, 0], [250, 210, 80]), P('Block', [0.6, 0.08, 0.6], [1.0, 0.22, 0], [236, 200, 140])]
+    return d
+
+
+M['lunchbox_red'] = lunchbox([220, 60, 60])
+M['lunchbox_blue'] = lunchbox([60, 120, 220])
+
+
+def truck(color=(210, 50, 50)):
+    """the baker's pickup truck (origin ground centre, front to -Z), freshly fixed and shiny"""
+    C = list(color)
+    d = [P('Block', [5.2, 1.6, 11.0], [0, 1.9, 0], C), P('Block', [5.0, 2.2, 4.0], [0, 3.8, -1.2], C),
+         P('Block', [4.6, 1.4, 0.1], [0, 4.0, -3.22], [150, 190, 220], 'Glass', transp=0.3),
+         P('Block', [5.24, 0.9, 5.4], [0, 2.9, 2.8], C), P('Block', [4.6, 0.1, 5.2], [0, 2.5, 2.8], [60, 60, 64], 'Metal'),
+         P('Block', [5.3, 0.5, 0.4], [0, 1.2, -5.6], [190, 190, 196], 'Metal'), P('Block', [5.3, 0.5, 0.4], [0, 1.2, 5.6], [190, 190, 196], 'Metal'),
+         P('Block', [3.4, 0.8, 0.1], [0, 2.1, -5.52], [40, 40, 44], 'Metal')]
+    for s in (-1, 1):
+        d += [P('Block', [0.1, 1.2, 1.8], [s * 2.52, 4.0, -1.3], [150, 190, 220], 'Glass', transp=0.3),
+              P('Block', [0.9, 0.5, 0.1], [s * 1.9, 2.3, -5.52], [255, 250, 220], 'Neon')]
+        for z in (-3.4, 3.4):
+            d += [P('Cylinder', [0.9, 2.2, 2.2], [s * 2.3, 1.1, z], [28, 28, 30], rot=[0, 0, 0]),
+                  P('Cylinder', [0.94, 1.1, 1.1], [s * 2.32, 1.1, z], [190, 190, 196], 'Metal')]
+    return d
+
+
+M['truck'] = truck()
+
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
 json.dump(M, open(out, 'w'), indent=0)
 print('models:', ', '.join(f'{k}({len(v)})' for k, v in M.items()))

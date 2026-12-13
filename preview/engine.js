@@ -128,7 +128,7 @@ function makeMaterial(color, mat, transp) {
   const m = new THREE.MeshStandardMaterial({ color: map ? 0xffffff : rgb(color), roughness: p.roughness, metalness: p.metalness || 0, map });
   if (mat === 'Neon') { m.emissive = rgb(color); m.emissiveIntensity = 0.5; }
   if (mat === 'Glass') { m.envMapIntensity = 1.0; }
-  if (transp) { m.transparent = true; m.opacity = 1 - transp; }
+  if (transp) { m.transparent = true; m.opacity = 1 - transp; if (mat === 'Glass' || transp > 0.5) m.depthWrite = false; } // see-through glass must not hide what's inside it
   return m;
 }
 
@@ -736,6 +736,17 @@ export async function init() {
       cone.rotation.x = Math.PI / 2; cone.position.set(lp[0], lp[1], lp[2] - 7); m.group.add(cone);
       m.cone = cone; m.spot = spot;
     }
+    // glowing props (memory jars): story prop {glow: {color, i, r, y}} = a point light inside that moves with the prop
+    if (pd.glow && pd.glow.halo !== 0) {   // soft additive halo sprite = the glow you'd get from bloom
+      const hc = document.createElement('canvas'); hc.width = hc.height = 128; const hg = hc.getContext('2d');
+      const col = pd.glow.color || [255, 200, 90], gr = hg.createRadialGradient(64, 64, 0, 64, 64, 64);
+      gr.addColorStop(0, `rgba(${col},0.9)`); gr.addColorStop(0.35, `rgba(${col},0.35)`); gr.addColorStop(1, `rgba(${col},0)`);
+      hg.fillStyle = gr; hg.fillRect(0, 0, 128, 128);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(hc), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: pd.glow.haloOpacity ?? 0.8 }));
+      const hs = pd.glow.halo ?? 1.8; sp.scale.set(hs, hs * 1.15, 1); sp.position.set(0, pd.glow.y ?? 0.45, 0); m.group.add(sp);
+      for (const k in alts) if (alts[k] !== m) alts[k].group.add(sp.clone());
+    }
+    if (pd.glow) { const g = pd.glow, L = new THREE.PointLight(new THREE.Color(...(g.color || [255, 200, 90]).map((v) => v / 255)), g.i ?? 6, g.r ?? 8, 1.4); L.position.set(0, g.y ?? 0.45, 0); m.group.add(L); for (const k in alts) if (alts[k] !== m) { const L2 = L.clone(); alts[k].group.add(L2); } }
     const evs = story.actions.filter((a) => a.prop === id).sort((a, b) => a.t - b.t);
     props[id] = { def: pd, m, holder, evs, alts };
   }
