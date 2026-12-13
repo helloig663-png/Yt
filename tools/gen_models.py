@@ -1020,13 +1020,7 @@ M['rule_sign'] = plank_sign('THE ONLY RULE\nNEVER TELL ANYONE ABOUT\nA MEMORY TH
 
 def shop_sign():
     """Old Gus's sign over the shop door + the pawnbroker's three gold balls on a bracket (centre origin, faces -Z)"""
-    d = plank_sign("OLD GUS'S PAWN\nMEMORIES BOUGHT & SOLD", 9.0, 2.2, [30, 70, 52], [250, 214, 110], frame=[200, 160, 70], size=80)
-    d += [P('Block', [0.16, 0.16, 2.4], [5.6, 0.6, -1.1], [60, 50, 40], 'Metal'),
-          P('Block', [0.08, 0.9, 0.08], [5.6, 0.1, -2.2], [60, 50, 40], 'Metal'),
-          P('Block', [1.3, 0.08, 0.08], [5.6, -0.35, -2.2], [60, 50, 40], 'Metal')]
-    for dx, dy in ((-0.55, -0.85), (0.55, -0.85), (0, -1.45)):
-        d.append(P('Ball', [0.6, 0.6, 0.6], [5.6 + dx, dy, -2.2], [230, 186, 60], 'Metal'))
-    return d
+    return plank_sign("OLD GUS'S PAWN\nMEMORIES BOUGHT & SOLD", 9.0, 2.2, [30, 70, 52], [250, 214, 110], frame=[200, 160, 70], size=80)
 
 
 M['shop_sign'] = shop_sign()
@@ -1066,8 +1060,8 @@ def piggy_bank(broken=False):
         d.append(P('Cylinder', [0.18, 0.4, 0.4], [0.3, 0.2, -0.6], DK, rot=[0, 60, 90]))      # snout piece
         d.append(P('Ball', [0.16, 0.16, 0.08], [0.25, 0.32, -0.75], [20, 20, 24]))
         for i in range(3):
-            d.append(P('Block', [0.62, 0.02, 0.3], [R.uniform(-0.8, 0.8), 0.04, R.uniform(-0.6, 0.6)], [120, 170, 100], rot=[0, R.uniform(0, 180), 0]))
-        return d + coins
+            pass
+        return d
     d = [P('Ball', [1.05, 0.9, 1.35], [0, 0.62, 0], PK),
          P('Cylinder', [0.24, 0.46, 0.46], [0, 0.62, -0.7], DK, rot=[0, 90, 0]),
          P('Block', [0.36, 0.05, 0.06], [0, 1.07, 0.05], [40, 20, 28])]                   # coin slot
@@ -1096,10 +1090,16 @@ def cash_stack():
 
 
 M['cash_stack'] = cash_stack()
-M['bills_37'] = [P('Block', [0.62, 0.02, 0.3], [-0.3, 0.01, 0], [118, 170, 100], text={'text': '$20', 'color': [40, 90, 40], 'bg': [118, 170, 100], 'face': 'Top', 'size': 60}),
-                 P('Block', [0.62, 0.02, 0.3], [0.25, 0.03, 0.15], [118, 170, 100], rot=[0, 25, 0], text={'text': '$10', 'color': [40, 90, 40], 'bg': [118, 170, 100], 'face': 'Top', 'size': 60}),
-                 P('Block', [0.62, 0.02, 0.3], [0.1, 0.05, -0.2], [118, 170, 100], rot=[0, -15, 0], text={'text': '$5', 'color': [40, 90, 40], 'bg': [118, 170, 100], 'face': 'Top', 'size': 60})] + \
-                [P('Cylinder', [0.05, 0.24, 0.24], [x, 0.03, z], [232, 190, 70], 'Metal', rot=[0, 0, 90]) for x, z in ((0.6, -0.1), (0.75, 0.2), (-0.7, 0.25))]
+def bills_37():
+    """exactly $37, laid out flat and apart: $20 + $10 + $5 + $1 + $1 (origin = the middle of the spread)"""
+    G, INK = [118, 170, 100], [40, 90, 40]
+    d = []
+    for k, (v, x, z, yaw) in enumerate((('$20', -0.9, 0.0, -8), ('$10', 0.0, 0.05, 6), ('$5', 0.9, -0.02, -4), ('$1', -0.45, 0.62, 12), ('$1', 0.5, 0.64, -10))):
+        d.append(P('Block', [0.78, 0.02, 0.4], [x, 0.01 + k * 0.004, z], G, rot=[0, yaw, 0], text={'text': v, 'color': INK, 'bg': G, 'face': 'Top', 'size': 70}))
+    return d
+
+
+M['bills_37'] = bills_37()
 
 
 def cane():
@@ -1178,10 +1178,10 @@ def truck(color=(210, 50, 50)):
          P('Block', [4.6, 1.4, 0.1], [0, 4.0, -3.22], [150, 190, 220], 'Glass', transp=0.3),
          P('Block', [5.24, 0.9, 5.4], [0, 2.9, 2.8], C), P('Block', [4.6, 0.1, 5.2], [0, 2.5, 2.8], [60, 60, 64], 'Metal'),
          P('Block', [5.3, 0.5, 0.4], [0, 1.2, -5.6], [190, 190, 196], 'Metal'), P('Block', [5.3, 0.5, 0.4], [0, 1.2, 5.6], [190, 190, 196], 'Metal'),
-         P('Block', [3.4, 0.8, 0.1], [0, 2.1, -5.52], [40, 40, 44], 'Metal')]
+         P('Block', [2.4, 0.8, 0.1], [0, 2.1, -5.52], [40, 40, 44], 'Metal')]
     for s in (-1, 1):
         d += [P('Block', [0.1, 1.2, 1.8], [s * 2.52, 4.0, -1.3], [150, 190, 220], 'Glass', transp=0.3),
-              P('Block', [0.9, 0.5, 0.1], [s * 1.9, 2.3, -5.52], [255, 250, 220], 'Neon')]
+              P('Block', [0.8, 0.5, 0.1], [s * 1.95, 2.3, -5.58], [255, 250, 220], 'Neon')]
         for z in (-3.4, 3.4):
             d += [P('Cylinder', [0.9, 2.2, 2.2], [s * 2.3, 1.1, z], [28, 28, 30], rot=[0, 0, 0]),
                   P('Cylinder', [0.94, 1.1, 1.1], [s * 2.32, 1.1, z], [190, 190, 196], 'Metal')]

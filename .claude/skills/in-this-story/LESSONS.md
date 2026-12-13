@@ -232,3 +232,20 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Glass must not write depth (it hid the glowing light inside the jars); glowing props need a halo sprite (no bloom in the engine).
 - Voiceover check: compare pitch and spectral centroid with the last approved Adam take (same timbre = same voice) and check the
   last second still fades out (not cut). This take ran 219.6 s raw for 607 words -> 1.4x = 2:37 (3.9 words/s).
+
+### Story 06: the user's 27 notes on the first full video (and the fixes)
+- Clocks: the hands turned the wrong way (3:00 read 9:00). Positive limb angle = clockwise seen from the front. Frame the WHOLE clock.
+- Price tags must face the camera/room, including on side-wall shelves (static jar(): `face` angle).
+- Props must rest on something real: Mia's jar floated past the end of a shelf -> its own stand + cushion. Hero jar on a red cushion.
+- Two copies of a jar overlapped (an insert prop on top of a static shelf jar) -> do inserts where nothing static sits.
+- Model z-fighting (truck headlights vs grille) reads as "overlapping": keep coplanar parts apart.
+- Layered coats/vests: side panels poked into the arms -> coats are front + back + shoulders, 2.0 wide; `armSpread` (0.06-0.16)
+  keeps arms off skirts. A held jar upside down (attach rot sign); a held jar floating = the holding anim ended (keep cradle on).
+- Money must add up on screen ($20+$10+$5+$1+$1 = $37), laid beside the shards, readable from the camera (yaw 180 from above).
+- Continuity: characters keep their marks between cuts (Ren stays at the counter; he turns to look at the door, not teleports).
+  No `place` to fix a position mid-scene: walk earlier/faster and use `turn`. If a line says someone points at X, they turn to X and point.
+- Arms through furniture: desks 2.7 from chairs; people at a counter stand a step back (z 0.4 / 0.6 with the counter at 2.8).
+- Doors: whoever walks through must clear the door's swing (outer door opens outward here); the bell must be audible over the
+  narration: louder 'shopbell' and gentler SFX ducking in mix_vo.sh (threshold 0.05, ratio 3).
+- Crying: tears spawn under the eyes ON the face and run down before dripping, plus a 'cry' face (squeezed eyes, tear streams, sob mouth).
+- A camera inside a prop (cash register) = "what's that bro": re-check camera paths after moving props.

@@ -68,6 +68,8 @@ grandma = {"name": "Neighbour's grandma", "role": "sold the memory of her bad kn
            + fanny_pack([236, 72, 120], [250, 210, 70]) + [ring('larm', [236, 72, 120], -0.62, h=0.16, grow=0.1)]
            + leg_cuffs(TEAL, y=-0.86, h=0.14)}
 
+for spec, spread in ((mia, 0.16), (wife, 0.16), (grandma, 0.08), (gus, 0.06), (vale, 0.06), (baker, 0.06)):
+    spec['armSpread'] = spread     # arms rest a little away from skirts and coats
 A = {"ren": ren, "mia": mia, "gus": gus, "vale": vale, "baker": baker, "wife": wife, "grandma": grandma}
 json.dump(A, open(f'{D}/cast_actors.json', 'w'), indent=1)
 labels = {"ren": "REN", "mia": "MIA", "gus": "OLD GUS", "vale": "MR. VALE", "baker": "THE BAKER", "wife": "BAKER'S WIFE", "grandma": "NEIGHBOUR'S GRANDMA"}

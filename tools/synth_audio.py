@@ -95,7 +95,7 @@ def sfx(name):
             i0 = int(st * SR); m = n - i0; t = np.arange(m) / SR
             out[i0:] += v * sum(a * np.sin(2 * np.pi * f * (1 + 0.004 * k) * t) * np.exp(-t * kk) for f, a, kk in
                                 ((2093, 1, 5), (2960, 0.55, 7), (4186, 0.35, 9), (5274, 0.2, 12)))
-        return out / np.abs(out).max() * 0.34
+        return out / np.abs(out).max() * 0.75
     if name == 'ding':
         d = 1.6; n = int(d * SR); t = np.arange(n) / SR
         s = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in

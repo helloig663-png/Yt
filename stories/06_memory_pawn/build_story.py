@@ -215,8 +215,8 @@ def stream(t, frm, to, d=1.6, n=60, color=None, arc=1.2, size=1.0):
 
 def clock(t, hh, mm, d=0.01):
     """the shop clock: the minute hand turns 6 deg/minute (clockwise = negative z), the hour hand 30 deg/hour"""
-    limb(t, 'clock', 'min', [0, 0, -(mm * 6)], d=d)
-    limb(t, 'clock', 'hour', [0, 0, -((hh % 12) * 30 + mm * 0.5)], d=d)
+    limb(t, 'clock', 'min', [0, 0, mm * 6], d=d)          # positive = clockwise as seen from the front
+    limb(t, 'clock', 'hour', [0, 0, (hh % 12) * 30 + mm * 0.5], d=d)
 
 
 def bell(t):
@@ -242,9 +242,9 @@ GOLD, BLUE, WHITE = [1.0, 0.82, 0.35], [0.4, 0.7, 1.0], [1.0, 0.95, 0.75]
 
 # ---------------------------------------------------------------- places (see tools/gen_map_memory.py)
 X0, X1, X2, X3 = 420.0, 560.0, 700.0, 840.0
-WIN_JAR_OUT = [75.0, 2.7, -23.3]         # Ren's jar on the window pedestal, seen from the street
+WIN_JAR_OUT = [75.0, 3.04, -23.3]      # on its red cushion         # Ren's jar on the window pedestal, seen from the street
 DOOR_OUT = (88.0, -21.0)
-WIN_JAR_IN = [X0 + 8.0, 3.0, -11.4]               # the same jar seen from inside the shop
+WIN_JAR_IN = [X0 + 8.0, 3.34, -11.4]               # the same jar seen from inside the shop
 DOOR_IN = (X0 - 9.0, -13.0)
 GUS = (X0, 6.9)                                   # Gus behind the counter (yaw 0 faces the customers)
 CTR = 3.9                                         # counter top y
@@ -287,6 +287,7 @@ from layers import coat, sleeves, buttons, skirt   # noqa: E402
 extras['npc1']['layers'] = coat([70, 90, 60], length=1.9, open_w=0.6) + sleeves([70, 90, 60], 1.75, cuff=[50, 70, 46])
 extras['npc2']['layers'] = coat({'color': [240, 200, 90], 'pattern': 'knitfine'}, length=1.7, open_w=0.7) + sleeves({'color': [240, 200, 90], 'pattern': 'knitfine'}, 1.6)
 extras['kid2']['layers'] = skirt({'color': [90, 80, 160], 'pattern': 'none'}, length=0.85)
+extras['kid2']['armSpread'] = 0.16
 extras['kid4']['layers'] = coat([40, 60, 120], length=1.9, open_w=0.5) + sleeves([40, 60, 120], 1.7, cuff=[240, 240, 240])
 actors.update(extras)
 actors['gus']['scale'] = 1.12     # a grown-up: a little taller than the kids
@@ -312,7 +313,7 @@ props = {
     'jar_x': {'model': 'jar_empty', 'visible': False, 'glow': {'color': [255, 236, 170], 'i': 0, 'halo': 0}},
     'jar_k1': {'model': 'jar_blue_5', 'visible': False, 'glow': {'color': [70, 150, 255], 'i': 0}},
     'jar_k2': {'model': 'jar_blue_5', 'visible': False, 'glow': {'color': [70, 150, 255], 'i': 0}},
-    'jar_mia': {'model': 'jar_empty', 'visible': False, 'glow': {'color': [255, 236, 170], 'i': 9, 'r': 9, 'halo': 2.6}},
+    'jar_mia': {'model': 'jar_empty', 'visible': False, 'glow': {'color': [255, 236, 170], 'i': 6, 'r': 8, 'halo': 1.8}},
     'shards': {'model': 'jar_shards', 'visible': False},
     'truck': {'model': 'truck', 'pos': [-84.0, 0.2, -20.0], 'yaw': 180},
     'stand': {'model': 'lemonade_stand', 'pos': [-36.0, 0.2, -15.0], 'yaw': 180},
@@ -392,16 +393,17 @@ fx(t, 'whoosh'); fx(t + 1.6, 'sparkle')
 shot('S02 they come out as little glass jars of light (side, the stream)', t,
      cam([X0 + 12.6, 5.8, 4.4], [X0 + 0.2, 4.7, 4.0]), cam([X0 + 11.6, 5.4, 4.2], [X0 + 0.2, 4.5, 4.0]), fov=(50, 46), orbit=8)
 # happy / sad / scary: three inserts on the shelf
+place(S(i['gold']), 'gus', *OFF, 0); place(S(i['gold']), 'npc1', *OFF, 0)
 for key, prop, mdl, col, nm in (('gold', 'jar_g', 'jar_gold', GOLD, 'S03 happy ones glow gold'),
                                  ('blue', 'jar_b', 'jar_blue', BLUE, 'S04 sad ones glow blue'),
                                  ('red', 'jar_r', 'jar_red', [1.0, 0.35, 0.3], 'S05 scary ones glow red')):
     t = S(i[key])
-    pos = [X0 - 15.1, 5.2, -6.0 + {'gold': 0, 'blue': 6, 'red': 12}[key]]
-    pplace(t, prop, pos, yaw=90, scale=1.4)
+    pos = [X0 - 7.6 + {'gold': 0, 'blue': 1.9, 'red': 3.8}[key], CTR, 3.9]
+    pplace(t, prop, pos, yaw=0, scale=1.4)
     Pp(E(i[key]) + 0.05, 'hide', prop)
     sparkle(t + 0.1, add3(pos, [0, 0.7, 0]), n=16, radius=0.6, color=col)
     fx(t, 'sparkle' if key != 'red' else 'sting')
-    shot(nm + ' (insert)', t, cam(add3(pos, [5.2, 1.8, 1.2]), add3(pos, [0, 0.75, 0])), cam(add3(pos, [3.8, 1.2, 0.8]), add3(pos, [0, 0.75, 0])),
+    shot(nm + ' (insert)', t, cam(add3(pos, [1.0, 1.4, -5.4]), add3(pos, [0, 0.7, 0])), cam(add3(pos, [0.6, 1.0, -4.0]), add3(pos, [0, 0.7, 0])),
          fov=(42, 36), ease='snap' if key != 'gold' else 'out', roll=[-6, -3] if key == 'red' else None, orbit=10 if key == 'blue' else 0)
 for s_ in shots:
     if s_.get('roll') is None:
@@ -427,7 +429,7 @@ sparkle(t + 0.4, [-84.0, 4.6, -14.6], n=22, radius=2.2, color=[1, 1, 1])
 shot('S07 the baker sold his wedding memory to fix his truck', t,
      cam([-80.5, 3.4, 0.0], [-87.0, 3.6, -15.0]), cam([-82.5, 4.0, -3.0], [-87.5, 3.8, -15.0]), fov=(56, 50), orbit=-12)
 t = S(i['intro'])
-place(t, 'baker', -105.2, -19.4, 120); place(t, 'wife', -108.0, -22.8, -150)
+place(t, 'baker', -105.0, -19.0, 125); place(t, 'wife', -108.2, -21.8, -165)
 face(t, 'baker', 'happy'); face(t, 'wife', 'neutral')
 anim(t + 0.3, 'baker', 'hold', E(i['intro']) - t - 0.3, arms=True); anim(t + 0.3, 'wife', 'hold', 0.9, arms=True)
 tmorn = W('Now he introduces', 'morning')
@@ -443,7 +445,7 @@ place(t, 'kid1', 92.6, -15.8, 160); place(t, 'kid2', 96.2, -17.4, 205)
 face(t, 'kid1', 'happy'); face(t, 'kid2', 'smile')
 for kid, jp in (('kid1', 'jar_k1'), ('kid2', 'jar_k2')):
     anim(t, kid, 'hold', E(i['kids']) - t + 0.2)
-    Pp(t - 0.02, 'attach', jp, actor=kid, bone='rhand', offset=[0, -0.1, -0.2], rot=[90, 0, 0]); Pp(t, 'show', jp)
+    Pp(t - 0.02, 'attach', jp, actor=kid, bone='rhand', offset=[0, -0.1, -0.2], rot=[-90, 0, 0]); Pp(t, 'show', jp)
 tbeach = W('Kids buy', 'beach')
 stream(tbeach - 0.4, PR('jar_k1', 0.5), A('kid1', 4.8), d=1.4, color=BLUE, arc=0.6, size=0.8)
 stream(tbeach - 0.2, PR('jar_k2', 0.5), A('kid2', 4.8), d=1.4, color=BLUE, arc=0.6, size=0.8)
@@ -633,7 +635,7 @@ t = S(i['three'])
 place(t, 'vale', *OFF, 0); Pp(t, 'hide', 'cane')
 clock(t - 0.05, 2, 59); clock(t + 0.3, 3, 0, d=0.15)
 fx(t + 0.3, 'tick')
-shot("S37 it was three o'clock (the clock)", t, cam([CLOCK[0], CLOCK[1] - 0.6, CLOCK[2] - 7.0], CLOCK), cam([CLOCK[0], CLOCK[1] - 0.4, CLOCK[2] - 5.0], CLOCK), fov=(36, 30), ease='out', roll=[-6, 0])
+shot("S37 it was three o'clock (the clock)", t, cam([CLOCK[0], CLOCK[1] - 0.6, CLOCK[2] - 9.0], CLOCK), cam([CLOCK[0], CLOCK[1] - 0.4, CLOCK[2] - 7.0], CLOCK), fov=(36, 32), ease='out', roll=[-6, 0])
 t = S(i['two'])
 place(t, 'ren', X0 - 1.0, -4.0, 180); face(t, 'ren', 'scared')
 anim(t, 'ren', 'scared', E(i['two']) - t + 0.3)
@@ -653,10 +655,10 @@ act(tsm, 'fx', kind='shards', at=[RR[0], 0.6, RR[1] - 3.0], d=0.8, n=24, size=0.
 fx(tsm, 'crash')
 shot('S39 I smashed my piggy bank', t, cam([RR[0] + 2.0, 3.0, RR[1] - 8.6], A('ren', 4.2)), cam([RR[0] + 1.6, 2.6, RR[1] - 7.6], [RR[0], 2.2, RR[1] - 2.0]), fov=(54, 50), ease='inout')
 t = S(i['37'])
-place(t, 'ren', RR[0] + 1.8, RR[1] - 4.6, 20, 0); anim(t, 'ren', 'crouch', E(i['37']) - t + 0.3); face(t, 'ren', 'sad')
-pplace(t, 'bills', [RR[0] + 0.3, 0.22, RR[1] - 2.6], yaw=10)
+place(t, 'ren', RR[0] + 1.2, RR[1] - 5.8, -152, 0); anim(t, 'ren', 'crouch', E(i['37']) - t + 0.3); face(t, 'ren', 'sad')
+pplace(t, 'bills', [RR[0] + 2.7, 0.22, RR[1] - 3.0], yaw=180)
 fx(t, 'pop')
-shot('S40 thirty-seven dollars (top down)', t, cam([RR[0] + 0.4, 9.0, RR[1] - 1.2], [RR[0] + 0.3, 0.2, RR[1] - 2.9]), cam([RR[0] + 0.4, 7.0, RR[1] - 1.6], [RR[0] + 0.3, 0.2, RR[1] - 2.9]), fov=(46, 44), ease='out', orbit=20)
+shot('S40 thirty-seven dollars (top down)', t, cam([RR[0] + 1.4, 9.4, RR[1] - 1.4], [RR[0] + 1.4, 0.2, RR[1] - 3.0]), cam([RR[0] + 1.4, 7.4, RR[1] - 1.8], [RR[0] + 1.4, 0.2, RR[1] - 3.0]), fov=(46, 44), ease='out', orbit=20)
 t = S(i['lemon'])
 Pp(t, 'hide', 'bills'); Pp(t, 'hide', 'piggy')
 place(t, 'ren', -36.0, -17.2, 180); face(t, 'ren', 'happy')
@@ -673,14 +675,14 @@ t = S(i['430'])
 Pp(t, 'hide', 'coin'); place(t, 'grandma', *OFF, 0)
 clock(t - 0.05, 4, 29); clock(t + 0.25, 4, 30, d=0.15)
 fx(t + 0.25, 'tick')
-shot('S43 four thirty (the clock, closer)', t, cam([CLOCK[0] + 0.6, CLOCK[1] - 0.6, CLOCK[2] - 5.6], CLOCK), cam([CLOCK[0] + 0.4, CLOCK[1] - 0.4, CLOCK[2] - 4.0], CLOCK), fov=(34, 28), ease='snap', roll=[5, 0])
+shot('S43 four thirty (the clock, closer)', t, cam([CLOCK[0] + 0.6, CLOCK[1] - 0.6, CLOCK[2] - 8.4], CLOCK), cam([CLOCK[0] + 0.4, CLOCK[1] - 0.4, CLOCK[2] - 6.8], CLOCK), fov=(34, 32), ease='snap', roll=[5, 0])
 t = S(i['ranback'])
 place(t, 'ren', DOOR_IN[0], DOOR_IN[1] - 1.5, 180); walk(t + 0.05, 'ren', RC[0], RC[1], 13.0)
 place(t, 'gus', GUS[0], GUS[1], 0); face(t, 'gus', 'neutral'); face(t, 'ren', 'scared')
 door(t - 0.05, hold=0.9)
 shot('S44 I ran back to Gus (behind him, whip)', t, cam([X0 + 5.2, 7.2, 10.6], [X0 - 5.0, 4.0, -8.0]), cam([X0 + 4.8, 6.8, 10.0], A('ren', 4.4)), fov=(54, 46), ease='whip')
 t = S(i['sell'])
-anim(t, 'ren', 'arms_out', E(i['take']) - t); face(t, 'ren', 'angry')
+anim(t, 'ren', 'yell', E(i['take']) - t, arms=True); face(t, 'ren', 'angry')
 shot('S45 "Then I\'ll sell a memory! Take any of them!"', t, cam([X0 + 4.8, 6.6, 9.4], A('ren', 4.6)), cam([X0 + 3.6, 6.0, 6.2], A('ren', 4.6)), fov=(42, 36), ease='snap', hand=0.04)
 t = S(i['hand'])
 GH = (X0 + 0.0, 0.2)                     # Gus comes round to Ren's side of the counter
@@ -706,19 +708,19 @@ clock(t - 0.05, 4, 58); clock(t + 0.25, 4, 59, d=0.15)
 fx(t + 0.25, 'tick'); fx(t, 'heartbeat')
 # Ren's jar now waits on the counter (Gus put it there for Mr. Vale)
 pplace(t, 'jar_ren', [X0 - 4.4, CTR, 3.6], yaw=0)
-shot('S50 four fifty-nine (the clock, tight, tilted)', t, cam([CLOCK[0] - 0.4, CLOCK[1] - 0.3, CLOCK[2] - 3.6], CLOCK), cam([CLOCK[0] - 0.2, CLOCK[1] - 0.2, CLOCK[2] - 2.8], CLOCK), fov=(32, 26), ease='snap', roll=[-8, -4])
+shot('S50 four fifty-nine (the clock, tight, tilted)', t, cam([CLOCK[0] - 0.4, CLOCK[1] - 0.5, CLOCK[2] - 6.6], CLOCK), cam([CLOCK[0] - 0.2, CLOCK[1] - 0.4, CLOCK[2] - 5.4], CLOCK), fov=(34, 30), ease='snap', roll=[-8, -4])
 t = S(i['rang'])
 door(t - 0.05, hold=1.4)
 VC = (X0 + 4.8, 1.0)      # Vale at the counter
-RB = (X0 - 5.2, -2.6)     # Ren steps back
+RB = (X0 - 4.4, 0.6)      # Ren stays at the counter, in front of his jar
 place(t, 'gus', GUS[0], GUS[1], 0); face(t, 'gus', 'neutral')
-place(t, 'ren', RB[0], RB[1], 160); face(t, 'ren', 'scared')
+place(t, 'ren', RB[0], RB[1], 180); act(t + 0.15, 'turn', actor='ren', yaw=20, d=0.35); face(t, 'ren', 'scared')
 place(t, 'vale', DOOR_IN[0], DOOR_IN[1] - 1.0, 180); walk(t + 0.05, 'vale', VC[0], VC[1], 7.0)
 Pp(t - 0.02, 'attach', 'cane', actor='vale', bone='rhand', offset=[0, 0, 0], rot=[0, 0, 0]); Pp(t, 'show', 'cane')
 face(t, 'vale', 'neutral')
-shot('S51 the bell rang (Vale walks in, wide from the counter)', t, cam([X0 + 5.2, 7.4, 10.4], [X0 - 4.0, 4.0, -6.0]), cam([X0 + 4.8, 7.0, 9.6], {'actor': 'vale', 'y': 4.4}), fov=(56, 50))
+shot('S51 the bell rang (Vale walks in, wide from the counter)', t, cam([X0 + 9.6, 7.2, 1.0], [X0 - 6.0, 4.4, -9.0]), cam([X0 + 9.0, 6.8, 0.4], {'actor': 'vale', 'y': 4.4}), fov=(56, 50))
 t = S(i['cash'])
-place(t, 'vale', VC[0], VC[1], 180)
+place(t, 'vale', VC[0], VC[1], 180); act(t, 'turn', actor='ren', yaw=150, d=0.4)
 anim(t, 'vale', 'shove', 0.8); face(t, 'vale', 'smug')
 tdrop = W('Mr. Vale dropped', 'cash')
 pplace(tdrop - 0.3, 'cash', [VC[0] - 0.4, CTR + 1.2, 3.4], yaw=10)
@@ -728,7 +730,7 @@ act(tdrop - 0.05, 'camkick', amp=0.18, d=0.35)
 shot('S52 Mr. Vale dropped a fat stack of cash on the counter', t, cam([VC[0] - 3.0, 5.2, 8.6], [VC[0] - 0.4, 4.0, 3.2]), cam([VC[0] - 2.2, 4.8, 7.4], [VC[0] - 0.4, 4.0, 3.2]), fov=(48, 42), orbit=-12)
 t = S(i['again'])
 door(t - 0.05, hold=2.0)
-face(t, 'vale', 'angry'); face(t, 'ren', 'shock')
+face(t, 'vale', 'angry'); face(t, 'ren', 'shock'); act(t + 0.1, 'turn', actor='ren', yaw=20, d=0.35)
 shot('S53 then the bell rang again', t, cam([X0 - 7.4, 8.0, -9.4], add3(BELL, [0, -0.5, 0.6])), cam([X0 - 7.8, 8.3, -10.2], add3(BELL, [0, -0.5, 0.6])), fov=(38, 32), ease='snap', roll=[6, 2])
 t = S(i['itmia'])
 MD = (DOOR_IN[0], DOOR_IN[1] + 0.4)
@@ -739,17 +741,18 @@ shot('S54 it was Mia (in the doorway, light behind her)', t, cam(front_cam(MD[0]
 
 # ---------------------------------------------------------------- 16. "I'd like to sell a memory."
 t = S(i['past'])
-MC = (X0 + 0.2, 1.2)      # Mia at the counter, between Ren (back left) and Vale (right)
-walk(t + 0.05, 'mia', MC[0], MC[1], 6.0)
+MC = (X0 + 0.2, 0.4)      # Mia at the counter (a step back from it), between Ren (left) and Vale (right)
+walk(t - 0.3, 'mia', MC[0], MC[1], 9.0)
+act(t + 0.4, 'turn', actor='ren', yaw=100, d=0.8)
 face(t, 'mia', 'neutral'); face(t, 'ren', 'shock')
 shot('S55 she walked right past me (Ren in front, Mia passes)', t, cam([X0 - 10.0, 6.2, 3.0], [X0 - 3.0, 4.2, -0.6]), cam([X0 - 9.0, 5.8, 3.4], {'actor': 'mia', 'y': 4.2}), fov=(48, 44))
 tlike = W('She walked right past', "I'd")
-place(tlike, 'mia', MC[0], MC[1], 180)
+act(tlike - 0.2, 'turn', actor='mia', yaw=180, d=0.3); act(tlike, 'turn', actor='ren', yaw=150, d=0.4)
 shot('S55b "I\'d like to sell a memory." (over Gus\'s shoulder)', tlike - 0.1, cam([X0 + 5.2, 7.2, 10.4], A('mia', 4.5)), cam([X0 + 4.8, 6.8, 9.6], A('mia', 4.5)), fov=(42, 38), hand=0.02)
 t = S(i['want'])
-anim(t, 'mia', 'point', E(i['want']) - t + 0.2, arms=True); place(t, 'mia', MC[0], MC[1], 200)
+act(t - 0.1, 'turn', actor='mia', yaw=125, d=0.3); anim(t + 0.15, 'mia', 'point', E(i['want']) - t + 0.1, arms=True)
 face(t, 'mia', 'neutral'); face(t + 0.4, 'vale', 'shock')
-shot('S56 "And I want that jar as payment." (she points at Ren\'s jar)', t, cam([X0 - 5.4, 7.2, 9.8], [X0- 1.8, 4.4, 2.0]), cam([X0 - 5.0, 6.8, 9.0], [X0 - 1.8, 4.4, 2.0]), fov=(50, 46), orbit=10)
+shot('S56 "And I want that jar as payment." (she points at Ren\'s jar)', t, cam([X0 - 5.4, 7.2, 9.8], [X0 - 2.6, 4.2, 2.2]), cam([X0 - 5.0, 6.8, 9.0], [X0 - 2.6, 4.2, 2.2]), fov=(56, 52), orbit=10)
 t = S(i['froze'])
 face(t, 'gus', 'shock'); fx(t, 'sting')
 shot('S57 Gus froze (snap)', t, cam([X0 - 1.4, 5.6, 0.2], A('gus', 4.9)), cam([X0 - 1.2, 5.5, 1.4], A('gus', 4.9)), fov=(42, 36), ease='snap')
@@ -764,7 +767,7 @@ shot('S59 she nodded', t, cam([X0 + 5.2, 7.0, 9.8], A('mia', 4.5)), cam([X0 + 4.
 t = S(i['pour'])
 MJ = [X0 - 3.1, CTR, 3.6]
 pplace(t, 'jar_mia', MJ, yaw=0)
-face(t, 'mia', 'sleep'); place(t, 'mia', MC[0], MC[1], 130)
+face(t, 'mia', 'sleep'); act(t, 'turn', actor='mia', yaw=130, d=0.3); act(t, 'turn', actor='ren', yaw=180, d=0.4)
 dp = E(i['pour']) - t
 stream(t, A('mia', 4.9), PR('jar_mia', 0.5), d=dp, n=90, color=[1.0, 0.92, 0.6], arc=1.6, size=1.3)
 model(t + dp * 0.3, 'jar_mia', 'jar_fill1'); model(t + dp * 0.6, 'jar_mia', 'jar_fill2'); model(t + dp * 0.9, 'jar_mia', 'jar_mia')
@@ -773,13 +776,13 @@ sparkle(E(i['pour']) - 0.3, add3(MJ, [0, 0.6, 0]), n=30, radius=1.0, color=[1.0,
 fx(t, 'riser'); fx(E(i['pour']) - 0.3, 'sparkle')
 shot('S60 golden light poured out of her head into a new jar (side)', t, cam([X0 - 6.4, 6.4, 3.4], [X0 - 1.0, 5.0, 2.4]), cam([X0 - 5.4, 5.8, 4.0], [X0 - 1.0, 4.8, 2.6]), fov=(52, 46), orbit=16)
 tbright = W('Golden light', 'brighter')
-shot('S60b ... even brighter than mine (the two jars)', tbright - 0.3, cam([X0 - 3.7, 5.6, -0.6], [X0 - 3.75, 4.4, 3.6]), cam([X0 - 3.7, 5.1, 0.4], [X0 - 3.75, 4.4, 3.6]), fov=(42, 38), ease='out')
+shot('S60b ... even brighter than mine (the two jars)', tbright - 0.3, cam([X0 - 2.0, 5.4, 8.2], [X0 - 3.8, 4.3, 3.4]), cam([X0 - 2.8, 5.0, 7.0], [X0 - 3.8, 4.3, 3.4]), fov=(46, 42), ease='out')
 t = S(i['jaw'])
 face(t, 'vale', 'shock'); face(t, 'mia', 'neutral'); fx(t, 'womp')
 shot("S61 Mr. Vale's jaw dropped (snap)", t, cam(front_cam(VC[0], VC[1], 180, 6.0, 4.7), A('vale', 4.7)), cam(front_cam(VC[0], VC[1], 180, 3.2, 4.7), A('vale', 4.7)), fov=(42, 34), ease='snap')
 t = S(i['double'])
 place(t, 'vale', VC[0], VC[1], 200); anim(t, 'vale', 'point', E(i['double']) - t, arms=True); face(t, 'vale', 'angry')
-shot('S62 "I\'ll pay double for that one!"', t, cam(front_cam(VC[0], VC[1], 200, 3.8, 4.8, 0.8), A('vale', 4.7)), cam(front_cam(VC[0], VC[1], 200, 3.2, 4.8, 0.6), A('vale', 4.7)), fov=(42, 36), hand=0.04)
+shot('S62 "I\'ll pay double for that one!"', t, cam([X0 + 4.2, 6.2, 8.4], A('vale', 4.8)), cam([X0 + 4.4, 6.0, 7.6], A('vale', 4.8)), fov=(44, 40), hand=0.04)
 t = S(i['nfs'])
 face(t, 'gus', 'smug')
 anim(t, 'gus', 'headshake', 0.8)
@@ -787,7 +790,7 @@ tslide = W('"Not for sale,"', 'slid')
 Pp(tslide - 0.2, 'hide', 'jar_mia')                  # Gus tucks Mia's jar away under the counter
 anim(tslide, 'gus', 'slide', 0.9)
 Pp(tslide + 0.05, 'move', 'jar_ren', to=[X0 - 4.4, CTR, 2.9], d=0.6, ease='out')
-place(tslide, 'ren', X0 - 4.4, 0.9, 180); face(tslide, 'ren', 'shock')
+place(tslide, 'ren', X0 - 4.4, 0.6, 180); face(tslide, 'ren', 'shock')
 fx(tslide + 0.05, 'whoosh')
 shot('S63 "Not for sale," said Gus (Gus)', t, cam([X0 - 1.4, 5.6, 0.2], A('gus', 4.8)), cam([X0 - 1.2, 5.5, 1.2], A('gus', 4.8)), fov=(40, 36), hand=0.02)
 shot('S63b ... and he slid my jar across the counter (follow the jar)', tslide - 0.1, cam([X0 - 7.6, 6.0, 7.2], [X0 - 4.2, 4.0, 3.2]), cam([X0 - 7.0, 5.6, 6.6], [X0 - 4.4, 4.0, 2.6]), fov=(46, 40), ease='out')
@@ -798,7 +801,7 @@ shot('S64 to me (Ren, the jar glowing up at his face)', t, cam([X0 - 3.8, 6.4, 7
 # ---------------------------------------------------------------- 18. I opened it: everything floods back
 t = S(i['opened'])
 Pp(t - 0.02, 'attach', 'jar_ren', actor='ren', bone='chest', offset=[0, -0.95, -0.85], rot=[0, 0, 0], scale=1.3)
-place(t, 'ren', X0 - 4.4, 0.9, 90)
+place(t, 'ren', X0 - 4.4, 0.6, 90)
 anim(t, 'ren', 'uncork', 0.6)
 tc = t + 0.35
 model(tc, 'jar_ren', 'jar_ren_open')
@@ -810,8 +813,8 @@ tflood = W('I opened it', 'flooding')
 stream(tc + 0.1, PR('jar_ren', 0.6), A('ren', 4.9), d=E(i['opened']) - tc + 0.3, n=80, color=GOLD, arc=0.4, size=1.1)
 face(tc + 0.2, 'ren', 'shock')
 fx(tflood, 'riser')
-shot('S65 I opened it (the cork pops)', t, cam(front_cam(X0 - 4.4, 0.9, 90, 7.4, 5.2), A('ren', 3.9)), cam(front_cam(X0 - 4.4, 0.9, 90, 6.4, 5.0), A('ren', 4.0)), fov=(46, 40), ease='out')
-shot('S65b ... and everything came flooding back (push in, light on his face)', tflood - 0.5, cam(front_cam(X0 - 4.4, 0.9, 90, 6.4, 5.4), A('ren', 4.6)), cam(front_cam(X0 - 4.4, 0.9, 90, 4.8, 5.2), A('ren', 4.7)), fov=(44, 36), ease='inout', hand=0.03)
+shot('S65 I opened it (the cork pops)', t, cam(front_cam(X0 - 4.4, 0.6, 90, 7.4, 5.2), A('ren', 3.9)), cam(front_cam(X0 - 4.4, 0.6, 90, 6.4, 5.0), A('ren', 4.0)), fov=(46, 40), ease='out')
+shot('S65b ... and everything came flooding back (push in, light on his face)', tflood - 0.5, cam(front_cam(X0 - 4.4, 0.6, 90, 6.4, 5.4), A('ren', 4.6)), cam(front_cam(X0 - 4.4, 0.6, 90, 4.8, 5.2), A('ren', 4.7)), fov=(44, 36), ease='inout', hand=0.03)
 
 # ---------------------------------------------------------------- 19. flashbacks (memory light)
 t = S(i['tree'])
@@ -853,7 +856,7 @@ t = S(i['counter'])
 light(t, 'memory', 0.2)
 place(t, 'mia_gown', *OFF, 0)
 place(t, 'ren', RC[0], RC[1], 180); place(t, 'gus', GUS[0], GUS[1], 0)
-face(t, 'ren', 'sad'); face(t, 'gus', 'sad')
+face(t, 'ren', 'cry'); face(t, 'gus', 'sad')
 anim(t, 'ren', 'sob', E(i['surgery']) - t + 0.3)
 act(t, 'fx', kind='tears', at={'actor': 'ren'}, d=E(i['surgery']) - t + 0.3, n=14)
 shot('S71 and me, standing at this counter, crying', t, cam([X0 + 4.6, 6.6, 9.6], A('ren', 4.4)), cam([X0 + 4.2, 6.2, 8.4], A('ren', 4.4)), fov=(46, 40), hand=0.03)
@@ -870,14 +873,14 @@ shot('S73 "I need the money for her surgery." (the memory pours out of me)', t, 
 t = S(i['sold'])
 light(t, 'day', 0.25)
 Pp(t, 'hide', 'jar_x')
-place(t, 'ren', X0 - 4.4, 0.9, 90); place(t, 'gus', GUS[0], GUS[1], 0); face(t, 'gus', 'sad')
+place(t, 'ren', X0 - 4.4, 0.6, 90); place(t, 'gus', GUS[0], GUS[1], 0); face(t, 'gus', 'sad')
 place(t, 'mia', MC[0] + 0.6, MC[1] - 0.2, 180); face(t, 'mia', 'neutral')
 place(t, 'vale', VC[0], VC[1], 180); face(t, 'vale', 'angry'); Pp(t, 'show', 'cane'); Pp(t, 'show', 'cash')
 Pp(t - 0.02, 'attach', 'jar_ren', actor='ren', bone='chest', offset=[0, -0.95, -0.85], rot=[0, 0, 0], scale=1.3); Pp(t, 'show', 'jar_ren')
 anim(t, 'ren', 'cradle', E(i['showed']) - t + 0.3)
-face(t, 'ren', 'sad')
+face(t, 'ren', 'cry')
 act(t, 'fx', kind='tears', at={'actor': 'ren'}, d=E(i['sold']) - t + 0.5, n=10)
-shot('S74 I sold my best friend to save her (Ren, tears)', t, cam(front_cam(X0 - 4.4, 0.9, 90, 4.6, 4.6), A('ren', 4.5)), cam(front_cam(X0 - 4.4, 0.9, 90, 3.4, 4.6), A('ren', 4.5)), fov=(42, 36), ease='drift')
+shot('S74 I sold my best friend to save her (Ren, tears)', t, cam(front_cam(X0 - 4.4, 0.6, 90, 4.6, 4.6), A('ren', 4.5)), cam(front_cam(X0 - 4.4, 0.6, 90, 3.4, 4.6), A('ren', 4.5)), fov=(42, 36), ease='drift')
 t = S(i['knew'])
 light(t, 'memory', 0.2)
 for k in ('ren', 'gus', 'vale', 'mia'):
@@ -892,8 +895,8 @@ place(t, 'mia', *OFF, 0); Pp(t, 'hide', 'bag_m')
 shot("S76 she just wasn't allowed to tell me (the rule sign, slow push)", t, cam([X0 + 1.0, 9.4, -4.0], [X0, 11.1, 12.6]), cam([X0 + 0.4, 9.8, -2.2], [X0, 11.1, 12.6]), fov=(50, 48), ease='drift')
 t = S(i['else'])
 place(t, 'gus', GUS[0], GUS[1], 0); face(t, 'gus', 'smile')
-place(t, 'ren', X0 - 4.4, 0.9, 90)
-Pp(t, 'show', 'jar_ren')
+place(t, 'ren', X0 - 4.4, 0.6, 90)
+Pp(t, 'show', 'jar_ren'); anim(t, 'ren', 'cradle', S(i['miaq']) - t)
 shot('S77 Gus told me something else', t, cam([X0 - 1.6, 5.4, 0.2], A('gus', 4.9)), cam([X0 - 1.2, 5.4, 1.0], A('gus', 4.9)), fov=(40, 36), hand=0.03, orbit=-8)
 t = S(i['asked'])
 light(t, 'memory', 0.2)
@@ -912,7 +915,7 @@ shot("S79 she couldn't tell me, so she showed me (the window from the street)", 
 
 # ---------------------------------------------------------------- 21. "Mia!" - "Sorry... do I know you?"
 t = S(i['turned'])
-place(t, 'ren', X0 - 4.4, 0.9, 90); face(t, 'ren', 'shock')
+place(t, 'ren', X0 - 4.4, 0.6, 90); face(t, 'ren', 'shock'); anim(t, 'ren', 'cradle', S(i['miaq']) - t)
 Pp(t - 0.02, 'attach', 'jar_ren', actor='ren', bone='chest', offset=[0, -0.95, -0.85], rot=[0, 0, 0], scale=1.3); Pp(t, 'show', 'jar_ren')
 act(t + 0.05, 'turn', actor='ren', yaw=26, d=0.3)
 MX = (X0 - 8.2, -8.8)     # Mia on her way out
@@ -922,7 +925,7 @@ shot('S80 I turned around (whip)', t, cam([X0 - 0.2, 5.4, -5.4], A('ren', 4.5)),
 t = S(i['miaq'])
 face(t, 'ren', 'happy'); anim(t, 'ren', 'yell', E(i['miaq']) - t + 0.2, arms=True)
 Pp(t - 0.02, 'hide', 'jar_ren')
-shot('S81 "Mia!"', t, cam(front_cam(X0 - 4.4, 0.9, 26, 5.6, 4.8, 0.4), A('ren', 4.6)), cam(front_cam(X0 - 4.4, 0.9, 26, 4.6, 4.8, 0.3), A('ren', 4.6)), fov=(40, 34), ease='snap')
+shot('S81 "Mia!"', t, cam(front_cam(X0 - 4.4, 0.6, 26, 5.6, 4.8, 0.4), A('ren', 4.6)), cam(front_cam(X0 - 4.4, 0.6, 26, 4.6, 4.8, 0.3), A('ren', 4.6)), fov=(40, 34), ease='snap')
 t = S(i['confused'])
 place(t, 'mia', MX[0], MX[1], -150); face(t, 'mia', 'shock')
 anim(t, 'mia', 'shrug', E(i['know']) - t + 0.3)
@@ -933,12 +936,12 @@ fx(E(i['know']) - 0.1, 'womp')
 shot('S83 "Sorry... do I know you?" (close)', t, cam(front_cam(MX[0], MX[1], -150, 2.9, 4.7, 0.3), A('mia', 4.6)), cam(front_cam(MX[0], MX[1], -150, 2.6, 4.7, 0.2), A('mia', 4.6)), fov=(36, 32), ease='drift')
 tdk = E(i['know']) - 0.05
 face(tdk, 'ren', 'sad')
-shot('S83b (Ren, crushed)', tdk, cam(front_cam(X0 - 4.4, 0.9, 26, 4.6, 4.8, -0.3), A('ren', 4.5)), cam(front_cam(X0 - 4.4, 0.9, 26, 5.6, 5.0, -0.3), A('ren', 4.5)), fov=(40, 40), ease='drift')
+shot('S83b (Ren, crushed)', tdk, cam(front_cam(X0 - 4.4, 0.6, 26, 4.6, 4.8, -0.3), A('ren', 4.5)), cam(front_cam(X0 - 4.4, 0.6, 26, 5.6, 5.0, -0.3), A('ren', 4.5)), fov=(40, 40), ease='drift')
 
 # ---------------------------------------------------------------- 22. now: the seat, the shop, the jar not for sale
 t = S(i['now'])
 place(t, 'ren', *OFF, 0)
-place(t, 'mia', 88.0, -23.6, 180); door(t - 0.1, 'door_out', hold=1.2, deg=-75); walk(t + 0.3, 'mia', 86.0, -17.0, 4.0); walk(t + 2.0, 'mia', 64.0, -10.8, 4.0)
+place(t, 'mia', 87.6, -24.2, 180); door(t - 0.15, 'door_out', hold=1.6, deg=100); walk(t + 0.3, 'mia', 86.6, -17.0, 4.0); walk(t + 2.0, 'mia', 64.0, -10.8, 4.0)
 anim(t + 0.05, 'mia', 'sad', E(i['now']) - t); face(t, 'mia', 'sad')
 shot("S84 now she's the one without a best friend (she walks off alone)", t, cam([80.0, 5.6, -2.0], {'actor': 'mia', 'y': 4.0}), cam([70.0, 6.6, 0.0], {'actor': 'mia', 'y': 4.0}), fov=(52, 52), ease='inout')
 t = S(i['seat'])
@@ -960,7 +963,7 @@ place(t, 'gus', GUS[0] - 0.6, GUS[1], 0); face(t, 'gus', 'smile')
 place(t, 'ren', X0 - 4.0, -4.0, -150); face(t, 'ren', 'smile')
 Pp(t - 0.02, 'attach', 'broom', actor='ren', bone='rhand', offset=[0, 0.2, -0.2], rot=[0, 0, 0]); Pp(t, 'show', 'broom')
 anim(t, 'ren', 'dust', E(i['work']) - t)
-pplace(t, 'jar_nfs', [X0 + 4.0, 9.4, 12.3], yaw=0, scale=1.15)
+pplace(t, 'jar_nfs', [X0 + 4.4, 9.74, 12.3], yaw=0, scale=1.15)
 tnfs = W('And every day after', 'sale')
 shot("S86 every day after school I work at Gus's shop (sweeping)", t, cam([X0 + 2.0, 6.4, 1.6], A('ren', 4.0)), cam([X0 + 1.2, 6.2, 1.0], A('ren', 4.2)), fov=(54, 50), orbit=10)
 shot("S86b ... because her jar isn't for sale (NOT FOR SALE, on the shelf behind Gus)", tnfs - 0.7, cam([X0 + 3.4, 8.6, 5.4], [X0 + 4.0, 9.9, 12.3]), cam([X0 + 3.7, 9.2, 7.2], [X0 + 4.0, 9.9, 12.3]), fov=(40, 36), ease='out')
@@ -974,7 +977,7 @@ pplace(t, 'jar_nfs', WIN_JAR_OUT, yaw=180, scale=1.15)
 shot('S87 not to anyone (Vale outside the window, frowning)', t, cam([75.2, 4.8, -21.0], A('vale', 4.7)), cam([75.6, 4.8, -20.4], A('vale', 4.7)), fov=(46, 42), hand=0.03)
 t = S(i['except'])
 Pp(t, 'hide', 'cane'); place(t, 'vale', *OFF, 0)
-pplace(t, 'jar_nfs', [X0 + 4.0, 9.4, 12.3], yaw=0, scale=1.15)
+pplace(t, 'jar_nfs', [X0 + 4.4, 9.74, 12.3], yaw=0, scale=1.15)
 pplace(t, 'fund', [X0 - 3.0, CTR, 3.4], yaw=0)
 place(t, 'ren', X0 - 3.0, 1.0, 180); face(t, 'ren', 'smug')
 anim(t, 'ren', 'hold', 0.7, arms=True)
@@ -988,9 +991,12 @@ anim(t, 'gus', 'nod', 1.0)
 shot("S89 Gus says some things you can't buy back (both, warm)", t, cam([X0 + 5.2, 7.2, 10.6], A('ren', 4.6)), cam([X0 + 4.8, 6.8, 9.8], A('ren', 4.6)), fov=(48, 44), orbit=12)
 t = S(i['someday'])
 place(t, 'ren', X0 - 3.0, 1.0, 160); face(t, 'ren', 'happy')
+pplace(t, 'jar_nfs', [X0 + 4.4, 9.74, 12.3], yaw=0, scale=1.15)
 anim(t, 'ren', 'lookup', E(i['someday']) - t + 0.8)
 fx(t, 'sparkle')
-shot("S90 someday, I'm going to prove him wrong (up at Mia's jar, pull out)", t, cam(front_cam(X0 - 3.0, 1.0, 160, 3.2, 4.4), A('ren', 4.8)), cam([X0 + 2.0, 8.0, -11.0], [X0 + 2.0, 7.8, 8.0]), fov=(44, 58), ease='inout')
+shot("S90 someday, I'm going to prove him wrong (Ren looks up at Mia's jar; crane up and back to the whole shop)", t,
+     cam(front_cam(X0 - 3.0, 1.0, 160, 6.0, 5.0), A('ren', 4.9)), cam([X0 - 6.4, 11.4, -9.6], [X0 + 1.6, 7.2, 9.0]), fov=(44, 56), ease='inout', orbit=14)
+sparkle(t + 0.6, [X0 + 4.4, 10.5, 12.3], n=30, radius=1.0, color=[1.0, 0.95, 0.75], d=1.4)
 
 # ---------------------------------------------------------------- lip sync spans
 for who, (a, b) in zip(SPEAKERS, talk_spans):

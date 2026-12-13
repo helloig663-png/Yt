@@ -923,9 +923,10 @@ export async function init() {
         } else if (e.kind === 'tears') {   // drops from both eyes: run down the cheek, then fall
           const a = actors[e.at.actor], sc = a.scale, side = i % 2 ? 1 : -1;
           a.head.updateWorldMatrix(true, false);
-          const cheek = new THREE.Vector3(side * 0.32 * (e.spread || 1), 0.12 - Math.min(age, 0.3) * 1.6, -0.62).applyMatrix4(a.head.matrixWorld);
-          pos = cheek; if (age > 0.3) pos.y -= 9 * (age - 0.3) * (age - 0.3) * sc;
-          size = 0.24 * sc * (e.size || 1) * (age < 0.3 ? 0.8 : 1); col = new THREE.Color(0.3, 0.6, 1); op = 1 - u * u * u;
+          const run = Math.min(age, 0.35) / 0.35;                    // 0 = under the eye .. 1 = at the jaw
+          const cheek = new THREE.Vector3(side * 0.27 * (e.spread || 1), 0.0 - run * 0.48, -0.615).applyMatrix4(a.head.matrixWorld);
+          pos = cheek; if (age > 0.35) pos.y -= 9 * (age - 0.35) * (age - 0.35) * sc;
+          size = 0.15 * sc * (e.size || 1) * (age < 0.08 ? age / 0.08 : 1); col = new THREE.Color(0.35, 0.7, 1); op = age > 0.35 ? 1 - (age - 0.35) / 0.4 : 1;
         } else if (e.kind === 'shards') {
           const v = spread.clone().multiplyScalar(7); v.y = 3 + r2 * 5;
           pos = o.clone().addScaledVector(v, age); pos.y -= 9 * age * age; size = 0.22; col = new THREE.Color(...(e.color || [1, 0.96, 0.85])); op = 1 - u * u;
@@ -1062,6 +1063,7 @@ export async function init() {
           }
         }
       }
+      if (a.spec.armSpread) { pose.rSz += a.spec.armSpread; pose.lSz -= a.spec.armSpread; }   // arms rest a little out (skirts, coats)
       a.rS.rotation.set(pose.rSx, 0, pose.rSz);
       a.lS.rotation.set(pose.lSx, 0, pose.lSz);
       a.rH.rotation.set(pose.rHx, 0, 0);

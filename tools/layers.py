@@ -31,11 +31,10 @@ def _mat(m):
 def coat(m, length=2.0, open_w=0.5, top=1.0):
     """Jacket / cardigan / track top body: back, sides, two front panels (gap open_w in the middle), shoulders."""
     y = top - length / 2
-    out = [_p('torso', [2 + 2 * T, length, T], [0, y, 0.5 + T / 2], **_mat(m)),
-           _p('torso', [T, length, 1 + 2 * T], [1 + T / 2, y, 0], **_mat(m)),
-           _p('torso', [T, length, 1 + 2 * T], [-1 - T / 2, y, 0], **_mat(m)),
-           _p('torso', [2 + 2 * T, T, 1 + 2 * T], [0, top + T / 2 - 0.001, 0], **_mat(m))]
-    w = (2 + 2 * T - open_w) / 2
+    # the R6 arms cover the torso's sides, so a coat is front + back + shoulders, exactly 2 wide (nothing pokes into the arms)
+    out = [_p('torso', [2.0, length, T], [0, y, 0.5 + T / 2], **_mat(m)),
+           _p('torso', [2.0, T, 1 + 2 * T], [0, top + T / 2 - 0.001, 0], **_mat(m))]
+    w = (2.0 - open_w) / 2
     for s in (-1, 1):
         out.append(_p('torso', [w, length, T], [s * (open_w / 2 + w / 2), y, -0.5 - T / 2], **_mat(m)))
     return out
@@ -44,15 +43,13 @@ def coat(m, length=2.0, open_w=0.5, top=1.0):
 def vest(m, v_depth=0.55, open_w=0.6, length=1.92):
     """Waistcoat: closed below a V opening at the neck (open_w wide, v_depth deep)."""
     top, y = 1.0, 1.0 - length / 2
-    out = [_p('torso', [2 + 2 * T, length, T], [0, y, 0.5 + T / 2], **_mat(m)),
-           _p('torso', [T, length, 1 + 2 * T], [1 + T / 2, y, 0], **_mat(m)),
-           _p('torso', [T, length, 1 + 2 * T], [-1 - T / 2, y, 0], **_mat(m))]
+    out = [_p('torso', [2.0, length, T], [0, y, 0.5 + T / 2], **_mat(m))]
     low = length - v_depth
-    out.append(_p('torso', [2 + 2 * T, low, T], [0, top - v_depth - low / 2, -0.5 - T / 2], **_mat(m)))
-    w = (2 + 2 * T - open_w) / 2
+    out.append(_p('torso', [2.0, low, T], [0, top - v_depth - low / 2, -0.5 - T / 2], **_mat(m)))
+    w = (2.0 - open_w) / 2
     for s in (-1, 1):
         out.append(_p('torso', [w, v_depth, T], [s * (open_w / 2 + w / 2), top - v_depth / 2, -0.5 - T / 2], **_mat(m)))
-        out.append(_p('torso', [w, T, 1 + 2 * T], [s * (open_w / 2 + w / 2), top + T / 2 - 0.001, 0], **_mat(m)))
+        out.append(_p('torso', [w, T, 1 + 2 * T], [s * (open_w / 2 + w / 2), top + T / 2 - 0.001, 0], **_mat(m)))   # shoulder straps
     return out
 
 

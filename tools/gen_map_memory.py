@@ -61,8 +61,9 @@ CREAM = (244, 234, 206)
 WHITE = (245, 245, 240)
 
 
-def jar(x, y, z, kind='gold', s=1.0, tag=None, name='Jar'):
-    """static memory jar (same look as the 'jar_*' models): light volume, hot core, glass, cork"""
+def jar(x, y, z, kind='gold', s=1.0, tag=None, name='Jar', face=0):
+    """static memory jar (same look as the 'jar_*' models): light volume, hot core, glass, cork.
+    face = which way its price tag looks: 0 = -Z (into the shop from the back wall), 180 = +Z, 90 = -X, -90 = +X"""
     H = 0.85 * s
     c = MEM[kind] if isinstance(kind, str) else kind
     lv = H * 0.74
@@ -71,7 +72,10 @@ def jar(x, y, z, kind='gold', s=1.0, tag=None, name='Jar'):
     add('Cylinder', (H * 0.8, 0.72 * s, 0.72 * s), (x, y + H * 0.4, z), GLASS, 'Glass', rot=(0, 0, 90), name=name + 'Glass', transp=0.86)
     add('Cylinder', (0.2 * s, 0.4 * s, 0.4 * s), (x, y + H + 0.06 * s, z), (176, 130, 84), 'Wood', rot=(0, 0, 90), name=name + 'Cork')
     if tag:
-        add('Block', (0.4 * s, 0.26 * s, 0.03), (x + 0.12 * s, y + H * 0.5, z - 0.4 * s), CREAM, name=name + 'Tag',
+        a = math.radians(face)
+        ox, oz = 0.12 * s, -0.4 * s                       # tag offset in front of the jar, turned with it
+        tx, tz = ox * math.cos(a) + oz * math.sin(a), -ox * math.sin(a) + oz * math.cos(a)
+        add('Block', (0.4 * s, 0.26 * s, 0.03), (x + tx, y + H * 0.5, z + tz), CREAM, name=name + 'Tag', rot=(0, face, 0),
             text={'text': tag, 'color': [60, 30, 20], 'bg': list(CREAM), 'size': 60})
 
 
@@ -119,9 +123,20 @@ for x in (67.85, 82.15):
 add('Block', (14.4, 0.3, 3.4), (75, 8.75, SF - 1.7), DB, 'Wood', name='DisplayTop')
 add('Block', (14.0, 1.2, 3.0), (75, 1.6, SF - 1.6), (150, 30, 40), 'Fabric', name='DisplayStage')
 add('Block', (3.0, 0.5, 1.8), (75, 2.45, SF - 1.3), (120, 20, 30), 'Fabric', name='DisplayPedestal')
+
+
+def cushion(x, y, z, name='Cushion'):
+    """a red velvet cushion with gold tassels; y = the surface it sits on (its top is y + 0.34)"""
+    add('Ball', (1.7, 0.42, 1.7), (x, y + 0.17, z), (176, 20, 36), 'Fabric', name=name)
+    add('Ball', (1.1, 0.18, 1.1), (x, y + 0.3, z), (196, 34, 50), 'Fabric', name=name)
+    for dx, dz in ((-0.72, -0.72), (0.72, -0.72), (-0.72, 0.72), (0.72, 0.72)):
+        add('Ball', (0.18, 0.26, 0.18), (x + dx, y + 0.1, z + dz), (230, 186, 60), 'Fabric', name=name + 'Tassel')
+
+
+cushion(75, 2.7, SF - 1.3)
 add('Block', (12.8, 0.12, 0.12), (75, 8.5, SF - 0.6), (255, 236, 180), 'Neon', name='DisplayLight', light={'color': [255, 220, 160], 'i': 22, 'r': 10})
 for x, k in ((69.6, 'blue'), (71.3, 'gold'), (78.7, 'red'), (80.4, 'gold')):
-    jar(x, 2.2, SF - 1.6, k, 0.9, tag='$' + str(R.choice([20, 40, 60])))
+    jar(x, 2.2, SF - 1.6, k, 0.9, tag='$' + str(R.choice([20, 40, 60])), face=180)
 for x, k in ((70.4, 'gold'), (79.6, 'blue')):
     add('Block', (1.8, 0.2, 1.2), (x, 4.6, BACK + 0.8), (120, 80, 50), 'Wood', name='DisplayShelf')
     jar(x, 4.7, BACK + 0.8, k, 0.8)
@@ -138,7 +153,7 @@ add('Block', (4.4, 8.6, 0.3), (88.0, 4.5, BACK + 0.15), (40, 28, 22), name='Door
 for x in (85.9, 90.1):
     add('Block', (0.3, 8.6, 3.4), (x, 4.5, SF - 1.7), (40, 28, 22), name='DoorRecessSide')
 add('Block', (4.4, 0.3, 3.4), (88.0, 8.75, SF - 1.7), (40, 28, 22), name='DoorRecessTop')
-add('Block', (4.0, 0.4, 3.4), (88.0, 0.2, SF - 1.7), (110, 80, 54), 'WoodPlanks', name='DoorRecessFloor')
+add('Block', (4.0, 0.4, 3.4), (88.0, 0.0, SF - 1.7), (110, 80, 54), 'WoodPlanks', name='DoorRecessFloor')
 # door
 DX = 88.0
 for x in (DX - 2.3, DX + 2.3):                       # door frame: two jambs + a lintel (an open doorway, not a slab)
@@ -164,6 +179,10 @@ for (dx, dz, k) in ((-0.9, -0.4, 'blue'), (0.0, -0.5, 'blue'), (0.9, -0.3, 'gold
 for x in (66.8, 95.2):
     add('Block', (1.6, 1.4, 1.6), (x, 0.9, -20.5), (90, 90, 96), 'Concrete', name='Planter')
     add('Ball', (2.0, 1.8, 2.0), (x, 2.3, -20.5), (60, 130, 60), 'Grass', name='PlanterBush')
+
+# ================================================================ the baker's porch light (so the couple's faces read)
+add('Block', (0.7, 1.0, 0.6), (-110.4, 7.2, -26.6), (255, 232, 180), 'Neon', name='PorchLamp', light={'color': [255, 226, 180], 'i': 26, 'r': 16})
+add('Block', (0.2, 0.2, 0.6), (-110.4, 7.9, -26.8), (40, 40, 44), 'Metal', name='PorchLampArm')
 
 # ================================================================ lemonade corner: (prop) ; a little chalk arrow on the sidewalk
 add('Block', (2.4, 0.05, 0.4), (-36, 0.43, -11.6), (250, 230, 120), name='ChalkArrow', rot=(0, 20, 0))
@@ -257,8 +276,9 @@ add('Block', (0.25, 7.0, 0.4), (X0 + 8, 5.1, -13.3), GREEN, 'Wood', name='Window
 add('Block', (12.0, 0.6, 2.6), (X0 + 8, 2.3, -11.4), (150, 30, 40), 'Fabric', name='DisplayStageIn')
 add('Block', (12.0, 2.0, 0.3), (X0 + 8, 1.0, -10.2), (96, 62, 38), 'WoodPlanks', name='DisplayFront')
 add('Block', (2.4, 0.4, 1.6), (X0 + 8, 2.8, -11.4), (120, 20, 30), 'Fabric', name='DisplayPedestalIn')
+cushion(X0 + 8, 3.0, -11.4, name='CushionIn')
 for x, k in ((3.6, 'blue'), (5.2, 'gold'), (10.8, 'red'), (12.4, 'gold')):
-    jar(X0 + x, 2.6, -11.6, k, 0.9, tag='$' + str(R.choice([20, 40, 60])))
+    jar(X0 + x, 2.6, -11.6, k, 0.9, tag='$' + str(R.choice([20, 40, 60])), face=180)
 # outside the window and door: sidewalk, road, houses across the street (backdrop, lit by the sun)
 add('Block', (60, 0.4, 6), (X0, 0.0, -17.0), (186, 182, 174), 'Concrete', name='OutWalk')
 add('Block', (60, 0.2, 14), (X0, -0.05, -27.0), (60, 60, 64), 'Asphalt', name='OutRoad')
@@ -274,7 +294,7 @@ for side in (-1, 1):
         add('Block', (1.6, 0.3, 20), (xw, ty - 0.15, 0.5), WOOD, 'WoodPlanks', name='SideShelf')
         for k in range(11):
             jar(xw + side * 0.1, ty, -8.8 + k * 1.85, R.choice(['gold', 'gold', 'blue', 'red', 'blue']), R.uniform(0.85, 1.1),
-                tag=('$' + str(R.choice([5, 10, 20, 40]))) if R.random() < 0.3 else None)
+                tag=('$' + str(R.choice([5, 10, 20, 40]))) if R.random() < 0.3 else None, face=-90 if side < 0 else 90)
     add('Block', (1.8, 11.0, 0.4), (xw, 5.6, -9.9), WOOD, 'Wood', name='ShelfEnd')
     add('Block', (1.8, 11.0, 0.4), (xw, 5.6, 10.9), WOOD, 'Wood', name='ShelfEnd')
 for side in (-1, 1):
@@ -283,14 +303,18 @@ for side in (-1, 1):
         add('Block', (9.0, 0.3, 1.5), (xc, ty - 0.15, 12.3), WOOD, 'WoodPlanks', name='BackShelf')
         for k in range(6):
             jar(xc - 3.6 + k * 1.45, ty, 12.3, R.choice(['gold', 'blue', 'red', 'gold']), R.uniform(0.85, 1.05))
+# Mia's jar gets its own little stand on the back wall (beside the rule sign)
+add('Block', (1.8, 0.3, 1.5), (X0 + 4.4, 9.25, 12.3), WOOD, 'WoodPlanks', name='NFSShelf')
+add('Block', (0.3, 0.6, 0.3), (X0 + 4.4, 8.8, 12.9), WOOD, 'Wood', name='NFSBracket')
+cushion(X0 + 4.4, 9.4, 12.3, name='NFSCushion')
 # the counter: wood base, glass-topped case with jars inside, a cash register
 add('Block', (18, 3.4, 2.4), (X0, 1.9, 4.0), (100, 64, 38), 'WoodPlanks', name='Counter')
 add('Block', (18.4, 0.3, 2.8), (X0, 3.75, 4.0), (70, 44, 26), 'Wood', name='CounterTop')
 add('Block', (12, 1.8, 0.2), (X0 - 1, 2.2, 2.75), GLASS, 'Glass', name='CounterGlass', transp=0.6)
 for k in range(6):
     jar(X0 - 6 + k * 2.0, 1.3, 3.5, R.choice(['gold', 'blue', 'red']), 0.8)
-add('Block', (2.4, 1.6, 1.8), (X0 + 6.5, 4.7, 4.4), (180, 150, 70), 'Metal', name='Register')
-add('Block', (1.6, 0.6, 0.1), (X0 + 6.5, 5.6, 3.48), (20, 30, 20), 'Neon', name='RegisterScreen', text={'text': '$0.00', 'color': [90, 255, 120], 'bg': [20, 30, 20]})
+add('Block', (2.4, 1.6, 1.8), (X0 + 8.0, 4.7, 4.4), (180, 150, 70), 'Metal', name='Register')
+add('Block', (1.6, 0.6, 0.1), (X0 + 8.0, 5.6, 3.48), (20, 30, 20), 'Neon', name='RegisterScreen', text={'text': '$0.00', 'color': [90, 255, 120], 'bg': [20, 30, 20]})
 # stool behind the counter, a rug, lamps
 add('Cylinder', (2.6, 1.4, 1.4), (X0 + 4.5, 1.5, 8.8), (100, 64, 38), 'Wood', rot=(0, 0, 90), name='Stool')
 add('Block', (14, 0.1, 8), (X0, 0.25, -4.0), (140, 40, 50), 'Fabric', name='ShopRug')
@@ -315,16 +339,16 @@ add('Block', (1.6, 1.6, 0.2), (X1 + 14, 10.5, -12.85), WHITE, name='ClassClock')
 
 
 def double_desk(x, z):
-    add('Block', (8.6, 0.3, 2.4), (x, 3.0, z - 1.9), (210, 190, 150), 'WoodPlanks', name='Desk')
+    add('Block', (8.6, 0.3, 2.4), (x, 3.0, z - 2.7), (210, 190, 150), 'WoodPlanks', name='Desk')
     for sx in (-1, 1):
-        add('Block', (0.3, 2.8, 2.0), (x + sx * 4.1, 1.5, z - 1.9), (80, 80, 88), 'Metal', name='DeskLeg')
+        add('Block', (0.3, 2.8, 2.0), (x + sx * 4.1, 1.5, z - 2.7), (80, 80, 88), 'Metal', name='DeskLeg')
         chair(x + sx * 2.3, z, 0, name='ClassChair')
 
 
 for row_z in (-4.0, 1.0, 6.0):
     for x in (-11.0, 0.0, 11.0):
         double_desk(X1 + x, row_z)
-for (x, y, z) in ((-1.4, 3.2, -6.0), (9.0, 3.2, 4.1)):
+for (x, y, z) in ((-1.4, 3.2, -6.8), (9.0, 3.2, 3.3)):
     add('Block', (1.2, 0.2, 0.9), (X1 + x, y, z), (250, 250, 245), name='Notebook')
 for (x, z) in ((-8, 0), (8, 0)):
     add('Block', (2.4, 0.5, 2.4), (X1 + x, 12.9, z), (255, 250, 230), 'Neon', name='ClassLight', light={'color': [255, 245, 225], 'i': 40, 'r': 30})
