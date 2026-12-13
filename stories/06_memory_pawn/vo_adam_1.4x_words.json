@@ -1,0 +1,3037 @@
+[
+{
+"text": "In",
+"start": 0.113,
+"end": 0.298
+},
+{
+"text": "this",
+"start": 0.298,
+"end": 0.564
+},
+{
+"text": "world,",
+"start": 0.564,
+"end": 0.872
+},
+{
+"text": "you",
+"start": 0.981,
+"end": 1.14
+},
+{
+"text": "can",
+"start": 1.14,
+"end": 1.298
+},
+{
+"text": "sell",
+"start": 1.298,
+"end": 1.486
+},
+{
+"text": "your",
+"start": 1.486,
+"end": 1.673
+},
+{
+"text": "memories",
+"start": 1.673,
+"end": 1.976
+},
+{
+"text": "at",
+"start": 1.976,
+"end": 2.106
+},
+{
+"text": "Old",
+"start": 2.106,
+"end": 2.264
+},
+{
+"text": "Gus's",
+"start": 2.264,
+"end": 2.481
+},
+{
+"text": "pawn",
+"start": 2.481,
+"end": 2.668
+},
+{
+"text": "shop.",
+"start": 2.668,
+"end": 2.856
+},
+{
+"text": "They",
+"start": 3.261,
+"end": 3.438
+},
+{
+"text": "come",
+"start": 3.438,
+"end": 3.615
+},
+{
+"text": "out",
+"start": 3.615,
+"end": 3.764
+},
+{
+"text": "as",
+"start": 3.764,
+"end": 3.887
+},
+{
+"text": "little",
+"start": 3.887,
+"end": 4.118
+},
+{
+"text": "glass",
+"start": 4.118,
+"end": 4.322
+},
+{
+"text": "jars",
+"start": 4.322,
+"end": 4.498
+},
+{
+"text": "of",
+"start": 4.498,
+"end": 4.621
+},
+{
+"text": "light.",
+"start": 4.621,
+"end": 4.825
+},
+{
+"text": "Happy",
+"start": 5.175,
+"end": 5.456
+},
+{
+"text": "ones",
+"start": 5.456,
+"end": 5.7
+},
+{
+"text": "glow",
+"start": 5.7,
+"end": 5.944
+},
+{
+"text": "gold.",
+"start": 5.944,
+"end": 6.188
+},
+{
+"text": "Sad",
+"start": 6.484,
+"end": 6.694
+},
+{
+"text": "ones",
+"start": 6.694,
+"end": 6.942
+},
+{
+"text": "glow",
+"start": 6.942,
+"end": 7.189
+},
+{
+"text": "blue.",
+"start": 7.189,
+"end": 7.437
+},
+{
+"text": "Scary",
+"start": 7.795,
+"end": 8.11
+},
+{
+"text": "ones",
+"start": 8.11,
+"end": 8.383
+},
+{
+"text": "glow",
+"start": 8.383,
+"end": 8.656
+},
+{
+"text": "red.",
+"start": 8.656,
+"end": 8.887
+},
+{
+"text": "You",
+"start": 9.371,
+"end": 9.488
+},
+{
+"text": "see,",
+"start": 9.488,
+"end": 9.605
+},
+{
+"text": "everybody",
+"start": 9.841,
+"end": 10.204
+},
+{
+"text": "in",
+"start": 10.204,
+"end": 10.346
+},
+{
+"text": "town",
+"start": 10.346,
+"end": 10.552
+},
+{
+"text": "sells",
+"start": 10.552,
+"end": 10.788
+},
+{
+"text": "something.",
+"start": 10.788,
+"end": 11.152
+},
+{
+"text": "The",
+"start": 11.553,
+"end": 11.692
+},
+{
+"text": "baker",
+"start": 11.692,
+"end": 11.881
+},
+{
+"text": "sold",
+"start": 11.881,
+"end": 12.044
+},
+{
+"text": "the",
+"start": 12.044,
+"end": 12.183
+},
+{
+"text": "memory",
+"start": 12.183,
+"end": 12.397
+},
+{
+"text": "of",
+"start": 12.397,
+"end": 12.51
+},
+{
+"text": "his",
+"start": 12.51,
+"end": 12.649
+},
+{
+"text": "wedding",
+"start": 12.649,
+"end": 12.888
+},
+{
+"text": "to",
+"start": 12.888,
+"end": 13.002
+},
+{
+"text": "fix",
+"start": 13.002,
+"end": 13.14
+},
+{
+"text": "his",
+"start": 13.14,
+"end": 13.279
+},
+{
+"text": "truck.",
+"start": 13.279,
+"end": 13.467
+},
+{
+"text": "Now",
+"start": 13.8,
+"end": 13.962
+},
+{
+"text": "he",
+"start": 13.962,
+"end": 14.095
+},
+{
+"text": "introduces",
+"start": 14.095,
+"end": 14.463
+},
+{
+"text": "himself",
+"start": 14.463,
+"end": 14.744
+},
+{
+"text": "to",
+"start": 14.744,
+"end": 14.876
+},
+{
+"text": "his",
+"start": 14.876,
+"end": 15.039
+},
+{
+"text": "wife",
+"start": 15.039,
+"end": 15.23
+},
+{
+"text": "every",
+"start": 15.23,
+"end": 15.452
+},
+{
+"text": "morning.",
+"start": 15.452,
+"end": 15.732
+},
+{
+"text": "Kids",
+"start": 16.14,
+"end": 16.379
+},
+{
+"text": "buy",
+"start": 16.379,
+"end": 16.582
+},
+{
+"text": "cheap",
+"start": 16.582,
+"end": 16.858
+},
+{
+"text": "jars",
+"start": 16.858,
+"end": 17.097
+},
+{
+"text": "for",
+"start": 17.097,
+"end": 17.3
+},
+{
+"text": "five",
+"start": 17.3,
+"end": 17.54
+},
+{
+"text": "bucks,",
+"start": 17.54,
+"end": 17.816
+},
+{
+"text": "just",
+"start": 18.014,
+"end": 18.178
+},
+{
+"text": "to",
+"start": 18.178,
+"end": 18.292
+},
+{
+"text": "remember",
+"start": 18.292,
+"end": 18.557
+},
+{
+"text": "a",
+"start": 18.557,
+"end": 18.645
+},
+{
+"text": "beach",
+"start": 18.645,
+"end": 18.834
+},
+{
+"text": "trip",
+"start": 18.834,
+"end": 18.998
+},
+{
+"text": "they",
+"start": 18.998,
+"end": 19.162
+},
+{
+"text": "never",
+"start": 19.162,
+"end": 19.351
+},
+{
+"text": "took.",
+"start": 19.351,
+"end": 19.515
+},
+{
+"text": "And",
+"start": 19.903,
+"end": 20.054
+},
+{
+"text": "my",
+"start": 20.054,
+"end": 20.176
+},
+{
+"text": "neighbour's",
+"start": 20.176,
+"end": 20.545
+},
+{
+"text": "grandma",
+"start": 20.545,
+"end": 20.805
+},
+{
+"text": "sold",
+"start": 20.805,
+"end": 20.982
+},
+{
+"text": "the",
+"start": 20.982,
+"end": 21.132
+},
+{
+"text": "memory",
+"start": 21.132,
+"end": 21.364
+},
+{
+"text": "of",
+"start": 21.364,
+"end": 21.487
+},
+{
+"text": "her",
+"start": 21.487,
+"end": 21.637
+},
+{
+"text": "bad",
+"start": 21.637,
+"end": 21.788
+},
+{
+"text": "knee.",
+"start": 21.788,
+"end": 21.965
+},
+{
+"text": "She",
+"start": 22.346,
+"end": 22.526
+},
+{
+"text": "still",
+"start": 22.526,
+"end": 22.77
+},
+{
+"text": "limps.",
+"start": 22.77,
+"end": 23.015
+},
+{
+"text": "She",
+"start": 23.261,
+"end": 23.394
+},
+{
+"text": "just",
+"start": 23.394,
+"end": 23.552
+},
+{
+"text": "doesn't",
+"start": 23.552,
+"end": 23.782
+},
+{
+"text": "know",
+"start": 23.782,
+"end": 23.94
+},
+{
+"text": "why.",
+"start": 23.94,
+"end": 24.073
+},
+{
+"text": "There's",
+"start": 24.524,
+"end": 24.788
+},
+{
+"text": "only",
+"start": 24.788,
+"end": 24.969
+},
+{
+"text": "one",
+"start": 24.969,
+"end": 25.122
+},
+{
+"text": "rule,",
+"start": 25.122,
+"end": 25.302
+},
+{
+"text": "painted",
+"start": 25.489,
+"end": 25.761
+},
+{
+"text": "above",
+"start": 25.761,
+"end": 25.976
+},
+{
+"text": "Gus's",
+"start": 25.976,
+"end": 26.191
+},
+{
+"text": "counter.",
+"start": 26.191,
+"end": 26.464
+},
+{
+"text": "Never",
+"start": 26.828,
+"end": 27.084
+},
+{
+"text": "tell",
+"start": 27.084,
+"end": 27.307
+},
+{
+"text": "anyone",
+"start": 27.307,
+"end": 27.597
+},
+{
+"text": "about",
+"start": 27.597,
+"end": 27.854
+},
+{
+"text": "a",
+"start": 27.854,
+"end": 27.974
+},
+{
+"text": "memory",
+"start": 27.974,
+"end": 28.265
+},
+{
+"text": "they",
+"start": 28.265,
+"end": 28.487
+},
+{
+"text": "sold.",
+"start": 28.487,
+"end": 28.71
+},
+{
+"text": "If",
+"start": 29.017,
+"end": 29.158
+},
+{
+"text": "you",
+"start": 29.158,
+"end": 29.331
+},
+{
+"text": "do,",
+"start": 29.331,
+"end": 29.472
+},
+{
+"text": "the",
+"start": 29.673,
+"end": 29.871
+},
+{
+"text": "jar",
+"start": 29.871,
+"end": 30.069
+},
+{
+"text": "shatters,",
+"start": 30.069,
+"end": 30.447
+},
+{
+"text": "and",
+"start": 30.56,
+"end": 30.712
+},
+{
+"text": "it's",
+"start": 30.712,
+"end": 30.893
+},
+{
+"text": "gone",
+"start": 30.893,
+"end": 31.074
+},
+{
+"text": "forever.",
+"start": 31.074,
+"end": 31.337
+},
+{
+"text": "Oh,",
+"start": 31.774,
+"end": 31.895
+},
+{
+"text": "and",
+"start": 31.895,
+"end": 32.042
+},
+{
+"text": "once",
+"start": 32.236,
+"end": 32.473
+},
+{
+"text": "you",
+"start": 32.799,
+"end": 32.991
+},
+{
+"text": "sell",
+"start": 32.991,
+"end": 33.218
+},
+{
+"text": "a",
+"start": 33.218,
+"end": 33.339
+},
+{
+"text": "memory,",
+"start": 33.339,
+"end": 33.636
+},
+{
+"text": "you",
+"start": 33.92,
+"end": 34.057
+},
+{
+"text": "forget",
+"start": 34.057,
+"end": 34.268
+},
+{
+"text": "you",
+"start": 34.268,
+"end": 34.405
+},
+{
+"text": "ever",
+"start": 34.405,
+"end": 34.567
+},
+{
+"text": "sold",
+"start": 34.567,
+"end": 34.728
+},
+{
+"text": "it.",
+"start": 34.728,
+"end": 34.84
+},
+{
+"text": "Me?",
+"start": 35.313,
+"end": 35.522
+},
+{
+"text": "I'm",
+"start": 35.926,
+"end": 36.056
+},
+{
+"text": "the",
+"start": 36.056,
+"end": 36.186
+},
+{
+"text": "only",
+"start": 36.186,
+"end": 36.34
+},
+{
+"text": "kid",
+"start": 36.34,
+"end": 36.47
+},
+{
+"text": "at",
+"start": 36.47,
+"end": 36.577
+},
+{
+"text": "school",
+"start": 36.577,
+"end": 36.778
+},
+{
+"text": "without",
+"start": 36.778,
+"end": 37.003
+},
+{
+"text": "a",
+"start": 37.003,
+"end": 37.086
+},
+{
+"text": "best",
+"start": 37.086,
+"end": 37.24
+},
+{
+"text": "friend.",
+"start": 37.24,
+"end": 37.441
+},
+{
+"text": "Never",
+"start": 37.773,
+"end": 37.96
+},
+{
+"text": "had",
+"start": 37.96,
+"end": 38.097
+},
+{
+"text": "one.",
+"start": 38.097,
+"end": 38.234
+},
+{
+"text": "There's",
+"start": 38.66,
+"end": 38.888
+},
+{
+"text": "a",
+"start": 38.888,
+"end": 38.972
+},
+{
+"text": "girl",
+"start": 38.972,
+"end": 39.128
+},
+{
+"text": "in",
+"start": 39.128,
+"end": 39.237
+},
+{
+"text": "my",
+"start": 39.237,
+"end": 39.345
+},
+{
+"text": "class,",
+"start": 39.345,
+"end": 39.525
+},
+{
+"text": "Mia,",
+"start": 39.633,
+"end": 39.91
+},
+{
+"text": "who",
+"start": 40.109,
+"end": 40.264
+},
+{
+"text": "saves",
+"start": 40.264,
+"end": 40.474
+},
+{
+"text": "me",
+"start": 40.474,
+"end": 40.6
+},
+{
+"text": "a",
+"start": 40.6,
+"end": 40.699
+},
+{
+"text": "seat",
+"start": 40.699,
+"end": 40.881
+},
+{
+"text": "every",
+"start": 40.881,
+"end": 41.091
+},
+{
+"text": "single",
+"start": 41.091,
+"end": 41.33
+},
+{
+"text": "day,",
+"start": 41.33,
+"end": 41.484
+},
+{
+"text": "even",
+"start": 41.77,
+"end": 41.918
+},
+{
+"text": "though",
+"start": 41.918,
+"end": 42.111
+},
+{
+"text": "we've",
+"start": 42.111,
+"end": 42.282
+},
+{
+"text": "never",
+"start": 42.282,
+"end": 42.453
+},
+{
+"text": "really",
+"start": 42.453,
+"end": 42.646
+},
+{
+"text": "talked.",
+"start": 42.646,
+"end": 42.84
+},
+{
+"text": "Weird,",
+"start": 43.126,
+"end": 43.57
+},
+{
+"text": "right?",
+"start": 43.57,
+"end": 44.015
+},
+{
+"text": "Then",
+"start": 44.471,
+"end": 44.675
+},
+{
+"text": "last",
+"start": 44.675,
+"end": 44.878
+},
+{
+"text": "Friday,",
+"start": 44.878,
+"end": 45.145
+},
+{
+"text": "I",
+"start": 45.309,
+"end": 45.431
+},
+{
+"text": "walked",
+"start": 45.431,
+"end": 45.727
+},
+{
+"text": "past",
+"start": 45.727,
+"end": 45.954
+},
+{
+"text": "Gus's",
+"start": 45.954,
+"end": 46.216
+},
+{
+"text": "window,",
+"start": 46.216,
+"end": 46.513
+},
+{
+"text": "and",
+"start": 46.513,
+"end": 46.704
+},
+{
+"text": "I",
+"start": 46.704,
+"end": 46.827
+},
+{
+"text": "froze.",
+"start": 46.827,
+"end": 47.088
+},
+{
+"text": "Right",
+"start": 47.405,
+"end": 47.573
+},
+{
+"text": "in",
+"start": 47.573,
+"end": 47.674
+},
+{
+"text": "the",
+"start": 47.674,
+"end": 47.798
+},
+{
+"text": "middle,",
+"start": 47.798,
+"end": 47.988
+},
+{
+"text": "glowing",
+"start": 48.193,
+"end": 48.437
+},
+{
+"text": "brighter",
+"start": 48.437,
+"end": 48.706
+},
+{
+"text": "than",
+"start": 48.706,
+"end": 48.873
+},
+{
+"text": "anything",
+"start": 48.873,
+"end": 49.142
+},
+{
+"text": "in",
+"start": 49.142,
+"end": 49.258
+},
+{
+"text": "the",
+"start": 49.258,
+"end": 49.399
+},
+{
+"text": "shop,",
+"start": 49.399,
+"end": 49.566
+},
+{
+"text": "was",
+"start": 49.778,
+"end": 49.998
+},
+{
+"text": "a",
+"start": 49.998,
+"end": 50.138
+},
+{
+"text": "jar",
+"start": 50.138,
+"end": 50.359
+},
+{
+"text": "with",
+"start": 50.359,
+"end": 50.619
+},
+{
+"text": "a",
+"start": 50.619,
+"end": 50.759
+},
+{
+"text": "tag",
+"start": 50.759,
+"end": 50.979
+},
+{
+"text": "on",
+"start": 50.979,
+"end": 51.159
+},
+{
+"text": "it.",
+"start": 51.159,
+"end": 51.339
+},
+{
+"text": "\"REN.",
+"start": 51.339,
+"end": 51.56
+},
+{
+"text": "Best",
+"start": 52.033,
+"end": 52.242
+},
+{
+"text": "memory.",
+"start": 52.242,
+"end": 52.515
+},
+{
+"text": "Five",
+"start": 52.868,
+"end": 53.067
+},
+{
+"text": "hundred",
+"start": 53.067,
+"end": 53.356
+},
+{
+"text": "dollars.\"",
+"start": 53.356,
+"end": 53.646
+},
+{
+"text": "I",
+"start": 54.125,
+"end": 54.254
+},
+{
+"text": "ran",
+"start": 54.254,
+"end": 54.457
+},
+{
+"text": "inside.",
+"start": 54.457,
+"end": 54.77
+},
+{
+"text": "\"Gus,",
+"start": 55.083,
+"end": 55.353
+},
+{
+"text": "what",
+"start": 55.533,
+"end": 55.697
+},
+{
+"text": "is",
+"start": 55.697,
+"end": 55.81
+},
+{
+"text": "that?",
+"start": 55.81,
+"end": 55.974
+},
+{
+"text": "I've",
+"start": 56.172,
+"end": 56.389
+},
+{
+"text": "never",
+"start": 56.389,
+"end": 56.639
+},
+{
+"text": "sold",
+"start": 56.639,
+"end": 56.856
+},
+{
+"text": "anything!\"",
+"start": 56.856,
+"end": 57.206
+},
+{
+"text": "Gus",
+"start": 57.726,
+"end": 57.866
+},
+{
+"text": "just",
+"start": 57.866,
+"end": 58.031
+},
+{
+"text": "looked",
+"start": 58.031,
+"end": 58.248
+},
+{
+"text": "up",
+"start": 58.248,
+"end": 58.362
+},
+{
+"text": "at",
+"start": 58.362,
+"end": 58.477
+},
+{
+"text": "the",
+"start": 58.477,
+"end": 58.617
+},
+{
+"text": "sign",
+"start": 58.617,
+"end": 58.782
+},
+{
+"text": "above",
+"start": 58.782,
+"end": 58.973
+},
+{
+"text": "his",
+"start": 58.973,
+"end": 59.113
+},
+{
+"text": "head.",
+"start": 59.113,
+"end": 59.278
+},
+{
+"text": "\"Some",
+"start": 59.687,
+"end": 59.876
+},
+{
+"text": "things",
+"start": 59.876,
+"end": 60.122
+},
+{
+"text": "you",
+"start": 60.122,
+"end": 60.282
+},
+{
+"text": "can't",
+"start": 60.282,
+"end": 60.499
+},
+{
+"text": "buy",
+"start": 60.499,
+"end": 60.659
+},
+{
+"text": "back,",
+"start": 60.659,
+"end": 60.847
+},
+{
+"text": "kid.\"",
+"start": 60.847,
+"end": 61.007
+},
+{
+"text": "Then",
+"start": 61.498,
+"end": 61.664
+},
+{
+"text": "the",
+"start": 61.664,
+"end": 61.805
+},
+{
+"text": "bell",
+"start": 61.805,
+"end": 61.971
+},
+{
+"text": "on",
+"start": 61.971,
+"end": 62.086
+},
+{
+"text": "the",
+"start": 62.086,
+"end": 62.227
+},
+{
+"text": "door",
+"start": 62.227,
+"end": 62.394
+},
+{
+"text": "rang.",
+"start": 62.394,
+"end": 62.56
+},
+{
+"text": "Mr.",
+"start": 62.879,
+"end": 63.061
+},
+{
+"text": "Vale",
+"start": 63.061,
+"end": 63.324
+},
+{
+"text": "walked",
+"start": 63.324,
+"end": 63.668
+},
+{
+"text": "in.",
+"start": 63.668,
+"end": 63.85
+},
+{
+"text": "The",
+"start": 64.072,
+"end": 64.266
+},
+{
+"text": "richest",
+"start": 64.266,
+"end": 64.601
+},
+{
+"text": "man",
+"start": 64.601,
+"end": 64.795
+},
+{
+"text": "in",
+"start": 64.795,
+"end": 64.954
+},
+{
+"text": "town.",
+"start": 64.954,
+"end": 65.184
+},
+{
+"text": "He's",
+"start": 65.52,
+"end": 65.711
+},
+{
+"text": "been",
+"start": 65.711,
+"end": 65.902
+},
+{
+"text": "buying",
+"start": 65.902,
+"end": 66.152
+},
+{
+"text": "gold",
+"start": 66.152,
+"end": 66.343
+},
+{
+"text": "jars",
+"start": 66.343,
+"end": 66.533
+},
+{
+"text": "for",
+"start": 66.533,
+"end": 66.695
+},
+{
+"text": "thirty",
+"start": 66.803,
+"end": 67.093
+},
+{
+"text": "years,",
+"start": 67.093,
+"end": 67.348
+},
+{
+"text": "and",
+"start": 67.485,
+"end": 67.66
+},
+{
+"text": "nobody",
+"start": 67.66,
+"end": 67.932
+},
+{
+"text": "has",
+"start": 67.932,
+"end": 68.108
+},
+{
+"text": "ever",
+"start": 68.108,
+"end": 68.316
+},
+{
+"text": "seen",
+"start": 68.316,
+"end": 68.523
+},
+{
+"text": "him",
+"start": 68.523,
+"end": 68.699
+},
+{
+"text": "smile.",
+"start": 68.699,
+"end": 68.939
+},
+{
+"text": "He",
+"start": 69.307,
+"end": 69.434
+},
+{
+"text": "tapped",
+"start": 69.434,
+"end": 69.672
+},
+{
+"text": "my",
+"start": 69.672,
+"end": 69.799
+},
+{
+"text": "jar",
+"start": 69.799,
+"end": 69.953
+},
+{
+"text": "with",
+"start": 69.953,
+"end": 70.136
+},
+{
+"text": "his",
+"start": 70.136,
+"end": 70.291
+},
+{
+"text": "cane.",
+"start": 70.291,
+"end": 70.473
+},
+{
+"text": "\"That",
+"start": 70.863,
+"end": 71.015
+},
+{
+"text": "one.",
+"start": 71.015,
+"end": 71.144
+},
+{
+"text": "I'll",
+"start": 71.445,
+"end": 71.583
+},
+{
+"text": "be",
+"start": 71.583,
+"end": 71.679
+},
+{
+"text": "back",
+"start": 71.679,
+"end": 71.818
+},
+{
+"text": "at",
+"start": 71.818,
+"end": 71.913
+},
+{
+"text": "five",
+"start": 71.913,
+"end": 72.052
+},
+{
+"text": "with",
+"start": 72.052,
+"end": 72.191
+},
+{
+"text": "the",
+"start": 72.191,
+"end": 72.308
+},
+{
+"text": "money.\"",
+"start": 72.308,
+"end": 72.468
+},
+{
+"text": "It",
+"start": 72.983,
+"end": 73.101
+},
+{
+"text": "was",
+"start": 73.101,
+"end": 73.245
+},
+{
+"text": "three",
+"start": 73.245,
+"end": 73.442
+},
+{
+"text": "o'clock.",
+"start": 73.442,
+"end": 73.691
+},
+{
+"text": "I",
+"start": 73.955,
+"end": 74.063
+},
+{
+"text": "had",
+"start": 74.063,
+"end": 74.234
+},
+{
+"text": "two",
+"start": 74.234,
+"end": 74.404
+},
+{
+"text": "hours",
+"start": 74.404,
+"end": 74.637
+},
+{
+"text": "to",
+"start": 74.637,
+"end": 74.776
+},
+{
+"text": "find",
+"start": 74.776,
+"end": 74.978
+},
+{
+"text": "five",
+"start": 74.978,
+"end": 75.179
+},
+{
+"text": "hundred",
+"start": 75.179,
+"end": 75.474
+},
+{
+"text": "dollars.",
+"start": 75.474,
+"end": 75.768
+},
+{
+"text": "I",
+"start": 76.044,
+"end": 76.156
+},
+{
+"text": "smashed",
+"start": 76.156,
+"end": 76.461
+},
+{
+"text": "my",
+"start": 76.461,
+"end": 76.605
+},
+{
+"text": "piggy",
+"start": 76.605,
+"end": 76.845
+},
+{
+"text": "bank.",
+"start": 76.845,
+"end": 77.054
+},
+{
+"text": "Thirty-seven",
+"start": 77.352,
+"end": 77.779
+},
+{
+"text": "dollars.",
+"start": 77.779,
+"end": 78.08
+},
+{
+"text": "I",
+"start": 78.343,
+"end": 78.435
+},
+{
+"text": "sold",
+"start": 78.435,
+"end": 78.606
+},
+{
+"text": "lemonade",
+"start": 78.606,
+"end": 78.882
+},
+{
+"text": "on",
+"start": 78.882,
+"end": 79.0
+},
+{
+"text": "the",
+"start": 79.0,
+"end": 79.145
+},
+{
+"text": "corner.",
+"start": 79.145,
+"end": 79.368
+},
+{
+"text": "Nine",
+"start": 79.615,
+"end": 79.875
+},
+{
+"text": "more.",
+"start": 79.875,
+"end": 80.135
+},
+{
+"text": "Four",
+"start": 80.4,
+"end": 80.586
+},
+{
+"text": "thirty.",
+"start": 80.586,
+"end": 80.829
+},
+{
+"text": "I",
+"start": 81.132,
+"end": 81.24
+},
+{
+"text": "ran",
+"start": 81.24,
+"end": 81.411
+},
+{
+"text": "back",
+"start": 81.411,
+"end": 81.613
+},
+{
+"text": "to",
+"start": 81.613,
+"end": 81.752
+},
+{
+"text": "Gus.",
+"start": 81.752,
+"end": 81.923
+},
+{
+"text": "\"Then",
+"start": 82.165,
+"end": 82.326
+},
+{
+"text": "I'll",
+"start": 82.326,
+"end": 82.487
+},
+{
+"text": "sell",
+"start": 82.487,
+"end": 82.647
+},
+{
+"text": "a",
+"start": 82.647,
+"end": 82.734
+},
+{
+"text": "memory!",
+"start": 82.734,
+"end": 82.944
+},
+{
+"text": "Take",
+"start": 83.108,
+"end": 83.27
+},
+{
+"text": "any",
+"start": 83.27,
+"end": 83.408
+},
+{
+"text": "of",
+"start": 83.408,
+"end": 83.521
+},
+{
+"text": "them!\"",
+"start": 83.521,
+"end": 83.683
+},
+{
+"text": "Gus",
+"start": 84.175,
+"end": 84.321
+},
+{
+"text": "put",
+"start": 84.321,
+"end": 84.467
+},
+{
+"text": "his",
+"start": 84.467,
+"end": 84.612
+},
+{
+"text": "hand",
+"start": 84.612,
+"end": 84.784
+},
+{
+"text": "on",
+"start": 84.784,
+"end": 84.904
+},
+{
+"text": "my",
+"start": 84.904,
+"end": 85.023
+},
+{
+"text": "head,",
+"start": 85.023,
+"end": 85.195
+},
+{
+"text": "listened,",
+"start": 85.372,
+"end": 85.691
+},
+{
+"text": "and",
+"start": 85.886,
+"end": 86.046
+},
+{
+"text": "frowned.",
+"start": 86.046,
+"end": 86.321
+},
+{
+"text": "\"Sorry,",
+"start": 86.704,
+"end": 86.989
+},
+{
+"text": "kid.",
+"start": 86.989,
+"end": 87.197
+},
+{
+"text": "Your",
+"start": 87.499,
+"end": 87.653
+},
+{
+"text": "memories",
+"start": 87.653,
+"end": 87.901
+},
+{
+"text": "aren't",
+"start": 87.901,
+"end": 88.102
+},
+{
+"text": "worth",
+"start": 88.102,
+"end": 88.279
+},
+{
+"text": "much.",
+"start": 88.279,
+"end": 88.433
+},
+{
+"text": "Not",
+"start": 88.698,
+"end": 88.881
+},
+{
+"text": "anymore.\"",
+"start": 88.881,
+"end": 89.196
+},
+{
+"text": "Four",
+"start": 89.679,
+"end": 89.958
+},
+{
+"text": "fifty-nine.",
+"start": 89.958,
+"end": 90.453
+},
+{
+"text": "The",
+"start": 90.82,
+"end": 90.97
+},
+{
+"text": "bell",
+"start": 90.97,
+"end": 91.148
+},
+{
+"text": "rang.",
+"start": 91.148,
+"end": 91.326
+},
+{
+"text": "Mr.",
+"start": 91.629,
+"end": 91.764
+},
+{
+"text": "Vale",
+"start": 91.764,
+"end": 91.958
+},
+{
+"text": "dropped",
+"start": 91.958,
+"end": 92.241
+},
+{
+"text": "a",
+"start": 92.241,
+"end": 92.346
+},
+{
+"text": "fat",
+"start": 92.346,
+"end": 92.51
+},
+{
+"text": "stack",
+"start": 92.51,
+"end": 92.734
+},
+{
+"text": "of",
+"start": 92.734,
+"end": 92.869
+},
+{
+"text": "cash",
+"start": 92.869,
+"end": 93.063
+},
+{
+"text": "on",
+"start": 93.063,
+"end": 93.197
+},
+{
+"text": "the",
+"start": 93.197,
+"end": 93.361
+},
+{
+"text": "counter.",
+"start": 93.361,
+"end": 93.645
+},
+{
+"text": "Then",
+"start": 93.991,
+"end": 94.167
+},
+{
+"text": "the",
+"start": 94.167,
+"end": 94.316
+},
+{
+"text": "bell",
+"start": 94.316,
+"end": 94.491
+},
+{
+"text": "rang",
+"start": 94.491,
+"end": 94.667
+},
+{
+"text": "again.",
+"start": 94.667,
+"end": 94.87
+},
+{
+"text": "It",
+"start": 95.143,
+"end": 95.28
+},
+{
+"text": "was",
+"start": 95.28,
+"end": 95.447
+},
+{
+"text": "Mia.",
+"start": 95.447,
+"end": 95.615
+},
+{
+"text": "She",
+"start": 95.874,
+"end": 96.016
+},
+{
+"text": "walked",
+"start": 96.016,
+"end": 96.235
+},
+{
+"text": "right",
+"start": 96.235,
+"end": 96.428
+},
+{
+"text": "past",
+"start": 96.428,
+"end": 96.595
+},
+{
+"text": "me",
+"start": 96.595,
+"end": 96.711
+},
+{
+"text": "and",
+"start": 96.711,
+"end": 96.853
+},
+{
+"text": "said,",
+"start": 96.853,
+"end": 97.02
+},
+{
+"text": "\"I'd",
+"start": 97.315,
+"end": 97.443
+},
+{
+"text": "like",
+"start": 97.443,
+"end": 97.595
+},
+{
+"text": "to",
+"start": 97.595,
+"end": 97.7
+},
+{
+"text": "sell",
+"start": 97.7,
+"end": 97.852
+},
+{
+"text": "a",
+"start": 97.852,
+"end": 97.934
+},
+{
+"text": "memory.",
+"start": 97.934,
+"end": 98.133
+},
+{
+"text": "And",
+"start": 98.4,
+"end": 98.55
+},
+{
+"text": "I",
+"start": 98.55,
+"end": 98.646
+},
+{
+"text": "want",
+"start": 98.646,
+"end": 98.824
+},
+{
+"text": "that",
+"start": 98.824,
+"end": 99.002
+},
+{
+"text": "jar",
+"start": 99.002,
+"end": 99.153
+},
+{
+"text": "as",
+"start": 99.153,
+"end": 99.277
+},
+{
+"text": "payment.\"",
+"start": 99.277,
+"end": 99.537
+},
+{
+"text": "Gus",
+"start": 99.976,
+"end": 100.219
+},
+{
+"text": "froze.",
+"start": 100.219,
+"end": 100.549
+},
+{
+"text": "\"Are",
+"start": 100.912,
+"end": 101.068
+},
+{
+"text": "you",
+"start": 101.068,
+"end": 101.223
+},
+{
+"text": "sure?\"",
+"start": 101.223,
+"end": 101.407
+},
+{
+"text": "She",
+"start": 101.771,
+"end": 101.939
+},
+{
+"text": "nodded.",
+"start": 101.939,
+"end": 102.199
+},
+{
+"text": "Golden",
+"start": 102.526,
+"end": 102.784
+},
+{
+"text": "light",
+"start": 102.784,
+"end": 103.011
+},
+{
+"text": "poured",
+"start": 103.011,
+"end": 103.269
+},
+{
+"text": "out",
+"start": 103.269,
+"end": 103.435
+},
+{
+"text": "of",
+"start": 103.435,
+"end": 103.572
+},
+{
+"text": "her",
+"start": 103.572,
+"end": 103.738
+},
+{
+"text": "head",
+"start": 103.738,
+"end": 103.935
+},
+{
+"text": "into",
+"start": 103.935,
+"end": 104.132
+},
+{
+"text": "a",
+"start": 104.132,
+"end": 104.239
+},
+{
+"text": "new",
+"start": 104.239,
+"end": 104.405
+},
+{
+"text": "jar,",
+"start": 104.405,
+"end": 104.572
+},
+{
+"text": "even",
+"start": 104.751,
+"end": 104.953
+},
+{
+"text": "brighter",
+"start": 104.953,
+"end": 105.278
+},
+{
+"text": "than",
+"start": 105.278,
+"end": 105.479
+},
+{
+"text": "mine.",
+"start": 105.479,
+"end": 105.681
+},
+{
+"text": "Mr.",
+"start": 106.017,
+"end": 106.195
+},
+{
+"text": "Vale's",
+"start": 106.195,
+"end": 106.531
+},
+{
+"text": "jaw",
+"start": 106.531,
+"end": 106.748
+},
+{
+"text": "dropped.",
+"start": 106.748,
+"end": 107.123
+},
+{
+"text": "\"I'll",
+"start": 107.433,
+"end": 107.611
+},
+{
+"text": "pay",
+"start": 107.611,
+"end": 107.761
+},
+{
+"text": "double",
+"start": 107.761,
+"end": 107.993
+},
+{
+"text": "for",
+"start": 107.993,
+"end": 108.143
+},
+{
+"text": "that",
+"start": 108.143,
+"end": 108.321
+},
+{
+"text": "one!\"",
+"start": 108.321,
+"end": 108.471
+},
+{
+"text": "\"Not",
+"start": 108.865,
+"end": 109.036
+},
+{
+"text": "for",
+"start": 109.036,
+"end": 109.208
+},
+{
+"text": "sale,\"",
+"start": 109.208,
+"end": 109.41
+},
+{
+"text": "said",
+"start": 109.639,
+"end": 109.884
+},
+{
+"text": "Gus,",
+"start": 109.884,
+"end": 110.092
+},
+{
+"text": "and",
+"start": 110.297,
+"end": 110.452
+},
+{
+"text": "he",
+"start": 110.452,
+"end": 110.578
+},
+{
+"text": "slid",
+"start": 110.578,
+"end": 110.761
+},
+{
+"text": "my",
+"start": 110.761,
+"end": 110.887
+},
+{
+"text": "jar",
+"start": 110.887,
+"end": 111.042
+},
+{
+"text": "across",
+"start": 111.042,
+"end": 111.281
+},
+{
+"text": "the",
+"start": 111.281,
+"end": 111.435
+},
+{
+"text": "counter.",
+"start": 111.435,
+"end": 111.702
+},
+{
+"text": "To",
+"start": 112.0,
+"end": 112.159
+},
+{
+"text": "me.",
+"start": 112.159,
+"end": 112.318
+},
+{
+"text": "I",
+"start": 112.746,
+"end": 112.84
+},
+{
+"text": "opened",
+"start": 112.84,
+"end": 113.068
+},
+{
+"text": "it,",
+"start": 113.068,
+"end": 113.189
+},
+{
+"text": "and",
+"start": 113.355,
+"end": 113.535
+},
+{
+"text": "everything",
+"start": 113.535,
+"end": 113.943
+},
+{
+"text": "came",
+"start": 113.943,
+"end": 114.155
+},
+{
+"text": "flooding",
+"start": 114.155,
+"end": 114.498
+},
+{
+"text": "back.",
+"start": 114.498,
+"end": 114.71
+},
+{
+"text": "Mia",
+"start": 115.022,
+"end": 115.202
+},
+{
+"text": "and",
+"start": 115.202,
+"end": 115.382
+},
+{
+"text": "me",
+"start": 115.382,
+"end": 115.53
+},
+{
+"text": "building",
+"start": 115.53,
+"end": 115.874
+},
+{
+"text": "a",
+"start": 115.874,
+"end": 115.988
+},
+{
+"text": "treehouse.",
+"start": 115.988,
+"end": 116.365
+},
+{
+"text": "Sharing",
+"start": 116.549,
+"end": 116.884
+},
+{
+"text": "lunch",
+"start": 116.884,
+"end": 117.148
+},
+{
+"text": "every",
+"start": 117.148,
+"end": 117.412
+},
+{
+"text": "day.",
+"start": 117.412,
+"end": 117.606
+},
+{
+"text": "Six",
+"start": 117.77,
+"end": 117.974
+},
+{
+"text": "years",
+"start": 117.974,
+"end": 118.253
+},
+{
+"text": "of",
+"start": 118.253,
+"end": 118.42
+},
+{
+"text": "being",
+"start": 118.42,
+"end": 118.699
+},
+{
+"text": "best",
+"start": 118.699,
+"end": 118.94
+},
+{
+"text": "friends.",
+"start": 118.94,
+"end": 119.293
+},
+{
+"text": "Then",
+"start": 119.766,
+"end": 119.983
+},
+{
+"text": "last",
+"start": 119.983,
+"end": 120.2
+},
+{
+"text": "winter.",
+"start": 120.2,
+"end": 120.483
+},
+{
+"text": "Mia",
+"start": 120.906,
+"end": 121.095
+},
+{
+"text": "in",
+"start": 121.095,
+"end": 121.25
+},
+{
+"text": "a",
+"start": 121.25,
+"end": 121.371
+},
+{
+"text": "hospital",
+"start": 121.371,
+"end": 121.733
+},
+{
+"text": "bed.",
+"start": 121.733,
+"end": 121.922
+},
+{
+"text": "And",
+"start": 122.217,
+"end": 122.398
+},
+{
+"text": "me,",
+"start": 122.398,
+"end": 122.546
+},
+{
+"text": "standing",
+"start": 122.741,
+"end": 123.027
+},
+{
+"text": "at",
+"start": 123.027,
+"end": 123.15
+},
+{
+"text": "this",
+"start": 123.15,
+"end": 123.327
+},
+{
+"text": "counter,",
+"start": 123.327,
+"end": 123.586
+},
+{
+"text": "crying.",
+"start": 123.688,
+"end": 124.09
+},
+{
+"text": "\"Take",
+"start": 124.434,
+"end": 124.643
+},
+{
+"text": "every",
+"start": 124.643,
+"end": 124.885
+},
+{
+"text": "memory",
+"start": 124.885,
+"end": 125.159
+},
+{
+"text": "I",
+"start": 125.159,
+"end": 125.272
+},
+{
+"text": "have",
+"start": 125.272,
+"end": 125.481
+},
+{
+"text": "of",
+"start": 125.481,
+"end": 125.626
+},
+{
+"text": "her.",
+"start": 125.626,
+"end": 125.803
+},
+{
+"text": "I",
+"start": 126.05,
+"end": 126.147
+},
+{
+"text": "need",
+"start": 126.147,
+"end": 126.327
+},
+{
+"text": "the",
+"start": 126.327,
+"end": 126.479
+},
+{
+"text": "money",
+"start": 126.479,
+"end": 126.687
+},
+{
+"text": "for",
+"start": 126.687,
+"end": 126.839
+},
+{
+"text": "her",
+"start": 126.839,
+"end": 126.992
+},
+{
+"text": "surgery.\"",
+"start": 126.992,
+"end": 127.255
+},
+{
+"text": "I",
+"start": 127.721,
+"end": 127.836
+},
+{
+"text": "sold",
+"start": 127.836,
+"end": 128.049
+},
+{
+"text": "my",
+"start": 128.049,
+"end": 128.197
+},
+{
+"text": "best",
+"start": 128.197,
+"end": 128.41
+},
+{
+"text": "friend",
+"start": 128.41,
+"end": 128.689
+},
+{
+"text": "to",
+"start": 128.689,
+"end": 128.836
+},
+{
+"text": "save",
+"start": 128.836,
+"end": 129.05
+},
+{
+"text": "her.",
+"start": 129.05,
+"end": 129.23
+},
+{
+"text": "And",
+"start": 129.554,
+"end": 129.708
+},
+{
+"text": "she",
+"start": 129.708,
+"end": 129.861
+},
+{
+"text": "knew",
+"start": 129.861,
+"end": 130.043
+},
+{
+"text": "the",
+"start": 130.043,
+"end": 130.196
+},
+{
+"text": "whole",
+"start": 130.196,
+"end": 130.406
+},
+{
+"text": "time.",
+"start": 130.406,
+"end": 130.587
+},
+{
+"text": "She",
+"start": 130.895,
+"end": 131.024
+},
+{
+"text": "just",
+"start": 131.024,
+"end": 131.176
+},
+{
+"text": "wasn't",
+"start": 131.176,
+"end": 131.376
+},
+{
+"text": "allowed",
+"start": 131.376,
+"end": 131.599
+},
+{
+"text": "to",
+"start": 131.599,
+"end": 131.704
+},
+{
+"text": "tell",
+"start": 131.704,
+"end": 131.856
+},
+{
+"text": "me.",
+"start": 131.856,
+"end": 131.962
+},
+{
+"text": "Gus",
+"start": 132.484,
+"end": 132.636
+},
+{
+"text": "told",
+"start": 132.636,
+"end": 132.816
+},
+{
+"text": "me",
+"start": 132.816,
+"end": 132.941
+},
+{
+"text": "something",
+"start": 132.941,
+"end": 133.259
+},
+{
+"text": "else.",
+"start": 133.259,
+"end": 133.439
+},
+{
+"text": "Mia",
+"start": 133.802,
+"end": 133.947
+},
+{
+"text": "was",
+"start": 133.947,
+"end": 134.093
+},
+{
+"text": "the",
+"start": 134.093,
+"end": 134.238
+},
+{
+"text": "one",
+"start": 134.238,
+"end": 134.383
+},
+{
+"text": "who",
+"start": 134.383,
+"end": 134.529
+},
+{
+"text": "asked",
+"start": 134.529,
+"end": 134.727
+},
+{
+"text": "him",
+"start": 134.727,
+"end": 134.872
+},
+{
+"text": "to",
+"start": 134.872,
+"end": 134.991
+},
+{
+"text": "put",
+"start": 134.991,
+"end": 135.137
+},
+{
+"text": "my",
+"start": 135.137,
+"end": 135.256
+},
+{
+"text": "jar",
+"start": 135.256,
+"end": 135.401
+},
+{
+"text": "in",
+"start": 135.401,
+"end": 135.52
+},
+{
+"text": "the",
+"start": 135.52,
+"end": 135.665
+},
+{
+"text": "window.",
+"start": 135.665,
+"end": 135.89
+},
+{
+"text": "She",
+"start": 136.241,
+"end": 136.372
+},
+{
+"text": "couldn't",
+"start": 136.372,
+"end": 136.623
+},
+{
+"text": "tell",
+"start": 136.623,
+"end": 136.778
+},
+{
+"text": "me,",
+"start": 136.778,
+"end": 136.885
+},
+{
+"text": "so",
+"start": 137.076,
+"end": 137.203
+},
+{
+"text": "she",
+"start": 137.203,
+"end": 137.358
+},
+{
+"text": "showed",
+"start": 137.358,
+"end": 137.598
+},
+{
+"text": "me.",
+"start": 137.598,
+"end": 137.725
+},
+{
+"text": "I",
+"start": 138.197,
+"end": 138.296
+},
+{
+"text": "turned",
+"start": 138.296,
+"end": 138.538
+},
+{
+"text": "around.",
+"start": 138.538,
+"end": 138.779
+},
+{
+"text": "\"Mia!\"",
+"start": 139.047,
+"end": 139.421
+},
+{
+"text": "She",
+"start": 139.774,
+"end": 139.887
+},
+{
+"text": "looked",
+"start": 139.887,
+"end": 140.062
+},
+{
+"text": "at",
+"start": 140.062,
+"end": 140.154
+},
+{
+"text": "me,",
+"start": 140.154,
+"end": 140.247
+},
+{
+"text": "totally",
+"start": 140.423,
+"end": 140.797
+},
+{
+"text": "confused.",
+"start": 140.797,
+"end": 141.21
+},
+{
+"text": "\"Sorry...",
+"start": 141.519,
+"end": 141.989
+},
+{
+"text": "do",
+"start": 142.327,
+"end": 142.454
+},
+{
+"text": "I",
+"start": 142.454,
+"end": 142.553
+},
+{
+"text": "know",
+"start": 142.553,
+"end": 142.737
+},
+{
+"text": "you?\"",
+"start": 142.737,
+"end": 142.893
+},
+{
+"text": "Now",
+"start": 143.463,
+"end": 143.614
+},
+{
+"text": "she's",
+"start": 143.614,
+"end": 143.819
+},
+{
+"text": "the",
+"start": 143.819,
+"end": 143.97
+},
+{
+"text": "one",
+"start": 143.97,
+"end": 144.121
+},
+{
+"text": "without",
+"start": 144.121,
+"end": 144.381
+},
+{
+"text": "a",
+"start": 144.381,
+"end": 144.477
+},
+{
+"text": "best",
+"start": 144.477,
+"end": 144.655
+},
+{
+"text": "friend.",
+"start": 144.655,
+"end": 144.888
+},
+{
+"text": "So",
+"start": 145.293,
+"end": 145.451
+},
+{
+"text": "every",
+"start": 145.451,
+"end": 145.715
+},
+{
+"text": "day,",
+"start": 145.715,
+"end": 145.909
+},
+{
+"text": "I",
+"start": 146.078,
+"end": 146.174
+},
+{
+"text": "save",
+"start": 146.174,
+"end": 146.353
+},
+{
+"text": "her",
+"start": 146.353,
+"end": 146.505
+},
+{
+"text": "a",
+"start": 146.505,
+"end": 146.601
+},
+{
+"text": "seat.",
+"start": 146.601,
+"end": 146.78
+},
+{
+"text": "And",
+"start": 147.081,
+"end": 147.23
+},
+{
+"text": "every",
+"start": 147.23,
+"end": 147.432
+},
+{
+"text": "day",
+"start": 147.432,
+"end": 147.581
+},
+{
+"text": "after",
+"start": 147.581,
+"end": 147.783
+},
+{
+"text": "school,",
+"start": 147.783,
+"end": 148.013
+},
+{
+"text": "I",
+"start": 148.211,
+"end": 148.326
+},
+{
+"text": "work",
+"start": 148.326,
+"end": 148.539
+},
+{
+"text": "at",
+"start": 148.539,
+"end": 148.687
+},
+{
+"text": "Gus's",
+"start": 148.687,
+"end": 148.934
+},
+{
+"text": "shop,",
+"start": 148.934,
+"end": 149.147
+},
+{
+"text": "because",
+"start": 149.434,
+"end": 149.724
+},
+{
+"text": "her",
+"start": 149.724,
+"end": 149.892
+},
+{
+"text": "jar",
+"start": 149.892,
+"end": 150.06
+},
+{
+"text": "isn't",
+"start": 150.06,
+"end": 150.289
+},
+{
+"text": "for",
+"start": 150.289,
+"end": 150.457
+},
+{
+"text": "sale.",
+"start": 150.457,
+"end": 150.655
+},
+{
+"text": "Not",
+"start": 150.932,
+"end": 151.109
+},
+{
+"text": "to",
+"start": 151.109,
+"end": 151.253
+},
+{
+"text": "anyone.",
+"start": 151.253,
+"end": 151.526
+},
+{
+"text": "Except",
+"start": 151.944,
+"end": 152.253
+},
+{
+"text": "me.",
+"start": 152.253,
+"end": 152.417
+},
+{
+"text": "Gus",
+"start": 152.907,
+"end": 153.085
+},
+{
+"text": "says",
+"start": 153.085,
+"end": 153.296
+},
+{
+"text": "some",
+"start": 153.296,
+"end": 153.507
+},
+{
+"text": "things",
+"start": 153.507,
+"end": 153.782
+},
+{
+"text": "you",
+"start": 153.782,
+"end": 153.961
+},
+{
+"text": "can't",
+"start": 153.961,
+"end": 154.204
+},
+{
+"text": "buy",
+"start": 154.204,
+"end": 154.382
+},
+{
+"text": "back.",
+"start": 154.382,
+"end": 154.593
+},
+{
+"text": "Someday,",
+"start": 155.015,
+"end": 155.432
+},
+{
+"text": "I'm",
+"start": 155.703,
+"end": 155.853
+},
+{
+"text": "going",
+"start": 155.853,
+"end": 156.058
+},
+{
+"text": "to",
+"start": 156.058,
+"end": 156.181
+},
+{
+"text": "prove",
+"start": 156.181,
+"end": 156.385
+},
+{
+"text": "him",
+"start": 156.385,
+"end": 156.535
+},
+{
+"text": "wrong.",
+"start": 156.535,
+"end": 156.74
+}
+]

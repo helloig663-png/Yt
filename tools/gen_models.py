@@ -956,6 +956,36 @@ for k in ('gold', 'blue', 'red'):
 M['jar_ren'] = jar('gold', H=1.05, tag='REN\nBEST MEMORY\n$500', tag_size=(0.78, 0.56), seed=11, bright=1.4)
 M['jar_mia'] = jar('white', H=1.05, seed=12, bright=2.0)
 M['jar_empty'] = jar('gold', H=1.05, fill=0)
+M['jar_ren_open'] = [q for q in jar('gold', H=1.05, tag='REN\nBEST MEMORY\n$500', tag_size=(0.78, 0.56), seed=11, bright=1.4) if q.get('mat') != 'Wood']
+M['jar_mia_nfs'] = jar('white', H=1.05, tag='NOT\nFOR SALE', tag_size=(0.7, 0.46), seed=12, bright=2.0)
+M['fund_jar'] = jar('gold', H=1.0, fill=0, tag="MIA'S JAR\nFUND", tag_size=(0.72, 0.46)) + \
+    [P('Cylinder', [0.05, 0.26, 0.26], [dx, 0.06 + k * 0.05, dz], [232, 190, 70], 'Metal', rot=[0, 0, 90]) for k, (dx, dz) in enumerate(((0, 0), (0.1, 0.08), (-0.1, 0.05), (0.05, -0.1), (-0.06, -0.06), (0.02, 0.1)))]
+M['coin'] = [P('Cylinder', [0.05, 0.26, 0.26], [0, 0, 0], [232, 190, 70], 'Metal', rot=[0, 0, 90])]
+M['broom'] = [P('Cylinder', [4.2, 0.16, 0.16], [0, 0, 0], [170, 120, 70], 'Wood', rot=[0, 0, 90]), P('Block', [1.2, 0.8, 0.3], [0, -2.4, 0], [220, 190, 100], 'Fabric'),
+              P('Block', [1.24, 0.2, 0.34], [0, -1.95, 0], [180, 40, 40])]
+def shop_door(sign=True):
+    """Gus's shop door: green planks, a glass panel, brass knob, OPEN sign. Origin = the bottom of the hinge edge; the door
+    runs along +X (4 wide) and faces -Z. Swing it with limb 'door' (rot [0, deg, 0]) about the hinge."""
+    G = [30, 70, 52]
+    h = dict(tag='door', pivot=[0, 0, 0])
+    d = [P('Block', [4.0, 8.2, 0.36], [2.0, 4.1, 0], G, 'WoodPlanks', **h),
+         P('Block', [2.6, 3.4, 0.4], [2.0, 5.9, 0], [214, 232, 244], 'Glass', transp=0.5, **h),
+         P('Block', [3.6, 0.16, 0.42], [2.0, 4.1, 0], [24, 56, 42], 'Wood', **h),
+         P('Ball', [0.3, 0.3, 0.3], [3.45, 3.9, -0.3], [220, 190, 90], 'Metal', **h),
+         P('Ball', [0.3, 0.3, 0.3], [3.45, 3.9, 0.3], [220, 190, 90], 'Metal', **h)]
+    for y in (1.2, 7.2):
+        d.append(P('Block', [0.3, 0.6, 0.44], [0.12, y, 0], [150, 150, 156], 'Metal', **h))       # hinges
+    if sign:
+        d.append(P('Block', [2.0, 0.55, 0.05], [2.0, 5.9, -0.24], [250, 250, 240], text={'text': 'OPEN', 'color': [200, 40, 40], 'bg': [250, 250, 240]}, **h))
+    return d
+
+
+M['shop_door'] = shop_door()
+M['cork'] = [P('Cylinder', [0.2, 0.4, 0.4], [0, 0, 0], CORK, 'Wood', rot=[0, 0, 90])]
+M['hammer'] = [P('Block', [0.16, 1.1, 0.16], [0, -0.1, 0], [150, 100, 60], 'Wood'), P('Block', [0.7, 0.26, 0.26], [0, 0.5, 0], [120, 120, 126], 'Metal')]
+M['plank'] = [P('Block', [3.2, 0.2, 0.7], [0, 0, 0], [196, 140, 90], 'WoodPlanks')]
+M['school_bag_m'] = [P('Block', [1.3, 1.5, 0.7], [0, 0.75, 0], [150, 92, 58], 'Fabric'), P('Block', [1.32, 0.5, 0.72], [0, 1.3, 0], [130, 78, 46], 'Fabric'),
+                     P('Block', [0.3, 0.12, 0.1], [0, 1.1, -0.37], [220, 190, 90], 'Metal')]
 M['jar_fill1'] = jar('white', H=1.05, fill=0.35, seed=12)
 M['jar_fill2'] = jar('white', H=1.05, fill=0.7, seed=12)
 

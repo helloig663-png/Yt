@@ -89,6 +89,13 @@ def sfx(name):
             m = n - st; t = np.arange(m) / SR
             out[st:] += np.sin(2 * np.pi * f * t) * np.exp(-t * 9) * 0.12
         return out
+    if name == 'shopbell':  # the little brass bell over a shop door, knocked by the door: a quick jingle of 4 strikes
+        d = 1.5; n = int(d * SR); out = np.zeros(n)
+        for k, (st, v) in enumerate(((0.0, 1.0), (0.09, 0.7), (0.2, 0.5), (0.34, 0.3))):
+            i0 = int(st * SR); m = n - i0; t = np.arange(m) / SR
+            out[i0:] += v * sum(a * np.sin(2 * np.pi * f * (1 + 0.004 * k) * t) * np.exp(-t * kk) for f, a, kk in
+                                ((2093, 1, 5), (2960, 0.55, 7), (4186, 0.35, 9), (5274, 0.2, 12)))
+        return out / np.abs(out).max() * 0.34
     if name == 'ding':
         d = 1.6; n = int(d * SR); t = np.arange(n) / SR
         s = sum(a * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, a, k in

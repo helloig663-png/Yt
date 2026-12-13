@@ -564,6 +564,15 @@ Object.assign(ANIMS, {
   colour_in: (t) => ({ rSx: 1.35, rSz: 0.35 + 0.15 * Math.sin(t * 12), lSx: 1.1, lSz: -0.25, neckX: -0.25 }),
   stomp_run: (t) => ({ leanX: 0.25 }),
   shrug: () => ({ rSz: 0.5, lSz: -0.5, rSx: 0.5, lSx: 0.5, neckX: -0.1 }),
+  // story 06
+  handhead: () => ({ rSx: 2.64, rSz: 0.0, neckX: -0.12 }),                     // rests a hand on top of someone's head (in front of him)
+  tap: (t) => ({ rSx: 0.95 + 0.22 * Math.max(0, Math.sin(t * 10)), rSz: -0.08, neckX: -0.15 }),   // taps something with a cane
+  smash: (t) => { const u = Math.min(1, t / 0.5), up = u < 0.55 ? u / 0.55 : 1 - (u - 0.55) / 0.45;   // both arms up over the head, then slam down
+    return { rSx: 0.6 + 2.4 * up, lSx: 0.6 + 2.4 * up, rSz: -0.2, lSz: 0.2, leanX: 0.25 * (1 - up), neckX: -0.25 * (1 - up) }; },
+  limp: (t) => { const k = Math.abs(Math.sin(t * 4.2)); return { leanX: 0.14 + 0.1 * k, twist: 0.08 * Math.sin(t * 4.2), rSx: 0.5, rSz: 0.1, neckX: -0.08 - 0.06 * k }; },
+  slide: () => ({ rSx: 1.2, rSz: 0.05, leanX: 0.2, neckX: -0.2 }),             // pushes something across a counter
+  uncork: (t) => ({ rSx: 1.0, rSz: -0.5, lSx: 1.3 + 0.5 * Math.min(1, t / 0.3), lSz: 0.5, neckX: -0.25 }),   // left hand pulls the cork
+  shove: () => ({ rSx: 1.4, lSx: 1.4, rSz: 0.2, lSz: -0.2, leanX: 0.15 }),       // slaps cash down on the counter
 });
 
 // ---------------------------------------------------------------- story evaluation (mirrors roblox/src/Timeline.lua)
@@ -746,7 +755,7 @@ export async function init() {
       const hs = pd.glow.halo ?? 1.8; sp.scale.set(hs, hs * 1.15, 1); sp.position.set(0, pd.glow.y ?? 0.45, 0); m.group.add(sp);
       for (const k in alts) if (alts[k] !== m) alts[k].group.add(sp.clone());
     }
-    if (pd.glow) { const g = pd.glow, L = new THREE.PointLight(new THREE.Color(...(g.color || [255, 200, 90]).map((v) => v / 255)), g.i ?? 6, g.r ?? 8, 1.4); L.position.set(0, g.y ?? 0.45, 0); m.group.add(L); for (const k in alts) if (alts[k] !== m) { const L2 = L.clone(); alts[k].group.add(L2); } }
+    if (pd.glow && pd.glow.i !== 0) { const g = pd.glow, L = new THREE.PointLight(new THREE.Color(...(g.color || [255, 200, 90]).map((v) => v / 255)), g.i ?? 6, g.r ?? 8, 1.4); L.position.set(0, g.y ?? 0.45, 0); m.group.add(L); for (const k in alts) if (alts[k] !== m) { const L2 = L.clone(); alts[k].group.add(L2); } }
     const evs = story.actions.filter((a) => a.prop === id).sort((a, b) => a.t - b.t);
     props[id] = { def: pd, m, holder, evs, alts };
   }
@@ -781,7 +790,7 @@ export async function init() {
         if (e.scale !== undefined) st.scale = lerp(st.scale, e.scale, u); st.attach = null;
         if (e.pitch !== undefined) st.pitch = lerp(st.pitch, e.pitch, u); if (e.roll !== undefined) st.roll = lerp(st.roll, e.roll, u);
       } else if (e.a === 'scale') st.scale = lerp(st.scale, e.to, (EASE[e.ease] || EASE.out)(clamp01((t - e.t) / (e.d || 0.5))));
-      else if (e.a === 'attach') st.attach = { actor: e.actor, bone: e.bone || 'rhand', offset: e.offset || [0, 0, 0], rot: e.rot || [0, 0, 0] };
+      else if (e.a === 'attach') { st.attach = { actor: e.actor, bone: e.bone || 'rhand', offset: e.offset || [0, 0, 0], rot: e.rot || [0, 0, 0] }; if (e.scale) st.scale = e.scale; }
       else if (e.a === 'detach') { st.attach = null; st.pos = [...e.pos]; if (e.yaw !== undefined) st.yaw = e.yaw; }
     }
     return st;
@@ -871,8 +880,8 @@ export async function init() {
         r.visible = true; r.position.set(o.x, o.y + 0.03, o.z); r.scale.set(rad, rad, rad); r.material.opacity = 0.95 * (1 - ra / 1.8);
       }
       for (let i = 0; i < n && k < fxPool.length; i++) {
-        const born = (e.kind === 'fire' || e.kind === 'smoke' || e.kind === 'motes' || e.kind === 'tears') ? (i / n) * life : 0, age = lt0 - born;
-        const maxAge = e.kind === 'fire' ? 0.55 : e.kind === 'smoke' ? 1.2 : e.kind === 'shards' ? 0.9 : e.kind === 'splash' ? 1.4 : e.kind === 'motes' ? 1.6 : e.kind === 'tears' ? 0.75 : 1.0;
+        const born = (e.kind === 'fire' || e.kind === 'smoke' || e.kind === 'motes' || e.kind === 'tears' || e.kind === 'stream') ? (i / n) * life : 0, age = lt0 - born;
+        const maxAge = e.kind === 'fire' ? 0.55 : e.kind === 'smoke' ? 1.2 : e.kind === 'shards' ? 0.9 : e.kind === 'splash' ? 1.4 : e.kind === 'motes' ? 1.6 : e.kind === 'tears' ? 0.75 : e.kind === 'stream' ? (e.travel || 0.9) : 1.0;
         if (age < 0 || age > maxAge) continue;
         const s = fxPool[k++], u = age / maxAge, r1 = fxHash(i + e.t * 13), r2 = fxHash(i * 3.1 + 1), r3 = fxHash(i * 7.7 + 2);
         const spread = new THREE.Vector3(r1 - 0.5, r2 - 0.5, r3 - 0.5);
@@ -905,6 +914,12 @@ export async function init() {
           pos = o.clone().add(new THREE.Vector3(Math.cos(a) * rr, age * (1.2 + r2 * 1.6) * S, Math.sin(a) * rr));
           size = S * (0.16 + 0.22 * r3) * (u < 0.2 ? u / 0.2 : 1 - (u - 0.2) / 0.8) * (0.8 + 0.4 * Math.sin(t * 20 + i));
           col = new THREE.Color(...(e.color || [1, 0.92, 0.55])); op = 1;
+        } else if (e.kind === 'stream') {   // a ribbon of light flowing from 'at' (a head) along an arc into 'to' (a jar)
+          const T = fxOrigin({ ...e, at: e.to }), mid = o.clone().lerp(T, 0.5); mid.y += e.arc ?? 1.2;
+          pos = o.clone().multiplyScalar((1 - u) * (1 - u)).addScaledVector(mid, 2 * u * (1 - u)).addScaledVector(T, u * u);
+          const a = r1 * 6.283 + age * 9, rr = (e.radius || 0.22) * (1 - u * 0.75);
+          pos.x += Math.cos(a) * rr; pos.y += Math.sin(a) * rr; pos.z += Math.sin(a + 1.3) * rr;
+          size = (e.size || 1) * (0.14 + 0.2 * r3) * (0.75 + 0.25 * Math.sin(t * 25 + i)); col = new THREE.Color(...(e.color || [1, 0.85, 0.4])); op = 1;
         } else if (e.kind === 'tears') {   // drops from both eyes: run down the cheek, then fall
           const a = actors[e.at.actor], sc = a.scale, side = i % 2 ? 1 : -1;
           a.head.updateWorldMatrix(true, false);
@@ -1169,7 +1184,7 @@ export async function init() {
   // characters = upright cylinders (r 0.85, 5 tall); props = their world AABB. Props attached to an actor are skipped for that actor.
   window.qaOverlaps = () => {
     const out = [], R = 0.85, cam = camera.position;
-    const vis = Object.entries(actors).filter(([, a]) => a.root.visible !== false && a.root.position.distanceTo(cam) < 45 && Math.abs(a.root.position.x) < 400);
+    const vis = Object.entries(actors).filter(([, a]) => a.root.visible !== false && a.root.position.distanceTo(cam) < 45 && a.root.position.z < 500);   // skip actors parked off-stage (z 600)
     // characters vs characters: each is a footprint rectangle 4 wide (arms) x 1.2 deep, turned to its yaw (2D SAT test)
     const rect = (a) => { const y = a.root.rotation.y, c = Math.cos(y), s = Math.sin(y), p = a.root.position;
       return { c: [p.x, p.z], ax: [[c, -s], [s, c]], h: [2.0, 0.6], y: p.y }; };
