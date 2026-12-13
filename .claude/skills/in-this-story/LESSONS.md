@@ -249,3 +249,7 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   narration: louder 'shopbell' and gentler SFX ducking in mix_vo.sh (threshold 0.05, ratio 3).
 - Crying: tears spawn under the eyes ON the face and run down before dripping, plus a 'cry' face (squeezed eyes, tear streams, sob mouth).
 - A camera inside a prop (cash register) = "what's that bro": re-check camera paths after moving props.
+- **"Mr Vale's outfit is still overlapping"** after the first fix: the real cause was two garments on the SAME plane (waistcoat and
+  jacket fronts/backs both at z -0.54, tie inside the waistcoat) -> flicker. Stacked layers need `depth` (one cloth thickness each,
+  inner to outer: waistcoat < tie < jacket < lapels/pins). Check a cast for coplanar overlapping pieces before rendering.
+  After a look-only fix, re-render just the frames where that character is on screen (--range per span), then mux again.
