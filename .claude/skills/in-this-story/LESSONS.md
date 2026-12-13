@@ -213,3 +213,22 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   (Gus: wild white tufts + green dealer visor; Grandma: lilac perm + pink curlers + headscarf bow). Brims get `noShadow`
   so the face stays readable.
 - Things hidden by the R6 arms: anything at the hips' sides above leg-middle (a satchel) sits inside the arm. Hang bags at thigh level.
+
+### Story 06: building it (what the frame-by-frame passes caught)
+- **9:16 is narrow.** Close-ups closer than ~5.6 studs or narrower than 40 degrees fill the frame with one head. `front_cam` now clamps
+  to 5.6 and people shots get fov >= 40. Two-shots need the pair <= ~3 studs apart sideways at 9-10 studs, or staggered in depth.
+- **Over-the-shoulder cameras ended up inside hair** (Gus's wild tufts, hats). Keep them >= 5 studs to the side and above the head (y 7+).
+- **Counters, desks and front-row chairs hide what's held below them.** A jar held at the chest disappeared behind the counter:
+  turn the holder side-on so nothing is between the camera and the prop. Put the hero desk in the front row.
+- **Solid door frames filled the doorways** (the "white slab" behind Ren). Frames are jambs + lintel. **The user wants doors that
+  really open on their hinges with the bell ringing** whenever someone enters or leaves: model 'shop_door' (limb 'door'),
+  build_story `door(t)` opens it, holds, swings it shut and knocks the bell (sfx 'shopbell').
+- **"Why is Ren sitting on air"**: a sit anim ran past the cut into a walking shot. build_story now trims any anim at the
+  actor's next `place` (scene change). Keep that pass in every generator.
+- **The overlap scanner skipped every interior set** (it ignored x > 400). Fixed: it skips only actors parked at z 600.
+  It then found desk-mates 3.2 apart (sitting arms overlap: seats need >= 4.6) and a walk straight through seated kids.
+  Route walks along aisles (waypoints) and leave >= 2.4-stud aisles between desks.
+- Price tags face the viewer: a jar on a counter/shelf seen from the room needs yaw 0 (tag at model -Z); in a street window yaw 180.
+- Glass must not write depth (it hid the glowing light inside the jars); glowing props need a halo sprite (no bloom in the engine).
+- Voiceover check: compare pitch and spectral centroid with the last approved Adam take (same timbre = same voice) and check the
+  last second still fades out (not cut). This take ran 219.6 s raw for 607 words -> 1.4x = 2:37 (3.9 words/s).
