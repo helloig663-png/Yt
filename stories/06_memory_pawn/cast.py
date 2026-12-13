@@ -32,10 +32,11 @@ vale = {"name": "Mr. Vale", "role": "richest man in town, collects gold jars", "
         "hair": "tophat", "hairColor": [22, 20, 22], "hatColor": [24, 24, 28], "hairColor2": [150, 22, 32],
         "shirt": {"style": "long", "color": [248, 248, 248]},
         "pants": {"style": "pants", "color": [34, 34, 40], "stripe": [90, 90, 100]}, "shoes": [14, 14, 16], "num": None,
-        "layers": vest([78, 78, 90], v_depth=0.62, open_w=0.56) + tie([160, 24, 36], z=-0.53)
-        + coat([30, 30, 36], length=2.25, open_w=0.95, top=1.0) + lapels([48, 48, 56], 0.95)
-        + sleeves([30, 30, 36], 1.85, cuff=[248, 248, 248], cuff_h=0.1) + pocket_square([200, 30, 44])
-        + star_pin([226, 186, 70], -0.62, 0.45, z=-0.62) + watch_chain([226, 186, 70], z=-0.6)
+        # layered outward: waistcoat (z -0.54) < tie (-0.61) < jacket (-0.62) < lapels / pocket square / pin (-0.69..-0.72)
+        "layers": vest([78, 78, 90], v_depth=0.62, open_w=0.56) + tie([160, 24, 36], z=-0.61)
+        + coat([30, 30, 36], length=2.25, open_w=0.95, top=1.0, depth=2) + lapels([48, 48, 56], 0.95, depth=2)
+        + sleeves([30, 30, 36], 1.85, cuff=[248, 248, 248], cuff_h=0.1) + pocket_square([200, 30, 44], z=-0.7)
+        + star_pin([226, 186, 70], -0.62, 0.45, z=-0.71) + watch_chain([226, 186, 70], z=-0.6)
         + pencil_mustache([30, 26, 24])}
 
 baker = {"name": "The baker", "role": "sold his wedding memory (opening example)", "skin": [122, 80, 54], "faceStyle": "baker", "face": "smile",

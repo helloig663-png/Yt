@@ -28,15 +28,18 @@ def _mat(m):
     return {'fabric': m} if isinstance(m, dict) else {'c': m}
 
 
-def coat(m, length=2.0, open_w=0.5, top=1.0):
-    """Jacket / cardigan / track top body: back, sides, two front panels (gap open_w in the middle), shoulders."""
+def coat(m, length=2.0, open_w=0.5, top=1.0, depth=1):
+    """Jacket / cardigan / track top body: back, two front panels (gap open_w in the middle), shoulders.
+    depth = which layer it is (1 = on the shirt, 2 = over a waistcoat): each layer sits one cloth thickness further out,
+    so stacked garments never share a plane (no flicker)."""
     y = top - length / 2
+    o = (depth - 1) * T
     # the R6 arms cover the torso's sides, so a coat is front + back + shoulders, exactly 2 wide (nothing pokes into the arms)
-    out = [_p('torso', [2.0, length, T], [0, y, 0.5 + T / 2], **_mat(m)),
-           _p('torso', [2.0, T, 1 + 2 * T], [0, top + T / 2 - 0.001, 0], **_mat(m))]
+    out = [_p('torso', [2.0, length, T], [0, y, 0.5 + T / 2 + o], **_mat(m)),
+           _p('torso', [2.0, T, 1 + 2 * T + 2 * o], [0, top + T / 2 - 0.001 + o, 0], **_mat(m))]
     w = (2.0 - open_w) / 2
     for s in (-1, 1):
-        out.append(_p('torso', [w, length, T], [s * (open_w / 2 + w / 2), y, -0.5 - T / 2], **_mat(m)))
+        out.append(_p('torso', [w, length, T], [s * (open_w / 2 + w / 2), y, -0.5 - T / 2 - o], **_mat(m)))
     return out
 
 
@@ -82,8 +85,9 @@ def buttons(c, x, ys, z=-0.5 - T - 0.02, size=0.11):
     return [_p('torso', [size, size, 0.06], [x, y, z], c=c, shape='ball') for y in ys]
 
 
-def lapels(c, open_w):
-    return [_p('torso', [0.26, 0.8, 0.05], [s * (open_w / 2 + 0.12), 0.56, -0.5 - T - 0.025], rot=[0, 0, -s * 16], c=c) for s in (-1, 1)]
+def lapels(c, open_w, depth=1):
+    z = -0.5 - T * depth - 0.03
+    return [_p('torso', [0.26, 0.8, 0.05], [s * (open_w / 2 + 0.12), 0.56, z], rot=[0, 0, -s * 16], c=c) for s in (-1, 1)]
 
 
 def flat_collar(c):
@@ -101,9 +105,9 @@ def tie(c, z=-0.56):
 
 
 def neckerchief(m, knot):
-    return [_p('torso', [0.62, 0.62, 0.06], [0, 0.72, -0.55], rot=[0, 0, 45], **_mat(m)),
+    return [_p('torso', [0.62, 0.62, 0.06], [0, 0.72, -0.62], rot=[0, 0, 45], **_mat(m)),   # in front of an apron bib
             _p('torso', [1.16, 0.14, 1.1], [0, 0.97, 0], **_mat(m)),
-            _p('torso', [0.18, 0.16, 0.14], [0, 0.93, -0.58], c=knot, shape='ball')]
+            _p('torso', [0.18, 0.16, 0.14], [0, 0.93, -0.64], c=knot, shape='ball')]
 
 
 def necklace(c, n=11, r=0.38, z=-0.56, bead=0.085):
@@ -179,7 +183,7 @@ def star_pin(c, x, y, z=-0.6):
     return [_p('torso', [0.2, 0.07, 0.04], [x, y, z], rot=[0, 0, a], c=c, shiny=True) for a in (0, 60, 120)]
 
 
-def pocket_square(c, x=0.62, y=0.52, z=-0.62):
+def pocket_square(c, x=0.62, y=0.52, z=-0.64):
     return [_p('torso', [0.3, 0.12, 0.05], [x, y, z], c=[30, 30, 36]),
             _p('torso', [0.13, 0.13, 0.04], [x - 0.06, y + 0.07, z - 0.01], rot=[0, 0, 45], c=c),
             _p('torso', [0.13, 0.13, 0.04], [x + 0.06, y + 0.07, z - 0.01], rot=[0, 0, 45], c=c)]
