@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { drawShirt, drawPants, REG, TW, TH } from './clothing.js';
+import { drawShirt, drawPants, fabricSwatch, REG, TW, TH } from './clothing.js';
 import { drawFace, FACE_STYLES } from './faces.js';
 export { drawFace };
 
@@ -423,6 +423,21 @@ function texFromCanvas(c) {
   return t;
 }
 
+const _layerMats = new Map();
+function layerMaterial(L) {
+  const key = JSON.stringify([L.c, L.fabric, L.fabric ? L.size : 0]);
+  if (_layerMats.has(key)) return _layerMats.get(key);
+  let mat;
+  if (L.fabric) {
+    const cv = document.createElement('canvas'); cv.width = cv.height = 128;
+    fabricSwatch(cv, L.fabric, 7);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(Math.max(0.5, Math.max(L.size[0], L.size[2]) / 2), Math.max(0.5, L.size[1] / 2));
+    mat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
+  } else mat = new THREE.MeshStandardMaterial({ color: rgb(L.c || [200, 200, 200]), roughness: L.shiny ? 0.3 : 0.8, metalness: L.shiny ? 0.6 : 0 });
+  _layerMats.set(key, mat);
+  return mat;
+}
 function buildActor(spec, hairStyles, seed) {
   const root = new THREE.Group();
   const body = new THREE.Group(); root.add(body);
@@ -462,6 +477,26 @@ function buildActor(spec, hairStyles, seed) {
   const rL = limb(body, 0.5, 2, REG.right, legMat); rL.m.position.y = -1;
   const lL = limb(body, -0.5, 2, REG.left, legMat); lL.m.position.y = -1;
 
+  // 3D layered clothing (spec.layers): pieces fixed to a body part, so they move with it, like Roblox layered clothing /
+  // welded accessories. on: torso | rarm | larm | rleg | lleg | head | hips (hips = the waist, doesn't swing with a leg).
+  // Each: { on, shape: block|ball|cyl|wedge, size, pos (from that part's centre; front = -Z), rot (deg), c: [r,g,b] or
+  //         fabric: { color, color2, color3, pattern }, taper (cyl top radius ×), noShadow }
+  if (spec.layers && spec.layers.length) {
+    const hips = new THREE.Group(); hips.position.y = 2; body.add(hips);
+    const parents = { torso, rarm: rA.m, larm: lA.m, rleg: rL.m, lleg: lL.m, head, hips };
+    for (const L of spec.layers) {
+      let geo;
+      if (L.shape === 'ball') geo = new THREE.SphereGeometry(0.5, 24, 16);
+      else if (L.shape === 'cyl') geo = new THREE.CylinderGeometry(0.5 * (L.taper ?? 1), 0.5, 1, 28);
+      else if (L.shape === 'wedge') geo = wedgeGeometry(1, 1, 1);
+      else geo = new THREE.BoxGeometry(1, 1, 1);
+      const m = mesh(geo, layerMaterial(L));
+      m.scale.set(...L.size); m.position.set(...L.pos);
+      if (L.rot) m.rotation.set(...L.rot.map((d) => d * DEG));
+      if (L.noShadow) m.castShadow = false;
+      (parents[L.on] || torso).add(m);
+    }
+  }
   const nc = document.createElement('canvas'); nc.width = 512; nc.height = 192;
   const ntex = new THREE.CanvasTexture(nc); ntex.colorSpace = THREE.SRGBColorSpace;
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: ntex, transparent: true }));

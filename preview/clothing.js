@@ -30,7 +30,7 @@ function fillFabric(g, r, spec, seed) {
   fillFabricInner(g, r, spec, seed);
   g.restore();
 }
-function fillFabricInner(g, r, spec, seed) {
+function fillFabricInner(g, r, spec, seed, flat = false) {
   const R = rng(seed);
   const c = spec.color, c2 = spec.color2 || [255, 255, 255], c3 = spec.color3 || shade(c, 0.6);
   const [x, y, w, h] = r;
@@ -82,6 +82,7 @@ function fillFabricInner(g, r, spec, seed) {
   }
   // fabric grain + soft shading
   for (let i = 0; i < (w * h) / 6; i++) { g.fillStyle = `rgba(${R() < 0.5 ? '0,0,0' : '255,255,255'},${0.03 + R() * 0.04})`; g.fillRect(x + R() * w, y + R() * h, 1.5, 1.5); }
+  if (flat) return;   // tiling textures (3D layers): no top-to-bottom shading
   const gr = g.createLinearGradient(0, y, 0, y + h);
   gr.addColorStop(0, 'rgba(255,255,255,0.06)'); gr.addColorStop(1, 'rgba(0,0,0,0.14)');
   g.fillStyle = gr; g.fillRect(x, y, w, h);
@@ -304,5 +305,12 @@ export function drawPants(canvas, spec, shoes, seed = 9) {
     }
     g.fillStyle = css(shade(shoes, 0.8)); g.fillRect(...A.D);
   }
+  return canvas;
+}
+
+// 3D layered clothing: a tileable fabric swatch (128 px ≈ 2 studs, the same scale as the shirt template)
+export function fabricSwatch(canvas, spec, seed = 3) {
+  const g = canvas.getContext('2d');
+  fillFabricInner(g, [0, 0, canvas.width, canvas.height], spec, seed, true);
   return canvas;
 }

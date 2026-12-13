@@ -1,6 +1,7 @@
 # Cast: "In This World, You Can Sell Your Memories at the Pawn Shop 🧠" (story 06)
 
-Specs: `cast_actors.json` (engine + Studio). Sheets: `cast.jpg` (fronts), `sheets/cast_3d.jpg` (front / 3/4 / back), `faces.png`.
+Specs: `cast.py` → `cast_actors.json` (engine + Studio). Outfits are **3D layered clothing** (`tools/layers.py`: real parts on the
+body that move with it, like Roblox layered clothing), over a plain base shirt/pants texture. Mustaches are 3D too. Sheets: `cast.jpg` (fronts), `sheets/cast_3d.jpg` (front / 3/4 / back), `faces.png`.
 
 ## Ren (MC, narrator, "I")
 - Role: the kid "without a best friend". Sold every memory of Mia last winter to pay for her surgery.

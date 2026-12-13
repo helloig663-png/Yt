@@ -219,6 +219,13 @@ Rules of thumb:
 - Characters are **4 studs wide with arms** (1.2 deep). Side by side they need ≥ 4.5 studs between centres. For a 9:16
   two-shot that holds both, stagger them in depth (one a step in front, ~2.5 studs nearer the camera) instead of squeezing them sideways.
 
+**3D layered clothing (standard from story 06)**: outfits are real parts, not just PNG templates. `tools/layers.py`
+(coat, vest, sleeves, skirt, apron, lapels, flat_collar, tie, bowtie, buttons, neckerchief, necklace, watch_chain, chest_pocket,
+strap_bag, fanny_pack, sleeve_stripes, zip_edges, heart, star_pin, pocket_square, leg_cuffs, ring, and 3D mustaches
+walrus/handlebar/pencil) → `spec.layers` [{on: torso|rarm|larm|rleg|lleg|head|hips, shape, size, pos, rot, c|fabric}].
+Keep the PNG shirt/pants as the plain base underneath. Write each story's cast as `stories/<id>/cast.py`.
+Hair pieces can be `cyl` (top hats, chef hats) and `noShadow` (visor brims).
+
 **Props and models** (`tools/gen_models.py` → `shared/models.json`)
 - Dragons: chunky brick-built `dragon` and `dragon_laugh` (^ ^ eyes, jaw open, tongue, tears). Swap the model for a laughing beat
   and add prop action `laugh` {d, amp, bounce, freq} (rocks back nose-up and bounces).

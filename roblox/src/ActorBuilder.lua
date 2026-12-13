@@ -242,6 +242,49 @@ function ActorBuilder.build(id, spec, hairStyles, cfg)
 		end
 	end
 
+	-- 3D layered clothing (spec.layers, from tools/layers.py): parts welded to a body part so they move with it.
+	-- Fabric patterns become the fabric's main colour here (Material Fabric); the preview draws the pattern.
+	local LAYER_ON = { torso = "Torso", rarm = "Right Arm", larm = "Left Arm", rleg = "Right Leg", lleg = "Left Leg", head = "Head", hips = "Torso" }
+	if spec.layers and not useAvatar then
+		for i, L in ipairs(spec.layers) do
+			local target = model:FindFirstChild(LAYER_ON[L.on] or "Torso")
+			if target then
+				local p = (L.shape == "wedge") and Instance.new("WedgePart") or Instance.new("Part")
+				p.Name = "Layer" .. i
+				p.Size = Vector3.new(L.size[1], L.size[2], L.size[3])
+				p.Color = c3(L.fabric and L.fabric.color or L.c)
+				p.Material = L.shiny and Enum.Material.Metal or (L.fabric and Enum.Material.Fabric or Enum.Material.SmoothPlastic)
+				p.TopSurface = Enum.SurfaceType.Smooth
+				p.BottomSurface = Enum.SurfaceType.Smooth
+				p.CanCollide = false
+				p.CanQuery = false
+				p.Massless = true
+				p.CastShadow = not L.noShadow
+				local turn = CFrame.new()
+				if L.shape == "ball" then
+					local mesh = Instance.new("SpecialMesh")
+					mesh.MeshType = Enum.MeshType.Sphere
+					mesh.Parent = p
+				elseif L.shape == "cyl" then
+					p.Shape = Enum.PartType.Cylinder
+					p.Size = Vector3.new(L.size[2], L.size[1], L.size[3])
+					turn = CFrame.Angles(0, 0, math.rad(90))
+				end
+				local r = L.rot or { 0, 0, 0 }
+				local base = target.CFrame
+				if L.on == "hips" then
+					base = base * CFrame.new(0, -1, 0) -- bottom of the torso
+				end
+				p.CFrame = base
+					* CFrame.new(L.pos[1], L.pos[2], L.pos[3])
+					* CFrame.Angles(math.rad(r[1]), math.rad(r[2]), math.rad(r[3]))
+					* turn
+				weldTo(p, target)
+				p.Parent = model
+			end
+		end
+	end
+
 	-- carried box (hidden until a "prop" action turns it on)
 	local torso = model:FindFirstChild("Torso")
 	if torso then

@@ -198,3 +198,18 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - R6 arm angles: for the right arm, negative rSz swings it INWARD across the body (left arm: positive). Test poses with a
   one-actor-per-shot still sheet before using them.
 - The user said: "Don't change the camera movement except for wrong ones." Once camera work is approved, only fix broken shots.
+
+## Session: story 06 "Sell Your Memories" (script + cast)
+
+- Topic lists: the user had "heard" mirror/shadow/mood-cloud/height ideas before. Avoid the well-worn rules; they asked for more twice.
+- Too many names in the opening montage confused who's who ("I thought it's Mr Patel"). Name only the characters who matter;
+  give montage people roles ("the baker", "my neighbour's grandma"). Introduce the key adult in the first line ("Old Gus's pawn shop").
+- **"Make all of their outfit have a little bit of layer… I want layers, not just PNG"**: outfits must be **3D layered clothing**,
+  not details painted on the template. `tools/layers.py` builds parts welded to torso/arms/legs/hips/head (cardigans and jackets
+  with open fronts, vests with a V, sleeves with cuffs, flared skirts, aprons, collars, lapels, ties, bow ties, buttons, straps
+  and bags, necklaces, watch chains, fanny packs, sleeve stripes) and **3D mustaches** ("like Gus's and Baker's mustache").
+  Story specs live in `stories/<id>/cast.py`. Engine: `spec.layers`; Studio: ActorBuilder welds the same parts.
+- Hair the user called generic: the plain horseshoe and the plain granny bun. Distinct hair = a silhouette plus a prop
+  (Gus: wild white tufts + green dealer visor; Grandma: lilac perm + pink curlers + headscarf bow). Brims get `noShadow`
+  so the face stays readable.
+- Things hidden by the R6 arms: anything at the hips' sides above leg-middle (a satchel) sits inside the arm. Hang bags at thigh level.

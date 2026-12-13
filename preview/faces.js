@@ -12,8 +12,9 @@ export const FACE_STYLES = {
   smug: { eyes: 'lidded', lashes: true, brows: 'raised', freckles: true, blush: true, lip: '#a33b4b', smirk: true }, // show-off kid
   confident: { eyes: 'oval', brows: 'thick', raisedOne: true, smirk: true, stubble: true },    // mailman
   mia: { eyes: 'anime', lashes: true, blush: true, brows: 'thin', lip: '#c4506a', iris: '#5a3a26' },            // story 06 best friend
-  gus: { eyes: 'small', brows: 'bushy', browColor: '#b8b8bc', glasses: 'half', bags: true, mustache: '#c4c4c8', mustacheLine: '#7a7a82', wrinkles: true, nose: true }, // pawnbroker
-  vale: { eyes: 'narrow', brows: 'stern', pencil: '#1e1a18', monocle: true, cheeks: true, noSmile: true },      // rich man who never smiles
+  gus: { eyes: 'small', brows: 'bushy', browColor: '#b8b8bc', glasses: 'half', bags: true, mSpace: 18, wrinkles: true },   // 3D walrus mustache (layers) // pawnbroker
+  vale: { eyes: 'narrow', brows: 'stern', mSpace: 4, monocle: true, cheeks: true, noSmile: true },                 // 3D pencil mustache (layers)
+  baker: { eyes: 'oval', brows: 'arc', blush: true, mSpace: 16 },                                                     // 3D handlebar mustache (layers)      // rich man who never smiles
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
 // talk: 0 = the emotion's own mouth; 1..3 = talking mouth shapes (slightly open .. wide), eyes and brows keep the emotion
@@ -91,6 +92,7 @@ export function drawFace(g, style, kind, S = 256, talk = 0) {
     my = MY + 12;
   }
   if (F.pencil) { line([[cx - 22, MY - 6], [cx - 4, MY - 10]], 3.5, F.pencil); line([[cx + 4, MY - 10], [cx + 22, MY - 6]], 3.5, F.pencil); arc(cx - 25, MY - 10, 4, 0.2, 1.2, 2.5, F.pencil); arc(cx + 25, MY - 10, 4, 1.8, 2.8, 2.5, F.pencil); my = MY + 4; }
+  if (F.mSpace) my = MY + F.mSpace;   // room for a 3D mustache above the mouth
   const lip = F.lip || ink, lw = F.lip ? 4 : 4.5;
   const openMouth = (w, h) => {
     g.fillStyle = '#2a0f12'; g.beginPath(); g.moveTo(cx - w, my - 6); g.quadraticCurveTo(cx, my - 2, cx + w, my - 6); g.quadraticCurveTo(cx + w * 0.8, my + h, cx, my + h); g.quadraticCurveTo(cx - w * 0.8, my + h, cx - w, my - 6); g.fill();
