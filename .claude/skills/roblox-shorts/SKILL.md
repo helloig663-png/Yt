@@ -243,6 +243,25 @@ Hair pieces can be `cyl` (top hats, chef hats) and `noShadow` (visor brims).
   `story.mist` adds drifting ground-mist sprites. A camera fill light scales with distance² so faces read at night.
 - Signs: part field `text` {text, color, bg, face}. The text follows the part's rotation; face `Front` = the part's -Z.
 
+## Added in story 06 (reuse them)
+
+- **Place generators:** `tools/gen_map_memory.py` builds a whole town (street shop, interiors at X0=420/560/700/840) from the suburb.
+  Its docstring lists coordinates. Static glowing jars (`jar()`), `cushion()`, `room()`, `front_wall()` with holes, `chair()`.
+- **Hinged doors + bell:** prop `shop_door` (limb `door` rot [0, deg, 0] about the hinge, outer door opens outward), `door(t, 'door_in'|'door_out')`
+  in build_story.py, `bell(t)` swings the `door_bell` prop and plays `shopbell` (synth_audio.py).
+- **Memory light:** fx kind `stream` {at, to, arc, d, n, color} = a ribbon of light between two points (head to jar); prop `glow`
+  {color, i, r, halo, y} adds a point light and a halo sprite; glass props no longer write depth (they used to hide what's inside).
+  Jar models fill in stages: `jar_empty` -> `jar_fill1` -> `jar_fill2` -> `jar_gold`.
+- **Poses added:** handhead, tap (cane), smash (both arms up then slam), limp, slide, uncork, shove. `arms:true` layers any pose on a sit.
+  `spec.armSpread` rests the arms a little out from skirts and coats.
+- **Faces added:** `cry` (squeezed eyes, tear streams, sob mouth), `mia`, `gus`, `vale` (never smiles: `noSmile`), `baker`.
+  Tears (`fx tears`) now start under the eyes on the face and run down the cheeks before dripping.
+- **3D layered clothing and mustaches:** `tools/layers.py` + `spec.layers` (engine and Studio). Hair pieces can be `cyl` and `noShadow`.
+  Add `depth` to coats worn over a waistcoat.
+- **Overlap scanner** now covers interior sets (it skips only actors parked at z 600). Run it in 4 parallel parts.
+- `tools/finish_short.sh <vo> <render> <thumb> <out> <speed> <bgm> [bgm_volume]`; music volume 0.6 with the "Numbers" track put
+  it about 15 dB under the voice. SFX are ducked gently (threshold 0.05, ratio 3) so bells and shatters are audible over the narration.
+
 ## Channel art (Ren_story)
 
 - `python3 stories/channel/build_branding.py` writes `banner.json` (2560x1440) and `avatar.json` (800x800) scenes

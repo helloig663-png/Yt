@@ -39,7 +39,10 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
      on the north sidewalk facing the camera) and send `cast.jpg`.
    - Present the script only, with no "how it's built" or structure notes.
    - Every character must look distinct: a **different hairstyle** and a **different face style** each, and **natural skin
-     tones for everyone except Ren**. Send the character sheet (one labelled full-body tile per character) **and** the face
+     tones for everyone except Ren**. "Generic" hair (a plain bun or horseshoe) gets rejected: give each a silhouette plus a
+     prop (visor, curlers and headscarf, top hat, chef hat). **Outfits are 3D layered clothing** (`tools/layers.py`, one
+     `stories/<id>/cast.py` per story), not painted on the template, and mustaches are 3D too. Stacked garments must sit one
+     cloth-thickness apart (`depth`), or they flicker through each other. Send the character sheet (one labelled full-body tile per character) **and** the face
      chart (every character × smile/happy/laugh/neutral/sad/shock/scared/angry/smug/sleep).
 
 4. **Generate the video** (story.json, map, shots, actions, SFX, render, Studio file). Don't send it yet.
@@ -51,6 +54,12 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
      cracks + glow → breaks), and give creatures a face for every beat (a laughing dragon gets a laughing face).
    - Read every script line literally: "Mia's dragon laughed" shows the dragon laughing, not Mia.
    - Every quoted line gets a `talk` span for its speaker (lip sync).
+   - Keep a `make.sh` (map generator + build + retime) so every edit is re-timed. Poses must end where the actor is moved to
+     a new place (the generator trims any anim at the next `place`), or he "sits on air" in the next scene.
+   - **Continuity:** each character keeps their mark for a whole scene (Ren stays at the counter; he turns to look at whoever
+     enters, he never teleports). If a line says someone points at X, they turn to X and point. Only `place` on a scene change.
+   - Doors really open on their hinges (`shop_door`, `door(t)` helper) and the bell above them rings with a loud `shopbell`.
+   - Anything glowing needs a halo (the engine has no bloom) and glass must not hide it; any price tag / sign faces the camera.
 
 5. **Ask for the voiceover:** "Send the voiceover." Give the narration as **one block with no blank lines** for
    ElevenLabs Adam (`pNInz6obpgDQGcFmaJgB`). The user only provides the voice; you add every SFX and the music.
@@ -83,12 +92,20 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
    - Check that characters look the same in every shot (cast sheet), that faces change with the emotion, and that
      the camera moves (push-ins, pull-outs, orbits, snap zooms) rather than sitting still.
    - Check the format: **1080×1920, 9:16, 30 fps, H.264 + AAC, under 3:00**.
+   - **Clocks and counters show the right value** (3:00 really reads 3:00, 4:59, $37 adds up on the table) and the whole clock is in frame.
+   - **Nothing floats**: every prop rests on a surface or is held by a hand that is still posed to hold it. Check jars on
+     shelves and counters, and held items after a pose change.
+   - Check stacked clothing for coplanar layers and arms through coats, desks and counters (`tools/qa_overlaps.mjs` only
+     sees bodies and props; look at close-ups of every outfit too).
+   - After the first full render the user sends timestamped notes. Render a still at **every** timestamp first, so you fix what
+     they saw, then fix, re-render stills, scan overlaps again and re-render only the frames that changed (`--range`).
 
    Fix everything found, then check again.
 
 9. **Thumbnail frame.** Pick the most striking frame in the video (usually the monster, the reveal or the hook)
    and put it as **the first frame only** (1 frame, 1/30 s) at the very start, so it can be chosen as the Shorts
-   thumbnail. The voice and captions start right after it.
+   thumbnail. The voice and captions start right after it. Render candidates **without captions** and pick the one that
+   shows the hook (story 06: the glowing jar with its price tag).
 
 10. **Send the video** (SendUserFile, display: render) and ask if anything should be corrected or changed.
     Then commit and push.

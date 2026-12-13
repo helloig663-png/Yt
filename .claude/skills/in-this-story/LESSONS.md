@@ -253,3 +253,14 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   jacket fronts/backs both at z -0.54, tie inside the waistcoat) -> flicker. Stacked layers need `depth` (one cloth thickness each,
   inner to outer: waistcoat < tie < jacket < lapels/pins). Check a cast for coplanar overlapping pieces before rendering.
   After a look-only fix, re-render just the frames where that character is on screen (--range per span), then mux again.
+
+### Story 06: wrap-up (what worked, in order)
+- Flow that worked: genre -> 5 topics -> user asked for "more" twice (avoid already-heard rules) -> script with a named-characters
+  fix -> cast (user pushed three rounds: hair, outfit layers, then real 3D layers and 3D mustaches) -> props sheets (jars needed a
+  glow + halo and glass fixes) -> "frame by frame" sheets for the user BEFORE the voice -> voice (Adam, 219.6 s raw, 1.4x) ->
+  re-time -> full render (4 parts, ~25 min for 2:37) -> 27 timestamped notes -> fixes -> re-render -> one more note (Vale) -> done.
+- The user checks **their own timestamps** in the final video and sees details stills missed: clock hands, floating jars,
+  hands through furniture, flicker between overlapping garments. Check those categories before the first send.
+- Keep a re-render shortcut ready: compute the frame ranges where a character is on screen and render only those, then mux
+  (`node preview/render.mjs --range a:b`, then `--muxOnly 1`). A look-only fix then costs ~8 min instead of ~25.
+- The model switched mid-session; the repo workflow (skills, lessons, generators) carries everything, so keep notes in the repo.
