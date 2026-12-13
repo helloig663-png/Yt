@@ -444,7 +444,7 @@ function buildActor(spec, hairStyles, seed) {
   head.add(new THREE.Mesh(decal, faceMat));
   for (const h of hairStyles[spec.hair] || []) {
     const col = h.c === 'hair' ? spec.hairColor : h.c === 'hair2' ? (spec.hairColor2 || spec.hairColor) : h.c === 'hat' ? (spec.hatColor || spec.hairColor) : h.c;
-    const geo = h.shape === 'ball' ? new THREE.SphereGeometry(0.5, 28, 18) : new THREE.BoxGeometry(1, 1, 1);
+    const geo = h.shape === 'ball' ? new THREE.SphereGeometry(0.5, 28, 18) : h.shape === 'cyl' ? new THREE.CylinderGeometry(0.5, 0.5, 1, 28) : new THREE.BoxGeometry(1, 1, 1);
     const m = mesh(geo, new THREE.MeshStandardMaterial({ color: rgb(col), roughness: 0.7 }));
     m.scale.set(...h.size); m.position.set(...h.pos);
     if (h.rot) m.rotation.set(...h.rot.map((d) => d * DEG));

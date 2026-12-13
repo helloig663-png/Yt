@@ -1,0 +1,539 @@
+[
+ {
+  "label": "REN",
+  "actor": {
+   "name": "Ren",
+   "role": "main character (MC) of every video",
+   "skin": [
+    245,
+    205,
+    48
+   ],
+   "faceStyle": "classic",
+   "face": "smile",
+   "hair": "bald",
+   "hairColor": [
+    0,
+    0,
+    0
+   ],
+   "bodyColors": {
+    "torso": [
+     13,
+     105,
+     172
+    ],
+    "arms": [
+     245,
+     205,
+     48
+    ],
+    "legs": [
+     164,
+     189,
+     71
+    ]
+   },
+   "shirt": {
+    "style": "none"
+   },
+   "pants": {
+    "style": "none"
+   },
+   "shoes": [
+    164,
+    189,
+    71
+   ],
+   "num": null,
+   "start": [
+    0,
+    -9.0,
+    180
+   ],
+   "_roblox": "classic noob: BodyColors Head/Arms = Bright yellow (24), Torso = Bright blue (23), Legs = Br. yellowish green (119); no shirt/pants; classic smile face"
+  },
+  "face": "smile",
+  "views": [
+   "front",
+   "3/4",
+   "back"
+  ]
+ },
+ {
+  "label": "MIA",
+  "actor": {
+   "name": "Mia",
+   "role": "Ren's forgotten best friend",
+   "skin": [
+    232,
+    188,
+    152
+   ],
+   "faceStyle": "mia",
+   "face": "smile",
+   "hair": "bob_clip",
+   "hairColor": [
+    96,
+    54,
+    34
+   ],
+   "hatColor": [
+    255,
+    204,
+    40
+   ],
+   "shirt": {
+    "style": "tee",
+    "color": [
+     250,
+     250,
+     248
+    ],
+    "collar": [
+     250,
+     250,
+     248
+    ],
+    "cardigan": {
+     "color": [
+      120,
+      196,
+      170
+     ],
+     "buttons": [
+      255,
+      240,
+      200
+     ],
+     "sleeves": [
+      120,
+      196,
+      170
+     ]
+    },
+    "patch": {
+     "kind": "heart",
+     "color": [
+      235,
+      90,
+      120
+     ],
+     "x": 0.3,
+     "y": 0.35
+    }
+   },
+   "pants": {
+    "style": "skirt",
+    "color": [
+     176,
+     52,
+     58
+    ],
+    "color2": [
+     40,
+     40,
+     70
+    ],
+    "pattern": "plaid",
+    "socks": [
+     44,
+     48,
+     86
+    ],
+    "socksHigh": true
+   },
+   "shoes": [
+    40,
+    30,
+    30
+   ],
+   "num": null
+  },
+  "face": "smile",
+  "views": [
+   "front",
+   "3/4",
+   "back"
+  ]
+ },
+ {
+  "label": "OLD GUS",
+  "actor": {
+   "name": "Old Gus",
+   "role": "pawnbroker, keeps the memory jars",
+   "skin": [
+    206,
+    160,
+    122
+   ],
+   "faceStyle": "gus",
+   "face": "neutral",
+   "hair": "horseshoe",
+   "hairColor": [
+    196,
+    196,
+    200
+   ],
+   "shirt": {
+    "style": "long",
+    "color": [
+     236,
+     226,
+     200
+    ],
+    "vest": {
+     "color": [
+      54,
+      82,
+      60
+     ],
+     "color2": [
+      90,
+      120,
+      90
+     ],
+     "color3": [
+      200,
+      170,
+      90
+     ],
+     "pattern": "argyle"
+    },
+    "bowtie": [
+     128,
+     30,
+     40
+    ]
+   },
+   "pants": {
+    "style": "pants",
+    "color": [
+     104,
+     78,
+     56
+    ],
+    "cuffs": true
+   },
+   "shoes": [
+    40,
+    28,
+    20
+   ],
+   "num": null
+  },
+  "face": "neutral",
+  "views": [
+   "front",
+   "3/4",
+   "back"
+  ]
+ },
+ {
+  "label": "MR. VALE",
+  "actor": {
+   "name": "Mr. Vale",
+   "role": "richest man in town, collects gold jars",
+   "skin": [
+    238,
+    218,
+    202
+   ],
+   "faceStyle": "vale",
+   "face": "neutral",
+   "hair": "tophat",
+   "hairColor": [
+    22,
+    20,
+    22
+   ],
+   "hatColor": [
+    24,
+    24,
+    28
+   ],
+   "hairColor2": [
+    150,
+    22,
+    32
+   ],
+   "shirt": {
+    "style": "shirt_tie",
+    "color": [
+     248,
+     248,
+     248
+    ],
+    "color2": [
+     160,
+     24,
+     36
+    ],
+    "jacket": {
+     "color": [
+      30,
+      30,
+      36
+     ],
+     "sleeves": [
+      30,
+      30,
+      36
+     ],
+     "trim": [
+      60,
+      60,
+      70
+     ]
+    },
+    "patch": {
+     "kind": "star",
+     "color": [
+      212,
+      170,
+      60
+     ],
+     "x": 0.72,
+     "y": 0.3
+    }
+   },
+   "pants": {
+    "style": "pants",
+    "color": [
+     34,
+     34,
+     40
+    ],
+    "stripe": [
+     90,
+     90,
+     100
+    ]
+   },
+   "shoes": [
+    14,
+    14,
+    16
+   ],
+   "num": null
+  },
+  "face": "neutral",
+  "views": [
+   "front",
+   "3/4",
+   "back"
+  ]
+ },
+ {
+  "label": "THE BAKER",
+  "actor": {
+   "name": "The baker",
+   "role": "sold his wedding memory (opening example)",
+   "skin": [
+    122,
+    80,
+    54
+   ],
+   "faceStyle": "mustache",
+   "face": "smile",
+   "hair": "chef_hat",
+   "hairColor": [
+    30,
+    24,
+    22
+   ],
+   "hatColor": [
+    250,
+    250,
+    250
+   ],
+   "shirt": {
+    "style": "long",
+    "color": [
+     168,
+     200,
+     232
+    ],
+    "apron": [
+     255,
+     255,
+     255
+    ],
+    "belt": {
+     "color": [
+      200,
+      140,
+      90
+     ]
+    }
+   },
+   "pants": {
+    "style": "pants",
+    "color": [
+     40,
+     40,
+     44
+    ],
+    "color2": [
+     240,
+     240,
+     240
+    ],
+    "pattern": "gingham"
+   },
+   "shoes": [
+    30,
+    30,
+    30
+   ],
+   "num": null
+  },
+  "face": "smile",
+  "views": [
+   "front",
+   "3/4",
+   "back"
+  ]
+ },
+ {
+  "label": "BAKER'S WIFE",
+  "actor": {
+   "name": "The baker's wife",
+   "role": "gets introduced to her husband every morning",
+   "skin": [
+    104,
+    66,
+    44
+   ],
+   "faceStyle": "lady",
+   "face": "smile",
+   "hair": "curly",
+   "hairColor": [
+    26,
+    20,
+    18
+   ],
+   "shirt": {
+    "style": "dress",
+    "color": [
+     240,
+     140,
+     170
+    ],
+    "color2": [
+     255,
+     230,
+     236
+    ],
+    "pattern": "floral",
+    "necklace": [
+     250,
+     250,
+     250
+    ]
+   },
+   "pants": {
+    "style": "longskirt",
+    "color": [
+     240,
+     140,
+     170
+    ],
+    "color2": [
+     255,
+     230,
+     236
+    ],
+    "pattern": "floral"
+   },
+   "shoes": [
+    200,
+    60,
+    90
+   ],
+   "num": null
+  },
+  "face": "smile",
+  "views": [
+   "front",
+   "3/4",
+   "back"
+  ]
+ },
+ {
+  "label": "NEIGHBOUR'S GRANDMA",
+  "actor": {
+   "name": "Neighbour's grandma",
+   "role": "sold the memory of her bad knee",
+   "skin": [
+    242,
+    214,
+    196
+   ],
+   "faceStyle": "granny",
+   "face": "smile",
+   "hair": "granny_bun",
+   "hairColor": [
+    226,
+    226,
+    232
+   ],
+   "hairColor2": [
+    120,
+    90,
+    160
+   ],
+   "shirt": {
+    "style": "long",
+    "color": [
+     244,
+     236,
+     220
+    ],
+    "color2": [
+     200,
+     120,
+     150
+    ],
+    "pattern": "floral",
+    "cardigan": {
+     "color": [
+      128,
+      92,
+      168
+     ],
+     "buttons": [
+      250,
+      240,
+      220
+     ],
+     "sleeves": [
+      128,
+      92,
+      168
+     ]
+    }
+   },
+   "pants": {
+    "style": "longskirt",
+    "color": [
+     110,
+     110,
+     120
+    ]
+   },
+   "shoes": [
+    80,
+    60,
+    50
+   ],
+   "num": null
+  },
+  "face": "smile",
+  "views": [
+   "front",
+   "3/4",
+   "back"
+  ]
+ }
+]

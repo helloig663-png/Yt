@@ -161,8 +161,8 @@ export function drawShirt(canvas, spec, seed = 1) {
     g.fillStyle = css(spec.color2 || [255, 255, 255]); g.font = 'bold 44px sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
     g.fillText(spec.logo, fx + fw / 2, fy + fh / 2 + 4);
   }
-  if (style === 'dress' && spec.apron) {
-    g.fillStyle = 'rgba(250,250,250,0.96)';
+  if (spec.apron) {
+    g.fillStyle = Array.isArray(spec.apron) ? css(spec.apron) : 'rgba(250,250,250,0.96)';
     g.fillRect(fx + 30, fy + 40, fw - 60, fh - 40);
     g.fillRect(fx + 30, fy, 8, 40); g.fillRect(fx + fw - 38, fy, 8, 40);
     g.strokeStyle = 'rgba(0,0,0,0.15)'; g.lineWidth = 2; g.strokeRect(fx + 30, fy + 40, fw - 60, fh - 40);

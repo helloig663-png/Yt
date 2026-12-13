@@ -221,15 +221,22 @@ function ActorBuilder.build(id, spec, hairStyles, cfg)
 			p.CanCollide = false
 			p.CanQuery = false
 			p.Massless = true
+			local cylTurn = CFrame.new()
 			if h.shape == "ball" then
 				local mesh = Instance.new("SpecialMesh")
 				mesh.MeshType = Enum.MeshType.Sphere -- ellipsoid that fills the part's size
 				mesh.Parent = p
+			elseif h.shape == "cyl" then
+				-- upright cylinder (top hats, chef hats): Roblox cylinders run along X, so turn it 90 degrees
+				p.Shape = Enum.PartType.Cylinder
+				p.Size = Vector3.new(h.size[2], h.size[1], h.size[3])
+				cylTurn = CFrame.Angles(0, 0, math.rad(90))
 			end
 			local r = h.rot or { 0, 0, 0 }
 			p.CFrame = head.CFrame
 				* CFrame.new(h.pos[1], h.pos[2], h.pos[3])
 				* CFrame.Angles(math.rad(r[1]), math.rad(r[2]), math.rad(r[3]))
+				* cylTurn
 			weldTo(p, head)
 			p.Parent = model
 		end
