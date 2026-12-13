@@ -448,6 +448,7 @@ function buildActor(spec, hairStyles, seed) {
     const m = mesh(geo, new THREE.MeshStandardMaterial({ color: rgb(col), roughness: 0.7 }));
     m.scale.set(...h.size); m.position.set(...h.pos);
     if (h.rot) m.rotation.set(...h.rot.map((d) => d * DEG));
+    if (h.noShadow) m.castShadow = false; // brims/visors: keep the face readable
     head.add(m);
   }
   const limb = (parent, x, y, reg, mat) => {

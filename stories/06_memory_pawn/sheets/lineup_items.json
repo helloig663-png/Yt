@@ -119,7 +119,12 @@
      ],
      "x": 0.3,
      "y": 0.35
-    }
+    },
+    "strap": [
+     150,
+     92,
+     58
+    ]
    },
    "pants": {
     "style": "skirt",
@@ -165,11 +170,11 @@
    ],
    "faceStyle": "gus",
    "face": "neutral",
-   "hair": "horseshoe",
+   "hair": "visor_wild",
    "hairColor": [
-    196,
-    196,
-    200
+    238,
+    238,
+    242
    ],
    "shirt": {
     "style": "long",
@@ -200,7 +205,31 @@
      128,
      30,
      40
-    ]
+    ],
+    "chain": [
+     226,
+     186,
+     70
+    ],
+    "armbands": [
+     128,
+     30,
+     40
+    ],
+    "pocket": {
+     "color": [
+      40,
+      62,
+      46
+     ],
+     "pen": [
+      30,
+      60,
+      160
+     ],
+     "x": 0.7,
+     "y": 0.3
+    }
    },
    "pants": {
     "style": "pants",
@@ -216,7 +245,12 @@
     28,
     20
    ],
-   "num": null
+   "num": null,
+   "hatColor": [
+    40,
+    128,
+    84
+   ]
   },
   "face": "neutral",
   "views": [
@@ -287,9 +321,27 @@
       170,
       60
      ],
-     "x": 0.72,
+     "x": 0.28,
      "y": 0.3
-    }
+    },
+    "vest": {
+     "color": [
+      78,
+      78,
+      90
+     ],
+     "pattern": "none"
+    },
+    "pocketSquare": [
+     200,
+     30,
+     44
+    ],
+    "chain": [
+     226,
+     186,
+     70
+    ]
    },
    "pants": {
     "style": "pants",
@@ -357,6 +409,27 @@
       140,
       90
      ]
+    },
+    "scarf": {
+     "color": [
+      200,
+      40,
+      40
+     ],
+     "dots": [
+      250,
+      250,
+      250
+     ]
+    },
+    "pocket": {
+     "color": [
+      236,
+      236,
+      236
+     ],
+     "x": 0.5,
+     "y": 0.66
     }
    },
    "pants": {
@@ -420,7 +493,24 @@
      250,
      250,
      250
-    ]
+    ],
+    "cardigan": {
+     "color": [
+      252,
+      214,
+      96
+     ],
+     "buttons": [
+      255,
+      255,
+      255
+     ],
+     "sleeves": [
+      252,
+      214,
+      96
+     ]
+    }
    },
    "pants": {
     "style": "longskirt",
@@ -452,7 +542,7 @@
   "label": "NEIGHBOUR'S GRANDMA",
   "actor": {
    "name": "Neighbour's grandma",
-   "role": "sold the memory of her bad knee",
+   "role": "sold the memory of her bad knee (still limps); sporty grandma",
    "skin": [
     242,
     214,
@@ -460,62 +550,102 @@
    ],
    "faceStyle": "granny",
    "face": "smile",
-   "hair": "granny_bun",
+   "hair": "curlers_scarf",
    "hairColor": [
-    226,
-    226,
-    232
+    196,
+    170,
+    226
    ],
    "hairColor2": [
-    120,
-    90,
-    160
+    255,
+    170,
+    200
    ],
    "shirt": {
     "style": "long",
     "color": [
-     244,
-     236,
-     220
+     250,
+     250,
+     250
     ],
-    "color2": [
-     200,
-     120,
-     150
-    ],
-    "pattern": "floral",
-    "cardigan": {
+    "jacket": {
      "color": [
-      128,
-      92,
-      168
-     ],
-     "buttons": [
-      250,
-      240,
-      220
+      36,
+      164,
+      170
      ],
      "sleeves": [
-      128,
-      92,
-      168
+      36,
+      164,
+      170
+     ],
+     "trim": [
+      250,
+      250,
+      250
+     ],
+     "open": true,
+     "cuff": [
+      250,
+      250,
+      250
      ]
+    },
+    "patch": {
+     "kind": "heart",
+     "color": [
+      236,
+      72,
+      120
+     ],
+     "x": 0.28,
+     "y": 0.3
+    },
+    "belt": {
+     "color": [
+      236,
+      72,
+      120
+     ],
+     "buckle": [
+      250,
+      210,
+      70
+     ]
+    },
+    "wristband": {
+     "color": [
+      236,
+      72,
+      120
+     ],
+     "arm": "left"
     }
    },
    "pants": {
-    "style": "longskirt",
+    "style": "pants",
     "color": [
-     110,
-     110,
-     120
+     36,
+     164,
+     170
+    ],
+    "stripe": [
+     250,
+     250,
+     250
     ]
    },
    "shoes": [
-    80,
-    60,
-    50
+    248,
+    248,
+    248
    ],
-   "num": null
+   "num": null,
+   "hatColor": [
+    236,
+    72,
+    120
+   ]
   },
   "face": "smile",
   "views": [
