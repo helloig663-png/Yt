@@ -1232,17 +1232,16 @@ def visitor(hand='open'):
     for s, tag in ((-1, 'armL'), (1, 'armR')):
         piv = [s * 1.42, 6.05, 0]
         ax = s * 1.42
-        d.append(P('Block', [0.62, 2.7, 0.66], [ax, 4.95, 0], COAT, tag=tag, pivot=piv))
-        d.append(P('Block', [0.7, 0.26, 0.74], [ax, 3.68, 0], COAT_D, tag=tag, pivot=piv))
-        d.append(P('Ball', [0.08, 0.18, 0.08], [ax + s * 0.1, 3.45, -0.2], DRIP, 'Glass', transp=0.25, tag=tag, pivot=piv, name='drip'))
-        # long hands (user: "make his hand longer"): a tall bony palm and fingers ~2 studs long, reaching down past the knees
-        H0 = 2.72                                        # where the fingers start (bottom of the palm)
-        d.append(P('Block', [0.38, 0.9, 0.54], [ax, H0 + 0.45, 0], SKIN, tag=tag, pivot=piv))            # palm
+        d.append(P('Block', [0.62, 3.95, 0.66], [ax, 4.33, 0], COAT, tag=tag, pivot=piv))   # LONG arms (user): the sleeve hangs to the knees
+        d.append(P('Block', [0.7, 0.26, 0.74], [ax, 2.45, 0], COAT_D, tag=tag, pivot=piv))
+        d.append(P('Ball', [0.08, 0.18, 0.08], [ax + s * 0.1, 2.22, -0.2], DRIP, 'Glass', transp=0.25, tag=tag, pivot=piv, name='drip'))
+        H0 = 1.72                                        # where the fingers start (bottom of the palm), below the coat hem
+        d.append(P('Block', [0.38, 0.62, 0.54], [ax, H0 + 0.31, 0], SKIN, tag=tag, pivot=piv))            # palm
         for z in (-0.12, 0.0, 0.12):                     # bony tendons on the back of the hand
-            d.append(P('Block', [0.04, 0.8, 0.05], [ax + s * 0.2, H0 + 0.45, z], [200, 198, 192], tag=tag, pivot=piv))
-        d.append(P('Block', [0.11, 0.9, 0.11], [ax - s * 0.1, H0 + 0.1, -0.38], SKIN, tag=tag, pivot=piv, rot=[-22, 0, 0]))   # thumb
+            d.append(P('Block', [0.04, 0.52, 0.05], [ax + s * 0.2, H0 + 0.31, z], [200, 198, 192], tag=tag, pivot=piv))
+        d.append(P('Block', [0.11, 0.6, 0.11], [ax - s * 0.1, H0 + 0.08, -0.36], SKIN, tag=tag, pivot=piv, rot=[-22, 0, 0]))   # thumb
         for k, z in enumerate((-0.18, -0.06, 0.06, 0.18)):
-            Lf = 2.1 - abs(k - 1.5) * 0.2
+            Lf = 1.3 - abs(k - 1.5) * 0.12
             if hand == 'point' and s == 1 and k != 0:        # curled fingers
                 d.append(P('Block', [0.11, 0.5, 0.11], [ax, H0 - 0.18, z], SKIN, tag=tag, pivot=piv, rot=[40, 0, 0]))
                 continue

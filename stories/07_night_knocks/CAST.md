@@ -42,8 +42,8 @@ Sheets: `cast.jpg` (fronts), `sheets/cast_3d.jpg` (front / 3/4 / side / back), `
 
 ## The Visitor (monster, prop model `visitor`, `visitor_point`, `visitor_grab`; design from the user's sketch)
 - ~8.4 studs to the head, ~9.4 with the hat (ducks under the 7.4-stud front door). Long dripping grey double-breasted trench coat,
-  collar up, belt. **Long hands** (user: "make his hand longer"): a tall bony palm and fanned-out claw fingers ~2 studs long that hang
-  almost to the ground (coat sides flare only 3° so the hands stay clear of it).
+  collar up, belt. **Long arms** (user: "make his hand longer" meant the arms): the sleeves hang to the knees and the pale,
+  bony hands with long fanned-out claw fingers dangle below the coat hem, near the ankles (coat sides flare only 3°).
 - **Its head IS a 3D hourglass** (user's sketch, then "make it 3D"): bone-white caps and four posts, see-through glass bulbs,
   glowing gold sand heaped in the bottom bulb, a little left in the top, a thin stream through the neck (Neon: give it a halo at
   night). A wide-brimmed black hat with a tall round crown sits on the top cap.
