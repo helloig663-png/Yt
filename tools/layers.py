@@ -60,9 +60,10 @@ def vest(m, v_depth=0.55, open_w=0.6, length=1.92):
 def sleeves(m, length=1.8, cuff=None, cuff_h=0.14):
     out = []
     for arm in ('rarm', 'larm'):
-        out.append(_p(arm, [1 + 2 * T, length, 1 + 2 * T], [0, 1 - length / 2 + 0.001, 0], **_mat(m)))
+        # the sleeve's top sits 0.015 above the arm's top and the cuff's bottom 0.012 below the sleeve's: never flush (Z-fighting)
+        out.append(_p(arm, [1 + 2 * T + 0.014, length, 1 + 2 * T + 0.014], [0, 1 - length / 2 + 0.015, 0], **_mat(m)))   # a hair wider than a torso layer is thick
         if cuff:
-            out.append(_p(arm, [1 + 2 * T + 0.04, cuff_h, 1 + 2 * T + 0.04], [0, 1 - length + cuff_h / 2, 0], c=cuff))
+            out.append(_p(arm, [1 + 2 * T + 0.04, cuff_h, 1 + 2 * T + 0.04], [0, 1 - length + 0.015 + cuff_h / 2 - 0.012, 0], c=cuff))
     return out
 
 

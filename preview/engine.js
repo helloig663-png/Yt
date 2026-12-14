@@ -452,7 +452,7 @@ function buildActor(spec, hairStyles, seed) {
   const mesh = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; return m; };
 
   const torsoPivot = new THREE.Group(); torsoPivot.position.y = 2; body.add(torsoPivot);
-  const torso = mesh(templateBox(2, 2, 1, REG.torso), upperMat); torso.position.y = 1; torsoPivot.add(torso);
+  const torso = mesh(templateBox(2, 2, 1, REG.torso), upperMat); torso.position.y = 1; torsoPivot.add(torso); torso.userData.part = 'body:torso';
 
   const neck = new THREE.Group(); neck.position.y = 2; torsoPivot.add(neck);
   const head = new THREE.Group(); head.position.y = 0.62; neck.add(head);
@@ -473,7 +473,7 @@ function buildActor(spec, hairStyles, seed) {
   }
   const limb = (parent, x, y, reg, mat) => {
     const piv = new THREE.Group(); piv.position.set(x, y, 0); parent.add(piv);
-    const m = mesh(templateBox(1, 2, 1, reg), mat); piv.add(m);
+    const m = mesh(parent === body ? templateBox(0.99, 2, 0.99, reg) : templateBox(1, 2, 1, reg), mat); piv.add(m); m.userData.part = 'body:' + (reg === REG.right ? 'R' : 'L') + (parent === body ? 'leg' : 'arm');
     return { piv, m };
   };
   // R6 joints: shoulders 0.5 below the top of the torso, hips at the bottom of the torso
@@ -496,6 +496,7 @@ function buildActor(spec, hairStyles, seed) {
       else if (L.shape === 'wedge') geo = wedgeGeometry(1, 1, 1);
       else geo = new THREE.BoxGeometry(1, 1, 1);
       const m = mesh(geo, layerMaterial(L));
+      m.userData.part = 'layer' + spec.layers.indexOf(L) + ':' + L.on + ':' + (L.shape || 'block');
       m.scale.set(...L.size); m.position.set(...L.pos);
       if (L.rot) m.rotation.set(...L.rot.map((d) => d * DEG));
       if (L.noShadow) m.castShadow = false;
@@ -1236,6 +1237,7 @@ export async function init() {
         e1.subVectors(B, A); e2.subVectors(C, A); n.crossVectors(e1, e2); const ar = n.length() / 2;
         if (ar < 2e-3) continue;
         n.normalize(); const d = n.dot(A);
+        if (n.y < -0.9 && Math.max(A.y, B.y, C.y) < 0.85) continue;   // undersides at floor level: no camera ever sees them
         out.push({ lab, sg, n: n.clone(), d, p: [A.clone(), B.clone(), C.clone()], key: `${Math.round(n.x * 40)},${Math.round(n.y * 40)},${Math.round(n.z * 40)}`, db: Math.round(d / 0.01) });
       }
     };

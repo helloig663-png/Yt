@@ -183,7 +183,7 @@ def house(cx, door_x, siding, trim, roof, shutter=None, door=None, lit=None, att
     for s_ in (-1, 1):
         add('Block', (0.5, 8.2, 0.5), (door_x + s_ * 2.3, 4.9, F + 0.1), trim, name=name + 'DoorJamb')
     add('Block', (5.4, 0.6, 0.5), (door_x, 9.3, F + 0.1), trim, name=name + 'DoorHead')
-    add('Block', (3.8, 0.9, 0.3), (door_x, 8.55, F + 0.16), (255, 214, 150) if lit else (56, 72, 96), 'Neon' if lit else 'Glass', name=name + 'Transom')   # clear of the door's back face
+    add('Block', (3.8, 0.9, 0.3), (door_x, 8.66, F + 0.12), (255, 214, 150) if lit else (56, 72, 96), 'Neon' if lit else 'Glass', name=name + 'Transom')   # clear of the door's back face
     if door:
         add('Block', (3.8, 7.3, 0.3), (door_x, 4.45, F + 0.15), door, 'Wood', name=name + 'Door')
         for (yy, hh) in ((2.2, 2.4), (5.9, 2.6)):
@@ -763,5 +763,8 @@ add('Ball', (2.4, 3.0, 2.4), (X4 - 12.4, 3.0, 5.4), (60, 140, 60), 'Grass', name
 add('Ball', (1.0, 0.6, 1.0), (X4, 11.8, 0), (255, 240, 200), 'Neon', name='KidsLight', light={'color': [255, 230, 190], 'i': 16, 'r': 20})
 
 out = os.path.join(here, '..', 'shared', 'maps', 'knock_town.json')
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from zfight_fix import fix_zfighting
+fix_zfighting(parts)       # user rule: never any Z-fighting (flush faces of different parts flicker)
 json.dump({'name': 'knock_town', 'parts': parts}, open(out, 'w'), separators=(',', ':'))
 print(f'wrote {len(parts)} parts -> {os.path.normpath(out)}')

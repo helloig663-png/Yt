@@ -1646,5 +1646,9 @@ M['pell_table_one'] = pell_table(False)
 M['photo_harold'] = photo_frame()
 
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
+import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from zfight_fix import fix_zfighting
+_n = sum(fix_zfighting(parts, verbose=False, floor=False) for parts in M.values())   # props can stand on shelves: check undersides too   # user rule: never any Z-fighting
+print(f'z-fighting fix (models): pushed out {_n} faces', file=_sys.stderr)
 json.dump(M, open(out, 'w'), indent=0)
 print('models:', ', '.join(f'{k}({len(v)})' for k, v in M.items()))

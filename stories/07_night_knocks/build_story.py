@@ -261,6 +261,12 @@ REN_AT_DOOR = (X0 - 12.0, -11.6)   # Ren standing at the door, facing it (yaw 0)
 STAIR_X = X0 + 15.5
 
 
+def step_h(z):
+    """standing height ON the step under depth z: on top of the tread + runner (feet never sunk into them: Z-fighting)"""
+    k = max(0, min(11, int((z + 6.0) // 1.2)))
+    return round((k + 1) * 0.75 + 0.17, 3)
+
+
 def stair_h(z):
     """standing height on Ren's stairs at depth z (bottom step z -5.4 h 0.75 .. top step z 7.8 h 9.0), landing h 9.14"""
     if z >= 8.4:
@@ -304,7 +310,7 @@ props = {
     'house_print': {'model': 'handprint', 'pos': [X0 - 12.3, 3.9, -14.62], 'yaw': 0, 'visible': False},
     'house_mat': {'model': 'doormat', 'pos': [X0 - 12.0, 0.2, -16.4], 'yaw': 0},
     'ren_door': {'model': 'front_door', 'pos': [-13.46, 0.8, -26.75], 'yaw': 180},
-    'ren_print': {'model': 'handprint', 'pos': [-15.6, 4.5, -26.43], 'yaw': 180, 'visible': False},
+    'ren_print': {'model': 'handprint', 'pos': [-15.6, 4.5, -26.39], 'yaw': 180, 'visible': False},
     'ren_mat': {'model': 'doormat', 'pos': [-15.36, 0.8, -24.9], 'yaw': 180},
     'pell_door': {'model': 'pell_door', 'pos': [124.54, 0.8, -26.75], 'yaw': 180},
     'kids_door': {'model': 'kids_door', 'pos': [X4 - 1.9, 0.2, -7.3], 'yaw': 0},
@@ -534,7 +540,7 @@ light(t, 'nightin')
 PS = (X2 + 3.2, 2.4)
 YPS = yaw_to(*PS, X2, 1.15)
 place(t, 'pell', *PS, YPS); face(t, 'pell', 'happy')
-Pp(t - 0.02, 'attach', 'plate', actor='pell', bone='rhand', offset=[0, 0.1, -0.5], rot=[0, 0, 0]); Pp(t, 'show', 'plate')
+Pp(t - 0.02, 'attach', 'plate', actor='pell', bone='rhand', offset=[0.013, 0.117, -0.52], rot=[0, 0, 0]); Pp(t, 'show', 'plate')
 anim(t, 'pell', 'hold', E(i['plate']) - t, arms=True)
 tpl = W(i['plate'], 'plate')
 Pp(tpl, 'hide', 'plate'); model(tpl, 'ptable', 'pell_table'); fx(tpl, 'ding')
@@ -593,7 +599,7 @@ anim(topen - 0.1, 'ren', 'hold', 0.4, arms=True)
 door_open(topen - 0.05, 'house_door', -80, d=0.25); fx(topen, 'door')
 door_close(tclose - 0.05, 'house_door', d=0.2); fx(tclose + 0.1, 'door')
 shot('S21 open, close (quick)', t, cam([DOOR_X + 8.0, 5.4, -8.0], A('ren', 4.0)), cam([DOOR_X + 7.6, 5.4, -8.6], A('ren', 4.0)), fov=(56, 54), ease='snap')
-place(tback - 0.1, 'ren', X1 + 8.5, 3.2, 0, 0.9); anim(tback - 0.1, 'ren', 'sit', E(i['occ']) - tback + 0.4); face(tback - 0.1, 'ren', 'sleep')
+place(tback - 0.1, 'ren', X1 + 8.56, 3.2, 0, 0.93); anim(tback - 0.1, 'ren', 'sit', E(i['occ']) - tback + 0.4); face(tback - 0.1, 'ren', 'sleep')
 light(tback - 0.1, 'nightin')
 fx(tback, 'pop')
 shot('S21b ...back to bed', tback - 0.1, cam([X1 + 4.0, 5.6, -3.0], A('ren', 3.6)), cam([X1 + 4.4, 5.4, -2.4], A('ren', 3.6)), fov=(54, 50), ease='snap')
@@ -707,7 +713,7 @@ t = S(i['warm'])
 limb(t, 'fridge', 'door', [0, 0, 0], d=0.01); model(t, 'fridge', 'fridge')
 place(t, 'mom', *OFF, 0)
 light(t, 'nightin')
-place(t, 'ren', X1 + 8.5, 3.0, 0, 0.9); anim(t, 'ren', 'sit', E(i['warm']) - t + 0.3); face(t, 'ren', 'neutral')
+place(t, 'ren', X1 + 8.56, 3.0, 0, 0.93); anim(t, 'ren', 'sit', E(i['warm']) - t + 0.3); face(t, 'ren', 'neutral')
 twarm = W(i['warm'], 'warm')
 face(twarm, 'ren', 'shock'); smoke(twarm - 0.2, [X1 + 8.5, 3.0, 4.6], d=1.6, n=10, size=1.2)
 shot('S40 my bed was already warm (steam off the quilt)', t, cam([X1 + 3.6, 6.0, -3.6], A('ren', 3.8)), cam([X1 + 4.2, 5.6, -2.6], A('ren', 3.8)), fov=(54, 50))
@@ -802,7 +808,7 @@ tdb = t + 0.05 + 2.0 / 9.0 + 13.2 / 9.0
 walk(tdb, 'dad', *DAD_SPOT, 9.0, h=0.0)
 place(t, 'mom', STAIR_X + 0.6, 11.4, 0, stair_h(11.4)); face(t, 'mom', 'scared')
 walk(t + 0.6, 'mom', STAIR_X + 0.6, 7.8, 4.0, h=stair_h(7.8))
-walk(t + 0.6 + 3.6 / 4.0, 'mom', *MOM_STAIR, 4.0, h=stair_h(MOM_STAIR[1]))
+walk(t + 0.6 + 3.6 / 4.0, 'mom', *MOM_STAIR, 4.0, h=step_h(MOM_STAIR[1]))
 fx(t + 0.2, 'step'); fx(t + 0.5, 'step'); fx(t + 0.8, 'step'); fx(t + 1.1, 'step')
 shot('S56 Dad came running down the stairs (low, from the hall)', t, cam([X0 + 4.0, 2.6, -11.0], A('dad', 4.6)), cam([X0 + 3.0, 3.2, -11.6], A('dad', 4.4)), fov=(60, 56), ease='linear')
 t = S(i['renq'])
@@ -863,11 +869,11 @@ shot('S64 where its face should be, an hourglass, the sand running down (slow pu
 # ---------------------------------------------------------------- 67-73. it raised one long finger; pointed at Dad (one), Mom (two), me (three)
 t = S(i['raised'])
 place(t, 'dad', *DAD_SPOT, yaw_to(*DAD_SPOT, *VIS_IN)); face(t, 'dad', 'scared')
-place(t, 'mom', *MOM_STAIR, yaw_to(*MOM_STAIR, *VIS_IN), stair_h(MOM_STAIR[1])); face(t, 'mom', 'scared')
+place(t, 'mom', *MOM_STAIR, yaw_to(*MOM_STAIR, *VIS_IN), step_h(MOM_STAIR[1])); face(t, 'mom', 'scared')
 model(t, 'visitor', 'visitor_point')
 limb(t + 0.1, 'visitor', 'armR', [-95, 0, 0], d=0.8, ease='inout'); fx(t + 0.1, 'whoosh')
 shot('S65 it raised one long finger (low, the arm rises)', t, cam([VIS_IN[0] - 6.0, 2.8, VIS_IN[1] + 3.6], [VIS_IN[0], 6.4, VIS_IN[1]]), cam([VIS_IN[0] - 5.4, 3.0, VIS_IN[1] + 3.0], [VIS_IN[0], 6.6, VIS_IN[1]]), fov=(60, 56))
-for key, cnt, who, spot, h_ in (('atdad', 'c1', 'dad', DAD_SPOT, 0.0), ('atmom', 'c2', 'mom', MOM_STAIR, stair_h(MOM_STAIR[1])), ('atme', 'c3', 'ren', REN_BACK, 0.0)):
+for key, cnt, who, spot, h_ in (('atdad', 'c1', 'dad', DAD_SPOT, 0.0), ('atmom', 'c2', 'mom', MOM_STAIR, step_h(MOM_STAIR[1])), ('atme', 'c3', 'ren', REN_BACK, 0.0)):
     t = S(i[key])
     yv = yaw_to(*VIS_IN, *spot)
     pmove(t, 'visitor', [VIS_IN[0], 0.2, VIS_IN[1]], 0.5, yaw=yv, ease='inout')
@@ -977,9 +983,9 @@ tst = W(i['grabbed'], 'stairs')
 place(tst - 0.6, 'ren', *OFF, 0)
 pplace(tst - 0.6, 'visitor', [STAIR_X, 9.2, 7.8], yaw=0)
 pmove(tst - 0.55, 'visitor', [STAIR_X, 0.95, -5.4], 2.0, yaw=0, stomp=8, freq=2.6)
-place(tst - 0.6, 'harold', STAIR_X, 10.2, 180, stair_h(10.2)); face(tst - 0.6, 'harold', 'smile')
-walk(tst - 0.55, 'harold', STAIR_X, 7.8, 5.0, h=stair_h(7.8), yaw=180)
-walk(tst - 0.07, 'harold', STAIR_X, -3.6, 6.6, h=stair_h(-3.6), yaw=180)
+place(tst - 0.6, 'harold', STAIR_X - 0.3, 10.2, 180, stair_h(10.2)); face(tst - 0.6, 'harold', 'smile')
+walk(tst - 0.55, 'harold', STAIR_X - 0.3, 7.8, 5.0, h=stair_h(7.8), yaw=180)
+walk(tst - 0.07, 'harold', STAIR_X - 0.3, -3.6, 6.6, h=stair_h(-3.6), yaw=180)
 shot('S78b ...and dragged him down the stairs (from the hall)', tst - 0.6, cam([X0 + 4.0, 5.0, -12.0], [STAIR_X, 8.0, 4.0]), cam([X0 + 4.6, 4.0, -12.4], [STAIR_X, 4.0, -4.0]), fov=(62, 58), ease='linear')
 tout = W(i['grabbed'], 'door')
 REN_WATCH = (DOOR_X + 5.0, -4.6)
