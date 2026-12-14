@@ -123,10 +123,25 @@ def house(cx, door_x, siding, trim, roof, shutter=None, door=None, lit=None, att
     zc = F - D / 2
     darker = [max(0, c - 22) for c in siding]
     add('Block', (W + 1, 0.8, D + 1), (cx, 0.4, zc), (150, 146, 140), 'Concrete', name=name + 'Foundation')
-    add('Block', (W, yT - 0.8, D), (cx, (yT + 0.8) / 2, zc), siding, 'WoodPlanks', name=name + 'Walls')
+    if door:
+        add('Block', (W, yT - 0.8, D), (cx, (yT + 0.8) / 2, zc), siding, 'WoodPlanks', name=name + 'Walls')
+    else:            # walls with a hollow 4.6-wide, 4.6-deep dark hall behind the door (the door prop swings into it)
+        VW, VD, VH = 4.6, 4.6, 8.2
+        for (x0, x1) in ((cx - W / 2, door_x - VW / 2), (door_x + VW / 2, cx + W / 2)):
+            add('Block', (x1 - x0, yT - 0.8, D), ((x0 + x1) / 2, (yT + 0.8) / 2, zc), siding, 'WoodPlanks', name=name + 'Walls')
+        add('Block', (VW, yT - 0.8, D - VD), (door_x, (yT + 0.8) / 2, F - VD - (D - VD) / 2), siding, 'WoodPlanks', name=name + 'Walls')
+        add('Block', (VW, yT - VH, VD), (door_x, (yT + VH) / 2, F - VD / 2), siding, 'WoodPlanks', name=name + 'Walls')
+        add('Block', (VW, 0.1, VD), (door_x, 0.85, F - VD / 2), (90, 62, 40), 'WoodPlanks', name=name + 'HallFloor')
+        for (sz, pos) in (((VW, VH, 0.1), (door_x, VH / 2 + 0.4, F - VD + 0.06)), ((0.1, VH, VD), (door_x - VW / 2 + 0.06, VH / 2 + 0.4, F - VD / 2)),
+                          ((0.1, VH, VD), (door_x + VW / 2 - 0.06, VH / 2 + 0.4, F - VD / 2)), ((VW, 0.1, VD), (door_x, VH - 0.06, F - VD / 2))):
+            add('Block', sz, pos, (34, 28, 26), name=name + 'HallDark')
     y = 1.7
     while y < yT:                                                                     # clapboard lines (front + sides)
-        add('Block', (W + 0.02, 0.09, 0.05), (cx, y, F + 0.02), darker, name=name + 'Clap')
+        if y < 9.6:
+            for (x0, x1) in ((cx - W / 2, door_x - 2.1), (door_x + 2.1, cx + W / 2)):
+                add('Block', (x1 - x0, 0.09, 0.05), ((x0 + x1) / 2, y, F + 0.02), darker, name=name + 'Clap')
+        else:
+            add('Block', (W + 0.02, 0.09, 0.05), (cx, y, F + 0.02), darker, name=name + 'Clap')
         for s_ in (-1, 1):
             add('Block', (0.05, 0.09, D + 0.02), (cx + s_ * (W / 2 + 0.02), y, zc), darker, name=name + 'Clap')
         y += 0.9
@@ -158,7 +173,8 @@ def house(cx, door_x, siding, trim, roof, shutter=None, door=None, lit=None, att
         add('Block', (3.0, 0.5, 3.0), (chx, yT + 12.7, zc + 2.5), (110, 106, 100), 'Concrete', name=name + 'ChimneyCap')
     # windows: two downstairs either side of the door, three upstairs
     lw = [lit and k in lit for k in range(5)]
-    dxs = [x for x in (cx - 8.0, cx + 6.0) if abs(x - door_x) > 4.5] or [cx + 7.5]
+    # downstairs windows only where the window + its shutters stay clear of the door frame (and the door's swing)
+    dxs = [x for x in (cx - 8.0, cx + 6.0) if abs(x - door_x) > (2.3 + 0.35 + 4.6 * 0.42 + 2.6 if shutter else 5.0)] or [cx + 7.5]
     for k, x in enumerate(dxs):
         win(x, 5.6, 4.6, 4.4, trim, shutter, flowers, lit=(255, 214, 150) if lw[k] else None, tilt=tilt, name=name + 'WinD')
     for k, x in enumerate((cx - 8.0, cx, cx + 8.0)):
@@ -175,7 +191,7 @@ def house(cx, door_x, siding, trim, roof, shutter=None, door=None, lit=None, att
                 add('Block', (1.3, hh, 0.08), (door_x + s_ * 0.85, yy, F + 0.33), [max(0, c - 25) for c in door], 'Wood', name=name + 'DoorPanel')
         add('Ball', (0.34, 0.34, 0.3), (door_x + 1.45, 4.3, F + 0.4), (214, 178, 84), 'Metal', name=name + 'Knob')
     else:
-        add('Block', (3.8, 7.4, 0.2), (door_x, 4.5, F + 0.05), DARK, name=name + 'DoorRecess')
+        pass   # the hollow dark hall behind the doorway is built with the walls
     # porch: deck, two steps, columns, railing, roof, ceiling lamp
     PW = W + 1.0
     add('Block', (PW, 0.8, 7.0), (cx, 0.4, F + 3.5), (130, 96, 64), 'WoodPlanks', name=name + 'Porch')
@@ -194,7 +210,7 @@ def house(cx, door_x, siding, trim, roof, shutter=None, door=None, lit=None, att
     add('Block', (PW + 0.8, 0.5, 8.0), (cx, 9.9, F + 3.6), roof, 'RoofShingles', rot=(-6, 0, 0), name=name + 'PorchRoof')
     add('Block', (PW + 0.8, 0.6, 0.4), (cx, 9.5, F + 7.5), trim, name=name + 'PorchFascia')
     add('Ball', (0.7, 0.45, 0.7), (door_x, 9.2, F + 2.0), (255, 226, 160), 'Neon', name=name + 'PorchLight')
-    add('Block', (3.6, 0.4, 13.0), (door_x, 0.0, F + 15.0), (170, 166, 160), 'Concrete', name=name + 'Walkway')
+    add('Block', (3.6, 0.4, 5.0), (door_x, 0.01, F + 11.4), (170, 166, 160), 'Concrete', name=name + 'Walkway')
     return zc
 
 
@@ -208,7 +224,7 @@ for s_ in (-1, 1):
 for x in (REN_DOOR - 3.4, REN_DOOR + 3.4):
     add('Cylinder', (1.1, 1.2, 1.2), (x, 1.35, F + 1.4), (200, 110, 70), 'Concrete', rot=(0, 0, 90), name='Planter')
     add('Ball', (1.6, 1.6, 1.6), (x, 2.5, F + 1.4), (70, 150, 70), 'Grass', name='PlanterBush')
-add('Block', (1.6, 0.9, 0.2), (-4.0, 8.2, F + 0.2), (214, 178, 84), 'Metal', name='HouseNumber12', text={'text': '12', 'color': [30, 20, 10], 'bg': [214, 178, 84]})
+add('Block', (1.6, 0.9, 0.2), (-4.0, 8.2, F + 0.2), (214, 178, 84), 'Metal', name='HouseNumber12', text={'text': '12', 'color': [30, 20, 10], 'bg': [214, 178, 84], 'face': 'Back'})
 
 # the six kids' house: sunny yellow, red roof, blue shutters and a blue map door, bikes and toys, a tire swing
 house(34.0, 30.64, (250, 206, 90), WHITE, (170, 60, 50), shutter=(60, 140, 230), door=(50, 110, 190), flowers=[(230, 60, 160), (255, 255, 255)],
@@ -219,6 +235,7 @@ for k, c in enumerate([(230, 60, 60), (60, 140, 230), (250, 200, 50), (90, 190, 
         add('Cylinder', (0.16, 1.0, 1.0), (x + dx, 0.5, z), (30, 30, 30), rot=(0, 90, 0), name='BikeWheel')
     add('Block', (1.2, 0.14, 0.14), (x, 0.85, z), c, 'Metal', rot=(0, 0, 10), name='BikeFrame')
 add('Ball', (1.0, 1.0, 1.0), (24, 0.5, -16.5), (240, 70, 70), name='KidsBall')
+add('Block', (1.6, 0.9, 0.2), (37.0, 8.2, F + 0.2), (214, 178, 84), 'Metal', name='HouseNumber14', text={'text': '14', 'color': [30, 20, 10], 'bg': [214, 178, 84], 'face': 'Back'})
 add('Block', (0.3, 6.0, 0.3), (46.6, 9.0, -22.0), (60, 50, 40), name='SwingRope')
 add('Cylinder', (0.9, 2.0, 2.0), (46.6, 5.6, -22.0), (24, 24, 26), rot=(0, 0, 90), name='TireSwing')
 add('Block', (6.0, 0.08, 0.08), (34, 9.6, F + 7.3), (240, 60, 60), name='Bunting')
@@ -255,8 +272,8 @@ for x in (PELL_DOOR - 3.4, PELL_DOOR + 3.0):                                    
     add('Cylinder', (1.0, 1.0, 1.0), (x, 1.3, F + 1.6), (170, 90, 60), 'Concrete', rot=(0, 0, 90), name='Pot')
     for a_ in (-30, 0, 35):
         add('Block', (0.08, 1.0, 0.08), (x + math.sin(math.radians(a_)) * 0.3, 2.2, F + 1.6), (110, 90, 60), rot=(0, 0, a_), name='DeadStem')
-add('Block', (0.25, 0.6, 0.25), (118.0, 4.2, F + 0.45), (250, 246, 230), name='WindowCandle')
-add('Ball', (0.16, 0.26, 0.16), (118.0, 4.65, F + 0.5), (255, 190, 80), 'Neon', name='WindowFlame')
+add('Block', (0.25, 0.6, 0.25), (118.0, 3.45, F + 0.45), (250, 246, 230), name='WindowCandle')
+add('Ball', (0.16, 0.26, 0.16), (118.0, 3.9, F + 0.5), (255, 190, 80), 'Neon', name='WindowFlame')
 for k in range(4):                                                                       # cobwebs in the porch corners
     add('Block', (1.6, 0.04, 0.04), (113.2 + (k % 2) * 25.6 - (k % 2) * 0, 9.0 - (k // 2) * 0.3, F + 6.0), (230, 230, 236), rot=(0, 0, 45 if k % 2 else -45), transp=0.4, name='Cobweb')
 
@@ -373,7 +390,7 @@ add('Block', (7.6, 0.5, 0.8), (X0 + 3.5, 3.4, FZ0 - 0.9), WHITE, name='FacadeSil
 add('Block', (16, 0.4, 8), (X0 - 10, 0.0, FZ0 - 4.0), (120, 116, 110), 'Concrete', name='Porch')
 for x in (X0 - 17.5, X0 - 4.5):
     add('Block', (0.6, 9.0, 0.6), (x, 4.7, FZ0 - 7.4), WHITE, name='PorchPost')
-add('Block', (16, 0.5, 8.4), (X0 - 10, 9.4, FZ0 - 4.0), (90, 86, 84), name='PorchRoof')
+add('Block', (16, 0.5, 7.5), (X0 - 10, 9.4, FZ0 - 4.55), (90, 86, 84), name='PorchRoof')   # stops at the facade (no poking into the hall)
 add('Block', (12, 1.2, 0.3), (X0 - 11, 1.0, FZ0 - 7.6), WHITE, name='PorchRail')
 add('Block', (0.5, 0.9, 0.4), (X0 - 15.0, 6.2, FZ0 - 0.7), (40, 40, 44), 'Metal', name='PorchLampBox')
 add('Ball', (0.5, 0.6, 0.5), (X0 - 15.0, 6.2, FZ0 - 1.0), (255, 226, 160), 'Neon', name='PorchLamp')   # no light: map lights shine through walls
@@ -412,13 +429,13 @@ for s in (-1, 1):
 add('Block', (5.8, 0.5, 0.4), (X0 + 15.5, 17.2, 13.6), WHITE, name='UpstairsLintel')
 add('Block', (0.4, 0.3, 0.3), (X0 + 13.2, 15.2, 13.5), (255, 230, 170), 'Neon', name='LandingNightLight', light={'color': [255, 200, 140], 'i': 6, 'r': 9})
 # hall: family photo (Mom, Dad, me), coat rack, shoe rack (three pairs), little hall table with a lamp
-frame_pic(X0 - 4.5, 9.0, FZ0 + 0.12, 3.0, 2.2, [(-0.85, (190, 164, 226), (150, 128, 210), (236, 196, 166)),
+frame_pic(X0 - 1.9, 9.4, FZ0 + 0.12, 3.0, 2.2, [(-0.85, (190, 164, 226), (150, 128, 210), (236, 196, 166)),
                                                  (0.0, (245, 205, 48), (164, 189, 71), (245, 205, 48)),
                                                  (0.85, (178, 34, 40), (128, 128, 136), (214, 168, 130))], name='FamilyPhoto')
 add('Block', (0.3, 7.0, 0.3), (X0 - 17.6, 3.7, FZ0 + 1.2), (90, 60, 40), 'Wood', name='CoatRack')
 for k, c in enumerate([(178, 34, 40), (190, 164, 226), (60, 120, 210)]):
     add('Block', (1.0, 2.6, 0.6), (X0 - 17.6 + (k - 1) * 0.7, 5.6, FZ0 + 1.6), c, 'Fabric', name='HangingCoat')
-add('Block', (3.6, 0.2, 1.2), (X0 - 6.5, 0.9, FZ0 + 0.9), (120, 84, 54), 'Wood', name='ShoeRack')
+add('Block', (3.6, 0.8, 1.2), (X0 - 6.5, 0.6, FZ0 + 0.9), (120, 84, 54), 'Wood', name='ShoeRack')
 for k, c in enumerate([(250, 250, 252), (110, 72, 44), (60, 160, 90)]):
     for s in (-0.25, 0.25):
         add('Block', (0.4, 0.3, 0.9), (X0 - 7.6 + k * 1.1 + s, 1.15, FZ0 + 0.9), c, name='Shoe')
@@ -434,13 +451,16 @@ add('Block', (9.0, 2.6, 0.9), (X0 - 2, 2.2, 8.4), (80, 100, 70), 'Fabric', name=
 for s in (-1, 1):
     add('Block', (0.9, 2.4, 3.2), (X0 - 2 + s * 4.5, 1.4, 7.2), (80, 100, 70), 'Fabric', name='CouchArm')
 add('Block', (4.0, 0.3, 2.0), (X0 - 2, 1.7, 2.6), (120, 84, 54), 'Wood', name='CoffeeTable')
-add('Block', (3.8, 1.2, 1.8), (X0 - 2, 1.0, 2.6), (100, 70, 44), 'Wood', name='CoffeeTableBase')
+add('Block', (3.8, 1.35, 1.8), (X0 - 2, 0.875, 2.6), (100, 70, 44), 'Wood', name='CoffeeTableBase')
+add('Cylinder', (0.4, 1.4, 1.4), (X0 - 2.6, 2.05, 2.6), (90, 160, 210), rot=(0, 0, 90), name='FruitBowl')
+for k, c in enumerate([(240, 60, 50), (250, 190, 40), (120, 190, 60), (240, 140, 40)]):
+    add('Ball', (0.45, 0.45, 0.45), (X0 - 2.85 + (k % 2) * 0.5, 2.35 + (k // 2) * 0.22, 2.45 + (k % 2) * 0.3), c, name='Fruit')
 add('Block', (0.4, 3.4, 6.0), (X0 - 19.6, 5.0, -2.0), (20, 20, 24), name='TV')
 add('Block', (0.1, 3.0, 5.6), (X0 - 19.38, 5.0, -2.0), (30, 40, 60), 'Glass', name='TVScreen')
 add('Block', (1.6, 2.4, 6.6), (X0 - 19.0, 1.4, -2.0), (120, 84, 54), 'Wood', name='TVStand')
 add('Block', (0.3, 6.0, 0.3), (X0 + 4.5, 3.2, 8.4), (60, 60, 66), 'Metal', name='FloorLampStem')
 lamp(X0 + 4.5, 6.6, 8.4, i=10, r=14, name='FloorLamp')
-window_light(X0 - 20.3, 8.5, 4.6, 5.0, 4.6, axis='x', name='HouseSideWindow', out=-4.0, li=6)
+window_light(X0 - 20.3, 8.0, -8.6, 4.4, 4.4, axis='x', name='HouseSideWindow', out=-4.0, li=6)
 # kitchen (back left): sage cabinets with handles, tiled backsplash, checkerboard floor, a window over the sink, range hood,
 # countertop clutter, a spice shelf, the fridge spot (prop), a breakfast table with a checked cloth and three chairs
 SAGE, SAGE_D, CT = (150, 186, 150), (120, 156, 120), (236, 232, 222)
@@ -448,15 +468,12 @@ for i in range(6):                                                              
     for j in range(6):
         add('Block', (2.0, 0.02, 2.0), (X0 - 19.0 + i * 2.0, 0.21, 3.0 + j * 2.0), (240, 238, 230) if (i + j) % 2 else (60, 60, 70), name='KitchenTile')
 add('Block', (14.0, 3.6, 2.6), (X0 - 13.0, 2.0, 12.7), SAGE, 'Wood', name='Counter')
-for k in range(6):                                                                       # lower cabinet doors + handles
-    x = X0 - 18.9 + k * 2.35
-    if abs(x - (X0 - 9.0)) < 1.4:
-        add('Block', (3.0, 2.2, 0.08), (X0 - 9.0, 1.9, 11.38), (40, 40, 44), name='Oven')
-        add('Block', (2.4, 1.2, 0.05), (X0 - 9.0, 1.9, 11.33), (24, 20, 18), name='OvenWindow')
-        add('Block', (2.4, 0.14, 0.2), (X0 - 9.0, 3.1, 11.28), (190, 190, 196), 'Metal', name='OvenHandle')
-        continue
-    add('Block', (2.1, 3.0, 0.06), (x, 2.0, 11.38), SAGE_D, 'Wood', name='CabinetDoor')
-    add('Block', (0.14, 0.7, 0.14), (x + 0.75, 2.6, 11.28), (200, 200, 206), 'Metal', name='CabinetHandle')
+add('Block', (3.0, 2.2, 0.08), (X0 - 9.0, 1.9, 11.38), (40, 40, 44), name='Oven')
+add('Block', (2.4, 1.2, 0.05), (X0 - 9.0, 1.9, 11.33), (24, 20, 18), name='OvenWindow')
+add('Block', (2.4, 0.14, 0.2), (X0 - 9.0, 3.1, 11.28), (190, 190, 196), 'Metal', name='OvenHandle')
+for (x, w) in [(-20.0 + 2.375 * (k + 0.5), 2.2) for k in range(4)] + [(-6.75, 1.3)]:     # lower cabinet doors + handles
+    add('Block', (w, 3.0, 0.06), (X0 + x, 2.0, 11.38), SAGE_D, 'Wood', name='CabinetDoor')
+    add('Block', (0.14, 0.7, 0.14), (X0 + x + w / 2 - 0.35, 2.6, 11.28), (200, 200, 206), 'Metal', name='CabinetHandle')
 add('Block', (14.2, 0.3, 2.8), (X0 - 13.0, 3.95, 12.7), (60, 60, 66), 'Slate', name='CounterTop')
 for i in range(28):                                                                      # backsplash tiles
     for j in range(4):
@@ -476,44 +493,39 @@ for k in range(9):                                                              
 add('Block', (4.0, 0.3, 0.3), (X0 - 15.0, 8.65, 13.7), (220, 212, 190), name='KitchenBlindHead')
 add('Block', (0.04, 1.4, 0.04), (X0 - 13.4, 7.6, 13.6), (200, 200, 200), name='BlindCord')
 for s_ in (-1, 1):
-    add('Block', (0.9, 3.6, 0.2), (X0 - 15.0 + s_ * 2.4, 7.2, 13.75), (220, 80, 80), 'Fabric', name='KitchenCurtain')
+    add('Block', (0.9, 3.0, 0.2), (X0 - 15.0 + s_ * 2.4, 6.85, 13.75), (220, 80, 80), 'Fabric', name='KitchenCurtain')
 add('Cylinder', (0.6, 0.6, 0.6), (X0 - 16.2, 5.5, 13.6), (200, 110, 70), 'Concrete', rot=(0, 0, 90), name='SillPot')
 add('Ball', (0.9, 0.9, 0.9), (X0 - 16.2, 6.1, 13.6), (70, 160, 70), 'Grass', name='SillPlant')
 add('Block', (2.6, 0.3, 1.6), (X0 - 15.0, 4.0, 12.6), (180, 186, 196), 'Metal', name='Sink')
-add('Block', (0.2, 1.0, 0.2), (X0 - 15.0, 4.6, 13.5), (190, 190, 196), 'Metal', name='Faucet')
-add('Block', (0.2, 0.2, 0.8), (X0 - 15.0, 5.05, 13.15), (190, 190, 196), 'Metal', name='FaucetSpout')
+add('Block', (0.2, 0.9, 0.2), (X0 - 15.0, 4.55, 13.15), (190, 190, 196), 'Metal', name='Faucet')
+add('Block', (0.2, 0.2, 0.7), (X0 - 15.0, 4.95, 12.75), (190, 190, 196), 'Metal', name='FaucetSpout')
 add('Block', (3.0, 0.2, 2.2), (X0 - 9.0, 4.15, 12.6), (30, 30, 34), name='Stove')
 for dx in (-0.7, 0.7):
     add('Cylinder', (0.06, 0.9, 0.9), (X0 - 9.0 + dx, 4.27, 12.6), (60, 60, 64), rot=(0, 0, 90), name='Burner')
 add('Ball', (0.9, 0.8, 0.9), (X0 - 9.7, 4.7, 12.6), (200, 40, 40), name='Kettle')
 add('Block', (0.12, 0.4, 0.12), (X0 - 9.2, 4.8, 12.6), (200, 40, 40), rot=(0, 0, -50), name='KettleSpout')
 add('Cylinder', (0.8, 1.0, 1.0), (X0 - 8.3, 4.7, 12.6), (150, 150, 156), 'Metal', rot=(0, 0, 90), name='Pot')
-# countertop clutter
-add('Block', (2.2, 1.3, 1.4), (X0 - 18.6, 4.75, 12.9), (40, 40, 44), name='Microwave')
-add('Block', (1.3, 0.9, 0.06), (X0 - 18.9, 4.75, 12.18), (20, 30, 30), 'Glass', name='MicrowaveDoor')
-add('Block', (0.36, 0.2, 0.06), (X0 - 17.8, 4.9, 12.17), (90, 255, 140), 'Neon', name='MicrowaveClock', text={'text': '12:00', 'color': [90, 255, 140], 'bg': [10, 20, 14]})
-add('Block', (1.0, 0.8, 0.7), (X0 - 12.2, 4.5, 12.8), (190, 190, 196), 'Metal', name='Toaster')
-add('Block', (0.8, 1.4, 0.8), (X0 - 6.8, 4.8, 13.0), (30, 30, 34), name='CoffeeMaker')
-add('Cylinder', (0.5, 0.6, 0.6), (X0 - 6.8, 4.35, 12.6), (240, 240, 240), rot=(0, 0, 90), name='CoffeePot')
-add('Cylinder', (0.4, 1.4, 1.4), (X0 - 11.0, 4.3, 12.3), (90, 160, 210), rot=(0, 0, 90), name='FruitBowl')
-for k, c in enumerate([(240, 60, 50), (250, 190, 40), (120, 190, 60), (240, 140, 40)]):
-    add('Ball', (0.45, 0.45, 0.45), (X0 - 11.25 + (k % 2) * 0.5, 4.6 + (k // 2) * 0.25, 12.1 + (k % 2) * 0.3), c, name='Fruit')
-add('Block', (0.5, 0.9, 0.7), (X0 - 13.6, 4.55, 13.4), (120, 84, 54), 'Wood', rot=(0, 0, -10), name='KnifeBlock')
+# countertop clutter (left to right, nothing sharing space): cookie jar, microwave | sink | dish rack, knife block, toaster | stove | coffee
+add('Cylinder', (0.9, 0.8, 0.8), (X0 - 19.4, 4.55, 12.1), (230, 200, 150), rot=(0, 0, 90), name='CookieJar')
+add('Ball', (0.8, 0.4, 0.8), (X0 - 19.4, 5.05, 12.1), (200, 110, 70), name='CookieJarLid')
+add('Block', (2.2, 1.3, 1.4), (X0 - 17.75, 4.75, 12.6), (40, 40, 44), name='Microwave')
+add('Block', (1.3, 0.9, 0.06), (X0 - 18.05, 4.75, 11.87), (20, 30, 30), name='MicrowaveDoor')
+add('Block', (0.36, 0.2, 0.06), (X0 - 16.95, 4.9, 11.86), (90, 255, 140), 'Neon', name='MicrowaveClock', text={'text': '12:00', 'color': [90, 255, 140], 'bg': [10, 20, 14]})
+add('Block', (1.4, 0.7, 0.9), (X0 - 12.9, 4.45, 12.3), (200, 200, 206), 'Metal', name='DishRack')
 for k in range(3):
-    add('Block', (0.08, 0.4, 0.08), (X0 - 13.7 + k * 0.12, 5.1, 13.4), (30, 30, 34), name='KnifeHandle')
-add('Block', (1.6, 0.12, 1.0), (X0 - 16.9, 4.16, 12.2), (200, 150, 100), 'Wood', name='CuttingBoard')
-add('Block', (1.4, 0.7, 0.9), (X0 - 13.2, 4.45, 12.3), (200, 200, 206), 'Metal', name='DishRack')
+    add('Cylinder', (0.08, 0.8, 0.8), (X0 - 13.3 + k * 0.35, 4.75, 12.3), (250, 250, 250), rot=(0, 90, 0), name='RackPlate')
+add('Block', (0.5, 0.9, 0.7), (X0 - 11.6, 4.55, 13.4), (120, 84, 54), 'Wood', rot=(0, 0, -10), name='KnifeBlock')
 for k in range(3):
-    add('Cylinder', (0.08, 0.8, 0.8), (X0 - 13.6 + k * 0.35, 4.75, 12.3), (250, 250, 250), rot=(0, 90, 0), name='RackPlate')
-add('Cylinder', (1.1, 0.5, 0.5), (X0 - 7.4, 4.7, 13.4), (250, 250, 250), rot=(0, 0, 90), name='PaperTowel')
-add('Cylinder', (0.9, 0.8, 0.8), (X0 - 19.6, 4.55, 12.0), (230, 200, 150), rot=(0, 0, 90), name='CookieJar')
-add('Ball', (0.8, 0.4, 0.8), (X0 - 19.6, 5.05, 12.0), (200, 110, 70), name='CookieJarLid')
+    add('Block', (0.08, 0.4, 0.08), (X0 - 11.7 + k * 0.12, 5.1, 13.4), (30, 30, 34), name='KnifeHandle')
+add('Block', (1.0, 0.8, 0.7), (X0 - 11.4, 4.5, 12.3), (190, 190, 196), 'Metal', name='Toaster')
+add('Block', (0.8, 1.4, 0.8), (X0 - 6.8, 4.8, 13.2), (30, 30, 34), name='CoffeeMaker')
+add('Cylinder', (0.5, 0.6, 0.6), (X0 - 6.8, 4.35, 12.5), (240, 240, 240), rot=(0, 0, 90), name='CoffeePot')
 # spice shelf on the side wall, trash can at the end of the counter
 add('Block', (1.0, 0.2, 4.0), (X0 - 19.5, 7.0, 6.0), (150, 104, 66), 'Wood', name='SpiceShelf')
 for k in range(6):
     add('Cylinder', (0.7, 0.4, 0.4), (X0 - 19.5, 7.45, 4.4 + k * 0.6), [(200, 60, 40), (240, 200, 60), (120, 160, 60), (160, 100, 60), (240, 240, 230), (80, 60, 40)][k], rot=(0, 0, 90), name='SpiceJar')
-add('Cylinder', (2.0, 1.2, 1.2), (X0 - 5.2, 1.2, 10.6), (180, 186, 192), 'Metal', rot=(0, 0, 90), name='TrashCan')
-add('Cylinder', (0.12, 1.3, 1.3), (X0 - 5.2, 2.25, 10.6), (140, 146, 152), 'Metal', rot=(0, 0, 90), name='TrashLid')
+add('Cylinder', (2.0, 1.2, 1.2), (X0 - 5.4, 1.2, 9.9), (180, 186, 192), 'Metal', rot=(0, 0, 90), name='TrashCan')
+add('Cylinder', (0.12, 1.3, 1.3), (X0 - 5.4, 2.25, 9.9), (140, 146, 152), 'Metal', rot=(0, 0, 90), name='TrashLid')
 # breakfast table: checked cloth, placemats, bowls, cereal, milk, juice; three chairs facing the table
 add('Block', (6.0, 0.3, 3.4), (X0 - 13.5, 3.2, 5.0), (150, 104, 66), 'Wood', name='KitchenTable')
 add('Block', (6.3, 0.06, 3.7), (X0 - 13.5, 3.38, 5.0), (250, 250, 250), 'Fabric', name='TableCloth')
@@ -527,6 +539,7 @@ for (x, z) in ((X0 - 13.5, 6.1), (X0 - 15.8, 5.0), (X0 - 11.2, 5.0)):
     add('Cylinder', (0.4, 0.8, 0.8), (x, 3.6, z), (250, 250, 250), rot=(0, 0, 90), name='Bowl')
     add('Cylinder', (0.1, 0.6, 0.6), (x, 3.78, z), (240, 200, 120), rot=(0, 0, 90), name='Cereal')
 add('Block', (0.9, 1.5, 0.4), (X0 - 14.1, 4.2, 4.3), (240, 180, 40), name='CerealBox', text={'text': 'CRUNCH', 'color': [200, 30, 30], 'bg': [240, 180, 40], 'face': 'Back'})
+add('Block', (0.9, 1.5, 0.4), (X0 - 14.1, 4.2, 4.3), (240, 180, 40), name='CerealBoxFront', text={'text': 'CRUNCH', 'color': [200, 30, 30], 'bg': [240, 180, 40]})
 add('Block', (0.5, 1.0, 0.5), (X0 - 12.9, 3.95, 4.3), (250, 250, 250), name='MilkCarton')
 add('Block', (0.5, 0.3, 0.5), (X0 - 12.9, 4.55, 4.3), (60, 120, 210), rot=(0, 0, 0), name='MilkCartonTop')
 add('Cylinder', (0.9, 0.5, 0.5), (X0 - 12.3, 3.85, 4.4), (250, 160, 40), 'Glass', rot=(0, 0, 90), transp=0.15, name='Juice')
@@ -571,11 +584,11 @@ for dx in (-2.5, 2.5):
     add('Block', (0.6, 5.0, 0.6), (X1 + 8.5 + dx, 2.7, 9.7), (110, 74, 48), 'Wood', name='BedPost')
     add('Ball', (0.8, 0.8, 0.8), (X1 + 8.5 + dx, 5.4, 9.7), (110, 74, 48), 'Wood', name='BedPostKnob')
 px, pz = X1 + 9.6, 7.4                                                                       # noob plush leaning on the pillow
-add('Block', (0.5, 0.5, 0.25), (px, 3.7, pz), (60, 110, 200), 'Fabric', name='Plush')
-add('Block', (0.5, 0.5, 0.25), (px, 3.2, pz), (164, 189, 71), 'Fabric', name='Plush')
-add('Block', (0.4, 0.4, 0.4), (px, 4.2, pz), (245, 205, 48), 'Fabric', name='Plush')
+add('Block', (0.5, 0.5, 0.25), (px, 3.6, pz), (60, 110, 200), 'Fabric', name='Plush')
+add('Block', (0.5, 0.5, 0.25), (px, 3.1, pz), (164, 189, 71), 'Fabric', name='Plush')
+add('Block', (0.4, 0.4, 0.4), (px, 4.1, pz), (245, 205, 48), 'Fabric', name='Plush')
 for s_ in (-1, 1):
-    add('Block', (0.2, 0.5, 0.25), (px + s_ * 0.35, 3.7, pz), (245, 205, 48), 'Fabric', name='Plush')
+    add('Block', (0.2, 0.5, 0.25), (px + s_ * 0.35, 3.6, pz), (245, 205, 48), 'Fabric', name='Plush')
 add('Block', (2.0, 2.5, 2.0), (X1 + 4.4, 1.45, 8.2), (150, 104, 66), 'Wood', name='Nightstand')
 add('Block', (0.8, 0.12, 0.12), (X1 + 4.4, 1.5, 7.18), (60, 40, 24), name='NightstandKnob')
 add('Block', (0.3, 0.4, 0.2), (X1 + 3.2, 0.7, 9.84), (120, 220, 255), 'Neon', name='NightLight')
@@ -665,7 +678,7 @@ room(X2, W2, D2, H2, WALL2, (110, 72, 48), ceil=(226, 216, 206), name='Pell', wa
 front_wall(X2, W2, H2, WALL2, [], name='Pell', z=-10.0)
 for k in range(13):                                                                         # wallpaper stripes
     add('Block', (0.3, H2 - 3.4, 0.05), (X2 - 12 + k * 2.0, 3.4 + (H2 - 3.4) / 2, 9.97), (176, 132, 146), name='Wallpaper')
-add('Block', (8.4, 6.2, 1.6), (X2, 3.3, 9.2), (150, 70, 56), 'Brick', name='Fireplace')
+add('Block', (8.4, 5.7, 1.6), (X2, 3.05, 9.2), (150, 70, 56), 'Brick', name='Fireplace')
 add('Block', (4.4, 3.4, 0.4), (X2, 2.1, 8.35), (20, 16, 14), name='Firebox')
 add('Ball', (2.6, 0.7, 0.6), (X2, 1.0, 8.6), (255, 110, 30), 'Neon', name='Embers', light={'color': [255, 140, 70], 'i': 14, 'r': 14})
 add('Block', (9.6, 0.4, 2.2), (X2, 6.1, 8.9), (90, 56, 40), 'Wood', name='Mantel')
@@ -673,8 +686,11 @@ for x in (X2 - 3.4, X2 + 3.4):
     add('Block', (0.3, 1.2, 0.3), (X2 + (x - X2), 6.9, 8.9), (250, 246, 230), name='MantelCandle')
     add('Ball', (0.18, 0.3, 0.18), (x, 7.65, 8.9), (255, 190, 80), 'Neon', name='MantelFlame', light={'color': [255, 180, 100], 'i': 5, 'r': 7})
 add('Block', (2.6, 8.8, 1.6), (X2 + 10.4, 4.6, 8.6), (80, 48, 30), 'Wood', name='GrandfatherClock')
-add('Cylinder', (0.12, 1.8, 1.8), (X2 + 10.4, 7.0, 7.78), (240, 232, 210), rot=(0, 90, 0), name='GrandfatherFace',
-    text={'text': 'XII', 'color': [30, 20, 10], 'bg': [240, 232, 210]})
+add('Cylinder', (0.1, 2.0, 2.0), (X2 + 10.4, 7.0, 7.82), (214, 178, 84), 'Metal', rot=(0, 90, 0), name='GrandfatherRim')
+add('Block', (1.5, 1.5, 0.06), (X2 + 10.4, 7.0, 7.74), (240, 232, 210), name='GrandfatherFace', text={'text': 'XII', 'color': [30, 20, 10], 'bg': [240, 232, 210], 'size': 44})
+add('Block', (0.08, 0.5, 0.03), (X2 + 10.4, 7.2, 7.69), (20, 16, 14), name='GrandfatherHand')     # both hands on 12: midnight
+add('Block', (0.06, 0.62, 0.03), (X2 + 10.4, 7.26, 7.68), (20, 16, 14), name='GrandfatherHand')
+add('Ball', (0.12, 0.12, 0.04), (X2 + 10.4, 7.0, 7.68), (20, 16, 14), name='GrandfatherPin')
 add('Block', (1.2, 2.8, 0.1), (X2 + 10.4, 3.2, 7.78), (214, 178, 84), 'Metal', name='Pendulum')
 add('Block', (2.8, 7.4, 1.8), (X2 + 11.4, 3.9, -6.0), (100, 62, 40), 'Wood', name='ChinaCabinet')
 add('Block', (2.4, 3.6, 0.1), (X2 + 10.45, 5.2, -6.0), (200, 220, 236), 'Glass', name='ChinaGlass', rot=(0, 90, 0), transp=0.5)
@@ -704,7 +720,7 @@ add('Block', (4.7, 0.9, 7.6), (X3 + 3.0, 2.05, 3.6), (250, 250, 250), 'Fabric', 
 add('Block', (4.9, 0.5, 5.2), (X3 + 3.0, 2.6, 2.4), (40, 60, 120), 'Fabric', name='MailBlanket')
 add('Block', (3.2, 0.6, 1.4), (X3 + 3.0, 2.8, 6.4), (255, 255, 255), 'Fabric', name='MailPillow')
 add('Block', (3.0, 4.0, 0.1), (X3 - 3.5, 6.0, 7.94), (36, 46, 88), name='MailPoster', text={'text': 'MAIL\nCARRIER\nOF THE\nMONTH', 'color': [255, 255, 255], 'bg': [36, 46, 88]})
-add('Block', (1.4, 1.4, 0.6), (X3 + 8.2, 5.0, -2.0), (140, 92, 52), 'Fabric', name='HangingMailbag')
+add('Block', (0.6, 1.4, 1.4), (X3 + 8.6, 5.0, 2.6), (140, 92, 52), 'Fabric', name='HangingMailbag')
 lamp(X3 - 1.0, 3.6, 6.4, i=10, r=12, name='MailLamp')
 chair(X3 - 4.5, 2.0, yaw=90, col=(90, 70, 60), name='MailChair')
 add('Block', (1.0, 2.2, 2.0), (X3 - 5.1, 3.4, 2.0), (160, 198, 232), 'Fabric', name='UniformShirt')
@@ -724,7 +740,7 @@ room(X4, W4, D4, H4, WALL4, (160, 112, 72), ceil=(240, 240, 236), name='Kids')
 front_wall(X4, W4, H4, WALL4, [(-1.9, 1.9, 0.2, 7.8)], name='Kids', z=-7.0)
 doorway(X4, -7.3, w=3.8, h=7.6, y0=0.2, recess=False)
 add('Block', (6, 8, 0.2), (X4, 4.0, -10.5), NAVY, name='KidsNight')
-add('Block', (9.0, 0.3, 1.4), (X4 - 9.0, 1.0, -5.8), (120, 84, 54), 'Wood', name='KidsShoeRack')
+add('Block', (9.0, 0.95, 1.4), (X4 - 9.0, 0.675, -5.8), (120, 84, 54), 'Wood', name='KidsShoeRack')
 for k in range(8):                                                                           # eight pairs of shoes
     c = [(230, 60, 60), (60, 140, 230), (250, 200, 50), (90, 190, 90), (200, 90, 220), (250, 140, 60), (40, 40, 40), (200, 60, 90)][k]
     for s in (-0.22, 0.22):

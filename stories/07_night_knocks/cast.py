@@ -25,7 +25,7 @@ mom = {"name": "Mom", "role": "Ren's mom; 'It's counting to keep us safe'", "ski
        "shirt": {"style": "tee", "color": [250, 196, 214], "color2": [255, 255, 255], "pattern": "stars"},
        "pants": {"style": "pants", "color": [150, 128, 210], "color2": [255, 240, 160], "pattern": "stars"}, "shoes": [250, 250, 252], "num": None,
        "layers": coat(ROBE, length=2.0, open_w=0.62) + lapels(ROBE_L, 0.62) + sleeves(ROBE, 1.8, cuff=ROBE_L, cuff_h=0.26)
-       + [ring('torso', [160, 132, 204], -0.62, h=0.16, grow=0.14, w=2.0, d=1.0),
+       + [ring('torso', [160, 132, 204], -0.62, h=0.16, grow=-0.06, w=2.0, d=1.2),
           _p('torso', [0.3, 0.24, 0.16], [0.42, -0.62, -0.7], c=[160, 132, 204], shape='ball'),
           _p('torso', [0.1, 0.62, 0.06], [0.36, -0.98, -0.72], rot=[0, 0, 10], c=[160, 132, 204]),
           _p('torso', [0.1, 0.56, 0.06], [0.5, -0.96, -0.72], rot=[0, 0, -12], c=[160, 132, 204])]

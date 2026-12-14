@@ -264,3 +264,35 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Keep a re-render shortcut ready: compute the frame ranges where a character is on screen and render only those, then mux
   (`node preview/render.mjs --range a:b`, then `--muxOnly 1`). A look-only fix then costs ~8 min instead of ~25.
 - The model switched mid-session; the repo workflow (skills, lessons, generators) carries everything, so keep notes in the repo.
+
+## Session: story 07 "Night Knocks" (script, cast, props, places)
+
+- Genre horror, topic "a visitor knocks once for everyone who lives in your house". Script approved first time (~590 words);
+  twist planted in the first 20 s (Mrs. Pell's two knocks, "Harold died in 1985"), Mom's line pays off at the end.
+- **The user designs monsters by sketch.** They drew the Visitor: hat + hourglass face, then asked "make the hourglass 3D", then
+  "make his hand longer" (= the ARMS, not the fingers: ask or make the whole arm longer), then "details on the coat, especially behind".
+  Show the back of every model LIT (turn the model 180° toward the sun in the sheet, or it renders black).
+- "What's that black line on his picture": a mourning ribbon read as a scratch. Prefer obvious symbols (a plaque with years).
+  Pictures on props: `text.image` on a sign panel (engine preloads them); render the portrait from the actor's own model.
+- **Layered coats over a second layer left a gap under the shoulder piece** (a dark line across the shoulders): `layers.coat`
+  now extends outer layers up to their raised shoulder piece.
+- **Hair the user called bad**: flat cap with wisps that read as horns/ears. Hair must HUG the head (a rim of small overlapping
+  balls around the back half) — big side balls read as earmuffs.
+- **"The house design looks so generic"**: the suburb template houses are one design copied. Story houses are now built by
+  `house()` in tools/gen_map_knock.py (two storeys, clapboard + corner boards, gable to the street with a round attic window,
+  porch with columns/railing, shutters, flower boxes, chimney) with a hollow dark hall behind prop doors so doors can open inward.
+  The other street houses get palette colours.
+- Interiors the user called plain (Ren's room, kitchen): dress them like real rooms — two-tone walls, shelves with small props,
+  posters, string lights, a desk setup, rugs, clutter on counters, a checkerboard floor, a breakfast table. Check every poster /
+  sign faces INTO the room (a text face pointing at the wall renders as a blank colour block).
+- **Set walls are solid**: a window built inside the wall is invisible (only its light shows as a bright patch). Build the view
+  ON the wall surface (sky, stars, moon, glass, frame). A kitchen window used for day and night scenes gets blinds.
+- **Map point lights shine through walls** (porch lamp, street lamp, a prop's spotlight tag lit the inside of the hall). Keep lights
+  inside their own set; give props a `glow`, not a `light` tag.
+- **"Why kitchen chair overlapped"**: a chair was inside the couch arm. Before showing places, run a box-overlap scan of the set
+  furniture + a "resting on something" scan + a text-facing scan (this session found: counter items inside each other, a curtain in
+  a cabinet, a porch roof poking into the hall, floating shoe racks / candle / table base, house numbers facing the wall, a clock
+  face rotated sideways, shutters in the door's swing).
+- **Careful with string-replace edits**: an anchor that also appears in a comment wiped half the kitchen. Assert the anchor occurs
+  exactly once and diff part counts by name against the last commit after every generator edit.
+- Closet doors that open "the wrong way" swing into the closet and vanish: check limb signs on a sheet (closed / half / open).
