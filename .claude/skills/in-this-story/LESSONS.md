@@ -337,3 +337,14 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - **"Make the knock a little more noticeable"**: the knock is ducked under the voice by the SFX sidechain; it needs a sharp
   knuckle crack on top of the thump (synth `knock` ×0.85 with a 1.8–5.2 kHz crack).
 - A line that says "slowly" can't be staged as a 27-unit dash: split it (turn slowly / cut to it already climbing).
+- **"From now on, scan for Z-fighting"** (story 07, after the v2 video). `tools/qa_zfight.mjs` + engine `window.qaZFight()`: every
+  visible triangle of the map, props (posed) and actors (clothing layers) bucketed by plane; two different-looking faces in the
+  same plane, facing the same way, overlapping = flicker. First run: 194 pairs. Causes and fixes:
+  - map/model parts built flush (trim on walls, door jambs, rug rings, quilt edges, clapboards vs bands, couch arms, garage
+    doors, brass backplates on door panels, a fork beside a napkin): `tools/zfight_fix.py` now runs in gen_map_* and
+    gen_models (1550 + 282 faces pushed out 0.012);
+  - layered clothing: sleeve tops flush with the arm top, cuffs flush with the sleeve bottom (layers.py offsets);
+  - sitting characters: the thigh's outer side flush with the torso side (legs are now 0.99 wide in the engine);
+  - poses/placement: feet at the stair block top = inside the tread (use `step_h`), a plate attached flush to the hand, a
+    handprint decal flush with the door, Harold dragged exactly in line with the Visitor's coat side, Ren's leg on a quilt seam.
+  Undersides at floor level are skipped (no camera sees them).

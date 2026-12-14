@@ -110,6 +110,11 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
      re-time or staging change, plus a 1 frame/s sheet of the finished video, and fix every real hit before sending.
      Also check what the eye reads as overlapping: queues seen at a steep angle, a head poking into a close-up, a
      character walking through a narrow space (stairs) someone else stands in.
+   - **No Z-fighting, ever (user rule).** After the first video and before EVERY delivery run
+     `node tools/qa_zfight.mjs stories/<id>/story.json 2` (map + props in pose + clothing layers, every shot) and get it to
+     `z-fighting pairs: 0`. Map and model generators call `tools/zfight_fix.py` (pushes the smaller of two flush faces out
+     0.012); poses, attachments and placements are fixed in the story (feet on treads, not in them; attached props a hair
+     off the hand; decals a hair off the door).
    Fix everything found, then check again.
 
 9. **Thumbnail frame.** Pick the most striking frame in the video (usually the monster, the reveal or the hook)
