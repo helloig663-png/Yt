@@ -1190,6 +1190,83 @@ def truck(color=(210, 50, 50)):
 
 M['truck'] = truck()
 
+
+# ---------------------------------------------------------------- story 07: the Visitor (~8.4 studs: has to duck under a 7.4-stud door)
+def visitor(hand='open'):
+    """Tall, gaunt figure in a long dripping grey trench coat, collar up, pale hands with very long fingers,
+    a smooth white oval mask with a keyhole where the mouth should be, wet black strands down the back of the head.
+    Limb tags: armL armR (shoulder pivots, y 6.05), legL legR (hip pivots, y 3.7), head (neck pivot: nods / tilts).
+    hand: open (fingers hanging) | point (right index straight, others curled) | grab (both hands hooked)."""
+    COAT, COAT_D, PANTS, SHOE = [86, 92, 98], [64, 70, 76], [40, 42, 48], [22, 22, 24]
+    SKIN, MASK, KEY, HAIR = [214, 214, 208], [242, 242, 236], [12, 12, 14], [16, 16, 20]
+    DRIP = [150, 178, 200]
+    d = []
+    for s, tag in ((-1, 'legL'), (1, 'legR')):
+        piv = [s * 0.45, 3.7, 0]
+        d.append(P('Block', [0.56, 3.4, 0.6], [s * 0.45, 2.0, 0], PANTS, tag=tag, pivot=piv))
+        d.append(P('Block', [0.62, 0.34, 1.05], [s * 0.45, 0.17, -0.12], SHOE, tag=tag, pivot=piv))
+    # body: coat (torso) + belt + flared skirt to the shins, split at the front like a trench coat
+    d.append(P('Block', [2.2, 2.5, 1.1], [0, 4.95, 0], COAT))
+    d.append(P('Block', [2.26, 0.24, 1.16], [0, 3.86, 0], COAT_D))
+    d.append(P('Block', [0.36, 0.3, 0.06], [0, 3.86, -0.6], [120, 110, 90], 'Metal'))    # buckle
+    fl = math.radians(9)
+    L = 2.4
+    for sx in (-1, 1):   # two front flaps with a slit between them
+        d.append(P('Block', [1.05, L, 0.1], [sx * 0.57, 3.75 - L / 2, -0.56 - L / 2 * math.sin(fl)], COAT, rot=[9, 0, 0]))
+    d.append(P('Block', [2.2, L, 0.1], [0, 3.75 - L / 2, 0.56 + L / 2 * math.sin(fl)], COAT, rot=[-9, 0, 0]))
+    for sx in (-1, 1):
+        d.append(P('Block', [0.1, L, 1.2], [sx * (1.06 + L / 2 * math.sin(fl)), 3.75 - L / 2, 0], COAT, rot=[0, 0, sx * 9]))
+    for k, (x, z) in enumerate([(-0.9, -0.8), (-0.3, -0.85), (0.4, -0.82), (1.0, -0.6), (-1.2, 0.3), (0.2, 0.85), (1.25, -0.1)]):   # drips off the hem
+        d.append(P('Ball', [0.09, 0.2, 0.09], [x, 1.25 - (k % 3) * 0.12, z], DRIP, 'Glass', transp=0.25, name='drip'))
+    # double-breasted buttons, lapels, the collar turned up round the neck
+    for x in (-0.42, 0.42):
+        for y in (4.3, 4.85, 5.4):
+            d.append(P('Ball', [0.16, 0.16, 0.08], [x, y, -0.57], COAT_D))
+    for sx in (-1, 1):
+        d.append(P('Block', [0.36, 1.1, 0.06], [sx * 0.42, 5.6, -0.58], COAT_D, rot=[0, 0, -sx * 18]))
+        d.append(P('Block', [0.12, 0.85, 0.95], [sx * 0.62, 6.48, 0.05], COAT, rot=[0, 0, sx * 8]))
+    d.append(P('Block', [1.35, 0.85, 0.12], [0, 6.48, 0.5], COAT))
+    d.append(P('Block', [2.0, 0.12, 1.12], [0, 6.24, 0], COAT))                               # shoulders
+    # arms: long sleeves, cuffs, pale hands with very long fingers (palms face in, fingers in a row front-to-back)
+    for s, tag in ((-1, 'armL'), (1, 'armR')):
+        piv = [s * 1.42, 6.05, 0]
+        ax = s * 1.42
+        d.append(P('Block', [0.62, 2.7, 0.66], [ax, 4.95, 0], COAT, tag=tag, pivot=piv))
+        d.append(P('Block', [0.7, 0.26, 0.74], [ax, 3.68, 0], COAT_D, tag=tag, pivot=piv))
+        d.append(P('Ball', [0.08, 0.18, 0.08], [ax + s * 0.1, 3.45, -0.2], DRIP, 'Glass', transp=0.25, tag=tag, pivot=piv, name='drip'))
+        d.append(P('Block', [0.36, 0.5, 0.5], [ax, 3.3, 0], SKIN, tag=tag, pivot=piv))            # palm
+        d.append(P('Block', [0.1, 0.55, 0.1], [ax - s * 0.1, 3.15, -0.32], SKIN, tag=tag, pivot=piv, rot=[-25, 0, 0]))   # thumb
+        for k, z in enumerate((-0.17, -0.05, 0.07, 0.19)):
+            Lf = 1.25 - abs(k - 1.5) * 0.12
+            if hand == 'point' and s == 1 and k != 0:        # curled fingers
+                d.append(P('Block', [0.1, 0.34, 0.1], [ax, 2.95, z], SKIN, tag=tag, pivot=piv, rot=[40, 0, 0]))
+                continue
+            if hand == 'grab':                               # hooked: straight down, then the tips bent in
+                d.append(P('Block', [0.09, Lf * 0.7, 0.09], [ax, 3.05 - Lf * 0.35, z], SKIN, tag=tag, pivot=piv))
+                d.append(P('Block', [0.09, Lf * 0.35, 0.09], [ax - s * 0.1, 3.05 - Lf * 0.78, z], SKIN, tag=tag, pivot=piv, rot=[0, 0, s * 40]))
+                continue
+            d.append(P('Block', [0.12, Lf * 0.62, 0.11], [ax, 3.05 - Lf * 0.31, z], SKIN, tag=tag, pivot=piv))
+            d.append(P('Block', [0.11, Lf * 0.4, 0.1], [ax - s * 0.03, 3.05 - Lf * 0.62 - Lf * 0.19, z], SKIN, tag=tag, pivot=piv, rot=[0, 0, s * 6]))
+            d.append(P('Ball', [0.12, 0.12, 0.12], [ax, 3.05 - Lf * 0.62, z], [200, 198, 192], tag=tag, pivot=piv))   # knuckle
+    # head: pale, long; the smooth white mask over the front; a keyhole at the mouth; wet black strands at the back
+    hp = [0, 6.5, 0]
+    d.append(P('Block', [0.5, 0.45, 0.5], [0, 6.55, 0.05], SKIN, tag='head', pivot=hp))
+    d.append(P('Cylinder', [1.15, 1.5, 1.15], [0, 7.45, 0.05], [196, 198, 200], tag='head', pivot=hp))
+    d.append(P('Ball', [1.3, 1.74, 0.34], [0, 7.42, -0.5], MASK, tag='head', pivot=hp, name='mask'))   # a gently domed oval plate
+    d.append(P('Ball', [0.24, 0.24, 0.05], [0, 6.86, -0.65], KEY, tag='head', pivot=hp, name='keyhole'))
+    d.append(P('Block', [0.12, 0.3, 0.05], [0, 6.7, -0.63], KEY, tag='head', pivot=hp, name='keyhole'))
+    for k in range(7):                                  # wet black strands hanging down the back of the head only
+        a = math.radians(115 + k * 21.7)
+        Ls = 1.3 + (k % 3) * 0.25
+        d.append(P('Block', [0.18, Ls, 0.12], [math.sin(a) * 0.56, 8.1 - Ls / 2, 0.05 - math.cos(a) * 0.56], HAIR, tag='head', pivot=hp, rot=[0, math.degrees(a), 0]))
+    d.append(P('Ball', [1.2, 0.42, 1.0], [0, 8.16, 0.2], HAIR, tag='head', pivot=hp))
+    return d
+
+
+M['visitor'] = visitor()
+M['visitor_point'] = visitor('point')
+M['visitor_grab'] = visitor('grab')
+
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
 json.dump(M, open(out, 'w'), indent=0)
 print('models:', ', '.join(f'{k}({len(v)})' for k, v in M.items()))

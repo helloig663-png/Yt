@@ -15,6 +15,10 @@ export const FACE_STYLES = {
   gus: { eyes: 'small', brows: 'bushy', browColor: '#b8b8bc', glasses: 'half', bags: true, mSpace: 18, wrinkles: true },   // 3D walrus mustache (layers) // pawnbroker
   vale: { eyes: 'narrow', brows: 'stern', mSpace: 4, monocle: true, cheeks: true, noSmile: true },                 // 3D pencil mustache (layers)
   baker: { eyes: 'oval', brows: 'arc', blush: true, mSpace: 16 },                                                     // 3D handlebar mustache (layers)      // rich man who never smiles
+  mom7: { eyes: 'oval', lashes: true, brows: 'arch', lip: '#d05a72', lipFill: true, blush: true },                     // story 07 Mom
+  dad7: { eyes: 'oval', brows: 'thick', stubble: true, bags: true, nose: true },                                        // story 07 Dad (sleepy)
+  pell: { eyes: 'kind', brows: 'thin', browColor: '#9a9aa0', glasses: 'cateye', lip: '#8e1f3a', lipFill: true, wrinkles: true, mole: true }, // story 07 Mrs. Pell
+  harold: { eyes: 'marble', brows: 'thin', browColor: '#c8c8cc', wrinkles: true, bags: true, grin: true },              // story 07 Harold: wet-marble eyes, too-wide smile
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
 // talk: 0 = the emotion's own mouth; 1..3 = talking mouth shapes (slightly open .. wide), eyes and brows keep the emotion
@@ -39,7 +43,15 @@ export function drawFace(g, style, kind, S = 256, talk = 0) {
   for (const s of [-1, 1]) {
     const x = cx + s * EX;
     const wink = smugK && s === 1 && F.eyes === 'lidded';
-    if (kind === 'laugh' || kind === 'happy' && F.eyes !== 'sparkle') { line([[x - 11, EY + 4], [x, EY - 8], [x + 11, EY + 4]], 5); }
+    if (F.eyes === 'marble' && kind !== 'sleep') {
+      const big = kind === 'shock' || kind === 'scared' ? 1.15 : 1;
+      g.fillStyle = '#c9d3d8'; g.strokeStyle = '#3a3f44'; g.lineWidth = 3;
+      g.beginPath(); g.ellipse(x, EY, 16 * big, 16 * big, 0, 0, 7); g.fill(); g.stroke();
+      fillE(x + 2, EY + 3, 11 * big, 11 * big, 'rgba(120,140,150,0.55)');
+      fillE(x - 5, EY - 6, 6, 5, 'rgba(255,255,255,0.95)'); fillE(x + 6, EY + 7, 2.5, 2, 'rgba(255,255,255,0.85)');
+      if (kind === 'angry') line([[x - 16, EY - 10], [x + 16, EY - 4]], 5);
+    }
+    else if (kind === 'laugh' || kind === 'happy' && F.eyes !== 'sparkle') { line([[x - 11, EY + 4], [x, EY - 8], [x + 11, EY + 4]], 5); }
     else if (kind === 'sleep') { arc(x, EY - 4, 11, 0.15, 0.85, 4.5); }
     else if (kind === 'cry') { line([[x - 11, EY + 2], [x, EY - 3], [x + 11, EY + 2]], 5); }   // eyes squeezed shut
     else if (kind === 'angry') { fillE(x, EY + 3, 8, 9); }
@@ -80,7 +92,17 @@ export function drawFace(g, style, kind, S = 256, talk = 0) {
   if (F.nose) arc(cx, MY - 24, 9, 0.1, 0.9, 3, 'rgba(110,70,50,0.6)');
   if (F.glasses === 'half') for (const s of [-1, 1]) { arc(cx + s * EX, EY - 2, 17, 0, 1, 3.5, '#b08a3a'); line([[cx + s * EX - 17, EY - 2], [cx + s * EX + 17, EY - 2]], 3.5, '#b08a3a'); if (s === 1) line([[cx - EX + 17, EY - 2], [cx + EX - 17, EY - 2]], 2.5, '#b08a3a'); }
   if (F.monocle) { g.strokeStyle = '#d4a632'; g.lineWidth = 4; g.beginPath(); g.arc(cx + EX, EY, 18, 0, 7); g.stroke(); g.fillStyle = 'rgba(200,230,255,0.18)'; g.fill(); line([[cx + EX + 13, EY + 13], [cx + EX + 30, EY + 50], [cx + EX + 24, EY + 90]], 2, '#d4a632'); }
-  if (F.glasses && F.glasses !== 'half') for (const s of [-1, 1]) { g.strokeStyle = '#6b4a2a'; g.lineWidth = 3.5; g.beginPath(); g.arc(cx + s * EX, EY, 19, 0, 7); g.stroke(); if (s === 1) line([[cx - EX + 19, EY - 2], [cx + EX - 19, EY - 2]], 3, '#6b4a2a'); }
+  if (F.glasses === 'cateye') {
+    for (const s of [-1, 1]) {
+      const x = cx + s * EX; g.strokeStyle = '#2a1a22'; g.lineWidth = 4.5; g.beginPath();
+      g.moveTo(x - s * 16, EY - 8); g.quadraticCurveTo(x, EY - 18, x + s * 24, EY - 20);   // swept-up outer corner
+      g.quadraticCurveTo(x + s * 20, EY + 16, x, EY + 15); g.quadraticCurveTo(x - s * 18, EY + 12, x - s * 16, EY - 8); g.stroke();
+      g.fillStyle = 'rgba(200,230,255,0.12)'; g.fill();
+    }
+    line([[cx - EX + 16, EY - 6], [cx + EX - 16, EY - 6]], 3.5, '#2a1a22');
+    for (const s of [-1, 1]) line([[cx + s * (EX + 22), EY - 14], [cx + s * (EX + 34), EY + 30], [cx + s * (EX + 40), EY + 80]], 2, '#c9a54a');  // glasses chain
+  }
+  else if (F.glasses && F.glasses !== 'half') for (const s of [-1, 1]) { g.strokeStyle = '#6b4a2a'; g.lineWidth = 3.5; g.beginPath(); g.arc(cx + s * EX, EY, 19, 0, 7); g.stroke(); if (s === 1) line([[cx - EX + 19, EY - 2], [cx + EX - 19, EY - 2]], 3, '#6b4a2a'); }
   if (kind === 'sad') fillE(cx + EX + 5, EY + 28, 4.5, 8, '#5ab4ff');
   if (kind === 'cry') for (const sd of [-1, 1]) {   // two tear streams running from the eyes down the cheeks
     g.strokeStyle = 'rgba(90,180,255,0.9)'; g.lineWidth = 7; g.beginPath(); g.moveTo(cx + sd * (EX - 2), EY + 8); g.quadraticCurveTo(cx + sd * (EX + 6), EY + 40, cx + sd * (EX + 2), EY + 70); g.stroke();
@@ -112,6 +134,11 @@ export function drawFace(g, style, kind, S = 256, talk = 0) {
     return;
   }
   if (F.noSmile && (kind === 'smile' || kind === 'happy')) arc(cx, my + 22, 22, 1.3, 1.7, lw, lip);
+  else if (F.grin && (kind === 'smile' || kind === 'happy')) {
+    g.fillStyle = '#efe8d2'; g.strokeStyle = ink; g.lineWidth = 3.5; g.beginPath();
+    g.moveTo(cx - 38, my - 10); g.quadraticCurveTo(cx, my + 22, cx + 38, my - 10); g.quadraticCurveTo(cx, my + 8, cx - 38, my - 10); g.fill(); g.stroke();
+    g.lineWidth = 1.6; for (let k = -4; k <= 4; k++) { const tx = cx + k * 7.5; line([[tx, my + 2 - Math.abs(k) * 1.6], [tx, my + 10 - Math.abs(k) * 2.4]], 1.6); }
+  }
   else if (smugK) { g.strokeStyle = lip; g.lineWidth = lw; g.beginPath(); g.moveTo(cx - 14, my + 2); g.quadraticCurveTo(cx + 6, my + 6, cx + 20, my - 8); g.stroke(); }
   else if (kind === 'smile') {
     if (F.lipFill) { g.fillStyle = F.lip; g.beginPath(); g.moveTo(cx - 20, my - 2); g.quadraticCurveTo(cx, my + 16, cx + 20, my - 2); g.quadraticCurveTo(cx, my + 6, cx - 20, my - 2); g.fill(); }

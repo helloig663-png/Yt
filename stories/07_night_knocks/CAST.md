@@ -1,0 +1,49 @@
+# Cast: "In This World, Something Knocks Once for Everyone in Your House 🚪" (story 07)
+
+Specs: `cast.py` → `cast_actors.json` (engine + Studio). Outfits are **3D layered clothing** (`tools/layers.py`). New hair in
+`new_hair.py` (→ `shared/hair.json`), new faces in `preview/faces.js` (mom7, dad7, pell, harold), the Visitor in `tools/gen_models.py`.
+Sheets: `cast.jpg` (fronts), `sheets/cast_3d.jpg` (front / 3/4 / side / back), `sheets/visitor.jpg`, `faces.png`.
+
+## Ren (MC, narrator, "I")
+- Role: "the door kid": has opened the door at midnight every night since he was six, never late. Breaks the streak on purpose.
+- Look: classic noob, exactly `shared/characters.json` → `ren`. Face style classic (changes with emotion).
+
+## Mom
+- Role: "It's not counting to scare us, Ren. It's counting to keep us safe." (pays off at the end)
+- Skin: light peach. Face **mom7** (lashes, arched brows, pink lips, blush).
+- Hair **sleepmask_pony**: auburn high ponytail with a yellow scrunchie, pink sleep mask pushed up on her forehead.
+- Outfit: lavender fluffy bathrobe (shawl collar, wide cuffs, belt with a knot and hanging ends) over pink star pajamas,
+  purple star pajama pants, white bunny slippers (ears, pink nose).
+
+## Dad
+- Role: "It miscounted, buddy." Runs down the stairs: "Ren! What did you do?!"
+- Skin: tan. Face **dad7** (thick brows, stubble, tired bags, nose).
+- Hair **nightcap**: short brown hair under a long floppy blue-and-white striped nightcap with a pompom.
+- Outfit: open red buffalo-flannel shirt with rolled sleeves over a white tee, grey joggers with cuffs, wristwatch, brown slippers.
+
+## Mrs. Pell
+- Role: lives alone at the end of the street for forty years, gets two knocks, sets a plate for "Harold" (died 1985).
+  Says Harold "found a nicer family". At the end she lets him back in.
+- Skin: fair. Face **pell** (kind eyes, cat-eye glasses on a gold chain, plum lipstick, wrinkles, mole).
+- Hair **beehive_pin**: tall silver beehive, a front swoop, pearl pins, pink-plum velvet bow at the back.
+- Outfit: plum cardigan with pearl buttons, cream blouse with a high collar and a cameo brooch, long grey skirt, black shoes.
+
+## Harold (the Lodger)
+- Role: the thing that "lived" with Mrs. Pell, moves into Ren's closet, eats the leftovers. "Hello, Ren. I'm Harold. Can I stay?"
+  Dragged out by the Visitor; doesn't scream, just waves.
+- Skin: **grey**. Face **harold** (wet-marble eyes that never close, too-wide toothy smile, wrinkles).
+- Hair **flatcap_wisps**: thin grey wisps sticking out under an old tweed flat cap.
+- Outfit: brown cardigan with suede elbow patches, mustard shirt, green knit tie, grey slacks with cuffs, maroon slippers.
+- Prop: Mrs. Pell's dinner plate / the leftovers.
+
+## The mailman (opening example: one knock)
+- Skin: brown. Face **confident** (stubble, raised brow). Hair **mail_cap**: navy postal cap with a black band and a gold badge.
+- Outfit: light-blue shirt, navy collar trim, pocket and sleeve hems, heart patch, crossbody mail satchel, navy shorts, white knee socks.
+
+## The Visitor (monster, prop model `visitor`, `visitor_point`, `visitor_grab`)
+- ~8.4 studs tall (ducks under the 7.4-stud front door). Long dripping grey double-breasted trench coat, collar up, belt,
+  pale hands with very long fingers, a smooth white oval mask with a black keyhole where the mouth should be,
+  wet black strands down the back of its head. Limb tags armL/armR/legL/legR/head. Leaves wet handprints.
+
+## Background NPCs (keep the same in every shot)
+- The family next door: two parents and six kids in pajamas, lined up at their door.
