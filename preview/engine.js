@@ -232,6 +232,7 @@ function buildMap(scene, map) {
   }
   for (const { p, geoms } of groups.values()) {
     const mesh = new THREE.Mesh(mergeGeometries(geoms), makeMaterial(p.color, p.mat, p.transp));
+    mesh.userData.label = 'map#' + p.color.map((c) => (c | 0).toString(16).padStart(2, '0')).join('') + '#' + p.mat;
     mesh.castShadow = !p.noShadow && p.mat !== 'Glass';
     mesh.receiveShadow = true;
     scene.add(mesh);
@@ -768,6 +769,7 @@ export async function init() {
     }
     if (pd.glow && pd.glow.i !== 0) { const g = pd.glow, L = new THREE.PointLight(new THREE.Color(...(g.color || [255, 200, 90]).map((v) => v / 255)), g.i ?? 6, g.r ?? 8, 1.4); L.position.set(0, g.y ?? 0.45, 0); m.group.add(L); for (const k in alts) if (alts[k] !== m) { const L2 = L.clone(); alts[k].group.add(L2); } }
     const evs = story.actions.filter((a) => a.prop === id).sort((a, b) => a.t - b.t);
+    holder.userData.label = 'prop:' + id;
     props[id] = { def: pd, m, holder, evs, alts };
   }
   const BONES = { torso: (a) => [a.torsoPivot, [0, 1, 0]], back: (a) => [a.torsoPivot, [0, 1, 0.5]], chest: (a) => [a.torsoPivot, [0, 1.2, -0.5]],
@@ -978,6 +980,7 @@ export async function init() {
     const a = buildActor(spec, hair, seed * 101);
     a.seed = seed++ * 1.7;
     a.scale = spec.scale || 1;
+    a.root.userData.label = 'actor:' + id;
     scene.add(a.root);
     actors[id] = a;
   }
@@ -1214,6 +1217,71 @@ export async function init() {
   // QA helper: where every actor and visible prop is at time t (after renderFrame(t))
   // QA helper: bodies passing through each other at the current frame (call after renderFrame(t)).
   // characters = upright cylinders (r 0.85, 5 tall); props = their world AABB. Props attached to an actor are skipped for that actor.
+  // ---- Z-fighting scan: two DIFFERENT-looking surfaces in the same plane, facing the same way, overlapping = flicker.
+  // Returns [{a, b, area, at:[x,y,z]}] for everything visible now (map + props in their pose + actors' layered clothes).
+  // Decals with polygonOffset (faces, signs) are skipped: they are offset on purpose.
+  window.qaZFight = (minArea = 0.004) => {
+    scene.updateMatrixWorld(true);
+    const label = (o) => { let n = o, part = ''; while (n) { if (!part && n.userData.part) part = n.userData.part; if (n.userData.label) return n.userData.label + (part ? '/' + part : ''); n = n.parent; } return '?'; };
+    const sig = (m) => [m.color ? m.color.getHexString() : '', m.map ? m.map.uuid : '', m.roughness, m.opacity, m.transparent].join('|');
+    const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), n = new THREE.Vector3();
+    const collect = (o, out) => {
+      const mat = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (!mat || mat.polygonOffset || (mat.transparent && mat.opacity < 0.1) || mat.depthWrite === false) return;
+      const pos = o.geometry.attributes.position; if (!pos) return;
+      const idx = o.geometry.index, cnt = idx ? idx.count : pos.count, lab = label(o), sg = sig(mat), mw = o.matrixWorld;
+      for (let i = 0; i < cnt; i += 3) {
+        const ia = idx ? idx.getX(i) : i, ib = idx ? idx.getX(i + 1) : i + 1, ic = idx ? idx.getX(i + 2) : i + 2;
+        A.fromBufferAttribute(pos, ia).applyMatrix4(mw); B.fromBufferAttribute(pos, ib).applyMatrix4(mw); C.fromBufferAttribute(pos, ic).applyMatrix4(mw);
+        e1.subVectors(B, A); e2.subVectors(C, A); n.crossVectors(e1, e2); const ar = n.length() / 2;
+        if (ar < 2e-3) continue;
+        n.normalize(); const d = n.dot(A);
+        out.push({ lab, sg, n: n.clone(), d, p: [A.clone(), B.clone(), C.clone()], key: `${Math.round(n.x * 40)},${Math.round(n.y * 40)},${Math.round(n.z * 40)}`, db: Math.round(d / 0.01) });
+      }
+    };
+    const bucketise = (list) => { const m = new Map(); for (const t of list) { const k = t.key + '|' + t.db; if (!m.has(k)) m.set(k, []); m.get(k).push(t); } return m; };
+    const fresh = !window._zfStatic;
+    if (fresh) {   // the map never moves: collect it once
+      const st = []; scene.traverse((o) => { if (o.isMesh && o.userData.label && o.userData.label.startsWith('map#')) collect(o, st); });
+      window._zfStatic = { tris: st, buckets: bucketise(st) };
+    }
+    const dyn = [];
+    scene.traverseVisible((o) => { if (o.isMesh && !o.isInstancedMesh && !(o.userData.label || '').startsWith('map#')) collect(o, dyn); });
+    const dynB = bucketise(dyn);
+    const clip = (poly, a, b) => {
+      const out = [], side = (p) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
+      for (let i = 0; i < poly.length; i++) {
+        const P = poly[i], Q = poly[(i + 1) % poly.length], sp = side(P), sq = side(Q);
+        if (sp >= 0) out.push(P);
+        if ((sp >= 0) !== (sq >= 0)) { const u = sp / (sp - sq); out.push([P[0] + (Q[0] - P[0]) * u, P[1] + (Q[1] - P[1]) * u]); }
+      }
+      return out;
+    };
+    const area2 = (poly) => { let s = 0; for (let i = 0; i < poly.length; i++) { const P = poly[i], Q = poly[(i + 1) % poly.length]; s += P[0] * Q[1] - Q[0] * P[1]; } return s / 2; };
+    const hits = new Map(), U = new THREE.Vector3(), V = new THREE.Vector3(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0);
+    const test = (t, s) => {
+      if (s === t || s.sg === t.sg || Math.abs(s.d - t.d) > 0.004 || s.n.dot(t.n) < 0.9995) return;
+      U.copy(Math.abs(t.n.x) < 0.9 ? X : Y).cross(t.n).normalize(); V.crossVectors(t.n, U);
+      const to2 = (P) => [P.dot(U), P.dot(V)];
+      let pa = t.p.map(to2), pb = s.p.map(to2);
+      // quick reject on 2D bounding boxes
+      if (Math.max(...pa.map((q) => q[0])) < Math.min(...pb.map((q) => q[0])) || Math.max(...pb.map((q) => q[0])) < Math.min(...pa.map((q) => q[0])) ||
+          Math.max(...pa.map((q) => q[1])) < Math.min(...pb.map((q) => q[1])) || Math.max(...pb.map((q) => q[1])) < Math.min(...pa.map((q) => q[1]))) return;
+      if (area2(pa) < 0) pa = pa.reverse(); if (area2(pb) < 0) pb = pb.reverse();
+      let poly = pb; for (let i = 0; i < 3 && poly.length; i++) poly = clip(poly, pa[i], pa[(i + 1) % 3]);
+      const ar = poly.length > 2 ? Math.abs(area2(poly)) : 0;
+      if (ar < 1e-4) return;
+      const key = [t.lab + ' [' + t.sg.split('|')[0] + ']', s.lab + ' [' + s.sg.split('|')[0] + ']'].sort().join(' <> ');
+      const h = hits.get(key) || { a: key, area: 0, at: null };
+      h.area += ar;
+      if (!h.at) { const c = poly.reduce((m, p) => [m[0] + p[0] / poly.length, m[1] + p[1] / poly.length], [0, 0]); const w = U.clone().multiplyScalar(c[0]).addScaledVector(V, c[1]).addScaledVector(t.n, t.d); h.at = [w.x, w.y, w.z].map((v) => +v.toFixed(2)); }
+      hits.set(key, h);
+    };
+    const near = (t, buckets, fn) => { for (const k of [t.db - 1, t.db, t.db + 1]) { const l = buckets.get(t.key + '|' + k); if (l) for (const s of l) fn(s); } };
+    for (const t of dyn) { near(t, window._zfStatic.buckets, (s) => test(t, s)); near(t, dynB, (s) => { if (s.lab + s.sg < t.lab + t.sg || (s.lab + s.sg === t.lab + t.sg && s !== t)) test(t, s); }); }
+    if (fresh) for (const t of window._zfStatic.tris) near(t, window._zfStatic.buckets, (s) => { if (s.sg < t.sg) test(t, s); });
+    return [...hits.values()].filter((h) => h.area >= minArea).map((h) => ({ ...h, area: +h.area.toFixed(3) }));
+  };
   window.qaOverlaps = () => {
     const out = [], R = 0.85, cam = camera.position;
     const vis = Object.entries(actors).filter(([, a]) => a.root.visible !== false && a.root.position.distanceTo(cam) < 45 && a.root.position.z < 500);   // skip actors parked off-stage (z 600)

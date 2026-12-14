@@ -301,10 +301,10 @@ SAND = {'color': [255, 170, 60], 'i': 4, 'r': 9, 'y': 7.45, 'halo': 1.4, 'haloOp
 props = {
     'clock': {'model': 'wall_clock', 'pos': [X0 - 6.0, 10.5, -13.6], 'yaw': 180},
     'house_door': {'model': 'front_door', 'pos': [X0 - 13.9, 0.2, -14.3], 'yaw': 0},
-    'house_print': {'model': 'handprint', 'pos': [X0 - 12.3, 3.9, -14.58], 'yaw': 0, 'visible': False},
+    'house_print': {'model': 'handprint', 'pos': [X0 - 12.3, 3.9, -14.62], 'yaw': 0, 'visible': False},
     'house_mat': {'model': 'doormat', 'pos': [X0 - 12.0, 0.2, -16.4], 'yaw': 0},
     'ren_door': {'model': 'front_door', 'pos': [-13.46, 0.8, -26.75], 'yaw': 180},
-    'ren_print': {'model': 'handprint', 'pos': [-15.6, 4.5, -26.47], 'yaw': 180, 'visible': False},
+    'ren_print': {'model': 'handprint', 'pos': [-15.6, 4.5, -26.43], 'yaw': 180, 'visible': False},
     'ren_mat': {'model': 'doormat', 'pos': [-15.36, 0.8, -24.9], 'yaw': 180},
     'pell_door': {'model': 'pell_door', 'pos': [124.54, 0.8, -26.75], 'yaw': 180},
     'kids_door': {'model': 'kids_door', 'pos': [X4 - 1.9, 0.2, -7.3], 'yaw': 0},

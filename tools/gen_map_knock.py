@@ -138,12 +138,12 @@ def house(cx, door_x, siding, trim, roof, shutter=None, door=None, lit=None, att
     y = 1.7
     while y < yT:                                                                     # clapboard lines (front + sides)
         if y < 9.6:
-            for (x0, x1) in ((cx - W / 2, door_x - 2.1), (door_x + 2.1, cx + W / 2)):
+            for (x0, x1) in ((cx - W / 2 + 0.03, door_x - 2.1), (door_x + 2.1, cx + W / 2 - 0.03)):   # ends short of the side walls (no Z-fighting)
                 add('Block', (x1 - x0, 0.09, 0.05), ((x0 + x1) / 2, y, F + 0.02), darker, name=name + 'Clap')
         else:
-            add('Block', (W + 0.02, 0.09, 0.05), (cx, y, F + 0.02), darker, name=name + 'Clap')
+            add('Block', (W - 0.06, 0.09, 0.05), (cx, y, F + 0.02), darker, name=name + 'Clap')
         for s_ in (-1, 1):
-            add('Block', (0.05, 0.09, D + 0.02), (cx + s_ * (W / 2 + 0.02), y, zc), darker, name=name + 'Clap')
+            add('Block', (0.05, 0.09, D - 0.06), (cx + s_ * (W / 2 + 0.02), y, zc), darker, name=name + 'Clap')
         y += 0.9
     for s_ in (-1, 1):                                                               # corner boards
         for zz in (F, F - D):
@@ -183,7 +183,7 @@ def house(cx, door_x, siding, trim, roof, shutter=None, door=None, lit=None, att
     for s_ in (-1, 1):
         add('Block', (0.5, 8.2, 0.5), (door_x + s_ * 2.3, 4.9, F + 0.1), trim, name=name + 'DoorJamb')
     add('Block', (5.4, 0.6, 0.5), (door_x, 9.3, F + 0.1), trim, name=name + 'DoorHead')
-    add('Block', (3.8, 0.9, 0.3), (door_x, 8.55, F + 0.12), (255, 214, 150) if lit else (56, 72, 96), 'Neon' if lit else 'Glass', name=name + 'Transom')
+    add('Block', (3.8, 0.9, 0.3), (door_x, 8.55, F + 0.16), (255, 214, 150) if lit else (56, 72, 96), 'Neon' if lit else 'Glass', name=name + 'Transom')   # clear of the door's back face
     if door:
         add('Block', (3.8, 7.3, 0.3), (door_x, 4.45, F + 0.15), door, 'Wood', name=name + 'Door')
         for (yy, hh) in ((2.2, 2.4), (5.9, 2.6)):
@@ -320,11 +320,12 @@ def frame_pic(x, y, z, w, h, figures, bg=(200, 220, 240), face=1, name='Photo'):
     """a framed picture on a wall (face=1: faces +Z, -1: faces -Z); figures = [(dx, color_top, color_bottom, head)] tiny people"""
     add('Block', (w + 0.3, h + 0.3, 0.12), (x, y, z), (70, 46, 30), 'Wood', name=name + 'Frame')
     add('Block', (w, h, 0.04), (x, y, z + face * 0.07), bg, name=name)
-    for (dx, top, bot, head) in figures:
+    for k, (dx, top, bot, head) in enumerate(figures):
         s = h / 4.2
-        add('Block', (s * 0.9, s, 0.03), (x + dx, y - h / 2 + s * 0.65, z + face * 0.1), bot, name=name + 'Fig')
-        add('Block', (s * 1.6, s * 1.1, 0.03), (x + dx, y - h / 2 + s * 1.65, z + face * 0.1), top, name=name + 'Fig')
-        add('Block', (s * 0.9, s * 0.9, 0.03), (x + dx, y - h / 2 + s * 2.7, z + face * 0.1), head, name=name + 'Fig')
+        zo = 0.1 + (k % 2) * 0.04            # neighbours overlap at the shoulders: put every other figure a step forward
+        add('Block', (s * 0.9, s, 0.03), (x + dx, y - h / 2 + s * 0.65, z + face * zo), bot, name=name + 'Fig')        # (no Z-fighting)
+        add('Block', (s * 1.6, s * 1.1, 0.03), (x + dx, y - h / 2 + s * 1.65, z + face * (zo + 0.012)), top, name=name + 'Fig')
+        add('Block', (s * 0.9, s * 0.9, 0.03), (x + dx, y - h / 2 + s * 2.7, z + face * (zo + 0.024)), head, name=name + 'Fig')
 
 
 def window_light(x, y, z, w, h, axis='z', name='Window', moon=True, out=4.0, li=12):
@@ -602,7 +603,7 @@ add('Block', (8.8, 1.0, 0.4), (X1 + 1.0, 9.9, 9.7), (70, 90, 170), 'Fabric', nam
 for y in (6.2, 8.4):
     add('Block', (6.4, 0.25, 1.2), (X1 - 7.0, y, 9.4), (150, 104, 66), 'Wood', name='Shelf')
     for s_ in (-1, 1):
-        add('Block', (0.2, 0.6, 1.0), (X1 - 7.0 + s_ * 2.8, y - 0.4, 9.5), (110, 74, 48), 'Wood', name='ShelfBracket')
+        add('Block', (0.2, 0.6, 0.96), (X1 - 7.0 + s_ * 2.8, y - 0.4, 9.48), (110, 74, 48), 'Wood', name='ShelfBracket')   # not flush with the shelf's back
 for k, x in enumerate((-9.4, -8.6)):                                                         # trophies
     add('Block', (0.6, 0.3, 0.6), (X1 + x, 6.48, 9.4), (60, 40, 30), name='TrophyBase')
     add('Cylinder', (0.8, 0.22, 0.22), (X1 + x, 7.0, 9.4), (230, 180, 40), 'Metal', rot=(0, 0, 90), name='TrophyStem')
