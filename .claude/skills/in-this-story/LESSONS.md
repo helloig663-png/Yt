@@ -318,3 +318,7 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - **A walk after a place resets the yaw**: a `walk` to the spot an actor was just `place`d on (from an earlier section) turned Ren's
   back to camera. Give walks an explicit `yaw=` whenever the actor must keep facing something.
 - `qa_state.mjs <story> t` (actor x,z,yaw) is the fastest way to explain a wrong shot: check it before guessing.
+- **Make the SFX track before muxing**: run `python3 tools/synth_audio.py story.json --no-music` BEFORE `render.mjs --muxOnly 1`.
+  Without `renders/<id>_audio.wav` the render has no audio stream and `finish_short.sh` fails ("[0:a] matches no streams").
+  (Without `--no-music` synth_audio also crashed on its own music bed.) Story 07: render 4 parts ≈ 42 min for 2:33; the music at
+  0.5 sat ≈ 15 dB under the voice; the final MP4 was 111 MB (gitignored).
