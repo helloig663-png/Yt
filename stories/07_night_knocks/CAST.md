@@ -54,3 +54,15 @@ Sheets: `cast.jpg` (fronts), `sheets/cast_3d.jpg` (front / 3/4 / side / back), `
 
 ## Background NPCs (keep the same in every shot)
 - The family next door: two parents and six kids in pajamas, lined up at their door.
+
+## Props (`tools/gen_models.py`, sheet `sheets/props.jpg`)
+- `front_door`: Ren's red six-panel front door, brass knob + key plate, peephole, mail slot, brass "12" plate. Limb `door`.
+- `knob_insert`: close-up of the knob turning by itself (limb `knob`, rot [0,0,deg]; an embossed bar shows the turn).
+- `handprint`: the Visitor's wet handprint (dark, glossy, very long fingers, drips). Goes on the door, 0.02 in front of it.
+- `doormat` (WELCOME), `alarm_1159` / `alarm_1200` (Ren's red digital clock), `wall_clock` (reused, set to 12:00).
+- `closet`: Ren's louvred two-door closet (limbs `doorL` / `doorR`), shirts, a hoodie and a striped tee on hangers, boxes on
+  the shelf; empty floor behind the clothes for Harold to sit on.
+- `fridge` (leftovers in tubs, foil plate, "LEFTOVERS DO NOT EAT" note) / `fridge_empty` (empty tubs, crumbs). Limb `door`.
+- `takeout` (opened noodle box), `drumstick` (Harold's hand prop), `plate_food` / `plate_empty`.
+- `pell_table` (two place settings, candle, lace cloth) / `pell_table_one` (only her plate: Harold "moved out").
+- `photo_harold`: framed photo with a black ribbon and "HAROLD 1921-1985" (him in 1985, normal skin, same cap and cardigan).

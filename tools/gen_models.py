@@ -1353,6 +1353,250 @@ M['visitor'] = visitor()
 M['visitor_point'] = visitor('point')
 M['visitor_grab'] = visitor('grab')
 
+
+# ---------------------------------------------------------------- story 07 props (Night Knocks)
+RED_DOOR, RED_PANEL, BRASS7 = [150, 30, 36], [128, 24, 30], [214, 178, 84]
+
+
+def front_door(number='12'):
+    """Ren's front door: red six-panel door, brass knob + keyhole, peephole, mail slot, number plate. Origin = bottom of the
+    hinge edge; the door runs along +X (3.8 wide, 7.4 tall) and its outside faces -Z. Swing it with limb 'door' (rot [0, deg, 0])."""
+    h = dict(tag='door', pivot=[0, 0, 0])
+    d = [P('Block', [3.8, 7.4, 0.3], [1.9, 3.7, 0], RED_DOOR, 'Wood', **h)]
+    for (y, ph) in ((1.35, 1.7), (3.55, 2.0), (5.95, 2.2)):
+        for x in (1.05, 2.75):
+            for z in (-0.17, 0.17):
+                d.append(P('Block', [1.3, ph, 0.06], [x, y, z], RED_PANEL, 'Wood', **h))
+                d.append(P('Block', [1.0, ph - 0.3, 0.06], [x, y, z * 1.2], RED_DOOR, 'Wood', **h))   # raised centre
+    for z in (-1, 1):
+        d.append(P('Ball', [0.34, 0.34, 0.3], [3.35, 3.55, z * 0.32], BRASS7, 'Metal', **h))             # knob
+        d.append(P('Cylinder', [0.06, 0.5, 0.5], [3.35, 3.55, z * 0.17], BRASS7, 'Metal', rot=[0, 90, 0], **h))   # rose
+        d.append(P('Block', [0.2, 0.36, 0.05], [3.35, 3.05, z * 0.18], BRASS7, 'Metal', **h))             # key plate
+        d.append(P('Block', [0.05, 0.14, 0.06], [3.35, 3.03, z * 0.2], [20, 16, 14], **h))
+    d.append(P('Cylinder', [0.1, 0.2, 0.2], [1.9, 4.75, -0.19], BRASS7, 'Metal', rot=[0, 90, 0], **h))       # peephole
+    d.append(P('Block', [1.2, 0.28, 0.06], [1.9, 2.38, -0.19], BRASS7, 'Metal', **h))                        # mail slot
+    d.append(P('Block', [1.0, 0.06, 0.07], [1.9, 2.38, -0.21], [40, 30, 20], **h))
+    d.append(P('Block', [0.8, 0.6, 0.05], [1.9, 6.35, -0.24], BRASS7, 'Metal', text={'text': number, 'color': [30, 20, 10], 'bg': list(BRASS7), 'size': 400}, **h))
+    for y in (1.0, 3.7, 6.4):
+        d.append(P('Block', [0.24, 0.6, 0.38], [0.1, y, 0], [150, 150, 156], 'Metal', **h))   # hinges
+    return d
+
+
+def knob_insert():
+    """close-up insert: a piece of the red door with the knob, which turns by itself (limb 'knob', rot [0, 0, deg] about its
+    axis; the embossed bar across its face shows the turn). Origin = the knob's centre; faces -Z."""
+    k = dict(tag='knob', pivot=[0, 0, -0.32])
+    d = [P('Block', [2.6, 2.4, 0.3], [-0.4, 0, 0.0], RED_DOOR, 'Wood'),
+         P('Block', [1.0, 1.6, 0.06], [-1.15, 0.2, -0.17], RED_PANEL, 'Wood'),
+         P('Cylinder', [0.06, 0.5, 0.5], [0, 0, -0.17], BRASS7, 'Metal', rot=[0, 90, 0]),
+         P('Block', [0.2, 0.36, 0.05], [0, -0.5, -0.18], BRASS7, 'Metal'), P('Block', [0.05, 0.14, 0.06], [0, -0.52, -0.2], [20, 16, 14]),
+         P('Ball', [0.38, 0.38, 0.32], [0, 0, -0.34], BRASS7, 'Metal', **k),
+         P('Block', [0.3, 0.05, 0.04], [0, 0, -0.5], [150, 116, 40], 'Metal', **k),           # embossed bar: shows it turning
+         P('Ball', [0.08, 0.08, 0.03], [0.09, 0.09, -0.5], [255, 240, 200], 'Metal', **k)]
+    return d
+
+
+def handprint():
+    """the Visitor's wet handprint: dark glossy palm, four very long fingers, a thumb, drips running down. Flat on a door:
+    faces -Z (place it 0.02 in front of the door surface). Origin = the palm's centre."""
+    W, HL = [38, 50, 60], [170, 200, 220]
+    w = dict(mat='SmoothPlastic', transp=0.15)
+    d = [P('Ball', [0.62, 0.75, 0.02], [0, 0, 0], W, **w)]
+    for k, (x, L, a) in enumerate([(-0.22, 1.05, 10), (-0.07, 1.2, 3), (0.08, 1.15, -3), (0.22, 0.95, -10)]):
+        cx, cy = x - math.sin(math.radians(a)) * L / 2, 0.3 + math.cos(math.radians(a)) * L / 2
+        d.append(P('Block', [0.11, L, 0.02], [cx, cy, 0], W, rot=[0, 0, a], **w))
+        d.append(P('Ball', [0.13, 0.13, 0.02], [x - math.sin(math.radians(a)) * L, 0.3 + math.cos(math.radians(a)) * L, 0], W, **w))
+    d.append(P('Block', [0.12, 0.6, 0.02], [-0.42, 0.05, 0], W, rot=[0, 0, 45], **w))      # thumb
+    for (x, L) in ((-0.15, 0.7), (0.05, 1.1), (0.2, 0.5)):                                    # drips
+        d.append(P('Block', [0.05, L, 0.02], [x, -0.3 - L / 2, 0], W, **w))
+        d.append(P('Ball', [0.09, 0.12, 0.025], [x, -0.3 - L, 0], W, **w))
+    for (x, y) in ((-0.1, 0.12), (0.05, 0.9), (-0.2, 0.7)):                                    # wet highlights
+        d.append(P('Ball', [0.08, 0.12, 0.03], [x, y, -0.01], HL, transp=0.3))
+    return d
+
+
+def doormat():
+    d = [P('Block', [3.2, 0.1, 1.9], [0, 0.05, 0], [124, 86, 52], 'Fabric'),
+         P('Block', [2.9, 0.02, 1.6], [0, 0.11, 0], [150, 108, 66], 'Fabric', text={'text': 'WELCOME', 'color': [60, 34, 18], 'bg': [150, 108, 66], 'face': 'Top'})]
+    return d
+
+
+def alarm_clock(t='12:00'):
+    """Ren's digital alarm clock on the nightstand (front -Z, origin bottom centre): red digits."""
+    return [P('Block', [1.2, 0.62, 0.5], [0, 0.36, 0], [24, 24, 28]),
+            P('Block', [1.0, 0.42, 0.04], [0, 0.38, -0.26], [10, 10, 12], text={'text': t, 'color': [255, 40, 40], 'bg': [10, 10, 12], 'font': '700 {fs}px "DSEG7 Classic", "Courier New", monospace'}),
+            P('Block', [0.3, 0.06, 0.2], [0.35, 0.69, 0], [60, 60, 66]),
+            P('Block', [0.2, 0.06, 0.4], [-0.4, 0.03, 0], [40, 40, 44]), P('Block', [0.2, 0.06, 0.4], [0.4, 0.03, 0], [40, 40, 44])]
+
+
+def closet():
+    """Ren's closet: a tall two-door wardrobe (5.2 wide, 7.6 tall, 3 deep), origin ground centre, front -Z.
+    Doors: limbs 'doorL' (hinge at x -2.6) and 'doorR' (hinge at x +2.6): open with rot [0, -100, 0] / [0, 100, 0].
+    Inside: dark back, a rail with shirts and a hoodie on hangers (hanging down to y 3.4), a shelf with boxes, shoes on the floor;
+    room on the floor for someone to sit hidden behind the clothes."""
+    WD, WD2, IN = [214, 190, 156], [190, 164, 128], [64, 52, 42]
+    d = [P('Block', [5.2, 7.6, 0.2], [0, 3.8, 1.4], IN, 'Wood'),
+         P('Block', [0.2, 7.6, 3.0], [-2.5, 3.8, 0], WD, 'Wood'), P('Block', [0.2, 7.6, 3.0], [2.5, 3.8, 0], WD, 'Wood'),
+         P('Block', [5.2, 0.24, 3.0], [0, 7.5, 0], WD, 'Wood'), P('Block', [5.2, 0.3, 3.0], [0, 0.15, 0], WD, 'Wood'),
+         P('Block', [4.8, 0.12, 1.6], [0, 6.5, 0.6], WD2, 'Wood'),
+         P('Cylinder', [4.8, 0.1, 0.1], [0, 6.1, 0.1], [170, 170, 176], 'Metal')]
+    clothes = [(-1.9, [220, 60, 60], 'tee'), (-1.45, [60, 120, 210], 'tee'), (-1.0, [240, 200, 60], 'long'), (-0.55, [90, 170, 90], 'tee'),
+               (-0.1, [250, 250, 250], 'tee'), (0.35, [150, 90, 200], 'long'), (0.85, [70, 70, 80], 'hoodie'), (1.45, [200, 120, 60], 'long'),
+               (1.9, [60, 160, 170], 'tee')]
+    for (x, c, kind) in clothes:
+        d.append(P('Block', [0.04, 0.24, 0.04], [x, 6.17, 0.1], [160, 160, 166], 'Metal'))                       # hook
+        d.append(P('Block', [0.05, 0.08, 1.2], [x, 5.98, 0.1], [170, 130, 90], 'Wood'))                        # hanger bar
+        L = 2.1 if kind != 'hoodie' else 2.5
+        d.append(P('Block', [0.22, L, 1.2], [x, 5.95 - L / 2, 0.1], c, 'Fabric'))                              # body (seen edge-on)
+        sl = 0.6 if kind == 'tee' else 1.7
+        for zz in (-0.75, 0.95):                                                                                 # sleeves hanging at the shoulders
+            d.append(P('Block', [0.2, sl, 0.34], [x, 5.9 - sl / 2, zz], [max(0, v - 25) for v in c], 'Fabric'))
+        if kind == 'hoodie':
+            d.append(P('Ball', [0.3, 0.6, 0.7], [x, 5.55, 0.75], [max(0, v - 15) for v in c], 'Fabric'))
+        if kind == 'tee' and c == [250, 250, 250]:
+            for k in range(4):
+                d.append(P('Block', [0.23, 0.12, 1.21], [x, 5.5 - k * 0.45, 0.1], [220, 60, 60], 'Fabric'))
+    for k, x in enumerate((-1.6, -0.4, 0.9)):
+        d.append(P('Block', [1.0, 0.7, 1.1], [x, 7.0, 0.7], [[200, 170, 120], [150, 190, 220], [210, 120, 120]][k], 'Cardboard' if False else 'SmoothPlastic'))
+    for x in (1.6, 2.0):
+        d.append(P('Block', [0.36, 0.3, 0.8], [x, 0.45, 0.6], [240, 240, 240]))
+    for s, tag in ((-1, 'doorL'), (1, 'doorR')):
+        piv = [s * 2.6, 0, -1.5]
+        cx = s * 1.3
+        d.append(P('Block', [2.6, 7.3, 0.18], [cx, 3.8, -1.55], WD, 'Wood', tag=tag, pivot=piv))
+        for y in (2.0, 5.4):
+            d.append(P('Block', [2.0, 2.6, 0.06], [cx, y, -1.67], WD2, 'Wood', tag=tag, pivot=piv))
+            for k in range(6):                                               # louvre slats on the panels
+                d.append(P('Block', [1.8, 0.08, 0.06], [cx, y - 1.0 + k * 0.4, -1.71], [176, 150, 116], 'Wood', tag=tag, pivot=piv))
+        d.append(P('Ball', [0.22, 0.22, 0.22], [s * 0.25, 3.8, -1.72], [170, 170, 176], 'Metal', tag=tag, pivot=piv))
+    return d
+
+
+def fridge(full=True):
+    """kitchen fridge: 3.2 wide, 6.8 tall, 2.6 deep, front -Z, origin ground centre. Door: limb 'door' hinged at x +1.6
+    (open with rot [0, 110, 0]). Inside: white shelves lit by a light; full = leftovers in tubs and foil plates, empty =
+    lids off, crumbs, one sad pickle jar. A note on the door: 'LEFTOVERS - DO NOT EAT'."""
+    WH, IN = [240, 242, 246], [214, 226, 236]
+    d = [P('Block', [3.2, 6.8, 0.2], [0, 3.4, 1.2], WH), P('Block', [0.2, 6.8, 2.6], [-1.5, 3.4, 0], WH), P('Block', [0.2, 6.8, 2.6], [1.5, 3.4, 0], WH),
+         P('Block', [3.2, 0.2, 2.6], [0, 6.7, 0], WH), P('Block', [3.2, 0.4, 2.6], [0, 0.2, 0], WH),
+         P('Block', [2.8, 6.0, 0.05], [0, 3.5, 1.08], IN),
+         P('Block', [0.8, 0.1, 0.4], [0, 6.5, 0.6], [255, 250, 220], 'Neon'),
+         P('Block', [0.1, 0.1, 0.1], [0, 6.4, 0.6], [255, 250, 230], tag='light', pivot=[0, 6.4, 0.6])]
+    for y in (1.6, 3.2, 4.8):
+        d.append(P('Block', [2.8, 0.06, 2.2], [0, y, 0.0], [200, 226, 240], 'Glass', transp=0.3))
+    if full:
+        tubs = [(-0.8, 1.6, [240, 120, 60]), (0.1, 1.6, [120, 190, 90]), (0.9, 1.6, [230, 210, 120]),
+                (-0.7, 3.2, [200, 90, 60]), (0.6, 3.2, [250, 230, 200]), (-0.3, 4.8, [180, 120, 80])]
+        for (x, y, c) in tubs:
+            d.append(P('Block', [0.7, 0.4, 0.7], [x, y + 0.23, 0], c))
+            d.append(P('Block', [0.74, 0.08, 0.74], [x, y + 0.47, 0], [60, 120, 200]))     # blue lid
+        d.append(P('Cylinder', [0.08, 1.1, 1.1], [0.7, 4.9, 0.1], [200, 200, 206], 'Metal', rot=[0, 0, 90]))   # foil plate
+        d.append(P('Ball', [0.7, 0.4, 0.6], [0.7, 5.05, 0.1], [196, 200, 206], 'Metal'))
+    else:
+        for (x, y) in ((-0.8, 1.6), (0.1, 1.6), (-0.7, 3.2), (0.6, 3.2)):
+            d.append(P('Block', [0.7, 0.4, 0.7], [x, y + 0.23, 0], [236, 236, 240], 'Glass', transp=0.4))   # empty tubs
+        for (x, z) in ((-0.3, -0.3), (0.2, 0.2), (0.5, -0.4), (-0.6, 0.4)):
+            d.append(P('Block', [0.08, 0.04, 0.06], [x, 1.66, z], [190, 140, 80]))                      # crumbs
+        d.append(P('Block', [0.74, 0.08, 0.74], [-0.2, 4.86, 0.3], [60, 120, 200], rot=[0, 20, 0]))
+        d.append(P('Cylinder', [0.6, 0.4, 0.4], [0.9, 5.1, 0.2], [120, 170, 90], 'Glass', rot=[0, 0, 90], transp=0.2))
+    h = dict(tag='door', pivot=[1.6, 0, -1.3])
+    d += [P('Block', [3.2, 6.6, 0.3], [0, 3.45, -1.45], WH, **h),
+          P('Block', [0.16, 2.4, 0.2], [-1.25, 4.2, -1.72], [190, 190, 196], 'Metal', **h),
+          P('Block', [2.6, 0.08, 0.6], [0, 2.4, -1.0], WH, **h), P('Block', [2.6, 0.5, 0.06], [0, 2.65, -0.72], WH, **h),
+          P('Cylinder', [0.7, 0.3, 0.3], [-0.6, 2.8, -1.0], [250, 250, 250], rot=[0, 0, 90], **h),   # milk
+          P('Cylinder', [0.8, 0.26, 0.26], [0.4, 2.85, -1.0], [230, 80, 60], 'Glass', rot=[0, 0, 90], transp=0.2, **h),
+          P('Block', [1.3, 0.9, 0.03], [0.3, 4.9, -1.62], [255, 250, 160], text={'text': 'LEFTOVERS\nDO NOT EAT', 'color': [40, 40, 40], 'bg': [255, 250, 160]}, **h),
+          P('Ball', [0.16, 0.16, 0.08], [0.3, 5.3, -1.64], [220, 40, 40], **h)]
+    return d
+
+
+def takeout():
+    """an opened Chinese takeout box with noodles spilling, and its wire handle (origin bottom centre)."""
+    return [P('Block', [0.7, 0.8, 0.7], [0, 0.4, 0], [248, 248, 244]), P('Block', [0.72, 0.18, 0.72], [0, 0.4, 0], [200, 40, 40]),
+            P('Block', [0.7, 0.4, 0.05], [0, 0.95, -0.42], [248, 248, 244], rot=[-35, 0, 0]),
+            P('Block', [0.7, 0.4, 0.05], [0, 0.95, 0.42], [248, 248, 244], rot=[35, 0, 0]),
+            P('Ball', [0.6, 0.3, 0.6], [0, 0.82, 0], [240, 210, 130]),
+            P('Block', [0.05, 0.5, 0.05], [0.15, 1.0, -0.1], [240, 210, 130], rot=[0, 0, 30]), P('Block', [0.05, 0.45, 0.05], [-0.1, 1.0, 0.1], [240, 210, 130], rot=[0, 0, -25]),
+            P('Block', [0.04, 0.6, 0.04], [0.2, 1.1, 0.1], [200, 160, 100], 'Wood', rot=[10, 0, -20]), P('Block', [0.04, 0.6, 0.04], [0.28, 1.1, 0.12], [200, 160, 100], 'Wood', rot=[10, 0, -28])]
+
+
+def drumstick():
+    """a chicken drumstick (hand prop, origin = where it's held, the meat end up)."""
+    return [P('Cylinder', [0.5, 0.1, 0.1], [0, 0.0, 0], [244, 236, 220], rot=[0, 0, 90]),
+            P('Ball', [0.18, 0.14, 0.14], [0, -0.27, 0], [244, 236, 220]),
+            P('Ball', [0.38, 0.55, 0.38], [0, 0.4, 0], [196, 120, 50]), P('Ball', [0.2, 0.2, 0.1], [0.08, 0.5, -0.17], [226, 160, 80])]
+
+
+def plate(food=True):
+    """dinner plate (origin bottom centre): food = meatloaf, mashed potato, peas, fork + knife; else just the clean plate + napkin."""
+    d = [P('Cylinder', [0.08, 1.4, 1.4], [0, 0.04, 0], [250, 250, 248], rot=[0, 0, 90]),
+         P('Cylinder', [0.04, 1.0, 1.0], [0, 0.09, 0], [236, 236, 232], rot=[0, 0, 90]),
+         P('Block', [0.08, 0.02, 1.0], [-0.85, 0.02, 0], [190, 190, 196], 'Metal'), P('Block', [0.08, 0.02, 1.0], [0.85, 0.02, 0], [190, 190, 196], 'Metal'),
+         P('Block', [0.4, 0.02, 0.4], [-0.85, 0.02, 0.6], [200, 60, 60], 'Fabric')]
+    if food:
+        d += [P('Block', [0.45, 0.22, 0.3], [-0.15, 0.2, 0.15], [120, 70, 44]), P('Block', [0.36, 0.03, 0.2], [-0.15, 0.32, 0.15], [170, 50, 36]),
+              P('Ball', [0.4, 0.26, 0.4], [0.22, 0.2, -0.05], [248, 236, 200])]
+        for k in range(7):
+            d.append(P('Ball', [0.08, 0.08, 0.08], [-0.2 + (k % 4) * 0.1, 0.13, -0.25 - (k // 4) * 0.1], [90, 170, 60]))
+    return d
+
+
+def pell_table(two=True):
+    """Mrs. Pell's little round dinner table (origin ground centre): lace cloth to the floor, a candle, her plate at -Z and,
+    when two, Harold's place at +Z (plate with food, a glass, his chair pulled up)."""
+    d = [P('Cylinder', [2.5, 3.6, 3.6], [0, 1.25, 0], [244, 240, 232], 'Fabric', rot=[0, 0, 90]),
+         P('Cylinder', [0.08, 3.9, 3.9], [0, 2.52, 0], [250, 248, 244], 'Fabric', rot=[0, 0, 90]),
+         P('Cylinder', [0.3, 3.92, 3.92], [0, 2.3, 0], [236, 230, 220], 'Fabric', rot=[0, 0, 90]),
+         P('Cylinder', [0.12, 0.45, 0.45], [0, 2.62, 0], [214, 178, 84], 'Metal', rot=[0, 0, 90]),
+         P('Cylinder', [0.7, 0.22, 0.22], [0, 3.0, 0], [250, 246, 230], rot=[0, 0, 90]),
+         P('Ball', [0.12, 0.22, 0.12], [0, 3.45, 0], [255, 190, 80], 'Neon')]
+    sets = [(-1.2, True)] + ([(1.2, True)] if two else [])
+    for (z, food) in sets:
+        for q in plate(food):
+            q = dict(q); q['pos'] = [q['pos'][0], q['pos'][1] + 2.56, q['pos'][2] + z]; d.append(q)
+        d.append(P('Cylinder', [0.5, 0.22, 0.22], [0.7, 2.81, z - 0.35 * (1 if z < 0 else -1)], [214, 232, 244], 'Glass', rot=[0, 0, 90], transp=0.4))
+    return d
+
+
+def photo_frame():
+    """Harold's photo in a dark wooden frame with a black mourning ribbon and a brass plate 'HAROLD 1921-1985'
+    (stands on a mantel; origin bottom centre, faces -Z). The photo shows him in 1985 with normal skin: same cap, same cardigan."""
+    FR, SEP = [60, 38, 24], [214, 194, 150]
+    d = [P('Block', [1.5, 1.9, 0.12], [0, 1.15, 0], FR, 'Wood'),
+         P('Block', [1.2, 1.5, 0.03], [0, 1.2, -0.07], SEP),
+         P('Block', [0.12, 1.3, 0.12], [0, 0.62, 0.36], FR, 'Wood', rot=[25, 0, 0]),       # stand (leans back, behind the frame)
+         P('Block', [0.9, 0.34, 0.06], [0, 0.4, -0.08], [214, 178, 84], 'Metal', text={'text': 'HAROLD\n1921-1985', 'color': [30, 20, 10], 'bg': [214, 178, 84]}),
+         # him, flat on the photo (bust): cardigan, mustard shirt, face, cap
+         P('Block', [0.9, 0.55, 0.02], [0, 0.73, -0.09], [122, 82, 52]), P('Block', [0.22, 0.5, 0.02], [0, 0.75, -0.1], [214, 180, 90]),
+         P('Block', [0.08, 0.4, 0.02], [0, 0.72, -0.11], [52, 86, 62]),
+         P('Block', [0.46, 0.5, 0.02], [0, 1.28, -0.09], [222, 184, 150]),
+         P('Block', [0.07, 0.09, 0.02], [-0.12, 1.33, -0.11], [30, 30, 30]), P('Block', [0.07, 0.09, 0.02], [0.12, 1.33, -0.11], [30, 30, 30]),
+         P('Block', [0.08, 0.035, 0.02], [-0.08, 1.17, -0.11], [30, 30, 30], rot=[0, 0, -20]), P('Block', [0.08, 0.035, 0.02], [0.08, 1.17, -0.11], [30, 30, 30], rot=[0, 0, 20]),
+         P('Block', [0.08, 0.035, 0.02], [0, 1.15, -0.11], [30, 30, 30]),
+         P('Block', [0.6, 0.18, 0.02], [0, 1.6, -0.09], [108, 92, 72]), P('Block', [0.36, 0.05, 0.02], [0, 1.5, -0.1], [90, 76, 58]),
+         # black ribbon across the top corner
+         P('Block', [0.9, 0.14, 0.03], [0.48, 1.92, -0.09], [16, 16, 18], 'Fabric', rot=[0, 0, -40]),
+         P('Block', [0.14, 0.5, 0.03], [0.5, 1.7, -0.1], [16, 16, 18], 'Fabric', rot=[0, 0, 20])]
+    return d
+
+
+M['front_door'] = front_door()
+M['knob_insert'] = knob_insert()
+M['handprint'] = handprint()
+M['doormat'] = doormat()
+M['alarm_1200'] = alarm_clock('12:00')
+M['alarm_1159'] = alarm_clock('11:59')
+M['closet'] = closet()
+M['fridge'] = fridge(True)
+M['fridge_empty'] = fridge(False)
+M['takeout'] = takeout()
+M['drumstick'] = drumstick()
+M['plate_food'] = plate(True)
+M['plate_empty'] = plate(False)
+M['pell_table'] = pell_table(True)
+M['pell_table_one'] = pell_table(False)
+M['photo_harold'] = photo_frame()
+
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
 json.dump(M, open(out, 'w'), indent=0)
 print('models:', ', '.join(f'{k}({len(v)})' for k, v in M.items()))
