@@ -1214,8 +1214,9 @@ def visitor(hand='open'):
     for sx in (-1, 1):   # two front flaps with a slit between them
         d.append(P('Block', [1.05, L, 0.1], [sx * 0.57, 3.75 - L / 2, -0.56 - L / 2 * math.sin(fl)], COAT, rot=[9, 0, 0]))
     d.append(P('Block', [2.2, L, 0.1], [0, 3.75 - L / 2, 0.56 + L / 2 * math.sin(fl)], COAT, rot=[-9, 0, 0]))
+    fs = math.radians(3)   # the sides flare only a little, so the long hands hang clear of the coat
     for sx in (-1, 1):
-        d.append(P('Block', [0.1, L, 1.2], [sx * (1.06 + L / 2 * math.sin(fl)), 3.75 - L / 2, 0], COAT, rot=[0, 0, sx * 9]))
+        d.append(P('Block', [0.1, L, 1.2], [sx * (1.06 + L / 2 * math.sin(fs)), 3.75 - L / 2, 0], COAT, rot=[0, 0, sx * 3]))
     for k, (x, z) in enumerate([(-0.9, -0.8), (-0.3, -0.85), (0.4, -0.82), (1.0, -0.6), (-1.2, 0.3), (0.2, 0.85), (1.25, -0.1)]):   # drips off the hem
         d.append(P('Ball', [0.09, 0.2, 0.09], [x, 1.25 - (k % 3) * 0.12, z], DRIP, 'Glass', transp=0.25, name='drip'))
     # double-breasted buttons, lapels, the collar turned up round the neck
@@ -1234,24 +1235,30 @@ def visitor(hand='open'):
         d.append(P('Block', [0.62, 2.7, 0.66], [ax, 4.95, 0], COAT, tag=tag, pivot=piv))
         d.append(P('Block', [0.7, 0.26, 0.74], [ax, 3.68, 0], COAT_D, tag=tag, pivot=piv))
         d.append(P('Ball', [0.08, 0.18, 0.08], [ax + s * 0.1, 3.45, -0.2], DRIP, 'Glass', transp=0.25, tag=tag, pivot=piv, name='drip'))
-        d.append(P('Block', [0.36, 0.5, 0.5], [ax, 3.3, 0], SKIN, tag=tag, pivot=piv))            # palm
-        d.append(P('Block', [0.1, 0.55, 0.1], [ax - s * 0.1, 3.15, -0.32], SKIN, tag=tag, pivot=piv, rot=[-25, 0, 0]))   # thumb
-        for k, z in enumerate((-0.17, -0.05, 0.07, 0.19)):
-            Lf = 1.25 - abs(k - 1.5) * 0.12
+        # long hands (user: "make his hand longer"): a tall bony palm and fingers ~2 studs long, reaching down past the knees
+        H0 = 2.72                                        # where the fingers start (bottom of the palm)
+        d.append(P('Block', [0.38, 0.9, 0.54], [ax, H0 + 0.45, 0], SKIN, tag=tag, pivot=piv))            # palm
+        for z in (-0.12, 0.0, 0.12):                     # bony tendons on the back of the hand
+            d.append(P('Block', [0.04, 0.8, 0.05], [ax + s * 0.2, H0 + 0.45, z], [200, 198, 192], tag=tag, pivot=piv))
+        d.append(P('Block', [0.11, 0.9, 0.11], [ax - s * 0.1, H0 + 0.1, -0.38], SKIN, tag=tag, pivot=piv, rot=[-22, 0, 0]))   # thumb
+        for k, z in enumerate((-0.18, -0.06, 0.06, 0.18)):
+            Lf = 2.1 - abs(k - 1.5) * 0.2
             if hand == 'point' and s == 1 and k != 0:        # curled fingers
-                d.append(P('Block', [0.1, 0.34, 0.1], [ax, 2.95, z], SKIN, tag=tag, pivot=piv, rot=[40, 0, 0]))
+                d.append(P('Block', [0.11, 0.5, 0.11], [ax, H0 - 0.18, z], SKIN, tag=tag, pivot=piv, rot=[40, 0, 0]))
                 continue
             if hand == 'grab':                               # hooked: straight down, then the tips bent in
-                d.append(P('Block', [0.09, Lf * 0.7, 0.09], [ax, 3.05 - Lf * 0.35, z], SKIN, tag=tag, pivot=piv))
-                d.append(P('Block', [0.09, Lf * 0.35, 0.09], [ax - s * 0.1, 3.05 - Lf * 0.78, z], SKIN, tag=tag, pivot=piv, rot=[0, 0, s * 40]))
+                d.append(P('Block', [0.11, Lf * 0.68, 0.11], [ax, H0 - Lf * 0.34, z], SKIN, tag=tag, pivot=piv))
+                d.append(P('Block', [0.1, Lf * 0.36, 0.1], [ax - s * 0.14, H0 - Lf * 0.78, z], SKIN, tag=tag, pivot=piv, rot=[0, 0, s * 40]))
+                d.append(P('Ball', [0.14, 0.14, 0.14], [ax, H0 - Lf * 0.68, z], [200, 198, 192], tag=tag, pivot=piv))
                 continue
-            fa = math.radians((-24, -8, 8, 24)[k])      # fanned out
-            L1, L2 = Lf * 0.62, Lf * 0.42
-            kx, ky, kz = ax, 3.05 - math.cos(fa) * L1, z - math.sin(fa) * L1
-            d.append(P('Block', [0.12, L1, 0.11], [ax, 3.05 - math.cos(fa) * L1 / 2, z - math.sin(fa) * L1 / 2], SKIN, tag=tag, pivot=piv, rot=[math.degrees(fa), 0, 0]))
-            fb = fa * 1.5                                # the tips curl a little further out, like claws
+            fa = math.radians((20, 7, -7, -20)[k])      # fanned out
+            L1, L2 = Lf * 0.58, Lf * 0.46
+            kx, ky, kz = ax, H0 - math.cos(fa) * L1, z - math.sin(fa) * L1
+            d.append(P('Block', [0.13, L1, 0.12], [ax, H0 - math.cos(fa) * L1 / 2, z - math.sin(fa) * L1 / 2], SKIN, tag=tag, pivot=piv, rot=[math.degrees(fa), 0, 0]))
+            fb = fa * 1.4                                # the tips curl a little further out, like claws
             d.append(P('Block', [0.11, L2, 0.1], [kx - s * 0.04, ky - math.cos(fb) * L2 / 2, kz - math.sin(fb) * L2 / 2], SKIN, tag=tag, pivot=piv, rot=[math.degrees(fb), 0, s * 8]))
-            d.append(P('Ball', [0.13, 0.13, 0.13], [kx, ky, kz], [200, 198, 192], tag=tag, pivot=piv))   # knuckle
+            d.append(P('Ball', [0.15, 0.15, 0.15], [kx, ky, kz], [200, 198, 192], tag=tag, pivot=piv))   # knuckle
+            d.append(P('Ball', [0.1, 0.14, 0.1], [kx - s * 0.04, ky - math.cos(fb) * L2, kz - math.sin(fb) * L2], [70, 66, 62], tag=tag, pivot=piv))   # dark fingertip
     # head (user's sketch, then "make the hourglass 3D"): the whole head IS a 3D hourglass - bone-white caps and four posts,
     # see-through glass bulbs, glowing gold sand heaped in the bottom bulb, a little left in the top one, a thin stream between -
     # with the wide-brimmed hat sitting on the top cap
