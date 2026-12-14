@@ -14,7 +14,7 @@
    "model": "handprint",
    "pos": [
     -15.6,
-    5.0,
+    4.5,
     -26.47
    ],
    "yaw": 180
@@ -50,7 +50,7 @@
    "model": "handprint",
    "pos": [
     407.7,
-    5.0,
+    3.9,
     -14.58
    ],
    "yaw": 0
@@ -143,19 +143,64 @@
  },
  "items": [
   {
+   "label": "REN'S HOUSE (day, for the design)",
+   "preset": "day",
+   "pos": [
+    -21,
+    9,
+    5
+   ],
+   "look": [
+    -12,
+    11,
+    -30
+   ],
+   "fov": 62
+  },
+  {
    "label": "THE STREET AT MIDNIGHT",
    "preset": "moon",
    "pos": [
-    8,
-    16,
-    22
+    30,
+    18,
+    18
    ],
    "look": [
-    -14,
-    4,
-    -27
+    -6,
+    8,
+    -30
    ],
-   "fov": 55
+   "fov": 62
+  },
+  {
+   "label": "MRS. PELL'S HOUSE (day, for the design)",
+   "preset": "day",
+   "pos": [
+    120,
+    10,
+    6
+   ],
+   "look": [
+    128,
+    13,
+    -30
+   ],
+   "fov": 66
+  },
+  {
+   "label": "SIX KIDS' HOUSE (day, for the design)",
+   "preset": "day",
+   "pos": [
+    40,
+    9,
+    6
+   ],
+   "look": [
+    34,
+    11,
+    -30
+   ],
+   "fov": 62
   },
   {
    "label": "REN'S FRONT DOOR (handprint, mat)",
@@ -171,36 +216,6 @@
     -27
    ],
    "fov": 45
-  },
-  {
-   "label": "MRS. PELL'S HOUSE (end of street)",
-   "preset": "moon",
-   "pos": [
-    121,
-    7,
-    -10
-   ],
-   "look": [
-    125,
-    4.5,
-    -30
-   ],
-   "fov": 58
-  },
-  {
-   "label": "SIX KIDS' HOUSE (next door, night)",
-   "preset": "moon",
-   "pos": [
-    40,
-    7,
-    -8
-   ],
-   "look": [
-    32,
-    4,
-    -30
-   ],
-   "fov": 58
   },
   {
    "label": "REN'S HALL + FRONT DOOR",

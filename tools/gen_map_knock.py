@@ -35,24 +35,34 @@ DROP = ('Truck', 'Windshield', 'Wheel', 'Ramp', 'Box', 'Tape')
 REN_DOOR, PELL_DOOR = -15.36, 122.64
 
 
+CUSTOM = (-12.0, 34.0, 126.0)        # Ren's, the six kids', Mrs. Pell's houses are built from scratch below
+KEEP = ('Sidewalk', 'Curb', 'Joint', 'Baseplate', 'Road', 'EdgeLine', 'LaneDash', 'Lamp', 'Picket', 'FenceRail', 'Zebra')
+
+
 def keep(p):
     n = p.get('name', '')
     if n.startswith(DROP):
         return False
     x, z = p['pos'][0], p['pos'][2]
-    for dx in (REN_DOOR, PELL_DOOR):       # those two doors become story props (they open on hinges)
-        if abs(x - dx) < 2.5 and -27.5 < z < -26.5 and n in ('Door', 'DoorGlass', 'Knob', 'DoorFrame'):
+    for cx in CUSTOM:
+        if abs(x - cx) <= 15.6 and z < -13.2 and not n.startswith(KEEP):
             return False
     return True
 
 
 parts = [p for p in base['parts'] if keep(p)]
-for p in parts:                              # Mrs. Pell's old house: grey-lilac siding, darker roof
+PALETTE = [((214, 196, 160), (120, 70, 50)), ((170, 190, 170), (70, 70, 80)), ((226, 226, 220), (60, 64, 80)),
+           ((190, 150, 120), (90, 60, 50)), ((150, 170, 196), (60, 60, 70)), ((206, 170, 150), (80, 50, 44))]
+_hc = {}
+for p in parts:                              # every other house gets its own colours, so the street isn't one house copied
     x, z = p['pos'][0], p['pos'][2]
-    if 110 < x < 142 and z < -26 and p.get('name') == 'Walls':
-        p['color'], p['mat'] = [150, 140, 160], 'WoodPlanks'
-    if 110 < x < 142 and z < -26 and p.get('name') in ('Roof', 'Gable', 'Ridge'):
-        p['color'] = [70, 62, 74]
+    if abs(z) > 26 and p.get('name') in ('Walls', 'Gable', 'Roof', 'Ridge', 'GarageRoof', 'Garage'):
+        key = round(x / 23)
+        sid, roof = PALETTE[_hc.setdefault(key, len(_hc) % len(PALETTE))]
+        if p['name'] in ('Walls', 'Gable', 'Garage'):
+            p['color'], p['mat'] = list(sid), ('WoodPlanks' if _hc[key] % 2 else p.get('mat', 'Brick'))
+        else:
+            p['color'] = list(roof)
 
 
 def add(shape, size, pos, color, mat='SmoothPlastic', rot=None, name='Part', **kw):
@@ -76,42 +86,180 @@ def doorway(cx, z, w=4.2, h=7.4, y0=0.8, col=WHITE, name='Doorway', recess=True,
         add('Block', (w, h, 0.2), (cx, y0 + h / 2, z - face * 0.35), DARK, name=name + 'Recess')
 
 
-# ---------------------------------------------------------------- the street at midnight
-# Ren's house: open doorway + porch lamp
-doorway(REN_DOOR, -26.95)
-add('Block', (0.5, 0.9, 0.4), (REN_DOOR - 3.0, 6.0, -26.6), (40, 40, 44), 'Metal', name='PorchLampBox')
-add('Ball', (0.5, 0.6, 0.5), (REN_DOOR - 3.0, 6.0, -26.3), (255, 226, 160), 'Neon', name='PorchLamp', light={'color': [255, 210, 150], 'i': 16, 'r': 14})
-# Mrs. Pell's house: purple door (prop), porch lamp, rocking chair, overgrown bushes, dead potted plants, a candle in the window
-doorway(PELL_DOOR, -26.95, col=(200, 196, 206))
-add('Ball', (0.5, 0.6, 0.5), (PELL_DOOR + 3.0, 6.0, -26.3), (255, 200, 140), 'Neon', name='PellLamp', light={'color': [255, 190, 130], 'i': 12, 'r': 12})
+# ---------------------------------------------------------------- custom houses (two storeys, gable to the street)
+F = -27.0                      # front wall plane (north side; the street is at +Z)
+
+
+def win(x, y, w, h, trim, shutter=None, box=None, lit=None, tilt=0, name='Win'):
+    """a window on the front wall: trim frame, glass (dark, or lit warm), muntins, sill, optional shutters + flower box"""
+    add('Block', (w + 0.7, h + 0.7, 0.25), (x, y, F + 0.12), trim, name=name + 'Trim')
+    if lit:
+        add('Block', (w, h, 0.3), (x, y, F + 0.16), lit, 'Neon', name=name + 'Lit')
+    else:
+        add('Block', (w, h, 0.3), (x, y, F + 0.16), (56, 72, 96), 'Glass', name=name + 'Glass')
+    add('Block', (0.16, h, 0.36), (x, y, F + 0.18), trim, name=name + 'Muntin')
+    add('Block', (w, 0.16, 0.36), (x, y, F + 0.18), trim, name=name + 'Muntin')
+    add('Block', (w + 1.0, 0.3, 0.8), (x, y - h / 2 - 0.4, F + 0.4), trim, name=name + 'Sill')
+    if shutter:
+        sw = w * 0.42
+        for s_ in (-1, 1):
+            sx = x + s_ * (w / 2 + 0.35 + sw / 2)
+            add('Block', (sw, h + 0.4, 0.2), (sx, y, F + 0.12), shutter, rot=(0, 0, tilt * s_) if tilt else None, name=name + 'Shutter')
+            for k in range(int(h / 0.5)):
+                add('Block', (sw - 0.2, 0.08, 0.06), (sx, y - h / 2 + 0.35 + k * 0.5, F + 0.24), [max(0, c - 35) for c in shutter],
+                    rot=(0, 0, tilt * s_) if tilt else None, name=name + 'Louvre')
+    if box:
+        add('Block', (w + 0.6, 0.8, 1.0), (x, y - h / 2 - 1.0, F + 0.7), (120, 80, 50), 'Wood', name=name + 'FlowerBox')
+        for k in range(int(w / 0.6) + 1):
+            add('Ball', (0.6, 0.6, 0.6), (x - w / 2 + k * 0.6, y - h / 2 - 0.45, F + 0.7), box[k % len(box)], name=name + 'Flower')
+
+
+def house(cx, door_x, siding, trim, roof, shutter=None, door=None, lit=None, attic=None, porch=(255, 255, 255), flowers=None,
+          tilt=0, chimney=1, name='House'):
+    """custom two-storey house: W 26 wide, D 17 deep (front wall at F), siding with clapboard lines and corner boards,
+    a floor band, gable roof facing the street with a round attic window, a full-width front porch with columns and a railing,
+    windows with shutters (and flower boxes). door = a colour for a map door, or None (the story's door prop goes there)."""
+    W, D, yT = 26.0, 17.0, 20.0
+    zc = F - D / 2
+    darker = [max(0, c - 22) for c in siding]
+    add('Block', (W + 1, 0.8, D + 1), (cx, 0.4, zc), (150, 146, 140), 'Concrete', name=name + 'Foundation')
+    add('Block', (W, yT - 0.8, D), (cx, (yT + 0.8) / 2, zc), siding, 'WoodPlanks', name=name + 'Walls')
+    y = 1.7
+    while y < yT:                                                                     # clapboard lines (front + sides)
+        add('Block', (W + 0.02, 0.09, 0.05), (cx, y, F + 0.02), darker, name=name + 'Clap')
+        for s_ in (-1, 1):
+            add('Block', (0.05, 0.09, D + 0.02), (cx + s_ * (W / 2 + 0.02), y, zc), darker, name=name + 'Clap')
+        y += 0.9
+    for s_ in (-1, 1):                                                               # corner boards
+        for zz in (F, F - D):
+            add('Block', (0.6, yT - 0.8, 0.6), (cx + s_ * W / 2, (yT + 0.8) / 2, zz), trim, name=name + 'Corner')
+    add('Block', (W + 0.4, 0.45, 0.35), (cx, 10.8, F + 0.1), trim, name=name + 'Band')
+    for s_ in (-1, 1):
+        add('Block', (0.35, 0.45, D + 0.4), (cx + s_ * (W / 2 + 0.1), 10.8, zc), trim, name=name + 'Band')
+    # roof: gables (wedges), two slabs, ridge, trim along the rake
+    rise, half = 9.0, W / 2
+    ang = math.degrees(math.atan2(rise, half))
+    for zz, face in ((F, 1), (F - D, -1)):
+        add('Wedge', (0.4, rise, half), (cx - half / 2, yT + rise / 2, zz), siding, 'WoodPlanks', rot=(0, 90, 0), name=name + 'Gable')
+        add('Wedge', (0.4, rise, half), (cx + half / 2, yT + rise / 2, zz), siding, 'WoodPlanks', rot=(0, -90, 0), name=name + 'Gable')
+    L = math.hypot(half, rise) + 1.6
+    for s_ in (-1, 1):
+        mx, my = cx + s_ * half / 2, yT + rise / 2 + 0.35
+        add('Block', (L, 0.6, D + 2.4), (mx, my, zc), roof, 'RoofShingles', rot=(0, 0, -s_ * ang), name=name + 'Roof')
+        add('Block', (L, 0.5, 0.4), (mx, my - 0.25, F + 1.25), trim, rot=(0, 0, -s_ * ang), name=name + 'Rake')
+    add('Block', (1.0, 0.6, D + 2.6), (cx, yT + rise + 0.55, zc), [max(0, c - 15) for c in roof], 'RoofShingles', name=name + 'Ridge')
+    add('Cylinder', (0.4, 3.2, 3.2), (cx, yT + 3.4, F + 0.15), trim, rot=(0, 90, 0), name=name + 'AtticTrim')
+    add('Cylinder', (0.45, 2.6, 2.6), (cx, yT + 3.4, F + 0.18), attic or (56, 72, 96), 'Neon' if attic else 'Glass', rot=(0, 90, 0), name=name + 'Attic')
+    add('Block', (0.14, 2.6, 0.5), (cx, yT + 3.4, F + 0.2), trim, name=name + 'AtticBar')
+    add('Block', (2.6, 0.14, 0.5), (cx, yT + 3.4, F + 0.2), trim, name=name + 'AtticBar')
+    if chimney:
+        chx = cx + chimney * (half - 3.5)
+        add('Block', (2.6, 13.0, 2.6), (chx, yT + 6.0, zc + 2.5), (150, 70, 56), 'Brick', name=name + 'Chimney')
+        add('Block', (3.0, 0.5, 3.0), (chx, yT + 12.7, zc + 2.5), (110, 106, 100), 'Concrete', name=name + 'ChimneyCap')
+    # windows: two downstairs either side of the door, three upstairs
+    lw = [lit and k in lit for k in range(5)]
+    dxs = [x for x in (cx - 8.0, cx + 6.0) if abs(x - door_x) > 4.5] or [cx + 7.5]
+    for k, x in enumerate(dxs):
+        win(x, 5.6, 4.6, 4.4, trim, shutter, flowers, lit=(255, 214, 150) if lw[k] else None, tilt=tilt, name=name + 'WinD')
+    for k, x in enumerate((cx - 8.0, cx, cx + 8.0)):
+        win(x, 15.0, 3.8, 4.2, trim, shutter, None, lit=(255, 214, 150) if lw[2 + k] else None, tilt=tilt, name=name + 'WinU')
+    # door: frame + transom window; a map door when a colour is given, else a dark recess for the story's door prop
+    for s_ in (-1, 1):
+        add('Block', (0.5, 8.2, 0.5), (door_x + s_ * 2.3, 4.9, F + 0.1), trim, name=name + 'DoorJamb')
+    add('Block', (5.4, 0.6, 0.5), (door_x, 9.3, F + 0.1), trim, name=name + 'DoorHead')
+    add('Block', (3.8, 0.9, 0.3), (door_x, 8.55, F + 0.12), (255, 214, 150) if lit else (56, 72, 96), 'Neon' if lit else 'Glass', name=name + 'Transom')
+    if door:
+        add('Block', (3.8, 7.3, 0.3), (door_x, 4.45, F + 0.15), door, 'Wood', name=name + 'Door')
+        for (yy, hh) in ((2.2, 2.4), (5.9, 2.6)):
+            for s_ in (-1, 1):
+                add('Block', (1.3, hh, 0.08), (door_x + s_ * 0.85, yy, F + 0.33), [max(0, c - 25) for c in door], 'Wood', name=name + 'DoorPanel')
+        add('Ball', (0.34, 0.34, 0.3), (door_x + 1.45, 4.3, F + 0.4), (214, 178, 84), 'Metal', name=name + 'Knob')
+    else:
+        add('Block', (3.8, 7.4, 0.2), (door_x, 4.5, F + 0.05), DARK, name=name + 'DoorRecess')
+    # porch: deck, two steps, columns, railing, roof, ceiling lamp
+    PW = W + 1.0
+    add('Block', (PW, 0.8, 7.0), (cx, 0.4, F + 3.5), (130, 96, 64), 'WoodPlanks', name=name + 'Porch')
+    for k, (dz, h) in enumerate(((7.6, 0.55), (8.5, 0.3))):
+        add('Block', (5.0, h, 0.9), (door_x, h / 2, F + dz), (150, 146, 140), 'Concrete', name=name + 'Step')
+    for x in [cx - PW / 2 + 0.5 + k * (PW - 1) / 4 for k in range(5)]:
+        add('Block', (0.8, 8.8, 0.8), (x, 5.2, F + 6.6), porch, name=name + 'Column')
+        add('Block', (1.1, 0.5, 1.1), (x, 1.05, F + 6.6), porch, name=name + 'ColumnBase')
+    for k in range(int(PW / 0.9)):
+        x = cx - PW / 2 + 0.45 + k * 0.9
+        if abs(x - door_x) < 2.6:
+            continue
+        add('Block', (0.16, 2.2, 0.16), (x, 1.9, F + 6.6), porch, name=name + 'Baluster')
+    for (x0, x1) in ((cx - PW / 2, door_x - 2.6), (door_x + 2.6, cx + PW / 2)):
+        add('Block', (x1 - x0, 0.3, 0.4), ((x0 + x1) / 2, 3.1, F + 6.6), porch, name=name + 'Rail')
+    add('Block', (PW + 0.8, 0.5, 8.0), (cx, 9.9, F + 3.6), roof, 'RoofShingles', rot=(-6, 0, 0), name=name + 'PorchRoof')
+    add('Block', (PW + 0.8, 0.6, 0.4), (cx, 9.5, F + 7.5), trim, name=name + 'PorchFascia')
+    add('Ball', (0.7, 0.45, 0.7), (door_x, 9.2, F + 2.0), (255, 226, 160), 'Neon', name=name + 'PorchLight')
+    add('Block', (3.6, 0.4, 13.0), (door_x, 0.0, F + 15.0), (170, 166, 160), 'Concrete', name=name + 'Walkway')
+    return zc
+
+
+# Ren's house: sky-blue siding, white trim, slate roof, green shutters, red/yellow flower boxes, warm attic window
+house(-12.0, REN_DOOR, (104, 148, 190), WHITE, (44, 52, 72), shutter=(40, 90, 64), flowers=[(230, 50, 60), (250, 200, 50)],
+      attic=(255, 200, 120), lit=(4,), name='RenHouse')
+add('Block', (3.4, 0.3, 1.3), (-6.0, 3.3, F + 3.0), (120, 84, 54), 'Wood', name='PorchSwing')        # porch swing on chains
+add('Block', (3.4, 1.6, 0.25), (-6.0, 4.1, F + 2.4), (120, 84, 54), 'Wood', name='PorchSwingBack')
+for s_ in (-1, 1):
+    add('Block', (0.08, 6.0, 0.08), (-6.0 + s_ * 1.6, 6.4, F + 3.0), (60, 60, 66), 'Metal', name='SwingChain')
+for x in (REN_DOOR - 3.4, REN_DOOR + 3.4):
+    add('Cylinder', (1.1, 1.2, 1.2), (x, 1.35, F + 1.4), (200, 110, 70), 'Concrete', rot=(0, 0, 90), name='Planter')
+    add('Ball', (1.6, 1.6, 1.6), (x, 2.5, F + 1.4), (70, 150, 70), 'Grass', name='PlanterBush')
+add('Block', (1.6, 0.9, 0.2), (-4.0, 8.2, F + 0.2), (214, 178, 84), 'Metal', name='HouseNumber12', text={'text': '12', 'color': [30, 20, 10], 'bg': [214, 178, 84]})
+
+# the six kids' house: sunny yellow, red roof, blue shutters and a blue map door, bikes and toys, a tire swing
+house(34.0, 30.64, (250, 206, 90), WHITE, (170, 60, 50), shutter=(60, 140, 230), door=(50, 110, 190), flowers=[(230, 60, 160), (255, 255, 255)],
+      lit=(0, 2, 3, 4), chimney=-1, name='KidsHouse')
+for k, c in enumerate([(230, 60, 60), (60, 140, 230), (250, 200, 50), (90, 190, 90), (200, 90, 220), (250, 140, 60)]):
+    x, z = 38 + k * 1.7, -17.0 + (k % 2) * 1.2
+    for dx in (-0.55, 0.55):
+        add('Cylinder', (0.16, 1.0, 1.0), (x + dx, 0.5, z), (30, 30, 30), rot=(0, 90, 0), name='BikeWheel')
+    add('Block', (1.2, 0.14, 0.14), (x, 0.85, z), c, 'Metal', rot=(0, 0, 10), name='BikeFrame')
+add('Ball', (1.0, 1.0, 1.0), (24, 0.5, -16.5), (240, 70, 70), name='KidsBall')
+add('Block', (0.3, 6.0, 0.3), (46.6, 9.0, -22.0), (60, 50, 40), name='SwingRope')
+add('Cylinder', (0.9, 2.0, 2.0), (46.6, 5.6, -22.0), (24, 24, 26), rot=(0, 0, 90), name='TireSwing')
+add('Block', (6.0, 0.08, 0.08), (34, 9.6, F + 7.3), (240, 60, 60), name='Bunting')
+
+# Mrs. Pell's house: old lilac-grey, crooked shutters, dark roof, a turret with a stepped spire, a candle in the window,
+# overgrown bushes, dead plants, a rocking chair on the porch
+house(126.0, PELL_DOOR, (128, 118, 140), (200, 196, 206), (56, 48, 62), shutter=(70, 40, 70), tilt=5, porch=(200, 196, 206),
+      lit=(), chimney=-1, name='PellHouse')
+TX, TZ = 138.0, F - 2.5
+add('Cylinder', (24.0, 8.0, 8.0), (TX, 12.8, TZ), (118, 108, 130), 'WoodPlanks', rot=(0, 0, 90), name='Turret')
+for k, (h, d) in enumerate(((1.2, 9.0), (1.4, 7.4), (1.6, 5.8), (1.8, 4.2), (2.0, 2.6), (2.2, 1.2))):
+    add('Cylinder', (h, d, d), (TX, 24.8 + sum(x[0] for x in ((1.2, 9.0), (1.4, 7.4), (1.6, 5.8), (1.8, 4.2), (2.0, 2.6), (2.2, 1.2))[:k]) + h / 2, TZ),
+        (56, 48, 62), 'RoofShingles', rot=(0, 0, 90), name='TurretSpire')
+add('Block', (0.2, 2.6, 0.2), (TX, 36.0, TZ), (40, 40, 44), 'Metal', name='TurretFinial')
+for y in (6.0, 15.0):
+    add('Block', (2.2, 3.6, 0.3), (TX, y, TZ + 4.0), (255, 190, 100) if y > 10 else (56, 72, 96), 'Neon' if y > 10 else 'Glass', name='TurretWindow')
+    add('Block', (2.8, 4.2, 0.2), (TX, y, TZ + 3.9), (200, 196, 206), name='TurretWindowTrim')
+add('Ball', (0.5, 0.6, 0.5), (PELL_DOOR + 3.0, 6.5, F + 0.4), (255, 200, 140), 'Neon', name='PellLamp')
 RC = (110, 74, 48)
-rx, rz = PELL_DOOR + 4.6, -25.0                                                         # rocking chair on the step
+rx, rz = PELL_DOOR + 5.2, F + 3.2                                                        # rocking chair on the porch
 add('Block', (1.8, 0.2, 1.8), (rx, 2.3, rz), RC, 'Wood', name='Rocker')
 add('Block', (1.8, 2.4, 0.2), (rx, 3.6, rz - 0.9), RC, 'Wood', rot=(-8, 0, 0), name='Rocker')
-for s in (-1, 1):
-    add('Block', (0.16, 0.3, 2.6), (rx + s * 0.8, 1.0, rz), RC, 'Wood', name='RockerRail')
-    add('Block', (0.16, 1.4, 0.16), (rx + s * 0.8, 1.6, rz + 0.7), RC, 'Wood', name='RockerLeg')
-    add('Block', (0.16, 1.4, 0.16), (rx + s * 0.8, 1.6, rz - 0.7), RC, 'Wood', name='RockerLeg')
-for k in range(9):                                                                       # overgrown bushes along the front
-    x = 112 + k * 3.3 + R.uniform(-0.6, 0.6)
-    if abs(x - PELL_DOOR) < 4:
+for s_ in (-1, 1):
+    add('Block', (0.16, 0.3, 2.6), (rx + s_ * 0.8, 1.0, rz), RC, 'Wood', name='RockerRail')
+    add('Block', (0.16, 1.4, 0.16), (rx + s_ * 0.8, 1.6, rz + 0.7), RC, 'Wood', name='RockerLeg')
+    add('Block', (0.16, 1.4, 0.16), (rx + s_ * 0.8, 1.6, rz - 0.7), RC, 'Wood', name='RockerLeg')
+for k in range(10):                                                                      # overgrown bushes in front of the porch
+    x = 113 + k * 2.9 + R.uniform(-0.6, 0.6)
+    if abs(x - PELL_DOOR) < 3.4:
         continue
-    s = R.uniform(2.4, 3.6)
-    add('Ball', (s, s * 0.9, s), (x, s * 0.4, -25.4 + R.uniform(-0.5, 0.5)), (48 + R.randint(-8, 8), 70 + R.randint(-8, 8), 40), 'Grass', name='PellBush')
-for x in (PELL_DOOR - 3.6, PELL_DOOR + 2.4):                                              # dead plants in clay pots
-    add('Cylinder', (1.0, 1.0, 1.0), (x, 1.3, -24.4), (170, 90, 60), 'Concrete', rot=(0, 0, 90), name='Pot')
-    for a in (-30, 0, 35):
-        add('Block', (0.08, 1.0, 0.08), (x + math.sin(math.radians(a)) * 0.3, 2.2, -24.4), (110, 90, 60), rot=(0, 0, a), name='DeadStem')
-add('Block', (0.25, 0.6, 0.25), (131.0, 3.4, -26.7), (250, 246, 230), name='WindowCandle')
-add('Ball', (0.16, 0.26, 0.16), (131.0, 3.85, -26.6), (255, 190, 80), 'Neon', name='WindowFlame', light={'color': [255, 170, 90], 'i': 6, 'r': 7})
-# the six kids' house: toys and bikes on the lawn
-for k, c in enumerate([(230, 60, 60), (60, 140, 230), (250, 200, 50), (90, 190, 90), (200, 90, 220), (250, 140, 60)]):
-    x, z = 22 + k * 2.2, -19.5 + (k % 2) * 1.4
-    add('Cylinder', (0.18, 1.1, 1.1), (x - 0.6, 0.55, z), (30, 30, 30), rot=(0, 90, 0), name='BikeWheel')
-    add('Cylinder', (0.18, 1.1, 1.1), (x + 0.6, 0.55, z), (30, 30, 30), rot=(0, 90, 0), name='BikeWheel')
-    add('Block', (1.3, 0.14, 0.14), (x, 0.9, z), c, 'Metal', rot=(0, 0, 10), name='BikeFrame')
-    add('Block', (0.4, 0.12, 0.2), (x - 0.4, 1.3, z), (30, 30, 30), name='BikeSeat')
-add('Ball', (1.0, 1.0, 1.0), (40, 0.5, -18.5), (240, 70, 70), name='KidsBall')
+    s2 = R.uniform(2.6, 3.8)
+    add('Ball', (s2, s2 * 0.9, s2), (x, s2 * 0.4, F + 8.6 + R.uniform(-0.4, 0.6)), (48 + R.randint(-8, 8), 70 + R.randint(-8, 8), 40), 'Grass', name='PellBush')
+for x in (PELL_DOOR - 3.4, PELL_DOOR + 3.0):                                             # dead plants in clay pots on the porch
+    add('Cylinder', (1.0, 1.0, 1.0), (x, 1.3, F + 1.6), (170, 90, 60), 'Concrete', rot=(0, 0, 90), name='Pot')
+    for a_ in (-30, 0, 35):
+        add('Block', (0.08, 1.0, 0.08), (x + math.sin(math.radians(a_)) * 0.3, 2.2, F + 1.6), (110, 90, 60), rot=(0, 0, a_), name='DeadStem')
+add('Block', (0.25, 0.6, 0.25), (118.0, 4.2, F + 0.45), (250, 246, 230), name='WindowCandle')
+add('Ball', (0.16, 0.26, 0.16), (118.0, 4.65, F + 0.5), (255, 190, 80), 'Neon', name='WindowFlame')
+for k in range(4):                                                                       # cobwebs in the porch corners
+    add('Block', (1.6, 0.04, 0.04), (113.2 + (k % 2) * 25.6 - (k % 2) * 0, 9.0 - (k // 2) * 0.3, F + 6.0), (230, 230, 236), rot=(0, 0, 45 if k % 2 else -45), transp=0.4, name='Cobweb')
+
 
 # ---------------------------------------------------------------- interior helpers
 def room(X, W, D, Hh, wall, floor, ceil=(60, 46, 40), name='Set', wains=None, fmat='WoodPlanks'):
@@ -208,11 +356,17 @@ add('Block', (W0, 3.2, 0.2), (X0, 1.8, FZ0 + 0.05), (170, 128, 90), 'WoodPlanks'
 add('Block', (7.6, 0.4, 0.8), (X0 + 3.5, 3.4, FZ0 + 0.2), WHITE, name='HouseSill')
 add('Block', (7.0, 4.8, 0.3), (X0 + 3.5, 6.0, FZ0 - 0.3), (90, 110, 150), 'Glass', name='HouseFrontGlass', transp=0.55)
 add('Block', (0.2, 4.8, 0.4), (X0 + 3.5, 6.0, FZ0 - 0.3), WHITE, name='HouseFrontBar')
-# porch + night outside the front door; the outside of the front wall is brick like the street houses
-BRICK = (150, 82, 66)
+# porch + night outside the front door; the outside of the front wall matches Ren's house on the street
+SIDING = (104, 148, 190)                 # same blue clapboard as Ren's house on the street
 for (x0, x1, y0, y1) in ((-20.0, -13.9, 0.2, 19.2), (-10.1, 0.0, 0.2, 19.2), (7.0, 20.0, 0.2, 19.2), (-13.9, -10.1, 7.8, 19.2),
                          (0.0, 7.0, 0.2, 3.6), (0.0, 7.0, 8.4, 19.2)):
-    add('Block', (x1 - x0, y1 - y0, 0.2), (X0 + (x0 + x1) / 2, (y0 + y1) / 2, FZ0 - 0.7), BRICK, 'Brick', name='HouseFacade')
+    add('Block', (x1 - x0, y1 - y0, 0.2), (X0 + (x0 + x1) / 2, (y0 + y1) / 2, FZ0 - 0.7), SIDING, 'WoodPlanks', name='HouseFacade')
+    yy = y0 + 0.9
+    while yy < y1:
+        add('Block', (x1 - x0, 0.09, 0.05), (X0 + (x0 + x1) / 2, yy, FZ0 - 0.83), (82, 126, 168), name='FacadeClap')
+        yy += 0.9
+for s_ in (-1, 1):
+    add('Block', (0.5, 8.2, 0.5), (X0 - 12.0 + s_ * 2.3, 4.3, FZ0 - 0.9), WHITE, name='FacadeDoorJamb')
 add('Block', (7.6, 0.5, 0.8), (X0 + 3.5, 3.4, FZ0 - 0.9), WHITE, name='FacadeSill')
 add('Block', (16, 0.4, 8), (X0 - 10, 0.0, FZ0 - 4.0), (120, 116, 110), 'Concrete', name='Porch')
 for x in (X0 - 17.5, X0 - 4.5):
@@ -302,8 +456,8 @@ for sx in (-1, 1):
     for sz in (-1, 1):
         add('Block', (0.3, 3.0, 0.3), (X0 - 12.0 + sx * 2.6, 1.6, 5.0 + sz * 1.4), (120, 84, 54), 'Wood', name='KitchenTableLeg')
 chair(X0 - 12.0, 7.6, yaw=0, name='KitchenChair')        # Ren, faces -Z
-chair(X0 - 16.3, 5.0, yaw=90, name='KitchenChair')       # Mom
-chair(X0 - 7.7, 5.0, yaw=-90, name='KitchenChair')       # Dad
+chair(X0 - 16.3, 5.0, yaw=-90, name='KitchenChair')      # Mom, faces +X (the table)
+chair(X0 - 7.7, 5.0, yaw=90, name='KitchenChair')        # Dad, faces -X (the table)
 add('Block', (0.1, 1.6, 0.1), (X0 - 12, 13.4, 5), (40, 40, 44), 'Metal', name='KitchenPendantCord')
 add('Ball', (1.6, 0.9, 1.6), (X0 - 12, 12.6, 5), (250, 236, 200), name='KitchenPendant')
 add('Ball', (0.6, 0.4, 0.6), (X0 - 12, 12.2, 5), (255, 240, 200), 'Neon', name='KitchenBulb', light={'color': [255, 226, 180], 'i': 14, 'r': 18})
