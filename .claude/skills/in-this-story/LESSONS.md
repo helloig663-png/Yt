@@ -322,3 +322,18 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   Without `renders/<id>_audio.wav` the render has no audio stream and `finish_short.sh` fails ("[0:a] matches no streams").
   (Without `--no-music` synth_audio also crashed on its own music bed.) Story 07: render 4 parts ≈ 42 min for 2:33; the music at
   0.5 sat ≈ 15 dB under the voice; the final MP4 was 111 MB (gitignored).
+
+### Story 07: the user's notes on the first full video
+- **"Why the heck subtitles is wrong?"** The voiceover file stopped at "He just waved." (70 words missing) and nobody checked.
+  Now: transcribe every voiceover with pocketsphinx (`tools/vo_check.py <vo.mp3> <narration.txt> <speed>`), list every
+  mismatch, and ask the user for a fixed take. Word timings come from the recognised words matched to the script.
+- **"So many overlapping"**: a kids' queue crammed at 1.75 spacing with two people inside the back wall, a head poking into a
+  close-up, a monster's arm through the man it grabs. Always scan the whole story and look at a 1 fps sheet of the final.
+- **"If there's no counting in the script then don't"**: knock SFX only where the line names a number (no 3 knocks under
+  "once for every person who lives inside"; "I knocked on her door" = one knock).
+- **"Make the Visitor's coat dripping wet... It has to be realistic"**: wet cloth = a little darker + glossy (`Wet` material),
+  water tracks are DARK glossy lines (`WetGloss`), not light stripes; small clear drops falling continuously off the hem
+  and hat brim (`fx kind:'drips'` on the prop), a dark mirror puddle that spreads where it stands. Not a splash column.
+- **"Make the knock a little more noticeable"**: the knock is ducked under the voice by the SFX sidechain; it needs a sharp
+  knuckle crack on top of the thump (synth `knock` ×0.85 with a 1.8–5.2 kHz crack).
+- A line that says "slowly" can't be staged as a 27-unit dash: split it (turn slowly / cut to it already climbing).

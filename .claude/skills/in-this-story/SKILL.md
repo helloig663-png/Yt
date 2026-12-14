@@ -64,6 +64,12 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
 5. **Ask for the voiceover:** "Send the voiceover." Give the narration as **one block with no blank lines** for
    ElevenLabs Adam (`pNInz6obpgDQGcFmaJgB`). The user only provides the voice; you add every SFX and the music.
 
+5b. **Check the voiceover against the script before anything else (user rule).** As soon as the user sends the voice,
+   transcribe it (`pip install pocketsphinx` works here: its English model ships inside the wheel; see `tools/vo_check.py`)
+   and match it word by word to the script. If anything is **missing, cut off, added or different**, tell the user right
+   away and ask for a fixed take. **Never squeeze the script into a shorter recording.** (Story 07: the first take stopped
+   70 words early; the old aligner spread all 584 words over it and the video ran up to 18 s ahead of the voice.)
+
 6. **Speed it up 1.3×–1.4× with the pitch raised** (chipmunk style: speed and pitch together, using a resample, not a
    time-stretch). Pick the rate that best fits the pacing.
 
@@ -100,6 +106,10 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
    - After the first full render the user sends timestamped notes. Render a still at **every** timestamp first, so you fix what
      they saw, then fix, re-render stills, scan overlaps again and re-render only the frames that changed (`--range`).
 
+   - **No overlapping, ever (user rule).** Run `tools/qa_overlaps.mjs` over the WHOLE story (step 0.25 s) after every
+     re-time or staging change, plus a 1 frame/s sheet of the finished video, and fix every real hit before sending.
+     Also check what the eye reads as overlapping: queues seen at a steep angle, a head poking into a close-up, a
+     character walking through a narrow space (stairs) someone else stands in.
    Fix everything found, then check again.
 
 9. **Thumbnail frame.** Pick the most striking frame in the video (usually the monster, the reveal or the hook)
