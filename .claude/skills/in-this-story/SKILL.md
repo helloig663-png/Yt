@@ -17,6 +17,7 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
    1. Horror
    2. Imagination / fantasy
    3. Weird world / strange rules
+   4. Series 117
 
    Wait for their pick.
 
