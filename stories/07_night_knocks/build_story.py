@@ -472,7 +472,7 @@ QZ = [-4.6 + k * 1.95 for k in range(6)]
 line = ['kid1', 'kid2', 'kid3', 'kid4', 'kid5', 'kid6', 'kmom', 'kdad']
 for k, who in enumerate(line[:6]):
     place(t, who, X4 + (0.2 if k % 2 else -0.2), QZ[k], 0); face(t, who, 'neutral')
-place(t, 'kmom', X4 - 3.0, 3.2, 0); place(t, 'kdad', X4 - 3.2, 5.4, 0)     # the parents wait beside the queue, not in it
+place(t, 'kmom', X4 - 4.8, 3.0, 0); place(t, 'kdad', X4 - 4.8, 5.6, 0)     # the parents wait beside the queue, not in it
 face(t, 'kmom', 'smile'); face(t, 'kdad', 'neutral')
 shot('S08 the family next door has six kids (side, the queue up to the door)', t,
      cam([X4 + 12.0, 6.4, 3.0], [X4 - 0.6, 3.6, -2.4]), cam([X4 + 11.0, 6.0, 0.6], [X4 - 0.6, 3.4, -3.0]), fov=(64, 60), ease='linear')
