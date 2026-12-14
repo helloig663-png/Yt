@@ -216,10 +216,11 @@ def sfx(name):
         n, t = T(0.45)
         thump = np.sin(2 * np.pi * 95 * t) * np.exp(-t * 22) + 0.6 * np.sin(2 * np.pi * 170 * t) * np.exp(-t * 30)
         wood = bandnoise(n, 400, 2600) * np.exp(-t * 60)
-        return (thump + 0.9 * wood) * np.clip(t / 0.002, 0, 1) * 0.5
+        crack = bandnoise(n, 1800, 5200) * np.exp(-t * 140)          # a sharper knuckle crack so it cuts through the voice
+        return (thump * 1.15 + 1.0 * wood + 0.55 * crack) * np.clip(t / 0.002, 0, 1) * 0.85
     if name == 'knock_soft':  # a tiny, polite knock (Harold)
         n, t = T(0.3)
-        return (np.sin(2 * np.pi * 240 * t) * np.exp(-t * 40) + 0.5 * bandnoise(n, 1200, 4000) * np.exp(-t * 90)) * 0.45
+        return (np.sin(2 * np.pi * 240 * t) * np.exp(-t * 40) + 0.5 * bandnoise(n, 1200, 4000) * np.exp(-t * 90)) * 0.75
     if name == 'creak':  # a slow door creak: a scratchy, wobbling squeal
         n, t = T(1.6)
         f = 380 + 120 * np.sin(2 * np.pi * 0.7 * t) + 60 * np.sin(2 * np.pi * 5.3 * t)

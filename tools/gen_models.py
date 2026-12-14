@@ -1346,10 +1346,40 @@ def visitor(hand='open'):
     V('Cylinder', [0.9, 1.12, 1.12], [0, hb + 0.5, 0.02], DARK, rot=up, name='hat')
     V('Ball', [1.12, 0.66, 1.06], [0, hb + 0.94, 0.02], DARK, name='hat')
     V('Cylinder', [0.16, 1.16, 1.16], [0, hb + 0.17, 0.02], [60, 64, 70], rot=up, name='hat')
+    # ---- soaking wet (user: "make the Visitor's coat dripping wet like the script describes")
+    for k in range(10):                                  # drops hanging off the hat brim
+        a_ = math.radians(k * 36 + 10)
+        V('Ball', [0.1, 0.24 if k % 2 else 0.17, 0.1], [math.sin(a_) * 1.4, hb - 0.16 - (0.04 if k % 2 else 0), -math.cos(a_) * 1.4], DRIP, 'Glass', transp=0.2, name='drip')
+    WATER = [40, 47, 55]      # real wet tracks on cloth read DARK and glossy, not light
+    # glossy rivulets running down the coat: front flaps, back panel, sides and sleeves
+    for (x, y, L) in [(-0.3, 2.6, 1.9), (0.75, 2.9, 1.4), (-0.95, 2.3, 1.0), (0.25, 2.2, 1.2)]:
+        d.append(P('Block', [0.07, L, 0.03], [x, y, zf(y, 0.06)], WATER, 'WetGloss', rot=[9, 0, 0], name='drip'))
+    for (x, y, L) in [(-0.2, 2.4, 1.8), (0.85, 2.7, 1.3), (-0.75, 3.0, 1.0)]:
+        d.append(P('Block', [0.07, L, 0.03], [x, y, zb(y, 0.06)], WATER, 'WetGloss', rot=[-9, 0, 0], name='drip'))
+    for (x, y, L) in [(-0.7, 5.0, 1.1), (0.15, 4.7, 1.6), (0.6, 5.3, 0.8)]:
+        d.append(P('Block', [0.07, L, 0.03], [x, y, -0.585], WATER, 'WetGloss', name='drip'))
+        d.append(P('Block', [0.07, L * 0.8, 0.03], [-x, y - 0.2, 0.62], WATER, 'WetGloss', name='drip'))
+    for s_, tag in ((-1, 'armL'), (1, 'armR')):
+        piv = [s_ * 1.42, 6.05, 0]
+        for (z, y, L) in [(-0.34, 4.0, 1.8), (0.34, 4.6, 1.2)]:
+            d.append(P('Block', [0.06, L, 0.03], [s_ * 1.42 + s_ * 0.12, y, z], WATER, 'WetGloss', tag=tag, pivot=piv, name='drip'))
+        for k in range(3):                               # drops gathering at the cuff
+            d.append(P('Ball', [0.09, 0.2, 0.09], [s_ * 1.42 + (k - 1) * 0.2, 2.28, (k - 1) * 0.22], DRIP, 'Glass', transp=0.2, tag=tag, pivot=piv, name='drip'))
+    for (x, z) in [(-0.6, -0.95), (0.05, -0.9), (0.7, -0.75), (-1.05, -0.2), (1.15, 0.4), (-0.5, 0.95), (0.6, 0.9), (-1.15, 0.6)]:   # more off the hem
+        d.append(P('Ball', [0.1, 0.26, 0.1], [x, 1.18, z], DRIP, 'Glass', transp=0.2, name='drip'))
+    # the cloth itself soaked: darker and glossy
+    for q in d:
+        if q.get('color') in (COAT, COAT_D, COAT_L, STAIN, PANTS, PATCH, DARK) and q.get('mat', 'SmoothPlastic') == 'SmoothPlastic':
+            q['mat'] = 'Wet'
+            q['color'] = [max(0, int(v * 0.95)) for v in q['color']]   # soaked = a touch darker, still the grey of the script
     return d
 
 
 M['visitor'] = visitor()
+# the puddle it leaves: an uneven, dark, mirror-wet spill (a few overlapping thin discs), origin on the floor
+M['puddle'] = [P('Cylinder', [0.03, w, d_], [x, 0.015 + k * 0.002, z], [58, 64, 72], 'WetGloss', rot=[0, r, 90], transp=0.3)
+               for k, (w, d_, x, z, r) in enumerate([(4.2, 3.0, 0, 0, 0), (2.6, 2.2, 1.6, 0.9, 30), (2.2, 1.8, -1.5, -0.8, -20),
+                                                    (1.6, 1.2, 0.6, -1.6, 10), (1.0, 0.8, -2.4, 0.6, 0), (0.7, 0.6, 2.9, -0.7, 0)])]
 M['visitor_point'] = visitor('point')
 M['visitor_grab'] = visitor('grab')
 

@@ -318,6 +318,7 @@ props = {
     'takeout': {'model': 'takeout', 'pos': [X1 - 10.9, 0.5, 3.9], 'yaw': -90},
     'drum': {'model': 'drumstick', 'visible': False},
     'visitor': {'model': 'visitor', 'pos': [OFF[0], 0, OFF[1]], 'yaw': 180, 'glow': SAND},
+    'puddle': {'model': 'puddle', 'pos': [OFF[0], 0, OFF[1]], 'yaw': 0, 'visible': False},
 }
 TABLE_TOP = 2.69
 
@@ -481,7 +482,7 @@ for k in range(6):
     knock(tk, 'kids_door', amp=1.0)
     face(tk, line[k], 'happy')
 shot('S08b ...and wait for six knocks (front-left, kids counting)', tline,
-     cam([X4 - 6.2, 6.4, -5.6], [X4, 3.0, 1.2]), cam([X4 - 5.8, 6.0, -5.2], [X4, 3.0, 1.0]), fov=(58, 54), ease='out')
+     cam([X4 + 2.2, 8.4, -6.4], [X4 - 0.4, 2.6, 2.4]), cam([X4 + 2.0, 8.2, -6.0], [X4 - 0.4, 2.6, 2.4]), fov=(58, 54), ease='out')
 
 # ---------------------------------------------------------------- 8-9. the mailman lives alone; one knock, back in bed in four seconds
 t = S(i['mail'])
@@ -832,6 +833,10 @@ shot("S60 and that's when I saw it (Ren's face, snap zoom)", t, cam(front_cam(*R
 # ---------------------------------------------------------------- 63-66. the Visitor ducks in; 8 feet tall, dripping; long fingers; hourglass face
 t = S(i['duck'])
 pplace(t, 'visitor', [DOOR_X, 0.2, -19.0], yaw=180)
+# soaking wet from here on: drops keep falling off the hem and the hat brim whenever it is on screen
+DRIP_PTS = [[x, 1.12, z] for x, z in ((-0.9, -0.85), (-0.3, -0.9), (0.4, -0.88), (1.0, -0.65), (-1.2, 0.3), (0.2, 0.9), (1.25, -0.1), (-0.6, 0.95), (0.7, 0.85))] + \
+          [[1.4 * math.sin(math.radians(a)), 8.42, -1.4 * math.cos(math.radians(a))] for a in (10, 80, 150, 220, 290)]
+act(t, 'fx', kind='drips', at={'prop': 'visitor'}, points=DRIP_PTS, n=28, d=300)
 pmove(t + 0.05, 'visitor', [DOOR_X, 0.2, -15.4], 1.0, stomp=8, freq=2.6)
 pmove(t + 1.05, 'visitor', [DOOR_X, 0.2, -13.0], 0.9, stomp=8, freq=2.6, pitch=-26)
 pmove(t + 1.95, 'visitor', [VIS_IN[0], 0.2, VIS_IN[1]], 1.0, stomp=8, freq=2.6, pitch=0)
@@ -841,7 +846,7 @@ t = S(i['eight'])
 pplace(t, 'visitor', [VIS_IN[0], 0.2, VIS_IN[1]], yaw=yaw_to(*VIS_IN, *REN_BACK))
 for k in range(5):
     fx(t + 0.2 + k * 0.5, 'drip')
-act(t, 'fx', kind='splash', at=[VIS_IN[0] + 0.6, 0.3, VIS_IN[1] - 0.4], d=0.6, n=20, size=0.3, height=0.3)
+pplace(t, 'puddle', [VIS_IN[0], 0.2, VIS_IN[1]], yaw=30, scale=0.35); Pp(t, 'show', 'puddle'); act(t, 'scale', prop='puddle', to=1.0, d=6.0, ease='linear')
 shot('S62 eight feet tall, in a long grey coat, dripping wet (tilt up from the dripping hem)', t,
      cam([VIS_IN[0] - 2.8, 1.4, VIS_IN[1] + 6.0], [VIS_IN[0], 1.2, VIS_IN[1]]), cam([VIS_IN[0] - 3.6, 4.4, VIS_IN[1] + 7.8], [VIS_IN[0], 7.2, VIS_IN[1]]), fov=(58, 58), ease='inout')
 t = S(i['fingers'])
@@ -886,15 +891,23 @@ for key, cnt, who, spot, h_ in (('atdad', 'c1', 'dad', DAD_SPOT, 0.0), ('atmom',
 
 # ---------------------------------------------------------------- 74. then it turned, slowly, and walked up the stairs
 t = S(i['upstairs'])
+twalk = W(i['upstairs'], 'walked')
 limb(t, 'visitor', 'armR', [0, 0, 0], d=0.6); model(t + 0.6, 'visitor', 'visitor')
-pmove(t, 'visitor', [VIS_IN[0], 0.2, VIS_IN[1]], 1.0, yaw=yaw_to(*VIS_IN, STAIR_X, -8.0), ease='inout')
-pmove(t + 1.0, 'visitor', [STAIR_X, 0.2, -8.0], 2.2, yaw=yaw_to(*VIS_IN, STAIR_X, -8.0), stomp=8, freq=2.4)
-pmove(t + 3.2, 'visitor', [STAIR_X, 0.95, -5.4], 0.5, yaw=180, stomp=8, freq=2.4)
-pmove(t + 3.7, 'visitor', [STAIR_X, 9.2, 7.8], 3.2, yaw=180, stomp=8, freq=2.4)
-for k in range(8):
-    fx(t + 1.2 + k * 0.6, 'step')
-shot('S68 then it turned, slowly, and walked up the stairs (wide, the family frozen)', t, cam([X0 - 4.0, 11.0, -12.0], [X0 + 6.0, 4.0, -4.0]),
-     cam([X0 - 2.0, 12.0, -11.0], [X0 + 14.0, 7.0, 3.0]), fov=(66, 62), ease='linear')
+YSTAIR = yaw_to(*VIS_IN, STAIR_X, -8.0)
+pmove(t, 'visitor', [VIS_IN[0], 0.2, VIS_IN[1]], twalk - t, yaw=YSTAIR, ease='inout')          # turns, slowly
+fx(t + 0.3, 'creak')
+MOM_OFF = (X0 + 11.0, -7.8)    # Mom scrambles down off the stairs (the stairs are too narrow to share with it)
+walk(t + 0.05, 'mom', STAIR_X + 0.6, -6.6, 11.0, h=0.0); walk(t + 0.05 + 8.4 / 11.0, 'mom', *MOM_OFF, 10.0, h=0.0, yaw=yaw_to(*MOM_OFF, STAIR_X, -6.0))
+shot('S68 then it turned, slowly (the family frozen behind it)', t, cam([X0 + 11.5, 7.6, -11.6], [VIS_IN[0], 5.4, VIS_IN[1]]),
+     cam([X0 + 10.5, 7.2, -11.2], [VIS_IN[0], 5.4, VIS_IN[1]]), fov=(54, 50), ease='linear')
+# cut: already at the foot of the stairs, climbing (slow, heavy steps)
+pplace(twalk - 0.05, 'visitor', [STAIR_X, 0.6, -6.4], yaw=180)
+pmove(twalk, 'visitor', [STAIR_X, 0.95, -5.4], 0.4, yaw=180, stomp=6, freq=1.6, ease='linear')
+pmove(twalk + 0.4, 'visitor', [STAIR_X, 6.0, 3.6], max(0.6, E(i['upstairs']) - twalk), yaw=180, stomp=6, freq=1.6, ease='linear')
+for k in range(4):
+    fx(twalk + 0.1 + k * 0.55, 'step')
+shot('S68b ...and walked up the stairs (from the hall, low, Mom and Dad pressed to the side)', twalk, cam([STAIR_X - 0.8, 2.6, -13.6], [STAIR_X, 6.4, -2.0]),
+     cam([STAIR_X - 0.8, 3.0, -13.2], [STAIR_X, 8.4, 1.0]), fov=(62, 58), ease='linear')
 
 # ---------------------------------------------------------------- 75-77. into my room; it opened my closet; Harold behind the clothes
 VIS_ROOM = (X1 - 4.4, 2.5)
@@ -993,7 +1006,7 @@ shot('S80 he just waved (through the doorway, swallowed by the mist)', t, cam([D
 
 # ---------------------------------------------------------------- 87-91. the next night, three knocks. Mom, Dad, me. Mom was right.
 t = S(i['next'])
-Pp(t, 'hide', 'visitor'); place(t, 'harold', *OFF, 0)
+Pp(t, 'hide', 'visitor'); place(t, 'harold', *OFF, 0); Pp(t, 'hide', 'puddle')
 MOM_N, DAD_N = (DOOR_X - 2.4, -4.2), (DOOR_X + 8.4, -4.4)
 place(t, 'ren', *REN_WAIT, Y_WAIT); face(t, 'ren', 'neutral')
 place(t, 'dad', *DAD_N, yaw_to(*DAD_N, DOOR_X, -14.0)); face(t, 'dad', 'neutral')

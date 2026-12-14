@@ -121,6 +121,8 @@ const MAT_PROPS = {
   WoodPlanks: { roughness: 0.75 }, Brick: { roughness: 0.95 }, RoofShingles: { roughness: 0.95 }, Slate: { roughness: 0.85 },
   Metal: { roughness: 0.45, metalness: 0.4 }, DiamondPlate: { roughness: 0.4, metalness: 0.5 },
   Glass: { roughness: 0.05, metalness: 0.3 }, Neon: { roughness: 1 }, Cardboard: { roughness: 0.9 },
+  Wet: { roughness: 0.38, metalness: 0 },   // soaked cloth: dark and glossy
+  WetGloss: { roughness: 0.08, metalness: 0.1 },   // standing water / running wet tracks: near-mirror
 };
 function makeMaterial(color, mat, transp) {
   const p = MAT_PROPS[mat] || MAT_PROPS.SmoothPlastic;
@@ -881,6 +883,25 @@ export async function init() {
     for (const e of fxKeys) {
       const life = e.d || 1, lt0 = t - e.t;
       if (lt0 < 0 || lt0 > life + 1.2) continue;
+      if (e.kind === 'drips') {   // water dripping off a prop for the whole span: drops fall from local points to its floor
+        const P = props[e.at.prop]; if (!P || !P.holder.visible) continue;
+        const pts = e.points || [[0, 1, 0]], n = e.n || 24, base = propWorld(e.at.prop, [0, 0, 0]).y, G = 38;
+        for (let i = 0; i < n && k < fxPool.length; i++) {
+          const r1 = fxHash(i * 1.37 + 5), r2 = fxHash(i * 2.91 + 9), per = 0.45 + 0.55 * r1, age = (lt0 + r2 * per) % per;
+          const p0 = propWorld(e.at.prop, pts[i % pts.length]), h = p0.y - base, tf = Math.sqrt(2 * Math.max(h, 0.05) / G);
+          if (lt0 > life || age > tf + 0.12) continue;
+          const s = fxPool[k++];
+          if (age <= tf) {             // falling drop, stretched a little as it speeds up
+            s.position.set(p0.x, p0.y - 0.5 * G * age * age, p0.z); const sz = 0.1 * (e.size || 1);
+            s.scale.set(sz, sz * (1.4 + 2.2 * age / tf), sz); s.material.opacity = 0.7;
+          } else {                     // a tiny splash on the floor
+            const u = (age - tf) / 0.12; s.position.set(p0.x, base + 0.08, p0.z); const sz = 0.3 * (e.size || 1) * (0.5 + u);
+            s.scale.set(sz, sz * 0.35, sz); s.material.opacity = 0.8 * (1 - u);
+          }
+          s.visible = true; s.material.color.setRGB(0.9, 0.95, 1.0); s.material.blending = THREE.NormalBlending;
+        }
+        continue;
+      }
       const o = fxOrigin(e), dir = new THREE.Vector3(...(e.dir || [0, 0, -1])).normalize();
       const n = e.n || (e.kind === 'fire' ? 70 : e.kind === 'splash' ? 110 : 30);
       if (e.kind === 'splash') for (let j = 0; j < 3 && rk < ripples.length; j++) {   // three rings, one after another
