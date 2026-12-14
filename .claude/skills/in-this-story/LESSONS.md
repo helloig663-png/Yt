@@ -296,3 +296,25 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - **Careful with string-replace edits**: an anchor that also appears in a comment wiped half the kitchen. Assert the anchor occurs
   exactly once and diff part counts by name against the last commit after every generator edit.
 - Closet doors that open "the wrong way" swing into the closet and vanish: check limb signs on a sheet (closed / half / open).
+
+### Story 07: building it (voice, camera, QA)
+- **Word timings**: `tools/align_words.py` drifted badly on the 1.3× Adam take (168 words crammed into the last 32 s). `tools/align_prop.py`
+  spreads words over the voiced time by length (+ bonus pauses at sentence ends and commas) and snaps each sentence start to a real
+  pause; rates came out an even 3.6–4.1 words/s. Check the words/s per sentence after any aligner run.
+- `tools/merge_short_shots.py story.json 0.4` folds shots the re-time squeezed under 0.4 s into the shot before (fast counting
+  beats like "One. Two. Three. Four." get merged — stage them so the surviving shot still shows the beat).
+- `stories/<id>/make.sh` = map → models → story → retime → merge, run after every edit so story.json is always in sync with the voice.
+- **Camera QA tools**: `tools/qa_cams.py` (camera inside / blocked by map parts) and `tools/qa_framing.py --only <shots>` (CLOSE /
+  BLOCK / BACK per sample, from real engine state). Then contact sheets with `--only`. The first sheets after "make sure camera is good"
+  found ~20 bad shots: Ren standing in the door line, cameras inside the gaming chair (white blow-out from camFill), back-of-head
+  shots, door inserts that were only red wood. Fixes that worked:
+  - Stage the hero OFF the line between the door and the camera (a step back and to the knob side) so door + face both read.
+  - Door inserts at 6–7 units with fov ~58: the whole door + frame, not a texture close-up.
+  - A seated character's close-up must look at the HEAD height (Harold seated on the floor: look y 5.0, camera y 4.4–4.6, not 3).
+  - Something hanging in front of a hidden character (closet clothes) hides the face in every close-up: swap to a "parted" model
+    at the reveal (`closet_parted`).
+  - Over-the-shoulder from behind the monster, high enough (y 10.6) that the ray clears whoever stands in between.
+  - A two-shot into a doorway: the person inside is hidden by the wall from any profile angle; go over their shoulder from inside.
+- **A walk after a place resets the yaw**: a `walk` to the spot an actor was just `place`d on (from an earlier section) turned Ren's
+  back to camera. Give walks an explicit `yaw=` whenever the actor must keep facing something.
+- `qa_state.mjs <story> t` (actor x,z,yaw) is the fastest way to explain a wrong shot: check it before guessing.
