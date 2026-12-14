@@ -212,6 +212,30 @@ def sfx(name):
             out[int(k * 0.17 * SR): int(k * 0.17 * SR) + n] += np.sin(2 * np.pi * (520 - k * 25) * t) * np.sin(np.pi * t / 0.12) * 0.3
         return out
     # ---- story 05
+    if name == 'knock':  # one heavy knock on a wooden front door: a low thump + a woody crack
+        n, t = T(0.45)
+        thump = np.sin(2 * np.pi * 95 * t) * np.exp(-t * 22) + 0.6 * np.sin(2 * np.pi * 170 * t) * np.exp(-t * 30)
+        wood = bandnoise(n, 400, 2600) * np.exp(-t * 60)
+        return (thump + 0.9 * wood) * np.clip(t / 0.002, 0, 1) * 0.5
+    if name == 'knock_soft':  # a tiny, polite knock (Harold)
+        n, t = T(0.3)
+        return (np.sin(2 * np.pi * 240 * t) * np.exp(-t * 40) + 0.5 * bandnoise(n, 1200, 4000) * np.exp(-t * 90)) * 0.45
+    if name == 'creak':  # a slow door creak: a scratchy, wobbling squeal
+        n, t = T(1.6)
+        f = 380 + 120 * np.sin(2 * np.pi * 0.7 * t) + 60 * np.sin(2 * np.pi * 5.3 * t)
+        saw = 2 * ((np.cumsum(f) / SR) % 1.0) - 1
+        grit = (np.random.default_rng(7).random(n) < 0.08) * 1.0
+        return (saw * 0.35 + grit * 0.2) * np.sin(np.pi * t / 1.6) ** 0.7 * 0.5
+    if name == 'drip':  # a water drop
+        n, t = T(0.22)
+        f = 1400 * np.exp(-t * 18) + 500
+        return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 26) * 0.45
+    if name == 'drag':  # something heavy dragged across a wooden floor
+        n, t = T(2.4)
+        return bandnoise(n, 120, 900) * (0.55 + 0.45 * np.abs(np.sin(2 * np.pi * 1.6 * t))) * np.sin(np.pi * t / 2.4) * 0.5
+    if name == 'sand':  # hourglass sand pouring: a soft hiss
+        n, t = T(1.8)
+        return bandnoise(n, 3000, 9000) * np.sin(np.pi * t / 1.8) * 0.18
     if name == 'chime':  # clock strikes twelve: a deep bell with a long tail
         n, t = T(2.2)
         f = 196.0

@@ -370,7 +370,8 @@ room(X0, W0, D0, H0, WALL0, FLOOR0, ceil=(236, 232, 224), name='House', wains=(1
 FZ0 = -14.0
 front_wall(X0, W0, H0, WALL0, [(-13.9, -10.1, 0.2, 7.8), (0.0, 7.0, 3.6, 8.4)], name='House', z=FZ0)
 doorway(X0 - 12.0, FZ0 - 0.3, w=3.8, h=7.6, y0=0.2, recess=False)
-add('Block', (W0, 3.2, 0.2), (X0, 1.8, FZ0 + 0.05), (170, 128, 90), 'WoodPlanks', name='HouseWainscotF')
+for (x0, x1) in ((-20.0, -14.3), (-9.7, 20.0)):          # front wainscot, with the doorway left open
+    add('Block', (x1 - x0, 3.2, 0.2), (X0 + (x0 + x1) / 2, 1.8, FZ0 + 0.05), (170, 128, 90), 'WoodPlanks', name='HouseWainscotF')
 # front window (looks out onto the dark porch)
 add('Block', (7.6, 0.4, 0.8), (X0 + 3.5, 3.4, FZ0 + 0.2), WHITE, name='HouseSill')
 add('Block', (7.0, 4.8, 0.3), (X0 + 3.5, 6.0, FZ0 - 0.3), (90, 110, 150), 'Glass', name='HouseFrontGlass', transp=0.55)
