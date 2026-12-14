@@ -364,17 +364,40 @@ i['n2'] = [k for k, s in enumerate(sentences) if s == 'Two.'][0]
 i['n3'] = [k for k, s in enumerate(sentences) if s == 'Three.'][0]
 i['mdm2'] = [k for k, s in enumerate(sentences) if s == 'Mom, Dad, me.'][1]
 
-GREY_ROOM = None
 light(0, 'nightin')
 clock(0, 11, 59)
+
+# ---------------------------------------------------------------- staging in Ren's hall (door x DOOR_X, wall z -14)
+REN_OPEN = (DOOR_X + 2.8, -11.0)                          # Ren at the knob side, clear of the door's swing
+Y_OPEN = yaw_to(*REN_OPEN, DOOR_X + 1.45, -14.0)
+REN_WAIT = (DOOR_X + 3.0, -8.6)                           # where he waits for the knocks: a step back, to the side
+Y_WAIT = yaw_to(*REN_WAIT, DOOR_X, -14.0)
+REN_BACK = (DOOR_X + 4.6, -5.0)                           # where he backs away to when the door creaks open
+VIS_IN = (DOOR_X, -8.4)                                   # the Visitor stops here inside the hall
+DAD_SPOT = (X0 + 8.0, -5.0)
+MOM_STAIR = (STAIR_X + 0.6, 1.8)
+
+
+def ren_close(t, name, ease='snap', fov=(44, 38), spot=REN_WAIT, yaw=None, h=4.8, d0=5.9, d1=5.7, side=0.3):
+    """Ren's face at the door, from the door side (the only side his face can be seen from while he faces the door)"""
+    yaw = Y_WAIT if yaw is None else yaw
+    shot(name, t, cam(front_cam(spot[0], spot[1], yaw, d0, h, side), A('ren', 4.7)), cam(front_cam(spot[0], spot[1], yaw, d1, h, side * 0.7), A('ren', 4.7)),
+         fov=fov, ease=ease)
+
+
+def door_insert(t, name, k=0):
+    off = [(-2.4, 5.0, -6.4), (-1.6, 3.2, -7.0), (0.6, 6.4, -6.6), (-2.8, 4.2, -6.8)][k % 4]
+    p = [DOOR_X + off[0], off[1], off[2]]
+    shot(name, t, cam(p, [DOOR_X, 4.4, -14.0]), cam(add3(p, [0, 0, -0.9]), [DOOR_X, 4.4, -14.0]), fov=(58, 52), ease='snap')
+
 
 # ---------------------------------------------------------------- 0. HOOK: midnight, something knocks on your front door
 t = S(i['hook'])
 place(t, 'ren', *OFF, 0)
 tmid = W(i['hook'], 'midnight')
 clock(tmid - 0.15, 12, 0, d=0.15); fx(tmid - 0.1, 'chime')
-shot('S01 midnight: the hall clock ticks to twelve', t, cam([X0 - 6.0, 9.6, -8.6], [X0 - 6.0, 10.5, -13.6]), cam([X0 - 6.0, 10.2, -10.2], [X0 - 6.0, 10.5, -13.6]),
-     fov=(46, 36), ease='out')
+shot('S01 midnight: the hall clock ticks to twelve', t, cam([X0 - 6.0, 9.2, -5.4], [X0 - 6.0, 10.3, -13.6]), cam([X0 - 6.0, 9.8, -7.6], [X0 - 6.0, 10.4, -13.6]),
+     fov=(48, 42), ease='out')
 tkn = W(i['hook'], 'knocks')
 knock(tkn); act(tkn, 'camkick', amp=0.25, d=0.3)
 shot('S01b ...something knocks on your front door (low, inside, the door jolts)', tkn - 0.25,
@@ -384,20 +407,21 @@ shot('S01b ...something knocks on your front door (low, inside, the door jolts)'
 t = S(i['once'])
 light(t, 'moon')
 shot('S02 once for every person who lives inside (Ren\'s house at midnight, crane down)', t,
-     cam([-4.0, 22.0, 10.0], [-12.0, 12.0, -30.0]), cam([-6.0, 10.0, 2.0], [-12.0, 9.0, -30.0]), fov=(60, 56))
+     cam([-14.0, 22.0, 12.0], [-12.0, 12.0, -30.0]), cam([-14.0, 9.0, 2.0], [-12.0, 8.0, -30.0]), fov=(60, 56))
 tper = W(i['once'], 'person')
 fx(tper, 'knock'); fx(tper + 0.35, 'knock'); fx(tper + 0.7, 'knock')
 
 # ---------------------------------------------------------------- 2. you have to open the door before the last knock
 t = S(i['open'])
 light(t, 'nightin')
-place(t, 'ren', REN_AT_DOOR[0] + 2.4, REN_AT_DOOR[1] + 4.0, 160); walk(t + 0.05, 'ren', REN_AT_DOOR[0] + 0.4, REN_AT_DOOR[1] + 0.2, 6.0)
+place(t, 'ren', DOOR_X + 5.0, -1.0, 200); walk(t + 0.05, 'ren', *REN_OPEN, 6.0)
 face(t, 'ren', 'neutral')
 tlast = W(i['open'], 'last')
+turn(tlast - 0.5, 'ren', Y_OPEN, d=0.2)
 door_open(tlast - 0.2, 'house_door', -75, d=0.45); fx(tlast - 0.2, 'door')
-anim(tlast - 0.5, 'ren', 'hold', 0.8, arms=True)
-shot('S03 open the door before the last knock (Ren reaches the door)', t,
-     cam([DOOR_X + 5.0, 5.2, -4.0], A('ren', 4.2)), cam([DOOR_X + 4.0, 5.0, -6.6], [DOOR_X, 4.2, -14.0]), fov=(54, 50))
+anim(tlast - 0.45, 'ren', 'hold', 0.8, arms=True)
+shot('S03 open the door before the last knock (Ren hurries to the door)', t,
+     cam([DOOR_X + 8.6, 7.0, -12.8], A('ren', 4.4)), cam([DOOR_X + 8.8, 6.6, -11.8], [DOOR_X + 2.0, 4.6, -12.0]), fov=(60, 56))
 
 # ---------------------------------------------------------------- 3. if you don't, it comes in to count you itself
 t = S(i['dont'])
@@ -408,9 +432,9 @@ door_open(tcome - 0.3, 'house_door', -70, d=1.6, ease='inout'); fx(tcome - 0.3, 
 smoke(tcome + 0.3, [DOOR_X, 1.2, -13.2], d=2.0, n=18, size=2.2)
 fx(E(i['dont']) - 0.4, 'sting')
 shot('S04 if you don\'t, it comes in to count you itself (floor level, the door creaks open on its own)', t,
-     cam([DOOR_X + 1.2, 0.9, -5.0], [DOOR_X, 3.4, -14.0]), cam([DOOR_X + 0.6, 1.2, -8.2], [DOOR_X - 0.2, 3.6, -16.0]), fov=(56, 46), ease='inout', roll=[3, 6])
+     cam([DOOR_X + 1.6, 0.9, -5.0], [DOOR_X, 3.4, -14.0]), cam([DOOR_X + 1.2, 1.2, -7.6], [DOOR_X - 0.2, 3.6, -16.0]), fov=(56, 48), ease='inout', roll=[3, 6])
 
-# ---------------------------------------------------------------- 4. nobody has ever seen the Visitor (the street, every porch light on)
+# ---------------------------------------------------------------- 4. nobody has ever seen the Visitor (the street at midnight)
 t = S(i['seen'])
 door_close(t, 'house_door', d=0.01)
 light(t, 'moon')
@@ -427,8 +451,8 @@ door_open(tdo - 0.1, 'kids_door', -80, d=0.4); fx(tdo - 0.1, 'door')
 tgone = W(i['gone'], 'gone')
 face(tgone, 'kdad', 'shock'); fx(tgone, 'whoosh')
 smoke(tgone - 0.2, [X4, 2.0, -7.6], d=1.4, n=10, size=1.6)
-shot('S06 by the time you open the door, it\'s gone (over the shoulder: empty night)', t,
-     cam([X4 + 2.6, 6.4, 1.4], [X4, 4.0, -9.0]), cam([X4 + 1.8, 6.0, -0.6], [X4, 4.0, -10.0]), fov=(56, 50))
+shot('S06 by the time you open the door, it\'s gone (over his shoulder: empty night)', t,
+     cam([X4 + 4.6, 7.8, 2.2], [X4, 4.0, -9.0]), cam([X4 + 3.8, 7.4, 0.8], [X4, 4.0, -10.0]), fov=(56, 50))
 
 # ---------------------------------------------------------------- 6. cold air and a wet handprint on the wood
 t = S(i['leaves'])
@@ -448,15 +472,15 @@ QZ = [-4.6 + k * 1.75 for k in range(8)]
 line = ['kid1', 'kid2', 'kid3', 'kid4', 'kid5', 'kid6', 'kmom', 'kdad']
 for k, who in enumerate(line):
     place(t, who, X4 + (0.25 if k % 2 else -0.25), QZ[k], 0); face(t, who, 'neutral')
-shot('S08 the family next door has six kids (side, the queue from the door)', t,
-     cam([X4 + 11.0, 6.0, 4.0], [X4 - 1.0, 3.6, -1.0]), cam([X4 + 10.0, 5.6, 0.0], [X4 - 1.0, 3.4, -2.0]), fov=(62, 56), ease='linear')
+shot('S08 the family next door has six kids (side, the queue up to the door)', t,
+     cam([X4 + 12.0, 6.4, 3.0], [X4 - 0.6, 3.6, -2.4]), cam([X4 + 11.0, 6.0, 0.6], [X4 - 0.6, 3.4, -3.0]), fov=(64, 60), ease='linear')
 tline = W(i['six'], 'line')
 for k in range(6):
     tk = tline + 0.35 + k * 0.33
     knock(tk, 'kids_door', amp=1.0)
     face(tk, line[k], 'happy')
-shot('S08b ...and wait for six knocks (front, kids counting)', tline,
-     cam([X4 - 0.2, 4.0, -6.0], [X4, 3.0, 2.0]), cam([X4 - 0.2, 4.4, -5.6], [X4, 3.2, 2.0]), fov=(58, 52), ease='out')
+shot('S08b ...and wait for six knocks (front-left, kids counting)', tline,
+     cam([X4 - 6.2, 6.4, -5.6], [X4, 3.0, 1.2]), cam([X4 - 5.8, 6.0, -5.2], [X4, 3.0, 1.0]), fov=(58, 54), ease='out')
 
 # ---------------------------------------------------------------- 8-9. the mailman lives alone; one knock, back in bed in four seconds
 t = S(i['mail'])
@@ -464,7 +488,7 @@ for who in line:
     place(t, who, *OFF, 0)
 place(t, 'mailman', X3 - 1.0, 0.6, 30, 0.0); face(t, 'mailman', 'sad')
 anim(t, 'mailman', 'sad', E(i['mail']) - t + 0.2)
-shot('S09 the mailman lives alone (his small room)', t, cam([X3 - 5.5, 7.0, -6.0], A('mailman', 4.6)), cam([X3 - 4.6, 6.4, -4.6], A('mailman', 4.6)), fov=(56, 50))
+shot('S09 the mailman lives alone (his small room)', t, cam([X3 - 5.8, 7.2, -6.2], A('mailman', 4.6)), cam([X3 - 5.0, 6.6, -5.0], A('mailman', 4.6)), fov=(56, 50))
 t = S(i['bed4'])
 fx(t, 'knock')
 place(t, 'mailman', X3 - 5.5, -9.6, 180); face(t, 'mailman', 'happy')
@@ -475,23 +499,23 @@ tland = tb + math.hypot(2.6, 1.2) / 6.0
 place(tland + 0.05, 'mailman', X3 + 3.0, 3.8, 0, 0.9); anim(tland + 0.05, 'mailman', 'sit', E(i['bed4']) - tland + 0.6)
 face(tland + 0.05, 'mailman', 'sleep'); fx(tland + 0.2, 'pop'); fx(tland + 0.5, 'snore')
 fx(t + 0.25, 'whoosh')
-shot('S10 one knock, back in bed in four seconds (whip-pan with him)', t, cam([X3 - 2.0, 7.4, -6.6], [X3 - 5.5, 4.0, -9.4]), cam([X3 - 3.0, 6.6, -4.0], [X3 + 3.0, 3.0, 3.8]), fov=(62, 58), ease='whip')
+shot('S10 one knock, back in bed in four seconds (whip-pan with him)', t, cam([X3 + 2.0, 7.4, -6.6], [X3 - 5.5, 4.0, -9.4]), cam([X3 - 2.0, 7.0, -4.6], [X3 + 3.0, 3.4, 3.8]), fov=(62, 58), ease='whip')
 
 # ---------------------------------------------------------------- 10-11. old Mrs. Pell, at the end of our street
 t = S(i['pell'])
 place(t, 'mailman', *OFF, 0)
 light(t, 'moon')
 place(t, 'pell', 127.84, -23.8, 180, 0.8); anim(t, 'pell', 'sit', E(i['pell'] + 1) - t + 0.3); face(t, 'pell', 'smile')
-shot('S11 and old Mrs. Pell, at the end of our street (the turret, crane down to her rocking chair)', t,
-     cam([132.0, 26.0, -4.0], [134.0, 26.0, -30.0]), cam([128.0, 6.6, -14.0], A('pell', 3.6)), fov=(58, 50))
+shot('S11 and old Mrs. Pell, at the end of our street (wide on the turret, down to her rocking chair)', t,
+     cam([126.0, 18.0, 8.0], [132.0, 14.0, -28.0]), cam([129.8, 6.4, -14.6], A('pell', 3.6)), fov=(62, 50))
 fx(t, 'wind')
 
 # ---------------------------------------------------------------- 12. she's lived alone for forty years (one plate at her table)
 t = S(i['forty'])
 light(t, 'nightin')
 place(t, 'pell', X2, -2.9, 180, 0.2); anim(t, 'pell', 'sit', E(i['forty']) - t + 0.4); face(t, 'pell', 'sad')
-shot('S12 she\'s lived alone for forty years (her table, the empty chair)', t,
-     cam([X2 + 6.0, 6.6, -7.6], [X2, 3.2, 0.6]), cam([X2 + 4.4, 6.0, -6.0], [X2, 3.2, 0.6]), fov=(56, 52))
+shot('S12 she\'s lived alone for forty years (across the table, past the empty chair)', t,
+     cam([X2 + 3.8, 6.8, 7.0], A('pell', 4.0)), cam([X2 + 3.0, 6.4, 6.2], A('pell', 4.0)), fov=(54, 50))
 
 # ---------------------------------------------------------------- 13. but every night, she gets two knocks
 t = S(i['two'])
@@ -500,144 +524,147 @@ place(t, 'pell', *OFF, 0)
 tk2 = W(i['two'], 'two')
 knock(tk2 - 0.1, 'pell_door'); knock(tk2 + 0.3, 'pell_door')
 shot('S13 every night, she gets two knocks (her purple door)', t,
-     cam([122.64, 5.2, -17.0], [122.64, 4.6, -27.0]), cam([122.64, 5.0, -20.4], [122.64, 4.8, -27.0]), fov=(48, 40), ease='out', hand=0.02)
+     cam([122.64, 5.2, -15.4], [122.64, 4.6, -27.0]), cam([122.64, 5.0, -18.6], [122.64, 4.8, -27.0]), fov=(50, 42), ease='out', hand=0.02)
 
 # ---------------------------------------------------------------- 14. she says it's Harold; she sets a plate for him
 t = S(i['plate'])
 light(t, 'nightin')
-place(t, 'pell', X2 + 1.4, 1.2, 180); face(t, 'pell', 'happy')
+PS = (X2 + 3.2, 2.4)
+YPS = yaw_to(*PS, X2, 1.15)
+place(t, 'pell', *PS, YPS); face(t, 'pell', 'happy')
 Pp(t - 0.02, 'attach', 'plate', actor='pell', bone='rhand', offset=[0, 0.1, -0.5], rot=[0, 0, 0]); Pp(t, 'show', 'plate')
 anim(t, 'pell', 'hold', E(i['plate']) - t, arms=True)
 tpl = W(i['plate'], 'plate')
 Pp(tpl, 'hide', 'plate'); model(tpl, 'ptable', 'pell_table'); fx(tpl, 'ding')
-shot("S14 she says it's her husband, Harold (she carries his plate to the table)", t,
-     cam([X2 - 5.4, 6.2, -6.8], A('pell', 4.4)), cam([X2 - 4.0, 5.6, -5.0], [X2 + 0.4, 3.2, 1.2]), fov=(54, 50))
+shot("S14 she says it's her husband, Harold (she brings his plate)", t,
+     cam(front_cam(*PS, YPS, 6.4, 6.2, 0.5), A('pell', 4.4)), cam(front_cam(*PS, YPS, 5.8, 5.8, 0.3), A('pell', 4.4)), fov=(52, 48))
 tharold = W(i['plate'], 'Harold')
-shot('S14b ...Harold (his photo on the mantel)', tharold - 0.2, cam([X2 - 0.8, 7.0, 3.4], [X2, 7.3, 8.6]), cam([X2 - 0.4, 7.0, 4.6], [X2, 7.3, 8.6]), fov=(44, 40), ease='out')
+shot('S14b ...Harold (his photo on the mantel)', tharold - 0.2, cam([X2 - 0.8, 7.2, 2.0], [X2, 7.3, 8.6]), cam([X2 - 0.4, 7.2, 3.0], [X2, 7.3, 8.6]), fov=(46, 42), ease='out')
 tdin = W(i['plate'], 'dinner')
-shot('S14c ...a plate for him at dinner (two places set)', tdin - 0.6, cam([X2 + 3.6, 6.6, -3.6], [X2, TABLE_TOP, 0.4]), cam([X2 + 2.4, 6.0, -2.6], [X2, TABLE_TOP, 0.6]), fov=(50, 46))
+shot('S14c ...a plate for him at dinner (two places set)', tdin - 0.6, cam([X2 - 3.0, 7.0, -4.8], [X2, TABLE_TOP, 0.4]), cam([X2 - 2.2, 6.6, -3.8], [X2, TABLE_TOP, 0.6]), fov=(52, 48))
 
 # ---------------------------------------------------------------- 15. Harold died in 1985
 t = S(i['died'])
 place(t, 'pell', *OFF, 0)
 fx(W(i['died'], '1985'), 'sting')
-shot('S15 Harold died in 1985 (snap onto the plaque)', t, cam([X2 + 0.4, 7.2, 4.2], [X2, 7.0, 8.6]), cam([X2 + 0.1, 6.9, 6.6], [X2, 6.8, 8.6]), fov=(42, 30), ease='snap')
+shot('S15 Harold died in 1985 (snap onto the plaque)', t, cam([X2 + 0.4, 7.2, 3.2], [X2, 7.0, 8.6]), cam([X2 + 0.1, 6.9, 5.0], [X2, 6.7, 8.6]), fov=(44, 36), ease='snap')
 
 # ---------------------------------------------------------------- 16-18. Me? I'm the door kid. Mom and Dad sleep like rocks.
 t = S(i['me'])
 model(t, 'ptable', 'pell_table_one')
 clock(t, 11, 59)
-place(t, 'ren', REN_AT_DOOR[0] + 0.6, REN_AT_DOOR[1] + 1.0, 200); face(t, 'ren', 'smug')
+YR = 200
+place(t, 'ren', REN_WAIT[0], REN_WAIT[1] + 2.0, YR); face(t, 'ren', 'smug')
 fx(t, 'pop')
-shot('S16 Me? (snap on Ren at the front door)', t, cam(front_cam(REN_AT_DOOR[0] + 0.6, REN_AT_DOOR[1] + 1.0, 200, 8.0, 4.8), A('ren', 4.6)),
-     cam(front_cam(REN_AT_DOOR[0] + 0.6, REN_AT_DOOR[1] + 1.0, 200, 6.0, 4.8), A('ren', 4.6)), fov=(46, 40), ease='snap')
+shot('S16 Me? (snap on Ren in the hall)', t, cam(front_cam(REN_WAIT[0], REN_WAIT[1] + 2.0, YR, 8.0, 4.8), A('ren', 4.6)),
+     cam(front_cam(REN_WAIT[0], REN_WAIT[1] + 2.0, YR, 6.2, 4.8), A('ren', 4.6)), fov=(46, 40), ease='snap')
 t = S(i['doorkid'])
 anim(t, 'ren', 'cheer', E(i['doorkid']) - t); face(t, 'ren', 'happy')
-shot("S17 I'm the door kid (wide: Ren, the door, the clock)", t, cam([DOOR_X + 6.0, 6.4, -2.0], [DOOR_X + 0.4, 5.6, -12.6]), cam([DOOR_X + 5.0, 6.6, -3.6], [DOOR_X + 0.4, 6.0, -12.6]), fov=(60, 56), orbit=-8)
+shot("S17 I'm the door kid (wide: Ren, the door and the clock behind him)", t, cam(front_cam(REN_WAIT[0], REN_WAIT[1] + 2.0, YR, 12.0, 6.6, -1.0), [DOOR_X + 1.6, 6.4, -12.0]),
+     cam(front_cam(REN_WAIT[0], REN_WAIT[1] + 2.0, YR, 10.6, 6.2, -0.8), [DOOR_X + 1.6, 6.0, -12.0]), fov=(60, 56))
 t = S(i['rocks'])
 place(t, 'ren', *OFF, 0)
 place(t, 'dad', X0 - 4.0, 6.9, 0, 0.4); place(t, 'mom', X0 + 0.5, 6.9, 0, 0.4)
+tsix = W(i['rocks'], 'six')
 for who in ('dad', 'mom'):
-    anim(t, who, 'sit', W(i['rocks'], 'six') - t + 0.2); face(t, who, 'sleep')
+    anim(t, who, 'sit', tsix - t + 0.2); face(t, who, 'sleep')
 fx(t + 0.2, 'snore'); fx(t + 1.4, 'snore')
-shot('S18 Mom and Dad sleep like rocks (on the couch, snoring)', t, cam([X0 - 1.8, 5.4, -1.2], [X0 - 1.8, 3.4, 7.0]), cam([X0 - 1.8, 5.0, 0.6], [X0 - 1.8, 3.4, 7.0]), fov=(58, 52))
+shot('S18 Mom and Dad sleep like rocks (on the couch, snoring)', t, cam([X0 - 1.75, 6.4, -4.6], [X0 - 1.75, 3.8, 6.9]), cam([X0 - 1.75, 6.0, -3.4], [X0 - 1.75, 3.8, 6.9]), fov=(62, 58))
 tjob = W(i['rocks'], 'midnight')
-place(W(i['rocks'], 'six'), 'ren', REN_AT_DOOR[0], REN_AT_DOOR[1], 0); face(W(i['rocks'], 'six'), 'ren', 'smile')
-place(W(i['rocks'], 'six'), 'dad', *OFF, 0); place(W(i['rocks'], 'six'), 'mom', *OFF, 0)
-shot('S18b ...since I was six, midnight has been my job (Ren at the door under the clock)', W(i['rocks'], 'six') - 0.1,
-     cam([DOOR_X + 4.4, 7.4, -3.0], [DOOR_X + 1.4, 7.6, -13.4]), cam([DOOR_X + 3.6, 6.4, -5.0], [DOOR_X + 0.6, 5.6, -13.4]), fov=(58, 54), ease='inout')
+place(tsix, 'ren', *REN_WAIT, Y_WAIT); face(tsix, 'ren', 'smile')
+place(tsix, 'dad', *OFF, 0); place(tsix, 'mom', *OFF, 0)
+shot('S18b ...since I was six, midnight has been my job (Ren waiting at the door, the clock)', tsix - 0.1,
+     cam([DOOR_X + 6.4, 7.6, 0.0], [DOOR_X + 4.0, 7.0, -13.4]), cam([DOOR_X + 6.0, 7.2, -1.2], [DOOR_X + 3.6, 6.0, -12.0]), fov=(62, 58))
 clock(tjob - 0.1, 12, 0, d=0.1); fx(tjob, 'chime')
 
 # ---------------------------------------------------------------- 19-21. three knocks. Mom, Dad, me. Open, close, back to bed.
 t = S(i['three'])
 for k in range(3):
     knock(t + 0.05 + k * 0.32)
-shot('S19 three knocks (on the door)', t, cam([DOOR_X + 1.8, 4.8, -9.0], [DOOR_X, 4.2, -14.0]), cam([DOOR_X + 1.2, 4.6, -10.4], [DOOR_X, 4.2, -14.0]), fov=(50, 44), ease='out', hand=0.03)
+door_insert(t, 'S19 three knocks (on the door)', 0)
 t = S(i['mdm'])
-shot('S20 Mom, Dad, me (the family photo, pan across)', t, cam([X0 - 3.2, 9.4, -9.6], [X0 - 2.8, 9.4, -13.9]), cam([X0 - 0.8, 9.4, -9.6], [X0 - 1.0, 9.4, -13.9]), fov=(38, 36), ease='linear')
+shot('S20 Mom, Dad, me (the family photo, pan across)', t, cam([X0 - 3.0, 9.4, -6.4], [X0 - 2.6, 9.4, -13.9]), cam([X0 - 1.0, 9.4, -6.4], [X0 - 1.2, 9.4, -13.9]), fov=(40, 38), ease='linear')
 t = S(i['occ'])
 topen = W(i['occ'], 'Open'); tclose = W(i['occ'], 'close'); tback = W(i['occ'], 'back')
+place(t, 'ren', *REN_OPEN, Y_OPEN)
 anim(topen - 0.1, 'ren', 'hold', 0.4, arms=True)
 door_open(topen - 0.05, 'house_door', -80, d=0.25); fx(topen, 'door')
 door_close(tclose - 0.05, 'house_door', d=0.2); fx(tclose + 0.1, 'door')
-shot('S21 open, close (quick)', t, cam([DOOR_X + 3.6, 5.0, -6.6], A('ren', 4.0)), cam([DOOR_X + 3.4, 5.0, -7.0], A('ren', 4.0)), fov=(56, 54), ease='snap')
+shot('S21 open, close (quick)', t, cam([DOOR_X + 8.0, 5.4, -8.0], A('ren', 4.0)), cam([DOOR_X + 7.6, 5.4, -8.6], A('ren', 4.0)), fov=(56, 54), ease='snap')
 place(tback - 0.1, 'ren', X1 + 8.5, 3.2, 0, 0.9); anim(tback - 0.1, 'ren', 'sit', E(i['occ']) - tback + 0.4); face(tback - 0.1, 'ren', 'sleep')
 light(tback - 0.1, 'nightin')
 fx(tback, 'pop')
-shot('S21b ...back to bed', tback - 0.1, cam([X1 + 4.0, 6.4, -4.0], A('ren', 3.6)), cam([X1 + 4.6, 6.0, -3.0], A('ren', 3.6)), fov=(56, 50), ease='snap')
+shot('S21b ...back to bed', tback - 0.1, cam([X1 + 4.0, 5.6, -3.0], A('ren', 3.6)), cam([X1 + 4.4, 5.4, -2.4], A('ren', 3.6)), fov=(54, 50), ease='snap')
 
 # ---------------------------------------------------------------- 22-23. six years, never late. Not once.
 t = S(i['sixyrs'])
-place(t, 'ren', REN_AT_DOOR[0] + 0.4, REN_AT_DOOR[1] + 1.4, 200); face(t, 'ren', 'happy')
+place(t, 'ren', REN_WAIT[0], REN_WAIT[1] + 2.0, YR); face(t, 'ren', 'happy')
 anim(t + 0.3, 'ren', 'cheer', E(i['sixyrs']) - t)
 clock(t, 12, 0)
-shot("S22 six years, and I've never been late (low, proud)", t, cam(front_cam(REN_AT_DOOR[0] + 0.4, REN_AT_DOOR[1] + 1.4, 200, 7.2, 2.6), A('ren', 4.6)),
-     cam(front_cam(REN_AT_DOOR[0] + 0.4, REN_AT_DOOR[1] + 1.4, 200, 6.2, 2.4), A('ren', 4.6)), fov=(54, 50), orbit=10)
+shot("S22 six years, and I've never been late (low, proud)", t, cam(front_cam(REN_WAIT[0], REN_WAIT[1] + 2.0, YR, 7.6, 2.4), A('ren', 4.4)),
+     cam(front_cam(REN_WAIT[0], REN_WAIT[1] + 2.0, YR, 7.0, 2.4), A('ren', 4.4)), fov=(56, 52), orbit=10)
 t = S(i['notonce'])
 face(t, 'ren', 'smug'); fx(t, 'ding')
-shot('S23 not once (snap close)', t, cam(front_cam(REN_AT_DOOR[0] + 0.4, REN_AT_DOOR[1] + 1.4, 200, 5.6, 4.8, 0.4), A('ren', 4.8)),
-     cam(front_cam(REN_AT_DOOR[0] + 0.4, REN_AT_DOOR[1] + 1.4, 200, 5.6, 4.8, 0.3), A('ren', 4.8)), fov=(40, 34), ease='snap')
+shot('S23 not once (snap close)', t, cam(front_cam(REN_WAIT[0], REN_WAIT[1] + 2.0, YR, 5.8, 4.8, 0.4), A('ren', 4.8)),
+     cam(front_cam(REN_WAIT[0], REN_WAIT[1] + 2.0, YR, 5.6, 4.8, 0.3), A('ren', 4.8)), fov=(40, 34), ease='snap')
 
 # ---------------------------------------------------------------- 24-25. Mom always says... (breakfast, day)
 t = S(i['says'])
 light(t, 'day')
 place(t, 'ren', X0 - 13.5, 8.1, 0, 0.2); anim(t, 'ren', 'sit', E(i['safe']) - t + 0.4); face(t, 'ren', 'smile')
 place(t, 'mom', X0 - 17.8, 5.0, -90, 0.2); anim(t, 'mom', 'sit', E(i['safe']) - t + 0.4); face(t, 'mom', 'smile')
-shot('S24 Mom always says (breakfast, from the stove side)', t, cam([X0 - 12.0, 8.4, 0.2], [X0 - 16.2, 3.6, 6.2]), cam([X0 - 12.8, 8.0, 0.8], [X0 - 16.2, 3.6, 6.0]), fov=(58, 54))
+shot('S24 Mom always says (breakfast)', t, cam([X0 - 10.4, 8.6, -1.6], [X0 - 15.8, 3.6, 6.6]), cam([X0 - 11.0, 8.2, -0.8], [X0 - 15.8, 3.6, 6.4]), fov=(60, 56))
 tq = W(i['says'], 'counting')
 shot('S24b "It\'s not counting to scare us, Ren." (Mom)', tq - 0.4,
-     cam(front_cam(X0 - 17.8, 5.0, -90, 6.0, 5.2, 0.8), A('mom', 4.4)), cam(front_cam(X0 - 17.8, 5.0, -90, 5.6, 5.0, 0.6), A('mom', 4.4)), fov=(46, 42), hand=0.02)
+     cam(front_cam(X0 - 17.8, 5.0, -90, 6.0, 5.6, -1.4), A('mom', 4.4)), cam(front_cam(X0 - 17.8, 5.0, -90, 5.7, 5.4, -1.2), A('mom', 4.4)), fov=(46, 42), hand=0.02)
 t = S(i['safe'])
 face(t, 'mom', 'happy'); face(t + 0.3, 'ren', 'happy')
-shot('S25 "It\'s counting to keep us safe." (Ren listening, warm)', t, cam(front_cam(X0 - 13.5, 8.1, 0, 6.4, 5.0, -0.6), A('ren', 3.8)),
-     cam(front_cam(X0 - 13.5, 8.1, 0, 5.8, 4.8, -0.4), A('ren', 3.8)), fov=(46, 42), orbit=8)
+shot('S25 "It\'s counting to keep us safe." (Ren listening, warm)', t, cam(front_cam(X0 - 13.5, 8.1, 0, 6.6, 5.4, -0.4), A('ren', 3.8)),
+     cam(front_cam(X0 - 13.5, 8.1, 0, 6.0, 5.2, -0.2), A('ren', 3.8)), fov=(48, 44), orbit=8)
 
 # ---------------------------------------------------------------- 26-30. last Tuesday at midnight: once, twice, three times... four
 t = S(i['tues'])
 place(t, 'mom', *OFF, 0)
 light(t, 'nightin')
-place(t, 'ren', REN_AT_DOOR[0], REN_AT_DOOR[1] + 0.4, 0); face(t, 'ren', 'neutral')
+place(t, 'ren', *REN_WAIT, Y_WAIT); face(t, 'ren', 'neutral')
 clock(t, 11, 59)
-ttue = W(i['tues'], 'Tuesday')
-shot('S26 then last Tuesday (the calendar)', t, cam([X1 + 6.6, 7.0, -3.0], [X1 + 11.9, 7.0, -3.0]), cam([X1 + 7.6, 7.0, -3.0], [X1 + 11.9, 7.0, -3.0]), fov=(40, 34), ease='out')
+shot('S26 then last Tuesday (the calendar)', t, cam([X1 + 4.4, 7.0, -3.0], [X1 + 11.9, 7.0, -3.0]), cam([X1 + 5.4, 7.0, -3.0], [X1 + 11.9, 7.0, -3.0]), fov=(42, 38), ease='out')
 tmid2 = W(i['tues'], 'midnight')
 clock(tmid2 - 0.12, 12, 0, d=0.12); fx(tmid2, 'chime')
-shot('S26b ...at midnight (the clock)', tmid2 - 0.3, cam([X0 - 6.0, 10.2, -10.0], [X0 - 6.0, 10.5, -13.6]), cam([X0 - 6.0, 10.4, -11.0], [X0 - 6.0, 10.5, -13.6]), fov=(40, 34), ease='snap')
+shot('S26b ...at midnight (the clock)', tmid2 - 0.3, cam([X0 - 6.0, 9.8, -7.0], [X0 - 6.0, 10.4, -13.6]), cam([X0 - 6.0, 10.0, -7.8], [X0 - 6.0, 10.4, -13.6]), fov=(44, 40), ease='snap')
 tkn2 = W(i['tues'], 'knocked')
 knock(tkn2)
-shot('S26c ...it knocked (Ren at the door, from behind the door)', tkn2 - 0.2, cam([DOOR_X - 2.6, 5.2, -12.4], A('ren', 4.4)), cam([DOOR_X - 2.0, 5.0, -12.0], A('ren', 4.4)), fov=(54, 50), hand=0.03)
-for key, nm, cpos, clook in (('k1', 'S27 once', [DOOR_X + 1.6, 4.6, -9.2], [DOOR_X, 4.4, -14.0]),
-                             ('k2', 'S28 twice', [DOOR_X - 1.4, 3.2, -10.6], [DOOR_X, 4.4, -14.0]),
-                             ('k3', 'S29 three times', [DOOR_X + 0.6, 6.4, -9.0], [DOOR_X, 4.6, -14.0])):
+ren_close(tkn2 - 0.2, 'S26c ...it knocked (Ren at the door, from the door side)', ease='inout', fov=(50, 46))
+for key, nm, k in (('k1', 'S27 once (the door jolts)', 0), ('k2', 'S28 twice (the door jolts)', 1), ('k3', 'S29 three times (the door jolts)', 2)):
     t = S(i[key])
     knock(t + 0.03)
-    shot(nm + ' (the door jolts)', t, cam(cpos, clook), cam(add3(cpos, [0, 0, -0.8]), clook), fov=(48, 42), ease='snap')
+    door_insert(t, nm, k)
 t = S(i['k4'])
 face(t, 'ren', 'neutral')
 tfour = W(i['k4'], 'four')
 knock(tfour, amp=2.0); face(tfour + 0.05, 'ren', 'shock'); fx(tfour + 0.1, 'sting'); act(tfour, 'camkick', amp=0.5, d=0.5)
 anim(tfour + 0.05, 'ren', 'shock', E(i['k4']) - tfour + 0.4)
-shot('S30 and then... (Ren waits, slow push)', t, cam(front_cam(REN_AT_DOOR[0], REN_AT_DOOR[1] + 0.4, 0, 8.0, 4.6, -0.8), A('ren', 4.6)),
-     cam(front_cam(REN_AT_DOOR[0], REN_AT_DOOR[1] + 0.4, 0, 6.6, 4.6, -0.6), A('ren', 4.6)), fov=(48, 44), ease='linear')
-shot('S30b ...four (snap zoom on Ren)', tfour - 0.05, cam(front_cam(REN_AT_DOOR[0], REN_AT_DOOR[1] + 0.4, 0, 6.0, 4.8, -0.4), A('ren', 4.8)),
-     cam(front_cam(REN_AT_DOOR[0], REN_AT_DOOR[1] + 0.4, 0, 5.6, 4.8, -0.3), A('ren', 4.8)), fov=(44, 30), ease='snap', roll=[0, -6])
+ren_close(t, 'S30 and then... (Ren waits, slow push)', ease='linear', fov=(50, 44))
+ren_close(tfour - 0.05, 'S30b ...four (snap zoom on Ren)', ease='snap', fov=(42, 30))
 
 # ---------------------------------------------------------------- 31-33. I yanked the door open. Nobody. Cold air and a wet handprint.
 t = S(i['yank'])
-face(t, 'ren', 'angry'); anim(t, 'ren', 'hold', 0.5, arms=True)
-door_open(t + 0.15, 'house_door', -88, d=0.2, ease='out'); fx(t + 0.15, 'whoosh'); fx(t + 0.2, 'door')
-shot('S31 I yanked the door open (whip)', t, cam([DOOR_X + 3.0, 4.6, -7.6], A('ren', 4.0)), cam([DOOR_X + 2.4, 4.6, -8.6], [DOOR_X - 0.4, 4.2, -15.0]), fov=(56, 52), ease='whip')
+face(t, 'ren', 'angry')
+walk(t, 'ren', *REN_OPEN, 9.0); turn(t + 0.3, 'ren', Y_OPEN, d=0.1)
+anim(t + 0.25, 'ren', 'hold', 0.5, arms=True)
+door_open(t + 0.3, 'house_door', -88, d=0.2, ease='out'); fx(t + 0.3, 'whoosh'); fx(t + 0.35, 'door')
+shot('S31 I yanked the door open (whip)', t, cam([DOOR_X + 8.4, 5.6, -6.6], A('ren', 4.0)), cam([DOOR_X + 7.6, 5.4, -7.6], [DOOR_X + 0.4, 4.2, -13.0]), fov=(58, 54), ease='whip')
 t = S(i['nobody'])
 face(t, 'ren', 'shock')
 smoke(t, [DOOR_X, 2.0, -15.0], d=1.6, n=14, size=2.0); fx(t, 'wind')
-shot('S32 nobody (over his shoulder: the empty porch, mist)', t, cam([DOOR_X + 0.8, 5.6, -8.4], [DOOR_X - 0.6, 3.2, -24.0]), cam([DOOR_X + 0.5, 5.4, -9.6], [DOOR_X - 0.6, 3.2, -24.0]), fov=(52, 46), ease='drift')
+shot('S32 nobody (over his shoulder: the empty porch, mist)', t, cam([DOOR_X + 2.2, 6.4, -5.2], [DOOR_X - 0.2, 3.2, -24.0]), cam([DOOR_X + 2.0, 6.3, -5.8], [DOOR_X - 0.2, 3.2, -24.0]), fov=(54, 48), ease='drift')
 t = S(i['cold'])
 Pp(t, 'show', 'house_print')
 door_close(t - 0.02, 'house_door', d=0.01)
 twet2 = W(i['cold'], 'wet')
 fx(twet2, 'drip'); fx(twet2 + 0.4, 'drip')
 place(t, 'ren', *OFF, 0)
-shot('S33 just cold air, and a wet handprint (on the outside of the door, from the porch)', t, cam([DOOR_X + 0.6, 5.2, -21.0], [DOOR_X - 0.3, 4.6, -14.5]),
+shot('S33 just cold air, and a wet handprint (on the outside of the door, from the porch)', t, cam([DOOR_X + 0.6, 5.2, -21.0], [DOOR_X - 0.3, 4.4, -14.5]),
      cam([DOOR_X + 0.3, 4.6, -18.6], [DOOR_X - 0.3, 4.2, -14.5]), fov=(46, 38), ease='out')
 smoke(t, [DOOR_X, 2.5, -16.0], d=1.6, n=10, size=1.6)
 
@@ -648,16 +675,16 @@ light(t, 'day')
 place(t, 'dad', X0 - 9.2, 5.0, 90, 0.2); anim(t, 'dad', 'sit', E(i['never']) - t + 0.3); face(t, 'dad', 'neutral')
 place(t, 'ren', X0 - 13.5, 8.1, 0, 0.2); anim(t, 'ren', 'sit', E(i['never']) - t + 0.3); face(t, 'ren', 'scared')
 anim(t + 0.2, 'ren', 'yell', E(i['morning']) - t, arms=True)
-shot('S34 in the morning I told Dad (breakfast)', t, cam([X0 - 6.4, 7.0, 0.0], [X0 - 11.4, 3.8, 6.4]), cam([X0 - 7.4, 6.6, 1.0], [X0 - 11.4, 3.8, 6.4]), fov=(56, 52))
+shot('S34 in the morning I told Dad (breakfast)', t, cam([X0 - 16.6, 7.6, -1.4], [X0 - 11.6, 3.8, 6.2]), cam([X0 - 16.0, 7.2, -0.6], [X0 - 11.6, 3.8, 6.2]), fov=(58, 54))
 t = S(i['laughed'])
 face(t, 'dad', 'laugh'); anim(t, 'dad', 'laugh', E(i['misc']) - t, arms=True); fx(t, 'laugh')
-shot('S35 he laughed (Dad)', t, cam(front_cam(X0 - 9.2, 5.0, 90, 6.0, 5.0, 0.6), A('dad', 4.6)), cam(front_cam(X0 - 9.2, 5.0, 90, 5.6, 5.0, 0.4), A('dad', 4.6)), fov=(46, 42), ease='snap')
+shot('S35 he laughed (Dad)', t, cam(front_cam(X0 - 9.2, 5.0, 90, 6.0, 5.4, 0.6), A('dad', 4.6)), cam(front_cam(X0 - 9.2, 5.0, 90, 5.7, 5.4, 0.4), A('dad', 4.6)), fov=(46, 42), ease='snap')
 t = S(i['misc'])
 face(t, 'dad', 'happy')
-shot('S36 "It miscounted, buddy." (Dad, close)', t, cam(front_cam(X0 - 9.2, 5.0, 90, 5.6, 5.2, -0.4), A('dad', 4.8)), cam(front_cam(X0 - 9.2, 5.0, 90, 5.6, 5.1, -0.2), A('dad', 4.8)), fov=(42, 40), hand=0.02)
+shot('S36 "It miscounted, buddy." (Dad, close)', t, cam(front_cam(X0 - 9.2, 5.0, 90, 5.8, 5.6, 1.6), A('dad', 4.8)), cam(front_cam(X0 - 9.2, 5.0, 90, 5.6, 5.6, 1.4), A('dad', 4.8)), fov=(42, 40), hand=0.02)
 t = S(i['never'])
 face(t, 'ren', 'angry')
-shot('S37 but it never miscounts (Ren, push in)', t, cam(front_cam(X0 - 13.5, 8.1, 0, 7.0, 4.8), A('ren', 3.9)), cam(front_cam(X0 - 13.5, 8.1, 0, 5.6, 4.6), A('ren', 3.9)), fov=(46, 38), ease='out')
+shot('S37 but it never miscounts (Ren, push in)', t, cam(front_cam(X0 - 13.5, 8.1, 0, 7.4, 5.2), A('ren', 3.9)), cam(front_cam(X0 - 13.5, 8.1, 0, 6.0, 5.0), A('ren', 3.9)), fov=(46, 38), ease='out')
 fx(W(i['never'], 'miscounts'), 'sting')
 
 # ---------------------------------------------------------------- 38-42. things got weird: leftovers, warm bed, closet, four knocks every night
@@ -669,11 +696,11 @@ shot('S38 and then things got weird (dutch, the dark stairs)', t, cam([X0 + 4.0,
 t = S(i['left'])
 light(t, 'day')
 model(t, 'fridge', 'fridge_empty')
-place(t, 'mom', X0 - 3.0, 7.9, 180); face(t, 'mom', 'shock')
+place(t, 'mom', X0 - 3.0, 6.4, 180); face(t, 'mom', 'shock')
 limb(t, 'fridge', 'door', [0, 110, 0], d=0.4)
 anim(t + 0.4, 'mom', 'shrug', E(i['left']) - t)
 fx(t, 'door'); fx(W(i['left'], 'disappearing'), 'womp')
-shot('S39 our leftovers kept disappearing (inside the empty fridge, Mom looking in)', t, cam([X0 - 3.0, 5.6, 10.6], A('mom', 4.4)), cam([X0 - 2.8, 5.4, 10.2], A('mom', 4.4)), fov=(56, 50))
+shot('S39 our leftovers kept disappearing (from inside the empty fridge, Mom looking in)', t, cam([X0 - 3.0, 5.4, 12.6], A('mom', 4.4)), cam([X0 - 3.0, 5.3, 12.4], A('mom', 4.4)), fov=(58, 52))
 t = S(i['warm'])
 limb(t, 'fridge', 'door', [0, 0, 0], d=0.01); model(t, 'fridge', 'fridge')
 place(t, 'mom', *OFF, 0)
@@ -681,25 +708,25 @@ light(t, 'nightin')
 place(t, 'ren', X1 + 8.5, 3.0, 0, 0.9); anim(t, 'ren', 'sit', E(i['warm']) - t + 0.3); face(t, 'ren', 'neutral')
 twarm = W(i['warm'], 'warm')
 face(twarm, 'ren', 'shock'); smoke(twarm - 0.2, [X1 + 8.5, 3.0, 4.6], d=1.6, n=10, size=1.2)
-shot('S40 my bed was already warm (steam off the quilt)', t, cam([X1 + 3.6, 6.0, -3.6], A('ren', 3.8)), cam([X1 + 4.6, 5.6, -2.2], A('ren', 3.8)), fov=(56, 50))
+shot('S40 my bed was already warm (steam off the quilt)', t, cam([X1 + 3.6, 6.0, -3.6], A('ren', 3.8)), cam([X1 + 4.2, 5.6, -2.6], A('ren', 3.8)), fov=(54, 50))
 t = S(i['closet'])
 light(t, 'day')
 limb(t - 0.02, 'closet', 'doorL', [0, 45, 0], d=0.01); limb(t - 0.02, 'closet', 'doorR', [0, -60, 0], d=0.01)
-place(t, 'ren', X1 - 5.0, -2.0, 125); face(t, 'ren', 'scared')
+place(t, 'ren', X1 - 2.0, -3.0, 125); face(t, 'ren', 'scared')
 tshut = W(i['closet'], 'shut')
-walk(tshut - 0.9, 'ren', X1 - 6.4, 1.0, 6.0)
+walk(tshut - 0.9, 'ren', X1 - 5.4, 0.6, 6.0)
 anim(tshut - 0.3, 'ren', 'shove', 0.6)
 limb(tshut - 0.25, 'closet', 'doorL', [0, 0, 0], d=0.3); limb(tshut - 0.2, 'closet', 'doorR', [0, 0, 0], d=0.3); fx(tshut, 'door')
-shot('S41 my closet door was open every morning (and I always shut it)', t, cam([X1 + 2.6, 6.0, -5.0], [X1 - 9.0, 3.8, 2.5]), cam([X1 + 1.8, 5.6, -4.0], [X1 - 8.6, 3.8, 2.5]), fov=(60, 56))
+shot('S41 my closet door was open every morning (and I always shut it)', t, cam([X1 + 4.0, 6.4, -6.0], [X1 - 8.6, 3.8, 2.5]), cam([X1 + 3.0, 6.0, -5.0], [X1 - 8.6, 3.8, 2.5]), fov=(60, 56))
 t = S(i['every4'])
 light(t, 'nightin')
-place(t, 'ren', REN_AT_DOOR[0], REN_AT_DOOR[1] + 0.6, 0); face(t, 'ren', 'scared')
+place(t, 'ren', *REN_WAIT, Y_WAIT); face(t, 'ren', 'scared')
 anim(t, 'ren', 'scared', E(i['every4']) - t + 0.3)
 tfk = W(i['every4'], 'four')
 for k in range(4):
     knock(tfk - 0.1 + k * 0.28)
 clock(t, 12, 0)
-shot('S42 and every single night, four knocks (Ren trembling at the door)', t, cam([DOOR_X + 4.0, 6.0, -5.4], A('ren', 4.2)), cam([DOOR_X + 3.0, 5.6, -6.8], A('ren', 4.2)), fov=(54, 48), roll=[-5, -3])
+ren_close(t, 'S42 and every single night, four knocks (Ren trembling at the door)', ease='inout', fov=(52, 46))
 
 # ---------------------------------------------------------------- 43-46. then I noticed: Mrs. Pell stopped setting a plate; I knock on her door
 t = S(i['noticed'])
@@ -707,88 +734,81 @@ light(t, 'day')
 place(t, 'ren', 104.0, -10.6, -90); walk(t + 0.05, 'ren', 116.0, -10.6, 6.0)
 tstop = t + 0.05 + 12.0 / 6.0
 turn(tstop, 'ren', 0, d=0.3); face(tstop, 'ren', 'neutral')
-shot("S43 then I noticed something (walking past Mrs. Pell's house)", t, cam([102.0, 5.0, 0.0], {'actor': 'ren', 'y': 4.2}), cam([110.0, 5.0, 0.0], {'actor': 'ren', 'y': 4.2}), fov=(52, 50), ease='linear')
+shot("S43 then I noticed something (walking past Mrs. Pell's house)", t, cam([100.0, 5.4, 0.6], {'actor': 'ren', 'y': 4.2}), cam([110.0, 5.4, 0.6], {'actor': 'ren', 'y': 4.2}), fov=(54, 52), ease='linear')
 t = S(i['stopped'])
 light(t, 'nightin')
 place(t, 'ren', *OFF, 0)
 model(t, 'ptable', 'pell_table_one')
 place(t, 'pell', X2, -2.9, 180, 0.2); anim(t, 'pell', 'sit', E(i['stopped']) - t + 0.4); face(t, 'pell', 'happy')
-shot('S44 Mrs. Pell had stopped setting a plate for Harold (one plate, empty chair)', t, cam([X2 + 0.2, 7.4, 6.6], [X2, TABLE_TOP, -1.0]), cam([X2 + 0.2, 6.6, 5.6], [X2, 3.2, -1.6]), fov=(56, 50))
+shot('S44 Mrs. Pell had stopped setting a plate for Harold (one plate, empty chair)', t, cam([X2 + 0.2, 7.6, 7.2], [X2, TABLE_TOP, -1.0]), cam([X2 + 0.2, 6.8, 6.2], [X2, 3.4, -1.6]), fov=(56, 50))
+REN_PORCH = (121.0, -21.8)
 t = S(i['asked'])
 light(t, 'day')
 place(t, 'pell', *OFF, 0)
-place(t, 'ren', 122.64, -22.4, 0, 0.6); face(t, 'ren', 'neutral')
+place(t, 'ren', *REN_PORCH, yaw_to(*REN_PORCH, 122.64, -26.9), 0.6); face(t, 'ren', 'neutral')
 tkn3 = W(i['asked'], 'knocked')
 anim(tkn3 - 0.2, 'ren', 'tap', 0.7, arms=True); knock(tkn3 - 0.1, 'pell_door'); knock(tkn3 + 0.2, 'pell_door')
 tok = W(i['asked'], 'asked')
 door_open(tok - 0.1, 'pell_door', -80, d=0.5); fx(tok - 0.1, 'creak')
 place(tok, 'pell', 122.64, -28.4, 180, 0.7); face(tok, 'pell', 'smile')
-shot('S45 so I knocked on her door and asked her why (porch, behind Ren)', t, cam([125.4, 6.0, -14.6], A('ren', 4.4)), cam([124.4, 5.8, -16.6], [122.64, 5.0, -27.0]), fov=(54, 48))
+shot('S45 so I knocked on her door and asked her why (porch, behind Ren)', t, cam([127.6, 7.0, -12.4], A('ren', 4.4)), cam([126.6, 6.6, -14.6], [122.64, 5.0, -27.0]), fov=(56, 50))
 
 # ---------------------------------------------------------------- 47-49. "Oh, Harold moved out, dear. He found a nicer family. With a little boy."
 t = S(i['moved'])
 face(t, 'pell', 'happy')
-shot('S46 she smiled at me and said (Mrs. Pell in her doorway)', t, cam(front_cam(122.64, -28.4, 180, 6.4, 6.0, 0.4), A('pell', 4.9)),
-     cam(front_cam(122.64, -28.4, 180, 5.6, 6.0, 0.3), A('pell', 4.9)), fov=(46, 42), hand=0.02)
+shot('S46 she smiled at me and said (Mrs. Pell in her doorway)', t, cam(front_cam(122.64, -28.4, 180, 6.6, 6.0, -2.2), A('pell', 4.9)),
+     cam(front_cam(122.64, -28.4, 180, 6.0, 6.0, -2.0), A('pell', 4.9)), fov=(46, 42), hand=0.02)
 t = S(i['nicer'])
 face(t, 'ren', 'neutral')
-shot('S47 "He found a nicer family." (Ren listening)', t, cam([121.4, 5.8, -26.4], A('ren', 5.0)), cam([121.8, 5.7, -26.0], A('ren', 5.0)), fov=(46, 42), orbit=6)
+shot('S47 "He found a nicer family." (Ren, over her shoulder)', t, cam([120.9, 7.0, -31.1], A('ren', 4.8)), cam([121.0, 6.9, -30.6], A('ren', 4.8)), fov=(46, 42))
 t = S(i['boy'])
 face(t, 'pell', 'smug'); face(t + 0.2, 'ren', 'scared')
 fx(W(i['boy'], 'boy'), 'sting')
-shot('S48 "With a little boy." (snap in on her smile)', t, cam(front_cam(122.64, -28.4, 180, 5.6, 6.0, -0.4), A('pell', 5.0)),
-     cam(front_cam(122.64, -28.4, 180, 5.6, 6.0, -0.2), A('pell', 5.0)), fov=(42, 30), ease='snap', roll=[0, 5])
+shot('S48 "With a little boy." (snap in on her smile)', t, cam(front_cam(122.64, -28.4, 180, 5.8, 6.0, -2.0), A('pell', 5.0)),
+     cam(front_cam(122.64, -28.4, 180, 5.6, 6.0, -1.8), A('pell', 5.0)), fov=(42, 30), ease='snap', roll=[0, 5])
 
 # ---------------------------------------------------------------- 50-56. that night I made a decision; midnight; one two three four; I didn't open
 t = S(i['decision'])
 door_close(t - 0.05, 'pell_door', d=0.01); place(t, 'pell', *OFF, 0)
 light(t, 'nightin')
 clock(t, 11, 59)
-place(t, 'ren', REN_AT_DOOR[0] + 0.4, REN_AT_DOOR[1] + 2.2, 0); face(t, 'ren', 'angry')
-shot('S49 that night, I made a decision (Ren in the dark hall, push in)', t, cam(front_cam(REN_AT_DOOR[0] + 0.4, REN_AT_DOOR[1] + 2.2, 0, 9.0, 3.4), A('ren', 4.6)),
-     cam(front_cam(REN_AT_DOOR[0] + 0.4, REN_AT_DOOR[1] + 2.2, 0, 6.0, 4.0), A('ren', 4.6)), fov=(50, 42), ease='inout')
+place(t, 'ren', *REN_WAIT, Y_WAIT); face(t, 'ren', 'angry')
+ren_close(t, 'S49 that night, I made a decision (Ren in the dark hall, push in)', ease='inout', fov=(54, 42))
 fx(t, 'heartbeat')
 t = S(i['midnight'])
 clock(t - 0.1, 12, 0, d=0.12); fx(t, 'chime')
-shot('S50 midnight (the clock)', t, cam([X0 - 6.0, 10.4, -10.8], [X0 - 6.0, 10.5, -13.6]), cam([X0 - 6.0, 10.4, -11.4], [X0 - 6.0, 10.5, -13.6]), fov=(38, 34), ease='snap')
-for key, nm, cpos, clook in (('n1', 'S51 one (the door)', [DOOR_X + 1.0, 4.4, -9.4], [DOOR_X, 4.4, -14.0]),
-                             ('n2', 'S52 two (Ren)', None, None),
-                             ('n3', 'S53 three (the knob, low)', [DOOR_X + 2.2, 3.4, -11.6], [DOOR_X + 1.45, 3.5, -14.0]),
-                             ('n4', 'S54 four (Ren, snap)', None, None)):
+shot('S50 midnight (the clock)', t, cam([X0 - 6.0, 10.0, -7.4], [X0 - 6.0, 10.4, -13.6]), cam([X0 - 6.0, 10.2, -8.2], [X0 - 6.0, 10.4, -13.6]), fov=(44, 40), ease='snap')
+for key, nm, kind in (('n1', 'S51 one (the door)', 0), ('n2', 'S52 two (Ren)', 'ren'), ('n3', 'S53 three (the door, low)', 1), ('n4', 'S54 four (Ren, snap)', 'ren')):
     t = S(i[key])
     knock(t + 0.03, amp=1.6 if key == 'n4' else 1.2); fx(t + 0.03, 'heartbeat')
-    if cpos is None:
-        dist = 6.4 if key == 'n2' else 5.6
-        shot(nm, t, cam(front_cam(REN_AT_DOOR[0] + 0.4, REN_AT_DOOR[1] + 2.2, 0, dist + 0.6, 4.8, 0.3), A('ren', 4.7)),
-             cam(front_cam(REN_AT_DOOR[0] + 0.4, REN_AT_DOOR[1] + 2.2, 0, dist, 4.8, 0.2), A('ren', 4.7)), fov=(44, 38), ease='snap')
+    if kind == 'ren':
+        ren_close(t, nm, ease='snap', fov=(44, 36) if key == 'n2' else (40, 30))
     else:
-        shot(nm, t, cam(cpos, clook), cam(add3(cpos, [0, 0, -0.6]), clook), fov=(46, 40), ease='snap')
+        door_insert(t, nm, kind)
 face(S(i['n4']), 'ren', 'scared')
 t = S(i['first'])
-walk(t + 0.2, 'ren', REN_AT_DOOR[0] + 0.6, REN_AT_DOOR[1] + 3.4, 2.0, yaw=0)
-shot("S55 and for the first time in six years, I didn't open the door (Ren steps back, wide)", t,
-     cam([DOOR_X + 7.0, 7.0, 2.0], [DOOR_X + 0.6, 4.4, -12.0]), cam([DOOR_X + 6.0, 6.0, 0.0], [DOOR_X + 0.6, 4.4, -12.0]), fov=(58, 54), ease='linear')
+walk(t + 0.2, 'ren', *REN_BACK, 2.2, yaw=Y_WAIT)
+shot("S55 and for the first time in six years, I didn't open the door (Ren backs away, wide)", t,
+     cam([DOOR_X + 11.0, 7.4, 4.0], [DOOR_X + 2.0, 4.4, -10.0]), cam([DOOR_X + 10.0, 6.6, 2.0], [DOOR_X + 2.0, 4.4, -10.0]), fov=(60, 56), ease='linear')
 
 # ---------------------------------------------------------------- 57-59. Dad came running down the stairs. "Ren! What did you do?!"
-REN_HALL = (REN_AT_DOOR[0] + 0.6, REN_AT_DOOR[1] + 3.4)
 t = S(i['dad'])
 place(t, 'dad', STAIR_X - 0.5, 9.8, 0, stair_h(9.8)); face(t, 'dad', 'shock')
 walk(t + 0.05, 'dad', STAIR_X - 0.5, 7.8, 9.0, h=stair_h(7.8))
 walk(t + 0.05 + 2.0 / 9.0, 'dad', STAIR_X - 0.5, -5.4, 9.0, h=stair_h(-5.4))
 tdb = t + 0.05 + 2.0 / 9.0 + 13.2 / 9.0
-walk(tdb, 'dad', X0 + 10.0, -8.6, 9.0, h=0.0)
+walk(tdb, 'dad', *DAD_SPOT, 9.0, h=0.0)
 place(t, 'mom', STAIR_X + 0.6, 11.4, 0, stair_h(11.4)); face(t, 'mom', 'scared')
 walk(t + 0.6, 'mom', STAIR_X + 0.6, 7.8, 4.0, h=stair_h(7.8))
-walk(t + 0.6 + 3.6 / 4.0, 'mom', STAIR_X + 0.6, 1.8, 4.0, h=stair_h(1.8))
+walk(t + 0.6 + 3.6 / 4.0, 'mom', *MOM_STAIR, 4.0, h=stair_h(MOM_STAIR[1]))
 fx(t + 0.2, 'step'); fx(t + 0.5, 'step'); fx(t + 0.8, 'step'); fx(t + 1.1, 'step')
-shot('S56 Dad came running down the stairs (low, from the hall)', t, cam([X0 + 8.0, 2.6, -10.0], A('dad', 4.6)), cam([X0 + 7.0, 3.2, -11.0], A('dad', 4.4)), fov=(60, 56), ease='linear')
-MOM_STAIR = (STAIR_X + 0.6, 1.8)
-DAD_SPOT = (X0 + 10.0, -8.6)
+shot('S56 Dad came running down the stairs (low, from the hall)', t, cam([X0 + 4.0, 2.6, -11.0], A('dad', 4.6)), cam([X0 + 3.0, 3.2, -11.6], A('dad', 4.4)), fov=(60, 56), ease='linear')
 t = S(i['renq'])
-turn(t, 'dad', yaw_to(*DAD_SPOT, *REN_HALL), d=0.3)
+YD = yaw_to(*DAD_SPOT, *REN_BACK)
+turn(t, 'dad', YD, d=0.3)
 anim(t, 'dad', 'yell', E(i['what']) - t + 0.2, arms=True); face(t, 'dad', 'angry')
-shot('S57 "Ren! What did you do?!" (Dad, close)', t, cam(front_cam(*DAD_SPOT, yaw_to(*DAD_SPOT, *REN_HALL), 6.0, 5.4, 0.5), A('dad', 4.8)),
-     cam(front_cam(*DAD_SPOT, yaw_to(*DAD_SPOT, *REN_HALL), 5.6, 5.4, 0.3), A('dad', 4.8)), fov=(46, 40), ease='snap', hand=0.03)
+shot('S57 "Ren! What did you do?!" (Dad, close)', t, cam(front_cam(*DAD_SPOT, YD, 6.0, 5.6, 0.5), A('dad', 4.8)),
+     cam(front_cam(*DAD_SPOT, YD, 5.7, 5.6, 0.3), A('dad', 4.8)), fov=(46, 40), ease='snap', hand=0.03)
 
 # ---------------------------------------------------------------- 60-62. the doorknob turned by itself; the door creaked open; that's when I saw it
 t = S(i['knob'])
@@ -797,63 +817,71 @@ shot('S58 the doorknob turned all by itself (insert)', t, cam([1500.0, 5.0, 1497
 t = S(i['creak'])
 door_open(t, 'house_door', -85, d=2.0, ease='inout'); fx(t, 'creak')
 smoke(t + 0.4, [DOOR_X, 1.0, -13.4], d=2.4, n=22, size=2.4)
-light(t, 'nightin')
-shot('S59 the door creaked open (floor level, mist pouring in)', t, cam([DOOR_X + 1.0, 1.0, -6.0], [DOOR_X - 0.2, 3.6, -14.0]), cam([DOOR_X + 0.6, 1.2, -8.0], [DOOR_X - 0.4, 3.8, -16.0]), fov=(56, 48))
+shot('S59 the door creaked open (floor level, mist pouring in)', t, cam([DOOR_X - 1.6, 0.9, -6.4], [DOOR_X - 0.2, 3.6, -14.0]), cam([DOOR_X - 1.2, 1.2, -8.0], [DOOR_X - 0.4, 3.8, -16.0]), fov=(56, 48))
 for k in range(4):
     fx(t + 0.6 + k * 0.45, 'drip')
 t = S(i['saw'])
+YB = yaw_to(*REN_BACK, *VIS_IN)
+turn(t, 'ren', YB, d=0.2)
 face(t, 'ren', 'scared'); anim(t, 'ren', 'scared', E(i['saw']) - t + 0.6)
 fx(t, 'sting')
-shot("S60 and that's when I saw it (Ren's face, snap zoom)", t, cam(front_cam(*REN_HALL, 0, 7.0, 4.8, 0.3), A('ren', 4.7)),
-     cam(front_cam(*REN_HALL, 0, 5.6, 4.8, 0.2), A('ren', 4.7)), fov=(46, 32), ease='snap')
+shot("S60 and that's when I saw it (Ren's face, snap zoom)", t, cam(front_cam(*REN_BACK, YB, 6.4, 4.8, 0.3), A('ren', 4.7)),
+     cam(front_cam(*REN_BACK, YB, 5.8, 4.8, 0.2), A('ren', 4.7)), fov=(46, 32), ease='snap')
 
 # ---------------------------------------------------------------- 63-66. the Visitor ducks in; 8 feet tall, dripping; long fingers; hourglass face
-VIS_IN = (DOOR_X, -9.4)
 t = S(i['duck'])
 pplace(t, 'visitor', [DOOR_X, 0.2, -19.0], yaw=180)
 pmove(t + 0.05, 'visitor', [DOOR_X, 0.2, -15.4], 1.0, stomp=8, freq=2.6)
 pmove(t + 1.05, 'visitor', [DOOR_X, 0.2, -13.0], 0.9, stomp=8, freq=2.6, pitch=-26)
-pmove(t + 1.95, 'visitor', [VIS_IN[0], 0.2, VIS_IN[1]], 1.2, stomp=8, freq=2.6, pitch=0)
+pmove(t + 1.95, 'visitor', [VIS_IN[0], 0.2, VIS_IN[1]], 1.0, stomp=8, freq=2.6, pitch=0)
 fx(t + 0.4, 'step'); fx(t + 1.0, 'step'); fx(t + 1.6, 'creak'); fx(t + 2.2, 'step')
-shot('S61 the Visitor had to duck to fit through the doorway (low, wide)', t, cam([DOOR_X + 6.0, 1.6, -3.0], [DOOR_X, 6.0, -14.0]), cam([DOOR_X + 5.0, 1.8, -2.0], [DOOR_X, 6.4, -12.0]), fov=(66, 62), ease='linear')
+shot('S61 the Visitor had to duck to fit through the doorway (low, wide)', t, cam([DOOR_X - 4.4, 1.6, -2.0], [DOOR_X, 6.0, -14.0]), cam([DOOR_X - 3.8, 1.8, -1.0], [DOOR_X, 6.4, -11.0]), fov=(66, 62), ease='linear')
 t = S(i['eight'])
-pplace(t, 'visitor', [VIS_IN[0], 0.2, VIS_IN[1]], yaw=180)
+pplace(t, 'visitor', [VIS_IN[0], 0.2, VIS_IN[1]], yaw=yaw_to(*VIS_IN, *REN_BACK))
 for k in range(5):
     fx(t + 0.2 + k * 0.5, 'drip')
 act(t, 'fx', kind='splash', at=[VIS_IN[0] + 0.6, 0.3, VIS_IN[1] - 0.4], d=0.6, n=20, size=0.3, height=0.3)
 shot('S62 eight feet tall, in a long grey coat, dripping wet (tilt up from the dripping hem)', t,
-     cam([VIS_IN[0] + 2.6, 1.4, VIS_IN[1] + 6.0], [VIS_IN[0], 1.2, VIS_IN[1]]), cam([VIS_IN[0] + 3.2, 4.4, VIS_IN[1] + 7.6], [VIS_IN[0], 7.2, VIS_IN[1]]), fov=(58, 58), ease='inout')
+     cam([VIS_IN[0] - 2.8, 1.4, VIS_IN[1] + 6.0], [VIS_IN[0], 1.2, VIS_IN[1]]), cam([VIS_IN[0] - 3.6, 4.4, VIS_IN[1] + 7.8], [VIS_IN[0], 7.2, VIS_IN[1]]), fov=(58, 58), ease='inout')
 t = S(i['fingers'])
-place(t, 'ren', VIS_IN[0] + 3.4, VIS_IN[1] + 2.0, yaw_to(VIS_IN[0] + 3.4, VIS_IN[1] + 2.0, *VIS_IN)); face(t, 'ren', 'scared')
 anim(t, 'ren', 'hold', E(i['fingers']) - t + 0.2, arms=True)
-shot("S63 fingers twice as long as mine (its hand beside Ren's)", t, cam([VIS_IN[0] + 3.4, 2.8, VIS_IN[1] + 6.6], [VIS_IN[0] + 2.4, 2.4, VIS_IN[1] + 0.6]),
-     cam([VIS_IN[0] + 3.0, 2.8, VIS_IN[1] + 5.8], [VIS_IN[0] + 2.2, 2.4, VIS_IN[1] + 0.6]), fov=(48, 44), hand=0.02)
+shot("S63 fingers twice as long as mine (its claw beside Ren's hand)", t, cam([DOOR_X + 2.4, 4.8, 4.6], [DOOR_X + 2.2, 3.8, -6.8]),
+     cam([DOOR_X + 2.4, 4.7, 3.8], [DOOR_X + 2.2, 3.8, -6.8]), fov=(62, 58), hand=0.02)
 t = S(i['face'])
 fx(W(i['face'], 'hourglass'), 'sand'); fx(W(i['face'], 'hourglass'), 'sting')
-shot('S64 where its face should be, an hourglass, the sand running down (slow push)', t, cam([VIS_IN[0] + 0.6, 7.4, VIS_IN[1] + 6.4], [VIS_IN[0], 7.5, VIS_IN[1]]),
-     cam([VIS_IN[0] + 0.3, 7.4, VIS_IN[1] + 4.0], [VIS_IN[0], 7.5, VIS_IN[1]]), fov=(40, 34), ease='inout')
+YV = yaw_to(*VIS_IN, *REN_BACK)
+shot('S64 where its face should be, an hourglass, the sand running down (slow push)', t,
+     cam([VIS_IN[0] + fwd(YV + 60)[0] * 6.4, 7.6, VIS_IN[1] + fwd(YV + 60)[1] * 6.4], [VIS_IN[0], 7.5, VIS_IN[1]]),
+     cam([VIS_IN[0] + fwd(YV + 60)[0] * 4.6, 7.5, VIS_IN[1] + fwd(YV + 60)[1] * 4.6], [VIS_IN[0], 7.5, VIS_IN[1]]), fov=(42, 36), ease='inout')
 
 # ---------------------------------------------------------------- 67-73. it raised one long finger; pointed at Dad (one), Mom (two), me (three)
 t = S(i['raised'])
-place(t, 'ren', *REN_HALL, yaw_to(*REN_HALL, *VIS_IN)); face(t, 'ren', 'scared')
 place(t, 'dad', *DAD_SPOT, yaw_to(*DAD_SPOT, *VIS_IN)); face(t, 'dad', 'scared')
 place(t, 'mom', *MOM_STAIR, yaw_to(*MOM_STAIR, *VIS_IN), stair_h(MOM_STAIR[1])); face(t, 'mom', 'scared')
 model(t, 'visitor', 'visitor_point')
 limb(t + 0.1, 'visitor', 'armR', [-95, 0, 0], d=0.8, ease='inout'); fx(t + 0.1, 'whoosh')
-shot('S65 it raised one long finger (low, the arm rises)', t, cam([VIS_IN[0] - 5.0, 3.0, VIS_IN[1] + 5.0], [VIS_IN[0], 6.4, VIS_IN[1]]), cam([VIS_IN[0] - 4.4, 3.2, VIS_IN[1] + 4.0], [VIS_IN[0], 6.4, VIS_IN[1]]), fov=(58, 54))
-for key, cnt, who, spot, h_ in (('atdad', 'c1', 'dad', DAD_SPOT, 0.0), ('atmom', 'c2', 'mom', MOM_STAIR, stair_h(MOM_STAIR[1])), ('atme', 'c3', 'ren', REN_HALL, 0.0)):
+shot('S65 it raised one long finger (low, the arm rises)', t, cam([VIS_IN[0] - 6.0, 2.8, VIS_IN[1] + 3.6], [VIS_IN[0], 6.4, VIS_IN[1]]), cam([VIS_IN[0] - 5.4, 3.0, VIS_IN[1] + 3.0], [VIS_IN[0], 6.6, VIS_IN[1]]), fov=(60, 56))
+for key, cnt, who, spot, h_ in (('atdad', 'c1', 'dad', DAD_SPOT, 0.0), ('atmom', 'c2', 'mom', MOM_STAIR, stair_h(MOM_STAIR[1])), ('atme', 'c3', 'ren', REN_BACK, 0.0)):
     t = S(i[key])
     yv = yaw_to(*VIS_IN, *spot)
     pmove(t, 'visitor', [VIS_IN[0], 0.2, VIS_IN[1]], 0.5, yaw=yv, ease='inout')
     fx(t + 0.1, 'whoosh')
-    shot(f'S66 it pointed at {who} (over the Visitor\'s shoulder, along the arm)', t,
-         cam([VIS_IN[0] - fwd(yv)[0] * 4.0 + rgt(yv)[0] * 3.0, 8.4, VIS_IN[1] - fwd(yv)[1] * 4.0 + rgt(yv)[1] * 3.0], [spot[0], 4.4 + h_, spot[1]]),
-         cam([VIS_IN[0] - fwd(yv)[0] * 3.4 + rgt(yv)[0] * 2.6, 8.2, VIS_IN[1] - fwd(yv)[1] * 3.4 + rgt(yv)[1] * 2.6], [spot[0], 4.4 + h_, spot[1]]), fov=(56, 52))
+    # profile of the Visitor, its arm stretched across the frame toward the target
+    cy = 8.2 if who == 'ren' else 10.6
+    cp = [VIS_IN[0] - fwd(yv)[0] * 3.2 + rgt(yv)[0] * 1.8, cy, VIS_IN[1] - fwd(yv)[1] * 3.2 + rgt(yv)[1] * 1.8]
+    lk = A(who, 4.4)
+    shot(f'S66 it pointed at {who} (over its shoulder, along the arm)', t, cam(cp, lk), cam(add3(cp, [fwd(yv)[0] * 0.6, -0.2, fwd(yv)[1] * 0.6]), lk), fov=(60, 54))
     tc = S(i[cnt])
     face(tc, who, 'shock'); fx(tc, 'tick'); fx(tc, 'stone')
     fy = yaw_to(*spot, *VIS_IN)
-    shot(f'S67 {cnt}: {who} (snap close)', tc, cam(front_cam(spot[0], spot[1], fy, 6.0, 4.9 + h_, 0.4), A(who, 4.8)),
-         cam(front_cam(spot[0], spot[1], fy, 5.6, 4.9 + h_, 0.2), A(who, 4.8)), fov=(44, 34), ease='snap')
+    if who != 'ren':
+        place(tc - 0.05, who, *spot, fy, h_)
+    if who == 'ren':     # over the Visitor's shoulder (a camera in front of Ren would sit inside the Visitor)
+        ots = [VIS_IN[0] - fwd(yv)[0] * 3.4 + rgt(yv)[0] * 3.0, 9.0, VIS_IN[1] - fwd(yv)[1] * 3.4 + rgt(yv)[1] * 3.0]
+        shot(f'S67 {cnt}: {who} (over its shoulder, snap)', tc, cam(ots, A(who, 4.6)), cam(add3(ots, [fwd(yv)[0] * 0.4, -0.2, fwd(yv)[1] * 0.4]), A(who, 4.6)), fov=(44, 34), ease='snap')
+    else:
+        shot(f'S67 {cnt}: {who} (snap close)', tc, cam(front_cam(spot[0], spot[1], fy, 6.0, 5.0 + h_, 0.4), A(who, 4.8)),
+             cam(front_cam(spot[0], spot[1], fy, 5.7, 5.0 + h_, 0.2), A(who, 4.8)), fov=(44, 34), ease='snap')
 
 # ---------------------------------------------------------------- 74. then it turned, slowly, and walked up the stairs
 t = S(i['upstairs'])
@@ -864,89 +892,98 @@ pmove(t + 3.2, 'visitor', [STAIR_X, 0.95, -5.4], 0.5, yaw=180, stomp=8, freq=2.4
 pmove(t + 3.7, 'visitor', [STAIR_X, 9.2, 7.8], 3.2, yaw=180, stomp=8, freq=2.4)
 for k in range(8):
     fx(t + 1.2 + k * 0.6, 'step')
-shot('S68 then it turned, slowly, and walked up the stairs (wide, the family frozen)', t, cam([X0 - 4.0, 9.0, -12.0], [X0 + 6.0, 4.0, -4.0]),
-     cam([X0 - 2.0, 10.0, -11.0], [X0 + 14.0, 7.0, 3.0]), fov=(66, 62), ease='linear')
+shot('S68 then it turned, slowly, and walked up the stairs (wide, the family frozen)', t, cam([X0 - 4.0, 11.0, -12.0], [X0 + 6.0, 4.0, -4.0]),
+     cam([X0 - 2.0, 12.0, -11.0], [X0 + 14.0, 7.0, 3.0]), fov=(66, 62), ease='linear')
 
 # ---------------------------------------------------------------- 75-77. into my room; it opened my closet; Harold behind the clothes
+VIS_ROOM = (X1 - 4.4, 2.5)
+VIS_SIDE = (X1 - 4.6, -4.6)
+REN_ROOM = (X1 + 1.2, -1.0)
 t = S(i['room'])
 for who in ('dad', 'mom'):
     place(t, who, *OFF, 0)
-pplace(t, 'visitor', [X1 - 7.2, 0.2, -14.0], yaw=180)
-pmove(t + 0.05, 'visitor', [X1 - 7.2, 0.2, -10.6], 0.8, stomp=8, freq=2.6, pitch=-14)
-pmove(t + 0.85, 'visitor', [X1 - 6.2, 0.2, -4.0], 1.1, stomp=8, freq=2.6, pitch=0)
-pmove(t + 1.95, 'visitor', [X1 - 5.2, 0.2, 2.5], 1.0, yaw=90, stomp=8, freq=2.6)
+pplace(t, 'visitor', [X1 - 7.2, 0.2, -11.4], yaw=180, pitch=-14)
+pmove(t + 0.02, 'visitor', [X1 - 7.0, 0.2, -9.2], 0.5, stomp=8, freq=2.6, pitch=-14)
+pmove(t + 0.52, 'visitor', [X1 - 5.8, 0.2, -3.0], 1.0, stomp=8, freq=2.6, pitch=0)
+pmove(t + 1.52, 'visitor', [VIS_ROOM[0], 0.2, VIS_ROOM[1]], 0.9, yaw=90, stomp=8, freq=2.6)
 place(t, 'ren', X1 - 7.2, -13.0, 0); face(t, 'ren', 'scared')
-walk(t + 1.0, 'ren', X1 - 7.2, -8.8, 3.0)
-shot('S69 into my room (from inside the room, it ducks in)', t, cam([X1 + 4.0, 6.8, 4.0], [X1 - 7.2, 5.0, -10.0]), cam([X1 + 3.0, 6.6, 3.0], [X1 - 6.0, 5.0, -4.0]), fov=(62, 58))
+walk(t + 1.2, 'ren', *REN_ROOM, 3.0, yaw=yaw_to(*REN_ROOM, X1 - 9.0, 2.5))
+shot('S69 into my room (it ducks in)', t, cam([X1 + 6.0, 7.0, 5.4], [X1 - 7.0, 5.2, -9.6]), cam([X1 + 5.0, 6.8, 4.6], [X1 - 5.6, 5.2, -3.0]), fov=(62, 58))
 t = S(i['opened'])
-pplace(t, 'visitor', [X1 - 5.2, 0.2, 2.5], yaw=90)
+pplace(t, 'visitor', [VIS_ROOM[0], 0.2, VIS_ROOM[1]], yaw=90)
+place(t, 'ren', *REN_ROOM, yaw_to(*REN_ROOM, X1 - 9.0, 2.5)); face(t, 'ren', 'scared')
 model(t, 'visitor', 'visitor_grab')
 limb(t + 0.1, 'visitor', 'armR', [-55, 0, 0], d=0.5); limb(t + 0.1, 'visitor', 'armL', [-55, 0, 0], d=0.5)
 limb(t + 0.4, 'closet', 'doorL', [0, 100, 0], d=1.2, ease='inout'); limb(t + 0.5, 'closet', 'doorR', [0, -100, 0], d=1.2, ease='inout'); fx(t + 0.4, 'creak')
-shot('S70 it opened my closet (from behind the clothes, looking out)', t, cam([X1 + 1.6, 6.2, -1.6], [X1 - 9.0, 4.0, 2.5]), cam([X1 + 0.6, 5.8, -0.6], [X1 - 9.0, 4.0, 2.5]), fov=(58, 54))
+shot('S70 it opened my closet (side view)', t, cam([X1 - 3.0, 6.6, 9.0], [X1 - 8.0, 4.6, 2.5]), cam([X1 - 3.2, 6.4, 8.4], [X1 - 8.0, 4.6, 2.5]), fov=(60, 56))
 HAR = (X1 - 10.4, 2.5)
 t = S(i['there'])
 limb(t, 'visitor', 'armR', [0, 0, 0], d=0.5); limb(t, 'visitor', 'armL', [0, 0, 0], d=0.5)
+model(t, 'closet', 'closet_parted'); fx(t, 'rustle')
+pmove(t + 0.1, 'visitor', [VIS_SIDE[0], 0.2, VIS_SIDE[1]], 0.9, yaw=yaw_to(*VIS_SIDE, *HAR), stomp=6, freq=2.4)
 place(t, 'harold', HAR[0], HAR[1], -90, -1.1); anim(t, 'harold', 'sit', E(i['stay']) - t + 0.4); face(t, 'harold', 'neutral')
 Pp(t - 0.02, 'attach', 'drum', actor='harold', bone='rhand', offset=[0, -0.1, -0.3], rot=[-60, 0, 0]); Pp(t, 'show', 'drum')
 anim(t, 'harold', 'hold', E(i['there']) - t, arms=True)
 fx(W(i['there'], 'leftovers'), 'rustle')
-shot('S71 behind my clothes, sitting on the floor, eating our leftovers (push in past the Visitor)', t,
-     cam([X1 - 2.0, 4.4, 4.4], [X1 - 10.0, 2.2, 2.5]), cam([X1 - 4.4, 3.6, 3.6], [X1 - 10.2, 2.2, 2.5]), fov=(58, 50), ease='inout')
+shot('S71 behind my clothes, sitting on the floor, eating our leftovers (push in)', t,
+     cam([X1 - 1.0, 5.0, 6.4], [X1 - 10.0, 2.4, 2.5]), cam([X1 - 3.4, 4.0, 4.6], [X1 - 10.2, 2.4, 2.5]), fov=(58, 50), ease='inout')
 tman = W(i['there'], 'man')
-shot('S71b ...an old man in a brown cardigan (Harold, full)', tman - 0.3, cam([X1 - 5.2, 3.4, 2.4], A('harold', 2.6)), cam([X1 - 5.6, 3.2, 2.4], A('harold', 2.6)), fov=(50, 46), hand=0.02)
+shot('S71b ...an old man in a brown cardigan (Harold, full)', tman - 0.3, cam([X1 - 3.0, 5.0, 3.6], A('harold', 3.8)), cam([X1 - 3.4, 4.8, 3.4], A('harold', 3.8)), fov=(56, 52), hand=0.02)
 
 # ---------------------------------------------------------------- 78-83. grey skin; eyes like wet marbles; he smiled; "Hello, Ren. I'm Harold. Can I stay?"
+HC = lambda d, side=0.0, y=4.4: [HAR[0] + d, y, HAR[1] + side]
 t = S(i['grey'])
 face(t, 'harold', 'neutral')
-shot('S72 grey skin (close)', t, cam([X1 - 5.4, 3.0, 2.6], A('harold', 3.0)), cam([X1 - 5.8, 3.0, 2.6], A('harold', 3.0)), fov=(40, 36), ease='snap')
+shot('S72 grey skin (close)', t, cam(HC(5.8, 0.4), A('harold', 5.0)), cam(HC(5.6, 0.3), A('harold', 5.0)), fov=(42, 38), ease='snap')
 t = S(i['eyes'])
 fx(t, 'drip')
-shot('S73 eyes like wet marbles (closer)', t, cam([X1 - 5.8, 3.1, 2.5], A('harold', 3.1)), cam([X1 - 6.4, 3.1, 2.5], A('harold', 3.1)), fov=(34, 26), ease='snap')
+shot('S73 eyes like wet marbles (closer)', t, cam(HC(5.6, 0.1, 4.5), A('harold', 5.0)), cam(HC(5.6, 0.0, 4.5), A('harold', 5.0)), fov=(32, 24), ease='snap')
 t = S(i['smiled'])
 face(t, 'harold', 'smile'); fx(t, 'sting')
-place(t, 'ren', X1 - 6.8, -6.4, yaw_to(X1 - 6.8, -6.4, *HAR)); face(t, 'ren', 'scared')
-shot('S74 he smiled at me (his too-wide smile, slow push)', t, cam([X1 - 5.6, 3.2, 2.0], A('harold', 3.1)), cam([X1 - 6.2, 3.2, 2.1], A('harold', 3.1)), fov=(40, 34), ease='drift')
+shot('S74 he smiled at me (his too-wide smile, slow push)', t, cam(HC(6.4, -0.6, 4.6), A('harold', 5.0)), cam(HC(5.7, -0.4, 4.5), A('harold', 5.0)), fov=(40, 34), ease='drift')
 t = S(i['hello'])
 Pp(t, 'hide', 'drum')
 anim(t, 'harold', 'wave', 0.9, arms=True)
-shot('S75 "Hello, Ren." (Harold waves from the closet floor)', t, cam([X1 - 5.0, 3.6, 3.4], A('harold', 3.0)), cam([X1 - 5.4, 3.5, 3.2], A('harold', 3.0)), fov=(44, 40), hand=0.02)
+shot('S75 "Hello, Ren." (Harold waves from the closet floor)', t, cam(HC(6.0, 1.0, 4.8), A('harold', 4.8)), cam(HC(5.8, 0.8, 4.7), A('harold', 4.8)), fov=(46, 42), hand=0.02)
 t = S(i['harold'])
-shot("S76 \"I'm Harold.\" (Ren, terrified)", t, cam(front_cam(X1 - 6.8, -6.4, yaw_to(X1 - 6.8, -6.4, *HAR), 6.0, 4.8, 0.4), A('ren', 4.6)),
-     cam(front_cam(X1 - 6.8, -6.4, yaw_to(X1 - 6.8, -6.4, *HAR), 5.6, 4.8, 0.2), A('ren', 4.6)), fov=(44, 38), ease='snap')
+YRR = yaw_to(*REN_ROOM, *HAR)
+shot("S76 \"I'm Harold.\" (Ren, terrified)", t, cam(front_cam(*REN_ROOM, YRR, 6.0, 4.8, 0.4), A('ren', 4.6)),
+     cam(front_cam(*REN_ROOM, YRR, 5.7, 4.8, 0.2), A('ren', 4.6)), fov=(44, 38), ease='snap')
 t = S(i['stay'])
 face(t, 'harold', 'happy')
-shot('S77 "Can I stay?" (Harold, close, the grin)', t, cam([X1 - 5.8, 3.1, 2.3], A('harold', 3.1)), cam([X1 - 6.2, 3.1, 2.4], A('harold', 3.1)), fov=(38, 32), ease='drift')
+shot('S77 "Can I stay?" (Harold, close, the grin)', t, cam(HC(5.8, 0.2, 4.5), A('harold', 5.0)), cam(HC(5.6, 0.1, 4.5), A('harold', 5.0)), fov=(38, 32), ease='drift')
 
 # ---------------------------------------------------------------- 84-86. the Visitor grabbed him by the collar and dragged him out into the dark. He just waved.
 t = S(i['grabbed'])
 model(t, 'visitor', 'visitor_grab')
+pmove(t, 'visitor', [X1 - 5.4, 0.2, 2.5], 0.3, yaw=90, ease='out')
 limb(t + 0.05, 'visitor', 'armR', [-70, 0, 0], d=0.3); fx(t + 0.1, 'whoosh'); fx(t + 0.4, 'drag')
-place(t + 0.35, 'harold', X1 - 7.6, 2.5, -90, 0.0); face(t + 0.35, 'harold', 'smile')
-shot('S78 the Visitor grabbed him by the collar (snap)', t, cam([X1 - 2.6, 7.4, 7.0], [X1 - 7.0, 5.0, 2.5]), cam([X1 - 2.8, 7.0, 6.4], [X1 - 7.0, 5.0, 2.5]), fov=(58, 54), ease='snap')
-# down the stairs (house set): the Visitor walks down, Harold backwards in front of it, held by the collar
+place(t + 0.35, 'harold', X1 - 8.0, 2.5, -90, 0.0); face(t + 0.35, 'harold', 'smile')
+shot('S78 the Visitor grabbed him by the collar (snap)', t, cam([X1 - 3.0, 7.6, 9.0], [X1 - 7.0, 5.0, 2.5]), cam([X1 - 3.2, 7.2, 8.4], [X1 - 7.0, 5.0, 2.5]), fov=(60, 56), ease='snap')
 tst = W(i['grabbed'], 'stairs')
 place(tst - 0.6, 'ren', *OFF, 0)
-pplace(tst - 0.6, 'visitor', [STAIR_X, 9.34, 9.6], yaw=0)
-pmove(tst - 0.55, 'visitor', [STAIR_X, 9.2, 7.8], 0.4, yaw=0, stomp=8, freq=2.6)
-pmove(tst - 0.15, 'visitor', [STAIR_X, 0.95, -5.4], 2.0, yaw=0, stomp=8, freq=2.6)
-place(tst - 0.6, 'harold', STAIR_X, 7.4, 180, stair_h(7.4)); face(tst - 0.6, 'harold', 'smile')
-walk(tst - 0.15, 'harold', STAIR_X, -7.6, 7.6, h=0.0, yaw=180)
-shot('S78b ...and dragged him down the stairs (from the hall)', tst - 0.6, cam([X0 + 6.0, 4.0, -11.0], [STAIR_X, 8.0, 4.0]), cam([X0 + 6.6, 3.4, -11.6], [STAIR_X, 4.0, -4.0]), fov=(60, 56), ease='linear')
+pplace(tst - 0.6, 'visitor', [STAIR_X, 9.2, 7.8], yaw=0)
+pmove(tst - 0.55, 'visitor', [STAIR_X, 0.95, -5.4], 2.0, yaw=0, stomp=8, freq=2.6)
+place(tst - 0.6, 'harold', STAIR_X, 10.2, 180, stair_h(10.2)); face(tst - 0.6, 'harold', 'smile')
+walk(tst - 0.55, 'harold', STAIR_X, 7.8, 5.0, h=stair_h(7.8), yaw=180)
+walk(tst - 0.07, 'harold', STAIR_X, -3.6, 6.6, h=stair_h(-3.6), yaw=180)
+shot('S78b ...and dragged him down the stairs (from the hall)', tst - 0.6, cam([X0 + 4.0, 5.0, -12.0], [STAIR_X, 8.0, 4.0]), cam([X0 + 4.6, 4.0, -12.4], [STAIR_X, 4.0, -4.0]), fov=(62, 58), ease='linear')
 tout = W(i['grabbed'], 'door')
+REN_WATCH = (DOOR_X + 5.0, -4.6)
 door_open(tout - 0.8, 'house_door', -88, d=0.4); fx(tout - 0.8, 'door')
-pplace(tout - 0.6, 'visitor', [DOOR_X + 1.4, 0.2, -9.0], yaw=yaw_to(DOOR_X + 1.4, -9.0, DOOR_X, -20.0))
-pmove(tout - 0.55, 'visitor', [DOOR_X, 0.2, -13.0], 0.9, stomp=8, freq=2.6, pitch=-26)
-pmove(tout + 0.35, 'visitor', [DOOR_X, 0.2, -22.0], 1.8, stomp=8, freq=2.6, pitch=0)
-place(tout - 0.6, 'harold', DOOR_X + 1.8, -6.2, yaw_to(DOOR_X + 1.8, -6.2, *REN_HALL)); face(tout - 0.6, 'harold', 'smile')
-walk(tout - 0.5, 'harold', DOOR_X, -12.0, 5.0, yaw=180); walk(tout - 0.5 + 6.1 / 5.0, 'harold', DOOR_X, -20.0, 5.0, yaw=180)
-place(tout - 0.6, 'ren', REN_HALL[0] + 2.0, REN_HALL[1] + 2.0, yaw_to(REN_HALL[0] + 2.0, REN_HALL[1] + 2.0, DOOR_X, -14.0)); face(tout - 0.6, 'ren', 'scared')
-shot('S78c ...out the door, and into the dark (Ren in the foreground)', tout - 0.6, cam([DOOR_X + 6.0, 5.6, -1.0], [DOOR_X, 4.6, -13.0]), cam([DOOR_X + 5.4, 5.6, -2.4], [DOOR_X, 4.2, -16.0]), fov=(58, 54), ease='linear')
+pplace(tout - 0.6, 'visitor', [DOOR_X + 1.0, 0.2, -6.4], yaw=yaw_to(DOOR_X + 1.0, -6.4, DOOR_X, -14.0))
+pmove(tout - 0.55, 'visitor', [DOOR_X, 0.2, -11.6], 0.9, stomp=8, freq=2.6)
+pmove(tout + 0.35, 'visitor', [DOOR_X, 0.2, -14.4], 0.6, stomp=8, freq=2.6, pitch=-26)
+pmove(tout + 0.95, 'visitor', [DOOR_X, 0.2, -23.0], 1.6, stomp=8, freq=2.6, pitch=0)
+place(tout - 0.6, 'harold', DOOR_X + 0.6, -4.2, 180); face(tout - 0.6, 'harold', 'smile')
+walk(tout - 0.55, 'harold', DOOR_X, -9.4, 5.6, yaw=180); walk(tout - 0.55 + 5.2 / 5.6, 'harold', DOOR_X, -21.0, 5.0, yaw=180)
+place(tout - 0.6, 'ren', *REN_WATCH, yaw_to(*REN_WATCH, DOOR_X, -14.0)); face(tout - 0.6, 'ren', 'scared')
+shot('S78c ...out the door, and into the dark (Ren in the foreground)', tout - 0.6, cam([DOOR_X + 9.0, 6.0, 0.4], [DOOR_X, 4.6, -13.0]), cam([DOOR_X + 8.4, 6.0, -1.0], [DOOR_X, 4.2, -16.0]), fov=(60, 56), ease='linear')
 smoke(tout + 0.4, [DOOR_X, 1.6, -17.0], d=2.4, n=20, size=2.6)
 t = S(i['scream'])
 face(t, 'harold', 'smile')
-shot("S79 Harold didn't scream (on the porch, his calm face)", t, cam(front_cam(DOOR_X, -17.0, 180, 6.4, 4.8, 0.6), A('harold', 4.6)),
-     cam(front_cam(DOOR_X, -18.6, 180, 6.4, 4.8, 0.4), A('harold', 4.6)), fov=(46, 42), ease='linear')
+shot("S79 Harold didn't scream (on the porch, his calm face)", t, cam([DOOR_X + 0.6, 4.8, -10.4], A('harold', 4.6)),
+     cam([DOOR_X + 0.4, 4.8, -11.2], A('harold', 4.6)), fov=(46, 42), ease='linear')
 t = S(i['waved'])
 anim(t, 'harold', 'wave', E(i['waved']) - t + 0.6, arms=True); face(t, 'harold', 'happy')
 fx(E(i['waved']) - 0.1, 'door')
@@ -956,32 +993,34 @@ shot('S80 he just waved (through the doorway, swallowed by the mist)', t, cam([D
 # ---------------------------------------------------------------- 87-91. the next night, three knocks. Mom, Dad, me. Mom was right.
 t = S(i['next'])
 Pp(t, 'hide', 'visitor'); place(t, 'harold', *OFF, 0)
-place(t, 'ren', REN_AT_DOOR[0], REN_AT_DOOR[1] + 0.6, 0); face(t, 'ren', 'neutral')
-place(t, 'dad', REN_AT_DOOR[0] + 4.6, REN_AT_DOOR[1] + 2.8, yaw_to(REN_AT_DOOR[0] + 4.6, REN_AT_DOOR[1] + 2.8, DOOR_X, -14.0)); face(t, 'dad', 'neutral')
-place(t, 'mom', REN_AT_DOOR[0] - 4.6, REN_AT_DOOR[1] + 3.4, yaw_to(REN_AT_DOOR[0] - 4.6, REN_AT_DOOR[1] + 3.4, DOOR_X, -14.0)); face(t, 'mom', 'neutral')
+MOM_N, DAD_N = (DOOR_X - 2.4, -4.2), (DOOR_X + 8.4, -4.4)
+place(t, 'ren', *REN_WAIT, Y_WAIT); face(t, 'ren', 'neutral')
+place(t, 'dad', *DAD_N, yaw_to(*DAD_N, DOOR_X, -14.0)); face(t, 'dad', 'neutral')
+place(t, 'mom', *MOM_N, yaw_to(*MOM_N, DOOR_X, -14.0)); face(t, 'mom', 'neutral')
 clock(t, 12, 0)
 tthr = W(i['next'], 'three')
 for k in range(3):
     knock(tthr + k * 0.3)
 face(tthr + 1.0, 'ren', 'happy')
-shot('S81 the next night, three knocks (the whole family at the door)', t, cam([DOOR_X + 1.6, 7.6, 2.0], [DOOR_X, 4.4, -12.0]), cam([DOOR_X + 1.0, 6.8, 0.6], [DOOR_X, 4.4, -12.0]), fov=(62, 56))
+shot('S81 the next night, three knocks (the whole family at the door)', t, cam([DOOR_X + 3.0, 8.0, 5.6], [DOOR_X + 2.0, 4.4, -12.0]), cam([DOOR_X + 2.6, 7.4, 4.4], [DOOR_X + 2.0, 4.4, -12.0]), fov=(62, 58))
 t = S(i['mdm2'])
-face(t, 'mom', 'happy'); face(t, 'dad', 'happy')
+for who, sp in (('mom', MOM_N), ('dad', DAD_N)):
+    turn(t - 0.1, who, 180, d=0.3); face(t, who, 'happy')
+turn(t - 0.1, 'ren', 180, d=0.3); face(t, 'ren', 'happy')
 fx(W(i['mdm2'], 'Mom'), 'pop'); fx(W(i['mdm2'], 'Dad'), 'pop'); fx(W(i['mdm2'], 'me'), 'pop')
-shot('S82 Mom, Dad, me (pan across the three of them)', t, cam([DOOR_X - 4.6, 5.4, -6.0], A('mom', 4.4)), cam([DOOR_X + 4.0, 5.4, -6.0], A('dad', 4.4)), fov=(50, 50), ease='linear')
+shot('S82 Mom, Dad, me (they turn round, pan across the three of them)', t, cam([MOM_N[0], 5.4, MOM_N[1] + 7.4], A('mom', 4.4)), cam([DAD_N[0], 5.4, DAD_N[1] + 7.4], A('dad', 4.4)), fov=(52, 52), ease='linear')
 t = S(i['right'])
-walk(t, 'mom', REN_AT_DOOR[0] - 1.4, REN_AT_DOOR[1] + 2.6, 4.0); anim(t + 0.5, 'mom', 'hug', E(i['right']) - t + 0.4, arms=True)
+walk(t, 'mom', REN_WAIT[0] - 2.6, REN_WAIT[1] + 0.6, 4.0); anim(t + 0.6, 'mom', 'hug', E(i['right']) - t + 0.4, arms=True)
 face(t, 'mom', 'happy'); face(t, 'ren', 'happy')
-shot('S83 Mom was right (Mom hugs Ren)', t, cam(front_cam(REN_AT_DOOR[0] - 0.4, REN_AT_DOOR[1] + 1.6, 200, 7.4, 5.0), A('ren', 4.4)),
-     cam(front_cam(REN_AT_DOOR[0] - 0.4, REN_AT_DOOR[1] + 1.6, 200, 6.4, 5.0), A('ren', 4.4)), fov=(52, 46), orbit=10)
+shot('S83 Mom was right (Mom hugs Ren)', t, cam([REN_WAIT[0] - 1.2, 5.6, REN_WAIT[1] + 8.4], A('ren', 4.4)), cam([REN_WAIT[0] - 1.2, 5.4, REN_WAIT[1] + 7.4], A('ren', 4.4)), fov=(54, 48), orbit=10)
 t = S(i['scare'])
 light(t, 'moon')
 for who in ('mom', 'dad', 'ren'):
     place(t, who, *OFF, 0)
 Pp(t, 'show', 'ren_print')
 pplace(t, 'visitor', [-30.0, 0.2, -10.8], yaw=90)
-pmove(t + 0.05, 'visitor', [-56.0, 0.2, -10.8], (E(i['keep']) - t) * 1.0 + 0.5, yaw=90, stomp=8, freq=2.2)
-shot('S84 it was never counting to scare us (the handprint, pull back to the street)', t, cam([-15.36, 5.0, -21.0], [-15.5, 4.6, -27.0]), cam([-10.0, 9.0, -6.0], [-24.0, 6.0, -16.0]), fov=(44, 60), ease='inout')
+pmove(t + 0.05, 'visitor', [-56.0, 0.2, -10.8], (E(i['keep']) - t) + 0.5, yaw=90, stomp=8, freq=2.2)
+shot('S84 it was never counting to scare us (the handprint, pull back to the street)', t, cam([-15.36, 5.0, -21.0], [-15.5, 4.6, -27.0]), cam([-10.0, 9.0, -4.0], [-24.0, 6.0, -16.0]), fov=(44, 60), ease='inout')
 t = S(i['keep'])
 shot('S85 it was counting to keep us safe (the Visitor walks away down the street in the mist)', t, cam([-26.0, 4.0, 4.0], [-40.0, 6.0, -10.8]), cam([-28.0, 3.6, 3.0], [-48.0, 6.0, -10.8]), fov=(52, 48), ease='linear')
 fx(t, 'wind')
@@ -990,14 +1029,14 @@ fx(t, 'wind')
 t = S(i['andpell'])
 Pp(t, 'hide', 'visitor'); Pp(t, 'hide', 'ren_print')
 light(t, 'day')
-shot("S86 and Mrs. Pell? (her house, quiet, day)", t, cam([120.0, 9.0, 4.0], [128.0, 12.0, -30.0]), cam([121.0, 8.0, 1.0], [127.0, 10.0, -30.0]), fov=(62, 58))
+shot("S86 and Mrs. Pell? (her house, quiet, day)", t, cam([118.0, 9.0, 6.0], [128.0, 12.0, -30.0]), cam([119.0, 8.0, 3.0], [127.0, 10.0, -30.0]), fov=(62, 58))
 t = S(i['cried'])
 light(t, 'nightin')
 model(t, 'ptable', 'pell_table_one')
 place(t, 'pell', X2, -2.9, 180, 0.2); anim(t, 'pell', 'sit', E(i['cried']) - t + 0.3); face(t, 'pell', 'cry')
 anim(t, 'pell', 'sob', E(i['cried']) - t + 0.3, arms=True); fx(t, 'heartbeat')
 act(t, 'fx', kind='tears', at={'actor': 'pell', 'y': 4.6}, d=E(i['cried']) - t + 0.3)
-shot('S87 she cried for a week (at her table, alone)', t, cam(front_cam(X2, -2.9, 180, 6.2, 5.2, 0.6), A('pell', 4.2)), cam(front_cam(X2, -2.9, 180, 5.6, 5.0, 0.4), A('pell', 4.3)), fov=(48, 42), ease='drift')
+shot('S87 she cried for a week (at her table, alone)', t, cam([X2 + 2.6, 6.4, 5.6], A('pell', 4.2)), cam([X2 + 2.0, 6.0, 4.8], A('pell', 4.3)), fov=(50, 44), ease='drift')
 
 # ---------------------------------------------------------------- 95-99. last night: three tiny knocks at Mrs. Pell's; "Welcome home, Harold."
 t = S(i['lastnight'])
@@ -1006,31 +1045,33 @@ light(t, 'moon')
 place(t, 'ren', 104.0, -10.6, -90); walk(t + 0.05, 'ren', 116.0, -10.6, 5.0)
 theard = W(i['lastnight'], 'heard')
 turn(theard - 0.2, 'ren', 0, d=0.3); face(theard, 'ren', 'shock')
-shot("S88 last night I walked past her house at midnight (tracking, the turret)", t, cam([102.0, 6.0, 2.0], {'actor': 'ren', 'y': 4.4}), cam([112.0, 6.0, 2.0], {'actor': 'ren', 'y': 4.4}), fov=(54, 52), ease='linear')
+shot("S88 last night I walked past her house at midnight (tracking)", t, cam([100.0, 6.0, 2.0], {'actor': 'ren', 'y': 4.4}), cam([110.0, 6.0, 2.0], {'actor': 'ren', 'y': 4.4}), fov=(56, 54), ease='linear')
 t = S(i['tiny'])
+place(t, 'ren', *OFF, 0)
 place(t, 'harold', 122.64, -23.6, 0, 0.6); face(t, 'harold', 'smile')
 for k in range(3):
     anim(t + k * 0.3, 'harold', 'tap', 0.25, arms=True)
     knock(t + 0.05 + k * 0.3, 'pell_door', amp=0.6, soft=True)
-shot('S89 three tiny knocks (a small grey figure at her door)', t, cam([122.0, 5.2, -14.6], [122.64, 4.0, -26.0]), cam([122.2, 5.0, -16.6], [122.64, 4.0, -26.0]), fov=(50, 44), ease='out')
+shot('S89 three tiny knocks (a small grey figure at her door)', t, cam([117.6, 6.8, -11.6], [122.64, 4.6, -25.6]), cam([118.4, 6.4, -13.6], [122.64, 4.6, -25.6]), fov=(58, 52), ease='out')
 t = S(i['notv'])
-place(t, 'ren', 113.8, -14.6, yaw_to(113.8, -14.6, 122.64, -23.6)); face(t, 'ren', 'scared')
-shot("S90 not the Visitor's (Ren, hidden behind her bushes)", t, cam(front_cam(113.8, -14.6, yaw_to(113.8, -14.6, 122.64, -23.6), 6.0, 4.4, 0.6), A('ren', 4.4)),
-     cam(front_cam(113.8, -14.6, yaw_to(113.8, -14.6, 122.64, -23.6), 5.6, 4.4, 0.3), A('ren', 4.4)), fov=(46, 40), ease='snap')
+RB = (113.8, -14.6)
+place(t, 'ren', *RB, yaw_to(*RB, 122.64, -23.6)); face(t, 'ren', 'scared')
+shot("S90 not the Visitor's (Ren, hidden by her bushes)", t, cam(front_cam(*RB, yaw_to(*RB, 122.64, -23.6), 6.0, 4.4, 0.6), A('ren', 4.4)),
+     cam(front_cam(*RB, yaw_to(*RB, 122.64, -23.6), 5.7, 4.4, 0.3), A('ren', 4.4)), fov=(48, 42), ease='snap')
 t = S(i['welcome'])
 place(t, 'ren', *OFF, 0)
 door_open(t + 0.1, 'pell_door', -82, d=0.6); fx(t + 0.1, 'creak')
 place(t + 0.2, 'pell', 122.64, -28.4, 180, 0.7); face(t + 0.2, 'pell', 'happy')
 twel = W(i['welcome'], 'Welcome')
-shot('S91 she opened the door, smiled (from behind Harold)', t, cam([123.6, 5.6, -19.0], A('pell', 4.9)), cam([123.2, 5.6, -20.6], A('pell', 4.9)), fov=(50, 44))
-shot('S91b "Welcome home, Harold." (Mrs. Pell, close)', twel - 0.2, cam(front_cam(122.64, -28.4, 180, 6.0, 6.0, -0.5), A('pell', 4.9)),
-     cam(front_cam(122.64, -28.4, 180, 5.6, 6.0, -0.3), A('pell', 4.9)), fov=(44, 38), ease='drift')
+shot('S91 she opened the door, smiled (past Harold)', t, cam([125.6, 6.4, -17.0], A('pell', 4.9)), cam([125.0, 6.2, -18.6], A('pell', 4.9)), fov=(52, 46))
+shot('S91b "Welcome home, Harold." (Mrs. Pell, close)', twel - 0.2, cam(front_cam(122.64, -28.4, 180, 7.2, 6.6, -2.8), A('pell', 4.9)),
+     cam(front_cam(122.64, -28.4, 180, 7.0, 6.6, -2.6), A('pell', 4.9)), fov=(40, 34), ease='drift')
 t = S(i['tonight'])
 walk(t + 0.05, 'harold', 122.64, -27.6, 2.4, h=0.7)
 door_close(t + 1.4, 'pell_door', d=0.5); fx(t + 1.6, 'door')
 place(t + 1.5, 'harold', *OFF, 0); place(t + 1.5, 'pell', *OFF, 0)
 fx(E(i['tonight']) - 0.6, 'knock'); fx(E(i['tonight']) - 0.25, 'knock'); fx(E(i['tonight']) + 0.2, 'sting')
-shot('S92 tonight, her house gets two knocks again (crane up to the lit turret window)', t, cam([122.64, 5.6, -16.0], [122.64, 4.6, -27.0]), cam([130.0, 22.0, -4.0], [138.0, 15.0, -29.0]), fov=(52, 58), ease='inout')
+shot('S92 tonight, her house gets two knocks again (crane up to the lit turret window)', t, cam([121.6, 5.8, -14.4], [122.64, 4.6, -27.0]), cam([128.0, 22.0, -2.0], [138.0, 15.0, -29.0]), fov=(54, 60), ease='inout')
 
 # ---------------------------------------------------------------- lip sync spans
 for who, (a, b) in zip(SPEAKERS, talk_spans):

@@ -1432,7 +1432,7 @@ def alarm_clock(t='12:00'):
             P('Block', [0.2, 0.06, 0.4], [-0.4, 0.03, 0], [40, 40, 44]), P('Block', [0.2, 0.06, 0.4], [0.4, 0.03, 0], [40, 40, 44])]
 
 
-def closet():
+def closet(parted=False):
     """Ren's closet: a tall two-door wardrobe (5.2 wide, 7.6 tall, 3 deep), origin ground centre, front -Z.
     Doors: limbs 'doorL' (hinge at x -2.6) and 'doorR' (hinge at x +2.6): open them outward with rot [0, 100, 0] / [0, -100, 0].
     Inside: dark back, a rail with shirts and a hoodie on hangers (hanging down to y 3.4), a shelf with boxes, shoes on the floor;
@@ -1446,6 +1446,9 @@ def closet():
     clothes = [(-1.9, [220, 60, 60], 'tee'), (-1.45, [60, 120, 210], 'tee'), (-1.0, [240, 200, 60], 'long'), (-0.55, [90, 170, 90], 'tee'),
                (-0.1, [250, 250, 250], 'tee'), (0.35, [150, 90, 200], 'long'), (0.85, [70, 70, 80], 'hoodie'), (1.45, [200, 120, 60], 'long'),
                (1.9, [60, 160, 170], 'tee')]
+    if parted:     # shoved to both ends of the rail (the Visitor's reveal): a gap in the middle
+        neg = [c for c in clothes if c[0] < 0.1]; pos = [c for c in clothes if c[0] >= 0.1]
+        clothes = [(-2.25 + k * 0.24, c, kd) for k, (_, c, kd) in enumerate(neg)] + [(2.2 - (len(pos) - 1 - k) * 0.28, c, kd) for k, (_, c, kd) in enumerate(pos)]
     for (x, c, kind) in clothes:
         d.append(P('Block', [0.04, 0.24, 0.04], [x, 6.17, 0.1], [160, 160, 166], 'Metal'))                       # hook
         d.append(P('Block', [0.05, 0.08, 1.2], [x, 5.98, 0.1], [170, 130, 90], 'Wood'))                        # hanger bar
@@ -1601,6 +1604,7 @@ M['doormat'] = doormat()
 M['alarm_1200'] = alarm_clock('12:00')
 M['alarm_1159'] = alarm_clock('11:59')
 M['closet'] = closet()
+M['closet_parted'] = closet(parted=True)
 M['fridge'] = fridge(True)
 M['fridge_empty'] = fridge(False)
 M['takeout'] = takeout()
