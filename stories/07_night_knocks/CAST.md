@@ -40,10 +40,12 @@ Sheets: `cast.jpg` (fronts), `sheets/cast_3d.jpg` (front / 3/4 / side / back), `
 - Skin: brown. Face **confident** (stubble, raised brow). Hair **mail_cap**: navy postal cap with a black band and a gold badge.
 - Outfit: light-blue shirt, navy collar trim, pocket and sleeve hems, heart patch, crossbody mail satchel, navy shorts, white knee socks.
 
-## The Visitor (monster, prop model `visitor`, `visitor_point`, `visitor_grab`)
-- ~8.4 studs tall (ducks under the 7.4-stud front door). Long dripping grey double-breasted trench coat, collar up, belt,
-  pale hands with very long fingers, a smooth white oval mask with a black keyhole where the mouth should be,
-  wet black strands down the back of its head. Limb tags armL/armR/legL/legR/head. Leaves wet handprints.
+## The Visitor (monster, prop model `visitor`, `visitor_point`, `visitor_grab`; design from the user's sketch)
+- ~8.4 studs to the head, ~9.4 with the hat (ducks under the 7.4-stud front door). Long dripping grey double-breasted trench coat,
+  collar up, belt; pale hands with very long, fanned-out claw fingers.
+- **Its face is an hourglass**: a round black head, bone-white caps top and bottom, the glass as a white X, glowing gold sand
+  in both bulbs and a thin stream running down (Neon: give it a halo at night). Wide-brimmed black hat with a tall round crown.
+- Limb tags armL/armR/legL/legR/head. Leaves wet handprints.
 
 ## Background NPCs (keep the same in every shot)
 - The family next door: two parents and six kids in pajamas, lined up at their door.
