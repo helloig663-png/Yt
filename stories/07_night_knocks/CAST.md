@@ -43,8 +43,9 @@ Sheets: `cast.jpg` (fronts), `sheets/cast_3d.jpg` (front / 3/4 / side / back), `
 ## The Visitor (monster, prop model `visitor`, `visitor_point`, `visitor_grab`; design from the user's sketch)
 - ~8.4 studs to the head, ~9.4 with the hat (ducks under the 7.4-stud front door). Long dripping grey double-breasted trench coat,
   collar up, belt; pale hands with very long, fanned-out claw fingers.
-- **Its face is an hourglass**: a round black head, bone-white caps top and bottom, the glass as a white X, glowing gold sand
-  in both bulbs and a thin stream running down (Neon: give it a halo at night). Wide-brimmed black hat with a tall round crown.
+- **Its head IS a 3D hourglass** (user's sketch, then "make it 3D"): bone-white caps and four posts, see-through glass bulbs,
+  glowing gold sand heaped in the bottom bulb, a little left in the top, a thin stream through the neck (Neon: give it a halo at
+  night). A wide-brimmed black hat with a tall round crown sits on the top cap.
 - Limb tags armL/armR/legL/legR/head. Leaves wet handprints.
 
 ## Background NPCs (keep the same in every shot)

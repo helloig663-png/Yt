@@ -1252,37 +1252,41 @@ def visitor(hand='open'):
             fb = fa * 1.5                                # the tips curl a little further out, like claws
             d.append(P('Block', [0.11, L2, 0.1], [kx - s * 0.04, ky - math.cos(fb) * L2 / 2, kz - math.sin(fb) * L2 / 2], SKIN, tag=tag, pivot=piv, rot=[math.degrees(fb), 0, s * 8]))
             d.append(P('Ball', [0.13, 0.13, 0.13], [kx, ky, kz], [200, 198, 192], tag=tag, pivot=piv))   # knuckle
-    # head (user's sketch): a round dark head whose face IS an hourglass - bone-white caps top and bottom, glass outline,
-    # glowing sand running from the top bulb into the bottom one - under a wide-brimmed hat with a tall round crown
+    # head (user's sketch, then "make the hourglass 3D"): the whole head IS a 3D hourglass - bone-white caps and four posts,
+    # see-through glass bulbs, glowing gold sand heaped in the bottom bulb, a little left in the top one, a thin stream between -
+    # with the wide-brimmed hat sitting on the top cap
     hp = [0, 6.5, 0]
-    HEAD, BONE, GL, SAND = [26, 26, 30], [236, 230, 214], [214, 236, 248], [255, 196, 80]
-    d.append(P('Block', [0.5, 0.45, 0.5], [0, 6.55, 0.05], HEAD, tag='head', pivot=hp))
-    d.append(P('Ball', [1.42, 1.56, 1.2], [0, 7.4, 0.02], HEAD, tag='head', pivot=hp))
-    d.append(P('Cylinder', [0.08, 1.34, 1.34], [0, 7.38, -0.6], HEAD, tag='head', pivot=hp, rot=[0, 90, 0]))   # flat face disc
-    fz = -0.67                                   # the face plane (just in front of the ball)
-    cy, hh, hw = 7.38, 0.5, 0.44                 # hourglass centre, half height, half width
-    for sy in (1, -1):                           # caps
-        d.append(P('Block', [hw * 2 + 0.22, 0.13, 0.12], [0, cy + sy * (hh + 0.06), fz + 0.02], BONE, tag='head', pivot=hp, name='hourglass'))
-    L = math.hypot(hw, hh)
-    ang = math.degrees(math.atan2(hh, hw))
-    for sx in (1, -1):                           # the glass: two triangles meeting at the neck (an X with the caps)
-        for sy in (1, -1):
-            d.append(P('Block', [L, 0.06, 0.05], [sx * hw / 2, cy + sy * hh / 2, fz], GL, 'Neon', tag='head', pivot=hp, rot=[0, 0, sx * sy * ang], name='hourglass'))
-    # sand: the bottom of the top bulb (narrow near the neck) and a heap in the bottom bulb, in little pixel steps
-    for k in range(4):
-        y0 = cy + 0.06 + k * 0.07
-        w = 2 * (y0 - cy) * hw / hh * 0.92
-        d.append(P('Block', [max(w, 0.05), 0.07, 0.04], [0, y0 + 0.035, fz + 0.005], SAND, 'Neon', tag='head', pivot=hp, name='sand'))
-    for k in range(4):
-        y0 = cy - hh + k * 0.075
-        w = 2 * (cy - y0 - 0.075) * hw / hh * 0.92 * (1 - k * 0.12)
-        d.append(P('Block', [max(w, 0.05), 0.075, 0.04], [0, y0 + 0.0375, fz + 0.005], SAND, 'Neon', tag='head', pivot=hp, name='sand'))
-    d.append(P('Block', [0.035, hh - 0.25, 0.03], [0, cy - (hh - 0.25) / 2, fz + 0.005], SAND, 'Neon', tag='head', pivot=hp, name='sand'))   # the falling stream
-    # hat: wide thin brim + tall round-topped crown + band
-    d.append(P('Cylinder', [0.16, 2.9, 2.9], [0, 8.1, 0.0], HEAD, tag='head', pivot=hp, rot=[0, 0, 90], name='hat'))
-    d.append(P('Cylinder', [0.9, 1.12, 1.12], [0, 8.6, 0.02], HEAD, tag='head', pivot=hp, rot=[0, 0, 90], name='hat'))
-    d.append(P('Ball', [1.12, 0.66, 1.06], [0, 9.04, 0.02], HEAD, tag='head', pivot=hp, name='hat'))
-    d.append(P('Cylinder', [0.16, 1.16, 1.16], [0, 8.27, 0.02], [60, 64, 70], tag='head', pivot=hp, rot=[0, 0, 90], name='hat'))
+    DARK, BONE, GLASS, SAND = [26, 26, 30], [236, 230, 214], [190, 220, 240], [255, 168, 36]
+    V = lambda shape, size, pos, color, mat='SmoothPlastic', **kw: d.append(P(shape, size, pos, color, mat, tag='head', pivot=hp, **kw))
+    up = [0, 0, 90]                                      # Cylinder axis is X: this stands it upright
+    V('Block', [0.5, 0.3, 0.5], [0, 6.5, 0.05], DARK)    # neck
+    yb, yt = 6.72, 8.4                                   # bottom / top cap centres
+    for y in (yb, yt):
+        V('Cylinder', [0.16, 1.76, 1.76], [0, y, 0], BONE, rot=up, name='hourglass')
+        V('Cylinder', [0.06, 1.86, 1.86], [0, y + (0.1 if y == yt else -0.1), 0], BONE, rot=up, name='hourglass')   # lip
+    for k in range(4):                                   # posts
+        a_ = math.radians(45 + k * 90)
+        V('Cylinder', [yt - yb, 0.12, 0.12], [math.sin(a_) * 0.76, (yb + yt) / 2, -math.cos(a_) * 0.76], BONE, rot=up, name='hourglass')
+        for y in (yb + 0.16, yt - 0.16):
+            V('Ball', [0.18, 0.14, 0.18], [math.sin(a_) * 0.76, y, -math.cos(a_) * 0.76], BONE, name='hourglass')
+    ym = (yb + yt) / 2                                   # the neck of the glass
+    rb = (ym - yb - 0.08) / 2                            # bulb half-height
+    cb, ct = yb + 0.08 + rb, ym + rb
+    for c in (cb, ct):
+        V('Ball', [1.32, rb * 2, 1.32], [0, c, 0], GLASS, 'Glass', transp=0.6, name='glass')
+    V('Cylinder', [0.16, 0.16, 0.16], [0, ym, 0], GLASS, 'Glass', transp=0.5, rot=up, name='glass')
+    # sand: a mound in the bottom bulb (ellipsoid + stepped heap), a little in the top bulb, the stream through the neck
+    V('Ball', [1.1, rb * 1.2, 1.1], [0, cb - rb * 0.38, 0], SAND, 'Neon', name='sand')
+    for k, (w, h) in enumerate([(0.86, 0.1), (0.6, 0.1), (0.34, 0.1)]):
+        V('Cylinder', [h, w, w], [0, cb - rb * 0.1 + k * 0.09, 0], SAND, 'Neon', rot=up, name='sand')
+    V('Ball', [0.66, rb * 0.7, 0.66], [0, ct - rb * 0.55, 0], SAND, 'Neon', name='sand')
+    V('Cylinder', [ym - cb + 0.1, 0.06, 0.06], [0, (ym + cb) / 2 + 0.05, 0], SAND, 'Neon', rot=up, name='sand')
+    # hat: wide brim + tall round-topped crown + band, resting on the top cap
+    hb = yt + 0.16
+    V('Cylinder', [0.16, 2.9, 2.9], [0, hb, 0], DARK, rot=up, name='hat')
+    V('Cylinder', [0.9, 1.12, 1.12], [0, hb + 0.5, 0.02], DARK, rot=up, name='hat')
+    V('Ball', [1.12, 0.66, 1.06], [0, hb + 0.94, 0.02], DARK, name='hat')
+    V('Cylinder', [0.16, 1.16, 1.16], [0, hb + 0.17, 0.02], [60, 64, 70], rot=up, name='hat')
     return d
 
 
