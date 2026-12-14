@@ -1,5 +1,6 @@
 """Story 07 hair/hats -> shared/hair.json (head-centre studs, front = -Z). Run from the repo root."""
 import json
+import math
 
 H = json.load(open('shared/hair.json'))
 
@@ -45,15 +46,20 @@ H['beehive_pin'] = [
     b([0.16, 0.16, 0.16], [0, 1.0, 0.71], 'hair2'),
 ]
 
-# Harold: thin grey wisps under an old tweed flat cap
+# Harold (user: "improve Harold's hair"): a puffy eight-panel newsboy cap (band, button, curved brim) over white hair that
+# hugs the sides, short sideburns, a messy fringe at the nape and two little curls over the ears
+TWEED_D = [84, 70, 54]
 H['flatcap_wisps'] = [
-    b([0.3, 0.42, 0.52], [-0.62, 0.04, 0.2], 'hair'), b([0.3, 0.42, 0.52], [0.62, 0.04, 0.2], 'hair'),
-    b([1.1, 0.46, 0.42], [0, 0.02, 0.55], 'hair'),
-    b([0.14, 0.32, 0.14], [-0.74, 0.22, 0.02], 'hair', rot=[0, 0, 40]), b([0.14, 0.3, 0.14], [0.74, 0.2, 0.06], 'hair', rot=[0, 0, -45]),
-    b([0.12, 0.3, 0.12], [0.7, -0.1, 0.3], 'hair', rot=[0, 0, -70]),
-    b([1.44, 0.46, 1.48], [0, 0.64, 0.08], 'hat'),
-    b([1.06, 0.07, 0.5], [0, 0.52, -0.8], 'hat', rot=[10, 0, 0], shape='block', noShadow=True),
-    b([0.16, 0.09, 0.16], [0, 0.88, 0.04], 'hat'),
+    # hair: a rim of white hair hugging the head under the cap, from ear to ear round the back, plus short sideburns
+] + [b([0.34, 0.5, 0.24], [math.sin(math.radians(a_)) * 0.57, 0.18 - (0.06 if abs(a_) > 80 else 0), math.cos(math.radians(a_)) * 0.57], 'hair',
+       rot=[0, a_, 0]) for a_ in range(-108, 109, 18)] + [
+    b([0.12, 0.34, 0.22], [-0.58, -0.06, -0.2], 'hair'), b([0.12, 0.34, 0.22], [0.58, -0.06, -0.2], 'hair'),
+    # cap
+    b([1.38, 0.16, 1.38], [0, 0.5, 0.04], TWEED_D, shape='cyl'),                                 # band
+    b([1.56, 0.52, 1.6], [0, 0.7, 0.04], 'hat'),                                                  # puffy crown
+    b([1.32, 0.42, 0.95], [0, 0.66, -0.34], 'hat'),                                               # the newsboy puff over the brim
+    b([0.18, 0.1, 0.18], [0, 0.98, 0.02], TWEED_D),                                              # button
+    b([1.16, 0.08, 0.52], [0, 0.48, -0.82], 'hat', rot=[10, 0, 0], shape='block', noShadow=True),   # brim
 ]
 
 # the mailman: postal peaked cap (navy, black band, gold badge) over short black hair

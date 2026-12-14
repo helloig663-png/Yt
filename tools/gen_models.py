@@ -1559,7 +1559,7 @@ def pell_table(two=True):
 
 
 def photo_frame():
-    """Harold's photo in a dark wooden frame with a black mourning ribbon and a brass plate 'HAROLD 1921-1985'
+    """Harold's photo in a dark wooden frame with a brass plate 'HAROLD 1921-1985'
     (stands on a mantel; origin bottom centre, faces -Z). The photo shows him in 1985 with normal skin: same cap, same cardigan."""
     FR, SEP = [60, 38, 24], [214, 194, 150]
     d = [P('Block', [1.5, 1.95, 0.12], [0, 1.15, 0], FR, 'Wood'), P('Block', [1.5, 0.3, 0.2], [0, 0.32, -0.02], FR, 'Wood'),
@@ -1568,10 +1568,7 @@ def photo_frame():
          P('Block', [0.9, 0.3, 0.06], [0, 0.32, -0.12], [214, 178, 84], 'Metal', text={'text': 'HAROLD\n1921-1985', 'color': [30, 20, 10], 'bg': [214, 178, 84]}),
          # the photo itself: a faded 1985 snapshot rendered from his own model (normal skin, kind eyes), framed under glass
          P('Block', [1.2, 1.5, 0.03], [0, 1.2, -0.08], SEP, text={'text': '', 'image': '/stories/07_night_knocks/assets/harold_1985.jpg', 'bg': list(SEP)}),
-         P('Block', [1.22, 1.52, 0.01], [0, 1.2, -0.105], [230, 240, 250], 'Glass', transp=0.85),
-         # black ribbon across the top corner
-         P('Block', [0.9, 0.14, 0.03], [0.48, 1.92, -0.09], [16, 16, 18], 'Fabric', rot=[0, 0, -40]),
-         P('Block', [0.14, 0.5, 0.03], [0.5, 1.7, -0.1], [16, 16, 18], 'Fabric', rot=[0, 0, 20])]
+         P('Block', [1.22, 1.52, 0.01], [0, 1.2, -0.105], [230, 240, 250], 'Glass', transp=0.85)]
     return d
 
 

@@ -32,8 +32,9 @@ def coat(m, length=2.0, open_w=0.5, top=1.0, depth=1):
     """Jacket / cardigan / track top body: back, two front panels (gap open_w in the middle), shoulders.
     depth = which layer it is (1 = on the shirt, 2 = over a waistcoat): each layer sits one cloth thickness further out,
     so stacked garments never share a plane (no flicker)."""
-    y = top - length / 2
     o = (depth - 1) * T
+    length = length + o          # an outer layer reaches up to its own (raised) shoulder piece: no gap under the shoulders
+    y = top + o - length / 2
     # the R6 arms cover the torso's sides, so a coat is front + back + shoulders, exactly 2 wide (nothing pokes into the arms)
     out = [_p('torso', [2.0, length, T], [0, y, 0.5 + T / 2 + o], **_mat(m)),
            _p('torso', [2.0, T, 1 + 2 * T + 2 * o], [0, top + T / 2 - 0.001 + o, 0], **_mat(m))]

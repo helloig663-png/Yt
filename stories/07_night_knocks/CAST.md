@@ -32,7 +32,8 @@ Sheets: `cast.jpg` (fronts), `sheets/cast_3d.jpg` (front / 3/4 / side / back), `
 - Role: the thing that "lived" with Mrs. Pell, moves into Ren's closet, eats the leftovers. "Hello, Ren. I'm Harold. Can I stay?"
   Dragged out by the Visitor; doesn't scream, just waves.
 - Skin: **grey**. Face **harold** (wet-marble eyes that never close, too-wide toothy smile, wrinkles).
-- Hair **flatcap_wisps**: thin grey wisps sticking out under an old tweed flat cap.
+- Hair **flatcap_wisps** (reworked on request): a puffy brown newsboy cap (darker band, button, brim) over a rim of white hair
+  hugging the head from ear to ear, with short sideburns.
 - Outfit: brown cardigan with suede elbow patches, mustard shirt, green knit tie, grey slacks with cuffs, maroon slippers.
 - Prop: Mrs. Pell's dinner plate / the leftovers.
 
@@ -65,4 +66,5 @@ Sheets: `cast.jpg` (fronts), `sheets/cast_3d.jpg` (front / 3/4 / side / back), `
 - `fridge` (leftovers in tubs, foil plate, "LEFTOVERS DO NOT EAT" note) / `fridge_empty` (empty tubs, crumbs). Limb `door`.
 - `takeout` (opened noodle box), `drumstick` (Harold's hand prop), `plate_food` / `plate_empty`.
 - `pell_table` (two place settings, candle, lace cloth) / `pell_table_one` (only her plate: Harold "moved out").
-- `photo_harold`: framed photo with a black ribbon and "HAROLD 1921-1985" (him in 1985, normal skin, same cap and cardigan).
+- `photo_harold`: a faded 1985 snapshot rendered from his own model (normal warm skin, kind eyes, same cap and cardigan),
+  under glass in a dark wooden frame with a brass "HAROLD 1921-1985" plate (the black ribbon was removed: it read as a line).
