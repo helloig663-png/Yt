@@ -1434,7 +1434,7 @@ def alarm_clock(t='12:00'):
 
 def closet():
     """Ren's closet: a tall two-door wardrobe (5.2 wide, 7.6 tall, 3 deep), origin ground centre, front -Z.
-    Doors: limbs 'doorL' (hinge at x -2.6) and 'doorR' (hinge at x +2.6): open with rot [0, -100, 0] / [0, 100, 0].
+    Doors: limbs 'doorL' (hinge at x -2.6) and 'doorR' (hinge at x +2.6): open them outward with rot [0, 100, 0] / [0, -100, 0].
     Inside: dark back, a rail with shirts and a hoodie on hangers (hanging down to y 3.4), a shelf with boxes, shoes on the floor;
     room on the floor for someone to sit hidden behind the clothes."""
     WD, WD2, IN = [214, 190, 156], [190, 164, 128], [64, 52, 42]

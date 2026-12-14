@@ -61,7 +61,7 @@ Sheets: `cast.jpg` (fronts), `sheets/cast_3d.jpg` (front / 3/4 / side / back), `
 - `knob_insert`: close-up of the knob turning by itself (limb `knob`, rot [0,0,deg]; an embossed bar shows the turn).
 - `handprint`: the Visitor's wet handprint (dark, glossy, very long fingers, drips). Goes on the door, 0.02 in front of it.
 - `doormat` (WELCOME), `alarm_1159` / `alarm_1200` (Ren's red digital clock), `wall_clock` (reused, set to 12:00).
-- `closet`: Ren's louvred two-door closet (limbs `doorL` / `doorR`), shirts, a hoodie and a striped tee on hangers, boxes on
+- `closet`: Ren's louvred two-door closet (limbs `doorL` / `doorR`, open OUTWARD with [0,100,0] / [0,-100,0]), shirts, a hoodie and a striped tee on hangers, boxes on
   the shelf; empty floor behind the clothes for Harold to sit on.
 - `fridge` (leftovers in tubs, foil plate, "LEFTOVERS DO NOT EAT" note) / `fridge_empty` (empty tubs, crumbs). Limb `door`.
 - `takeout` (opened noodle box), `drumstick` (Harold's hand prop), `plate_food` / `plate_empty`.

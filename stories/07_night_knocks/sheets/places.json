@@ -94,12 +94,12 @@
    "limbs": {
     "doorL": [
      0,
-     -100,
+     100,
      0
     ],
     "doorR": [
      0,
-     100,
+     -100,
      0
     ]
    }
@@ -296,16 +296,16 @@
    "label": "REN'S CLOSET (open)",
    "preset": "nightin",
    "pos": [
-    562.0,
-    5.2,
-    2.5
+    563.0,
+    5.6,
+    0.5
    ],
    "look": [
     549.7,
     3.8,
-    2.5
+    1.0
    ],
-   "fov": 55
+   "fov": 66
   },
   {
    "label": "MRS. PELL'S DINING ROOM",
