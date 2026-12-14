@@ -74,6 +74,11 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
      Run `tools/qa_overlaps.mjs` over the whole story first. The user noticed "a lot of overlapping stuff" that stills missed.
    - Check the subject of every line is actually in frame (the 9:16 frame is narrow; use `tools/cam_check.py`),
      that no camera is inside a house, prop, tree or character, and that a carried or held thing doesn't hide the hero.
+   - Check for **z-fighting**: two surfaces in the same place that flicker or shimmer against each other (decals,
+     signs, windows or floors laid on walls and ground, parts stacked at the same depth). It shows up as moving
+     stripes or patches that change from frame to frame, so compare neighbouring frames, not single stills, and look
+     hardest on wide shots and slow camera moves. Fix it by moving one surface slightly forward (about 0.01–0.05
+     studs), removing the duplicate part, or merging the two into one.
    - Check that speakers' mouths move on their lines.
    - For every shot with motion (pushes, walks, jumps), look at 5–10 frames across it, not only first/middle/last.
    - Check **subtitles**: every word matches the voice exactly, appears when it's said, has no typos, and doesn't
