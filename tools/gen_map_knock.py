@@ -311,26 +311,28 @@ def frame_pic(x, y, z, w, h, figures, bg=(200, 220, 240), face=1, name='Photo'):
 
 
 def window_light(x, y, z, w, h, axis='z', name='Window', moon=True, out=4.0, li=12):
-    """glass window with a frame, night sky and the moon behind it; axis = the wall's normal axis ('z' back wall, 'x' side wall)"""
+    """a night window on a wall (the set walls are solid, so the view is built ON the wall): dark sky with stars and the moon,
+    glass, a white frame with a cross bar, a sill, and a soft moonlight in the room. (x, y, z) = the wall's centre line;
+    axis 'z' = back wall (room toward -Z), 'x' = side wall (out < 0: the outside is -X, the room is +X)."""
     if axis == 'z':
-        add('Block', (w + 0.6, h + 0.6, 0.4), (x, y, z), WHITE, name=name + 'Frame')
-        add('Block', (w, h, 0.45), (x, y, z), (120, 150, 200), 'Glass', name=name, transp=0.6)
-        add('Block', (0.2, h, 0.5), (x, y, z), WHITE, name=name + 'Bar')
-        add('Block', (w, 0.2, 0.5), (x, y, z), WHITE, name=name + 'Bar')
-        add('Block', (w * 3, h * 3, 0.4), (x, y, z + out), NAVY, name=name + 'Sky')
-        if moon:
-            add('Ball', (2.2, 2.2, 0.4), (x + w * 0.25, y + h * 0.2, z + out - 0.3), (236, 240, 255), 'Neon', name=name + 'Moon')
-        add('Block', (0.2, 0.2, 0.2), (x, y, z - 3), (200, 210, 255), name=name + 'MoonLight', transp=1, light={'color': [150, 170, 255], 'i': li, 'r': 20})
+        inn = -1
+        P = lambda dx, dy, d: (x + dx, y + dy, z - 0.3 + inn * d)
+        S = lambda sx, sy, t: (sx, sy, t)
     else:
-        s = 1 if out > 0 else -1
-        add('Block', (0.4, h + 0.6, w + 0.6), (x, y, z), WHITE, name=name + 'Frame')
-        add('Block', (0.45, h, w), (x, y, z), (120, 150, 200), 'Glass', name=name, transp=0.6)
-        add('Block', (0.5, h, 0.2), (x, y, z), WHITE, name=name + 'Bar')
-        add('Block', (0.5, 0.2, w), (x, y, z), WHITE, name=name + 'Bar')
-        add('Block', (0.4, h * 3, w * 3), (x + out, y, z), NAVY, name=name + 'Sky')
-        if moon:
-            add('Ball', (0.4, 2.2, 2.2), (x + out - s * 0.3, y + h * 0.2, z + w * 0.2), (236, 240, 255), 'Neon', name=name + 'Moon')
-        add('Block', (0.2, 0.2, 0.2), (x - s * 3, y, z), (200, 210, 255), name=name + 'MoonLight', transp=1, light={'color': [150, 170, 255], 'i': li, 'r': 20})
+        inn = 1 if out < 0 else -1
+        P = lambda dx, dy, d: (x - 0.3 * (-inn) + inn * d, y + dy, z + dx)
+        S = lambda sx, sy, t: (t, sy, sx)
+    add('Block', S(w, h, 0.05), P(0, 0, 0.03), NAVY, name=name + 'Sky')
+    for k in range(7):
+        add('Block', S(0.12, 0.12, 0.03), P(R.uniform(-w / 2 + 0.3, w / 2 - 0.3), R.uniform(-h / 2 + 0.3, h / 2 - 0.3), 0.06), (230, 236, 255), 'Neon', name=name + 'Star')
+    if moon:
+        add('Ball', S(1.6, 1.6, 0.06), P(w * 0.22, h * 0.18, 0.07), (236, 240, 255), 'Neon', name=name + 'Moon')
+    add('Block', S(w, h, 0.04), P(0, 0, 0.12), (170, 200, 240), 'Glass', name=name + 'Glass', transp=0.82)
+    for (dx, dy, sw, sh) in ((0, h / 2 + 0.15, w + 0.6, 0.3), (0, -h / 2 - 0.15, w + 0.6, 0.3), (-w / 2 - 0.15, 0, 0.3, h), (w / 2 + 0.15, 0, 0.3, h),
+                             (0, 0, 0.16, h), (0, 0, w, 0.16)):
+        add('Block', S(sw, sh, 0.22), P(dx, dy, 0.13), WHITE, name=name + 'Frame')
+    add('Block', S(w + 1.0, 0.3, 0.7), P(0, -h / 2 - 0.4, 0.35), WHITE, name=name + 'Sill')
+    add('Block', (0.2, 0.2, 0.2), P(0, 0, 3.0), (200, 210, 255), name=name + 'MoonLight', transp=1, light={'color': [150, 170, 255], 'i': li, 'r': 20})
 
 
 def lamp(x, y, z, col=(255, 220, 160), i=14, r=16, shade=(236, 220, 190), name='Lamp'):
@@ -469,24 +471,119 @@ room(X1, W1, D1, H1, WALL1, (176, 124, 80), ceil=(240, 240, 236), name='Room')
 front_wall(X1, W1, H1, WALL1, [(-9.4, -5.0, 0.2, 9.6)], name='Room', z=-10.0)
 doorway(X1 - 7.2, -10.3, w=4.4, h=9.4, y0=0.2, recess=False)
 add('Block', (4.4, 9.4, 0.2), (X1 - 7.2, 4.9, -13.0), DARK, name='RoomHallDark')            # the dark landing outside
-rug(X1 - 1, 0.5, 9, 7, (220, 80, 70), (240, 200, 80), name='RoomRug')
+# two-tone walls: darker blue below a white + yellow border stripe (back, left, right, front)
+LOW1 = (84, 122, 186)
+for (sz, pos) in (((W1, 4.0, 0.1), (X1, 2.2, 9.94)), ((0.1, 4.0, D1), (X1 - 11.94, 2.2, 0)), ((0.1, 4.0, D1), (X1 + 11.94, 2.2, 0))):
+    add('Block', sz, pos, LOW1, name='RoomLowerWall')
+    add('Block', (sz[0], 0.3, sz[2]), (pos[0], 4.35, pos[2]), (250, 250, 250), name='RoomBorder')
+    add('Block', (sz[0] + (0.02 if sz[0] < 1 else 0), 0.14, sz[2] + (0.02 if sz[2] < 1 else 0)), (pos[0], 4.58, pos[2]), (250, 200, 50), name='RoomBorderStripe')
+for (x0, x1) in ((-12.0, -9.4), (-5.0, 12.0)):
+    add('Block', (x1 - x0, 4.0, 0.1), (X1 + (x0 + x1) / 2, 2.2, -9.94), LOW1, name='RoomLowerWall')
+    add('Block', (x1 - x0, 0.3, 0.1), (X1 + (x0 + x1) / 2, 4.35, -9.92), (250, 250, 250), name='RoomBorder')
+# round rug with rings
+for k, (d, c) in enumerate(((8.4, (240, 120, 60)), (6.6, (250, 210, 80)), (4.6, (90, 170, 230)), (2.4, (250, 250, 250)))):
+    add('Cylinder', (0.04, d, d), (X1 - 1.0, 0.22 + k * 0.01, 1.0), c, 'Fabric', rot=(0, 0, 90), name='RoomRug')
+# bed: frame, mattress, patchwork quilt, two pillows, headboard with posts, a noob plush
 add('Block', (5.0, 1.4, 8.4), (X1 + 8.5, 0.9, 5.4), (90, 60, 40), 'Wood', name='Bed')
 add('Block', (4.7, 0.9, 8.0), (X1 + 8.5, 2.05, 5.4), (250, 250, 250), 'Fabric', name='Mattress')
-add('Block', (4.9, 0.5, 5.6), (X1 + 8.5, 2.6, 4.2), (60, 110, 200), 'Fabric', name='Blanket')
-add('Block', (5.0, 0.12, 0.6), (X1 + 8.5, 2.86, 1.4), (240, 200, 60), 'Fabric', name='BlanketStripe')
-add('Block', (3.2, 0.6, 1.6), (X1 + 8.5, 2.8, 8.4), (255, 255, 255), 'Fabric', name='Pillow')
+QUILT = [(60, 110, 200), (240, 200, 60), (220, 70, 70), (90, 170, 90)]
+for i in range(4):
+    for j in range(5):
+        add('Block', (1.23, 0.5, 1.13), (X1 + 6.65 + i * 1.23, 2.6, 1.75 + j * 1.13), QUILT[(i + j) % 4], 'Fabric', name='Quilt')
+add('Block', (5.02, 0.3, 5.7), (X1 + 8.5, 2.5, 4.2), (60, 110, 200), 'Fabric', name='QuiltEdge')
+for dx in (-1.1, 1.1):
+    add('Block', (2.0, 0.6, 1.5), (X1 + 8.5 + dx, 2.8, 8.5), (255, 255, 255), 'Fabric', name='Pillow')
 add('Block', (5.0, 4.0, 0.5), (X1 + 8.5, 2.2, 9.8), (90, 60, 40), 'Wood', name='Headboard')
+for dx in (-2.5, 2.5):
+    add('Block', (0.6, 5.0, 0.6), (X1 + 8.5 + dx, 2.7, 9.7), (110, 74, 48), 'Wood', name='BedPost')
+    add('Ball', (0.8, 0.8, 0.8), (X1 + 8.5 + dx, 5.4, 9.7), (110, 74, 48), 'Wood', name='BedPostKnob')
+px, pz = X1 + 9.6, 7.4                                                                       # noob plush leaning on the pillow
+add('Block', (0.5, 0.5, 0.25), (px, 3.7, pz), (60, 110, 200), 'Fabric', name='Plush')
+add('Block', (0.5, 0.5, 0.25), (px, 3.2, pz), (164, 189, 71), 'Fabric', name='Plush')
+add('Block', (0.4, 0.4, 0.4), (px, 4.2, pz), (245, 205, 48), 'Fabric', name='Plush')
+for s_ in (-1, 1):
+    add('Block', (0.2, 0.5, 0.25), (px + s_ * 0.35, 3.7, pz), (245, 205, 48), 'Fabric', name='Plush')
 add('Block', (2.0, 2.5, 2.0), (X1 + 4.4, 1.45, 8.2), (150, 104, 66), 'Wood', name='Nightstand')
 add('Block', (0.8, 0.12, 0.12), (X1 + 4.4, 1.5, 7.18), (60, 40, 24), name='NightstandKnob')
+add('Block', (0.3, 0.4, 0.2), (X1 + 3.2, 0.7, 9.84), (120, 220, 255), 'Neon', name='NightLight')
+# window with curtains and a valance
 window_light(X1 + 1.0, 7.0, 10.3, 6.0, 4.4, axis='z', name='RoomWindow')
-add('Block', (3.0, 4.0, 0.1), (X1 - 6.5, 6.8, 9.94), (230, 80, 60), name='Poster', text={'text': 'OBBY\nCHAMP', 'color': [255, 255, 255], 'bg': [230, 80, 60]})
-add('Block', (2.4, 2.8, 0.1), (X1 + 11.94, 7.0, -3.0), (250, 250, 250), name='Calendar', rot=(0, -90, 0),
+for s_ in (-1, 1):
+    add('Block', (1.4, 6.4, 0.25), (X1 + 1.0 + s_ * 3.9, 6.4, 9.75), (70, 90, 170), 'Fabric', name='Curtain')
+add('Block', (8.8, 1.0, 0.4), (X1 + 1.0, 9.9, 9.7), (70, 90, 170), 'Fabric', name='Valance')
+# shelves on the back wall with trophies, books, a noob figure and a toy car
+for y in (6.2, 8.4):
+    add('Block', (6.4, 0.25, 1.2), (X1 - 7.0, y, 9.4), (150, 104, 66), 'Wood', name='Shelf')
+    for s_ in (-1, 1):
+        add('Block', (0.2, 0.6, 1.0), (X1 - 7.0 + s_ * 2.8, y - 0.4, 9.5), (110, 74, 48), 'Wood', name='ShelfBracket')
+for k, x in enumerate((-9.4, -8.6)):                                                         # trophies
+    add('Block', (0.6, 0.3, 0.6), (X1 + x, 6.48, 9.4), (60, 40, 30), name='TrophyBase')
+    add('Cylinder', (0.8, 0.22, 0.22), (X1 + x, 7.0, 9.4), (230, 180, 40), 'Metal', rot=(0, 0, 90), name='TrophyStem')
+    add('Ball', (0.6, 0.6, 0.6), (X1 + x, 7.55, 9.4), (240, 190, 50), 'Metal', name='TrophyCup')
+for k in range(7):                                                                            # books
+    c = [(220, 60, 60), (60, 120, 220), (250, 200, 50), (90, 170, 90), (180, 90, 200), (250, 140, 60), (60, 60, 70)][k]
+    add('Block', (0.32, 1.1 + (k % 3) * 0.15, 0.9), (X1 - 7.6 + k * 0.36, 6.9 + (k % 3) * 0.07, 9.4), c, name='Book')
+fx = X1 - 4.9                                                                                 # tiny noob figure
+add('Block', (0.4, 0.45, 0.2), (fx, 8.95, 9.4), (60, 110, 200), name='Figure')
+add('Block', (0.4, 0.4, 0.2), (fx, 8.75 - 0.15, 9.4), (164, 189, 71), name='Figure')
+add('Block', (0.3, 0.3, 0.3), (fx, 9.35, 9.4), (245, 205, 48), name='Figure')
+add('Block', (1.2, 0.4, 0.6), (X1 - 7.6, 8.75, 9.3), (220, 40, 40), name='ToyCar')
+for dx in (-0.4, 0.4):
+    add('Cylinder', (0.62, 0.3, 0.3), (X1 - 7.6 + dx, 8.6, 9.3), (24, 24, 26), rot=(0, 90, 0), name='ToyCarWheel')
+add('Block', (1.0, 0.6, 0.8), (X1 - 9.0, 8.85, 9.4), (60, 200, 220), name='ToyRobot')
+add('Ball', (0.2, 0.2, 0.1), (X1 - 9.2, 9.0, 8.98), (255, 60, 60), 'Neon', name='ToyRobotEye')
+add('Ball', (0.2, 0.2, 0.1), (X1 - 8.8, 9.0, 8.98), (255, 60, 60), 'Neon', name='ToyRobotEye')
+# posters: OBBY CHAMP over the bed (right wall), a dino on the left wall, a space poster by the door
+add('Block', (0.1, 3.4, 2.8), (X1 + 11.92, 7.6, 5.4), (230, 80, 60), name='Poster', text={'text': 'OBBY\nCHAMP', 'color': [255, 255, 255], 'bg': [230, 80, 60]}, rot=(0, 90, 0))
+add('Block', (0.1, 3.0, 2.6), (X1 - 11.92, 7.0, 7.6), (90, 170, 90), name='Poster', text={'text': 'DINO\nRAWR', 'color': [255, 250, 220], 'bg': [70, 140, 70]}, rot=(0, -90, 0))
+add('Block', (2.6, 3.0, 0.1), (X1 - 2.2, 7.4, -9.92), (20, 24, 60), name='Poster', text={'text': 'SPACE', 'color': [250, 210, 80], 'bg': [20, 24, 60]}, rot=(0, 180, 0))
+add('Block', (2.4, 2.8, 0.1), (X1 + 11.94, 7.0, -3.0), (250, 250, 250), name='Calendar', rot=(0, 90, 0),
     text={'text': 'TUE\n13', 'color': [200, 30, 30], 'bg': [250, 250, 250]})
-add('Block', (5.0, 0.3, 2.4), (X1 + 8.0, 3.0, -7.4), (220, 220, 215), name='RoomDesk')
+# gaming desk: monitor glowing with a game, keyboard, mouse, a gaming chair, desk lamp
+add('Block', (5.4, 0.3, 2.6), (X1 + 8.0, 3.0, -7.6), (40, 40, 46), name='RoomDesk')
 for sx in (-1, 1):
-    add('Block', (0.3, 2.8, 2.2), (X1 + 8.0 + sx * 2.3, 1.5, -7.4), (220, 220, 215), name='RoomDeskSide')
-lamp(X1 + 9.6, 4.4, -7.6, i=8, r=12, name='DeskLamp')
-add('Block', (0.2, 1.2, 0.2), (X1 + 9.6, 3.7, -7.6), (60, 60, 66), 'Metal', name='DeskLampStem')
+    add('Block', (0.3, 2.8, 2.4), (X1 + 8.0 + sx * 2.5, 1.5, -7.6), (40, 40, 46), name='RoomDeskSide')
+add('Block', (3.2, 2.0, 0.2), (X1 + 8.0, 4.6, -8.5), (20, 20, 24), name='Monitor')
+add('Block', (2.9, 1.7, 0.05), (X1 + 8.0, 4.6, -8.38), (60, 180, 90), 'Neon', name='MonitorScreen',
+    text={'text': 'OBBY\nLVL 99', 'color': [255, 255, 255], 'bg': [60, 160, 90], 'face': 'Back'})
+add('Block', (0.3, 0.8, 0.3), (X1 + 8.0, 3.5, -8.6), (20, 20, 24), name='MonitorStand')
+add('Block', (2.4, 0.12, 0.8), (X1 + 8.0, 3.21, -7.0), (30, 30, 34), name='Keyboard')
+add('Block', (0.4, 0.14, 0.6), (X1 + 9.7, 3.22, -7.0), (30, 30, 34), name='Mouse')
+add('Block', (2.2, 0.4, 2.2), (X1 + 8.0, 1.8, -4.6), (200, 30, 40), 'Fabric', name='GamingChair')
+add('Block', (2.2, 3.4, 0.5), (X1 + 8.0, 3.7, -3.5), (24, 24, 28), 'Fabric', name='GamingChairBack')
+add('Block', (1.0, 2.4, 0.52), (X1 + 8.0, 3.9, -3.49), (200, 30, 40), 'Fabric', name='GamingChairStripe')
+add('Block', (0.4, 1.4, 0.4), (X1 + 8.0, 0.9, -4.6), (60, 60, 66), 'Metal', name='GamingChairPost')
+lamp(X1 + 10.0, 4.3, -8.0, i=6, r=10, name='DeskLamp')
+add('Block', (0.2, 1.1, 0.2), (X1 + 10.0, 3.7, -8.0), (60, 60, 66), 'Metal', name='DeskLampStem')
+# bean bag, toy chest at the foot of the bed, mini basketball hoop, backpack on a hook, laundry pile
+add('Ball', (3.2, 2.2, 3.2), (X1 - 1.5, 1.2, -6.4), (250, 140, 40), 'Fabric', name='BeanBag')
+add('Block', (3.0, 1.8, 1.7), (X1 + 8.5, 1.1, -0.2), (60, 120, 200), 'Wood', name='ToyChest')
+add('Block', (3.1, 0.3, 1.8), (X1 + 8.5, 2.15, -0.5), (250, 200, 50), 'Wood', rot=(-25, 0, 0), name='ToyChestLid')
+add('Ball', (0.9, 0.9, 0.9), (X1 + 7.8, 2.3, -0.1), (230, 70, 50), name='ToyBall')
+add('Block', (0.2, 2.2, 0.2), (X1 + 9.3, 2.6, 0.1), (160, 160, 170), 'Metal', rot=(0, 0, 20), name='ToySword')
+add('Block', (0.7, 0.16, 0.2), (X1 + 9.0, 1.9, 0.1), (110, 74, 48), rot=(0, 0, 20), name='ToySwordGuard')
+add('Block', (3.0, 2.2, 0.2), (X1 + 2.4, 8.6, -9.88), (250, 250, 250), name='HoopBoard')
+add('Block', (1.4, 1.0, 0.22), (X1 + 2.4, 8.3, -9.86), (230, 60, 40), name='HoopSquare')
+add('Cylinder', (0.12, 1.5, 1.5), (X1 + 2.4, 7.5, -9.0), (240, 110, 30), 'Metal', rot=(0, 0, 90), name='HoopRing')
+add('Ball', (1.0, 1.0, 1.0), (X1 + 3.8, 0.7, -8.6), (240, 120, 40), name='Basketball')
+add('Block', (0.3, 0.3, 0.6), (X1 - 11.7, 6.0, -6.4), (90, 60, 40), 'Wood', name='BagHook')
+add('Block', (0.7, 2.0, 1.6), (X1 - 11.45, 4.8, -6.4), (220, 50, 50), 'Fabric', name='HangingBackpack')
+add('Block', (0.72, 0.8, 1.0), (X1 - 11.43, 4.2, -6.4), (60, 80, 160), 'Fabric', name='HangingBackpackPocket')
+for k, (dx, dz, c) in enumerate(((-8.8, -2.4, (60, 120, 210)), (-8.2, -2.0, (250, 250, 250)), (-8.6, -1.6, (60, 160, 90)), (-7.9, -2.6, (220, 60, 60)))):
+    add('Block', (1.4, 0.2, 1.0), (X1 + dx, 0.32 + k * 0.12, dz), c, 'Fabric', rot=(0, k * 37, 0), name='Laundry')
+# string lights along the top of the back and right walls, glow-in-the-dark stars on the ceiling
+for k in range(18):
+    c = [(255, 80, 80), (255, 210, 80), (90, 220, 120), (90, 160, 255)][k % 4]
+    add('Ball', (0.28, 0.36, 0.28), (X1 - 11.0 + k * 1.3, 11.2 - (k % 2) * 0.25, 9.6), c, 'Neon', name='StringLight')
+for k in range(12):
+    c = [(255, 80, 80), (255, 210, 80), (90, 220, 120), (90, 160, 255)][k % 4]
+    add('Ball', (0.28, 0.36, 0.28), (X1 + 11.6, 11.2 - (k % 2) * 0.25, 9.0 - k * 1.5), c, 'Neon', name='StringLight')
+add('Block', (0.2, 0.2, 0.2), (X1 + 2, 10.8, 7.5), (255, 220, 160), transp=1, name='StringGlow', light={'color': [255, 200, 150], 'i': 6, 'r': 14})
+for k in range(14):
+    sx_, sz_ = R.uniform(-10, 10), R.uniform(-8, 8)
+    add('Block', (0.36, 0.04, 0.36), (X1 + sx_, 12.17, sz_), (200, 255, 170), 'Neon', rot=(0, 45 + k * 13, 0), name='CeilingStar')
+    add('Block', (0.36, 0.04, 0.36), (X1 + sx_, 12.17, sz_), (200, 255, 170), 'Neon', rot=(0, k * 13, 0), name='CeilingStar')
+
 
 # ---------------------------------------------------------------- MRS. PELL's DINING ROOM (X2)
 X2, W2, D2, H2 = 700.0, 26.0, 20.0, 12.0
