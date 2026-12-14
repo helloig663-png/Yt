@@ -17,6 +17,7 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
    1. Horror
    2. Imagination / fantasy
    3. Weird world / strange rules
+   4. My idea (the user names their own genre or story; then skip the topic list and go to the script step's "My idea" path)
 
    Wait for their pick.
 
