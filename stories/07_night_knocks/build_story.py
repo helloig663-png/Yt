@@ -771,7 +771,7 @@ shot('S48 "With a little boy." (snap in on her smile)', t, cam(front_cam(122.64,
 
 # ---------------------------------------------------------------- 50-56. that night I made a decision; midnight; one two three four; I didn't open
 t = S(i['decision'])
-door_close(t - 0.05, 'pell_door', d=0.01); place(t, 'pell', *OFF, 0)
+place(t - 0.08, 'pell', *OFF, 0); door_close(t - 0.05, 'pell_door', d=0.01)
 light(t, 'nightin')
 clock(t, 11, 59)
 place(t, 'ren', *REN_WAIT, Y_WAIT); face(t, 'ren', 'angry')
@@ -920,8 +920,7 @@ pplace(t, 'visitor', [X1 - 7.2, 0.2, -11.4], yaw=180, pitch=-14)
 pmove(t + 0.02, 'visitor', [X1 - 7.0, 0.2, -9.2], 0.5, stomp=8, freq=2.6, pitch=-14)
 pmove(t + 0.52, 'visitor', [X1 - 5.8, 0.2, -3.0], 1.0, stomp=8, freq=2.6, pitch=0)
 pmove(t + 1.52, 'visitor', [VIS_ROOM[0], 0.2, VIS_ROOM[1]], 0.9, yaw=90, stomp=8, freq=2.6)
-place(t, 'ren', X1 - 7.2, -13.0, 0); face(t, 'ren', 'scared')
-walk(t + 1.2, 'ren', *REN_ROOM, 3.0, yaw=yaw_to(*REN_ROOM, X1 - 9.0, 2.5))
+place(t, 'ren', *OFF, 0)      # Ren is placed in the room at 'opened' (a walk here would drag him back mid-shot)
 shot('S69 into my room (it ducks in)', t, cam([X1 + 6.0, 7.0, 5.4], [X1 - 7.0, 5.2, -9.6]), cam([X1 + 5.0, 6.8, 4.6], [X1 - 5.6, 5.2, -3.0]), fov=(62, 58))
 t = S(i['opened'])
 pplace(t, 'visitor', [VIS_ROOM[0], 0.2, VIS_ROOM[1]], yaw=90)
