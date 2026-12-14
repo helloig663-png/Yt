@@ -194,13 +194,15 @@ function partGeometry(p) {
   return g;
 }
 
-// a text panel on one face of a (possibly rotated) part: {text, color, bg, face, font, size}
+// a text panel on one face of a (possibly rotated) part: {text, color, bg, face, font, size, image}
+const IMAGES = {};   // picture URL -> loaded <img>, filled in init() before anything is built
 function signPlane(p) {
   const [sx, sy, sz] = p.size, face = p.text.face || 'Front';
   const top0 = face === 'Top';
   const c = document.createElement('canvas'); c.width = 512; c.height = Math.max(8, Math.round(512 * (top0 ? sz : sy) / sx));
   const g = c.getContext('2d');
   if (p.text.bg !== null) { g.fillStyle = css(p.text.bg || p.color || [255, 255, 255]); g.fillRect(0, 0, c.width, c.height); }
+  if (p.text.image && IMAGES[p.text.image]) g.drawImage(IMAGES[p.text.image], 0, 0, c.width, c.height);   // a picture (photo, poster)
   const lines = p.text.text.split('\n'), fs = Math.min(c.height / (lines.length * 1.25), p.text.size || 90);
   g.font = p.text.font ? p.text.font.replace('{fs}', fs) : `900 ${fs}px "Source Sans 3", sans-serif`;
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = css(p.text.color || [255, 255, 255]);
@@ -685,6 +687,13 @@ export async function init() {
   const skyMat = buildSky(scene, sunDir);
   const mapInfo = buildMap(scene, map);
   const models = await fetch('/shared/models.json').then((r) => r.json()).catch(() => ({}));
+  {
+    const urls = new Set();
+    const scan = (parts) => { for (const q of parts || []) if (q.text && q.text.image) urls.add(q.text.image); };
+    for (const k in models) scan(models[k]);
+    scan(map.parts);
+    await Promise.all([...urls].map((u) => new Promise((res) => { const im = new Image(); im.onload = () => { IMAGES[u] = im; res(); }; im.onerror = res; im.src = u; })));
+  }
 
   const hemi = new THREE.HemisphereLight(0xcfe0ff, 0x6b6a4a, look.ambient || 0.9);
   scene.add(hemi);

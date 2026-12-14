@@ -18,6 +18,7 @@ export const FACE_STYLES = {
   mom7: { eyes: 'oval', lashes: true, brows: 'arch', lip: '#d05a72', lipFill: true, blush: true },                     // story 07 Mom
   dad7: { eyes: 'oval', brows: 'thick', stubble: true, bags: true, nose: true },                                        // story 07 Dad (sleepy)
   pell: { eyes: 'kind', brows: 'thin', browColor: '#9a9aa0', glasses: 'cateye', lip: '#8e1f3a', lipFill: true, wrinkles: true, mole: true }, // story 07 Mrs. Pell
+  harold_alive: { eyes: 'kind', brows: 'thin', browColor: '#bdbdc2', wrinkles: true, blush: true },                          // story 07: the real Harold in his 1985 photo
   harold: { eyes: 'marble', brows: 'thin', browColor: '#c8c8cc', wrinkles: true, bags: true, grin: true },              // story 07 Harold: wet-marble eyes, too-wide smile
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
