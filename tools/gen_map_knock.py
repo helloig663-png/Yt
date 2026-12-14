@@ -452,7 +452,7 @@ for k in range(6):                                                              
     x = X0 - 18.9 + k * 2.35
     if abs(x - (X0 - 9.0)) < 1.4:
         add('Block', (3.0, 2.2, 0.08), (X0 - 9.0, 1.9, 11.38), (40, 40, 44), name='Oven')
-        add('Block', (2.4, 1.2, 0.05), (X0 - 9.0, 1.9, 11.33), (30, 26, 24), 'Glass', name='OvenWindow')
+        add('Block', (2.4, 1.2, 0.05), (X0 - 9.0, 1.9, 11.33), (24, 20, 18), name='OvenWindow')
         add('Block', (2.4, 0.14, 0.2), (X0 - 9.0, 3.1, 11.28), (190, 190, 196), 'Metal', name='OvenHandle')
         continue
     add('Block', (2.1, 3.0, 0.06), (x, 2.0, 11.38), SAGE_D, 'Wood', name='CabinetDoor')
@@ -515,27 +515,27 @@ for k in range(6):
 add('Cylinder', (2.0, 1.2, 1.2), (X0 - 5.2, 1.2, 10.6), (180, 186, 192), 'Metal', rot=(0, 0, 90), name='TrashCan')
 add('Cylinder', (0.12, 1.3, 1.3), (X0 - 5.2, 2.25, 10.6), (140, 146, 152), 'Metal', rot=(0, 0, 90), name='TrashLid')
 # breakfast table: checked cloth, placemats, bowls, cereal, milk, juice; three chairs facing the table
-add('Block', (6.0, 0.3, 3.4), (X0 - 12.0, 3.2, 5.0), (150, 104, 66), 'Wood', name='KitchenTable')
-add('Block', (6.3, 0.06, 3.7), (X0 - 12.0, 3.38, 5.0), (250, 250, 250), 'Fabric', name='TableCloth')
+add('Block', (6.0, 0.3, 3.4), (X0 - 13.5, 3.2, 5.0), (150, 104, 66), 'Wood', name='KitchenTable')
+add('Block', (6.3, 0.06, 3.7), (X0 - 13.5, 3.38, 5.0), (250, 250, 250), 'Fabric', name='TableCloth')
 for i in range(7):
-    add('Block', (0.45, 0.07, 3.7), (X0 - 14.7 + i * 0.9, 3.39, 5.0), (220, 70, 70), 'Fabric', name='ClothCheck')
+    add('Block', (0.45, 0.07, 3.7), (X0 - 16.2 + i * 0.9, 3.39, 5.0), (220, 70, 70), 'Fabric', name='ClothCheck')
 for sx in (-1, 1):
     for sz in (-1, 1):
-        add('Block', (0.3, 3.0, 0.3), (X0 - 12.0 + sx * 2.6, 1.6, 5.0 + sz * 1.4), (120, 84, 54), 'Wood', name='KitchenTableLeg')
-for (x, z) in ((X0 - 12.0, 6.1), (X0 - 14.3, 5.0), (X0 - 9.7, 5.0)):
+        add('Block', (0.3, 3.0, 0.3), (X0 - 13.5 + sx * 2.6, 1.6, 5.0 + sz * 1.4), (120, 84, 54), 'Wood', name='KitchenTableLeg')
+for (x, z) in ((X0 - 13.5, 6.1), (X0 - 15.8, 5.0), (X0 - 11.2, 5.0)):
     add('Block', (1.3, 0.04, 1.0), (x, 3.43, z), (90, 140, 200), 'Fabric', name='Placemat')
     add('Cylinder', (0.4, 0.8, 0.8), (x, 3.6, z), (250, 250, 250), rot=(0, 0, 90), name='Bowl')
     add('Cylinder', (0.1, 0.6, 0.6), (x, 3.78, z), (240, 200, 120), rot=(0, 0, 90), name='Cereal')
-add('Block', (0.9, 1.5, 0.4), (X0 - 12.6, 4.2, 4.3), (240, 180, 40), name='CerealBox', text={'text': 'CRUNCH', 'color': [200, 30, 30], 'bg': [240, 180, 40], 'face': 'Back'})
-add('Block', (0.5, 1.0, 0.5), (X0 - 11.4, 3.95, 4.3), (250, 250, 250), name='MilkCarton')
-add('Block', (0.5, 0.3, 0.5), (X0 - 11.4, 4.55, 4.3), (60, 120, 210), rot=(0, 0, 0), name='MilkCartonTop')
-add('Cylinder', (0.9, 0.5, 0.5), (X0 - 10.8, 3.85, 4.4), (250, 160, 40), 'Glass', rot=(0, 0, 90), transp=0.15, name='Juice')
-chair(X0 - 12.0, 7.6, yaw=0, name='KitchenChair')        # Ren, faces -Z
-chair(X0 - 16.3, 5.0, yaw=-90, name='KitchenChair')      # Mom, faces +X (the table)
-chair(X0 - 7.7, 5.0, yaw=90, name='KitchenChair')        # Dad, faces -X (the table)
-add('Block', (0.1, 1.6, 0.1), (X0 - 12, 13.4, 5), (40, 40, 44), 'Metal', name='KitchenPendantCord')
-add('Ball', (1.6, 0.9, 1.6), (X0 - 12, 12.6, 5), (250, 236, 200), name='KitchenPendant')
-add('Ball', (0.6, 0.4, 0.6), (X0 - 12, 12.2, 5), (255, 240, 200), 'Neon', name='KitchenBulb', light={'color': [255, 226, 180], 'i': 14, 'r': 18})
+add('Block', (0.9, 1.5, 0.4), (X0 - 14.1, 4.2, 4.3), (240, 180, 40), name='CerealBox', text={'text': 'CRUNCH', 'color': [200, 30, 30], 'bg': [240, 180, 40], 'face': 'Back'})
+add('Block', (0.5, 1.0, 0.5), (X0 - 12.9, 3.95, 4.3), (250, 250, 250), name='MilkCarton')
+add('Block', (0.5, 0.3, 0.5), (X0 - 12.9, 4.55, 4.3), (60, 120, 210), rot=(0, 0, 0), name='MilkCartonTop')
+add('Cylinder', (0.9, 0.5, 0.5), (X0 - 12.3, 3.85, 4.4), (250, 160, 40), 'Glass', rot=(0, 0, 90), transp=0.15, name='Juice')
+chair(X0 - 13.5, 8.1, yaw=0, name='KitchenChair')        # Ren, faces -Z
+chair(X0 - 17.8, 5.0, yaw=-90, name='KitchenChair')      # Mom, faces +X (the table)
+chair(X0 - 9.2, 5.0, yaw=90, name='KitchenChair')        # Dad, faces -X (the table)
+add('Block', (0.1, 1.6, 0.1), (X0 - 13.5, 13.4, 5), (40, 40, 44), 'Metal', name='KitchenPendantCord')
+add('Ball', (1.6, 0.9, 1.6), (X0 - 13.5, 12.6, 5), (250, 236, 200), name='KitchenPendant')
+add('Ball', (0.6, 0.4, 0.6), (X0 - 13.5, 12.2, 5), (255, 240, 200), 'Neon', name='KitchenBulb', light={'color': [255, 226, 180], 'i': 14, 'r': 18})
 
 # ---------------------------------------------------------------- REN's ROOM (X1)
 X1, W1, D1, H1 = 560.0, 24.0, 20.0, 12.0
