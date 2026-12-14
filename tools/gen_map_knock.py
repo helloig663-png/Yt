@@ -1,0 +1,425 @@
+"""Map 'knock_town' (story 07, the Night Visitor) = the suburb at midnight + interior sets away from the street.
+
+usage: python3 tools/gen_map_knock.py  ->  shared/maps/knock_town.json
+Key spots (story coordinates; actors stand at y = 0.2 + h, outside on a porch step y = 0.8 + h):
+  REN's house   north cx=-12: front door centre x -15.36 at z -26.9 (the map door is gone: story prop 'front_door' yaw 180,
+                hinge at (-13.46, 0.8, -26.75), it runs toward -X). Dark hallway recess behind it. Porch step top y 0.8, z -27..-23.8.
+                Porch lamp left of the door. Doormat prop at (-15.36, 0.8, -25.2).
+  MAILMAN       north cx=-58, door x -61.36.   KIDS (six kids) north cx=34, door x 30.64, toys on the lawn.
+  MRS. PELL     north cx=126 (the end of the street): grey-lilac siding, purple door prop 'pell_door' yaw 180, hinge at (124.54, 0.8, -26.75);
+                rocking chair, overgrown bushes, dead plants, a candle in the window.
+  INTERIOR SETS (floor top y = 0.2):
+   HOUSE X0=420 (Ren's ground floor, double height to 19): front wall z=-14 (porch/street side, -Z). Front door gap x X0-13.9..X0-10.1
+         (prop 'front_door' yaw 0, hinge (X0-13.9, 0.2, -14.05), opens inward with rot [0,-90,0]). Porch outside z -14..-21, night backdrop.
+         Stairs along the right wall x X0+13..X0+18, 12 steps from z -6 up to the landing (top y 9.2, z 8.4..14), dark upstairs hall
+         door on the back wall above the landing. Hall: wall clock (X0-6, 10.5, -13.6) yaw 180, family photo, coat rack, shoe rack.
+         Living: couch, rug, lamp. Kitchen back-left: counter, fridge spot (X0-3, 0.2, 12.2) yaw 0, table (X0-12, 5) with 3 chairs.
+   ROOM  X1=560 (Ren's bedroom): front wall z=-10 with the doorway x X1-9.4..X1-5 (up to y 9.6). Bed head at the back right
+         (X1+8.5, z 5), nightstand top (X1+4.4, 2.7, 8.2) for the alarm clock (yaw 0). Closet prop on the left wall at
+         (X1-10.3, 0.2, 2.5) yaw -90 (doors open toward +X). Window with the moon on the back wall.
+   PELL  X2=700 (Mrs. Pell's dining room): table prop at (X2, 0.2, 0); her chair z -2.9 (faces +Z), Harold's chair z +2.9 (faces -Z).
+         Fireplace on the back wall, mantel top y 6.3 at z 8.7: photo prop at (X2, 6.3, 8.6) yaw 0. Grandfather clock, china cabinet.
+   MAIL  X3=840 (the mailman's bedroom): bed (X3+3, z 3), door gap on the front wall x X3-7.5..X3-3.5.
+   KIDS  X4=980 (the six kids' hallway): front wall z=-7 with door gap x X4-1.9..X4+1.9 (prop 'kids_door' yaw 0, hinge (X4-1.9, 0.2, -7.05)).
+         The family lines up along x at z -3 facing -Z.
+"""
+import json
+import math
+import os
+import random
+
+here = os.path.dirname(__file__)
+base = json.load(open(os.path.join(here, '..', 'shared', 'maps', 'suburb.json')))
+R = random.Random(707)
+DROP = ('Truck', 'Windshield', 'Wheel', 'Ramp', 'Box', 'Tape')
+REN_DOOR, PELL_DOOR = -15.36, 122.64
+
+
+def keep(p):
+    n = p.get('name', '')
+    if n.startswith(DROP):
+        return False
+    x, z = p['pos'][0], p['pos'][2]
+    for dx in (REN_DOOR, PELL_DOOR):       # those two doors become story props (they open on hinges)
+        if abs(x - dx) < 2.5 and -27.5 < z < -26.5 and n in ('Door', 'DoorGlass', 'Knob', 'DoorFrame'):
+            return False
+    return True
+
+
+parts = [p for p in base['parts'] if keep(p)]
+for p in parts:                              # Mrs. Pell's old house: grey-lilac siding, darker roof
+    x, z = p['pos'][0], p['pos'][2]
+    if 110 < x < 142 and z < -26 and p.get('name') == 'Walls':
+        p['color'], p['mat'] = [150, 140, 160], 'WoodPlanks'
+    if 110 < x < 142 and z < -26 and p.get('name') in ('Roof', 'Gable', 'Ridge'):
+        p['color'] = [70, 62, 74]
+
+
+def add(shape, size, pos, color, mat='SmoothPlastic', rot=None, name='Part', **kw):
+    p = {'shape': shape, 'size': [round(v, 3) for v in size], 'pos': [round(v, 3) for v in pos], 'color': list(color), 'mat': mat, 'name': name}
+    if rot:
+        p['rot'] = list(rot)
+    p.update(kw)
+    parts.append(p)
+    return p
+
+
+WHITE, DARK, NAVY = (238, 236, 230), (26, 22, 20), (14, 18, 38)
+
+
+def doorway(cx, z, w=4.2, h=7.4, y0=0.8, col=WHITE, name='Doorway', recess=True, face=1):
+    """an open doorway: two jambs + a lintel, and (outside walls) a dark hallway recess behind the door"""
+    for s in (-1, 1):
+        add('Block', (0.4, h + 0.4, 0.5), (cx + s * (w / 2 + 0.2), y0 + h / 2 + 0.2, z), col, name=name + 'Jamb')
+    add('Block', (w + 1.2, 0.5, 0.5), (cx, y0 + h + 0.45, z), col, name=name + 'Lintel')
+    if recess:
+        add('Block', (w, h, 0.2), (cx, y0 + h / 2, z - face * 0.35), DARK, name=name + 'Recess')
+
+
+# ---------------------------------------------------------------- the street at midnight
+# Ren's house: open doorway + porch lamp
+doorway(REN_DOOR, -26.95)
+add('Block', (0.5, 0.9, 0.4), (REN_DOOR - 3.0, 6.0, -26.6), (40, 40, 44), 'Metal', name='PorchLampBox')
+add('Ball', (0.5, 0.6, 0.5), (REN_DOOR - 3.0, 6.0, -26.3), (255, 226, 160), 'Neon', name='PorchLamp', light={'color': [255, 210, 150], 'i': 16, 'r': 14})
+# Mrs. Pell's house: purple door (prop), porch lamp, rocking chair, overgrown bushes, dead potted plants, a candle in the window
+doorway(PELL_DOOR, -26.95, col=(200, 196, 206))
+add('Ball', (0.5, 0.6, 0.5), (PELL_DOOR + 3.0, 6.0, -26.3), (255, 200, 140), 'Neon', name='PellLamp', light={'color': [255, 190, 130], 'i': 12, 'r': 12})
+RC = (110, 74, 48)
+rx, rz = PELL_DOOR + 4.6, -25.0                                                         # rocking chair on the step
+add('Block', (1.8, 0.2, 1.8), (rx, 2.3, rz), RC, 'Wood', name='Rocker')
+add('Block', (1.8, 2.4, 0.2), (rx, 3.6, rz - 0.9), RC, 'Wood', rot=(-8, 0, 0), name='Rocker')
+for s in (-1, 1):
+    add('Block', (0.16, 0.3, 2.6), (rx + s * 0.8, 1.0, rz), RC, 'Wood', name='RockerRail')
+    add('Block', (0.16, 1.4, 0.16), (rx + s * 0.8, 1.6, rz + 0.7), RC, 'Wood', name='RockerLeg')
+    add('Block', (0.16, 1.4, 0.16), (rx + s * 0.8, 1.6, rz - 0.7), RC, 'Wood', name='RockerLeg')
+for k in range(9):                                                                       # overgrown bushes along the front
+    x = 112 + k * 3.3 + R.uniform(-0.6, 0.6)
+    if abs(x - PELL_DOOR) < 4:
+        continue
+    s = R.uniform(2.4, 3.6)
+    add('Ball', (s, s * 0.9, s), (x, s * 0.4, -25.4 + R.uniform(-0.5, 0.5)), (48 + R.randint(-8, 8), 70 + R.randint(-8, 8), 40), 'Grass', name='PellBush')
+for x in (PELL_DOOR - 3.6, PELL_DOOR + 2.4):                                              # dead plants in clay pots
+    add('Cylinder', (1.0, 1.0, 1.0), (x, 1.3, -24.4), (170, 90, 60), 'Concrete', rot=(0, 0, 90), name='Pot')
+    for a in (-30, 0, 35):
+        add('Block', (0.08, 1.0, 0.08), (x + math.sin(math.radians(a)) * 0.3, 2.2, -24.4), (110, 90, 60), rot=(0, 0, a), name='DeadStem')
+add('Block', (0.25, 0.6, 0.25), (131.0, 3.4, -26.7), (250, 246, 230), name='WindowCandle')
+add('Ball', (0.16, 0.26, 0.16), (131.0, 3.85, -26.6), (255, 190, 80), 'Neon', name='WindowFlame', light={'color': [255, 170, 90], 'i': 6, 'r': 7})
+# the six kids' house: toys and bikes on the lawn
+for k, c in enumerate([(230, 60, 60), (60, 140, 230), (250, 200, 50), (90, 190, 90), (200, 90, 220), (250, 140, 60)]):
+    x, z = 22 + k * 2.2, -19.5 + (k % 2) * 1.4
+    add('Cylinder', (0.18, 1.1, 1.1), (x - 0.6, 0.55, z), (30, 30, 30), rot=(0, 90, 0), name='BikeWheel')
+    add('Cylinder', (0.18, 1.1, 1.1), (x + 0.6, 0.55, z), (30, 30, 30), rot=(0, 90, 0), name='BikeWheel')
+    add('Block', (1.3, 0.14, 0.14), (x, 0.9, z), c, 'Metal', rot=(0, 0, 10), name='BikeFrame')
+    add('Block', (0.4, 0.12, 0.2), (x - 0.4, 1.3, z), (30, 30, 30), name='BikeSeat')
+add('Ball', (1.0, 1.0, 1.0), (40, 0.5, -18.5), (240, 70, 70), name='KidsBall')
+
+# ---------------------------------------------------------------- interior helpers
+def room(X, W, D, Hh, wall, floor, ceil=(60, 46, 40), name='Set', wains=None, fmat='WoodPlanks'):
+    add('Block', (W + 1, 0.4, D + 1), (X, 0.0, 0), floor, fmat, name=name + 'Floor')
+    add('Block', (W + 1, 0.4, D + 1), (X, Hh + 0.4, 0), ceil, name=name + 'Ceiling')
+    add('Block', (W, Hh, 0.6), (X, 0.2 + Hh / 2, D / 2 + 0.3), wall, name=name + 'WallB')
+    add('Block', (0.6, Hh, D), (X - W / 2 - 0.3, 0.2 + Hh / 2, 0), wall, name=name + 'WallL')
+    add('Block', (0.6, Hh, D), (X + W / 2 + 0.3, 0.2 + Hh / 2, 0), wall, name=name + 'WallR')
+    if wains:
+        add('Block', (W, 3.2, 0.2), (X, 1.8, D / 2 - 0.05), wains, 'WoodPlanks', name=name + 'Wainscot')
+        add('Block', (0.2, 3.2, D), (X - W / 2 + 0.05, 1.8, 0), wains, 'WoodPlanks', name=name + 'Wainscot')
+        add('Block', (0.2, 3.2, D), (X + W / 2 - 0.05, 1.8, 0), wains, 'WoodPlanks', name=name + 'Wainscot')
+
+
+def front_wall(X, W, Hh, wall, gaps, name='Set', z=-13.0):
+    """front wall at z with rectangular holes: gaps = [(x0, x1, y0, y1)] in local x"""
+    xs = sorted({-W / 2, W / 2} | {g[0] for g in gaps} | {g[1] for g in gaps})
+    for a, b in zip(xs, xs[1:]):
+        mid = (a + b) / 2
+        holes = [g for g in gaps if g[0] <= mid <= g[1]]
+        yb = 0.2
+        for g in sorted(holes, key=lambda g: g[2]):
+            if g[2] > yb:
+                add('Block', (b - a, g[2] - yb, 0.6), (X + mid, yb + (g[2] - yb) / 2, z - 0.3), wall, name=name + 'WallF')
+            yb = g[3]
+        if yb < 0.2 + Hh:
+            add('Block', (b - a, 0.2 + Hh - yb, 0.6), (X + mid, yb + (0.2 + Hh - yb) / 2, z - 0.3), wall, name=name + 'WallF')
+
+
+def chair(x, z, yaw=0, col=(120, 80, 50), name='Chair'):
+    """seat top y 1.8; yaw 0 = the sitter faces -Z"""
+    f = (-math.sin(math.radians(yaw)), -math.cos(math.radians(yaw)))
+    add('Block', (2.2, 0.3, 2.2), (x, 1.65, z), col, 'Wood', name=name)
+    add('Block', (2.2, 2.6, 0.3), (x - f[0] * 1.0, 3.1, z - f[1] * 1.0), col, 'Wood', rot=(0, yaw, 0), name=name + 'Back')
+    for sx in (-1, 1):
+        for sz in (-1, 1):
+            add('Block', (0.22, 1.5, 0.22), (x + sx * 0.9, 0.95, z + sz * 0.9), [max(0, c - 30) for c in col], 'Wood', name=name + 'Leg')
+
+
+def frame_pic(x, y, z, w, h, figures, bg=(200, 220, 240), face=1, name='Photo'):
+    """a framed picture on a wall (face=1: faces +Z, -1: faces -Z); figures = [(dx, color_top, color_bottom, head)] tiny people"""
+    add('Block', (w + 0.3, h + 0.3, 0.12), (x, y, z), (70, 46, 30), 'Wood', name=name + 'Frame')
+    add('Block', (w, h, 0.04), (x, y, z + face * 0.07), bg, name=name)
+    for (dx, top, bot, head) in figures:
+        s = h / 4.2
+        add('Block', (s * 0.9, s, 0.03), (x + dx, y - h / 2 + s * 0.65, z + face * 0.1), bot, name=name + 'Fig')
+        add('Block', (s * 1.6, s * 1.1, 0.03), (x + dx, y - h / 2 + s * 1.65, z + face * 0.1), top, name=name + 'Fig')
+        add('Block', (s * 0.9, s * 0.9, 0.03), (x + dx, y - h / 2 + s * 2.7, z + face * 0.1), head, name=name + 'Fig')
+
+
+def window_light(x, y, z, w, h, axis='z', name='Window', moon=True, out=4.0, li=12):
+    """glass window with a frame, night sky and the moon behind it; axis = the wall's normal axis ('z' back wall, 'x' side wall)"""
+    if axis == 'z':
+        add('Block', (w + 0.6, h + 0.6, 0.4), (x, y, z), WHITE, name=name + 'Frame')
+        add('Block', (w, h, 0.45), (x, y, z), (120, 150, 200), 'Glass', name=name, transp=0.6)
+        add('Block', (0.2, h, 0.5), (x, y, z), WHITE, name=name + 'Bar')
+        add('Block', (w, 0.2, 0.5), (x, y, z), WHITE, name=name + 'Bar')
+        add('Block', (w * 3, h * 3, 0.4), (x, y, z + out), NAVY, name=name + 'Sky')
+        if moon:
+            add('Ball', (2.2, 2.2, 0.4), (x + w * 0.25, y + h * 0.2, z + out - 0.3), (236, 240, 255), 'Neon', name=name + 'Moon')
+        add('Block', (0.2, 0.2, 0.2), (x, y, z - 3), (200, 210, 255), name=name + 'MoonLight', transp=1, light={'color': [150, 170, 255], 'i': li, 'r': 20})
+    else:
+        s = 1 if out > 0 else -1
+        add('Block', (0.4, h + 0.6, w + 0.6), (x, y, z), WHITE, name=name + 'Frame')
+        add('Block', (0.45, h, w), (x, y, z), (120, 150, 200), 'Glass', name=name, transp=0.6)
+        add('Block', (0.5, h, 0.2), (x, y, z), WHITE, name=name + 'Bar')
+        add('Block', (0.5, 0.2, w), (x, y, z), WHITE, name=name + 'Bar')
+        add('Block', (0.4, h * 3, w * 3), (x + out, y, z), NAVY, name=name + 'Sky')
+        if moon:
+            add('Ball', (0.4, 2.2, 2.2), (x + out - s * 0.3, y + h * 0.2, z + w * 0.2), (236, 240, 255), 'Neon', name=name + 'Moon')
+        add('Block', (0.2, 0.2, 0.2), (x - s * 3, y, z), (200, 210, 255), name=name + 'MoonLight', transp=1, light={'color': [150, 170, 255], 'i': li, 'r': 20})
+
+
+def lamp(x, y, z, col=(255, 220, 160), i=14, r=16, shade=(236, 220, 190), name='Lamp'):
+    """a table/floor lamp head at (x, y, z) with a warm light"""
+    add('Cylinder', (0.9, 1.2, 1.2), (x, y, z), shade, 'Fabric', rot=(0, 0, 90), name=name + 'Shade')
+    add('Ball', (0.4, 0.4, 0.4), (x, y - 0.3, z), (255, 240, 200), 'Neon', name=name + 'Bulb', light={'color': list(col), 'i': i, 'r': r})
+
+
+def rug(x, z, w, d, c, c2, name='Rug'):
+    add('Block', (w, 0.04, d), (x, 0.22, z), c, 'Fabric', name=name)
+    add('Block', (w - 0.8, 0.045, d - 0.8), (x, 0.225, z), c2, 'Fabric', name=name)
+
+
+# ---------------------------------------------------------------- REN's HOUSE (X0): hall, stairs, living, kitchen
+X0, W0, D0, H0 = 420.0, 40.0, 28.0, 19.0
+WALL0, FLOOR0 = (226, 214, 190), (150, 104, 66)
+room(X0, W0, D0, H0, WALL0, FLOOR0, ceil=(236, 232, 224), name='House', wains=(170, 128, 90))
+FZ0 = -14.0
+front_wall(X0, W0, H0, WALL0, [(-13.9, -10.1, 0.2, 7.8), (0.0, 7.0, 3.6, 8.4)], name='House', z=FZ0)
+doorway(X0 - 12.0, FZ0 - 0.3, w=3.8, h=7.6, y0=0.2, recess=False)
+add('Block', (W0, 3.2, 0.2), (X0, 1.8, FZ0 + 0.05), (170, 128, 90), 'WoodPlanks', name='HouseWainscotF')
+# front window (looks out onto the dark porch)
+add('Block', (7.6, 0.4, 0.8), (X0 + 3.5, 3.4, FZ0 + 0.2), WHITE, name='HouseSill')
+add('Block', (7.0, 4.8, 0.3), (X0 + 3.5, 6.0, FZ0 - 0.3), (90, 110, 150), 'Glass', name='HouseFrontGlass', transp=0.55)
+add('Block', (0.2, 4.8, 0.4), (X0 + 3.5, 6.0, FZ0 - 0.3), WHITE, name='HouseFrontBar')
+# porch + night outside the front door; the outside of the front wall is brick like the street houses
+BRICK = (150, 82, 66)
+for (x0, x1, y0, y1) in ((-20.0, -13.9, 0.2, 19.2), (-10.1, 0.0, 0.2, 19.2), (7.0, 20.0, 0.2, 19.2), (-13.9, -10.1, 7.8, 19.2),
+                         (0.0, 7.0, 0.2, 3.6), (0.0, 7.0, 8.4, 19.2)):
+    add('Block', (x1 - x0, y1 - y0, 0.2), (X0 + (x0 + x1) / 2, (y0 + y1) / 2, FZ0 - 0.7), BRICK, 'Brick', name='HouseFacade')
+add('Block', (7.6, 0.5, 0.8), (X0 + 3.5, 3.4, FZ0 - 0.9), WHITE, name='FacadeSill')
+add('Block', (16, 0.4, 8), (X0 - 10, 0.0, FZ0 - 4.0), (120, 116, 110), 'Concrete', name='Porch')
+for x in (X0 - 17.5, X0 - 4.5):
+    add('Block', (0.6, 9.0, 0.6), (x, 4.7, FZ0 - 7.4), WHITE, name='PorchPost')
+add('Block', (16, 0.5, 8.4), (X0 - 10, 9.4, FZ0 - 4.0), (90, 86, 84), name='PorchRoof')
+add('Block', (12, 1.2, 0.3), (X0 - 11, 1.0, FZ0 - 7.6), WHITE, name='PorchRail')
+add('Block', (0.5, 0.9, 0.4), (X0 - 15.0, 6.2, FZ0 - 0.7), (40, 40, 44), 'Metal', name='PorchLampBox')
+add('Ball', (0.5, 0.6, 0.5), (X0 - 15.0, 6.2, FZ0 - 1.0), (255, 226, 160), 'Neon', name='PorchLamp')   # no light: map lights shine through walls
+add('Block', (120, 60, 1), (X0, 20, FZ0 - 40), NAVY, name='NightBackdrop')
+add('Block', (120, 0.4, 40), (X0, -0.1, FZ0 - 20), (30, 44, 30), 'Grass', name='NightLawn')
+for k in range(26):                                                                     # stars
+    add('Ball', (0.25, 0.25, 0.1), (X0 + R.uniform(-55, 55), R.uniform(16, 46), FZ0 - 39.4), (230, 236, 255), 'Neon', name='Star')
+for k in range(5):                                                                      # houses across the street, a lit window or two
+    hx = X0 - 46 + k * 22
+    add('Block', (16, 10, 4), (hx, 5.0, FZ0 - 34), (34, 30, 40), name='FarHouse')
+    add('Wedge', (16, 5, 4), (hx, 12.5, FZ0 - 34), (24, 22, 30), rot=(0, 180, 0), name='FarRoof')
+    if k in (1, 3):
+        add('Block', (2.2, 2.2, 0.2), (hx + 3, 6.0, FZ0 - 31.9), (255, 200, 120), 'Neon', name='FarWindow')
+add('Block', (0.5, 12, 0.5), (X0 + 6, 6.0, FZ0 - 22), (60, 60, 66), 'Metal', name='StreetLampPole')
+add('Block', (3.0, 0.5, 0.5), (X0 + 4.8, 12.0, FZ0 - 22), (60, 60, 66), 'Metal', name='StreetLampArm')
+add('Block', (1.4, 0.4, 0.9), (X0 + 3.5, 11.7, FZ0 - 22), (255, 236, 190), 'Neon', name='StreetLampHead')   # no light: it would shine through the front wall
+# stairs up the right wall to a landing at the back; dark upstairs hall door above the landing
+SX = X0 + 15.5
+for k in range(12):
+    top = 0.2 + (k + 1) * 0.75
+    add('Block', (5.0, top, 1.2), (SX, top / 2, -6 + k * 1.2 + 0.6), (128, 86, 54), 'WoodPlanks', name='Stair')
+    add('Block', (5.0, 0.12, 1.3), (SX, top + 0.06, -6 + k * 1.2 + 0.6), (100, 66, 40), 'Wood', name='StairTread')
+    add('Block', (4.0, 0.06, 1.3), (SX, top + 0.13, -6 + k * 1.2 + 0.6), (150, 40, 44), 'Fabric', name='StairRunner')
+    add('Block', (0.16, 3.0, 0.16), (SX - 2.4, top + 1.5, -6 + k * 1.2 + 0.6), WHITE, name='Baluster')
+add('Block', (10.4, 9.2, 5.6), (X0 + 14.8, 4.6, 11.2), (200, 186, 160), name='LandingBlock')
+add('Block', (10.4, 0.14, 5.6), (X0 + 14.8, 9.27, 11.2), (100, 66, 40), 'Wood', name='LandingFloor')
+L = math.hypot(14.4, 9.0)
+add('Block', (0.3, 0.3, L), (SX - 2.4, 0.2 + 3.0 + 4.5 + 0.75, -6 + 7.2), (110, 70, 44), 'Wood', rot=(-32, 0, 0), name='Handrail')
+add('Block', (0.5, 4.0, 0.5), (SX - 2.4, 2.2, -6.2), (110, 70, 44), 'Wood', name='NewelPost')
+add('Block', (6.4, 0.3, 0.3), (X0 + 12.6, 12.4, 8.4), (110, 70, 44), 'Wood', name='LandingRail')
+for k in range(7):
+    add('Block', (0.16, 3.0, 0.16), (X0 + 9.8 + k * 0.9, 10.8, 8.4), WHITE, name='LandingBaluster')
+add('Block', (4.6, 7.6, 0.2), (X0 + 15.5, 13.2, 13.65), DARK, name='UpstairsDoor')
+for s in (-1, 1):
+    add('Block', (0.4, 7.8, 0.4), (X0 + 15.5 + s * 2.5, 13.2, 13.6), WHITE, name='UpstairsJamb')
+add('Block', (5.8, 0.5, 0.4), (X0 + 15.5, 17.2, 13.6), WHITE, name='UpstairsLintel')
+add('Block', (0.4, 0.3, 0.3), (X0 + 13.2, 15.2, 13.5), (255, 230, 170), 'Neon', name='LandingNightLight', light={'color': [255, 200, 140], 'i': 6, 'r': 9})
+# hall: family photo (Mom, Dad, me), coat rack, shoe rack (three pairs), little hall table with a lamp
+frame_pic(X0 - 4.5, 9.0, FZ0 + 0.12, 3.0, 2.2, [(-0.85, (190, 164, 226), (150, 128, 210), (236, 196, 166)),
+                                                 (0.0, (245, 205, 48), (164, 189, 71), (245, 205, 48)),
+                                                 (0.85, (178, 34, 40), (128, 128, 136), (214, 168, 130))], name='FamilyPhoto')
+add('Block', (0.3, 7.0, 0.3), (X0 - 17.6, 3.7, FZ0 + 1.2), (90, 60, 40), 'Wood', name='CoatRack')
+for k, c in enumerate([(178, 34, 40), (190, 164, 226), (60, 120, 210)]):
+    add('Block', (1.0, 2.6, 0.6), (X0 - 17.6 + (k - 1) * 0.7, 5.6, FZ0 + 1.6), c, 'Fabric', name='HangingCoat')
+add('Block', (3.6, 0.2, 1.2), (X0 - 6.5, 0.9, FZ0 + 0.9), (120, 84, 54), 'Wood', name='ShoeRack')
+for k, c in enumerate([(250, 250, 252), (110, 72, 44), (60, 160, 90)]):
+    for s in (-0.25, 0.25):
+        add('Block', (0.4, 0.3, 0.9), (X0 - 7.6 + k * 1.1 + s, 1.15, FZ0 + 0.9), c, name='Shoe')
+add('Block', (3.0, 0.3, 1.4), (X0 - 1.5, 3.0, FZ0 + 1.0), (120, 84, 54), 'Wood', name='HallTable')
+for s in (-1, 1):
+    add('Block', (0.2, 2.8, 0.2), (X0 - 1.5 + s * 1.3, 1.5, FZ0 + 1.0), (100, 70, 44), 'Wood', name='HallTableLeg')
+lamp(X0 - 1.2, 4.4, FZ0 + 1.0, i=5, r=12, name='HallLamp')
+add('Block', (0.3, 1.4, 0.3), (X0 - 1.2, 3.8, FZ0 + 1.0), (60, 60, 66), 'Metal', name='HallLampStem')
+# living room: rug, couch, coffee table, TV on the left wall, floor lamp
+rug(X0 - 2, 2.0, 12, 8, (60, 90, 140), (90, 120, 170))
+add('Block', (9.0, 1.8, 3.2), (X0 - 2, 1.1, 7.2), (90, 110, 80), 'Fabric', name='Couch')
+add('Block', (9.0, 2.6, 0.9), (X0 - 2, 2.2, 8.4), (80, 100, 70), 'Fabric', name='CouchBack')
+for s in (-1, 1):
+    add('Block', (0.9, 2.4, 3.2), (X0 - 2 + s * 4.5, 1.4, 7.2), (80, 100, 70), 'Fabric', name='CouchArm')
+add('Block', (4.0, 0.3, 2.0), (X0 - 2, 1.7, 2.6), (120, 84, 54), 'Wood', name='CoffeeTable')
+add('Block', (3.8, 1.2, 1.8), (X0 - 2, 1.0, 2.6), (100, 70, 44), 'Wood', name='CoffeeTableBase')
+add('Block', (0.4, 3.4, 6.0), (X0 - 19.6, 5.0, -2.0), (20, 20, 24), name='TV')
+add('Block', (0.1, 3.0, 5.6), (X0 - 19.38, 5.0, -2.0), (30, 40, 60), 'Glass', name='TVScreen')
+add('Block', (1.6, 2.4, 6.6), (X0 - 19.0, 1.4, -2.0), (120, 84, 54), 'Wood', name='TVStand')
+add('Block', (0.3, 6.0, 0.3), (X0 + 4.5, 3.2, 8.4), (60, 60, 66), 'Metal', name='FloorLampStem')
+lamp(X0 + 4.5, 6.6, 8.4, i=10, r=14, name='FloorLamp')
+window_light(X0 - 20.3, 8.5, 4.6, 5.0, 4.6, axis='x', name='HouseSideWindow', out=-4.0, li=6)
+# kitchen (back left): counter, upper cabinets, sink, stove, the fridge spot, breakfast table with three chairs
+KC = (236, 236, 228)
+add('Block', (14.0, 3.6, 2.6), (X0 - 13.0, 2.0, 12.7), KC, name='Counter')
+add('Block', (14.2, 0.3, 2.8), (X0 - 13.0, 3.95, 12.7), (60, 60, 66), 'Slate', name='CounterTop')
+add('Block', (14.0, 3.2, 1.6), (X0 - 13.0, 10.0, 13.2), KC, name='UpperCabinets')
+for k in range(6):
+    add('Block', (0.1, 2.8, 0.06), (X0 - 19.5 + k * 2.6, 10.0, 12.38), (190, 190, 186), name='CabinetLine')
+    add('Block', (0.1, 3.0, 0.06), (X0 - 19.5 + k * 2.6, 2.0, 11.38), (190, 190, 186), name='CabinetLine')
+add('Block', (2.6, 0.3, 1.6), (X0 - 15.0, 4.0, 12.6), (180, 186, 196), 'Metal', name='Sink')
+add('Block', (3.0, 0.2, 2.2), (X0 - 9.0, 4.15, 12.6), (30, 30, 34), name='Stove')
+for dx in (-0.7, 0.7):
+    add('Cylinder', (0.06, 0.9, 0.9), (X0 - 9.0 + dx, 4.27, 12.6), (60, 60, 64), rot=(0, 0, 90), name='Burner')
+add('Block', (6.0, 0.3, 3.4), (X0 - 12.0, 3.2, 5.0), (150, 104, 66), 'Wood', name='KitchenTable')
+for sx in (-1, 1):
+    for sz in (-1, 1):
+        add('Block', (0.3, 3.0, 0.3), (X0 - 12.0 + sx * 2.6, 1.6, 5.0 + sz * 1.4), (120, 84, 54), 'Wood', name='KitchenTableLeg')
+chair(X0 - 12.0, 7.6, yaw=0, name='KitchenChair')        # Ren, faces -Z
+chair(X0 - 16.3, 5.0, yaw=90, name='KitchenChair')       # Mom
+chair(X0 - 7.7, 5.0, yaw=-90, name='KitchenChair')       # Dad
+add('Block', (0.1, 1.6, 0.1), (X0 - 12, 13.4, 5), (40, 40, 44), 'Metal', name='KitchenPendantCord')
+add('Ball', (1.6, 0.9, 1.6), (X0 - 12, 12.6, 5), (250, 236, 200), name='KitchenPendant')
+add('Ball', (0.6, 0.4, 0.6), (X0 - 12, 12.2, 5), (255, 240, 200), 'Neon', name='KitchenBulb', light={'color': [255, 226, 180], 'i': 14, 'r': 18})
+
+# ---------------------------------------------------------------- REN's ROOM (X1)
+X1, W1, D1, H1 = 560.0, 24.0, 20.0, 12.0
+WALL1 = (140, 176, 220)
+room(X1, W1, D1, H1, WALL1, (176, 124, 80), ceil=(240, 240, 236), name='Room')
+front_wall(X1, W1, H1, WALL1, [(-9.4, -5.0, 0.2, 9.6)], name='Room', z=-10.0)
+doorway(X1 - 7.2, -10.3, w=4.4, h=9.4, y0=0.2, recess=False)
+add('Block', (4.4, 9.4, 0.2), (X1 - 7.2, 4.9, -13.0), DARK, name='RoomHallDark')            # the dark landing outside
+rug(X1 - 1, 0.5, 9, 7, (220, 80, 70), (240, 200, 80), name='RoomRug')
+add('Block', (5.0, 1.4, 8.4), (X1 + 8.5, 0.9, 5.4), (90, 60, 40), 'Wood', name='Bed')
+add('Block', (4.7, 0.9, 8.0), (X1 + 8.5, 2.05, 5.4), (250, 250, 250), 'Fabric', name='Mattress')
+add('Block', (4.9, 0.5, 5.6), (X1 + 8.5, 2.6, 4.2), (60, 110, 200), 'Fabric', name='Blanket')
+add('Block', (5.0, 0.12, 0.6), (X1 + 8.5, 2.86, 1.4), (240, 200, 60), 'Fabric', name='BlanketStripe')
+add('Block', (3.2, 0.6, 1.6), (X1 + 8.5, 2.8, 8.4), (255, 255, 255), 'Fabric', name='Pillow')
+add('Block', (5.0, 4.0, 0.5), (X1 + 8.5, 2.2, 9.8), (90, 60, 40), 'Wood', name='Headboard')
+add('Block', (2.0, 2.5, 2.0), (X1 + 4.4, 1.45, 8.2), (150, 104, 66), 'Wood', name='Nightstand')
+add('Block', (0.8, 0.12, 0.12), (X1 + 4.4, 1.5, 7.18), (60, 40, 24), name='NightstandKnob')
+window_light(X1 + 1.0, 7.0, 10.3, 6.0, 4.4, axis='z', name='RoomWindow')
+add('Block', (3.0, 4.0, 0.1), (X1 - 6.5, 6.8, 9.94), (230, 80, 60), name='Poster', text={'text': 'OBBY\nCHAMP', 'color': [255, 255, 255], 'bg': [230, 80, 60]})
+add('Block', (2.4, 2.8, 0.1), (X1 + 11.94, 7.0, -3.0), (250, 250, 250), name='Calendar', rot=(0, -90, 0),
+    text={'text': 'TUE\n13', 'color': [200, 30, 30], 'bg': [250, 250, 250]})
+add('Block', (5.0, 0.3, 2.4), (X1 + 8.0, 3.0, -7.4), (220, 220, 215), name='RoomDesk')
+for sx in (-1, 1):
+    add('Block', (0.3, 2.8, 2.2), (X1 + 8.0 + sx * 2.3, 1.5, -7.4), (220, 220, 215), name='RoomDeskSide')
+lamp(X1 + 9.6, 4.4, -7.6, i=8, r=12, name='DeskLamp')
+add('Block', (0.2, 1.2, 0.2), (X1 + 9.6, 3.7, -7.6), (60, 60, 66), 'Metal', name='DeskLampStem')
+
+# ---------------------------------------------------------------- MRS. PELL's DINING ROOM (X2)
+X2, W2, D2, H2 = 700.0, 26.0, 20.0, 12.0
+WALL2 = (190, 150, 160)
+room(X2, W2, D2, H2, WALL2, (110, 72, 48), ceil=(226, 216, 206), name='Pell', wains=(90, 56, 40))
+front_wall(X2, W2, H2, WALL2, [], name='Pell', z=-10.0)
+for k in range(13):                                                                         # wallpaper stripes
+    add('Block', (0.3, H2 - 3.4, 0.05), (X2 - 12 + k * 2.0, 3.4 + (H2 - 3.4) / 2, 9.97), (176, 132, 146), name='Wallpaper')
+add('Block', (8.4, 6.2, 1.6), (X2, 3.3, 9.2), (150, 70, 56), 'Brick', name='Fireplace')
+add('Block', (4.4, 3.4, 0.4), (X2, 2.1, 8.35), (20, 16, 14), name='Firebox')
+add('Ball', (2.6, 0.7, 0.6), (X2, 1.0, 8.6), (255, 110, 30), 'Neon', name='Embers', light={'color': [255, 140, 70], 'i': 14, 'r': 14})
+add('Block', (9.6, 0.4, 2.2), (X2, 6.1, 8.9), (90, 56, 40), 'Wood', name='Mantel')
+for x in (X2 - 3.4, X2 + 3.4):
+    add('Block', (0.3, 1.2, 0.3), (X2 + (x - X2), 6.9, 8.9), (250, 246, 230), name='MantelCandle')
+    add('Ball', (0.18, 0.3, 0.18), (x, 7.65, 8.9), (255, 190, 80), 'Neon', name='MantelFlame', light={'color': [255, 180, 100], 'i': 5, 'r': 7})
+add('Block', (2.6, 8.8, 1.6), (X2 + 10.4, 4.6, 8.6), (80, 48, 30), 'Wood', name='GrandfatherClock')
+add('Cylinder', (0.12, 1.8, 1.8), (X2 + 10.4, 7.0, 7.78), (240, 232, 210), rot=(0, 90, 0), name='GrandfatherFace',
+    text={'text': 'XII', 'color': [30, 20, 10], 'bg': [240, 232, 210]})
+add('Block', (1.2, 2.8, 0.1), (X2 + 10.4, 3.2, 7.78), (214, 178, 84), 'Metal', name='Pendulum')
+add('Block', (2.8, 7.4, 1.8), (X2 + 11.4, 3.9, -6.0), (100, 62, 40), 'Wood', name='ChinaCabinet')
+add('Block', (2.4, 3.6, 0.1), (X2 + 10.45, 5.2, -6.0), (200, 220, 236), 'Glass', name='ChinaGlass', rot=(0, 90, 0), transp=0.5)
+for y in (4.0, 5.6):
+    for k in range(3):
+        add('Cylinder', (0.1, 0.8, 0.8), (X2 + 10.6, y, -6.6 + k * 0.6), (240, 240, 250), rot=(0, 90, 0), name='ChinaPlate')
+window_light(X2 - 13.3, 6.6, -1.0, 5.4, 4.8, axis='x', name='PellWindow', out=-4.0)
+for s in (-1, 1):                                                                           # lace curtains
+    add('Block', (0.1, 6.2, 1.6), (X2 - 12.7, 6.4, -1.0 + s * 2.9), (250, 248, 240), 'Fabric', name='LaceCurtain', transp=0.25)
+rug(X2, 0.0, 12, 10, (120, 40, 50), (160, 70, 70), name='PellRug')
+chair(X2, -2.9, yaw=180, col=(90, 56, 40), name='PellChair')           # hers: she faces +Z
+chair(X2, 2.9, yaw=0, col=(90, 56, 40), name='HaroldChair')           # Harold's: faces -Z
+add('Block', (0.1, 1.6, 0.1), (X2, 11.4, 0), (40, 40, 44), 'Metal', name='ChandelierCord')
+for a in range(0, 360, 60):
+    add('Ball', (0.4, 0.5, 0.4), (X2 + math.cos(math.radians(a)) * 1.2, 10.4, math.sin(math.radians(a)) * 1.2), (255, 220, 150), 'Neon', name='ChandelierBulb')
+add('Cylinder', (0.2, 2.6, 2.6), (X2, 10.2, 0), (214, 178, 84), 'Metal', rot=(0, 0, 90), name='ChandelierRing', light={'color': [255, 210, 150], 'i': 18, 'r': 20})
+
+# ---------------------------------------------------------------- the MAILMAN's bedroom (X3)
+X3, W3, D3, H3 = 840.0, 18.0, 16.0, 11.0
+WALL3 = (170, 186, 196)
+room(X3, W3, D3, H3, WALL3, (140, 100, 70), ceil=(236, 236, 232), name='Mail')
+front_wall(X3, W3, H3, WALL3, [(-7.5, -3.5, 0.2, 7.8)], name='Mail', z=-8.0)
+doorway(X3 - 5.5, -8.3, w=4.0, h=7.6, y0=0.2, recess=False)
+add('Block', (4.0, 7.6, 0.2), (X3 - 5.5, 4.0, -10.5), DARK, name='MailHallDark')
+add('Block', (5.0, 1.4, 8.0), (X3 + 3.0, 0.9, 3.6), (70, 70, 80), 'Wood', name='MailBed')
+add('Block', (4.7, 0.9, 7.6), (X3 + 3.0, 2.05, 3.6), (250, 250, 250), 'Fabric', name='MailMattress')
+add('Block', (4.9, 0.5, 5.2), (X3 + 3.0, 2.6, 2.4), (40, 60, 120), 'Fabric', name='MailBlanket')
+add('Block', (3.2, 0.6, 1.4), (X3 + 3.0, 2.8, 6.4), (255, 255, 255), 'Fabric', name='MailPillow')
+add('Block', (3.0, 4.0, 0.1), (X3 - 3.5, 6.0, 7.94), (36, 46, 88), name='MailPoster', text={'text': 'MAIL\nCARRIER\nOF THE\nMONTH', 'color': [255, 255, 255], 'bg': [36, 46, 88]})
+add('Block', (1.4, 1.4, 0.6), (X3 + 8.2, 5.0, -2.0), (140, 92, 52), 'Fabric', name='HangingMailbag')
+lamp(X3 - 1.0, 3.6, 6.4, i=10, r=12, name='MailLamp')
+chair(X3 - 4.5, 2.0, yaw=90, col=(90, 70, 60), name='MailChair')
+add('Block', (1.0, 2.2, 2.0), (X3 - 5.1, 3.4, 2.0), (160, 198, 232), 'Fabric', name='UniformShirt')
+add('Block', (1.2, 0.5, 1.4), (X3 - 4.5, 2.1, 2.0), (36, 46, 88), 'Fabric', name='UniformShorts')
+add('Block', (0.4, 5.6, 6.0), (X3 + 8.7, 3.0, -4.0), (150, 110, 74), 'Wood', name='SortingShelf')
+for r_ in range(4):
+    for c_ in range(5):
+        add('Block', (0.5, 0.9, 1.0), (X3 + 8.3, 1.0 + r_ * 1.35, -6.4 + c_ * 1.2), (60, 40, 26), name='SortingSlot')
+        if (r_ + c_) % 2 == 0:
+            add('Block', (0.4, 0.5, 0.8), (X3 + 8.2, 1.0 + r_ * 1.35, -6.4 + c_ * 1.2), (250, 246, 232), name='Letters')
+add('Block', (1.6, 2.4, 1.6), (X3 - 1.0, 1.4, 6.4), (120, 84, 54), 'Wood', name='MailNightstand')
+
+# ---------------------------------------------------------------- the SIX KIDS' hallway (X4)
+X4, W4, D4, H4 = 980.0, 28.0, 14.0, 12.0
+WALL4 = (244, 216, 120)
+room(X4, W4, D4, H4, WALL4, (160, 112, 72), ceil=(240, 240, 236), name='Kids')
+front_wall(X4, W4, H4, WALL4, [(-1.9, 1.9, 0.2, 7.8)], name='Kids', z=-7.0)
+doorway(X4, -7.3, w=3.8, h=7.6, y0=0.2, recess=False)
+add('Block', (6, 8, 0.2), (X4, 4.0, -10.5), NAVY, name='KidsNight')
+add('Block', (9.0, 0.3, 1.4), (X4 - 9.0, 1.0, -5.8), (120, 84, 54), 'Wood', name='KidsShoeRack')
+for k in range(8):                                                                           # eight pairs of shoes
+    c = [(230, 60, 60), (60, 140, 230), (250, 200, 50), (90, 190, 90), (200, 90, 220), (250, 140, 60), (40, 40, 40), (200, 60, 90)][k]
+    for s in (-0.22, 0.22):
+        add('Block', (0.36, 0.3, 0.8), (X4 - 12.6 + k * 1.05 + s, 1.3, -5.8), c, name='KidsShoe')
+for k in range(8):
+    add('Block', (0.2, 0.2, 0.5), (X4 + 4 + k * 1.2, 7.4, -6.7), (90, 60, 40), 'Wood', name='KidsHook')
+    add('Block', (0.9, 1.8 if k < 2 else 1.3, 0.5), (X4 + 4 + k * 1.2, 6.3 if k < 2 else 6.6, -6.4), [(120, 80, 50), (178, 34, 40), (60, 140, 230), (250, 200, 50), (90, 190, 90), (200, 90, 220), (250, 140, 60), (230, 60, 60)][k], 'Fabric', name='KidsCoat')
+for k in range(5):                                                                           # kids' drawings
+    add('Block', (1.8, 1.4, 0.05), (X4 - 10 + k * 4.8, 8.6, 6.95), [(255, 255, 255)] [0], name='KidsDrawing',
+        text={'text': ['MOM', 'DOG', 'SUN', 'HOUSE', '8 OF US'][k], 'color': [[220, 40, 40], [40, 120, 220], [240, 170, 0], [40, 160, 60], [160, 60, 200]][k], 'bg': [255, 255, 255]})
+rug(X4, -1.0, 6, 10, (60, 120, 190), (240, 200, 80), name='KidsRunner')
+frame_pic(X4 + 7.5, 8.6, 6.88, 5.6, 2.4, [(-2.3 + k * 0.66, c, (60, 60, 90), (214, 170, 130)) for k, c in enumerate(
+    [(178, 34, 40), (190, 164, 226), (230, 60, 60), (60, 140, 230), (250, 200, 50), (90, 190, 90), (200, 90, 220), (250, 140, 60)])], face=-1, name='KidsFamilyPhoto')
+add('Block', (5.0, 0.4, 1.6), (X4 + 9.5, 1.8, 5.6), (120, 84, 54), 'Wood', name='KidsBench')
+add('Block', (5.0, 1.6, 1.4), (X4 + 9.5, 0.9, 5.6), (100, 70, 44), 'Wood', name='KidsBenchBase')
+add('Cylinder', (1.4, 1.4, 1.4), (X4 - 12.4, 0.9, 5.4), (200, 110, 70), 'Concrete', rot=(0, 0, 90), name='KidsPot')
+add('Ball', (2.4, 3.0, 2.4), (X4 - 12.4, 3.0, 5.4), (60, 140, 60), 'Grass', name='KidsPlant')
+add('Ball', (1.0, 0.6, 1.0), (X4, 11.8, 0), (255, 240, 200), 'Neon', name='KidsLight', light={'color': [255, 230, 190], 'i': 16, 'r': 20})
+
+out = os.path.join(here, '..', 'shared', 'maps', 'knock_town.json')
+json.dump({'name': 'knock_town', 'parts': parts}, open(out, 'w'), separators=(',', ':'))
+print(f'wrote {len(parts)} parts -> {os.path.normpath(out)}')

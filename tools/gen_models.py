@@ -1358,10 +1358,11 @@ M['visitor_grab'] = visitor('grab')
 RED_DOOR, RED_PANEL, BRASS7 = [150, 30, 36], [128, 24, 30], [214, 178, 84]
 
 
-def front_door(number='12'):
+def front_door(number='12', col=None, panel=None):
     """Ren's front door: red six-panel door, brass knob + keyhole, peephole, mail slot, number plate. Origin = bottom of the
     hinge edge; the door runs along +X (3.8 wide, 7.4 tall) and its outside faces -Z. Swing it with limb 'door' (rot [0, deg, 0])."""
     h = dict(tag='door', pivot=[0, 0, 0])
+    RED_DOOR, RED_PANEL = col or globals()['RED_DOOR'], panel or globals()['RED_PANEL']
     d = [P('Block', [3.8, 7.4, 0.3], [1.9, 3.7, 0], RED_DOOR, 'Wood', **h)]
     for (y, ph) in ((1.35, 1.7), (3.55, 2.0), (5.95, 2.2)):
         for x in (1.05, 2.75):
@@ -1397,21 +1398,23 @@ def knob_insert():
 
 
 def handprint():
-    """the Visitor's wet handprint: dark glossy palm, four very long fingers, a thumb, drips running down. Flat on a door:
-    faces -Z (place it 0.02 in front of the door surface). Origin = the palm's centre."""
-    W, HL = [38, 50, 60], [170, 200, 220]
-    w = dict(mat='SmoothPlastic', transp=0.15)
-    d = [P('Ball', [0.62, 0.75, 0.02], [0, 0, 0], W, **w)]
-    for k, (x, L, a) in enumerate([(-0.22, 1.05, 10), (-0.07, 1.2, 3), (0.08, 1.15, -3), (0.22, 0.95, -10)]):
-        cx, cy = x - math.sin(math.radians(a)) * L / 2, 0.3 + math.cos(math.radians(a)) * L / 2
-        d.append(P('Block', [0.11, L, 0.02], [cx, cy, 0], W, rot=[0, 0, a], **w))
-        d.append(P('Ball', [0.13, 0.13, 0.02], [x - math.sin(math.radians(a)) * L, 0.3 + math.cos(math.radians(a)) * L, 0], W, **w))
-    d.append(P('Block', [0.12, 0.6, 0.02], [-0.42, 0.05, 0], W, rot=[0, 0, 45], **w))      # thumb
-    for (x, L) in ((-0.15, 0.7), (0.05, 1.1), (0.2, 0.5)):                                    # drips
-        d.append(P('Block', [0.05, L, 0.02], [x, -0.3 - L / 2, 0], W, **w))
-        d.append(P('Ball', [0.09, 0.12, 0.025], [x, -0.3 - L, 0], W, **w))
-    for (x, y) in ((-0.1, 0.12), (0.05, 0.9), (-0.2, 0.7)):                                    # wet highlights
-        d.append(P('Ball', [0.08, 0.12, 0.03], [x, y, -0.01], HL, transp=0.3))
+    """the Visitor's wet handprint: a big dark glossy palm, four very long fingers with round tips, a thumb, drips running down.
+    Flat, faces -Z (put it just in front of the door's raised panels). Origin = the palm's centre."""
+    W, HL = [22, 28, 36], [150, 180, 205]
+    w = dict(transp=0.08)
+    d = [P('Block', [0.86, 0.8, 0.02], [0, 0.05, 0], W, **w),
+         P('Ball', [0.86, 0.5, 0.02], [0, -0.32, 0], W, **w)]
+    for k, (x, L, a) in enumerate([(-0.3, 1.0, 9), (-0.1, 1.25, 3), (0.1, 1.2, -3), (0.3, 0.95, -9)]):
+        ex, ey = x - math.sin(math.radians(a)) * L, 0.4 + math.cos(math.radians(a)) * L
+        d.append(P('Block', [0.17, L, 0.02], [(x + ex) / 2, (0.4 + ey) / 2, 0], W, rot=[0, 0, a], **w))
+        d.append(P('Ball', [0.19, 0.22, 0.02], [ex, ey, 0], W, **w))
+    d.append(P('Block', [0.17, 0.75, 0.02], [-0.6, -0.05, 0], W, rot=[0, 0, 50], **w))      # thumb
+    d.append(P('Ball', [0.2, 0.2, 0.02], [-0.88, 0.2, 0], W, **w))
+    for (x, L) in ((-0.25, 0.8), (0.02, 1.3), (0.28, 0.6)):                                     # drips
+        d.append(P('Block', [0.07, L, 0.02], [x, -0.5 - L / 2, 0], W, **w))
+        d.append(P('Ball', [0.12, 0.16, 0.025], [x, -0.5 - L, 0], W, **w))
+    for (x, y, sx, sy) in ((-0.15, 0.2, 0.12, 0.2), (0.12, 1.1, 0.05, 0.3), (-0.12, 0.95, 0.05, 0.25), (0.25, -0.1, 0.08, 0.1)):   # wet shine
+        d.append(P('Ball', [sx, sy, 0.03], [x, y, -0.012], HL, transp=0.25))
     return d
 
 
@@ -1474,14 +1477,13 @@ def closet():
 
 def fridge(full=True):
     """kitchen fridge: 3.2 wide, 6.8 tall, 2.6 deep, front -Z, origin ground centre. Door: limb 'door' hinged at x +1.6
-    (open with rot [0, 110, 0]). Inside: white shelves lit by a light; full = leftovers in tubs and foil plates, empty =
+    (open with rot [0, 110, 0]). Inside: white shelves (story prop glow for the inner light); full = leftovers in tubs and foil plates, empty =
     lids off, crumbs, one sad pickle jar. A note on the door: 'LEFTOVERS - DO NOT EAT'."""
     WH, IN = [240, 242, 246], [214, 226, 236]
     d = [P('Block', [3.2, 6.8, 0.2], [0, 3.4, 1.2], WH), P('Block', [0.2, 6.8, 2.6], [-1.5, 3.4, 0], WH), P('Block', [0.2, 6.8, 2.6], [1.5, 3.4, 0], WH),
          P('Block', [3.2, 0.2, 2.6], [0, 6.7, 0], WH), P('Block', [3.2, 0.4, 2.6], [0, 0.2, 0], WH),
          P('Block', [2.8, 6.0, 0.05], [0, 3.5, 1.08], IN),
-         P('Block', [0.8, 0.1, 0.4], [0, 6.5, 0.6], [255, 250, 220], 'Neon'),
-         P('Block', [0.1, 0.1, 0.1], [0, 6.4, 0.6], [255, 250, 230], tag='light', pivot=[0, 6.4, 0.6])]
+         P('Block', [0.8, 0.1, 0.4], [0, 6.5, 0.6], [255, 250, 220], 'Neon')]   # inner light: give the story prop a 'glow' (no spotlight)
     for y in (1.6, 3.2, 4.8):
         d.append(P('Block', [2.8, 0.06, 2.2], [0, y, 0.0], [200, 226, 240], 'Glass', transp=0.3))
     if full:
@@ -1573,6 +1575,8 @@ def photo_frame():
 
 
 M['front_door'] = front_door()
+M['pell_door'] = front_door('27', [96, 54, 110], [80, 42, 94])
+M['kids_door'] = front_door('14', [50, 110, 190], [40, 92, 166])
 M['knob_insert'] = knob_insert()
 M['handprint'] = handprint()
 M['doormat'] = doormat()

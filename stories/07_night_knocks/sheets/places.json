@@ -1,0 +1,356 @@
+{
+ "map": "knock_town",
+ "props": {
+  "ren_door": {
+   "model": "front_door",
+   "pos": [
+    -13.46,
+    0.8,
+    -26.75
+   ],
+   "yaw": 180
+  },
+  "ren_print": {
+   "model": "handprint",
+   "pos": [
+    -15.6,
+    5.0,
+    -26.47
+   ],
+   "yaw": 180
+  },
+  "ren_mat": {
+   "model": "doormat",
+   "pos": [
+    -15.36,
+    0.8,
+    -24.9
+   ],
+   "yaw": 180
+  },
+  "pell_door": {
+   "model": "pell_door",
+   "pos": [
+    124.54,
+    0.8,
+    -26.75
+   ],
+   "yaw": 180
+  },
+  "house_door": {
+   "model": "front_door",
+   "pos": [
+    406.1,
+    0.2,
+    -14.3
+   ],
+   "yaw": 0
+  },
+  "house_print": {
+   "model": "handprint",
+   "pos": [
+    407.7,
+    5.0,
+    -14.58
+   ],
+   "yaw": 0
+  },
+  "house_mat": {
+   "model": "doormat",
+   "pos": [
+    408.0,
+    0.2,
+    -16.4
+   ],
+   "yaw": 0
+  },
+  "clock": {
+   "model": "wall_clock",
+   "pos": [
+    414.0,
+    10.5,
+    -13.6
+   ],
+   "yaw": 180,
+   "scale": 1
+  },
+  "fridge": {
+   "model": "fridge",
+   "pos": [
+    417.0,
+    0.2,
+    12.0
+   ],
+   "yaw": 0
+  },
+  "closet": {
+   "model": "closet",
+   "pos": [
+    549.7,
+    0.2,
+    2.5
+   ],
+   "yaw": -90,
+   "limbs": {
+    "doorL": [
+     0,
+     -100,
+     0
+    ],
+    "doorR": [
+     0,
+     100,
+     0
+    ]
+   }
+  },
+  "alarm": {
+   "model": "alarm_1200",
+   "pos": [
+    564.4,
+    2.7,
+    8.0
+   ],
+   "yaw": 0
+  },
+  "ptable": {
+   "model": "pell_table",
+   "pos": [
+    700.0,
+    0.2,
+    0
+   ],
+   "yaw": 0
+  },
+  "photo": {
+   "model": "photo_harold",
+   "pos": [
+    700.0,
+    6.3,
+    8.5
+   ],
+   "yaw": 0
+  },
+  "kids_door": {
+   "model": "kids_door",
+   "pos": [
+    978.1,
+    0.2,
+    -7.3
+   ],
+   "yaw": 0
+  }
+ },
+ "items": [
+  {
+   "label": "THE STREET AT MIDNIGHT",
+   "preset": "moon",
+   "pos": [
+    8,
+    16,
+    22
+   ],
+   "look": [
+    -14,
+    4,
+    -27
+   ],
+   "fov": 55
+  },
+  {
+   "label": "REN'S FRONT DOOR (handprint, mat)",
+   "preset": "moon",
+   "pos": [
+    -15.36,
+    5.4,
+    -15.5
+   ],
+   "look": [
+    -15.36,
+    4.8,
+    -27
+   ],
+   "fov": 45
+  },
+  {
+   "label": "MRS. PELL'S HOUSE (end of street)",
+   "preset": "moon",
+   "pos": [
+    121,
+    7,
+    -10
+   ],
+   "look": [
+    125,
+    4.5,
+    -30
+   ],
+   "fov": 58
+  },
+  {
+   "label": "SIX KIDS' HOUSE (next door, night)",
+   "preset": "moon",
+   "pos": [
+    40,
+    7,
+    -8
+   ],
+   "look": [
+    32,
+    4,
+    -30
+   ],
+   "fov": 58
+  },
+  {
+   "label": "REN'S HALL + FRONT DOOR",
+   "preset": "nightin",
+   "pos": [
+    416.0,
+    6.5,
+    6
+   ],
+   "look": [
+    409.0,
+    5.0,
+    -14
+   ],
+   "fov": 58
+  },
+  {
+   "label": "THE STAIRS",
+   "preset": "nightin",
+   "pos": [
+    421.0,
+    7,
+    -11
+   ],
+   "look": [
+    435.0,
+    8,
+    6
+   ],
+   "fov": 62
+  },
+  {
+   "label": "KITCHEN (morning)",
+   "preset": "day",
+   "pos": [
+    416.0,
+    7.5,
+    -6
+   ],
+   "look": [
+    408.0,
+    4,
+    10
+   ],
+   "fov": 58
+  },
+  {
+   "label": "FRONT PORCH (outside the door)",
+   "preset": "moon",
+   "pos": [
+    408.0,
+    5.5,
+    -27
+   ],
+   "look": [
+    408.0,
+    4.5,
+    -14
+   ],
+   "fov": 50
+  },
+  {
+   "label": "REN'S ROOM",
+   "preset": "nightin",
+   "pos": [
+    554.0,
+    7.5,
+    -8.5
+   ],
+   "look": [
+    565.0,
+    3.5,
+    6
+   ],
+   "fov": 62
+  },
+  {
+   "label": "REN'S CLOSET (open)",
+   "preset": "nightin",
+   "pos": [
+    562.0,
+    5.2,
+    2.5
+   ],
+   "look": [
+    549.7,
+    3.8,
+    2.5
+   ],
+   "fov": 55
+  },
+  {
+   "label": "MRS. PELL'S DINING ROOM",
+   "preset": "nightin",
+   "pos": [
+    693.0,
+    7.5,
+    -8.5
+   ],
+   "look": [
+    701.0,
+    4,
+    6
+   ],
+   "fov": 62
+  },
+  {
+   "label": "HAROLD'S PHOTO ON THE MANTEL",
+   "preset": "nightin",
+   "pos": [
+    700.0,
+    7.0,
+    3.5
+   ],
+   "look": [
+    700.0,
+    7.2,
+    8.7
+   ],
+   "fov": 45
+  },
+  {
+   "label": "THE MAILMAN'S BEDROOM",
+   "preset": "nightin",
+   "pos": [
+    832.5,
+    7,
+    -7
+   ],
+   "look": [
+    845.0,
+    3,
+    0.5
+   ],
+   "fov": 70
+  },
+  {
+   "label": "SIX KIDS' HALLWAY",
+   "preset": "nightin",
+   "pos": [
+    982.0,
+    6.5,
+    6.4
+   ],
+   "look": [
+    981.0,
+    4.5,
+    -7
+   ],
+   "fov": 72
+  }
+ ]
+}
