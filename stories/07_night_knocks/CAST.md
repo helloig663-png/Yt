@@ -65,6 +65,6 @@ Sheets: `cast.jpg` (fronts), `sheets/cast_3d.jpg` (front / 3/4 / side / back), `
   the shelf; empty floor behind the clothes for Harold to sit on.
 - `fridge` (leftovers in tubs, foil plate, "LEFTOVERS DO NOT EAT" note) / `fridge_empty` (empty tubs, crumbs). Limb `door`.
 - `takeout` (opened noodle box), `drumstick` (Harold's hand prop), `plate_food` / `plate_empty`.
-- `pell_table` (two place settings, candle, lace cloth) / `pell_table_one` (only her plate: Harold "moved out").
+- `pell_table` (antique dark-wood pedestal table with claw feet, lace doilies, brass candlestick, two place settings) / `pell_table_one` (only her plate: Harold "moved out").
 - `photo_harold`: a faded 1985 snapshot rendered from his own model (normal warm skin, kind eyes, same cap and cardigan),
   under glass in a dark wooden frame with a brass "HAROLD 1921-1985" plate (the black ribbon was removed: it read as a line).

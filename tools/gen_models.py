@@ -1544,19 +1544,37 @@ def plate(food=True):
 
 
 def pell_table(two=True):
-    """Mrs. Pell's little round dinner table (origin ground centre): lace cloth to the floor, a candle, her plate at -Z and,
-    when two, Harold's place at +Z (plate with food, a glass, his chair pulled up)."""
-    d = [P('Cylinder', [2.5, 3.6, 3.6], [0, 1.25, 0], [244, 240, 232], 'Fabric', rot=[0, 0, 90]),
-         P('Cylinder', [0.08, 3.9, 3.9], [0, 2.52, 0], [250, 248, 244], 'Fabric', rot=[0, 0, 90]),
-         P('Cylinder', [0.3, 3.92, 3.92], [0, 2.3, 0], [236, 230, 220], 'Fabric', rot=[0, 0, 90]),
-         P('Cylinder', [0.12, 0.45, 0.45], [0, 2.62, 0], [214, 178, 84], 'Metal', rot=[0, 0, 90]),
-         P('Cylinder', [0.7, 0.22, 0.22], [0, 3.0, 0], [250, 246, 230], rot=[0, 0, 90]),
-         P('Ball', [0.12, 0.22, 0.12], [0, 3.45, 0], [255, 190, 80], 'Neon')]
-    sets = [(-1.2, True)] + ([(1.2, True)] if two else [])
+    """Mrs. Pell's antique round dining table (origin ground centre): dark carved wood top with a moulded edge, a turned
+    pedestal and four curved claw feet; lace doilies under the plates and the brass candlestick. Her plate at -Z and,
+    when two, Harold's place at +Z (plate with food, a glass)."""
+    WD, WD2, WDL, LACE = [74, 40, 26], [58, 30, 20], [96, 56, 36], [250, 246, 236]
+    up = [0, 0, 90]
+    d = [P('Cylinder', [0.22, 3.9, 3.9], [0, 2.56, 0], WD, 'Wood', rot=up),               # top
+         P('Cylinder', [0.18, 4.04, 4.04], [0, 2.44, 0], WDL, 'Wood', rot=up),            # moulded edge
+         P('Cylinder', [0.4, 3.4, 3.4], [0, 2.24, 0], WD2, 'Wood', rot=up),               # apron
+         P('Cylinder', [1.5, 0.7, 0.7], [0, 1.35, 0], WD, 'Wood', rot=up),                # turned pedestal
+         P('Ball', [1.0, 0.7, 1.0], [0, 1.95, 0], WDL, 'Wood'),
+         P('Ball', [1.1, 0.8, 1.1], [0, 0.75, 0], WDL, 'Wood'),
+         P('Cylinder', [0.3, 1.2, 1.2], [0, 0.45, 0], WD2, 'Wood', rot=up)]
+    for k in range(4):                                                                     # curved feet with claws
+        a_ = math.radians(45 + k * 90)
+        sx, sz = math.sin(a_), math.cos(a_)
+        d.append(P('Block', [0.34, 0.3, 1.3], [sx * 0.75, 0.3, sz * 0.75], WD, 'Wood', rot=[0, math.degrees(a_), 0]))
+        d.append(P('Ball', [0.42, 0.34, 0.42], [sx * 1.4, 0.17, sz * 1.4], WDL, 'Wood'))
+    d.append(P('Cylinder', [0.02, 1.3, 1.3], [0, 2.68, 0], LACE, 'Fabric', rot=up))         # doily under the candle
+    for k in range(12):
+        a_ = math.radians(k * 30)
+        d.append(P('Ball', [0.22, 0.02, 0.22], [math.sin(a_) * 0.68, 2.68, math.cos(a_) * 0.68], LACE, 'Fabric'))
+    d += [P('Cylinder', [0.12, 0.45, 0.45], [0, 2.74, 0], [214, 178, 84], 'Metal', rot=up),
+          P('Cylinder', [0.45, 0.18, 0.18], [0, 2.98, 0], [214, 178, 84], 'Metal', rot=up),
+          P('Cylinder', [0.7, 0.22, 0.22], [0, 3.5, 0], [250, 246, 230], rot=up),
+          P('Ball', [0.12, 0.22, 0.12], [0, 3.95, 0], [255, 190, 80], 'Neon')]
+    sets = [(-1.15, True)] + ([(1.15, True)] if two else [])
     for (z, food) in sets:
+        d.append(P('Cylinder', [0.02, 1.8, 1.8], [0, 2.68, z], LACE, 'Fabric', rot=up))      # lace doily place mat
         for q in plate(food):
-            q = dict(q); q['pos'] = [q['pos'][0], q['pos'][1] + 2.56, q['pos'][2] + z]; d.append(q)
-        d.append(P('Cylinder', [0.5, 0.22, 0.22], [0.7, 2.81, z - 0.35 * (1 if z < 0 else -1)], [214, 232, 244], 'Glass', rot=[0, 0, 90], transp=0.4))
+            q = dict(q); q['pos'] = [q['pos'][0], q['pos'][1] + 2.69, q['pos'][2] + z]; d.append(q)
+        d.append(P('Cylinder', [0.5, 0.22, 0.22], [0.75, 2.94, z - 0.35 * (1 if z < 0 else -1)], [214, 232, 244], 'Glass', rot=up, transp=0.4))
     return d
 
 
