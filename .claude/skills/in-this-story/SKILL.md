@@ -17,7 +17,9 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
    1. Horror
    2. Imagination / fantasy
    3. Weird world / strange rules
-   4. Series 117
+   4. Series 117 — the user's multi-part series (Part 1, 2, 3 …). Each part continues the last and ends on a
+      cliffhanger that sets up the next part (overrides rule 9). Read `stories/series117/SERIES.md` first (story so far,
+      recurring cast, the Enigmata path design and its mark) and keep every recurring design exactly the same across parts.
 
    Wait for their pick.
 
