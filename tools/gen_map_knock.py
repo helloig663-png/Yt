@@ -441,22 +441,95 @@ add('Block', (1.6, 2.4, 6.6), (X0 - 19.0, 1.4, -2.0), (120, 84, 54), 'Wood', nam
 add('Block', (0.3, 6.0, 0.3), (X0 + 4.5, 3.2, 8.4), (60, 60, 66), 'Metal', name='FloorLampStem')
 lamp(X0 + 4.5, 6.6, 8.4, i=10, r=14, name='FloorLamp')
 window_light(X0 - 20.3, 8.5, 4.6, 5.0, 4.6, axis='x', name='HouseSideWindow', out=-4.0, li=6)
-# kitchen (back left): counter, upper cabinets, sink, stove, the fridge spot, breakfast table with three chairs
-KC = (236, 236, 228)
-add('Block', (14.0, 3.6, 2.6), (X0 - 13.0, 2.0, 12.7), KC, name='Counter')
+# kitchen (back left): sage cabinets with handles, tiled backsplash, checkerboard floor, a window over the sink, range hood,
+# countertop clutter, a spice shelf, the fridge spot (prop), a breakfast table with a checked cloth and three chairs
+SAGE, SAGE_D, CT = (150, 186, 150), (120, 156, 120), (236, 232, 222)
+for i in range(6):                                                                       # checkerboard floor
+    for j in range(6):
+        add('Block', (2.0, 0.02, 2.0), (X0 - 19.0 + i * 2.0, 0.21, 3.0 + j * 2.0), (240, 238, 230) if (i + j) % 2 else (60, 60, 70), name='KitchenTile')
+add('Block', (14.0, 3.6, 2.6), (X0 - 13.0, 2.0, 12.7), SAGE, 'Wood', name='Counter')
+for k in range(6):                                                                       # lower cabinet doors + handles
+    x = X0 - 18.9 + k * 2.35
+    if abs(x - (X0 - 9.0)) < 1.4:
+        add('Block', (3.0, 2.2, 0.08), (X0 - 9.0, 1.9, 11.38), (40, 40, 44), name='Oven')
+        add('Block', (2.4, 1.2, 0.05), (X0 - 9.0, 1.9, 11.33), (30, 26, 24), 'Glass', name='OvenWindow')
+        add('Block', (2.4, 0.14, 0.2), (X0 - 9.0, 3.1, 11.28), (190, 190, 196), 'Metal', name='OvenHandle')
+        continue
+    add('Block', (2.1, 3.0, 0.06), (x, 2.0, 11.38), SAGE_D, 'Wood', name='CabinetDoor')
+    add('Block', (0.14, 0.7, 0.14), (x + 0.75, 2.6, 11.28), (200, 200, 206), 'Metal', name='CabinetHandle')
 add('Block', (14.2, 0.3, 2.8), (X0 - 13.0, 3.95, 12.7), (60, 60, 66), 'Slate', name='CounterTop')
-add('Block', (14.0, 3.2, 1.6), (X0 - 13.0, 10.0, 13.2), KC, name='UpperCabinets')
-for k in range(6):
-    add('Block', (0.1, 2.8, 0.06), (X0 - 19.5 + k * 2.6, 10.0, 12.38), (190, 190, 186), name='CabinetLine')
-    add('Block', (0.1, 3.0, 0.06), (X0 - 19.5 + k * 2.6, 2.0, 11.38), (190, 190, 186), name='CabinetLine')
+for i in range(28):                                                                      # backsplash tiles
+    for j in range(4):
+        x = X0 - 19.75 + i * 0.5
+        if X0 - 17.0 < x < X0 - 13.0 and j >= 2:
+            continue
+        add('Block', (0.46, 0.46, 0.04), (x, 4.4 + j * 0.5, 13.97), (250, 250, 250) if (i + j) % 2 else (140, 196, 220), name='Backsplash')
+for (x0, x1) in ((-20.0, -17.0), (-13.0, -10.6), (-7.4, -6.0)):                         # upper cabinets around the window + hood
+    add('Block', (x1 - x0, 3.2, 1.6), (X0 + (x0 + x1) / 2, 10.0, 13.2), SAGE, 'Wood', name='UpperCabinets')
+    add('Block', (x1 - x0 - 0.3, 2.8, 0.06), (X0 + (x0 + x1) / 2, 10.0, 12.38), SAGE_D, 'Wood', name='UpperDoor')
+    add('Block', (0.14, 0.6, 0.14), (X0 + (x0 + x1) / 2, 9.0, 12.3), (200, 200, 206), 'Metal', name='CabinetHandle')
+add('Block', (3.4, 1.4, 1.8), (X0 - 9.0, 9.1, 13.1), (196, 198, 204), 'Metal', name='RangeHood')
+add('Block', (1.4, 2.4, 1.0), (X0 - 9.0, 11.0, 13.5), (196, 198, 204), 'Metal', name='RangeHoodChimney')
+window_light(X0 - 15.0, 7.0, 14.3, 3.6, 3.0, axis='z', name='KitchenWindow', moon=False, li=4)
+for k in range(9):                                                                        # lowered blinds (works for breakfast and midnight)
+    add('Block', (3.7, 0.26, 0.06), (X0 - 15.0, 8.35 - k * 0.33, 13.7), (236, 228, 206), name='KitchenBlind', rot=(18, 0, 0))
+add('Block', (4.0, 0.3, 0.3), (X0 - 15.0, 8.65, 13.7), (220, 212, 190), name='KitchenBlindHead')
+add('Block', (0.04, 1.4, 0.04), (X0 - 13.4, 7.6, 13.6), (200, 200, 200), name='BlindCord')
+for s_ in (-1, 1):
+    add('Block', (0.9, 3.6, 0.2), (X0 - 15.0 + s_ * 2.4, 7.2, 13.75), (220, 80, 80), 'Fabric', name='KitchenCurtain')
+add('Cylinder', (0.6, 0.6, 0.6), (X0 - 16.2, 5.5, 13.6), (200, 110, 70), 'Concrete', rot=(0, 0, 90), name='SillPot')
+add('Ball', (0.9, 0.9, 0.9), (X0 - 16.2, 6.1, 13.6), (70, 160, 70), 'Grass', name='SillPlant')
 add('Block', (2.6, 0.3, 1.6), (X0 - 15.0, 4.0, 12.6), (180, 186, 196), 'Metal', name='Sink')
+add('Block', (0.2, 1.0, 0.2), (X0 - 15.0, 4.6, 13.5), (190, 190, 196), 'Metal', name='Faucet')
+add('Block', (0.2, 0.2, 0.8), (X0 - 15.0, 5.05, 13.15), (190, 190, 196), 'Metal', name='FaucetSpout')
 add('Block', (3.0, 0.2, 2.2), (X0 - 9.0, 4.15, 12.6), (30, 30, 34), name='Stove')
 for dx in (-0.7, 0.7):
     add('Cylinder', (0.06, 0.9, 0.9), (X0 - 9.0 + dx, 4.27, 12.6), (60, 60, 64), rot=(0, 0, 90), name='Burner')
+add('Ball', (0.9, 0.8, 0.9), (X0 - 9.7, 4.7, 12.6), (200, 40, 40), name='Kettle')
+add('Block', (0.12, 0.4, 0.12), (X0 - 9.2, 4.8, 12.6), (200, 40, 40), rot=(0, 0, -50), name='KettleSpout')
+add('Cylinder', (0.8, 1.0, 1.0), (X0 - 8.3, 4.7, 12.6), (150, 150, 156), 'Metal', rot=(0, 0, 90), name='Pot')
+# countertop clutter
+add('Block', (2.2, 1.3, 1.4), (X0 - 18.6, 4.75, 12.9), (40, 40, 44), name='Microwave')
+add('Block', (1.3, 0.9, 0.06), (X0 - 18.9, 4.75, 12.18), (20, 30, 30), 'Glass', name='MicrowaveDoor')
+add('Block', (0.36, 0.2, 0.06), (X0 - 17.8, 4.9, 12.17), (90, 255, 140), 'Neon', name='MicrowaveClock', text={'text': '12:00', 'color': [90, 255, 140], 'bg': [10, 20, 14]})
+add('Block', (1.0, 0.8, 0.7), (X0 - 12.2, 4.5, 12.8), (190, 190, 196), 'Metal', name='Toaster')
+add('Block', (0.8, 1.4, 0.8), (X0 - 6.8, 4.8, 13.0), (30, 30, 34), name='CoffeeMaker')
+add('Cylinder', (0.5, 0.6, 0.6), (X0 - 6.8, 4.35, 12.6), (240, 240, 240), rot=(0, 0, 90), name='CoffeePot')
+add('Cylinder', (0.4, 1.4, 1.4), (X0 - 11.0, 4.3, 12.3), (90, 160, 210), rot=(0, 0, 90), name='FruitBowl')
+for k, c in enumerate([(240, 60, 50), (250, 190, 40), (120, 190, 60), (240, 140, 40)]):
+    add('Ball', (0.45, 0.45, 0.45), (X0 - 11.25 + (k % 2) * 0.5, 4.6 + (k // 2) * 0.25, 12.1 + (k % 2) * 0.3), c, name='Fruit')
+add('Block', (0.5, 0.9, 0.7), (X0 - 13.6, 4.55, 13.4), (120, 84, 54), 'Wood', rot=(0, 0, -10), name='KnifeBlock')
+for k in range(3):
+    add('Block', (0.08, 0.4, 0.08), (X0 - 13.7 + k * 0.12, 5.1, 13.4), (30, 30, 34), name='KnifeHandle')
+add('Block', (1.6, 0.12, 1.0), (X0 - 16.9, 4.16, 12.2), (200, 150, 100), 'Wood', name='CuttingBoard')
+add('Block', (1.4, 0.7, 0.9), (X0 - 13.2, 4.45, 12.3), (200, 200, 206), 'Metal', name='DishRack')
+for k in range(3):
+    add('Cylinder', (0.08, 0.8, 0.8), (X0 - 13.6 + k * 0.35, 4.75, 12.3), (250, 250, 250), rot=(0, 90, 0), name='RackPlate')
+add('Cylinder', (1.1, 0.5, 0.5), (X0 - 7.4, 4.7, 13.4), (250, 250, 250), rot=(0, 0, 90), name='PaperTowel')
+add('Cylinder', (0.9, 0.8, 0.8), (X0 - 19.6, 4.55, 12.0), (230, 200, 150), rot=(0, 0, 90), name='CookieJar')
+add('Ball', (0.8, 0.4, 0.8), (X0 - 19.6, 5.05, 12.0), (200, 110, 70), name='CookieJarLid')
+# spice shelf on the side wall, trash can at the end of the counter
+add('Block', (1.0, 0.2, 4.0), (X0 - 19.5, 7.0, 6.0), (150, 104, 66), 'Wood', name='SpiceShelf')
+for k in range(6):
+    add('Cylinder', (0.7, 0.4, 0.4), (X0 - 19.5, 7.45, 4.4 + k * 0.6), [(200, 60, 40), (240, 200, 60), (120, 160, 60), (160, 100, 60), (240, 240, 230), (80, 60, 40)][k], rot=(0, 0, 90), name='SpiceJar')
+add('Cylinder', (2.0, 1.2, 1.2), (X0 - 5.2, 1.2, 10.6), (180, 186, 192), 'Metal', rot=(0, 0, 90), name='TrashCan')
+add('Cylinder', (0.12, 1.3, 1.3), (X0 - 5.2, 2.25, 10.6), (140, 146, 152), 'Metal', rot=(0, 0, 90), name='TrashLid')
+# breakfast table: checked cloth, placemats, bowls, cereal, milk, juice; three chairs facing the table
 add('Block', (6.0, 0.3, 3.4), (X0 - 12.0, 3.2, 5.0), (150, 104, 66), 'Wood', name='KitchenTable')
+add('Block', (6.3, 0.06, 3.7), (X0 - 12.0, 3.38, 5.0), (250, 250, 250), 'Fabric', name='TableCloth')
+for i in range(7):
+    add('Block', (0.45, 0.07, 3.7), (X0 - 14.7 + i * 0.9, 3.39, 5.0), (220, 70, 70), 'Fabric', name='ClothCheck')
 for sx in (-1, 1):
     for sz in (-1, 1):
         add('Block', (0.3, 3.0, 0.3), (X0 - 12.0 + sx * 2.6, 1.6, 5.0 + sz * 1.4), (120, 84, 54), 'Wood', name='KitchenTableLeg')
+for (x, z) in ((X0 - 12.0, 6.1), (X0 - 14.3, 5.0), (X0 - 9.7, 5.0)):
+    add('Block', (1.3, 0.04, 1.0), (x, 3.43, z), (90, 140, 200), 'Fabric', name='Placemat')
+    add('Cylinder', (0.4, 0.8, 0.8), (x, 3.6, z), (250, 250, 250), rot=(0, 0, 90), name='Bowl')
+    add('Cylinder', (0.1, 0.6, 0.6), (x, 3.78, z), (240, 200, 120), rot=(0, 0, 90), name='Cereal')
+add('Block', (0.9, 1.5, 0.4), (X0 - 12.6, 4.2, 4.3), (240, 180, 40), name='CerealBox', text={'text': 'CRUNCH', 'color': [200, 30, 30], 'bg': [240, 180, 40], 'face': 'Back'})
+add('Block', (0.5, 1.0, 0.5), (X0 - 11.4, 3.95, 4.3), (250, 250, 250), name='MilkCarton')
+add('Block', (0.5, 0.3, 0.5), (X0 - 11.4, 4.55, 4.3), (60, 120, 210), rot=(0, 0, 0), name='MilkCartonTop')
+add('Cylinder', (0.9, 0.5, 0.5), (X0 - 10.8, 3.85, 4.4), (250, 160, 40), 'Glass', rot=(0, 0, 90), transp=0.15, name='Juice')
 chair(X0 - 12.0, 7.6, yaw=0, name='KitchenChair')        # Ren, faces -Z
 chair(X0 - 16.3, 5.0, yaw=-90, name='KitchenChair')      # Mom, faces +X (the table)
 chair(X0 - 7.7, 5.0, yaw=90, name='KitchenChair')        # Dad, faces -X (the table)
