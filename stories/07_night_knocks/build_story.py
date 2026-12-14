@@ -500,11 +500,11 @@ shot('S09 the mailman lives alone (his small room)', t, cam([X3 - 5.8, 7.2, -6.2
 t = S(i['bed4'])
 fx(t, 'knock')
 place(t, 'mailman', X3 - 5.5, -9.6, 180); face(t, 'mailman', 'happy')
-walk(t + 0.25, 'mailman', X3 + 0.4, 2.6, 14.0)
-tb = t + 0.25 + math.hypot(5.9, 12.2) / 14.0
-walk(tb, 'mailman', X3 + 3.0, 3.8, 6.0, h=0.9, arc=1.2)
-tland = tb + math.hypot(2.6, 1.2) / 6.0
-place(tland + 0.05, 'mailman', X3 + 3.0, 3.8, 0, 0.9); anim(tland + 0.05, 'mailman', 'sit', E(i['bed4']) - tland + 0.6)
+walk(t + 0.25, 'mailman', X3 - 0.8, 2.6, 14.0)        # stops clear of the bed frame, then dives
+tb = t + 0.25 + math.hypot(4.7, 12.2) / 14.0
+walk(tb, 'mailman', X3 + 3.0, 3.8, 6.0, h=1.0, arc=2.6)   # dives OVER the mattress edge, not through it
+tland = tb + math.hypot(3.8, 1.2) / 6.0
+place(tland + 0.05, 'mailman', X3 + 3.0, 3.8, 0, 1.0); anim(tland + 0.05, 'mailman', 'sit', E(i['bed4']) - tland + 0.6)
 face(tland + 0.05, 'mailman', 'sleep'); fx(tland + 0.2, 'pop'); fx(tland + 0.5, 'snore')
 fx(t + 0.25, 'whoosh')
 shot('S10 one knock, back in bed in four seconds (whip-pan with him)', t, cam([X3 + 2.0, 7.4, -6.6], [X3 - 5.5, 4.0, -9.4]), cam([X3 - 2.0, 7.0, -4.6], [X3 + 3.0, 3.4, 3.8]), fov=(62, 58), ease='whip')
@@ -572,7 +572,7 @@ shot("S17 I'm the door kid (wide: Ren, the door and the clock behind him)", t, c
      cam(front_cam(REN_WAIT[0], REN_WAIT[1] + 2.0, YR, 10.6, 6.2, -0.8), [DOOR_X + 1.6, 6.0, -12.0]), fov=(60, 56))
 t = S(i['rocks'])
 place(t, 'ren', *OFF, 0)
-place(t, 'dad', X0 - 4.0, 6.9, 0, 0.4); place(t, 'mom', X0 + 0.5, 6.9, 0, 0.4)
+place(t, 'dad', X0 - 4.0, 6.9, 0, 0.4); place(t, 'mom', X0 + 0.8, 6.9, 0, 0.4)      # sleeves not touching
 tsix = W(i['rocks'], 'six')
 for who in ('dad', 'mom'):
     anim(t, who, 'sit', tsix - t + 0.2); face(t, who, 'sleep')

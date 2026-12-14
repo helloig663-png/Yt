@@ -1098,8 +1098,9 @@ export async function init() {
         }
       }
       if (a.spec.armSpread) { pose.rSz += a.spec.armSpread; pose.lSz -= a.spec.armSpread; }   // arms rest a little out (skirts, coats)
-      a.rS.rotation.set(pose.rSx, 0, pose.rSz);
-      a.lS.rotation.set(pose.lSx, 0, pose.lSz);
+      // +2 deg outward hang on every pose: an arm is never exactly parallel to the torso, so its faces can't Z-fight
+      a.rS.rotation.set(pose.rSx, 0, pose.rSz + 0.035);
+      a.lS.rotation.set(pose.lSx, 0, pose.lSz - 0.035);
       a.rH.rotation.set(pose.rHx, 0, 0);
       a.lH.rotation.set(pose.lHx, 0, 0);
       a.neck.rotation.set(pose.neckX, pose.neckY, 0);
@@ -1262,7 +1263,8 @@ export async function init() {
     const area2 = (poly) => { let s = 0; for (let i = 0; i < poly.length; i++) { const P = poly[i], Q = poly[(i + 1) % poly.length]; s += P[0] * Q[1] - Q[0] * P[1]; } return s / 2; };
     const hits = new Map(), U = new THREE.Vector3(), V = new THREE.Vector3(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0);
     const test = (t, s) => {
-      if (s === t || s.sg === t.sg || Math.abs(s.d - t.d) > 0.004 || s.n.dot(t.n) < 0.9995) return;
+      if (s === t || s.sg === t.sg || s.n.dot(t.n) < 0.9995) return;
+      if (Math.max(...s.p.map((P) => Math.abs(t.n.dot(P) - t.d))) > 0.004) return;   // real distance of s from t's plane (not origin offsets)
       U.copy(Math.abs(t.n.x) < 0.9 ? X : Y).cross(t.n).normalize(); V.crossVectors(t.n, U);
       const to2 = (P) => [P.dot(U), P.dot(V)];
       let pa = t.p.map(to2), pb = s.p.map(to2);
@@ -1276,6 +1278,7 @@ export async function init() {
       const key = [t.lab + ' [' + t.sg.split('|')[0] + ']', s.lab + ' [' + s.sg.split('|')[0] + ']'].sort().join(' <> ');
       const h = hits.get(key) || { a: key, area: 0, at: null };
       h.area += ar;
+      if (!h.n) { h.n = [t.n.x, t.n.y, t.n.z].map((v) => +v.toFixed(3)); h.dd = [t.d, s.d].map((v) => +v.toFixed(4)); h.tri = [t.p.map((P) => [P.x, P.y, P.z].map((v) => +v.toFixed(3))), s.p.map((P) => [P.x, P.y, P.z].map((v) => +v.toFixed(3)))]; }
       if (!h.at) { const c = poly.reduce((m, p) => [m[0] + p[0] / poly.length, m[1] + p[1] / poly.length], [0, 0]); const w = U.clone().multiplyScalar(c[0]).addScaledVector(V, c[1]).addScaledVector(t.n, t.d); h.at = [w.x, w.y, w.z].map((v) => +v.toFixed(2)); }
       hits.set(key, h);
     };

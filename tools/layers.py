@@ -34,10 +34,10 @@ def coat(m, length=2.0, open_w=0.5, top=1.0, depth=1):
     so stacked garments never share a plane (no flicker)."""
     o = (depth - 1) * T
     length = length + o          # an outer layer reaches up to its own (raised) shoulder piece: no gap under the shoulders
-    y = top + o - length / 2
+    y = top + o - length / 2 + 0.02     # panel tops tucked 0.02 up into the shoulder piece: never level with the arm tops
     # the R6 arms cover the torso's sides, so a coat is front + back + shoulders, exactly 2 wide (nothing pokes into the arms)
     out = [_p('torso', [2.0, length, T], [0, y, 0.5 + T / 2 + o], **_mat(m)),
-           _p('torso', [2.0, T, 1 + 2 * T + 2 * o], [0, top + T / 2 - 0.001 + o, 0], **_mat(m))]
+           _p('torso', [2.012, T, 1 + 2 * T + 2 * o + 0.012], [0, top + T / 2 - 0.001 + o, 0], **_mat(m))]   # 0.006 wider than the panels each side
     w = (2.0 - open_w) / 2
     for s in (-1, 1):
         out.append(_p('torso', [w, length, T], [s * (open_w / 2 + w / 2), y, -0.5 - T / 2 - o], **_mat(m)))
@@ -46,24 +46,24 @@ def coat(m, length=2.0, open_w=0.5, top=1.0, depth=1):
 
 def vest(m, v_depth=0.55, open_w=0.6, length=1.92):
     """Waistcoat: closed below a V opening at the neck (open_w wide, v_depth deep)."""
-    top, y = 1.0, 1.0 - length / 2
+    top, y = 1.0, 1.0 - length / 2 + 0.02
     out = [_p('torso', [2.0, length, T], [0, y, 0.5 + T / 2], **_mat(m))]
     low = length - v_depth
     out.append(_p('torso', [2.0, low, T], [0, top - v_depth - low / 2, -0.5 - T / 2], **_mat(m)))
     w = (2.0 - open_w) / 2
     for s in (-1, 1):
         out.append(_p('torso', [w, v_depth, T], [s * (open_w / 2 + w / 2), top - v_depth / 2, -0.5 - T / 2], **_mat(m)))
-        out.append(_p('torso', [w, T, 1 + 2 * T], [s * (open_w / 2 + w / 2), top + T / 2 - 0.001, 0], **_mat(m)))   # shoulder straps
+        out.append(_p('torso', [w + 0.012, T, 1 + 2 * T + 0.012], [s * (open_w / 2 + w / 2), top + T / 2 - 0.001, 0], **_mat(m)))   # shoulder straps
     return out
 
 
 def sleeves(m, length=1.8, cuff=None, cuff_h=0.14):
     out = []
     for arm in ('rarm', 'larm'):
-        # the sleeve's top sits 0.015 above the arm's top and the cuff's bottom 0.012 below the sleeve's: never flush (Z-fighting)
-        out.append(_p(arm, [1 + 2 * T + 0.014, length, 1 + 2 * T + 0.014], [0, 1 - length / 2 + 0.015, 0], **_mat(m)))   # a hair wider than a torso layer is thick
+        # the sleeve's top sits 0.04 above the arm's top and the cuff's bottom 0.012 below the sleeve's: never flush (Z-fighting)
+        out.append(_p(arm, [1 + 2 * T + 0.04, length, 1 + 2 * T + 0.04], [0, 1 - length / 2 + 0.04, 0], **_mat(m)))   # 0.02 proud of the torso panels' faces
         if cuff:
-            out.append(_p(arm, [1 + 2 * T + 0.04, cuff_h, 1 + 2 * T + 0.04], [0, 1 - length + 0.015 + cuff_h / 2 - 0.012, 0], c=cuff))
+            out.append(_p(arm, [1 + 2 * T + 0.08, cuff_h, 1 + 2 * T + 0.08], [0, 1 - length + 0.04 + cuff_h / 2 - 0.012, 0], c=cuff))
     return out
 
 

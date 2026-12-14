@@ -32,14 +32,14 @@ for (const t of T) {
   if (++done % 20 === 0 || only) process.stderr.write(`  ${done}/${T.length} samples, ${((Date.now() - t0) / 1000).toFixed(0)} s\n`);
   for (const h of res) {
     if (Math.abs(h.at[0]) > 1500 || Math.abs(h.at[2]) > 1500) continue;   // parked off stage (OFF = 2000, 2000)
-    const k = h.a; const f = found.get(k) || { ...h, t0: t, t1: t, n: 0 };
-    f.t1 = t; f.n++; f.area = Math.max(f.area, h.area); found.set(k, f);
+    const k = h.a; const f = found.get(k) || { ...h, t0: t, t1: t, hits: 0 };
+    f.t1 = t; f.hits++; f.area = Math.max(f.area, h.area); found.set(k, f);
   }
 }
 const out = [...found.values()].sort((a, b) => b.area - a.area);
 for (const f of out) {
   const names = f.a.split(' <> ').map((side) => { const m = side.match(/^map#([0-9a-f]{6})#(\w+)/); return m ? `map[${near(f.at, m[1]).join(',') || '?'} ${m[2]}]` : side; });
-  console.log(`${f.t0.toFixed(2)}-${f.t1.toFixed(2)}s  area ${f.area}  at ${JSON.stringify(f.at)}  ${names.join('  <>  ')}`);
+  console.log(`${f.t0.toFixed(2)}-${f.t1.toFixed(2)}s  area ${f.area}  at ${JSON.stringify(f.at)} facing ${JSON.stringify(f.n)}  ${names.join('  <>  ')}`);
 }
 console.log(`z-fighting pairs: ${out.length}`);
 await browser.close(); server.close();
