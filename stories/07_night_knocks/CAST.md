@@ -44,6 +44,9 @@ Sheets: `cast.jpg` (fronts), `sheets/cast_3d.jpg` (front / 3/4 / side / back), `
 - ~8.4 studs to the head, ~9.4 with the hat (ducks under the 7.4-stud front door). Long dripping grey double-breasted trench coat,
   collar up, belt. **Long arms** (user: "make his hand longer" meant the arms): the sleeves hang to the knees and the pale,
   bony hands with long fanned-out claw fingers dangle below the coat hem, near the ankles (coat sides flare only 3°).
+- **Coat details** (user: "add some details, especially behind"): back yoke across the shoulder blades with piping, centre and side
+  seams, a half-belt with two big buttons, a deep back vent with a buttoned flap, a brown mended patch with cross stitches,
+  darker water stains, a ragged torn hem; epaulettes, buckled sleeve straps, flapped hip pockets and a brass pocket-watch chain.
 - **Its head IS a 3D hourglass** (user's sketch, then "make it 3D"): bone-white caps and four posts, see-through glass bulbs,
   glowing gold sand heaped in the bottom bulb, a little left in the top, a thin stream through the neck (Neon: give it a halo at
   night). A wide-brimmed black hat with a tall round crown sits on the top cap.

@@ -1228,12 +1228,65 @@ def visitor(hand='open'):
         d.append(P('Block', [0.12, 0.85, 0.95], [sx * 0.62, 6.48, 0.05], COAT, rot=[0, 0, sx * 8]))
     d.append(P('Block', [1.35, 0.85, 0.12], [0, 6.48, 0.5], COAT))
     d.append(P('Block', [2.0, 0.12, 1.12], [0, 6.24, 0], COAT))                               # shoulders
+    # ---- coat details (user: "add some details ... especially behind")
+    COAT_L, STAIN, PATCH, THREAD, BRASS = [104, 110, 116], [74, 80, 86], [84, 74, 64], [170, 166, 150], [150, 126, 70]
+    sn = math.sin(math.radians(9))
+    zb = lambda y, off=0.07: 0.56 + (3.75 - y) * sn + off          # on the flared back skirt panel
+    zf = lambda y, off=0.07: -(0.56 + (3.75 - y) * sn + off)       # on the flared front flaps
+    # back yoke (storm flap) across the shoulder blades, with piping
+    d.append(P('Block', [2.24, 0.95, 0.08], [0, 5.76, 0.6], COAT_L))
+    d.append(P('Block', [2.26, 0.07, 0.1], [0, 5.27, 0.61], COAT_D))
+    # centre back seam down to the belt, and two side seams
+    d.append(P('Block', [0.05, 1.3, 0.06], [0, 4.6, 0.58], COAT_D))
+    for x in (-0.7, 0.7):
+        d.append(P('Block', [0.03, 1.3, 0.06], [x, 4.6, 0.58], COAT_D))
+    # half-belt across the back with two big buttons
+    d.append(P('Block', [1.3, 0.3, 0.08], [0, 3.86, 0.63], COAT))
+    for x in (-0.5, 0.5):
+        d.append(P('Ball', [0.18, 0.18, 0.08], [x, 3.86, 0.68], COAT_D))
+    # deep back vent: a dark slit, an overlapping flap and two buttons at its top
+    d.append(P('Block', [0.07, 1.6, 0.05], [0, 2.15, zb(2.15, 0.04)], [20, 22, 26], rot=[-9, 0, 0]))
+    d.append(P('Block', [0.42, 1.6, 0.05], [0.24, 2.15, zb(2.15, 0.06)], COAT_L, rot=[-9, 0, 0]))
+    for y in (3.25, 3.05):
+        d.append(P('Ball', [0.13, 0.13, 0.06], [0.36, y, zb(y, 0.1)], COAT_D))
+    # a mended patch with cross stitches, off to one side
+    d.append(P('Block', [0.56, 0.5, 0.05], [-0.55, 4.55, 0.6], PATCH))
+    for (x, y) in [(-0.8, 4.77), (-0.3, 4.77), (-0.8, 4.33), (-0.3, 4.33), (-0.55, 4.79), (-0.55, 4.31)]:
+        for r in (45, -45):
+            d.append(P('Block', [0.12, 0.025, 0.03], [x, y, 0.635], THREAD, rot=[0, 0, r]))
+    # water stains running down (back and front), darker where it's wet
+    for (x, y, L) in [(0.45, 4.6, 0.9)]:
+        d.append(P('Block', [0.16, L, 0.04], [x, y, 0.575], STAIN))
+    for (x, y, L) in [(-0.6, 2.6, 1.5), (0.72, 2.3, 1.1)]:
+        d.append(P('Block', [0.18, L, 0.04], [x, y, zb(y, 0.035)], STAIN, rot=[-9, 0, 0]))
+    for (x, y, L) in [(-0.85, 4.5, 0.8), (0.95, 2.4, 1.1)]:
+        z = -0.575 if y > 3.75 else zf(y, 0.035)
+        d.append(P('Block', [0.14, L, 0.04], [x, y, z], STAIN, rot=None if y > 3.75 else [9, 0, 0]))
+    # ragged, torn hem: uneven strips hanging off the back and sides
+    for (x, L, r) in [(-0.9, 0.42, 6), (-0.45, 0.25, -4), (0.15, 0.5, 3), (0.62, 0.3, -7), (0.95, 0.45, 5)]:
+        d.append(P('Block', [0.22, L, 0.05], [x, 1.35 - L / 2 + 0.05, zb(1.35 - L / 2, 0.02)], COAT, rot=[-9, 0, r]))
+    for sx in (-1, 1):
+        d.append(P('Block', [0.05, 0.35, 0.22], [sx * (1.06 + 2.4 * math.sin(math.radians(3))), 1.22, 0.25], COAT))
+    # front: flapped hip pockets and an old pocket-watch chain (it keeps time)
+    for x in (-0.6, 0.6):
+        d.append(P('Block', [0.62, 0.22, 0.05], [x, 3.25, zf(3.25, 0.05)], COAT_D, rot=[9, 0, 0]))
+        d.append(P('Ball', [0.1, 0.1, 0.05], [x, 3.2, zf(3.2, 0.09)], COAT_D))
+    for k in range(8):
+        t = k / 7
+        d.append(P('Ball', [0.06, 0.06, 0.06], [0.42 + 0.45 * t, 4.85 - 0.5 * math.sin(t * math.pi) * 0.7 - 0.35 * t, -0.6], BRASS, shiny=True))
+    # epaulettes with a button on each shoulder
+    for sx in (-1, 1):
+        d.append(P('Block', [0.62, 0.07, 0.46], [sx * 0.72, 6.335, 0], COAT_D))
+        d.append(P('Ball', [0.12, 0.08, 0.12], [sx * 0.46, 6.38, 0], COAT_L))
     # arms: long sleeves, cuffs, pale hands with very long fingers (palms face in, fingers in a row front-to-back)
     for s, tag in ((-1, 'armL'), (1, 'armR')):
         piv = [s * 1.42, 6.05, 0]
         ax = s * 1.42
         d.append(P('Block', [0.62, 3.95, 0.66], [ax, 4.33, 0], COAT, tag=tag, pivot=piv))   # LONG arms (user): the sleeve hangs to the knees
         d.append(P('Block', [0.7, 0.26, 0.74], [ax, 2.45, 0], COAT_D, tag=tag, pivot=piv))
+        d.append(P('Block', [0.68, 0.12, 0.72], [ax, 2.8, 0], COAT_D, tag=tag, pivot=piv))                 # sleeve strap
+        d.append(P('Block', [0.06, 0.18, 0.22], [ax + s * 0.35, 2.8, 0], [150, 126, 70], 'Metal', tag=tag, pivot=piv))   # buckle
+        d.append(P('Block', [0.05, 1.3, 0.04], [ax, 4.9, 0.34], COAT_D, tag=tag, pivot=piv))               # back sleeve seam
         d.append(P('Ball', [0.08, 0.18, 0.08], [ax + s * 0.1, 2.22, -0.2], DRIP, 'Glass', transp=0.25, tag=tag, pivot=piv, name='drip'))
         H0 = 1.72                                        # where the fingers start (bottom of the palm), below the coat hem
         d.append(P('Block', [0.38, 0.62, 0.54], [ax, H0 + 0.31, 0], SKIN, tag=tag, pivot=piv))            # palm
