@@ -758,7 +758,7 @@ tkn3 = W(i['asked'], 'knocked')
 anim(tkn3 - 0.2, 'ren', 'tap', 0.7, arms=True); knock(tkn3 - 0.1, 'pell_door')
 tok = W(i['asked'], 'asked')
 door_open(tok - 0.1, 'pell_door', -80, d=0.5); fx(tok - 0.1, 'creak')
-place(tok, 'pell', 122.64, -28.4, 180, 0.7); face(tok, 'pell', 'smile')
+place(tok, 'pell', 122.44, -28.4, 180, 0.7); face(tok, 'pell', 'smile')
 shot('S45 so I knocked on her door and asked her why (porch, behind Ren)', t, cam([127.6, 7.0, -12.4], A('ren', 4.4)), cam([126.6, 6.6, -14.6], [122.64, 5.0, -27.0]), fov=(56, 50))
 
 # ---------------------------------------------------------------- 47-49. "Oh, Harold moved out, dear. He found a nicer family. With a little boy."
@@ -1080,7 +1080,7 @@ shot("S90 not the Visitor's (Ren, hidden by her bushes)", t, cam(front_cam(*RB, 
 t = S(i['welcome'])
 place(t, 'ren', *OFF, 0)
 door_open(t + 0.1, 'pell_door', -82, d=0.6); fx(t + 0.1, 'creak')
-place(t + 0.65, 'pell', 122.64, -28.4, 180, 0.7); face(t + 0.65, 'pell', 'happy')
+place(t + 0.65, 'pell', 122.44, -28.4, 180, 0.7); face(t + 0.65, 'pell', 'happy')
 twel = W(i['welcome'], 'Welcome')
 shot('S91 she opened the door, smiled (past Harold)', t, cam([125.2, 6.6, -15.6], [122.64, 5.4, -28.4]), cam([124.9, 6.4, -16.8], [122.64, 5.4, -28.4]), fov=(52, 46))
 shot('S91b "Welcome home, Harold." (Mrs. Pell, close)', twel - 0.2, cam(front_cam(122.64, -28.4, 180, 6.4, 6.6, -4.6), A('pell', 4.9)),
