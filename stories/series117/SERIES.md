@@ -6,6 +6,12 @@ A multi-part series (Part 1, Part 2, Part 3 …) picked as genre 4 in "start vid
 - It's a series, so it comes in parts. Each part picks up where the last one ended.
 - Every part ends on a **cliffhanger** that makes viewers want the next part.
 
+## Lore (from the user)
+- **Ren was born with the Enigmata path.** It's his from birth, not something he finds or joins.
+- **The path itself is long forgotten.** Nobody around him knows what it is any more.
+- Ren carries the Enigmata mark (below). Where it sits on him (hand, wrist, palm) is decided in Part 1 and then never
+  changes. It's added on top of his standard noob look, which stays exactly as in `shared/characters.json`.
+
 ## The Enigmata (design agreed with the user)
 References: `ref/enigmata_front.jpg`, `ref/enigmata_back.jpg`, `ref/enigmata_mark_options.jpg`.
 Build it in 3D and match these closely (shape, colours, layering). Palette: night-sky black background, deep purple cloak,
@@ -42,7 +48,7 @@ but make sure it's consistent": use exactly this mark, same shape and colours, e
 (signs, doors, skin, cards, the title card). Never switch to the other three.
 
 ## Still missing
-- What the "Enigmata path" is in the story (who follows it, what it does), the story so far and the recurring cast.
+- The story so far and the recurring cast (grows with each part).
 
 ## Parts so far
 - none yet
