@@ -1030,6 +1030,96 @@ for k in range(700):                                                           #
     add('Ball', (sz, sz, sz), pos, col, 'Neon', name='Star')
 
 
+# a more realistic night sky (user): thousands of faint stars of different sizes and colours, a Milky Way band of dense star
+# dust and soft coloured nebula clouds across the ceiling and the back wall, and a faint glow low down near the horizon
+def on_sky(u, v, surf):
+    """a point on the sky box: surf 0 = ceiling (u, v = x, z), 1 = back wall +Z (u = x, v = y), 2/3 = side walls, 4 = front wall"""
+    if surf == 0:
+        return (X3 + u, SH - 0.7, v)
+    if surf == 1:
+        return (X3 + u, v, SW / 2 - 0.7)
+    if surf == 4:
+        return (X3 + u, v, -SW / 2 + 0.7)
+    return (X3 + (SW / 2 - 0.7) * (1 if surf == 2 else -1), v, u)
+
+
+for k in range(2600):                                                          # faint stars everywhere
+    surf = R.choice((0, 0, 1, 1, 2, 3, 4))
+    u = R.uniform(-SW / 2 + 1, SW / 2 - 1)
+    v = R.uniform(-SW / 2 + 1, SW / 2 - 1) if surf == 0 else R.uniform(6, SH - 1)
+    sz = R.uniform(0.12, 0.3)
+    add('Ball', (sz, sz, sz), on_sky(u, v, surf), R.choice([(255, 255, 255), (200, 215, 255), (255, 236, 210), (180, 190, 230)]), 'Neon', name='FaintStar')
+for k in range(1500):                                                          # the Milky Way: a diagonal band of star dust over the ceiling and back wall
+    t = R.random()
+    off = R.gauss(0, 9)
+    if t < 0.6:
+        u, v, surf = -SW / 2 + t / 0.6 * SW, (t / 0.6 - 0.5) * 120 + off, 0
+    else:
+        u, v, surf = SW / 2 - (t - 0.6) / 0.4 * SW * 0.7 + off * 0.5, SH - (t - 0.6) / 0.4 * 120 + off, 1
+    if abs(v) > SW / 2 - 1 and surf == 0:
+        continue
+    sz = R.uniform(0.1, 0.24)
+    add('Ball', (sz, sz, sz), on_sky(u, v, surf), R.choice([(255, 255, 255), (230, 220, 255), (255, 240, 220)]), 'Neon', name='MilkyWayStar')
+for k in range(26):                                                            # soft nebula clouds along the band
+    t = k / 26
+    if t < 0.6:
+        pos = on_sky(-SW / 2 + t / 0.6 * SW, (t / 0.6 - 0.5) * 120 + R.gauss(0, 6), 0)
+        size = (R.uniform(26, 48), 2, R.uniform(16, 30))
+    else:
+        pos = on_sky(SW / 2 - (t - 0.6) / 0.4 * SW * 0.7, SH - (t - 0.6) / 0.4 * 120, 1)
+        size = (R.uniform(26, 48), R.uniform(16, 30), 2)
+    add('Ball', size, pos, R.choice([(90, 60, 150), (50, 70, 150), (130, 70, 140), (60, 90, 160)]), 'Neon', name='Nebula', transp=0.86)
+for s_ in range(5):                                                            # a faint glow low over the horizon
+    surf = s_
+    if surf == 0:
+        continue
+    for k in range(3):
+        y = 4 + k * 6
+        if surf in (1, 4):
+            pos, size = (X3, y, (SW / 2 - 1.2) * (1 if surf == 1 else -1)), (SW - 2, 6, 0.4)
+        else:
+            pos, size = (X3 + (SW / 2 - 1.2) * (1 if surf == 2 else -1), y, 0), (0.4, 6, SW - 2)
+        add('Block', size, pos, (30, 40, 80), 'Neon', name='HorizonGlow', transp=0.6 + k * 0.12)
+
+
+def sky_symbol(pth, cx, cy, cz, yaw=0, SC=10.0, motes=40):
+    """a Sovereign shown by its Path's symbol (user: the others are just their symbol, enhanced): the symbol built in glowing 3D
+    with a hot white core line, a soft glow behind it, a thin halo ring with small spikes, and light motes drifting round it."""
+    c = PCOL[pth]
+    a = math.radians(yaw)
+    fx, fz = -math.sin(a), -math.cos(a)
+    rx, rz = math.cos(a), -math.sin(a)
+    hot = tuple(min(255, int(v * 0.35 + 170)) for v in c)
+    for kind, data, role, w in symbol(pth):
+        col = c if role == 'main' else hot
+        if kind == 'dot':
+            x, y, r_ = data
+            add('Ball', (2 * r_ * SC + 0.5,) * 3, (cx - rx * x * SC, cy - y * SC, cz - rz * x * SC), hot, 'Neon', name='SkySymCore')
+            continue
+        pts = list(data) + ([data[0]] if kind == 'fill' else [])
+        pts = pts[::4] + [pts[-1]] if len(pts) > 12 else pts
+        thick = max(0.5, SC * 0.1 * w) if kind == 'line' else SC * 0.08
+        for (x0, y0_), (x1, y1_) in zip(pts, pts[1:]):
+            L = math.hypot(x1 - x0, y1_ - y0_) * SC
+            if L < 0.05:
+                continue
+            ang = math.degrees(math.atan2(-(y1_ - y0_), -(x1 - x0)))         # mirrored: drawn as the viewer sees it
+            mx, my = -(x0 + x1) / 2 * SC, -(y0_ + y1_) / 2 * SC
+            add('Block', (L + thick * 0.8, thick, thick * 0.9), (cx + rx * mx, cy + my, cz + rz * mx), col, 'Neon', rot=(0, yaw, ang), name='SkySym')
+            add('Block', (L + thick * 0.8, thick * 0.4, thick * 0.95), (cx + rx * mx + fx * 0.05, cy + my, cz + rz * mx + fz * 0.05), hot, 'Neon', rot=(0, yaw, ang), name='SkySymHot')
+        if kind == 'fill':
+            gx = -sum(q[0] for q in data) / len(data) * SC; gy = -sum(q[1] for q in data) / len(data) * SC
+            add('Ball', (SC * 0.14, SC * 0.14, SC * 0.1), (cx + rx * gx, cy + gy, cz + rz * gx), col, 'Neon', name='SkySymFill')
+    add('Ball', (2.6 * SC, 2.6 * SC, SC * 0.5), (cx - fx * 1.5, cy, cz - fz * 1.5), c, 'Neon', name='SkySymGlow', transp=0.88)
+    hoop(cx - fx * 0.8, cy, cz - fz * 0.8, SC * 1.15, c, yaw=yaw, n=56, t=SC * 0.05, name='SkySymRing')
+    for k in range(12):                                                        # little spikes on the ring
+        th = math.radians(k * 30 + 15)
+        r_ = SC * 1.15 + SC * 0.12
+        add('Block', (SC * 0.24, SC * 0.04, SC * 0.04), (cx + rx * math.cos(th) * r_ - fx * 0.8, cy + math.sin(th) * r_, cz + rz * math.cos(th) * r_ - fz * 0.8),
+            c, 'Neon', rot=(0, yaw, math.degrees(th)), name='SkySymSpike')
+    AMBIENT.append({'center': [cx, cy - SC * 1.2, cz], 'radius': SC * 1.3, 'height': SC * 2.4, 'n': motes, 'color': list(hot), 'size': SC * 0.06, 'speed': SC * 0.08, 'seed': int(abs(cx * 7 + cy))})
+
+
 def constellation(path, cx, cy, cz, yaw, scale=30.0):
     """the Path symbol drawn as a constellation: bright stars at the corners, thin glowing lines between them"""
     c = PCOL[path]
@@ -1150,7 +1240,7 @@ def sovereign(pth, cx, cz, yaw, y0=14.0, H=60.0):
         col = c if role == 'main' else (255, 214, 190)
         if kind == 'dot':
             x, y, r_ = data
-            add('Ball', (2 * r_ * SC + 0.6,) * 3, (cx + rx * x * SC, hy - y * SC, cz + rz * x * SC), (255, 226, 200), 'Neon', name='SovSymCore')
+            add('Ball', (2 * r_ * SC + 0.6,) * 3, (cx - rx * x * SC, hy - y * SC, cz - rz * x * SC), (255, 226, 200), 'Neon', name='SovSymCore')
             continue
         pts = list(data) + ([data[0]] if kind == 'fill' else [])
         pts = pts[::4] + [pts[-1]] if len(pts) > 12 else pts
@@ -1159,12 +1249,12 @@ def sovereign(pth, cx, cz, yaw, y0=14.0, H=60.0):
             L = math.hypot(x1 - x0, y1_ - y0_) * SC
             if L < 0.05:
                 continue
-            ang = math.degrees(math.atan2(-(y1_ - y0_), x1 - x0))
-            mx, my = (x0 + x1) / 2 * SC, -(y0_ + y1_) / 2 * SC
+            ang = math.degrees(math.atan2(-(y1_ - y0_), -(x1 - x0)))
+            mx, my = -(x0 + x1) / 2 * SC, -(y0_ + y1_) / 2 * SC
             add('Block', (L + thick * 0.8, thick, thick * 0.9), (cx + rx * mx, hy + my, cz + rz * mx), col, 'Neon', rot=(0, yaw, ang), name='SovSym')
             add('Block', (L + thick * 0.8, thick * 0.4, thick * 0.95), (cx + rx * mx + fx * 0.05, hy + my, cz + rz * mx + fz * 0.05), (255, 214, 190), 'Neon', rot=(0, yaw, ang), name='SovSymHot')
         if kind == 'fill':
-            gx = sum(q[0] for q in data) / len(data) * SC; gy = -sum(q[1] for q in data) / len(data) * SC
+            gx = -sum(q[0] for q in data) / len(data) * SC; gy = -sum(q[1] for q in data) / len(data) * SC
             add('Ball', (1.3, 1.3, 0.9), (cx + rx * gx, hy + gy, cz + rz * gx), col, 'Neon', name='SovSymShard')
     add('Ball', (2 * SC + 3, 2 * SC + 3, 6), (cx, hy, cz), c, 'Neon', name='SovSymGlow', transp=0.9)
     vcyl(cx, y0 + dress_h - 0.5, cz, 3.4, 3.6, DRESS, 'Neon', name='SovNeck')
@@ -1209,13 +1299,13 @@ def sovereign(pth, cx, cz, yaw, y0=14.0, H=60.0):
     AMBIENT.append({'kind': 'drip', 'center': [cx, y0 + 0.4, cz], 'radius': 14.5, 'height': 30, 'n': 130, 'color': [min(255, int(v * 1.0)) for v in (c[0], c[1] * 0.75, c[2] * 0.5)], 'size': 2.4, 'speed': 9, 'opacity': 0.6})
 
 
-for k, pth in enumerate(PATHS6):                                               # round the sky, facing the middle: a Sovereign where it's
-    ang = k * 60 + 30                                                          # designed (Destruction so far), its constellation otherwise
-    ar = math.radians(ang)
-    if pth == 'destruction':
-        sovereign(pth, X3 + math.sin(ar) * 118, math.cos(ar) * 118, yaw=ang, y0=34)
-    else:
-        constellation(pth, X3 + math.sin(ar) * 112, 62 + (k % 2) * 22, math.cos(ar) * 112, yaw=ang + 180)
+# the sky layout (user's sketch ref/sky_layout.png): DESTRUCTION (left) and HARMONY (right) stand big in front, side by side -
+# they matter most in the story - and the other four Sovereigns are small and far, high up behind them. All face the camera
+# spot (X3, 8, 0) looking +Z. A Sovereign that isn't designed yet is shown as its constellation in its place.
+sovereign('destruction', X3 + 30, 92, yaw=0, y0=26)                          # +X is the viewer's LEFT (camera looks +Z)
+sky_symbol('harmony', X3 - 30, 70, 92, yaw=0, SC=17, motes=70)              # Harmony's symbol holds its place until the user sends its design
+for k, (pth, x, y) in enumerate((('hunt', 62, 140), ('erudition', 20, 154), ('preservation', -22, 152), ('abundance', -64, 138))):
+    sky_symbol(pth, X3 + x, y, 140, yaw=0, SC=9, motes=30)
 
 for p in parts:                                                                # the star sky is fog-free (crisp stars, no grey horizon band)
     if p['pos'][0] < X3 + SW / 2 + 5:
