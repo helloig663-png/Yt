@@ -59,7 +59,23 @@ but make sure it's consistent": use exactly this mark, same shape and colours, e
   Erudition in the tower. The Path Trials = the day every student fights to prove their Path is worthy.
 - Ren seemed Pathless (no mark, no glow); he swept the training hall. His mark (the Enigmata hooded eye) first appears
   ON HIS HAND in Part 1, burning, after the monster vanishes.
-- Characters: Draven (strongest Destruction student), Milo (little kid Ren saves), Mr Sable (headmaster, goes pale at the mark).
+
+## Recurring cast (from the user) and the parts they belong to
+- **Ren**: the Pathless noob with the unknown mark (Enigmata). Every part.
+- **Milo**: the little kid Ren saves, the first to forget the monster. Part 1.
+- **Draven**: the Destruction bully, who freezes in front of the monster. Parts 1–2.
+- **Mr Sable**: the headmaster hiding secrets about the mark. Parts 1 and 3.
+- **Kai**: Ren's best friend, the first whose memory Ren erases. Part 2.
+- **Lumi**: the Preservation classmate who helps Ren escape. Part 4.
+- **Noct**: the hunters' leader, who secretly has the same mark. Part 4.
+- **Destruction Sovereign**: the god who wants Ren captured. Part 3 onward.
+- **Enigmata Sovereign**: the vanished god, appearing as the giant eye. Part 5.
+  (Use the hooded Enigmata figure in `ref/` for this: the hood is the giant eye.)
+
+Arc implied by the cast: Part 1 the mark appears and everyone forgets the monster; Part 2 Ren erases Kai's memory
+(the Enigmata power touches memory); Part 3 the Destruction Sovereign wants Ren captured, Mr Sable's secrets;
+Part 4 on the run from hunters, Lumi helps him escape, Noct has the same mark; Part 5 the Enigmata Sovereign appears.
+Each character keeps the exact same look in every part (cast specs live in `stories/series117/cast.py` once made).
 
 ## Parts so far
 - **Part 1** (`stories/08_series117_part1/script.txt`, user's own script): Pathless Ren saves Milo from a monster at the
