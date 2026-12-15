@@ -51,5 +51,17 @@ but make sure it's consistent": use exactly this mark, same shape and colours, e
 ## Still missing
 - The story so far and the recurring cast (grows with each part).
 
+## World (from the Part 1 script)
+- Everyone is born with a mark that shows their Path. Paths: Destruction (break anything), The Hunt (speed and aim),
+  Erudition (knowledge), Preservation (protect others), Abundance (heal), Harmony (lift everyone around you).
+- Each Path is watched over by a Sovereign, a god among the stars.
+- School: on the first day kids show their marks and get sorted. Destruction trains in the arena, The Hunt at the range,
+  Erudition in the tower. The Path Trials = the day every student fights to prove their Path is worthy.
+- Ren seemed Pathless (no mark, no glow); he swept the training hall. His mark (the Enigmata hooded eye) first appears
+  ON HIS HAND in Part 1, burning, after the monster vanishes.
+- Characters: Draven (strongest Destruction student), Milo (little kid Ren saves), Mr Sable (headmaster, goes pale at the mark).
+
 ## Parts so far
-- none yet
+- **Part 1** (`stories/08_series117_part1/script.txt`, user's own script): Pathless Ren saves Milo from a monster at the
+  Path Trials; the monster vanishes, the mark burns onto his hand. Cliffhanger: nobody remembers the monster except Ren,
+  and his mark belongs to a Path nobody was supposed to know.
