@@ -34,6 +34,26 @@ from path_marks import symbol, COL as PATH_COL  # noqa: E402
 
 R = random.Random(117)
 parts = []
+SPIN, AMBIENT = [], []          # map.spin (turning groups) and map.ambient (rising light motes), animated by the engine
+
+
+def glow_book_parts():
+    """a big open book made of light (Erudition): glass-blue covers and pages opened in a V, glowing lines of text, a bright
+    spine; parts relative to the book's centre, the spine along Z"""
+    BLUE, PAGE, INK = (90, 140, 255), (190, 220, 255), (240, 248, 255)
+    out = []
+    for s in (-1, 1):
+        a = s * 22                                                             # each half tilted up 22 degrees from flat
+        cx = s * 1.55 * math.cos(math.radians(22))
+        cy = 1.55 * math.sin(math.radians(22))
+        out.append({'shape': 'Block', 'size': [3.2, 0.12, 4.2], 'pos': [cx, cy - 0.08, 0], 'rot': [0, 0, a], 'color': list(BLUE), 'mat': 'Glass', 'transp': 0.45, 'name': 'BookCover'})
+        out.append({'shape': 'Block', 'size': [3.0, 0.1, 3.9], 'pos': [cx, cy + 0.04, 0], 'rot': [0, 0, a], 'color': list(PAGE), 'mat': 'Neon', 'transp': 0.55, 'name': 'BookPage'})
+        for k in range(7):                                                     # lines of glowing writing
+            L = 2.4 - (k % 3) * 0.4
+            out.append({'shape': 'Block', 'size': [L, 0.04, 0.12], 'pos': [cx + s * 0.05, cy + 0.13 + 0.0, -1.5 + k * 0.5], 'rot': [0, 0, a], 'color': list(INK), 'mat': 'Neon', 'name': 'BookText'})
+    out.append({'shape': 'Block', 'size': [0.3, 0.3, 4.3], 'pos': [0, -0.05, 0], 'color': [220, 236, 255], 'mat': 'Neon', 'name': 'BookSpine'})
+    out.append({'shape': 'Ball', 'size': [7.5, 4.5, 7.5], 'pos': [0, 0.4, 0], 'color': list(BLUE), 'mat': 'Neon', 'transp': 0.9, 'name': 'BookHalo'})   # a soft glow round it
+    return out
 
 
 def add(shape, size, pos, color, mat='SmoothPlastic', rot=None, name='Part', **kw):
@@ -73,15 +93,21 @@ def dark(c, k=0.45):
 
 
 def banner(x, y, z, w, h, path, yaw=0, name='Banner'):
-    """a hanging Path banner: cloth in the Path's dark colour, the glowing mark on it, gold rod and fringe.
+    """a hanging Path banner: cloth in the Path's dark colour with the glowing mark kept SQUARE on its upper part (user: a mark
+    stretched over a tall banner "looks squeezed"), a gold rod with knobs, a hem in the Path colour. Keep banners wide (h <= 1.5 w).
     yaw 0 = the picture faces -Z."""
     c = PCOL[path]
     a = math.radians(yaw)
     fx, fz = -math.sin(a), -math.cos(a)          # front direction
-    add('Block', (w, h, 0.2), (x, y, z), dark(c, 0.5), 'Fabric', rot=(0, yaw, 0), name=name,
-        text={'text': '', 'image': f'/shared/marks/mark_{path}.png', 'bg': list(dark(c, 0.5)), 'glow': 0.6})
+    add('Block', (w, h, 0.2), (x, y, z), dark(c, 0.5), 'Fabric', rot=(0, yaw, 0), name=name)
+    m = w * 0.84
+    my = y + h / 2 - w * 0.1 - m / 2
+    add('Block', (m, m, 0.06), (x + fx * 0.12, my, z + fz * 0.12), dark(c, 0.5), rot=(0, yaw, 0), name=name + 'Mark', transp=1,
+        text={'text': '', 'image': f'/shared/marks/mark_{path}.png', 'bg': None, 'glow': 0.6})
+    for k in range(2):                                                         # gold trim lines under the mark
+        add('Block', (w * 0.7, 0.14, 0.05), (x + fx * 0.12, my - m / 2 - 0.3 - k * 0.4, z + fz * 0.12), GOLD, 'Fabric', rot=(0, yaw, 0), name=name + 'Trim')
     add('Block', (w + 0.1, 0.5, 0.3), (x, y - h / 2 - 0.25, z), c, 'Fabric', rot=(0, yaw, 0), name=name + 'Hem')
-    add('Cylinder', (w + 1.2, 0.3, 0.3), (x - fx * 0.0, y + h / 2 + 0.2, z), GOLD, 'Metal', rot=(0, yaw, 0), name=name + 'Rod')
+    add('Cylinder', (w + 1.2, 0.3, 0.3), (x, y + h / 2 + 0.2, z), GOLD, 'Metal', rot=(0, yaw, 0), name=name + 'Rod')
     for s in (-1, 1):
         add('Ball', (0.5, 0.5, 0.5), (x + math.cos(a) * s * (w / 2 + 0.6), y + h / 2 + 0.2, z - math.sin(a) * s * (w / 2 + 0.6)), GOLD, 'Metal', name=name + 'Knob')
 
@@ -91,9 +117,9 @@ def arch_window(x, y, z, w, h, glass, frame=STONE_L, yaw=0, glow=False, name='Wi
     add('Block', (w + 0.8, h + 0.8, 0.3), (x, y, z), frame, 'Cobblestone', rot=(0, yaw, 0), name=name + 'Frame')
     a = math.radians(yaw)
     off = (-math.sin(a) * 0.2, -math.cos(a) * 0.2)
-    add('Block', (w, h, 0.2), (x + off[0], y, z + off[1]), glass, 'Neon' if glow else 'Glass', rot=(0, yaw, 0), name=name)
+    add('Block', (w, h, 0.2), (x + off[0], y, z + off[1]), glass, 'Neon' if glow else 'LeadGlass', rot=(0, yaw, 0), name=name)
     add('Cylinder', (0.3, w + 0.8, w + 0.8), (x, y + h / 2, z), frame, 'Cobblestone', rot=(0, yaw + 90, 0), name=name + 'ArchF')
-    add('Cylinder', (0.2, w, w), (x + off[0], y + h / 2, z + off[1]), glass, 'Neon' if glow else 'Glass', rot=(0, yaw + 90, 0), name=name + 'Arch')
+    add('Cylinder', (0.2, w, w), (x + off[0], y + h / 2, z + off[1]), glass, 'Neon' if glow else 'LeadGlass', rot=(0, yaw + 90, 0), name=name + 'Arch')
     # lead / mullions
     add('Block', (0.12, h + w / 2, 0.1), (x + off[0] * 1.6, y + w / 4, z + off[1] * 1.6), (40, 36, 40), rot=(0, yaw, 0), name=name + 'Lead')
     add('Block', (w, 0.12, 0.1), (x + off[0] * 1.6, y + h * 0.15, z + off[1] * 1.6), (40, 36, 40), rot=(0, yaw, 0), name=name + 'Lead')
@@ -130,15 +156,17 @@ def pine(x, z, s=1.0, name='Pine'):
 def torch(x, y, z, name='Torch', r=18, i=14):
     add('Cylinder', (1.4, 0.3, 0.3), (x, y - 0.7, z), (60, 50, 40), 'Metal', rot=(0, 0, 90), name=name + 'Stick')
     add('Cylinder', (0.5, 0.8, 0.8), (x, y, z), (70, 60, 50), 'Metal', rot=(0, 0, 90), name=name + 'Cup')
-    add('Ball', (0.7, 1.1, 0.7), (x, y + 0.7, z), (255, 150, 40), 'Neon', name=name + 'Flame', light={'color': [255, 170, 90], 'i': i, 'r': r})
-    add('Ball', (0.4, 0.7, 0.4), (x, y + 0.8, z), (255, 230, 150), 'Neon', name=name + 'Core')
+    add('Ball', (0.5, 0.3, 0.5), (x, y + 0.3, z), (255, 170, 60), 'Neon', name=name + 'Embers', light={'color': [255, 170, 90], 'i': i, 'r': r, 'flicker': True})
+    AMBIENT.append({'kind': 'fire', 'center': [x, y + 0.3, z], 'radius': 0.25, 'height': 1.6, 'n': 18, 'size': 0.75, 'speed': 1.8})
 
 
 def brazier(x, z, y0=0.2, name='Brazier'):
     vcyl(x, y0, z, 3.0, 0.6, (60, 54, 50), 'Metal', name=name + 'Leg')
     vcyl(x, y0 + 3.0, z, 0.9, 2.4, (70, 62, 56), 'Metal', name=name + 'Bowl')
-    add('Ball', (1.8, 1.6, 1.8), (x, y0 + 4.5, z), (255, 140, 40), 'Neon', name=name + 'Fire', light={'color': [255, 160, 80], 'i': 20, 'r': 26})
-    add('Ball', (1.0, 1.4, 1.0), (x, y0 + 4.9, z), (255, 220, 130), 'Neon', name=name + 'Core')
+    for k in range(5):                                                         # logs / coals in the bowl
+        add('Cylinder', (1.8, 0.4, 0.4), (x, y0 + 4.05, z), (60, 36, 24), 'Wood', rot=(0, k * 36, 12), name=name + 'Log')
+    add('Ball', (1.9, 0.5, 1.9), (x, y0 + 4.0, z), (255, 120, 30), 'Neon', name=name + 'Coals', light={'color': [255, 160, 80], 'i': 20, 'r': 26, 'flicker': True})
+    AMBIENT.append({'kind': 'fire', 'center': [x, y0 + 4.1, z], 'radius': 0.7, 'height': 3.6, 'n': 40, 'size': 1.4, 'speed': 2.4})
 
 
 def tree(x, z, s=1.0, name='Tree'):
@@ -187,7 +215,7 @@ for row, y in enumerate((8.5, 24.5)):
 # Path banners on the facade between the windows
 for k, pth in enumerate(PATHS6):
     x = [-33, -22, -11, 11, 22, 33][k]
-    banner(x + (0 if abs(x) > 20 else (-1.5 if x < 0 else 1.5)) , 19.0, FZ - 0.6, 4.0, 9.0, pth, name='FacadeBanner')
+    banner(x + (0 if abs(x) > 20 else (-1.5 if x < 0 else 1.5)), 17.6, FZ - 0.6, 6.0, 8.0, pth, name='FacadeBanner')
 # corner towers + roofs + flags
 for s in (-1, 1):
     vcyl(s * 48, 0.2, FZ + 12, 46, 14, STONE, 'Cobblestone', name='CornerTower')
@@ -208,9 +236,8 @@ vcyl(TX, 0.2, TZ, 92, 18, STONE_D, 'Cobblestone', name='EruditionTower')
 for k in range(14):
     a = math.radians(k * 50 - 140)
     arch_window(TX + math.sin(a) * 9.05, 10 + k * 5.6, TZ + math.cos(a) * 9.05, 1.6, 3.0, (110, 160, 255), yaw=math.degrees(a) + 180, glow=True, name='EruWin')
-for k, a in enumerate((-150, 150)):
-    ar = math.radians(a)
-    banner(TX + math.sin(ar) * 9.3, 60, TZ + math.cos(ar) * 9.3, 4.0, 22, 'erudition', yaw=a + 180, name='EruBanner')
+ar = math.radians(-160)                                                       # ONE wide banner, facing the courtyard
+banner(TX + math.sin(ar) * 9.5, 58, TZ + math.cos(ar) * 9.5, 7.0, 10.0, 'erudition', yaw=-160 + 180, name='EruBanner')
 wall_mark(TX + math.sin(math.radians(-180)) * 9.4, 84, TZ - 9.4, 7.0, 'erudition', glow=1.0, name='EruTowerMark')
 vcyl(TX, 92.2, TZ, 1.4, 22, STONE_L, 'Cobblestone', name='EruBalcony')
 for k in range(10):
@@ -290,14 +317,11 @@ for k in range(N):
         continue
     ring_seg(AX, AZ, 47.0, a, 2 * 47 * math.sin(math.pi / N) + 0.15, 17.0, 1.4, 0.0, (128, 112, 104), name='ArenaOuter')
     ring_seg(AX, AZ, 46.2, a, 2 * 46.2 * math.sin(math.pi / N) + 0.12, 0.8, 0.2, 15.0, (206, 80, 50), 'Fabric', name='ArenaOuterBand')
-for k in range(12):
-    a = k * 30 + 15
-    if a in (345, 15):
-        continue
+for a in (60, 120, 180, 240, 300):                                            # five wide Destruction banners on poles
     ar = math.radians(a)
     x, z = AX + math.sin(ar) * 47.6, AZ + math.cos(ar) * 47.6
-    vcyl(x, 17.0, z, 10, 0.5, (60, 56, 52), 'Metal', name='BannerPole')
-    banner(x - math.sin(ar) * 0.4, 22.0, z - math.cos(ar) * 0.4, 3.2, 6.0, 'destruction', yaw=a, name='ArenaBanner')
+    vcyl(x, 17.0, z, 11, 0.5, (60, 56, 52), 'Metal', name='BannerPole')
+    banner(x - math.sin(ar) * 0.4, 23.0, z - math.cos(ar) * 0.4, 5.0, 7.0, 'destruction', yaw=a, name='ArenaBanner')
 # braziers on the arena floor edge
 for k in range(8):
     a = math.radians(k * 45 + 22.5)
@@ -374,7 +398,7 @@ vcyl(RX + 28, 9.3, RZ + 20, 7, 0.2, (60, 50, 40), 'Wood', name='LookoutPole')
 add('Wedge', (0.1, 2.0, 3.0), (RX + 28, 15.6, RZ + 21.4), HUNT, 'Fabric', rot=(0, 90, 0), name='LookoutFlag')
 for s in (-1, 1):                                                              # tall Hunt banners at the firing line
     vcyl(RX + s * 24, 0.2, RZ + 2, 13, 0.5, WOOD_D, 'Wood', name='HuntPole')
-    banner(RX + s * 24, 9.0, RZ + 1.6, 3.0, 6.0, 'hunt', name='HuntBanner')
+    banner(RX + s * 24, 9.0, RZ + 1.6, 4.6, 6.4, 'hunt', name='HuntBanner')
 for k in range(4):                                                             # quivers full of teal-fletched arrows
     vcyl(RX - 22 + k * 1.2, 0.6, RZ + 1.2, 2.2, 0.8, (110, 70, 40), 'Fabric', name='Quiver')
     for j in range(3):
@@ -415,7 +439,7 @@ for s in (-1, 1):
 for s in (-1, 1):
     for k in range(3):
         pth = PATHS6[k + (0 if s < 0 else 3)]
-        banner(X0 + s * (W0 / 2 - 0.7), 22.0, -22 + k * 20, 4.6, 10.0, pth, yaw=-90 * s, name='HallBanner')
+        banner(X0 + s * (W0 / 2 - 0.7), 19.0, -23.5 + k * 13, 5.6, 7.6, pth, yaw=90 * s, name='HallBanner')      # faces INTO the hall, between the windows
 # student tables + benches along the aisle
 for s in (-1, 1):
     for k in range(3):
@@ -491,7 +515,7 @@ for s in (-1, 1):                                                              #
     add('Block', (0.6, 7, 10), (X1 + s * (W1 / 2 - 0.4), 3.7, -4), WOOD_D, 'Wood', name='TrainRack')
     for k in range(6):
         add('Cylinder', (6.2, 0.3, 0.3), (X1 + s * (W1 / 2 - 1.0), 3.8, -8 + k * 1.6), (150, 110, 70), 'Wood', rot=(0, 0, 90 - s * 6), name='TrainStaff')
-    banner(X1 + s * (W1 / 2 - 0.5), 11.5, 7, 3.4, 6.5, 'destruction' if s < 0 else 'preservation', yaw=-90 * s, name='TrainBanner')
+    banner(X1 + s * (W1 / 2 - 0.5), 11.5, 7, 5.0, 6.5, 'destruction' if s < 0 else 'preservation', yaw=90 * s, name='TrainBanner')
 for k in range(4):                                                             # straw training dummies at the back
     x = X1 - 12 + k * 8
     vcyl(x, 0.2, 11, 6.4, 0.5, WOOD_D, 'Wood', name='DummyPost')
@@ -538,8 +562,15 @@ for k in range(8):
                 col, rot=(0, a, 0), name='Book')
 vcyl(X2, 0.2, 0, 3.0, 1.6, WOOD_D, 'Wood', name='ReadingTableLeg')
 vcyl(X2, 3.2, 0, 0.5, 9, WOOD, 'WoodPlanks', name='ReadingTable')
-add('Ball', (2.0, 2.0, 2.0), (X2, 4.9, 0), (130, 180, 255), 'Neon', name='StudyOrb', light={'color': [140, 180, 255], 'i': 30, 'r': 30})
-vcyl(X2, 3.7, 0, 0.3, 1.4, GOLD, 'Metal', name='OrbStand')
+# the heart of the study (user: not a crystal ball - "too wizardy"): a big see-through book of light floating over the table,
+# turning slowly, glowing lines of writing on its pages, the Erudition mark glowing under it, light motes rising round it
+add('Block', (0.1, 0.1, 0.1), (X2, 6.6, 0), (140, 180, 255), 'Neon', name='StudyBookLight', light={'color': [150, 190, 255], 'i': 30, 'r': 30}, transp=1)
+SPIN.append({'center': [X2, 6.6, 0], 'axis': [0, 1, 0], 'rpm': 3, 'parts': glow_book_parts()})
+SPIN.append({'center': [X2, 3.55, 0], 'axis': [0, 1, 0], 'rpm': -2, 'parts': [
+    {'shape': 'Block', 'size': [4.6, 0.04, 4.6], 'pos': [0, 0.02, 0], 'color': [40, 60, 120], 'mat': 'SmoothPlastic', 'name': 'StudyMark', 'transp': 1,
+     'text': {'text': '', 'image': '/shared/marks/mark_erudition.png', 'bg': None, 'face': 'Top', 'glow': 0.8}}]})
+AMBIENT.append({'center': [X2, 3.8, 0], 'radius': 3.2, 'height': 6.5, 'n': 70, 'color': [170, 210, 255], 'size': 0.32, 'speed': 0.7, 'seed': 3})
+AMBIENT.append({'center': [X2, 0.6, 0], 'radius': 13, 'height': 20, 'n': 110, 'color': [150, 190, 255], 'size': 0.26, 'speed': 0.35, 'seed': 9})
 for k in range(4):                                                             # open books + candles on the table
     a = math.radians(k * 90 + 45)
     add('Block', (1.4, 0.15, 1.0), (X2 + math.sin(a) * 3, 3.55, math.cos(a) * 3), (245, 236, 210), rot=(0, k * 90 + 45, 0), name='OpenBook')
@@ -565,9 +596,8 @@ for k in range(9):                                                             #
 add('Cylinder', (4.2, 0.7, 0.7), (X2 + 5.6, 5.0, RR2 - 4.2), (180, 150, 80), 'Metal', rot=(0, 60, 35), name='Telescope')   # by the window
 for dx in (-0.6, 0.6):
     add('Block', (0.2, 3.4, 0.2), (X2 + 5.2 + dx, 1.9, RR2 - 4.4), (60, 50, 40), 'Wood', rot=(0, 0, dx * 18), name='TelescopeLeg')
-for k, a in enumerate((60, 300)):                                              # Erudition banners hanging from the ceiling
-    ar = math.radians(a)
-    banner(X2 + math.sin(ar) * 11.5, 15.5, math.cos(ar) * 11.5, 3.0, 6.0, 'erudition', yaw=a + 180, name='StudyBanner')
+ar = math.radians(300)                                                        # one wide Erudition banner hanging from the ceiling
+banner(X2 + math.sin(ar) * 11.5, 15.5, math.cos(ar) * 11.5, 5.4, 7.0, 'erudition', yaw=300, name='StudyBanner')                 # faces the middle of the room
 
 # ================================================================ PRESERVATION BASTION (outdoor, east): gold walls, shields, a ward circle
 PX, PZ = 170.0, 20.0
@@ -603,9 +633,8 @@ for s in (-1, 1):                                                              #
         add('Cylinder', (0.3, 2.6, 2.6), (x, 3.4, PZ + s * 19.0), GOLDP, 'Metal', rot=(0, 90, 0), name='ShieldRim')
         add('Cylinder', (0.32, 2.0, 2.0), (x, 3.4, PZ + s * 19.0), (70, 90, 150), rot=(0, 90, 0), name='ShieldFace')
         add('Ball', (0.5, 0.5, 0.3), (x, 3.4, PZ + s * 18.8), GOLDP, 'Metal', name='ShieldBoss')
-for k in range(2):
-    banner(PX + 8 + k * 8, 8.0, PZ + 20.4, 3.4, 7.0, 'preservation', name='BastionBanner')
-    banner(PX + 8 + k * 8, 8.0, PZ - 20.4, 3.4, 7.0, 'preservation', yaw=180, name='BastionBanner')
+banner(PX + 12, 7.6, PZ + 20.4, 6.0, 7.6, 'preservation', name='BastionBanner')                 # one wide banner per long wall
+banner(PX + 12, 7.6, PZ - 20.4, 6.0, 7.6, 'preservation', yaw=180, name='BastionBanner')
 
 # ================================================================ ABUNDANCE GREENHOUSE (outdoor, south-east): glass, flowers, a healing tree
 GX, GZ = 170.0, -80.0
@@ -645,8 +674,7 @@ for k in range(8):                                                             #
     add('Block', (0.3, 4 + (k % 3), 0.3), (GX - 20 + k * 5.75, 14 - (k % 3) * 0.5, GZ + (5 if k % 2 else -5)), (70, 150, 60), 'Grass', name='Vine')
 add('Block', (2.2, 0.8, 6), (GX - 12, 1.0, GZ + 4), (240, 240, 236), 'Fabric', name='HealCot')        # a cot for the healing
 add('Block', (2.0, 0.6, 1.4), (GX - 12, 1.6, GZ + 6.4), (250, 250, 250), 'Fabric', name='HealPillow')
-for k in range(2):
-    banner(GX - 10 + k * 20, 10.0, GZ + 16.4, 3.4, 7.0, 'abundance', name='GreenBanner')
+banner(GX + 8, 10.0, GZ + 16.4, 6.0, 7.6, 'abundance', name='GreenBanner')
 
 # ================================================================ HARMONY PAVILION (outdoor, south-west): a round music pavilion
 HX, HZ = -150.0, -80.0
@@ -758,5 +786,5 @@ for k, pth in enumerate(PATHS6):
 out = os.path.join(here, '..', 'shared', 'maps', 'academy.json')
 from zfight_fix import fix_zfighting  # noqa: E402
 fix_zfighting(parts)       # user rule: never any Z-fighting (flush faces of different parts flicker)
-json.dump({'name': 'academy', 'parts': parts}, open(out, 'w'), separators=(',', ':'))
+json.dump({'name': 'academy', 'parts': parts, 'spin': SPIN, 'ambient': AMBIENT}, open(out, 'w'), separators=(',', ':'))
 print(f'wrote {len(parts)} parts -> {os.path.normpath(out)}')

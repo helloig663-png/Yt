@@ -66,20 +66,24 @@ function materialTexture(mat, color) {
       }
       speckle(g, S, 9000, R, 0.08, 2); blotches(g, S, 40, R, 0.06, 0.04, 50);
     });
-  } else if (mat === 'Cobblestone') {   // castle stone: irregular rounded stones in dark mortar
-    t = canvasTex(512, (g, S) => {
-      g.fillStyle = css(color.map((v) => v * 0.45)); g.fillRect(0, 0, S, S);
-      const rows = 9, rh = S / rows;
-      for (let r = 0; r < rows; r++) {
-        let x = -R() * 50;
-        while (x < S + 40) {
-          const w = 44 + R() * 40, k = 0.78 + R() * 0.36, y = r * rh + (R() - 0.5) * 6;
-          g.fillStyle = css(color.map((v) => v * k)); g.beginPath(); g.roundRect(x + 3, y + 3, w - 6, rh - 6, 14); g.fill();
-          g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.roundRect(x + 6, y + 5, w - 16, (rh - 6) * 0.35, 8); g.fill();
-          x += w;
-        }
+  } else if (mat === 'Cobblestone') {   // castle masonry: cut stones in courses, bevelled, weathered (user: "make it better")
+    t = canvasTex(512, (g, S) => masonry(g, S, rng(color[0] * 7 + color[1] * 13 + color[2] * 17 + 11), color, false));
+  } else if (mat === 'LeadGlass') {     // castle windows: diamond panes in lead, sky reflected brighter at the top, glints and ripples
+    t = canvasTex(256, (g, S) => {
+      const gr = g.createLinearGradient(0, 0, S * 0.3, S);
+      gr.addColorStop(0, css(color.map((v) => Math.min(255, v * 1.45)))); gr.addColorStop(0.45, base); gr.addColorStop(1, css(color.map((v) => v * 0.55)));
+      g.fillStyle = gr; g.fillRect(0, 0, S, S);
+      for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(255,255,255,${0.03 + R() * 0.06})`; g.beginPath(); g.ellipse(R() * S, R() * S, 6 + R() * 18, 2 + R() * 4, -0.6, 0, 7); g.fill(); }   // ripples in old glass
+      const n = 4, d = S / n;
+      for (let i = -1; i <= n; i++) for (let j = -1; j <= n; j++) {   // each diamond pane a slightly different tone
+        g.fillStyle = `rgba(${R() < 0.5 ? '255,255,255' : '0,0,30'},${0.04 + R() * 0.08})`;
+        g.beginPath(); g.moveTo(i * d + d / 2, j * d); g.lineTo(i * d + d, j * d + d / 2); g.lineTo(i * d + d / 2, j * d + d); g.lineTo(i * d, j * d + d / 2); g.fill();
       }
-      speckle(g, S, 7000, R, 0.08, 2);
+      g.strokeStyle = 'rgba(40,40,46,0.95)'; g.lineWidth = 5;                // the lead came
+      for (let k = -n; k <= 2 * n; k++) { g.beginPath(); g.moveTo(k * d, 0); g.lineTo(k * d + S, S); g.stroke(); g.beginPath(); g.moveTo(k * d, S); g.lineTo(k * d + S, 0); g.stroke(); }
+      g.strokeStyle = 'rgba(160,160,170,0.35)'; g.lineWidth = 1.2;
+      for (let k = -n; k <= 2 * n; k++) { g.beginPath(); g.moveTo(k * d - 1.5, 0); g.lineTo(k * d + S - 1.5, S); g.stroke(); }
+      for (let k = 0; k < 6; k++) { const x = R() * S, y = R() * S * 0.6; const sg = g.createRadialGradient(x, y, 0, x, y, 10); sg.addColorStop(0, 'rgba(255,255,255,0.7)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sg; g.fillRect(x - 10, y - 10, 20, 20); }   // glints
     });
   } else if (mat === 'Marble') {        // polished stone: pale base, soft grey veins
     t = canvasTex(512, (g, S) => {
@@ -151,18 +155,86 @@ const MAT_PROPS = {
   SmoothPlastic: { roughness: 0.55 }, Plastic: { roughness: 0.6 }, Grass: { roughness: 1 },
   Asphalt: { roughness: 0.95 }, Concrete: { roughness: 0.95 }, Wood: { roughness: 0.85 },
   WoodPlanks: { roughness: 0.75 }, Brick: { roughness: 0.95 }, RoofShingles: { roughness: 0.95 }, Slate: { roughness: 0.85 },
-  Cobblestone: { roughness: 0.92 }, Marble: { roughness: 0.25, metalness: 0.05 }, Sand: { roughness: 1 },
+  Cobblestone: { roughness: 0.92 }, LeadGlass: { roughness: 0.2, metalness: 0 }, Marble: { roughness: 0.25, metalness: 0.05 }, Sand: { roughness: 1 },
   Metal: { roughness: 0.45, metalness: 0.4 }, DiamondPlate: { roughness: 0.4, metalness: 0.5 },
   Glass: { roughness: 0.05, metalness: 0.3 }, Neon: { roughness: 1 }, Cardboard: { roughness: 0.9 },
   Wet: { roughness: 0.38, metalness: 0 },   // soaked cloth: dark and glossy
   WetGloss: { roughness: 0.08, metalness: 0.1 },   // standing water / running wet tracks: near-mirror
 };
+
+// castle masonry (Cobblestone): courses of cut stones of varied width, each with its own tone, a light top-left bevel and a dark
+// bottom-right one, grain, chips and hairline cracks, dark mortar, then dirt streaks and moss. bump = true paints the height map
+// (mortar low, stone faces high, bevels sloping) used as the material's bumpMap for real depth.
+function masonry(g, S, R, color, bump) {
+  const css2 = (c, k, a = 1) => `rgba(${Math.min(255, c[0] * k) | 0},${Math.min(255, c[1] * k) | 0},${Math.min(255, c[2] * k) | 0},${a})`;
+  g.fillStyle = bump ? '#202020' : css2(color, 0.42); g.fillRect(0, 0, S, S);
+  if (!bump) speckle(g, S, 5000, R, 0.12, 2);
+  const rows = 7, rh = S / rows, M = 5;          // mortar gap
+  for (let r = 0; r < rows; r++) {
+    let x = -R() * 90;
+    const y0 = r * rh;
+    while (x < S) {
+      const w = 70 + R() * 80, k = 0.8 + R() * 0.32, warm = (R() - 0.5) * 0.08;
+      const c = [color[0] * (k + warm), color[1] * k, color[2] * (k - warm)];
+      for (const dx of [0, -S, S]) {             // wrap so the tile repeats seamlessly
+        const sx = x + dx + M / 2, sy = y0 + M / 2, sw = w - M, sh = rh - M;
+        if (sx > S || sx + sw < 0) continue;
+        g.save(); g.beginPath(); g.roundRect(sx, sy, sw, sh, 7); g.clip();
+        if (bump) {
+          const gr = g.createLinearGradient(sx, sy, sx, sy + sh); gr.addColorStop(0, '#d8d8d8'); gr.addColorStop(0.5, '#f0f0f0'); gr.addColorStop(1, '#c4c4c4');
+          g.fillStyle = gr; g.fillRect(sx, sy, sw, sh);
+          g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 6; g.strokeRect(sx, sy, sw, sh);
+        } else {
+          const gr = g.createLinearGradient(sx, sy, sx + sw, sy + sh);
+          gr.addColorStop(0, css2(c, 1.12)); gr.addColorStop(0.55, css2(c, 1.0)); gr.addColorStop(1, css2(c, 0.8));
+          g.fillStyle = gr; g.fillRect(sx, sy, sw, sh);
+          for (let q = 0; q < 140; q++) { g.fillStyle = R() < 0.5 ? 'rgba(0,0,0,0.07)' : 'rgba(255,255,255,0.06)'; g.fillRect(sx + R() * sw, sy + R() * sh, 1 + R() * 3, 1 + R() * 2); }
+          g.fillStyle = 'rgba(255,255,255,0.16)'; g.fillRect(sx, sy, sw, 3); g.fillRect(sx, sy, 3, sh);           // bevel catching the light
+          g.fillStyle = 'rgba(0,0,0,0.28)'; g.fillRect(sx, sy + sh - 4, sw, 4); g.fillRect(sx + sw - 4, sy, 4, sh); // bevel in shadow
+        }
+        if (R() < 0.35) {                         // a chipped corner
+          const cx = R() < 0.5 ? sx : sx + sw, cy = R() < 0.5 ? sy : sy + sh, cs = 6 + R() * 10;
+          g.fillStyle = bump ? '#303030' : css2(color, 0.5); g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + (cx === sx ? cs : -cs), cy); g.lineTo(cx, cy + (cy === sy ? cs : -cs)); g.fill();
+        }
+        if (R() < 0.18) {                         // a hairline crack
+          g.strokeStyle = bump ? 'rgba(0,0,0,0.6)' : 'rgba(30,24,20,0.45)'; g.lineWidth = 1.4; g.beginPath();
+          let px = sx + sw * (0.2 + R() * 0.6), py = sy; g.moveTo(px, py);
+          while (py < sy + sh) { px += (R() - 0.5) * 12; py += 6 + R() * 8; g.lineTo(px, py); }
+          g.stroke();
+        }
+        g.restore();
+      }
+      x += w;
+    }
+  }
+  if (!bump) {
+    for (let k = 0; k < 10; k++) {                // rain / dirt streaks
+      const x = R() * S, w = 8 + R() * 26, gr = g.createLinearGradient(0, 0, 0, S);
+      gr.addColorStop(0, 'rgba(30,26,20,0)'); gr.addColorStop(0.5 + R() * 0.3, 'rgba(30,26,20,0.09)'); gr.addColorStop(1, 'rgba(30,26,20,0)');
+      g.fillStyle = gr; g.fillRect(x, 0, w, S);
+    }
+    for (let k = 0; k < 14; k++) {                // moss / lichen in the mortar lines
+      const r = Math.floor(R() * rows), y = r * rh + (R() < 0.5 ? 0 : rh) - 3, x = R() * S;
+      g.fillStyle = `rgba(${70 + R() * 30},${100 + R() * 30},${50 + R() * 20},${0.25 + R() * 0.25})`;
+      for (let q = 0; q < 18; q++) { g.beginPath(); g.arc(x + (R() - 0.5) * 40, y + (R() - 0.5) * 7, 1.5 + R() * 3, 0, 7); g.fill(); }
+    }
+  }
+}
+const _bumpCache = new Map();
+function materialBump(mat, color) {
+  if (mat !== 'Cobblestone') return null;
+  const key = mat + '|' + color.join(',');
+  if (!_bumpCache.has(key)) { const t = canvasTex(512, (g, S) => masonry(g, S, rng(color[0] * 7 + color[1] * 13 + color[2] * 17 + 11), color, true)); t.colorSpace = THREE.NoColorSpace; _bumpCache.set(key, t); }
+  return _bumpCache.get(key);
+}
 function makeMaterial(color, mat, transp) {
   const p = MAT_PROPS[mat] || MAT_PROPS.SmoothPlastic;
   const map = materialTexture(mat, color);
   const m = new THREE.MeshStandardMaterial({ color: map ? 0xffffff : rgb(color), roughness: p.roughness, metalness: p.metalness || 0, map });
   if (mat === 'Neon') { m.emissive = rgb(color); m.emissiveIntensity = 0.5; }
   if (mat === 'Glass') { m.envMapIntensity = 1.0; }
+  if (mat === 'LeadGlass') { m.emissive = new THREE.Color(1, 1, 1); m.emissiveMap = map; m.emissiveIntensity = 0.45; }   // old glass catching the sky: never a black hole
+  const bump = materialBump(mat, color); if (bump) { m.bumpMap = bump; m.bumpScale = 3.0; }   // carved depth on castle stone
   if (transp) { m.transparent = true; m.opacity = 1 - transp; if (mat === 'Glass' || transp > 0.5) m.depthWrite = false; } // see-through glass must not hide what's inside it
   return m;
 }
@@ -209,7 +281,12 @@ function partGeometry(p) {
     const pts = []; for (let i = 0; i <= 32; i++) { const u = u0 + (u1 - u0) * i / 32; pts.push(new THREE.Vector2(EGG_R(u), u - 0.5)); }
     g = new THREE.LatheGeometry(pts, 40); g.scale(sx, sy, sz);
   }
-  else if (p.shape === 'Cylinder') { g = new THREE.CylinderGeometry(sy / 2, sy / 2, sx, 20); g.rotateZ(-Math.PI / 2); }
+  else if (p.shape === 'Cylinder') {
+    g = new THREE.CylinderGeometry(sy / 2, sy / 2, sx, Math.max(20, Math.min(64, Math.round(sy * 2))));
+    const uv = g.attributes.uv, n = g.attributes.normal;     // textures at the same scale as on blocks (1 tile = 8 studs), not stretched round a tower
+    for (let i = 0; i < uv.count; i++) { if (Math.abs(n.getY(i)) < 0.5) uv.setXY(i, uv.getX(i) * Math.PI * sy / 8, uv.getY(i) * sx / 8); else uv.setXY(i, uv.getX(i) * sy / 8, uv.getY(i) * sy / 8); }
+    g.rotateZ(-Math.PI / 2);
+  }
   else if (p.shape === 'Wedge') g = wedgeGeometry(sx, sy, sz);
   else {
     g = new THREE.BoxGeometry(sx, sy, sz);
@@ -275,8 +352,40 @@ function buildMap(scene, map) {
   }
   // signs: parts with {text} get a text panel on one face (Studio: SurfaceGui + TextLabel)
   for (const p of map.parts) if (p.text) scene.add(signPlane(p));
+  // spinning groups (map.spin: [{center, axis, rpm, parts}]): magic circles, orbiting runes. Parts are relative to the centre.
+  out.spinners = [];
+  for (const sp of map.spin || []) {
+    const grp = new THREE.Group(); grp.position.set(...sp.center);
+    const byKey = new Map();
+    for (const p of sp.parts) { const key = `${p.color.join(',')}|${p.mat}|${p.transp || 0}`; if (!byKey.has(key)) byKey.set(key, { p, geoms: [] }); byKey.get(key).geoms.push(partGeometry(p)); }
+    for (const { p, geoms } of byKey.values()) { const m = new THREE.Mesh(mergeGeometries(geoms), makeMaterial(p.color, p.mat, p.transp)); m.castShadow = false; grp.add(m); }
+    for (const p of sp.parts) if (p.text) grp.add(signPlane(p));
+    scene.add(grp);
+    out.spinners.push({ grp, axis: new THREE.Vector3(...(sp.axis || [0, 1, 0])).normalize(), rpm: sp.rpm || 4, tilt: sp.tilt || [0, 0, 0] });
+  }
+  // ambient particle fields (map.ambient: [{center, radius, height, n, color, size, speed}]): glowing motes drifting up and twinkling
+  out.motes = []; out.flames = [];
+  const moteTex = sparkleTexture(), flameTex = softDotTexture();
+  for (const f of (map.ambient || []).filter((q) => q.kind === 'fire')) {   // a real fire: soft blobs rising fast, shrinking, yellow -> orange -> red
+    const n = f.n || 26, R0 = rng(f.seed || Math.round(f.center[0] * 13 + f.center[2] * 7));
+    for (let i = 0; i < n; i++) {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      s.userData = { c: f.center, r: (f.radius || 0.5) * Math.sqrt(R0()), a: R0() * 6.283, h: f.height || 2.2, ph: R0(), sp: (f.speed || 1.6) * (0.7 + R0() * 0.6), sz: (f.size || 0.9) * (0.7 + R0() * 0.6), wob: R0() * 9 };
+      scene.add(s); out.flames.push(s);
+    }
+  }
+  for (const f of (map.ambient || []).filter((q) => q.kind !== 'fire')) {
+    const n = f.n || 60, R0 = rng(f.seed || 7);
+    for (let i = 0; i < n; i++) {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: moteTex, color: new THREE.Color(...(f.color || [180, 210, 255]).map((v) => v / 255)), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      const a = R0() * Math.PI * 2, r = Math.sqrt(R0()) * (f.radius || 8);
+      s.userData = { x: f.center[0] + Math.cos(a) * r, y0: f.center[1], z: f.center[2] + Math.sin(a) * r, h: f.height || 10, ph: R0(), sp: (f.speed || 0.6) * (0.6 + R0() * 0.8), sz: (f.size || 0.35) * (0.5 + R0()), wob: R0() * 6 };
+      s.scale.setScalar(s.userData.sz); scene.add(s); out.motes.push(s);
+    }
+  }
   // always-on point lights (interiors): part field light {color, i, r}  (Studio: PointLight)
-  for (const p of map.parts) if (p.light) { const L = new THREE.PointLight(new THREE.Color(...(p.light.color || [255, 220, 170]).map((v) => v / 255)), p.light.i || 30, p.light.r || 20, 1.2); L.position.set(p.pos[0], p.pos[1] - 0.6, p.pos[2]); scene.add(L); }
+  out.flicker = [];
+  for (const p of map.parts) if (p.light) { const L = new THREE.PointLight(new THREE.Color(...(p.light.color || [255, 220, 170]).map((v) => v / 255)), p.light.i || 30, p.light.r || 20, 1.2); L.position.set(p.pos[0], p.pos[1] - 0.6, p.pos[2]); scene.add(L); if (p.light.flicker) out.flicker.push({ L, base: p.light.i || 30, ph: p.pos[0] * 0.7 + p.pos[2] * 1.3 }); }
   const base = map.parts.find((p) => p.name === 'Baseplate');
   if (base) {
     const t = materialTexture('Grass', base.color).clone(); t.needsUpdate = true;
@@ -699,6 +808,14 @@ function drawCaption(g, cap, t) {
   g.restore();
 }
 
+function softDotTexture() {   // a soft round glow (flames, embers)
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.35, 'rgba(255,255,255,0.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
 function sparkleTexture() {
   const c = document.createElement('canvas'); c.width = c.height = 64;
   const g = c.getContext('2d');
@@ -1095,6 +1212,22 @@ export async function init() {
       m.visible = lt.mist > 0.01;
     }
     for (const l of lampLights) l.intensity = 260 * lt.lamps;
+    for (const sp of mapInfo.spinners) { sp.grp.rotation.set(0, 0, 0); sp.grp.rotateOnAxis(sp.axis, t * sp.rpm * Math.PI / 30); }
+    for (const fl of mapInfo.flicker) fl.L.intensity = fl.base * (0.78 + 0.12 * Math.sin(t * 17 + fl.ph) + 0.1 * Math.sin(t * 31 + fl.ph * 2.3));
+    for (const m of mapInfo.flames) {
+      const u = m.userData, k = ((t * u.sp / u.h) + u.ph) % 1;            // 0 = born at the base .. 1 = gone at the top
+      const sway = Math.sin(t * 6 + u.wob) * 0.12 * k;
+      m.position.set(u.c[0] + Math.cos(u.a) * u.r * (1 - k * 0.8) + sway, u.c[1] + k * u.h, u.c[2] + Math.sin(u.a) * u.r * (1 - k * 0.8) + sway * 0.6);
+      const col = k < 0.35 ? [1, 0.93 - k * 0.4, 0.62 - k * 1.2] : [1, 0.79 - (k - 0.35) * 0.9, 0.2 - (k - 0.35) * 0.3];
+      m.material.color.setRGB(col[0], Math.max(0.15, col[1]), Math.max(0.05, col[2]));
+      m.material.opacity = Math.min(1, (1 - k) * 1.6) * (0.75 + 0.25 * Math.sin(t * 23 + u.wob));
+      m.scale.setScalar(u.sz * (k < 0.2 ? 0.6 + k * 2 : 1 - (k - 0.2) * 0.9));
+    }
+    for (const m of mapInfo.motes) {
+      const u = m.userData, k = ((t * u.sp / u.h) + u.ph) % 1;
+      m.position.set(u.x + Math.sin(t * 0.7 + u.wob) * 0.4, u.y0 + k * u.h, u.z + Math.cos(t * 0.6 + u.wob) * 0.4);
+      m.material.opacity = Math.sin(k * Math.PI) * (0.55 + 0.45 * Math.sin(t * 5 + u.wob * 3));
+    }
     for (const g of mapInfo.glass) g.material.emissiveIntensity = 0.85 * lt.windows;
     let sparkIdx = 0;
     for (const sp of sparkles) sp.visible = false;

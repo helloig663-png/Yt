@@ -2276,10 +2276,10 @@
    ],
    "look": [
     700,
-    7,
-    6
+    6.5,
+    4
    ],
-   "fov": 68
+   "fov": 64
   },
   {
    "label": "PRESERVATION: the bastion",

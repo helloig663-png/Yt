@@ -4,7 +4,10 @@
 
 local MapBuilder = {}
 
+local ALIAS = { LeadGlass = "Glass", Wet = "SmoothPlastic", WetGloss = "Glass" }   -- preview-only looks -> the nearest Studio material
+
 local function material(name)
+	name = ALIAS[name] or name
 	local ok, m = pcall(function()
 		return (Enum.Material)[name]
 	end)

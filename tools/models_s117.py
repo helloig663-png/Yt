@@ -187,11 +187,23 @@ def add_models(M, P):
         a = k * 1.25
         bow.append(P('Block', [0.08, 0.2, 0.2], [math.cos(a) * 0.5, -1.8 + k * 0.9, -0.3 + math.sin(a) * 0.3], HUNT_L, 'Neon', rot=[45, 0, 0]))
     M['bow'] = bow
-    # a light arrow to match: a bright shaft, a crystal head, glowing fins (tip at -Z)
-    M['arrow'] = [P('Block', [0.08, 0.08, 3.0], [0, 0, 0], [220, 255, 250], 'Neon'),
-                  P('Block', [0.22, 0.22, 3.0], [0, 0, 0], HUNT, 'Neon', transp=0.7),
-                  P('Block', [0.3, 0.3, 0.3], [0, 0, -1.65], HUNT_L, 'Neon', rot=[45, 0, 45]),
-                  P('Wedge', [0.04, 0.4, 0.7], [0, 0.16, 1.3], HUNT, 'Neon'), P('Wedge', [0.04, 0.4, 0.7], [0, -0.16, 1.3], HUNT, 'Neon', rot=[0, 0, 180])]
+    # a magic arrow (user: "enhance the magic arrow"): a white-hot core in a teal glow, an energy spiral wound round the shaft,
+    # a faceted crystal head with a bright point, three glowing fins, and a fading trail of light behind it (tip at -Z)
+    arrow = [P('Block', [0.07, 0.07, 3.0], [0, 0, 0], [235, 255, 252], 'Neon'),
+             P('Block', [0.2, 0.2, 3.0], [0, 0, 0], HUNT, 'Neon', transp=0.6),
+             P('Block', [0.36, 0.36, 2.6], [0, 0, 0.1], HUNT, 'Neon', transp=0.85),
+             P('Block', [0.34, 0.34, 0.34], [0, 0, -1.72], HUNT_L, 'Neon', rot=[45, 0, 45]),                   # crystal head: two facet cubes
+             P('Block', [0.46, 0.46, 0.46], [0, 0, -1.72], HUNT, 'Glass', rot=[45, 45, 0], transp=0.45),
+             P('Wedge', [0.14, 0.22, 0.5], [0, 0, -2.08], [255, 255, 255], 'Neon', rot=[-90, 0, 0])]            # the bright point
+    for k in range(18):                                                         # the energy spiral
+        a = k * 0.9
+        arrow.append(P('Block', [0.06, 0.06, 0.22], [math.cos(a) * 0.2, math.sin(a) * 0.2, -1.2 + k * 0.14], HUNT_L, 'Neon', rot=[0, 0, math.degrees(a)]))
+    for k in range(3):                                                          # three fins, 120 degrees apart
+        a = k * 120
+        arrow.append(P('Wedge', [0.04, 0.42, 0.8], [math.sin(math.radians(a)) * 0.2, math.cos(math.radians(a)) * 0.2, 1.25], HUNT, 'Neon', rot=[0, 0, -a]))
+    for k in range(4):                                                          # a trail of light fading behind it
+        arrow.append(P('Block', [0.3 - k * 0.05, 0.3 - k * 0.05, 0.9], [0, 0, 2.0 + k * 0.85], HUNT, 'Neon', transp=0.6 + k * 0.1))
+    M['arrow'] = arrow
 
     # ---- Preservation: a glowing gold hex barrier (faces -Z), and the same cracked through
     GOLDG = [255, 214, 110]
