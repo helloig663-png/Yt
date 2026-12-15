@@ -28,10 +28,18 @@ so they read on camera: Ren right arm, Milo right arm (short sleeves), Draven le
   wall over a dark tunnel), the Hunt's RANGE, the GREAT HALL (marble checker floor, stained glass, Path banners, stage with the
   sorting pedestal), the TRAINING HALL (where Ren sweeps), the ERUDITION STUDY, and the SKY of the Sovereigns (each Path's
   symbol drawn as a constellation).
+  **Every Path's place is themed in its colour and symbol** (user): DESTRUCTION = the arena (scorched reddish sand with the
+  burnt-in mark, dark battle-worn walls with glowing orange cracks and iron spikes, broken pillars, Destruction banners, the mark
+  over the gate); THE HUNT = the range (pine forest, teal targets and pennants, an antler arch with the mark, a lookout tower);
+  ERUDITION = the tower (blue windows, long banners, the mark near the top) and the study (floating glowing books, star-chart
+  ceiling, blue rune ring and the mark on the floor, telescope); PRESERVATION = the bastion (gold-trimmed sandstone fort, gold
+  domes, the shield mark over the gate, ward circle, pylons with gold crystals, shield racks); ABUNDANCE = the greenhouse (glass
+  house, the healing tree with glowing drops, flower beds, a healing cot); HARMONY = the pavilion (round marble pavilion, pink
+  dome, three glowing interlocking rings, chimes, harp, drums, cushions).
 - Props (`tools/models_s117.py`, sheets `sheets/props.jpg`, `sheets/monster.jpg`): **the Crawler** (Part 1 monster: dark
   armoured brick beast, six glowing eyes, bone claws and horns, crystal spikes and cracks glowing **violet**, a quiet hint of
   the forgotten Path), the breakable arena wall (+ cracked + rubble), Ren's broom, the Book of Paths (six marks, a page with
-  only '?'), the sorting crystal (glows in the kid's Path colour), bow + arrow, Preservation barrier (+ cracked), boulder
+  only '?'), the sorting crystal (glows in the kid's Path colour), a **magic** recurve bow (glowing teal energy limbs, a string of light, a crystal above the grip) + light arrows (user), Preservation barrier (+ cracked), boulder
   (+ split), teacher's lens, glowing book, wilted/healed flower.
 
 ## Lore (from the user)

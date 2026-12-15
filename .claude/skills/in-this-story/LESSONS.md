@@ -367,3 +367,10 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - **Marks must read on camera**: a mark on the outer side of a small R6 hand was too small. Put it BIG (0.8-0.9 studs) on the
   FRONT face of the forearm, give kids short sleeves so it shows, keep wristbands/gloves off it, and lower the glow on light skin
   so the colour doesn't wash out.
+- **Each Path (faction) gets a place that LOOKS like it** (user: "make all of the specific path places resemble the path"):
+  its colour, its symbol big on the floor / over the gate, its banners only, and set dressing that matches what the Path does
+  (Destruction = scorched, cracked, broken; Hunt = forest, targets; Erudition = floating books, stars; Preservation = gold
+  fort, shields; Abundance = greenhouse, healing tree; Harmony = music pavilion). Generic shared sets were not enough.
+- **Magic weapons must look magic** ("make the bow realistic... made from magic"): a real silhouette (recurve) plus glowing
+  energy edges, a crystal, a string of light, orbiting runes. A plain stick bow was rejected.
+- The user can change the script any time before the video is built; say so when asked.

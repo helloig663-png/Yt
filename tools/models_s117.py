@@ -150,20 +150,48 @@ def add_models(M, P):
          for k, a in enumerate([j * math.pi / 3 for j in range(6)])]
 
     # ---- The Hunt: bow (grip at origin, string toward +Z) and arrow (tip at -Z)
+    # a magic recurve bow (user: "make it look like a bow made from magic"): a dark silver core with glowing teal energy
+    # edges, recurved tips that flare forward into glowing crescents, a teal crystal above the grip, a string of light,
+    # little runes orbiting it. Grip at the origin, the string toward +Z.
+    HUNT, HUNT_L, CORE = [40, 214, 196], [190, 255, 246], [70, 76, 88]
+
+    def limb_z(t):                                  # t -1..1 along the bow: drawn back toward the string, tips recurve forward
+        a = abs(t)
+        return 0.78 * a ** 2 - (max(0.0, a - 0.78) / 0.22) ** 2 * 0.42
+
     bow = []
-    n = 14
-    pts = [(2.5 * (2 * k / n - 1), 0.66 * (2 * k / n - 1) ** 2) for k in range(n + 1)]     # (y, z): grip at z 0, tips back at the string
-    for (y0, z0), (y1, z1) in zip(pts, pts[1:]):
+    n = 22
+    pts = [(2.7 * (2 * k / n - 1), limb_z(2 * k / n - 1)) for k in range(n + 1)]
+    for k, ((y0, z0), (y1, z1)) in enumerate(zip(pts, pts[1:])):
         L = math.hypot(y1 - y0, z1 - z0)
-        bow.append(P('Block', [0.2, L + 0.06, 0.26], [0, (y0 + y1) / 2, (z0 + z1) / 2], [120, 76, 40], 'Wood', rot=[math.degrees(math.atan2(z1 - z0, y1 - y0)), 0, 0]))
-    bow.append(P('Block', [0.04, 5.0, 0.04], [0, 0, 0.7], [240, 240, 240]))
-    bow.append(P('Block', [0.3, 0.8, 0.36], [0, 0, 0.02], [28, 168, 156], 'Fabric'))
-    for s_ in (-1, 1):
-        bow.append(P('Ball', [0.26, 0.26, 0.26], [0, s_ * 2.5, 0.66], [222, 180, 70], 'Metal'))
+        mid = abs((k + 0.5) / n * 2 - 1)            # 0 at the grip .. 1 at the tips
+        th = 0.34 - 0.18 * mid                      # limbs taper toward the tips
+        ang = math.degrees(math.atan2(z1 - z0, y1 - y0))
+        c = [(y0 + y1) / 2, (z0 + z1) / 2]
+        bow.append(P('Block', [0.2, L + 0.05, th], [0, c[0], c[1]], CORE, 'Metal', rot=[ang, 0, 0]))
+        if abs(c[0]) > 0.5:                         # the glowing energy edge on the belly of each limb
+            nz = -math.cos(math.radians(ang)); ny = math.sin(math.radians(ang))
+            bow.append(P('Block', [0.24, L + 0.05, 0.1], [0, c[0] + ny * (th / 2 + 0.04), c[1] + nz * (th / 2 + 0.04)], HUNT, 'Neon', rot=[ang, 0, 0]))
+            bow.append(P('Block', [0.34, L + 0.1, 0.24], [0, c[0] + ny * (th / 2 + 0.04), c[1] + nz * (th / 2 + 0.04)], HUNT, 'Neon', rot=[ang, 0, 0], transp=0.7))
+    ty, tz = pts[-1]
+    for s_ in (-1, 1):                              # glowing crescent blades at the tips + the string's anchor
+        bow.append(P('Wedge', [0.14, 0.9, 0.5], [0, s_ * (ty + 0.25), tz - 0.15], HUNT_L, 'Neon', rot=[0 if s_ > 0 else 180, 0, 0]))
+        bow.append(P('Ball', [0.22, 0.22, 0.22], [0, s_ * ty, tz + 0.05], HUNT_L, 'Neon'))
+    bow.append(P('Block', [0.05, 2 * ty, 0.05], [0, 0, tz + 0.05], [235, 255, 252], 'Neon'))                  # the string of light
+    bow.append(P('Block', [0.14, 2 * ty, 0.14], [0, 0, tz + 0.05], HUNT, 'Neon', transp=0.75))
+    bow += [P('Block', [0.32, 0.9, 0.42], [0, 0, 0.02], [24, 60, 64], 'Fabric'),                                # wrapped grip
+            P('Block', [0.36, 0.08, 0.46], [0, 0.46, 0.02], [200, 170, 90], 'Metal'), P('Block', [0.36, 0.08, 0.46], [0, -0.46, 0.02], [200, 170, 90], 'Metal'),
+            P('Block', [0.34, 0.34, 0.34], [0, 0.8, -0.12], HUNT, 'Neon', rot=[35.26, 45, 0]),                     # the crystal above the grip
+            P('Block', [0.5, 0.5, 0.5], [0, 0.8, -0.12], HUNT, 'Glass', rot=[35.26, 45, 0], transp=0.6)]
+    for k in range(5):                              # runes orbiting the bow
+        a = k * 1.25
+        bow.append(P('Block', [0.08, 0.2, 0.2], [math.cos(a) * 0.5, -1.8 + k * 0.9, -0.3 + math.sin(a) * 0.3], HUNT_L, 'Neon', rot=[45, 0, 0]))
     M['bow'] = bow
-    M['arrow'] = [P('Cylinder', [3.2, 0.1, 0.1], [0, 0, 0], [150, 110, 70], 'Wood', rot=[0, 90, 0]),
-                  P('Wedge', [0.3, 0.5, 0.4], [0, 0, -1.8], [200, 210, 220], 'Metal', rot=[-90, 0, 0]),
-                  P('Block', [0.04, 0.34, 0.6], [0, 0.12, 1.4], [28, 168, 156]), P('Block', [0.04, 0.34, 0.6], [0, -0.12, 1.4], [28, 168, 156])]
+    # a light arrow to match: a bright shaft, a crystal head, glowing fins (tip at -Z)
+    M['arrow'] = [P('Block', [0.08, 0.08, 3.0], [0, 0, 0], [220, 255, 250], 'Neon'),
+                  P('Block', [0.22, 0.22, 3.0], [0, 0, 0], HUNT, 'Neon', transp=0.7),
+                  P('Block', [0.3, 0.3, 0.3], [0, 0, -1.65], HUNT_L, 'Neon', rot=[45, 0, 45]),
+                  P('Wedge', [0.04, 0.4, 0.7], [0, 0.16, 1.3], HUNT, 'Neon'), P('Wedge', [0.04, 0.4, 0.7], [0, -0.16, 1.3], HUNT, 'Neon', rot=[0, 0, 180])]
 
     # ---- Preservation: a glowing gold hex barrier (faces -Z), and the same cracked through
     GOLDG = [255, 214, 110]

@@ -2156,35 +2156,21 @@
    "fov": 62
   },
   {
-   "label": "FACADE + PATH BANNERS",
+   "label": "ERUDITION: the tower",
    "pos": [
-    -14,
-    9,
-    38
-   ],
-   "look": [
-    -16,
-    19,
-    72
-   ],
-   "fov": 50
-  },
-  {
-   "label": "ERUDITION TOWER",
-   "pos": [
-    30,
-    5,
-    20
+    40,
+    8,
+    40
    ],
    "look": [
     82,
-    52,
+    58,
     96
    ],
-   "fov": 58
+   "fov": 60
   },
   {
-   "label": "ARENA (from above the gate)",
+   "label": "DESTRUCTION: the arena",
    "pos": [
     0,
     30,
@@ -2198,7 +2184,7 @@
    "fov": 62
   },
   {
-   "label": "ARENA - the south wall (breaks)",
+   "label": "ARENA: the south wall (breaks)",
    "pos": [
     8,
     5,
@@ -2212,46 +2198,18 @@
    "fov": 55
   },
   {
-   "label": "ARENA - stands (Ren's seat)",
-   "pos": [
-    18,
-    15,
-    -120
-   ],
-   "look": [
-    37,
-    9,
-    -137
-   ],
-   "fov": 60
-  },
-  {
-   "label": "ARENA - teachers' box",
-   "pos": [
-    0,
-    3.5,
-    -114
-   ],
-   "look": [
-    0,
-    13,
-    -95
-   ],
-   "fov": 55
-  },
-  {
-   "label": "RANGE (The Hunt)",
+   "label": "THE HUNT: the range",
    "pos": [
     -150,
-    5,
-    20
+    8,
+    28
    ],
    "look": [
     -150,
     4,
     74
    ],
-   "fov": 52
+   "fov": 60
   },
   {
    "label": "GREAT HALL",
@@ -2310,18 +2268,74 @@
    "fov": 58
   },
   {
-   "label": "ERUDITION STUDY",
+   "label": "ERUDITION: the study",
    "pos": [
     700,
-    7,
-    -12
+    9,
+    -13
    ],
    "look": [
     700,
+    7,
+    6
+   ],
+   "fov": 68
+  },
+  {
+   "label": "PRESERVATION: the bastion",
+   "pos": [
+    150,
+    7,
+    4
+   ],
+   "look": [
+    180,
+    5,
+    26
+   ],
+   "fov": 66
+  },
+  {
+   "label": "PRESERVATION: the gate",
+   "pos": [
+    118,
     6,
-    8
+    26
+   ],
+   "look": [
+    143,
+    9,
+    20
    ],
    "fov": 60
+  },
+  {
+   "label": "ABUNDANCE: the greenhouse",
+   "pos": [
+    152,
+    8,
+    -95
+   ],
+   "look": [
+    170,
+    8,
+    -78
+   ],
+   "fov": 66
+  },
+  {
+   "label": "HARMONY: the pavilion",
+   "pos": [
+    -156.8,
+    7,
+    -100.9
+   ],
+   "look": [
+    -150,
+    7,
+    -80
+   ],
+   "fov": 62
   },
   {
    "label": "SKY - a Sovereign",

@@ -16,6 +16,9 @@ Key spots:
   TRAINING   X1 = 560: W 40, D 32, H 18, wooden floor. Ren sweeps near (X1 - 4, 0.2, 0). Dummies at the back, racks on the walls.
   (the Erudition tower outside stands at (82, 96), right of the castle)
   TOWER      X2 = 700: octagonal Erudition study, radius 15, H 24. Reading table at (X2, 0.2, 0) with a glowing orb.
+  PRESERVATION bastion (170, 20): gold walls, ward circle, pylons, shield racks. Gate on the west wall.
+  ABUNDANCE greenhouse (170, -80): glass house, the healing tree with glowing drops, flower beds, a cot.
+  HARMONY pavilion (-150, -80): round marble pavilion, pink dome, three glowing rings, chimes, harp, drums.
   SKY        X3 = -700: a dark starry dome-room; camera near (X3, 8, 0) looking up/out sees the six Sovereigns' constellations
              (the Path symbols drawn in stars, each in its Path colour) around a circle r 110 at y 40..80.
 """
@@ -94,6 +97,34 @@ def arch_window(x, y, z, w, h, glass, frame=STONE_L, yaw=0, glow=False, name='Wi
     # lead / mullions
     add('Block', (0.12, h + w / 2, 0.1), (x + off[0] * 1.6, y + w / 4, z + off[1] * 1.6), (40, 36, 40), rot=(0, yaw, 0), name=name + 'Lead')
     add('Block', (w, 0.12, 0.1), (x + off[0] * 1.6, y + h * 0.15, z + off[1] * 1.6), (40, 36, 40), rot=(0, yaw, 0), name=name + 'Lead')
+
+
+def hoop(cx, cy, cz, r, color, yaw=0, n=28, t=0.35, mat='Neon', name='Hoop'):
+    """an upright ring (outline) made of short blocks, in the plane facing yaw (0 = facing -Z)"""
+    a = math.radians(yaw)
+    for k in range(n):
+        th = 2 * math.pi * k / n
+        u, v = math.cos(th) * r, math.sin(th) * r
+        add('Block', (2 * math.pi * r / n + 0.06, t, t), (cx + math.cos(a) * u, cy + v, cz - math.sin(a) * u), color, mat,
+            rot=(0, yaw, math.degrees(th) + 90), name=name)
+
+
+def floor_mark(x, y, z, size, path, glow=0.5, name='FloorMark'):
+    """a Path mark painted big on the floor (picture on the top face)"""
+    add('Block', (size, 0.04, size), (x, y + 0.02, z), dark(PCOL[path], 0.4), name=name, transp=1,          # the block itself is invisible: only the mark shows
+        text={'text': '', 'image': f'/shared/marks/mark_{path}.png', 'bg': None, 'face': 'Top', 'glow': glow})
+
+
+def wall_mark(x, y, z, size, path, yaw=0, glow=0.6, name='WallMark'):
+    """a Path mark on a wall / sign (picture facing yaw: 0 = -Z)"""
+    add('Block', (size, size, 0.1), (x, y, z), dark(PCOL[path], 0.35), rot=(0, yaw, 0), name=name, transp=1,
+        text={'text': '', 'image': f'/shared/marks/mark_{path}.png', 'bg': None, 'glow': glow})
+
+
+def pine(x, z, s=1.0, name='Pine'):
+    vcyl(x, 0.2, z, 4 * s, 1.0 * s, (96, 66, 42), 'Wood', name=name + 'Trunk')
+    for k in range(4):
+        vcyl(x, 3 * s + k * 3.2 * s, z, 3.6 * s, (8.4 - k * 1.9) * s, (40 + k * 6, 92 + k * 8, 56), 'Grass', name=name + 'Needles')
 
 
 def torch(x, y, z, name='Torch', r=18, i=14):
@@ -177,6 +208,10 @@ vcyl(TX, 0.2, TZ, 92, 18, STONE_D, 'Cobblestone', name='EruditionTower')
 for k in range(14):
     a = math.radians(k * 50 - 140)
     arch_window(TX + math.sin(a) * 9.05, 10 + k * 5.6, TZ + math.cos(a) * 9.05, 1.6, 3.0, (110, 160, 255), yaw=math.degrees(a) + 180, glow=True, name='EruWin')
+for k, a in enumerate((-150, 150)):
+    ar = math.radians(a)
+    banner(TX + math.sin(ar) * 9.3, 60, TZ + math.cos(ar) * 9.3, 4.0, 22, 'erudition', yaw=a + 180, name='EruBanner')
+wall_mark(TX + math.sin(math.radians(-180)) * 9.4, 84, TZ - 9.4, 7.0, 'erudition', glow=1.0, name='EruTowerMark')
 vcyl(TX, 92.2, TZ, 1.4, 22, STONE_L, 'Cobblestone', name='EruBalcony')
 for k in range(10):
     a = math.radians(k * 36)
@@ -195,9 +230,10 @@ for s in (-1, 1):
 
 # ================================================================ ARENA (open air, south of the courtyard)
 AX, AZ = 0.0, -130.0
-add('Cylinder', (0.4, 62, 62), (AX, 0.0, AZ), (220, 196, 150), 'Sand', rot=(0, 0, 90), name='ArenaSand')
+add('Cylinder', (0.4, 62, 62), (AX, 0.0, AZ), (206, 168, 132), 'Sand', rot=(0, 0, 90), name='ArenaSand')      # reddish, scorched sand
+floor_mark(AX, 0.2, AZ, 26, 'destruction', glow=0.35, name='ArenaFloorMark')       # THE DESTRUCTION GROUND: its mark burnt into the sand
 for k in range(12):                                                            # a faint painted circle
-    add('Block', (0.4, 0.05, 2.6), (AX + math.sin(math.radians(k * 30)) * 12, 0.215, AZ + math.cos(math.radians(k * 30)) * 12), (200, 176, 130),
+    add('Block', (0.4, 0.05, 2.6), (AX + math.sin(math.radians(k * 30)) * 12, 0.215, AZ + math.cos(math.radians(k * 30)) * 12), (150, 70, 44),
         rot=(0, k * 30 + 90, 0), name='ArenaLine')
 WALL_R, N = 31.0, 40
 seg_w = 2 * WALL_R * math.sin(math.pi / N) + 0.12
@@ -207,13 +243,27 @@ for k in range(N):
         continue
     if 171 < a < 189:                   # the breakable wall (south): story prop 'arena_wall'
         continue
-    ring_seg(AX, AZ, WALL_R, a, seg_w, 7.0, 1.6, 0.2, (176, 168, 156), name='ArenaWall')
-    ring_seg(AX, AZ, WALL_R - 0.1, a, seg_w, 0.6, 2.0, 7.2, (196, 188, 176), name='ArenaWallCap')
+    ring_seg(AX, AZ, WALL_R, a, seg_w, 7.0, 1.6, 0.2, (128, 112, 104), name='ArenaWall')                 # dark, battle-worn stone
+    ring_seg(AX, AZ, WALL_R - 0.1, a, seg_w, 0.6, 2.0, 7.2, (96, 86, 82), name='ArenaWallCap')
+    ar_ = math.radians(a)
+    for s_ in (-1, 1):                                                         # iron spikes on the wall top
+        sx_, sz_ = AX + math.sin(ar_) * (WALL_R - 0.1) + math.cos(ar_) * s_ * 1.2, AZ + math.cos(ar_) * (WALL_R - 0.1) - math.sin(ar_) * s_ * 1.2
+        for j in range(3):
+            vcyl(sx_, 7.8 + j * 0.45, sz_, 0.46, 0.5 - j * 0.15, (54, 50, 52), 'Metal', name='WallSpike')
+    if int(a) % 3 == 0:                                                        # glowing orange cracks on the inner face (smashed in training)
+        cr = WALL_R - 0.82
+        pts = [(-0.8, 6.4), (0.2, 4.9), (-0.5, 3.4), (0.6, 1.8), (0.1, 0.6)]
+        for (u0, v0), (u1, v1) in zip(pts, pts[1:]):
+            um, vm = (u0 + u1) / 2, (v0 + v1) / 2
+            L_ = math.hypot(u1 - u0, v1 - v0)
+            add('Block', (L_ + 0.1, 0.18, 0.06), (AX + math.sin(ar_) * cr + math.cos(ar_) * um, 0.2 + vm, AZ + math.cos(ar_) * cr - math.sin(ar_) * um),
+                (255, 120, 50), 'Neon', rot=(0, a, math.degrees(math.atan2(v1 - v0, u1 - u0))), name='WallCrack')
 # gate posts and an arch above the gate
 for s in (-1, 1):
     a = math.radians(s * 12.5)
     add('Block', (2.4, 11, 2.4), (AX + math.sin(a) * WALL_R, 5.7, AZ + math.cos(a) * WALL_R), STONE_L, 'Cobblestone', name='GatePost')
 add('Block', (16, 2.0, 2.4), (AX, 10.2, AZ + WALL_R), STONE_L, 'Cobblestone', name='GateLintel')
+wall_mark(AX, 13.6, AZ + WALL_R - 1.3, 5.0, 'destruction', glow=0.8, name='GateMark')            # the Destruction mark over the gate
 # the tunnel behind the breakable wall: dark, under the stands
 add('Block', (12, 7.2, 0.6), (AX, 3.8, AZ - 39.5), (24, 20, 22), 'Cobblestone', name='TunnelBack')
 for s in (-1, 1):
@@ -238,7 +288,8 @@ for k in range(N):
     a = k * 360 / N + 4.5
     if a < 13.5 or a > 346.5:
         continue
-    ring_seg(AX, AZ, 47.0, a, 2 * 47 * math.sin(math.pi / N) + 0.15, 17.0, 1.4, 0.0, (176, 168, 156), name='ArenaOuter')
+    ring_seg(AX, AZ, 47.0, a, 2 * 47 * math.sin(math.pi / N) + 0.15, 17.0, 1.4, 0.0, (128, 112, 104), name='ArenaOuter')
+    ring_seg(AX, AZ, 46.2, a, 2 * 46.2 * math.sin(math.pi / N) + 0.12, 0.8, 0.2, 15.0, (206, 80, 50), 'Fabric', name='ArenaOuterBand')
 for k in range(12):
     a = k * 30 + 15
     if a in (345, 15):
@@ -246,7 +297,7 @@ for k in range(12):
     ar = math.radians(a)
     x, z = AX + math.sin(ar) * 47.6, AZ + math.cos(ar) * 47.6
     vcyl(x, 17.0, z, 10, 0.5, (60, 56, 52), 'Metal', name='BannerPole')
-    banner(x - math.sin(ar) * 0.4, 22.0, z - math.cos(ar) * 0.4, 3.2, 6.0, PATHS6[k % 6], yaw=a, name='ArenaBanner')
+    banner(x - math.sin(ar) * 0.4, 22.0, z - math.cos(ar) * 0.4, 3.2, 6.0, 'destruction', yaw=a, name='ArenaBanner')
 # braziers on the arena floor edge
 for k in range(8):
     a = math.radians(k * 45 + 22.5)
@@ -265,6 +316,18 @@ for s in (-1, 1):
 # a Destruction training corner: stone blocks to smash, stacked
 for k, (x, z) in enumerate(((-14, -8), (-17, -4), (-12, -2))):
     add('Block', (2.6, 2.6, 2.6), (AX + x, 1.5, AZ + z), (140, 134, 128), 'Cobblestone', rot=(0, k * 17, 0), name='TrainingBlock')
+for k, a in enumerate((60, 120, 240, 300)):                                    # broken pillars, smashed in training
+    ar = math.radians(a)
+    x, z = AX + math.sin(ar) * 24.5, AZ + math.cos(ar) * 24.5
+    h = (6.5, 4.0, 5.2, 3.2)[k]
+    vcyl(x, 0.2, z, h, 2.6, (150, 136, 126), 'Cobblestone', name='BrokenPillar')
+    vcyl(x, 0.2 + h, z, 0.3, 2.2, (110, 96, 88), 'Cobblestone', name='BrokenPillarTop')
+    add('Block', (0.8, 0.18, 0.06), (x, h - 0.6, z - 1.32), (255, 120, 50), 'Neon', rot=(0, 0, 50), name='PillarCrack')
+    add('Cylinder', (2.4, 2.4, 2.4), (x + 2.6, 1.4, z + 1.0), (150, 136, 126), 'Cobblestone', rot=(0, a + 30, 8), name='FallenDrum')
+for k in range(10):                                                            # scorch marks in the sand
+    a = math.radians(k * 37 + 11)
+    r = 8 + (k * 5.3) % 14
+    add('Cylinder', (0.04, 2.4 + (k % 3), 2.4 + (k % 3)), (AX + math.sin(a) * r, 0.215, AZ + math.cos(a) * r), (120, 84, 64), rot=(0, 0, 90), name='Scorch')
 
 # ================================================================ RANGE (The Hunt)
 RX, RZ = -150.0, 30.0
@@ -285,6 +348,38 @@ for k in range(15):                                                            #
         add('Block', (0.4, 3.0, 0.4), (RX - 28 + k * 4, 1.7, z), WOOD_D, 'Wood', name='FencePost')
     add('Block', (4.0, 0.3, 0.2), (RX - 26 + k * 4, 2.6, RZ - 6), WOOD, 'Wood', name='FenceRail')
 add('Block', (6, 4, 1.2), (RX + 24, 2.2, RZ - 2), WOOD_D, 'Wood', name='BowRack')
+HUNT = PCOL['hunt']
+for k in range(16):                                                            # a pine forest round the range (the hunter's woods)
+    for side in (-1, 1):
+        pine(RX + side * (34 + (k % 3) * 4), RZ - 4 + k * 4.2, 1.0 + (k % 4) * 0.15)
+for k in range(12):
+    pine(RX - 26 + k * 4.8, RZ + 60 + (k % 2) * 4, 1.1 + (k % 3) * 0.12)
+for k in range(14):                                                            # teal pennant bunting along the front fence
+    add('Wedge', (0.1, 1.2, 1.4), (RX - 27 + k * 4, 3.2, RZ - 6.1), HUNT if k % 2 else (250, 250, 244), 'Fabric', rot=(180, 90, 0), name='Pennant')
+add('Block', (56, 0.06, 0.06), (RX, 3.85, RZ - 6.1), (60, 50, 40), name='PennantString')
+for s in (-1, 1):                                                              # the entrance arch with the Hunt mark
+    vcyl(RX + s * 4.5, 0.2, RZ - 8, 10, 1.0, WOOD_D, 'Wood', name='ArchPost')
+add('Block', (11, 1.2, 1.2), (RX, 10.4, RZ - 8), WOOD_D, 'Wood', name='ArchBeam')
+wall_mark(RX, 13.4, RZ - 8.0, 4.6, 'hunt', glow=0.8, name='ArchMark')
+for k in range(3):                                                             # antler crest on the beam
+    for s in (-1, 1):
+        add('Cylinder', (1.4, 0.2, 0.2), (RX + s * (2.2 + k * 0.5), 11.6 + k * 0.4, RZ - 8), (236, 226, 200), rot=(0, 0, 90 - s * (30 + k * 20)), name='Antler')
+add('Block', (6, 0.6, 6), (RX + 28, 9.0, RZ + 20), WOOD, 'WoodPlanks', name='Lookout')              # a lookout tower
+for dx in (-2.6, 2.6):
+    for dz in (-2.6, 2.6):
+        vcyl(RX + 28 + dx, 0.2, RZ + 20 + dz, 8.8, 0.5, WOOD_D, 'Wood', name='LookoutLeg')
+for dx in (-2.8, 2.8):
+    add('Block', (0.2, 1.4, 6), (RX + 28 + dx, 10.0, RZ + 20), WOOD_D, 'Wood', name='LookoutRail')
+vcyl(RX + 28, 9.3, RZ + 20, 7, 0.2, (60, 50, 40), 'Wood', name='LookoutPole')
+add('Wedge', (0.1, 2.0, 3.0), (RX + 28, 15.6, RZ + 21.4), HUNT, 'Fabric', rot=(0, 90, 0), name='LookoutFlag')
+for s in (-1, 1):                                                              # tall Hunt banners at the firing line
+    vcyl(RX + s * 24, 0.2, RZ + 2, 13, 0.5, WOOD_D, 'Wood', name='HuntPole')
+    banner(RX + s * 24, 9.0, RZ + 1.6, 3.0, 6.0, 'hunt', name='HuntBanner')
+for k in range(4):                                                             # quivers full of teal-fletched arrows
+    vcyl(RX - 22 + k * 1.2, 0.6, RZ + 1.2, 2.2, 0.8, (110, 70, 40), 'Fabric', name='Quiver')
+    for j in range(3):
+        add('Block', (0.06, 0.5, 0.2), (RX - 22.2 + k * 1.2 + j * 0.2, 3.0, RZ + 1.2), HUNT, name='Fletch')
+floor_mark(RX, 0.6, RZ, 4.0, 'hunt', glow=0.5, name='FiringLineMark')
 for k in range(4):
     add('Block', (0.2, 3.6, 0.3), (RX + 22 + k * 1.3, 2.4, RZ - 2.7), WOOD, 'Wood', rot=(0, 0, 8), name='RackBow')
 
@@ -454,6 +549,141 @@ for k in range(4):                                                             #
     a = math.radians(k * 90)
     vcyl(X2 + math.sin(a) * 6.4, 0.2, math.cos(a) * 6.4, 2.0, 1.6, WOOD_D, 'Wood', name='Stool')
 add('Ball', (1.2, 0.8, 1.2), (X2, H2 - 1.2, 0), (140, 180, 255), 'Neon', name='TowerLamp', light={'color': [180, 200, 255], 'i': 24, 'r': 34})
+floor_mark(X2, 0.2, 0, 13, 'erudition', glow=0.45, name='StudyFloorMark')                 # the open book and star under the table
+for k in range(24):                                                            # a ring of glowing blue runes round the floor mark
+    a = math.radians(k * 15)
+    add('Block', (0.5, 0.05, 0.16 if k % 2 else 0.5), (X2 + math.sin(a) * 8.0, 0.23, math.cos(a) * 8.0), (110, 170, 255), 'Neon', rot=(0, k * 15, 0), name='Rune')
+for k in range(70):                                                            # the ceiling is a star chart
+    add('Ball', (0.25, 0.25, 0.25), (X2 + R.uniform(-12, 12), H2 - 0.1, R.uniform(-12, 12)), (200, 220, 255), 'Neon', name='CeilingStar')
+add('Block', (10, 0.04, 10), (X2, H2 - 0.05, 0), (40, 44, 80), name='CeilingMark',
+    text={'text': '', 'image': '/shared/marks/mark_erudition.png', 'bg': None, 'face': 'Top', 'glow': 0.4}, rot=(180, 0, 0))
+for k in range(9):                                                             # books floating round the room, open, glowing
+    a = math.radians(k * 40 + 10)
+    r, y = 8.6 + (k % 3) * 1.4, 8 + (k * 1.7) % 9
+    add('Block', (1.5, 0.12, 1.0), (X2 + math.sin(a) * r, y, math.cos(a) * r), (40, 70, 150), 'Fabric', rot=(10 * (k % 3), k * 40, 0), name='FloatBookCover')
+    add('Block', (1.4, 0.1, 0.92), (X2 + math.sin(a) * r, y + 0.1, math.cos(a) * r), (220, 234, 255), 'Neon', rot=(10 * (k % 3), k * 40, 0), name='FloatBookPages')
+add('Cylinder', (4.2, 0.7, 0.7), (X2 + 5.6, 5.0, RR2 - 4.2), (180, 150, 80), 'Metal', rot=(0, 60, 35), name='Telescope')   # by the window
+for dx in (-0.6, 0.6):
+    add('Block', (0.2, 3.4, 0.2), (X2 + 5.2 + dx, 1.9, RR2 - 4.4), (60, 50, 40), 'Wood', rot=(0, 0, dx * 18), name='TelescopeLeg')
+for k, a in enumerate((60, 300)):                                              # Erudition banners hanging from the ceiling
+    ar = math.radians(a)
+    banner(X2 + math.sin(ar) * 11.5, 15.5, math.cos(ar) * 11.5, 3.0, 6.0, 'erudition', yaw=a + 180, name='StudyBanner')
+
+# ================================================================ PRESERVATION BASTION (outdoor, east): gold walls, shields, a ward circle
+PX, PZ = 170.0, 20.0
+SAND, GOLDP = (224, 206, 162), PCOL['preservation']
+add('Block', (52, 0.4, 44), (PX, 0.0, PZ), (210, 196, 166), 'Cobblestone', name='BastionFloor')
+for s in (-1, 1):
+    add('Block', (52, 12, 3), (PX, 6.2, PZ + s * 22), SAND, 'Cobblestone', name='BastionWall')
+    add('Block', (3, 12, 44), (PX + s * 26, 6.2, PZ), SAND, 'Cobblestone', name='BastionWall')
+    for k in range(13):                                                        # gold-trimmed battlements
+        add('Block', (2.2, 2.0, 3.2), (PX - 24 + k * 4, 13.2, PZ + s * 22), SAND, 'Cobblestone', name='BastionMerlon')
+    add('Block', (52.2, 0.5, 3.3), (PX, 12.0, PZ + s * 22), GOLDP, 'Metal', name='BastionTrim')
+for dx in (-26, 26):                                                           # corner towers with gold domes
+    for dz in (-22, 22):
+        vcyl(PX + dx, 0.2, PZ + dz, 18, 8, SAND, 'Cobblestone', name='BastionTower')
+        add('Ball', (8, 6, 8), (PX + dx, 18.4, PZ + dz), GOLDP, 'Metal', name='BastionDome')
+# the gate (west wall, toward the castle) with a giant shield
+add('Block', (3.2, 9, 8), (PX - 26, 4.7, PZ), (70, 52, 34), 'WoodPlanks', name='BastionGate')
+wall_mark(PX - 27.62, 9.4, PZ, 7.0, 'preservation', yaw=90, glow=0.9, name='BastionShieldMark')          # outside, over the gate (faces -X)
+wall_mark(PX + 24.3, 7.0, PZ, 9.0, 'preservation', yaw=90, glow=0.9, name='BastionInnerMark')
+floor_mark(PX, 0.2, PZ, 16, 'preservation', glow=0.45, name='WardCircleMark')                 # the ward circle in the middle
+for k in range(36):
+    a = math.radians(k * 10)
+    add('Block', (0.9, 0.06, 0.3), (PX + math.sin(a) * 9.5, 0.23, PZ + math.cos(a) * 9.5), (255, 220, 120), 'Neon', rot=(0, k * 10, 0), name='WardRing')
+for k in range(4):                                                             # four pylons with floating gold crystals
+    a = math.radians(k * 90 + 45)
+    x, z = PX + math.sin(a) * 12, PZ + math.cos(a) * 12
+    vcyl(x, 0.2, z, 6, 1.6, (240, 232, 210), 'Marble', name='Pylon')
+    add('Block', (1.4, 1.4, 1.4), (x, 7.8, z), GOLDP, 'Neon', rot=(35.26, 45, 0), name='PylonCrystal', light={'color': [255, 214, 120], 'i': 8, 'r': 14})
+for s in (-1, 1):                                                              # racks of gold-rimmed round shields
+    add('Block', (16, 5, 1), (PX + 4, 2.7, PZ + s * 19.6), (110, 80, 50), 'Wood', name='ShieldRack')
+    for k in range(5):
+        x = PX - 2 + k * 3.2
+        add('Cylinder', (0.3, 2.6, 2.6), (x, 3.4, PZ + s * 19.0), GOLDP, 'Metal', rot=(0, 90, 0), name='ShieldRim')
+        add('Cylinder', (0.32, 2.0, 2.0), (x, 3.4, PZ + s * 19.0), (70, 90, 150), rot=(0, 90, 0), name='ShieldFace')
+        add('Ball', (0.5, 0.5, 0.3), (x, 3.4, PZ + s * 18.8), GOLDP, 'Metal', name='ShieldBoss')
+for k in range(2):
+    banner(PX + 8 + k * 8, 8.0, PZ + 20.4, 3.4, 7.0, 'preservation', name='BastionBanner')
+    banner(PX + 8 + k * 8, 8.0, PZ - 20.4, 3.4, 7.0, 'preservation', yaw=180, name='BastionBanner')
+
+# ================================================================ ABUNDANCE GREENHOUSE (outdoor, south-east): glass, flowers, a healing tree
+GX, GZ = 170.0, -80.0
+ABN = PCOL['abundance']
+add('Block', (46, 0.4, 34), (GX, 0.0, GZ), (150, 120, 84), 'WoodPlanks', name='GreenhouseFloor')
+for s in (-1, 1):                                                              # glass walls in white iron frames
+    add('Block', (46, 16, 0.3), (GX, 8.2, GZ + s * 17), (200, 240, 220), 'Glass', name='GreenGlass', transp=0.7)
+    add('Block', (0.3, 16, 34), (GX + s * 23, 8.2, GZ), (200, 240, 220), 'Glass', name='GreenGlass', transp=0.7)
+for k in range(9):
+    for s in (-1, 1):
+        add('Block', (0.4, 16, 0.4), (GX - 23 + k * 5.75, 8.2, GZ + s * 17), (240, 244, 240), 'Metal', name='GreenFrame')
+    add('Block', (0.4, 0.4, 34.4), (GX - 23 + k * 5.75, 16.2, GZ), (240, 244, 240), 'Metal', name='GreenRoofBeam')
+for s in (-1, 1):                                                              # a pitched glass roof
+    add('Block', (46.4, 0.3, 19.4), (GX, 20.2, GZ + s * 8.6), (200, 240, 220), 'Glass', rot=(s * -24, 0, 0), name='GreenRoof', transp=0.72)
+add('Block', (46.4, 0.4, 0.4), (GX, 24.2, GZ), (240, 244, 240), 'Metal', name='GreenRidge')
+# the healing tree in the middle: a twisted trunk, a wide canopy, glowing drops hanging from it
+vcyl(GX, 0.2, GZ, 9, 2.4, (120, 84, 54), 'Wood', name='HealTreeTrunk')
+for dx, dy, dz, k in ((0, 12, 0, 1.0), (3, 10.6, 1.4, 0.7), (-3, 10.8, -1, 0.7), (0.5, 14, -0.5, 0.6), (-1.5, 11, 2.6, 0.6)):
+    add('Ball', (11 * k, 7 * k, 11 * k), (GX + dx, dy, GZ + dz), (80, 170, 80), 'Grass', name='HealTreeLeaves')
+for k in range(14):
+    a = math.radians(k * 26)
+    r = 3 + (k % 3) * 1.4
+    add('Block', (0.06, 1.2 + (k % 3) * 0.5, 0.06), (GX + math.sin(a) * r, 7.6 - (k % 3) * 0.25, GZ + math.cos(a) * r), (90, 150, 80), name='DropStem')
+    add('Ball', (0.45, 0.6, 0.45), (GX + math.sin(a) * r, 6.8 - (k % 3) * 0.5, GZ + math.cos(a) * r), (190, 255, 190), 'Neon', name='HealDrop')
+add('Ball', (1, 1, 1), (GX, 9, GZ), (190, 255, 190), 'Neon', name='HealTreeGlow', light={'color': [180, 255, 180], 'i': 16, 'r': 24})
+floor_mark(GX, 0.2, GZ + 9, 7, 'abundance', glow=0.5, name='GreenFloorMark')
+for k in range(6):                                                             # flower beds along both glass walls
+    for s in (-1, 1):
+        x, z = GX - 17 + k * 6.8, GZ + s * 13.5
+        add('Block', (5.6, 1.2, 3.6), (x, 0.8, z), (120, 84, 54), 'WoodPlanks', name='FlowerBed')
+        add('Block', (5.2, 0.2, 3.2), (x, 1.45, z), (80, 56, 40), name='Soil')
+        for j in range(6):
+            c = [(250, 110, 150), (255, 210, 60), (160, 110, 240), (250, 250, 250), (255, 140, 60), (120, 200, 255)][(k + j) % 6]
+            add('Cylinder', (1.0, 0.12, 0.12), (x - 2 + j * 0.8, 2.0, z + (0.6 if j % 2 else -0.6)), (70, 150, 60), rot=(0, 0, 90), name='Stem')
+            add('Ball', (0.7, 0.5, 0.7), (x - 2 + j * 0.8, 2.6, z + (0.6 if j % 2 else -0.6)), c, name='Bloom')
+for k in range(8):                                                             # hanging vines from the roof beams
+    add('Block', (0.3, 4 + (k % 3), 0.3), (GX - 20 + k * 5.75, 14 - (k % 3) * 0.5, GZ + (5 if k % 2 else -5)), (70, 150, 60), 'Grass', name='Vine')
+add('Block', (2.2, 0.8, 6), (GX - 12, 1.0, GZ + 4), (240, 240, 236), 'Fabric', name='HealCot')        # a cot for the healing
+add('Block', (2.0, 0.6, 1.4), (GX - 12, 1.6, GZ + 6.4), (250, 250, 250), 'Fabric', name='HealPillow')
+for k in range(2):
+    banner(GX - 10 + k * 20, 10.0, GZ + 16.4, 3.4, 7.0, 'abundance', name='GreenBanner')
+
+# ================================================================ HARMONY PAVILION (outdoor, south-west): a round music pavilion
+HX, HZ = -150.0, -80.0
+HAR = PCOL['harmony']
+vcyl(HX, 0.2, HZ, 0.8, 30, (244, 236, 240), 'Marble', name='PavilionFloor')
+for k in range(3):                                                             # steps all round
+    vcyl(HX, 0.0, HZ, 0.4 + k * 0.0, 32 + (2 - k) * 2.0, (230, 220, 228), 'Marble', name='PavilionStep')
+for k in range(10):                                                            # ten pink-veined white pillars
+    a = math.radians(k * 36)
+    x, z = HX + math.sin(a) * 13, HZ + math.cos(a) * 13
+    vcyl(x, 1.0, z, 13, 1.4, (250, 240, 246), 'Marble', name='PavilionPillar')
+    vcyl(x, 13.6, z, 0.8, 2.0, HAR, 'Marble', name='PillarCap')
+    vcyl(x, 1.0, z, 0.8, 2.0, HAR, 'Marble', name='PillarBase')
+    for j in range(2):                                                         # ribbons streaming from the pillar tops
+        add('Block', (0.06, 4.5, 0.5), (x + math.sin(a + 0.3) * 0.9, 11.6 - j * 0.6, z + math.cos(a + 0.3) * 0.9), HAR if j == 0 else (255, 255, 255), 'Fabric', rot=(0, k * 36, 8 - j * 16), name='Ribbon')
+vcyl(HX, 14.4, HZ, 1.2, 30, (250, 240, 246), 'Marble', name='PavilionRim')
+add('Ball', (28, 10, 28), (HX, 19.55, HZ), (246, 170, 206), 'Marble', name='PavilionDome')       # sits ON the rim (its lower half is hidden inside the roof disc)
+vcyl(HX, 24.4, HZ, 3, 0.4, GOLD, 'Metal', name='DomeSpire')
+# three interlocking glowing rings in the middle (the Harmony mark, made real)
+for cx, cy in ((0, 8.6), (-2.2, 5.6), (2.2, 5.6)):
+    hoop(HX + cx, cy, HZ, 3.1, HAR, yaw=0, n=30, t=0.34, name='HarmonyHoop')
+add('Ball', (1, 1, 1), (HX, 6.6, HZ), (255, 200, 230), 'Neon', name='HarmonyHeart', light={'color': [255, 170, 210], 'i': 16, 'r': 26})
+floor_mark(HX, 1.0, HZ, 9, 'harmony', glow=0.5, name='PavilionFloorMark')
+for k in range(8):                                                             # wind chimes hanging under the dome
+    a = math.radians(k * 45 + 20)
+    x, z = HX + math.sin(a) * 9, HZ + math.cos(a) * 9
+    add('Block', (0.06, 2.0, 0.06), (x, 13.2, z), (200, 200, 210), name='ChimeString')
+    for j in range(4):
+        vcyl(x + (j - 1.5) * 0.25, 10.2 + (j % 2) * 0.4, z, 1.6 - (j % 2) * 0.4, 0.14, (230, 214, 150), 'Metal', name='Chime')
+add('Block', (0.4, 5.0, 2.6), (HX + 7, 3.5, HZ + 4), GOLD, 'Metal', rot=(0, 30, 0), name='HarpFrame')            # a harp and drums
+for j in range(6):
+    add('Block', (0.04, 4.0 - j * 0.4, 0.04), (HX + 7.2, 3.2, HZ + 3.2 + j * 0.3), (250, 240, 220), name='HarpString')
+for k, (dx, dz) in enumerate(((-7, 3), (-8.4, -1), (-6, -4))):
+    vcyl(HX + dx, 1.0, HZ + dz, 1.8 - k * 0.3, 2.2 - k * 0.3, HAR if k % 2 else (250, 240, 246), 'Fabric', name='Drum')
+for k in range(12):                                                            # floor cushions in a circle
+    a = math.radians(k * 30 + 15)
+    add('Block', (1.8, 0.5, 1.8), (HX + math.sin(a) * 10.6, 1.25, HZ + math.cos(a) * 10.6), HAR if k % 2 else (190, 150, 240), 'Fabric', rot=(0, k * 30, 0), name='Cushion')
 
 # ================================================================ SKY of the Sovereigns (X3): a dark star room with six constellations
 X3 = -700.0
