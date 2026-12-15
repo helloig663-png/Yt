@@ -69,17 +69,31 @@ def main():
         cy = y0 + 0.2 + h * it.get('cy', 0.52)
         dist = it.get('dist', max(4.2, h * 1.75))
         for v in it.get('views', ['front', '3/4', 'side', 'back']):
+            if v in ('back', '3/4 back') and 'prop' in it and not it.get('extra'):
+                # a prop's back, lit: a twin turned 180 deg toward the sun
+                pid = f'pb{i}_{v}'
+                pd = dict(it['prop']); pd['pos'] = [x, 0.2 + y0, z + 90]; pd['yaw'] = it.get('yaw', 0) + 180
+                props[pid] = pd
+                for limb, rot in (it.get('limbs') or {}).items():
+                    actions.append({'t': 0, 'a': 'limb', 'prop': pid, 'limb': limb, 'rot': rot, 'd': 0.01})
+                a = math.radians(VIEW[v] - 180)
+                pos = [round(x + math.sin(a) * dist, 3), round(cy + h * 0.08, 3), round(z + 90 - math.cos(a) * dist, 3)]
+                shots.append({'id': f'{i} {v}', 't': round(t, 3), 'd': 0.1, 'ease': 'linear', 'fov': [40, 40],
+                              'from': {'pos': pos, 'look': [x, cy, z + 90]}, 'to': {'pos': pos, 'look': [x, cy, z + 90]}})
+                times.append(round(t + 0.05, 3))
+                t += 0.1
+                continue
             if v in ('back', '3/4 back') and 'actor' in it and 'prop' not in it:
-                # backs lit: a twin turned 180 deg toward the sun, seen from the sunny side (a back in shadow renders black)
+                # backs lit: a twin turned 180 deg toward the sun, seen from the sunny side (a back in shadow renders black); twins stand 90 studs behind, clear of every other item's cameras
                 aid = f'b{i}_{v}'
-                spec = dict(it['actor']); spec['start'] = [x + 23, z, 180]; spec['num'] = None
+                spec = dict(it['actor']); spec['start'] = [x, z + 90, 180]; spec['num'] = None
                 actors[aid] = spec
                 if it.get('face'):
                     actions.append({'t': 0, 'a': 'face', 'actor': aid, 'face': it['face']})
                 a = math.radians(VIEW[v] - 180)
-                pos = [round(x + 23 + math.sin(a) * dist, 3), round(cy + h * 0.08, 3), round(z - math.cos(a) * dist, 3)]
+                pos = [round(x + math.sin(a) * dist, 3), round(cy + h * 0.08, 3), round(z + 90 - math.cos(a) * dist, 3)]
                 shots.append({'id': f'{i} {v}', 't': round(t, 3), 'd': 0.1, 'ease': 'linear', 'fov': [40, 40],
-                              'from': {'pos': pos, 'look': [x + 23, cy, z]}, 'to': {'pos': pos, 'look': [x + 23, cy, z]}})
+                              'from': {'pos': pos, 'look': [x, cy, z + 90]}, 'to': {'pos': pos, 'look': [x, cy, z + 90]}})
                 times.append(round(t + 0.05, 3))
                 t += 0.1
                 continue

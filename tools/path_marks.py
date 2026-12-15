@@ -175,6 +175,23 @@ def main():
     for p in COL:
         draw_symbol(symbol(p), N, COL[p], ACCENT[p], 0.055, scale=0.82).save(f'{OUT}/mark_{p}.png')
         badge(p).save(f'{OUT}/badge_{p}.png')
+    # a page of the Book of Paths: the six known marks on parchment (no Enigmata: nobody was supposed to know it)
+    pg = Image.new('RGBA', (740, 1000), (246, 236, 206, 255))
+    dp = ImageDraw.Draw(pg)
+    rng = np.random.default_rng(3)
+    for _ in range(2600):
+        x, y = rng.integers(0, 740), rng.integers(0, 1000)
+        dp.point((int(x), int(y)), fill=(226, 212, 176, 255))
+    fnt = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf', 46) if os.path.exists('/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf') else ImageFont.load_default()
+    small = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf', 26) if os.path.exists('/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf') else fnt
+    dp.text((370, 70), 'THE PATHS', fill=(90, 50, 30, 255), font=fnt, anchor='mm')
+    for k, p in enumerate(['destruction', 'hunt', 'erudition', 'preservation', 'abundance', 'harmony']):
+        r_, c_ = divmod(k, 2)
+        im = Image.open(f'{OUT}/mark_{p}.png').resize((250, 250), Image.LANCZOS)
+        x, y = 70 + c_ * 340, 130 + r_ * 285
+        pg.alpha_composite(im, (x, y))
+        dp.text((x + 125, y + 258), 'The Hunt' if p == 'hunt' else p.capitalize(), fill=(90, 50, 30, 255), font=small, anchor='mm')
+    pg.convert('RGB').save(f'{OUT}/page_paths.png')
     if '--sheet' in sys.argv:
         out = sys.argv[sys.argv.index('--sheet') + 1]
         tw = 300; names = list(COL)

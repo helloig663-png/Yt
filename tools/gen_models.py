@@ -1645,6 +1645,10 @@ M['pell_table'] = pell_table(True)
 M['pell_table_one'] = pell_table(False)
 M['photo_harold'] = photo_frame()
 
+import sys as _s117; _s117.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from models_s117 import add_models as _add_s117
+_add_s117(M, P)        # Series 117 (magic academy) props + the arena crawler
+
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from zfight_fix import fix_zfighting

@@ -66,6 +66,38 @@ function materialTexture(mat, color) {
       }
       speckle(g, S, 9000, R, 0.08, 2); blotches(g, S, 40, R, 0.06, 0.04, 50);
     });
+  } else if (mat === 'Cobblestone') {   // castle stone: irregular rounded stones in dark mortar
+    t = canvasTex(512, (g, S) => {
+      g.fillStyle = css(color.map((v) => v * 0.45)); g.fillRect(0, 0, S, S);
+      const rows = 9, rh = S / rows;
+      for (let r = 0; r < rows; r++) {
+        let x = -R() * 50;
+        while (x < S + 40) {
+          const w = 44 + R() * 40, k = 0.78 + R() * 0.36, y = r * rh + (R() - 0.5) * 6;
+          g.fillStyle = css(color.map((v) => v * k)); g.beginPath(); g.roundRect(x + 3, y + 3, w - 6, rh - 6, 14); g.fill();
+          g.fillStyle = 'rgba(255,255,255,0.08)'; g.beginPath(); g.roundRect(x + 6, y + 5, w - 16, (rh - 6) * 0.35, 8); g.fill();
+          x += w;
+        }
+      }
+      speckle(g, S, 7000, R, 0.08, 2);
+    });
+  } else if (mat === 'Marble') {        // polished stone: pale base, soft grey veins
+    t = canvasTex(512, (g, S) => {
+      g.fillStyle = base; g.fillRect(0, 0, S, S);
+      blotches(g, S, 30, R, 0.05, 0.03, 90);
+      for (let v = 0; v < 9; v++) {
+        g.strokeStyle = `rgba(120,120,136,${0.06 + R() * 0.08})`; g.lineWidth = 2 + R() * 4; g.beginPath();
+        let x = R() * S, y = 0; g.moveTo(x, y);
+        while (y < S) { x += (R() - 0.5) * 60; y += 20 + R() * 30; g.lineTo(x, y); }
+        g.stroke();
+      }
+    });
+  } else if (mat === 'Sand') {          // arena sand: fine grain, soft ripples
+    t = canvasTex(512, (g, S) => {
+      g.fillStyle = base; g.fillRect(0, 0, S, S);
+      speckle(g, S, 26000, R, 0.12, 1.6); blotches(g, S, 50, R, 0.07, 0.05, 70);
+      for (let k = 0; k < 14; k++) { g.strokeStyle = 'rgba(0,0,0,0.05)'; g.lineWidth = 3; g.beginPath(); const y = R() * S; g.moveTo(0, y); g.bezierCurveTo(S / 3, y + 12, S * 2 / 3, y - 12, S, y); g.stroke(); }
+    });
   } else if (mat === 'RoofShingles') {
     t = canvasTex(512, (g, S) => {
       g.fillStyle = css(color.map((v) => v * 0.6)); g.fillRect(0, 0, S, S);
@@ -119,6 +151,7 @@ const MAT_PROPS = {
   SmoothPlastic: { roughness: 0.55 }, Plastic: { roughness: 0.6 }, Grass: { roughness: 1 },
   Asphalt: { roughness: 0.95 }, Concrete: { roughness: 0.95 }, Wood: { roughness: 0.85 },
   WoodPlanks: { roughness: 0.75 }, Brick: { roughness: 0.95 }, RoofShingles: { roughness: 0.95 }, Slate: { roughness: 0.85 },
+  Cobblestone: { roughness: 0.92 }, Marble: { roughness: 0.25, metalness: 0.05 }, Sand: { roughness: 1 },
   Metal: { roughness: 0.45, metalness: 0.4 }, DiamondPlate: { roughness: 0.4, metalness: 0.5 },
   Glass: { roughness: 0.05, metalness: 0.3 }, Neon: { roughness: 1 }, Cardboard: { roughness: 0.9 },
   Wet: { roughness: 0.38, metalness: 0 },   // soaked cloth: dark and glossy
@@ -211,7 +244,8 @@ function signPlane(p) {
   lines.forEach((ln, i) => g.fillText(ln, c.width / 2, c.height / 2 + (i - (lines.length - 1) / 2) * fs * 1.15, c.width * 0.92));
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const back = face === 'Back', top = face === 'Top';
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * 0.96, (top ? sz : sy) * 0.92), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, transparent: p.text.bg === null, polygonOffset: true, polygonOffsetFactor: -2 }));
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * 0.96, (top ? sz : sy) * 0.92), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, transparent: p.text.bg === null, polygonOffset: true, polygonOffsetFactor: -2,
+    emissive: p.text.glow ? 0xffffff : 0x000000, emissiveMap: p.text.glow ? tex : null, emissiveIntensity: p.text.glow || 0 }));   // text.glow: stained glass, glowing marks
   const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rot || [0, 0, 0]).map((d) => d * DEG), 'XYZ'));
   const off = new THREE.Vector3(0, top ? sy / 2 + 0.01 : 0, top ? 0 : (back ? 1 : -1) * (sz / 2 + 0.02)).applyQuaternion(q);
   plane.position.set(p.pos[0] + off.x, p.pos[1] + off.y, p.pos[2] + off.z);
@@ -698,7 +732,6 @@ export async function init() {
   scene.fog = new THREE.Fog(new THREE.Color(...(look.fog || [0.78, 0.8, 0.82])), 120, 650);
   const sunDir = new THREE.Vector3(...(look.sunDir || [-0.55, 0.5, 0.67])).normalize();
   const skyMat = buildSky(scene, sunDir);
-  const mapInfo = buildMap(scene, map);
   const models = await fetch('/shared/models.json').then((r) => r.json()).catch(() => ({}));
   {
     const urls = new Set();
@@ -708,6 +741,7 @@ export async function init() {
     for (const k in story.actors || {}) for (const L of story.actors[k].layers || []) if (L.img) urls.add(L.img);   // layer pictures (Path marks, badges)
     await Promise.all([...urls].map((u) => new Promise((res) => { const im = new Image(); im.onload = () => { IMAGES[u] = im; res(); }; im.onerror = res; im.src = u; })));
   }
+  const mapInfo = buildMap(scene, map);   // after the pictures are loaded: map signs draw them
 
   const hemi = new THREE.HemisphereLight(0xcfe0ff, 0x6b6a4a, look.ambient || 0.9);
   scene.add(hemi);

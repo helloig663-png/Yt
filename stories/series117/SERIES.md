@@ -22,6 +22,18 @@ medallion with a bevelled gold rim for uniforms (chest badge + big badge on the 
 There are only these seven Paths (no 'academy' Path: the user asked). Marks sit BIG on the FRONT of the forearm/hand, glowing,
 so they read on camera: Ren right arm, Milo right arm (short sleeves), Draven left arm (his right wears the gauntlet).
 
+## Places and props (Part 1; reuse them in later parts)
+- Map `academy` (`tools/gen_map_academy.py`, sheet `sheets/places.jpg`): cobblestone castle academy with six Path banners,
+  the Erudition tower (blue windows), courtyard + crystal fountain, the ARENA (sand, stands, teachers' box, a breakable south
+  wall over a dark tunnel), the Hunt's RANGE, the GREAT HALL (marble checker floor, stained glass, Path banners, stage with the
+  sorting pedestal), the TRAINING HALL (where Ren sweeps), the ERUDITION STUDY, and the SKY of the Sovereigns (each Path's
+  symbol drawn as a constellation).
+- Props (`tools/models_s117.py`, sheets `sheets/props.jpg`, `sheets/monster.jpg`): **the Crawler** (Part 1 monster: dark
+  armoured brick beast, six glowing eyes, bone claws and horns, crystal spikes and cracks glowing **violet**, a quiet hint of
+  the forgotten Path), the breakable arena wall (+ cracked + rubble), Ren's broom, the Book of Paths (six marks, a page with
+  only '?'), the sorting crystal (glows in the kid's Path colour), bow + arrow, Preservation barrier (+ cracked), boulder
+  (+ split), teacher's lens, glowing book, wilted/healed flower.
+
 ## Lore (from the user)
 - **Ren was born with the Enigmata path.** It's his from birth, not something he finds or joins.
 - **The path itself is long forgotten.** Nobody around him knows what it is any more.
