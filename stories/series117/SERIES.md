@@ -36,10 +36,12 @@ Four options were generated (`ref/enigmata_mark_options.jpg`, white + lavender o
 2. A shattered eye with a star pupil and crescent, shards flying off.
 3. A keyhole inside a ring, a closed lashed eye in the keyhole and a star below.
 4. A crescent mask with flowing ribbons.
-**Chosen mark: TBD (ask the user which one).** Use it wherever the Enigmata leave their sign.
+**Chosen mark: option 1, the hooded eye** (`ref/enigmata_mark.png`): a lavender hood over a white almond eye with a black
+pupil holding a white four-point star, inside a white ring with a small drip/spike at the bottom. The user said "use any
+but make sure it's consistent": use exactly this mark, same shape and colours, every time it appears in every part
+(signs, doors, skin, cards, the title card). Never switch to the other three.
 
 ## Still missing
-- Which of the four marks is the agreed one.
 - What the "Enigmata path" is in the story (who follows it, what it does), the story so far and the recurring cast.
 
 ## Parts so far
