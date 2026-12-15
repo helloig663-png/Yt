@@ -356,3 +356,9 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   cast, and how each part ends, all in `stories/series117/SERIES.md` plus images in `ref/`. Commit and push right away.
   If the user mentions something "we agreed on in chat", search the repo and earlier session logs, then ask them to
   paste it or send screenshots.
+- **Path colours vs outfits**: Milo's pink Harmony mark "blended right in" with a pink-trimmed outfit. Keep a character's outfit
+  OFF their own Path colour (only the cape lining / badge carry it), so the mark and badge pop.
+- **"Hair loss season"**: a single thin rim of curls under a hat reads as balding. Curly hair under a hat = several staggered rows
+  of overlapping curls round the sides and back, a dense middle and a fringe under the brim, all kept BELOW the brim.
+- The user's Path icon set (from another chat) is now `tools/path_marks.py` -> `shared/marks/` (glowing marks + enamel badges),
+  put on characters as picture decals (`shape: 'decal', img: ...` in layers).

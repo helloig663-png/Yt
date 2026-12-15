@@ -55,18 +55,32 @@ H['mortarboard'] = rim('hair', y=0.14) + [
     b([0.12, 0.2, 0.12], [0.56, 0.22, 0.6], 'hair2', shape='cyl'),
 ]
 
-# Milo (magic academy): an oversized floppy wizard hat (midnight blue, pink band, a yellow star) over dark curls
+def curly_mass():
+    """thick springy curls: three staggered rows of overlapping curls round the sides and back, a dense crown under the hat,
+    and a curly fringe across the forehead under the brim (user: the thin rim looked like hair loss)"""
+    out = []
+    for row, (y, r, sz, a_max) in enumerate(((-0.1, 0.6, 0.36, 100), (0.12, 0.64, 0.4, 112), (0.28, 0.63, 0.36, 124))):
+        step = 13
+        for k, a in enumerate(range(-a_max, a_max + 1, step)):
+            j = ((k * 37 + row * 11) % 7 - 3) * 0.012                        # a little jitter so it reads as curls, not beads
+            aa = math.radians(a + (row % 2) * step / 2)
+            out.append(b([sz, sz * 0.95, sz], [math.sin(aa) * (r + j), y + j, math.cos(aa) * (r + j)], 'hair'))
+    out.append(b([1.34, 0.7, 1.34], [0, 0.28, 0.08], 'hair'))                  # the dense middle
+    for k, x in enumerate((-0.44, -0.27, -0.1, 0.08, 0.25, 0.42)):            # fringe under the brim
+        out.append(b([0.27, 0.27, 0.2], [x, 0.34 - 0.04 * (k % 2), -0.55], 'hair'))
+    return out
+
+
+# Milo (magic academy): an oversized floppy wizard hat (midnight blue, gold band, a yellow star) over thick dark curls
 STAR = [252, 214, 60]
 tip = [([1.5, 0.36, 1.5], [0, 0.6, 0.04], 0, 'hat'), ([1.2, 0.36, 1.2], [0, 0.92, 0.08], -6, 'hat'), ([0.92, 0.36, 0.92], [0.04, 1.22, 0.14], -12, 'hat'),
        ([0.66, 0.34, 0.66], [0.12, 1.5, 0.2], -22, 'hat'), ([0.44, 0.32, 0.44], [0.26, 1.74, 0.26], -40, 'hat'), ([0.28, 0.3, 0.28], [0.46, 1.88, 0.3], -70, 'hat'),
        ([0.18, 0.28, 0.18], [0.66, 1.86, 0.32], -110, 'hat')]
 H['wizard_floppy'] = (
-    [b([0.28, 0.3, 0.22], [math.sin(math.radians(a)) * 0.56, 0.12 + 0.04 * math.cos(math.radians(a * 2)), math.cos(math.radians(a)) * 0.56], 'hair', rot=[0, a, 0])
-     for a in range(-96, 97, 16)]                                                                         # curls hugging the back of the head
-    + [b([0.22, 0.22, 0.14], [x, 0.3, -0.56], 'hair') for x in (-0.36, -0.16, 0.1)]
+    curly_mass()
     + [b([2.3, 0.08, 2.3], [0, 0.36, 0.04], 'hat', shape='cyl', rot=[-4, 0, 0], noShadow=True)]          # wide floppy brim, tipped back a little
     + [b(s_, p_, c, rot=[0, 0, r] if r else None, shape='cyl') for s_, p_, r, c in tip]
-    + [b([1.54, 0.16, 1.54], [0, 0.48, 0.04], 'hair2', shape='cyl'),                                       # pink band
+    + [b([1.54, 0.16, 1.54], [0, 0.48, 0.04], 'hair2', shape='cyl'),                                       # gold band
        b([0.3, 0.3, 0.08], [0, 0.82, -0.6], STAR, shape='ball', rot=[-8, 0, 0]),                            # star on the front
        b([0.2, 0.2, 0.2], [0.8, 1.8, 0.33], STAR)])                                                         # a pompom star at the tip
 

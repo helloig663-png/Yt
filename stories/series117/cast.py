@@ -69,17 +69,19 @@ def cone(on, base, h, pos, rot, c):
     return _p(on, [base, h, base], pos, rot=rot, c=c, shape='cyl', taper=0.04)
 
 
-# ---- Milo: the little kid Ren saves (Harmony). Propeller beanie, pink-trimmed argyle sweater vest, bow tie, shorts, striped knee socks
+# ---- Milo: the little kid Ren saves (Harmony). Floppy wizard hat over thick curls, navy/gold argyle sweater vest, gold bow tie,
+#      shorts, striped knee socks. Kept OFF pink (user: his pink mark blended into a pink outfit); pink only on the cape lining.
 PINK = PATH['harmony']
+MGOLD = [244, 192, 58]
 milo = {"name": "Milo", "role": "the little kid Ren saves; first to forget the monster", "skin": [176, 120, 84], "faceStyle": "milo", "face": "smile",
-        "hair": "wizard_floppy", "hairColor": [54, 34, 24], "hatColor": [46, 54, 132], "hairColor2": PINK, "scale": 0.78,
+        "hair": "wizard_floppy", "hairColor": [54, 34, 24], "hatColor": [46, 54, 132], "hairColor2": MGOLD, "scale": 0.78,
         "shirt": {"style": "long", "color": WHITE},
-        "pants": {"style": "shorts", "color": NAVY, "socks": [250, 250, 250], "socksStripe": PINK, "socksHigh": True}, "shoes": [240, 240, 244], "num": None,
-        "layers": vest({'color': NAVY, 'color2': PINK, 'color3': [250, 250, 250], 'pattern': 'argyle'}, v_depth=0.6, open_w=0.66)
-        + bowtie(PINK, y=0.84, z=-0.6) + crest('harmony', x=-0.56, y=0.1)
+        "pants": {"style": "shorts", "color": NAVY, "socks": [250, 250, 250], "socksStripe": MGOLD, "socksHigh": True}, "shoes": [240, 240, 244], "num": None,
+        "layers": vest({'color': NAVY, 'color2': MGOLD, 'color3': [250, 246, 230], 'pattern': 'argyle'}, v_depth=0.6, open_w=0.66)
+        + bowtie(MGOLD, y=0.84, z=-0.6) + crest('harmony', x=-0.56, y=0.1)
         + cape({'color': NAVY}, PINK, PINK, length=2.6, collar=False) + back_emblem('harmony', y=0.1, cape_len=2.6, size=0.95) + hand_mark('harmony', 'rarm', size=0.38, y=-0.79)
-        + [ring(a, PINK, 0.12, h=0.1, grow=0.02) for a in ('rarm', 'larm')]                     # pink stripe on the sleeves
-        + [_p(leg, [0.64, 0.22, 0.4], [0, -0.92, -0.42], c=PINK) for leg in ('rleg', 'lleg')]}  # sneaker toe caps
+        + [ring(a, MGOLD, 0.12, h=0.1, grow=0.02) for a in ('rarm', 'larm')]                    # gold stripe on the sleeves
+        + [_p(leg, [0.64, 0.22, 0.4], [0, -0.92, -0.42], c=NAVY) for leg in ('rleg', 'lleg')]}  # sneaker toe caps
 
 # ---- Draven: the Destruction bully. Open navy blazer with crimson lapels, sleeves shoved up, loose crimson tie over a black tee,
 #      fingerless gloves, a studded wristband, crimson-tipped spikes swept back, black cargo pants with a crimson stripe
