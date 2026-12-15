@@ -3,6 +3,7 @@
 A multi-part series (Part 1, Part 2, Part 3 …) picked as genre 4 in "start vid".
 
 ## Rules (from the user)
+- **Save everything about the series here the moment it's agreed** (lore, designs, mark, scripts, cast, endings), then commit and push.
 - It's a series, so it comes in parts. Each part picks up where the last one ended.
 - Every part ends on a **cliffhanger** that makes viewers want the next part.
 

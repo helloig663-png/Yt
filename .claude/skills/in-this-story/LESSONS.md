@@ -348,3 +348,11 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   - poses/placement: feet at the stair block top = inside the tread (use `step_h`), a plate attached flush to the hand, a
     handprint decal flush with the door, Harold dragged exactly in line with the Visitor's coat side, Ren's leg on a quilt seam.
   Undersides at floor level are skipped (no camera sees them).
+
+## Session: Series 117 setup
+- The user planned Series 117 (the Enigmata design, the mark, the script) in a separate Claude chat. That chat isn't
+  visible from a Claude Code session, and nothing from it reached the repo, so the design and the script were lost here.
+  **User rule: save everything about the series as soon as it's agreed**: lore, designs, the chosen mark, scripts,
+  cast, and how each part ends, all in `stories/series117/SERIES.md` plus images in `ref/`. Commit and push right away.
+  If the user mentions something "we agreed on in chat", search the repo and earlier session logs, then ask them to
+  paste it or send screenshots.
