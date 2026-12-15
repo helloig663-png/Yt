@@ -40,7 +40,7 @@ def cape(outer, lining, gem, length=2.9, flare=6, z0=0.5 + 2 * T + 0.03, collar=
     y = 1.0 - length / 2
     out = [_p('torso', [2.1, length, T], [0, y, z0 + length / 2 * s_ + 0.04], rot=[-flare, 0, 0], **_mat(outer)),
            _p('torso', [2.16, length - 0.04, T], [0, y - 0.02, z0 + length / 2 * s_ - 0.04], rot=[-flare, 0, 0], c=lining),
-           _p('torso', [2.14, 0.16, 1.3], [0, 1.06, 0.06], **_mat(outer))]
+           _p('torso', [2.14, 0.16, 1.36], [0, 1.06, 0.06], **_mat(outer))]          # 1.36 deep: clear of vest straps / lapels underneath
     if collar:
         out.append(_p('torso', [1.4, 0.5, T], [0, 1.32, 0.66], rot=[-18, 0, 0], c=lining))
     out += [_p('torso', [0.18, 0.18, 0.05], [x, 0.9, -0.5 - 2 * T - 0.05], c=GOLD, shape='cyl', rot=[90, 0, 0], shiny=True) for x in (-0.46, 0.46)]

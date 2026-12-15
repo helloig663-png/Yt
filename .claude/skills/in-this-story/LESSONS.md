@@ -374,3 +374,14 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - **Magic weapons must look magic** ("make the bow realistic... made from magic"): a real silhouette (recurve) plus glowing
   energy edges, a crystal, a string of light, orbiting runes. A plain stick bow was rejected.
 - The user can change the script any time before the video is built; say so when asked.
+- **"Z-fighting spotted" on a map the scanner said was clean**: the scanner and `zfight_fix.py` ignored overlaps between parts of
+  the SAME colour + material, but textured materials (stone, planks, metal, glass) flicker even then (each part lays the texture
+  out differently). Both now treat same-look textured overlaps as Z-fighting; only plain untextured looks may share a plane.
+  Also: arms are 0.99 deep (never coplanar with the torso), stacked cape folds sit deeper than vest straps, alternating ring
+  segments (benches, hoops, bow limbs) differ by a hair.
+- **Nothing floats** (user rule): every object rests on something or hangs from a chain / cord / rod, except what the story says
+  floats (the Erudition book of light). Check crystals on pedestals (cups / cradles), signs over arches (plaques standing on the
+  lintel), rings (on a plinth), telescope legs, orbiting runes (removed).
+- The great hall: each Path gets a table under its banner with an object that stands for it (cracked orb, magic bow, lectern
+  with a book, gold shield, small tree in a pot, golden lyre); chairs only on the wall side, never in the aisle.
+- Ren narrates in the first person ("I") even when the user writes the script in the third person: ask, and convert if so.

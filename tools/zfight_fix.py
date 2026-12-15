@@ -76,7 +76,10 @@ def _area_signed(poly):
 
 
 def fix_zfighting(parts, step=0.012, tol=0.004, min_area=0.002, passes=4, verbose=True, floor=True):
-    look = lambda p: (tuple(p.get('color') or ()), p.get('mat'), p.get('transp', 0))
+    # textured materials (stone, planks, glass...) flicker even between two parts of the SAME colour: their texture is laid
+    # out differently on each part. Only plain untextured looks can safely share a plane.
+    PLAIN = ('SmoothPlastic', 'Plastic', 'Neon', 'Fabric', 'Slate', 'Wet', 'WetGloss', None)
+    look = lambda p: (tuple(p.get('color') or ()), p.get('mat'), p.get('transp', 0)) if p.get('mat') in PLAIN else ('textured', id(p))
     total = 0
     for _ in range(passes):
         buckets = defaultdict(list)

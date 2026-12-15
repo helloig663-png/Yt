@@ -114,6 +114,6 @@ Each character keeps the exact same look in every part: specs in `stories/series
 Look of the school: **magic academy** (user's call): capes lined in Path colours, glowing gem clasps, gold trim, crests.
 
 ## Parts so far
-- **Part 1** (`stories/08_series117_part1/script.txt`, user's own script): Pathless Ren saves Milo from a monster at the
+- **Part 1** (`stories/08_series117_part1/script.txt`, user's own script, told by Ren in the first person - "I" - user's call): Pathless Ren saves Milo from a monster at the
   Path Trials; the monster vanishes, the mark burns onto his hand. Cliffhanger: nobody remembers the monster except Ren,
   and his mark belongs to a Path nobody was supposed to know.

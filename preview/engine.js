@@ -337,12 +337,13 @@ function buildMap(scene, map) {
   for (const p of map.parts) if (p.name && p.name.startsWith('LampHead')) out.lamps.push(p.pos);
   for (const p of map.parts) {
     if (p.name === 'Baseplate') continue;
-    const key = `${p.color.join(',')}|${p.mat}|${p.transp || 0}|${p.noShadow ? 1 : 0}`;
+    const key = `${p.color.join(',')}|${p.mat}|${p.transp || 0}|${p.noShadow ? 1 : 0}|${p.dside ? 1 : 0}`;
     if (!groups.has(key)) groups.set(key, { p, geoms: [] });
     groups.get(key).geoms.push(partGeometry(p));
   }
   for (const { p, geoms } of groups.values()) {
     const mesh = new THREE.Mesh(mergeGeometries(geoms), makeMaterial(p.color, p.mat, p.transp));
+    if (p.dside) mesh.material.side = THREE.DoubleSide;   // domes / barriers seen from inside too
     mesh.userData.label = 'map#' + p.color.map((c) => (c | 0).toString(16).padStart(2, '0')).join('') + '#' + p.mat;
     mesh.castShadow = !p.noShadow && p.mat !== 'Glass';
     mesh.receiveShadow = true;
@@ -624,7 +625,7 @@ function buildActor(spec, hairStyles, seed) {
   }
   const limb = (parent, x, y, reg, mat) => {
     const piv = new THREE.Group(); piv.position.set(x, y, 0); parent.add(piv);
-    const m = mesh(parent === body ? templateBox(0.99, 2, 0.99, reg) : templateBox(1, 2, 1, reg), mat); piv.add(m); m.userData.part = 'body:' + (reg === REG.right ? 'R' : 'L') + (parent === body ? 'leg' : 'arm');
+    const m = mesh(parent === body ? templateBox(0.99, 2, 0.99, reg) : templateBox(1, 2, 0.99, reg), mat);   // arms 0.99 deep: their front/back never share the torso's plane where a swung arm dips into it piv.add(m); m.userData.part = 'body:' + (reg === REG.right ? 'R' : 'L') + (parent === body ? 'leg' : 'arm');
     return { piv, m };
   };
   // R6 joints: shoulders 0.5 below the top of the torso, hips at the bottom of the torso
@@ -1416,7 +1417,7 @@ export async function init() {
         if (ar < 2e-3) continue;
         n.normalize(); const d = n.dot(A);
         if (n.y < -0.9 && Math.max(A.y, B.y, C.y) < 0.85) continue;   // undersides at floor level: no camera ever sees them
-        out.push({ lab, sg, n: n.clone(), d, p: [A.clone(), B.clone(), C.clone()], key: `${Math.round(n.x * 40)},${Math.round(n.y * 40)},${Math.round(n.z * 40)}`, db: Math.round(d / 0.01) });
+        out.push({ lab, sg, tex: !!mat.map, n: n.clone(), d, p: [A.clone(), B.clone(), C.clone()], key: `${Math.round(n.x * 40)},${Math.round(n.y * 40)},${Math.round(n.z * 40)}`, db: Math.round(d / 0.01) });
       }
     };
     const bucketise = (list) => { const m = new Map(); for (const t of list) { const k = t.key + '|' + t.db; if (!m.has(k)) m.set(k, []); m.get(k).push(t); } return m; };
@@ -1440,7 +1441,7 @@ export async function init() {
     const area2 = (poly) => { let s = 0; for (let i = 0; i < poly.length; i++) { const P = poly[i], Q = poly[(i + 1) % poly.length]; s += P[0] * Q[1] - Q[0] * P[1]; } return s / 2; };
     const hits = new Map(), U = new THREE.Vector3(), V = new THREE.Vector3(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0);
     const test = (t, s) => {
-      if (s === t || s.sg === t.sg || s.n.dot(t.n) < 0.9995) return;
+      if (s === t || (s.sg === t.sg && !t.tex) || s.n.dot(t.n) < 0.9995) return;   // same textured material still flickers (UVs differ)
       if (Math.max(...s.p.map((P) => Math.abs(t.n.dot(P) - t.d))) > 0.004) return;   // real distance of s from t's plane (not origin offsets)
       U.copy(Math.abs(t.n.x) < 0.9 ? X : Y).cross(t.n).normalize(); V.crossVectors(t.n, U);
       const to2 = (P) => [P.dot(U), P.dot(V)];

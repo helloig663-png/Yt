@@ -58,17 +58,16 @@ def add_models(M, P):
             for k in range(4):   # horns: stacked, curving back and up
                 d.append(P('Cylinder', [1.4, 0.9 - k * 0.18, 0.9 - k * 0.18], [s * (2.0 + k * 0.5), 7.8 + k * 0.7, HZ + 1.2 + k * 1.0], BONE,
                            rot=[0, 90 + s * 30, 35 + k * 12]))
-        jp = [0, 5.0, HZ + 1.6]                                       # the jaw hinges at the back of the skull
-        jr = [jaw, 0, 0]
-        d.append(P('Block', [3.8, 0.9, 5.0], [0, 4.5, HZ - 1.0], OBS_D, 'Slate', tag='jaw', pivot=jp))
-        for k in range(6):                                            # lower teeth
-            for s in (-1, 1):
-                d.append(P('Wedge', [0.35, 0.7, 0.4], [s * 1.55, 5.25, HZ - 3.2 + k * 0.75], BONE, tag='jaw', pivot=jp))
-            d.append(P('Wedge', [0.35, 0.7, 0.4], [-1.2 + k * 0.48, 5.25, HZ - 3.35], BONE, tag='jaw', pivot=jp))
-        for k in range(6):                                            # upper teeth (fixed)
-            for s in (-1, 1):
-                d.append(P('Wedge', [0.35, 0.7, 0.4], [s * 1.5, 4.6, HZ - 3.3 + k * 0.75], BONE, rot=[180, 0, 0]))
-        d.append(P('Block', [3.0, 0.2, 4.0], [0, 5.0, HZ - 1.4], [120, 40, 70], tag='jaw', pivot=jp))   # tongue / mouth inside
+        # the mouth (closed): upper teeth hang from the snout (bottom y 4.9) down to the jaw top (4.3); the lower teeth stand up
+        # from the jaw OUTSIDE the upper row, so no two teeth or plates ever share a plane
+        jp = [0, 4.3, HZ + 1.6]                                       # the jaw hinges at the back of the skull
+        d.append(P('Block', [3.8, 0.9, 5.0], [0, 3.85, HZ - 1.0], OBS_D, 'Slate', tag='jaw', pivot=jp))
+        d.append(P('Block', [2.9, 0.06, 3.9], [0, 4.33, HZ - 1.4], [120, 40, 70], tag='jaw', pivot=jp))   # tongue / mouth inside
+        for k in range(6):
+            for s_ in (-1, 1):
+                d.append(P('Wedge', [0.26, 0.58, 0.4], [s_ * 1.72, 4.6, HZ - 3.2 + k * 0.75], BONE, tag='jaw', pivot=jp))
+                d.append(P('Wedge', [0.3, 0.58, 0.4], [s_ * 1.42, 4.6, HZ - 3.3 + k * 0.75], BONE, rot=[180, 0, 0]))
+            d.append(P('Wedge', [0.32, 0.58, 0.36], [-1.2 + k * 0.48, 4.6, HZ - 3.5], BONE, tag='jaw', pivot=jp))
         # ---- front arms: shoulder -> elbow (out) -> forearm down -> a hand with three long bone claws
         for s, tag in ((-1, 'armL'), (1, 'armR')):
             sp = [s * 3.9, 7.6, -2.6]
@@ -143,11 +142,11 @@ def add_models(M, P):
                        P('Block', [0.12, 0.3, 2.4], [0, 0.32, 0], [70, 30, 30])]
 
     # ---- sorting crystal (colors: main = its glow; white until a hand touches it)
-    M['sort_crystal'] = [P('Block', [1.9, 1.9, 1.9], [0, 2.2, 0], 'main', 'Neon', rot=[35.26, 45, 0], transp=0.1),
-                         P('Block', [2.5, 2.5, 2.5], [0, 2.2, 0], 'main', 'Glass', rot=[35.26, 45, 0], transp=0.7),
-                         P('Ball', [0.8, 0.8, 0.8], [0, 2.2, 0], [255, 255, 255], 'Neon')] + \
-        [P('Block', [0.36, 0.36, 0.36], [math.sin(a) * 2.0, 1.4 + (k % 2) * 1.6, math.cos(a) * 2.0], 'main', 'Neon', rot=[35.26, 45 + k * 20, 0])
-         for k, a in enumerate([j * math.pi / 3 for j in range(6)])]
+    # the sorting crystal stands on its lowest point (origin = that point) in the gold cradle on the dais - nothing floats
+    CH = 1.9 * math.sqrt(3) / 2
+    M['sort_crystal'] = [P('Block', [1.9, 1.9, 1.9], [0, CH, 0], 'main', 'Neon', rot=[35.26, 45, 0], transp=0.1),
+                         P('Block', [2.4, 2.4, 2.4], [0, 2.4 * math.sqrt(3) / 2 - 0.12, 0], 'main', 'Glass', rot=[35.26, 45, 0], transp=0.7),
+                         P('Ball', [0.8, 0.8, 0.8], [0, CH, 0], [255, 255, 255], 'Neon')]
 
     # ---- The Hunt: bow (grip at origin, string toward +Z) and arrow (tip at -Z)
     # a magic recurve bow (user: "make it look like a bow made from magic"): a dark silver core with glowing teal energy
@@ -168,11 +167,11 @@ def add_models(M, P):
         th = 0.34 - 0.18 * mid                      # limbs taper toward the tips
         ang = math.degrees(math.atan2(z1 - z0, y1 - y0))
         c = [(y0 + y1) / 2, (z0 + z1) / 2]
-        bow.append(P('Block', [0.2, L + 0.05, th], [0, c[0], c[1]], CORE, 'Metal', rot=[ang, 0, 0]))
+        bow.append(P('Block', [0.2 + (k % 2) * 0.016, L + 0.05, th + (k % 2) * 0.016], [0, c[0], c[1]], CORE, 'Metal', rot=[ang, 0, 0]))   # neighbours a hair different: overlapping ends never share a plane
         if abs(c[0]) > 0.5:                         # the glowing energy edge on the belly of each limb
             nz = -math.cos(math.radians(ang)); ny = math.sin(math.radians(ang))
-            bow.append(P('Block', [0.24, L + 0.05, 0.1], [0, c[0] + ny * (th / 2 + 0.04), c[1] + nz * (th / 2 + 0.04)], HUNT, 'Neon', rot=[ang, 0, 0]))
-            bow.append(P('Block', [0.34, L + 0.1, 0.24], [0, c[0] + ny * (th / 2 + 0.04), c[1] + nz * (th / 2 + 0.04)], HUNT, 'Neon', rot=[ang, 0, 0], transp=0.7))
+            bow.append(P('Block', [0.24, L + 0.05, 0.1], [0, c[0] + ny * (th / 2 + 0.06), c[1] + nz * (th / 2 + 0.06)], HUNT, 'Neon', rot=[ang, 0, 0]))
+            bow.append(P('Block', [0.34, L + 0.1, 0.24], [0, c[0] + ny * (th / 2 + 0.07), c[1] + nz * (th / 2 + 0.07)], HUNT, 'Neon', rot=[ang, 0, 0], transp=0.7))
     ty, tz = pts[-1]
     for s_ in (-1, 1):                              # glowing crescent blades at the tips + the string's anchor
         bow.append(P('Wedge', [0.14, 0.9, 0.5], [0, s_ * (ty + 0.25), tz - 0.15], HUNT_L, 'Neon', rot=[0 if s_ > 0 else 180, 0, 0]))
@@ -183,9 +182,6 @@ def add_models(M, P):
             P('Block', [0.36, 0.08, 0.46], [0, 0.46, 0.02], [200, 170, 90], 'Metal'), P('Block', [0.36, 0.08, 0.46], [0, -0.46, 0.02], [200, 170, 90], 'Metal'),
             P('Block', [0.34, 0.34, 0.34], [0, 0.8, -0.12], HUNT, 'Neon', rot=[35.26, 45, 0]),                     # the crystal above the grip
             P('Block', [0.5, 0.5, 0.5], [0, 0.8, -0.12], HUNT, 'Glass', rot=[35.26, 45, 0], transp=0.6)]
-    for k in range(5):                              # runes orbiting the bow
-        a = k * 1.25
-        bow.append(P('Block', [0.08, 0.2, 0.2], [math.cos(a) * 0.5, -1.8 + k * 0.9, -0.3 + math.sin(a) * 0.3], HUNT_L, 'Neon', rot=[45, 0, 0]))
     M['bow'] = bow
     # a magic arrow (user: "enhance the magic arrow"): a white-hot core in a teal glow, an energy spiral wound round the shaft,
     # a faceted crystal head with a bright point, three glowing fins, and a fading trail of light behind it (tip at -Z)
@@ -239,7 +235,7 @@ def add_models(M, P):
             P('Cylinder', [0.08, 1.0, 1.0], [0, 1.95, -0.2], [170, 230, 255], 'Glass', rot=[0, 90, 0], transp=0.45)]
     for k in range(16):
         a = k * math.pi / 8
-        lens.append(P('Block', [0.24, 0.12, 0.18], [math.cos(a) * 0.56, 1.95 + math.sin(a) * 0.56, -0.2], [222, 180, 70], 'Metal', rot=[0, 0, math.degrees(a) + 90]))
+        lens.append(P('Block', [0.24, 0.12 + (k % 2) * 0.02, 0.18 + (k % 2) * 0.02], [math.cos(a) * 0.56, 1.95 + math.sin(a) * 0.56, -0.2], [222, 180, 70], 'Metal', rot=[0, 0, math.degrees(a) + 90]))
     M['lens'] = lens
 
     # ---- Erudition: a floating open book, glowing (origin under its middle)

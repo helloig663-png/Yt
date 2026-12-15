@@ -11,8 +11,8 @@ Key spots:
              Teachers' box above the gate: platform top y 11.2 at z -96..-92, Mr Sable's chair at (0, 11.2, -94).
              Ren's lonely seat: tier 2, east side, at (37.4*sin(100deg), 10.6, AC + 37.4*cos(100deg)).
   RANGE      firing line at z RZ = 30 (lanes x RX + -16..16, RX = -150); targets at z RZ + 44, facing -Z toward the shooters.
-  GREAT HALL X0 = 420: W 44, D 80, H 30. Entrance on the front wall z -40. Stage z 24..40, top y 2.6; the sorting pedestal top at
-             (X0, 5.4, 30) (story prop 'sort_crystal' sits on it). Teachers' table z 36. Student tables along the aisle.
+  GREAT HALL X0 = 420: W 44, D 80, H 30. Entrance on the front wall z -40. Stage z 24..40, top y 2.6; the sorting dais: the crystal
+             (story prop 'sort_crystal') stands in the gold cradle at (X0, 7.8, 30). Teachers' table z 36. Student tables along the aisle.
   TRAINING   X1 = 560: W 40, D 32, H 18, wooden floor. Ren sweeps near (X1 - 4, 0.2, 0). Dummies at the back, racks on the walls.
   (the Erudition tower outside stands at (82, 96), right of the castle)
   TOWER      X2 = 700: octagonal Erudition study, radius 15, H 24. Reading table at (X2, 0.2, 0) with a glowing orb.
@@ -135,6 +135,16 @@ def hoop(cx, cy, cz, r, color, yaw=0, n=28, t=0.35, mat='Neon', name='Hoop'):
             rot=(0, yaw, math.degrees(th) + 90), name=name)
 
 
+def ehoop(cx, cy, cz, rx, ry, color, yaw=0, n=40, t=0.2, mat='Neon', name='EHoop', **kw):
+    """the upper half of an upright ellipse (a dome's meridian) made of short blocks, in the plane facing yaw"""
+    a = math.radians(yaw)
+    pts = [(math.cos(math.pi * k / n) * rx, math.sin(math.pi * k / n) * ry) for k in range(n + 1)]
+    for (u0, v0), (u1, v1) in zip(pts, pts[1:]):
+        um, vm = (u0 + u1) / 2, (v0 + v1) / 2
+        add('Block', (math.hypot(u1 - u0, v1 - v0) + 0.05, t, t), (cx + math.cos(a) * um, cy + vm, cz - math.sin(a) * um), color, mat,
+            rot=(0, yaw, math.degrees(math.atan2(v1 - v0, u1 - u0))), name=name, **kw)
+
+
 def floor_mark(x, y, z, size, path, glow=0.5, name='FloorMark'):
     """a Path mark painted big on the floor (picture on the top face)"""
     add('Block', (size, 0.04, size), (x, y + 0.02, z), dark(PCOL[path], 0.4), name=name, transp=1,          # the block itself is invisible: only the mark shows
@@ -186,7 +196,7 @@ vcyl(0, 0.2, 20, 1.6, 15, STONE_D, 'Cobblestone', name='FountainBasin')
 vcyl(0, 0.2, 20, 1.75, 13.6, (70, 140, 200), 'Glass', name='FountainWater', transp=0.25)
 vcyl(0, 0.2, 20, 5.0, 2.2, STONE_L, 'Marble', name='FountainPillar')
 vcyl(0, 5.2, 20, 0.6, 3.4, GOLD, 'Metal', name='FountainCup')
-add('Ball', (1.8, 3.4, 1.8), (0, 8.6, 20), (200, 220, 255), 'Neon', name='FountainCrystal', transp=0.1)
+add('Ball', (1.8, 3.4, 1.8), (0, 7.45, 20), (200, 220, 255), 'Neon', name='FountainCrystal', transp=0.1)          # resting in its cup
 
 # castle facade (faces -Z at z = 72)
 FZ = 72.0
@@ -245,7 +255,8 @@ for k in range(10):
     vcyl(TX + math.sin(a) * 10, 93.6, TZ + math.cos(a) * 10, 6, 0.8, STONE_L, 'Marble', name='EruColumn')
 vcyl(TX, 99.6, TZ, 1.0, 22, STONE_L, 'Cobblestone', name='EruRoofRing')
 add('Ball', (18, 12, 18), (TX, 100.6, TZ), (150, 190, 255), 'Glass', name='EruDome', transp=0.35)
-add('Ball', (4, 4, 4), (TX, 96.6, TZ), (120, 170, 255), 'Neon', name='EruOrb')
+vcyl(TX, 93.6, TZ, 1.4, 1.6, STONE_L, 'Marble', name='EruOrbColumn')
+add('Ball', (4, 4, 4), (TX, 96.8, TZ), (120, 170, 255), 'Neon', name='EruOrb')                                # on its column
 # lamp posts + trees + hedges around the courtyard
 for x, z in ((-40, 4), (40, 4), (-40, 52), (40, 52), (-12, -6), (12, -6)):
     vcyl(x, 0.2, z, 9, 0.5, (40, 40, 46), 'Metal', name='LampPost')
@@ -290,7 +301,8 @@ for s in (-1, 1):
     a = math.radians(s * 12.5)
     add('Block', (2.4, 11, 2.4), (AX + math.sin(a) * WALL_R, 5.7, AZ + math.cos(a) * WALL_R), STONE_L, 'Cobblestone', name='GatePost')
 add('Block', (16, 2.0, 2.4), (AX, 10.2, AZ + WALL_R), STONE_L, 'Cobblestone', name='GateLintel')
-wall_mark(AX, 13.6, AZ + WALL_R - 1.3, 5.0, 'destruction', glow=0.8, name='GateMark')            # the Destruction mark over the gate
+add('Block', (6.4, 6.0, 0.8), (AX, 14.2, AZ + WALL_R - 0.6), (110, 96, 88), 'Cobblestone', name='GatePlaque')       # a stone plaque standing on the lintel
+wall_mark(AX, 14.2, AZ + WALL_R - 1.06, 5.0, 'destruction', glow=0.8, name='GateMark')
 # the tunnel behind the breakable wall: dark, under the stands
 add('Block', (12, 7.2, 0.6), (AX, 3.8, AZ - 39.5), (24, 20, 22), 'Cobblestone', name='TunnelBack')
 for s in (-1, 1):
@@ -309,7 +321,7 @@ for t in range(5):
             ring_seg(AX, AZ, r, a, w, top - 7.4 + 0.4, 2.62, 7.2, (168, 160, 148), name='Stand')      # over the tunnel
         else:
             ring_seg(AX, AZ, r, a, w, top, 2.62, 0.0, (168, 160, 148), name='Stand')
-        ring_seg(AX, AZ, r - 0.5, a, w - 0.06, 0.3, 1.2, top, WOOD if (k + t) % 2 else WOOD_D, 'WoodPlanks', name='Bench')
+        ring_seg(AX, AZ, r - 0.5, a, w - 0.06, 0.3, 1.2, top + (k % 2) * 0.025, WOOD if (k + t) % 2 else WOOD_D, 'WoodPlanks', name='Bench')   # neighbours at different heights: their overlapping ends never share a plane
 # outer wall behind the stands + banners on poles
 for k in range(N):
     a = k * 360 / N + 4.5
@@ -348,6 +360,49 @@ for k, a in enumerate((60, 120, 240, 300)):                                    #
     vcyl(x, 0.2 + h, z, 0.3, 2.2, (110, 96, 88), 'Cobblestone', name='BrokenPillarTop')
     add('Block', (0.8, 0.18, 0.06), (x, h - 0.6, z - 1.32), (255, 120, 50), 'Neon', rot=(0, 0, 50), name='PillarCrack')
     add('Cylinder', (2.4, 2.4, 2.4), (x + 2.6, 1.4, z + 1.0), (150, 136, 126), 'Cobblestone', rot=(0, a + 30, 8), name='FallenDrum')
+for k in range(8):                                                             # glowing cracks radiating out from the burnt mark
+    a0 = math.radians(k * 45 + 10)
+    r0, pts = 13.5, []
+    for j in range(6):
+        r = r0 + j * 2.4
+        da = math.radians(((k * 7 + j * 13) % 9 - 4) * 1.2)
+        pts.append((AX + math.sin(a0 + da) * r, AZ + math.cos(a0 + da) * r))
+    for (x0, z0), (x1, z1) in zip(pts, pts[1:]):
+        L = math.hypot(x1 - x0, z1 - z0)
+        add('Block', (0.3 - 0.03 * pts.index((x0, z0)), 0.04, L + 0.1), ((x0 + x1) / 2, 0.215, (z0 + z1) / 2), (255, 120, 50), 'Neon',
+            rot=(0, math.degrees(math.atan2(x1 - x0, z1 - z0)), 0), name='SandCrack')
+for s_ in (-1, 1):                                                             # two giant stone fists flanking the gate, cracked and glowing
+    a = math.radians(s_ * 14)
+    x, z = AX + math.sin(a) * 25.0, AZ + math.cos(a) * 25.0
+    vcyl(x, 0.2, z, 1.6, 5.0, (110, 96, 88), 'Cobblestone', name='FistPlinth')
+    add('Block', (2.6, 6.4, 2.6), (x, 5.0, z), (150, 136, 126), 'Slate', name='FistForearm')
+    add('Block', (2.9, 0.6, 2.9), (x, 4.0, z), (60, 54, 52), 'Metal', name='FistBracer')
+    add('Block', (3.8, 3.2, 3.4), (x, 9.8, z), (150, 136, 126), 'Slate', name='Fist')
+    for j in range(4):
+        add('Block', (0.86, 0.9, 0.5), (x - 1.35 + j * 0.9, 10.9, z - 1.9), (140, 126, 116), 'Slate', name='Knuckle')
+    add('Block', (1.0, 1.6, 0.5), (x + s_ * 2.0, 9.6, z - 1.3), (140, 126, 116), 'Slate', rot=(0, s_ * 20, 0), name='Thumb')
+    add('Block', (0.08, 2.4, 0.08), (x - 0.5, 9.8, z - 1.73), (255, 120, 50), 'Neon', rot=(0, 0, 25), name='FistCrack')
+    add('Block', (0.08, 3.0, 0.08), (x + 0.4, 5.6, z - 1.32), (255, 120, 50), 'Neon', rot=(0, 0, -15), name='FistCrack')
+for a in (95, 265):                                                            # war-hammer racks against the wall
+    ar = math.radians(a)
+    x, z = AX + math.sin(ar) * 29.6, AZ + math.cos(ar) * 29.6
+    add('Block', (5.0, 0.5, 1.0), (x, 4.2, z), WOOD_D, 'Wood', rot=(0, a, 0), name='HammerRack')
+    add('Block', (5.0, 0.5, 1.0), (x, 0.45, z), WOOD_D, 'Wood', rot=(0, a, 0), name='HammerRackFoot')
+    for j in (-1.6, 0, 1.6):
+        hx, hz = x + math.cos(ar) * j, z - math.sin(ar) * j
+        vcyl(hx, 0.7, hz, 4.6, 0.3, (120, 84, 54), 'Wood', name='HammerHandle')
+        add('Block', (1.6, 0.9, 0.9), (hx, 5.7, hz), (70, 66, 70), 'Metal', rot=(0, a, 0), name='HammerHead')
+        add('Block', (1.62, 0.2, 0.92), (hx, 5.7, hz), (255, 104, 60), 'Metal', rot=(0, a, 0), name='HammerBand')
+for a in (70, 150, 210, 290):                                                  # chains hanging down the inner wall from the top
+    ar = math.radians(a)
+    x, z = AX + math.sin(ar) * 30.1, AZ + math.cos(ar) * 30.1
+    for j in range(9):
+        add('Block', (0.18, 0.7, 0.4 if j % 2 else 0.12), (x, 7.0 - j * 0.62, z), (60, 58, 60), 'Metal', rot=(0, a + (90 if j % 2 else 0), 0), name='ChainLink')
+for k, a in enumerate((70, 130, 230, 310)):                                    # rubble heaps by the broken pillars
+    ar = math.radians(a)
+    for j in range(5):
+        add('Block', (1.0 + j * 0.2, 0.6 + (j % 2) * 0.3, 1.1), (AX + math.sin(ar) * (26.4 - j * 0.5) + (j % 3 - 1) * 0.8, 0.5, AZ + math.cos(ar) * (26.4 - j * 0.5) + (j % 2) * 0.6),
+            (140, 126, 116), 'Cobblestone', rot=(j * 11, j * 37, j * 7), name='Rubble')
 for k in range(10):                                                            # scorch marks in the sand
     a = math.radians(k * 37 + 11)
     r = 8 + (k * 5.3) % 14
@@ -384,7 +439,8 @@ add('Block', (56, 0.06, 0.06), (RX, 3.85, RZ - 6.1), (60, 50, 40), name='Pennant
 for s in (-1, 1):                                                              # the entrance arch with the Hunt mark
     vcyl(RX + s * 4.5, 0.2, RZ - 8, 10, 1.0, WOOD_D, 'Wood', name='ArchPost')
 add('Block', (11, 1.2, 1.2), (RX, 10.4, RZ - 8), WOOD_D, 'Wood', name='ArchBeam')
-wall_mark(RX, 13.4, RZ - 8.0, 4.6, 'hunt', glow=0.8, name='ArchMark')
+add('Block', (5.4, 5.0, 0.4), (RX, 13.5, RZ - 8.0), WOOD, 'WoodPlanks', name='ArchSign')                        # a sign board standing on the beam
+wall_mark(RX, 13.5, RZ - 8.25, 4.4, 'hunt', glow=0.8, name='ArchMark')
 for k in range(3):                                                             # antler crest on the beam
     for s in (-1, 1):
         add('Cylinder', (1.4, 0.2, 0.2), (RX + s * (2.2 + k * 0.5), 11.6 + k * 0.4, RZ - 8), (236, 226, 200), rot=(0, 0, 90 - s * (30 + k * 20)), name='Antler')
@@ -435,98 +491,271 @@ for s in (-1, 1):
                 tint = [min(255, int(v * (0.7 + 0.12 * ((gy + gz) % 3)) + 30)) for v in c]
                 add('Block', (2.5, 3.3, 0.2), (x - s * 0.2, 7.6 + gy * 3.5, z - 1.35 + gz * 2.7), tint, 'Neon', rot=(0, yaw, 0), name='StainedGlass')
         add('Cylinder', (0.2, 5.4, 5.4), (x - s * 0.2, 20.8, z), (255, 236, 190), 'Neon', rot=(0, yaw + 90, 0), name='StainedGlassTop')
-# Path banners above the student tables, three per side
+# ---- the enchanted ceiling: deep night blue with stars (the hall is magical), between the old beams
+add('Block', (W0 - 0.2, 0.1, D0 - 0.2), (X0, H0 + 0.15, 0), (16, 20, 46), 'Neon', name='HallSkyCeiling')
+for k in range(160):
+    add('Ball', (0.22, 0.1, 0.22) if k % 9 else (0.42, 0.14, 0.42), (X0 + R.uniform(-21, 21), H0 + 0.08, R.uniform(-39, 39)),
+        R.choice([(255, 255, 255), (210, 225, 255), (255, 236, 200)]), 'Neon', name='HallCeilingStar')
+# a glowing rune band round the walls (gold light set into the stone)
+for s in (-1, 1):
+    add('Block', (0.1, 0.5, D0 - 1), (X0 + s * (W0 / 2 - 0.05), 4.6, 0), (120, 90, 30), 'Metal', name='RuneBand')
+    for k in range(34):
+        z = -38.5 + k * 2.3
+        add('Block', (0.06, 0.28, 0.5 if k % 3 else 0.2), (X0 + s * (W0 / 2 - 0.11), 4.6, z), (255, 214, 120), 'Neon', name='RuneGlyph')
+# light shafts falling from the stained glass across the floor (soft, see-through)
+for s in (-1, 1):
+    for k in range(5):
+        z = -30 + k * 13
+        add('Block', (16, 4.6, 0.2), (X0 + s * (W0 / 2 - 7.6), 9.0, z), PCOL[PATHS6[(k + (0 if s < 0 else 3)) % 6]], 'Neon',
+            rot=(0, 90, -s * 38), name='LightShaft', transp=0.93)
+AMBIENT.append({'center': [X0, 0.4, 0], 'radius': 18, 'height': 22, 'n': 90, 'color': [255, 226, 160], 'size': 0.22, 'speed': 0.25, 'seed': 21})
+
+# ---- Path banners, three per side, between the windows - and under each one, that Path's own table
 for s in (-1, 1):
     for k in range(3):
         pth = PATHS6[k + (0 if s < 0 else 3)]
-        banner(X0 + s * (W0 / 2 - 0.7), 19.0, -23.5 + k * 13, 5.6, 7.6, pth, yaw=90 * s, name='HallBanner')      # faces INTO the hall, between the windows
-# student tables + benches along the aisle
+        banner(X0 + s * (W0 / 2 - 0.7), 19.0, -23.5 + k * 13, 5.6, 7.6, pth, yaw=90 * s, name='HallBanner')      # faces INTO the hall
+
+
+def path_piece(pth, x, y, z, s):
+    """the object that stands for each Path, in the middle of its table (y = the table top). s: -1 left side, 1 right side"""
+    c = PCOL[pth]
+    if pth == 'destruction':      # a cracked stone orb on an iron tripod, orange light leaking out of the cracks
+        for a in (0, 120, 240):
+            add('Block', (0.12, 1.0, 0.12), (x + math.sin(math.radians(a)) * 0.45, y + 0.5, z + math.cos(math.radians(a)) * 0.45), (54, 50, 52), 'Metal', rot=(math.cos(math.radians(a)) * 18, 0, -math.sin(math.radians(a)) * 18), name='TripodLeg')
+        add('Ball', (1.5, 1.5, 1.5), (x, y + 1.6, z), (110, 100, 96), 'Slate', name='CrackedOrb')
+        for k in range(5):
+            a = math.radians(k * 72)
+            add('Block', (0.06, 0.9, 0.08), (x + math.sin(a) * 0.74, y + 1.6, z + math.cos(a) * 0.74), (255, 120, 50), 'Neon', rot=(0, k * 72, 18 - k * 9), name='OrbCrack')
+    elif pth == 'hunt':           # a magic bow laid on a stand + a quiver of light arrows
+        for dz in (-1.2, 1.2):
+            add('Block', (0.4, 1.0, 0.3), (x, y + 0.5, z + dz), WOOD_D, 'Wood', name='BowStandPost')
+        add('Block', (0.3, 0.16, 3.4), (x, y + 1.08, z), (70, 76, 88), 'Metal', name='BowLimb')
+        add('Block', (0.36, 0.08, 3.0), (x, y + 1.2, z), (40, 214, 196), 'Neon', name='BowGlow')
+        add('Block', (0.06, 0.06, 3.3), (x - s * 0.5, y + 1.12, z), (235, 255, 252), 'Neon', name='BowString')
+        vcyl(x + s * 1.2, y, z + 1.0, 1.4, 0.7, (110, 70, 40), 'Fabric', name='HuntQuiver')
+        for j in range(3):
+            add('Block', (0.1, 0.6, 0.1), (x + s * 1.2 + (j - 1) * 0.16, y + 1.7, z + 1.0), (40, 214, 196), 'Neon', name='QuiverArrow')
+    elif pth == 'erudition':      # a lectern with a big open glowing book and a quill
+        add('Block', (0.5, 1.2, 0.5), (x, y + 0.6, z), WOOD_D, 'Wood', name='LecternPost')
+        add('Block', (1.6, 0.14, 2.2), (x, y + 1.3, z), WOOD, 'Wood', rot=(0, 0, -s * 18), name='LecternBoard')
+        for d in (-0.5, 0.5):
+            add('Block', (1.3, 0.08, 1.0), (x, y + 1.42, z + d), (232, 240, 255), 'Neon', rot=(0, 0, -s * 18), name='LecternPage')
+        add('Block', (0.04, 0.9, 0.12), (x + s * 0.3, y + 1.9, z + 0.9), (250, 250, 255), rot=(20, 0, 0), name='Quill')
+    elif pth == 'preservation':   # a golden round shield standing on its stand, the mark on its face
+        add('Block', (0.8, 0.3, 1.6), (x, y + 0.15, z), WOOD_D, 'Wood', name='ShieldStand')
+        add('Cylinder', (0.2, 2.6, 2.6), (x, y + 1.6, z), (230, 180, 64), 'Metal', name='HallShield')
+        add('Cylinder', (0.24, 2.1, 2.1), (x, y + 1.6, z), (60, 80, 140), name='HallShieldFace')
+        add('Block', (0.06, 1.7, 1.7), (x - s * 0.15, y + 1.6, z), (230, 180, 64), rot=(0, 90 * s, 0), name='HallShieldMark', transp=1,
+            text={'text': '', 'image': '/shared/marks/mark_preservation.png', 'bg': None, 'glow': 0.7})
+    elif pth == 'abundance':      # a small tree in a pot, a few pink blossoms
+        vcyl(x, y, z, 0.9, 1.2, (190, 100, 60), 'Concrete', name='TreePot')
+        vcyl(x, y + 0.9, z, 1.3, 0.22, (110, 76, 48), 'Wood', name='TinyTrunk')
+        for dx, dy, dz, r in ((0, 2.5, 0, 1.4), (0.5, 2.2, 0.3, 0.9), (-0.5, 2.3, -0.2, 0.9)):
+            add('Ball', (r, r * 0.85, r), (x + dx, y + dy, z + dz), (90, 180, 80), 'Grass', name='TinyLeaves')
+        for k in range(5):
+            a = k * 1.3
+            add('Ball', (0.2, 0.2, 0.2), (x + math.cos(a) * 0.55, y + 2.6 + (k % 2) * 0.3, z + math.sin(a) * 0.55), (250, 150, 190), name='Blossom')
+    elif pth == 'harmony':        # a golden lyre with strings of light
+        add('Block', (0.8, 0.3, 1.4), (x, y + 0.15, z), WOOD_D, 'Wood', name='LyreBase')
+        for d in (-1, 1):
+            add('Block', (0.18, 1.8, 0.18), (x, y + 1.2, z + d * 0.55), (230, 180, 64), 'Metal', rot=(d * 12, 0, 0), name='LyreArm')
+        add('Block', (0.2, 0.18, 1.5), (x, y + 2.1, z), (230, 180, 64), 'Metal', name='LyreBar')
+        for j in range(5):
+            add('Block', (0.03, 1.7, 0.03), (x, y + 1.2, z - 0.4 + j * 0.2), (255, 220, 240), 'Neon', name='LyreString')
+
+
 for s in (-1, 1):
     for k in range(3):
-        z = -24 + k * 20
-        x = X0 + s * 11
-        add('Block', (6, 0.5, 14), (x, 3.0, z), WOOD, 'WoodPlanks', name='HallTable')
-        for dz in (-5.5, 5.5):
-            add('Block', (5, 2.6, 0.8), (x, 1.5, z + dz), WOOD_D, 'Wood', name='HallTableLeg')
-        for b in (-1, 1):
-            add('Block', (1.6, 0.4, 13), (x + b * 4.6, 1.9, z), WOOD_D, 'WoodPlanks', name='HallBench')
-            add('Block', (1.2, 1.6, 0.6), (x + b * 4.6, 0.9, z), WOOD_D, 'Wood', name='HallBenchLeg')
-        for k2 in range(4):                                                    # candles + plates
-            add('Cylinder', (0.1, 0.9, 0.9), (x - 1.4 + (k2 % 2) * 2.8, 3.3, z - 4.5 + k2 * 3), (240, 240, 236), rot=(0, 0, 90), name='Plate')
-        vcyl(x, 3.25, z, 1.2, 0.3, (250, 246, 230), name='Candle')
-        add('Ball', (0.3, 0.5, 0.3), (x, 4.7, z), (255, 200, 90), 'Neon', name='CandleFlame')
-# stage + pedestal + teachers' table
+        pth = PATHS6[k + (0 if s < 0 else 3)]
+        c = PCOL[pth]
+        z = -23.5 + k * 13
+        x = X0 + s * 12.0
+        TOP = 3.25                                                             # table top surface
+        add('Block', (5.0, 0.4, 10.0), (x, TOP - 0.2, z), (92, 58, 36), 'WoodPlanks', name='PathTable')        # polished top
+        add('Block', (5.2, 0.12, 10.2), (x, TOP - 0.46, z), GOLD, 'Metal', name='PathTableTrim')                  # gold edge
+        add('Block', (4.4, 0.7, 9.4), (x, TOP - 0.85, z), (70, 44, 28), 'Wood', name='PathTableApron')
+        for dx in (-1.9, 1.9):
+            for dz in (-4.3, 4.3):
+                vcyl(x + dx, 0.2, z + dz, TOP - 1.2, 0.5, (70, 44, 28), 'Wood', name='PathTableLeg')
+                add('Ball', (0.7, 0.5, 0.7), (x + dx, 1.4, z + dz), (70, 44, 28), 'Wood', name='PathTableLegTurn')
+        add('Block', (1.8, 0.05, 10.4), (x, TOP + 0.025, z), c, 'Fabric', name='PathRunner')                     # the Path's runner
+        for d in (-1, 1):
+            add('Block', (0.1, 0.06, 10.4), (x + d * 0.85, TOP + 0.03, z), GOLD, 'Fabric', name='PathRunnerEdge')
+            add('Block', (1.8, 1.0, 0.05), (x, TOP - 0.5, z + d * 5.2), c, 'Fabric', name='PathRunnerDrop')
+        path_piece(pth, x, TOP + 0.05, z, s)
+        for dz in (-3.6, 3.6):                                                 # candelabras
+            vcyl(x, TOP, z + dz, 1.3, 0.2, GOLD, 'Metal', name='CandelabraStem')
+            add('Block', (0.12, 0.12, 1.2), (x, TOP + 1.3, z + dz), GOLD, 'Metal', name='CandelabraArm')
+            for e in (-0.5, 0, 0.5):
+                vcyl(x, TOP + 1.36, z + dz + e, 0.6, 0.16, (250, 246, 230), name='HallCandle')
+                add('Ball', (0.16, 0.3, 0.16), (x, TOP + 2.1, z + dz + e), (255, 200, 90), 'Neon', name='HallCandleFlame')
+        for k2 in range(2):                                                    # plates
+            for dz in (-2.0, 2.0):
+                add('Cylinder', (0.08, 0.9, 0.9), (x - s * 1.6, TOP + 0.04, z + dz + k2 * 0.0), (240, 240, 236), rot=(0, 0, 90), name='Plate')
+        for dz in (-3.0, 0.0, 3.0):                                            # chairs ONLY behind the table (wall side), facing the aisle
+            cx = x + s * 3.7
+            add('Block', (1.8, 0.3, 1.8), (cx, 1.95, z + dz), (70, 44, 28), 'Wood', name='HallChairSeat')
+            add('Block', (1.7, 0.16, 1.7), (cx, 2.18, z + dz), c, 'Fabric', name='HallChairCushion')
+            add('Block', (0.3, 4.0, 1.8), (cx + s * 0.75, 4.1, z + dz), (70, 44, 28), 'Wood', name='HallChairBack')
+            add('Block', (0.06, 2.6, 1.2), (cx + s * 0.58, 4.3, z + dz), c, 'Fabric', name='HallChairPanel')
+            for ex in (-0.7, 0.7):
+                for ez in (-0.7, 0.7):
+                    add('Block', (0.24, 1.8, 0.24), (cx + ex, 1.0, z + dz + ez), (70, 44, 28), 'Wood', name='HallChairLeg')
+
+# ---- stage, the sorting dais (the pedestal) and the teachers' table
 add('Block', (W0, 2.4, 16), (X0, 1.4, 32), (110, 84, 64), 'WoodPlanks', name='Stage')
 for k in range(3):
     add('Block', (12, 0.8, 1.2), (X0, 0.6 + k * 0.8, 22.9 + k * 1.2 - 1.2), (120, 92, 70), 'WoodPlanks', name='StageStep')
 add('Block', (12, 0.15, 6), (X0, 2.68, 26), (130, 30, 50), 'Fabric', name='StageRunner')
-vcyl(X0, 2.6, 30, 2.4, 3.2, (238, 234, 226), 'Marble', name='Pedestal')
-vcyl(X0, 5.0, 30, 0.4, 3.8, GOLD, 'Metal', name='PedestalTop')
+PY = 2.6
+for k, (d, h) in enumerate(((8.4, 0.5), (6.8, 0.5), (5.4, 0.5))):            # a three-tier marble dais with gold rims
+    vcyl(X0, PY + k * 0.5, 30, h, d, (238, 234, 226), 'Marble', name='DaisTier')
+    vcyl(X0, PY + k * 0.5 + h - 0.08, 30, 0.1, d + 0.1, GOLD, 'Metal', name='DaisRim')
+for k, pth in enumerate(PATHS6):                                               # the six marks round the lowest tier, facing out
+    a = math.radians(k * 60 + 30)
+    add('Block', (1.0, 1.0, 0.06), (X0 + math.sin(a) * 4.27, PY + 0.25 + 0.0, 30 + math.cos(a) * 4.27), PCOL[pth], rot=(0, k * 60 + 30 + 180, 0),
+        name='DaisMark', transp=1, text={'text': '', 'image': f'/shared/marks/mark_{pth}.png', 'bg': None, 'glow': 0.8})
+CY0 = PY + 1.5
+vcyl(X0, CY0, 30, 3.2, 2.2, (244, 240, 232), 'Marble', name='DaisColumn')
+for k in range(10):                                                            # fluting on the column
+    a = math.radians(k * 36)
+    add('Block', (0.18, 3.0, 0.1), (X0 + math.sin(a) * 1.1, CY0 + 1.6, 30 + math.cos(a) * 1.1), (214, 208, 196), 'Marble', rot=(0, k * 36, 0), name='Flute')
+vcyl(X0, CY0 + 3.2, 30, 0.5, 3.0, GOLD, 'Metal', name='DaisCapital')
+CRADLE = CY0 + 3.7                                                             # the crystal ('sort_crystal' prop) stands here: (X0, CRADLE, 30)
+for k in range(4):                                                             # gold prongs cupping the crystal's lower point
+    a = math.radians(k * 90 + 45)
+    add('Block', (0.18, 1.3, 0.18), (X0 + math.sin(a) * 0.62, CRADLE + 0.5, 30 + math.cos(a) * 0.62), GOLD, 'Metal',
+        rot=(math.cos(a) * 28, 0, -math.sin(a) * 28), name='CradleProng')
+for k in range(36):                                                            # a glowing rune ring on the stage round the dais
+    a = math.radians(k * 10)
+    add('Block', (0.6, 0.04, 0.2 if k % 2 else 0.5), (X0 + math.sin(a) * 5.4, 2.62, 30 + math.cos(a) * 5.4), (255, 220, 140), 'Neon', rot=(0, k * 10, 0), name='DaisRune')
 add('Block', (20, 0.5, 4), (X0, 5.2, 36), WOOD_D, 'WoodPlanks', name='TeachersTable')
 add('Block', (20, 2.2, 0.4), (X0, 3.9, 34.2), (70, 40, 90), 'Fabric', name='TeachersTableCloth')
+add('Block', (20.2, 0.3, 0.45), (X0, 4.9, 34.15), GOLD, 'Fabric', name='TeachersClothTrim')
 for k in range(5):
     x = X0 - 8 + k * 4
     tall = k == 2
     add('Block', (2.2, 7 if tall else 4.4, 0.5), (x, 2.6 + (3.5 if tall else 2.2) + 1.4, 38.6), (60, 30, 50) if tall else WOOD_D, 'Wood', name='HighChair')
     add('Block', (2.2, 0.5, 2.0), (x, 4.4, 37.6), (92, 34, 64) if tall else WOOD, 'Fabric' if tall else 'Wood', name='HighChairSeat')
-# big hall banner behind the stage (all six marks round a golden circle)
-add('Block', (18, 14, 0.3), (X0, 17, D0 / 2 - 0.2), (40, 34, 80), 'Fabric', name='HallTapestry')
+    for ex in (-0.9, 0.9):
+        for ez in (-0.8, 0.8):
+            add('Block', (0.24, 1.6, 0.24), (x + ex, 3.4, 37.6 + ez), WOOD_D, 'Wood', name='HighChairLeg')
+
+# ---- the great emblem behind the stage: a gold ring, the six marks round it, spokes to a glowing heart
+add('Block', (19, 15, 0.3), (X0, 17, D0 / 2 - 0.2), (30, 26, 64), 'Fabric', name='HallTapestry')
+for d in (-1, 1):
+    add('Block', (19.2, 0.4, 0.34), (X0, 17 + d * 7.4, D0 / 2 - 0.22), GOLD, 'Fabric', name='TapestryBorder')
+    add('Block', (0.4, 15, 0.34), (X0 + d * 9.4, 17, D0 / 2 - 0.22), GOLD, 'Fabric', name='TapestryBorder')
+ZE = D0 / 2 - 0.45
+for r in (5.9, 6.4):
+    hoop(X0, 17, ZE, r, GOLD, yaw=180, n=48, t=0.22, mat='Metal', name='EmblemRing')
 for k, pth in enumerate(PATHS6):
     a = math.radians(k * 60)
-    add('Block', (3.4, 3.4, 0.1), (X0 + math.sin(a) * 4.6, 17 + math.cos(a) * 4.6, D0 / 2 - 0.42), dark(PCOL[pth], 0.3), name='TapestryMark',
-        text={'text': '', 'image': f'/shared/marks/mark_{pth}.png', 'bg': None, 'glow': 0.8})
-add('Cylinder', (0.15, 2.4, 2.4), (X0, 17, D0 / 2 - 0.4), GOLD, 'Metal', rot=(0, 90, 0), name='TapestryCentre')
-# chandeliers (candle rings) down the aisle
+    mx, my = X0 + math.sin(a) * 6.15, 17 + math.cos(a) * 6.15
+    add('Cylinder', (0.12, 3.4, 3.4), (mx, my, ZE - 0.02), (20, 18, 40), rot=(0, 90, 0), name='EmblemDisc')
+    hoop(mx, my, ZE - 0.1, 1.72, GOLD, yaw=180, n=24, t=0.14, mat='Metal', name='EmblemDiscRim')
+    add('Block', (3.0, 3.0, 0.06), (mx, my, ZE - 0.12), PCOL[pth], rot=(0, 0, 0), name='EmblemMark', transp=1,
+        text={'text': '', 'image': f'/shared/marks/mark_{pth}.png', 'bg': None, 'glow': 1.0})
+    L = 6.15 - 1.75 - 1.2
+    add('Block', (0.16, L, 0.1), (X0 + math.sin(a) * (1.2 + L / 2), 17 + math.cos(a) * (1.2 + L / 2), ZE), GOLD, 'Metal', rot=(0, 0, -k * 60), name='EmblemSpoke')
+add('Cylinder', (0.16, 2.4, 2.4), (X0, 17, ZE), GOLD, 'Metal', rot=(0, 90, 0), name='EmblemHeart')
+add('Block', (1.0, 1.0, 1.0), (X0, 17, ZE - 0.35), (255, 250, 236), 'Neon', rot=(0, 0, 45), name='EmblemGem')
+
+# ---- chandeliers (on chains from the beams), wall torches, the doors and the carpet
 for z in (-22, 0, 22):
     add('Block', (0.15, 6, 0.15), (X0, H0 - 3, z), (40, 36, 34), 'Metal', name='ChandelierChain')
     add('Cylinder', (0.4, 7, 7), (X0, H0 - 6.2, z), (70, 56, 40), 'Metal', rot=(0, 0, 90), name='ChandelierRing',
         light={'color': [255, 210, 150], 'i': 40, 'r': 46})
     for k in range(10):
         a = math.radians(k * 36)
-        add('Ball', (0.4, 0.7, 0.4), (X0 + math.sin(a) * 3.3, H0 - 5.4, z + math.cos(a) * 3.3), (255, 200, 90), 'Neon', name='ChandelierFlame')
-for s in (-1, 1):                                                              # wall torches
+        vcyl(X0 + math.sin(a) * 3.3, H0 - 6.0, z + math.cos(a) * 3.3, 0.6, 0.24, (250, 246, 230), name='ChandelierCandle')
+        add('Ball', (0.3, 0.55, 0.3), (X0 + math.sin(a) * 3.3, H0 - 5.1, z + math.cos(a) * 3.3), (255, 200, 90), 'Neon', name='ChandelierFlame')
+for s in (-1, 1):
     for z in (-34, -10, 14):
         torch(X0 + s * (W0 / 2 - 0.9), 9.5, z + 6.5, name='HallTorch', r=16, i=10)
-# entrance doors (front wall, z -40) and a red carpet up the aisle
-add('Block', (10, 15, 0.4), (X0, 7.7, -D0 / 2 + 0.05), (92, 56, 32), 'WoodPlanks', name='HallDoors')
-add('Block', (0.3, 15, 0.5), (X0, 7.7, -D0 / 2 + 0.1), (60, 40, 26), 'Wood', name='HallDoorsSplit')
+add('Block', (12, 16, 0.6), (X0, 8.2, -D0 / 2 + 0.2), STONE_L, 'Cobblestone', name='HallDoorFrame')
+for s in (-1, 1):
+    add('Block', (4.8, 14.6, 0.4), (X0 + s * 2.45, 7.5, -D0 / 2 + 0.6), (92, 56, 32), 'WoodPlanks', name='HallDoor')
+    for y in (3, 8, 12.5):
+        add('Block', (4.6, 0.3, 0.16), (X0 + s * 2.45, y, -D0 / 2 + 0.85), (60, 56, 52), 'Metal', name='HallDoorBand')
 add('Block', (6, 0.1, 62), (X0, 0.25, -8), (150, 30, 44), 'Fabric', name='HallCarpet')
 for s in (-1, 1):
     add('Block', (0.3, 0.12, 62), (X0 + s * 3.1, 0.26, -8), GOLD, 'Fabric', name='HallCarpetEdge')
 
 # ================================================================ TRAINING HALL (interior, X1): where Ren sweeps
 X1, W1, D1, H1 = 560.0, 40.0, 32.0, 18.0
-add('Block', (W1 + 1, 0.4, D1 + 1), (X1, 0.0, 0), (176, 128, 84), 'WoodPlanks', name='TrainFloor')
+for i in range(10):                                                            # plank floor in two tones
+    add('Block', (4.1, 0.4, D1 + 1), (X1 - 18.45 + i * 4.1, 0.0, 0), (176, 128, 84) if i % 2 else (160, 114, 74), 'WoodPlanks', name='TrainFloor')
 add('Block', (W1 + 1, 0.4, D1 + 1), (X1, H1 + 0.4, 0), (90, 62, 40), 'WoodPlanks', name='TrainCeiling')
 add('Block', (W1, H1, 0.8), (X1, 0.2 + H1 / 2, D1 / 2 + 0.4), STONE_D, 'Cobblestone', name='TrainWallB')
 add('Block', (W1, H1, 0.8), (X1, 0.2 + H1 / 2, -D1 / 2 - 0.4), STONE_D, 'Cobblestone', name='TrainWallF')
 for s in (-1, 1):
     add('Block', (0.8, H1, D1), (X1 + s * (W1 / 2 + 0.4), 0.2 + H1 / 2, 0), STONE_D, 'Cobblestone', name='TrainWallSide')
-add('Block', (W1, 4, 0.2), (X1, 2.2, D1 / 2 - 0.05), (120, 84, 54), 'WoodPlanks', name='TrainWainscot')
-for k in range(5):
-    add('Block', (W1, 1.0, 1.0), (X1, H1 - 0.5, -12 + k * 6), WOOD_D, 'Wood', name='TrainBeam')
-for k in range(4):                                                             # big windows on the back wall with sky
-    x = X1 - 15 + k * 10
-    add('Block', (5.4, 9.4, 0.3), (x, 9.2, D1 / 2 - 0.05), STONE_L, 'Cobblestone', name='TrainWinFrame')
-    add('Block', (4.6, 8.6, 0.2), (x, 9.2, D1 / 2 - 0.25), (170, 210, 255), 'Neon', name='TrainWinSky')
-    add('Block', (0.15, 8.6, 0.1), (x, 9.2, D1 / 2 - 0.38), (60, 50, 40), name='TrainWinLead')
-    add('Block', (4.6, 0.15, 0.1), (x, 9.2, D1 / 2 - 0.38), (60, 50, 40), name='TrainWinLead')
-for s in (-1, 1):                                                              # weapon racks with staves + wooden swords
-    add('Block', (0.6, 7, 10), (X1 + s * (W1 / 2 - 0.4), 3.7, -4), WOOD_D, 'Wood', name='TrainRack')
-    for k in range(6):
-        add('Cylinder', (6.2, 0.3, 0.3), (X1 + s * (W1 / 2 - 1.0), 3.8, -8 + k * 1.6), (150, 110, 70), 'Wood', rot=(0, 0, 90 - s * 6), name='TrainStaff')
+add('Block', (W1, 3.6, 0.2), (X1, 2.0, D1 / 2 - 0.1), (120, 84, 54), 'WoodPlanks', name='TrainWainscot')   # wood panelling all round
+add('Block', (W1, 3.6, 0.2), (X1, 2.0, -D1 / 2 + 0.1), (120, 84, 54), 'WoodPlanks', name='TrainWainscot')
+for s in (-1, 1):
+    add('Block', (0.2, 3.6, D1 - 0.6), (X1 + s * (W1 / 2 - 0.1), 2.0, 0), (120, 84, 54), 'WoodPlanks', name='TrainWainscot')   # stops short of the corners
+    add('Block', (0.26, 0.24, D1 - 0.6), (X1 + s * (W1 / 2 - 0.13), 3.9, 0), WOOD_D, 'Wood', name='TrainWainscotCap')
+for d in (-1, 1):
+    add('Block', (W1, 0.24, 0.26), (X1, 3.9, d * (D1 / 2 - 0.13)), WOOD_D, 'Wood', name='TrainWainscotCap')
+for k in range(5):                                                             # roof beams + wooden posts under them, on stone footings
+    z = -12 + k * 6
+    add('Block', (W1, 1.0, 1.0), (X1, H1 - 0.5, z), WOOD_D, 'Wood', name='TrainBeam')
+for x in (X1 - 13, X1 + 13):
+    for z in (-12, 12):
+        add('Block', (1.6, 1.2, 1.6), (x, 0.8, z), STONE_L, 'Cobblestone', name='PostFooting')
+        add('Block', (1.0, H1 - 2.4, 1.0), (x, 1.4 + (H1 - 2.4) / 2, z), WOOD_D, 'Wood', name='TrainPost')
+        torch(x, 8.0, z - 0.7 if z < 0 else z + 0.7, name='TrainTorch', r=14, i=8)
+for k in range(4):                                                             # arched leaded windows on the back wall
+    arch_window(X1 - 15 + k * 10, 9.0, D1 / 2 - 0.2, 4.4, 7.0, (150, 190, 240), yaw=0, name='TrainWin')
+# the sparring circle in the middle: a painted ring with the six marks round it
+for k in range(48):
+    a = math.radians(k * 7.5)
+    add('Block', (0.9, 0.04, 0.24), (X1 + math.sin(a) * 7.5, 0.22, 1 + math.cos(a) * 7.5), (236, 226, 200), rot=(0, k * 7.5, 0), name='SparRing')
+for k, pth in enumerate(PATHS6):
+    a = math.radians(k * 60)
+    floor_mark(X1 + math.sin(a) * 9.2, 0.2, 1 + math.cos(a) * 9.2, 2.2, pth, glow=0.5, name='SparMark')
+# weapon racks: training staves with crystal tips in Path colours, wooden swords
+for s in (-1, 1):
+    add('Block', (0.6, 6.4, 9), (X1 + s * (W1 / 2 - 0.5), 3.4, -3), WOOD_D, 'Wood', name='TrainRack')
+    add('Block', (1.4, 0.3, 9), (X1 + s * (W1 / 2 - 1.2), 0.5, -3), WOOD_D, 'Wood', name='TrainRackFoot')
+    for k in range(5):
+        pth = PATHS6[(k + (0 if s < 0 else 3)) % 6]
+        z = -6.6 + k * 1.8
+        add('Cylinder', (6.0, 0.28, 0.28), (X1 + s * (W1 / 2 - 1.2), 3.6, z), (150, 110, 70), 'Wood', rot=(0, 0, 90 - s * 7), name='TrainStaff')
+        add('Block', (0.4, 0.4, 0.4), (X1 + s * (W1 / 2 - 1.2) - s * 0.36, 6.85, z), PCOL[pth], 'Neon', rot=(35.26, 45, 0), name='StaffCrystal')
     banner(X1 + s * (W1 / 2 - 0.5), 11.5, 7, 5.0, 6.5, 'destruction' if s < 0 else 'preservation', yaw=90 * s, name='TrainBanner')
-for k in range(4):                                                             # straw training dummies at the back
+# a shield wall on the front wall
+for k in range(6):
+    x = X1 - 12.5 + k * 5
+    add('Cylinder', (0.25, 2.6, 2.6), (x, 7.5, -D1 / 2 + 0.33), PCOL[PATHS6[k]], rot=(0, 90, 0), name='WallShield')
+    add('Cylinder', (0.3, 1.0, 1.0), (x, 7.5, -D1 / 2 + 0.4), (200, 200, 210), 'Metal', rot=(0, 90, 0), name='WallShieldBoss')
+# straw dummies on bases at the back, each with a target on its chest and a coloured sash
+for k in range(4):
     x = X1 - 12 + k * 8
-    vcyl(x, 0.2, 11, 6.4, 0.5, WOOD_D, 'Wood', name='DummyPost')
+    vcyl(x, 0.2, 11, 0.5, 2.4, WOOD_D, 'Wood', name='DummyBase')
+    vcyl(x, 0.7, 11, 5.9, 0.5, WOOD_D, 'Wood', name='DummyPost')
     add('Cylinder', (3.6, 0.3, 0.3), (x, 4.8, 11), WOOD_D, 'Wood', name='DummyArms')
     add('Cylinder', (2.4, 1.6, 1.6), (x, 4.0, 11), (214, 186, 110), 'Fabric', rot=(0, 0, 90), name='DummyBody')
     add('Ball', (1.4, 1.4, 1.4), (x, 6.0, 11), (214, 186, 110), 'Fabric', name='DummyHead')
-    add('Block', (1.62, 0.2, 1.62), (x, 4.2, 11), (150, 40, 40), 'Fabric', rot=(0, 45, 0), name='DummyBelt')
-for k in range(3):                                                             # blue mats
-    add('Block', (8, 0.3, 6), (X1 - 9 + k * 9, 0.35, 3), (54, 90, 170), 'Fabric', name='TrainMat')
-add('Cylinder', (1.4, 1.2, 1.2), (X1 + 16.5, 0.9, -12.5), (110, 110, 118), 'Metal', rot=(0, 0, 90), name='Bucket')
-for k in range(3):                                                             # spare brooms against the wall
+    add('Block', (1.62, 0.2, 1.62), (x, 4.2, 11), PCOL[PATHS6[k]], 'Fabric', rot=(0, 45, 0), name='DummySash')
+    for d, c in ((1.1, (250, 250, 244)), (0.7, (200, 40, 40)), (0.3, (250, 250, 244))):
+        add('Cylinder', (0.06 + (1.1 - d) * 0.05, d, d), (x, 4.0, 11 - 0.8 - (1.1 - d) * 0.03), c, rot=(0, 90, 0), name='DummyTarget')
+# two punching bags hanging on chains from a beam
+for x in (X1 + 13.5, X1 + 16.5):
+    add('Block', (0.14, 4.2, 0.14), (x, H1 - 3.1, -12), (60, 58, 60), 'Metal', name='BagChain')
+    add('Cylinder', (4.2, 1.8, 1.8), (x, H1 - 7.3, -12), (130, 40, 36), 'Fabric', rot=(0, 0, 90), name='PunchBag')
+# benches along the front wall + a chalkboard
+for x in (X1 - 8, X1 + 4):
+    add('Block', (8, 0.4, 1.6), (X1 + (x - X1), 1.9, -D1 / 2 + 1.4), WOOD, 'WoodPlanks', name='TrainBench')
+    for dx in (-3.4, 3.4):
+        add('Block', (0.4, 1.7, 1.4), (x + dx, 0.95, -D1 / 2 + 1.4), WOOD_D, 'Wood', name='TrainBenchLeg')
+add('Block', (8, 4.6, 0.3), (X1 - 2, 9.6, -D1 / 2 + 0.36), (40, 56, 46), name='Chalkboard', text={'text': 'TRAINING\nTODAY: SHIELDS', 'color': [236, 236, 226], 'bg': [40, 56, 46]})
+add('Block', (8.4, 5.0, 0.2), (X1 - 2, 9.6, -D1 / 2 + 0.25), (110, 76, 48), 'Wood', name='ChalkboardFrame')
+# Ren's corner: a bucket and spare brooms leaning on the wall
+vcyl(X1 + 16.5, 0.2, -12.5, 1.4, 1.2, (110, 110, 118), 'Metal', name='Bucket')
+for k in range(3):
     add('Cylinder', (5.0, 0.22, 0.22), (X1 + 18.6 - k * 0.6, 2.8, -13.6), (170, 120, 70), 'Wood', rot=(0, 0, 80), name='SpareBroomStick')
     add('Block', (0.7, 1.2, 0.5), (X1 + 18.0 - k * 0.6, 0.8, -13.6), (210, 180, 100), 'Fabric', rot=(0, 0, -10), name='SpareBroomHead')
 for x in (X1 - 10, X1 + 10):                                                   # hanging lanterns
@@ -588,14 +817,9 @@ for k in range(70):                                                            #
     add('Ball', (0.25, 0.25, 0.25), (X2 + R.uniform(-12, 12), H2 - 0.1, R.uniform(-12, 12)), (200, 220, 255), 'Neon', name='CeilingStar')
 add('Block', (10, 0.04, 10), (X2, H2 - 0.05, 0), (40, 44, 80), name='CeilingMark',
     text={'text': '', 'image': '/shared/marks/mark_erudition.png', 'bg': None, 'face': 'Top', 'glow': 0.4}, rot=(180, 0, 0))
-for k in range(9):                                                             # books floating round the room, open, glowing
-    a = math.radians(k * 40 + 10)
-    r, y = 8.6 + (k % 3) * 1.4, 8 + (k * 1.7) % 9
-    add('Block', (1.5, 0.12, 1.0), (X2 + math.sin(a) * r, y, math.cos(a) * r), (40, 70, 150), 'Fabric', rot=(10 * (k % 3), k * 40, 0), name='FloatBookCover')
-    add('Block', (1.4, 0.1, 0.92), (X2 + math.sin(a) * r, y + 0.1, math.cos(a) * r), (220, 234, 255), 'Neon', rot=(10 * (k % 3), k * 40, 0), name='FloatBookPages')
 add('Cylinder', (4.2, 0.7, 0.7), (X2 + 5.6, 5.0, RR2 - 4.2), (180, 150, 80), 'Metal', rot=(0, 60, 35), name='Telescope')   # by the window
 for dx in (-0.6, 0.6):
-    add('Block', (0.2, 3.4, 0.2), (X2 + 5.2 + dx, 1.9, RR2 - 4.4), (60, 50, 40), 'Wood', rot=(0, 0, dx * 18), name='TelescopeLeg')
+    add('Block', (0.2, 5.0, 0.2), (X2 + 5.6 + dx * 1.4, 2.65, RR2 - 4.2), (60, 50, 40), 'Wood', rot=(0, 0, dx * 16), name='TelescopeLeg')   # legs reach up to the tube
 ar = math.radians(300)                                                        # one wide Erudition banner hanging from the ceiling
 banner(X2 + math.sin(ar) * 11.5, 15.5, math.cos(ar) * 11.5, 5.4, 7.0, 'erudition', yaw=300, name='StudyBanner')                 # faces the middle of the room
 
@@ -614,8 +838,35 @@ for dx in (-26, 26):                                                           #
         vcyl(PX + dx, 0.2, PZ + dz, 18, 8, SAND, 'Cobblestone', name='BastionTower')
         add('Ball', (8, 6, 8), (PX + dx, 18.4, PZ + dz), GOLDP, 'Metal', name='BastionDome')
 # the gate (west wall, toward the castle) with a giant shield
-add('Block', (3.2, 9, 8), (PX - 26, 4.7, PZ), (70, 52, 34), 'WoodPlanks', name='BastionGate')
-wall_mark(PX - 27.62, 9.4, PZ, 7.0, 'preservation', yaw=90, glow=0.9, name='BastionShieldMark')          # outside, over the gate (faces -X)
+# the gatehouse (outer face of the west wall is x = PX - 27.5): two round towers with gold domes, an arched stone frame,
+# heavy double doors with gold bands and studs, a gold shield plaque standing on the lintel, lanterns
+GX0 = PX - 27.5
+for s_ in (-1, 1):
+    vcyl(GX0 - 1.0, 0.2, PZ + s_ * 7.2, 17, 5.0, SAND, 'Cobblestone', name='GateTower')
+    add('Ball', (5.2, 4.0, 5.2), (GX0 - 1.0, 17.2, PZ + s_ * 7.2), GOLDP, 'Metal', name='GateTowerDome')
+    vcyl(GX0 - 1.0, 19.0, PZ + s_ * 7.2, 2.0, 0.3, GOLD, 'Metal', name='GateTowerSpire')
+    add('Block', (1.2, 11.6, 1.6), (GX0 - 0.6, 6.0, PZ + s_ * 4.6), (236, 222, 186), 'Cobblestone', name='GateJamb')
+    torch(GX0 - 1.3, 7.5, PZ + s_ * 5.9, name='GateLantern', r=12, i=8)
+add('Block', (1.2, 2.4, 10.8), (GX0 - 0.6, 12.6, PZ), (236, 222, 186), 'Cobblestone', name='GateLintel')
+add('Cylinder', (0.8, 8.4, 8.4), (GX0 - 0.4, 8.8, PZ), (236, 222, 186), 'Cobblestone', name='GateArch')
+for s_ in (-1, 1):
+    add('Block', (0.4, 8.6, 3.8), (GX0 - 0.9, 4.5, PZ + s_ * 1.92), (88, 60, 36), 'WoodPlanks', name='GateDoor')
+    for y in (1.6, 4.5, 7.4):
+        add('Block', (0.12, 0.4, 3.7), (GX0 - 1.14, y, PZ + s_ * 1.92), GOLDP, 'Metal', name='GateBand')
+        for k in range(4):
+            add('Ball', (0.2, 0.2, 0.2), (GX0 - 1.22, y, PZ + s_ * (0.45 + k * 0.95)), (255, 230, 140), 'Metal', name='GateStud')
+    vcyl(GX0 - 1.2, 4.2, PZ + s_ * 0.6, 0.1, 0.9, GOLDP, 'Metal', name='GateRing')
+add('Cylinder', (0.4, 7.4, 7.4), (GX0 - 0.9, 8.8, PZ), (88, 60, 36), 'WoodPlanks', name='GateDoorTop')
+add('Block', (0.6, 5.4, 5.0), (GX0 - 0.6, 16.5, PZ), GOLDP, 'Metal', name='GatePlaque')            # stands on the lintel
+wall_mark(GX0 - 0.96, 16.5, PZ, 4.6, 'preservation', yaw=90, glow=0.9, name='BastionShieldMark')   # faces out (-X)
+# Preservation's barrier: a huge see-through golden dome over the whole bastion, meridians of light, a glowing ring at its foot
+add('Ball', (92, 78, 82), (PX, 0.2, PZ), GOLDP, 'Glass', name='BarrierDome', transp=0.86, dside=True, noShadow=True)
+for k in range(6):
+    yw = math.radians(k * 30)
+    ehoop(PX, 0.2, PZ, 1 / math.sqrt((math.cos(yw) / 46) ** 2 + (math.sin(yw) / 41) ** 2), 39, (255, 226, 140), yaw=k * 30, n=48, t=0.22, name='BarrierRib', transp=0.5)
+for k in range(72):
+    a = math.radians(k * 5)
+    add('Block', (3.7, 0.12, 0.5), (PX + math.sin(a) * 45.6, 0.26, PZ + math.cos(a) * 40.6), (255, 220, 120), 'Neon', rot=(0, math.degrees(math.atan2(math.sin(a) * 41, math.cos(a) * 46)) + 90, 0), name='BarrierFoot')
 wall_mark(PX + 24.3, 7.0, PZ, 9.0, 'preservation', yaw=90, glow=0.9, name='BastionInnerMark')
 floor_mark(PX, 0.2, PZ, 16, 'preservation', glow=0.45, name='WardCircleMark')                 # the ward circle in the middle
 for k in range(36):
@@ -625,7 +876,8 @@ for k in range(4):                                                             #
     a = math.radians(k * 90 + 45)
     x, z = PX + math.sin(a) * 12, PZ + math.cos(a) * 12
     vcyl(x, 0.2, z, 6, 1.6, (240, 232, 210), 'Marble', name='Pylon')
-    add('Block', (1.4, 1.4, 1.4), (x, 7.8, z), GOLDP, 'Neon', rot=(35.26, 45, 0), name='PylonCrystal', light={'color': [255, 214, 120], 'i': 8, 'r': 14})
+    vcyl(x, 6.2, z, 0.3, 1.3, GOLD, 'Metal', name='PylonCup')
+    add('Block', (1.4, 1.4, 1.4), (x, 7.55, z), GOLDP, 'Neon', rot=(35.26, 45, 0), name='PylonCrystal', light={'color': [255, 214, 120], 'i': 8, 'r': 14})   # standing in its cup
 for s in (-1, 1):                                                              # racks of gold-rimmed round shields
     add('Block', (16, 5, 1), (PX + 4, 2.7, PZ + s * 19.6), (110, 80, 50), 'Wood', name='ShieldRack')
     for k in range(5):
@@ -694,9 +946,11 @@ vcyl(HX, 14.4, HZ, 1.2, 30, (250, 240, 246), 'Marble', name='PavilionRim')
 add('Ball', (28, 10, 28), (HX, 19.55, HZ), (246, 170, 206), 'Marble', name='PavilionDome')       # sits ON the rim (its lower half is hidden inside the roof disc)
 vcyl(HX, 24.4, HZ, 3, 0.4, GOLD, 'Metal', name='DomeSpire')
 # three interlocking glowing rings in the middle (the Harmony mark, made real)
-for cx, cy in ((0, 8.6), (-2.2, 5.6), (2.2, 5.6)):
+for cx, cy in ((0, 8.35), (-2.0, 5.55), (2.0, 5.55)):
     hoop(HX + cx, cy, HZ, 3.1, HAR, yaw=0, n=30, t=0.34, name='HarmonyHoop')
-add('Ball', (1, 1, 1), (HX, 6.6, HZ), (255, 200, 230), 'Neon', name='HarmonyHeart', light={'color': [255, 170, 210], 'i': 16, 'r': 26})
+vcyl(HX, 1.0, HZ, 1.5, 6.0, (250, 240, 246), 'Marble', name='RingPlinth')                                 # the rings stand on a plinth
+vcyl(HX, 2.42, HZ, 0.12, 6.2, HAR, 'Marble', name='RingPlinthTrim')
+add('Block', (0.1, 0.1, 0.1), (HX, 6.6, HZ), (255, 200, 230), 'Neon', name='HarmonyLight', transp=1, light={'color': [255, 170, 210], 'i': 16, 'r': 26})
 floor_mark(HX, 1.0, HZ, 9, 'harmony', glow=0.5, name='PavilionFloorMark')
 for k in range(8):                                                             # wind chimes hanging under the dome
     a = math.radians(k * 45 + 20)
@@ -712,6 +966,45 @@ for k, (dx, dz) in enumerate(((-7, 3), (-8.4, -1), (-6, -4))):
 for k in range(12):                                                            # floor cushions in a circle
     a = math.radians(k * 30 + 15)
     add('Block', (1.8, 0.5, 1.8), (HX + math.sin(a) * 10.6, 1.25, HZ + math.cos(a) * 10.6), HAR if k % 2 else (190, 150, 240), 'Fabric', rot=(0, k * 30, 0), name='Cushion')
+# flower garlands swinging between the pillars (beads of pink and white blossoms, hung from pillar to pillar)
+for k in range(10):
+    a0, a1 = math.radians(k * 36), math.radians((k + 1) * 36)
+    x0, z0, x1, z1 = HX + math.sin(a0) * 13, HZ + math.cos(a0) * 13, HX + math.sin(a1) * 13, HZ + math.cos(a1) * 13
+    for j in range(13):
+        u = j / 12
+        add('Ball', (0.5, 0.5, 0.5), (x0 + (x1 - x0) * u, 12.6 - 1.6 * math.sin(math.pi * u), z0 + (z1 - z0) * u),
+            (250, 150, 190) if j % 2 else (255, 240, 246), name='Garland')
+# paper lanterns hanging on cords under the rim, between the pillars
+for k in range(10):
+    a = math.radians(k * 36 + 18)
+    x, z = HX + math.sin(a) * 12.2, HZ + math.cos(a) * 12.2
+    add('Block', (0.05, 1.6, 0.05), (x, 13.6, z), (80, 70, 70), name='LanternCord')
+    add('Ball', (1.1, 1.4, 1.1), (x, 12.2, z), (255, 170, 200) if k % 2 else (255, 220, 160), 'Neon', name='PaperLantern', transp=0.15)
+# blossom trees round the pavilion, a reflecting pool with lily pads, a stepping-stone path, Harmony banners on poles
+for k, a in enumerate((50, 110, 250, 310)):
+    ar = math.radians(a)
+    x, z = HX + math.sin(ar) * 24, HZ + math.cos(ar) * 24
+    vcyl(x, 0.2, z, 6, 1.2, (100, 66, 56), 'Wood', name='BlossomTrunk')
+    for dx, dy, dz, r in ((0, 8, 0, 6.5), (1.8, 7, 1.0, 4.2), (-1.6, 7.2, -0.8, 4.0), (0.4, 9.6, -0.2, 3.6)):
+        add('Ball', (r, r * 0.8, r), (x + dx, dy, z + dz), (250, 186, 210) if (k + int(dy)) % 2 else (255, 214, 230), 'Grass', name='Blossom')
+PX0, PZ0 = HX + 22, HZ - 6
+add('Cylinder', (0.5, 10, 10), (PX0, 0.0, PZ0), (230, 220, 228), 'Marble', rot=(0, 0, 90), name='PoolRim')
+add('Cylinder', (0.5, 9, 9), (PX0, 0.05, PZ0), (110, 160, 210), 'Glass', rot=(0, 0, 90), name='PoolWater', transp=0.2)
+for k in range(5):
+    a = k * 1.25
+    add('Cylinder', (0.06, 1.2, 1.2), (PX0 + math.cos(a) * 2.6, 0.32, PZ0 + math.sin(a) * 2.6), (90, 170, 90), rot=(0, 0, 90), name='LilyPad')
+    if k % 2 == 0:
+        add('Ball', (0.4, 0.3, 0.4), (PX0 + math.cos(a) * 2.6, 0.5, PZ0 + math.sin(a) * 2.6), (255, 190, 220), name='LilyFlower')
+for k in range(7):
+    add('Cylinder', (0.3, 1.8, 1.8), (HX, 0.2, HZ - 17 - k * 2.6), (200, 196, 200), 'Marble', rot=(0, 0, 90), name='SteppingStone')
+for s_ in (-1, 1):
+    vcyl(HX + s_ * 6, 0.2, HZ - 34, 12, 0.4, GOLD, 'Metal', name='HarmonyPole')
+    banner(HX + s_ * 6, 8.0, HZ - 34.3, 4.4, 6.0, 'harmony', name='HarmonyBanner')                      # at the start of the stepping stones
+for k in range(3):                                                             # music stands by the instruments
+    a = math.radians(-60 + k * 22)
+    x, z = HX + math.sin(a) * 7, HZ + math.cos(a) * 7
+    vcyl(x, 1.0, z, 2.6, 0.12, (60, 56, 60), 'Metal', name='MusicStand')
+    add('Block', (1.2, 0.9, 0.06), (x, 3.9, z), (250, 246, 236), rot=(-20, k * 22 - 60, 0), name='SheetMusic')
 
 # ================================================================ SKY of the Sovereigns (X3): a dark star room with six constellations
 X3 = -700.0
