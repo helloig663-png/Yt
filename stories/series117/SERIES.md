@@ -105,6 +105,8 @@ but make sure it's consistent": use exactly this mark, same shape and colours, e
 - **Noct**: the hunters' leader, who secretly has the same mark. Part 4.
 - **Destruction Sovereign**: the god who wants Ren captured. Part 3 onward.
 - **Enigmata Sovereign**: the vanished god, appearing as the giant eye. Part 5.
+- **The other six Sovereigns are NOT designed yet** (user). Use the user's placeholder for them (one shared design, tinted in each
+  Path's colour) until they're designed. Only the Enigmata Sovereign has a design. Don't show the Enigmata Sovereign before Part 5.
   (Use the hooded Enigmata figure in `ref/` for this: the hood is the giant eye.)
 
 Arc implied by the cast: Part 1 the mark appears and everyone forgets the monster; Part 2 Ren erases Kai's memory
