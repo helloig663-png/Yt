@@ -10,16 +10,16 @@ Path colours: Destruction crimson, The Hunt teal, Erudition blue, Preservation g
 - Role: the Pathless noob, swept the training hall. Born with the forgotten Enigmata Path.
 - Look: classic noob, exactly `shared/characters.json` → `ren`. **No uniform** (Pathless: the contrast is the point).
 - After Part 1's ending: `ren_marked` = the Enigmata mark (glowing violet hooded eye with a star pupil) on the back/outside
-  of his RIGHT hand. Same place in every later part.
+  of his RIGHT forearm/hand (front face, big). Same place in every later part.
 
 ## Milo (Harmony, little kid, Part 1)
 - Role: the kid Ren saves; the first to forget the monster ("What monster?").
 - Size: 0.78 scale (little). Skin: warm brown. Face **milo** (big sparkly eyes, gap tooth, blush, band-aid on his cheek).
 - Hair **wizard_floppy**: an oversized floppy midnight-blue wizard hat with a **gold** band, a yellow star on the front and a star
   pompom on the bent tip, over **thick dark curls** (three staggered rows round the sides and back, a curly fringe under the brim).
-- Outfit (kept **off pink** so his pink Harmony mark and badge stand out): navy/gold/cream argyle sweater vest over a white shirt,
+- Outfit (kept **off pink** so his pink Harmony mark and badge stand out): navy/gold/cream argyle sweater vest over a short-sleeved white shirt,
   gold bow tie, Harmony badge, small navy cape lined pink (the only pink), gold sleeve stripes, navy shorts, white knee socks with
-  a gold stripe, white sneakers with navy toes. Mark: Harmony on the outside of his right hand.
+  a gold stripe, white sneakers with navy toes. Mark: Harmony, big and glowing on the front of his right forearm.
 
 ## Draven (Destruction, the bully, Parts 1-2)
 - Role: strongest Destruction student; freezes in front of the monster.
@@ -38,7 +38,7 @@ Path colours: Destruction crimson, The Hunt teal, Erudition blue, Preservation g
   thin mustache.
 - Outfit: long midnight starry robe (silver stars) to the ankles with gold trim, wide sleeves with silver cuffs, a tall stiff mage
   collar lined **violet** (a quiet Enigmata hint), plum waistcoat, white collar, silver lapels, a long silver chain with an **old
-  silver key** with a glowing violet stone (the forgotten Path's secret), starry cape lined violet with the academy star on the back.
+  silver key** with a glowing violet stone (the forgotten Path's secret), plain starry cape lined violet (no badge: he isn't shown with a Path).
 
 ## Later parts (designed when they first appear, then fixed here)
 - Kai (Part 2), Lumi (Preservation, Part 4), Noct (hunters' leader, same mark, Part 4), Destruction Sovereign (Part 3+),

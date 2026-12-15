@@ -17,10 +17,10 @@ Sheet: `sheets/marks.jpg`. Every Path has one symbol and one colour, the same in
 - Harmony (pink): three overlapping rings with a white music note in the middle.
 - **Enigmata (violet, improved)**: a ring broken at the bottom where a drip hangs, a solid violet hood draped over a white
   almond eye, a dark pupil with a glowing four-point star, shards breaking off the ring. Matches the hooded-eye logo.
-- Academy (silver): an eight-point star in a ring of seven dots (one per Path). On Mr Sable's cape (not Enigmata: he hides it).
 Two versions each: `mark_<path>.png` = the glowing mark on a hand (as if lit under the skin); `badge_<path>.png` = an enamel
 medallion with a bevelled gold rim for uniforms (chest badge + big badge on the cape's back).
-Marks sit on the OUTSIDE of the hand: Ren right hand, Milo right hand, Draven left hand (his right wears the gauntlet).
+There are only these seven Paths (no 'academy' Path: the user asked). Marks sit BIG on the FRONT of the forearm/hand, glowing,
+so they read on camera: Ren right arm, Milo right arm (short sleeves), Draven left arm (his right wears the gauntlet).
 
 ## Lore (from the user)
 - **Ren was born with the Enigmata path.** It's his from birth, not something he finds or joins.

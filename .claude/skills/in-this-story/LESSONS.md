@@ -362,3 +362,8 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   of overlapping curls round the sides and back, a dense middle and a fringe under the brim, all kept BELOW the brim.
 - The user's Path icon set (from another chat) is now `tools/path_marks.py` -> `shared/marks/` (glowing marks + enamel badges),
   put on characters as picture decals (`shape: 'decal', img: ...` in layers).
+- **Don't invent lore**: an "academy" emblem was read as a new Path ("since when there's academy path?"). Only use the Paths,
+  symbols and names the user defined; ask before adding a new symbol or faction.
+- **Marks must read on camera**: a mark on the outer side of a small R6 hand was too small. Put it BIG (0.8-0.9 studs) on the
+  FRONT face of the forearm, give kids short sleeves so it shows, keep wristbands/gloves off it, and lower the glow on light skin
+  so the colour doesn't wash out.

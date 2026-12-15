@@ -9,9 +9,9 @@ N = 1024          # output size
 SS = 3            # supersampling
 OUT = 'shared/marks'
 COL = {'destruction': (255, 104, 60), 'hunt': (60, 204, 186), 'erudition': (88, 152, 255), 'preservation': (240, 180, 64),
-       'abundance': (92, 206, 92), 'harmony': (246, 120, 186), 'enigmata': (168, 124, 255), 'academy': (226, 230, 246)}
+       'abundance': (92, 206, 92), 'harmony': (246, 120, 186), 'enigmata': (168, 124, 255)}
 ACCENT = {'destruction': (255, 206, 180), 'hunt': (190, 255, 246), 'erudition': (226, 236, 255), 'preservation': (255, 228, 160),
-          'abundance': (196, 255, 196), 'harmony': (255, 214, 236), 'enigmata': (236, 226, 255), 'academy': (255, 236, 170)}
+          'abundance': (196, 255, 196), 'harmony': (255, 214, 236), 'enigmata': (236, 226, 255)}
 
 
 def P(x, y, S):   # [-1,1] coords (y down) -> pixels
@@ -88,17 +88,6 @@ def symbol(path):
         for x, y, a in ((0.78, -0.62, 30), (-0.86, -0.42, -20), (0.9, 0.3, 70), (-0.7, 0.62, 140)):
             r = math.radians(a)
             F([(x + math.cos(r) * 0.09, y + math.sin(r) * 0.09), (x - math.sin(r) * 0.045, y + math.cos(r) * 0.045), (x - math.cos(r) * 0.07, y - math.sin(r) * 0.07)], 'accent')
-    elif path == 'academy':
-        # the academy itself: an eight-point star inside a ring of seven dots (one per Path)
-        pts = []
-        for k in range(16):
-            a = math.radians(-90 + k * 22.5); rr = 0.62 if k % 2 == 0 else 0.24
-            if k % 4 == 2: rr = 0.42
-            pts.append((math.cos(a) * rr, math.sin(a) * rr))
-        L(pts + [pts[0]])
-        for k in range(7):
-            a = math.radians(-90 + k * 360 / 7); D(math.cos(a) * 0.82, math.sin(a) * 0.82, 0.07)
-        D(0, 0, 0.12)
     return S
 
 
