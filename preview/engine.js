@@ -20,6 +20,9 @@ const EASE = {
   out: (u) => 1 - Math.pow(1 - u, 3),
   in: (u) => u * u * u,
   inout: (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),
+  snap: (u) => 1 - Math.pow(1 - u, 6),                       // snap zoom: almost all of the move in the first beat, then a slow settle
+  whip: (u) => u * u * u * (u * (u * 6 - 15) + 10),          // quintic: lazy start, fast middle, soft landing
+  drift: (u) => 0.5 - 0.5 * Math.cos(u * Math.PI),           // gentle sine
 };
 const smooth = (u) => u * u * (3 - 2 * u);
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
@@ -145,7 +148,7 @@ function wedgeGeometry(sx, sy, sz) {
   ];
   const pos = [], uv = [];
   for (const t of tris) {
-    const p = t.map((k) => v[k]);
+    const p = [...t].reverse().map((k) => v[k]);   // outward winding (the table above is listed inside-out)
     const n = new THREE.Vector3().crossVectors(new THREE.Vector3(...p[1]).sub(new THREE.Vector3(...p[0])), new THREE.Vector3(...p[2]).sub(new THREE.Vector3(...p[0]))).normalize();
     for (const q of p) {
       pos.push(...q);
@@ -191,6 +194,28 @@ function partGeometry(p) {
   return g;
 }
 
+// a text panel on one face of a (possibly rotated) part: {text, color, bg, face, font, size}
+function signPlane(p) {
+  const [sx, sy, sz] = p.size, face = p.text.face || 'Front';
+  const top0 = face === 'Top';
+  const c = document.createElement('canvas'); c.width = 512; c.height = Math.max(8, Math.round(512 * (top0 ? sz : sy) / sx));
+  const g = c.getContext('2d');
+  if (p.text.bg !== null) { g.fillStyle = css(p.text.bg || p.color || [255, 255, 255]); g.fillRect(0, 0, c.width, c.height); }
+  const lines = p.text.text.split('\n'), fs = Math.min(c.height / (lines.length * 1.25), p.text.size || 90);
+  g.font = p.text.font ? p.text.font.replace('{fs}', fs) : `900 ${fs}px "Source Sans 3", sans-serif`;
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = css(p.text.color || [255, 255, 255]);
+  lines.forEach((ln, i) => g.fillText(ln, c.width / 2, c.height / 2 + (i - (lines.length - 1) / 2) * fs * 1.15, c.width * 0.92));
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const back = face === 'Back', top = face === 'Top';
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * 0.96, (top ? sz : sy) * 0.92), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, transparent: p.text.bg === null, polygonOffset: true, polygonOffsetFactor: -2 }));
+  const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rot || [0, 0, 0]).map((d) => d * DEG), 'XYZ'));
+  const off = new THREE.Vector3(0, top ? sy / 2 + 0.01 : 0, top ? 0 : (back ? 1 : -1) * (sz / 2 + 0.02)).applyQuaternion(q);
+  plane.position.set(p.pos[0] + off.x, p.pos[1] + off.y, p.pos[2] + off.z);
+  const faceRot = top ? new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, Math.PI)) : new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), back ? 0 : Math.PI);
+  plane.quaternion.copy(q).multiply(faceRot);
+  return plane;
+}
+
 function buildMap(scene, map) {
   const groups = new Map();
   const out = { glass: [], lamps: [] };
@@ -210,25 +235,9 @@ function buildMap(scene, map) {
     if (p.mat === 'Neon') out.neon = (out.neon || []).concat(mesh);
   }
   // signs: parts with {text} get a text panel on one face (Studio: SurfaceGui + TextLabel)
-  for (const p of map.parts) {
-    if (!p.text) continue;
-    const [sx, sy, sz] = p.size, face = p.text.face || 'Front';
-    const c = document.createElement('canvas'); c.width = 512; c.height = Math.round(512 * sy / sx);
-    const g = c.getContext('2d');
-    g.fillStyle = css(p.text.bg || p.color); g.fillRect(0, 0, c.width, c.height);
-    const lines = p.text.text.split('\n'), fs = Math.min(c.height / (lines.length * 1.25), 90);
-    g.font = `900 ${fs}px "Source Sans 3", sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = css(p.text.color || [255, 255, 255]);
-    lines.forEach((ln, i) => g.fillText(ln, c.width / 2, c.height / 2 + (i - (lines.length - 1) / 2) * fs * 1.15, c.width * 0.92));
-    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
-    const back = face === 'Back';
-    const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * 0.96, sy * 0.92), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8 }));
-    // sit on the chosen face of the (possibly rotated) part: rotate the face offset and the plane by the part's rotation
-    const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rot || [0, 0, 0]).map((d) => d * DEG), 'XYZ'));
-    const off = new THREE.Vector3(0, 0, (back ? 1 : -1) * (sz / 2 + 0.02)).applyQuaternion(q);
-    plane.position.set(p.pos[0] + off.x, p.pos[1] + off.y, p.pos[2] + off.z);
-    plane.quaternion.copy(q).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), back ? 0 : Math.PI));
-    scene.add(plane);
-  }
+  for (const p of map.parts) if (p.text) scene.add(signPlane(p));
+  // always-on point lights (interiors): part field light {color, i, r}  (Studio: PointLight)
+  for (const p of map.parts) if (p.light) { const L = new THREE.PointLight(new THREE.Color(...(p.light.color || [255, 220, 170]).map((v) => v / 255)), p.light.i || 30, p.light.r || 20, 1.2); L.position.set(p.pos[0], p.pos[1] - 0.6, p.pos[2]); scene.add(L); }
   const base = map.parts.find((p) => p.name === 'Baseplate');
   if (base) {
     const t = materialTexture('Grass', base.color).clone(); t.needsUpdate = true;
@@ -244,20 +253,27 @@ function buildMap(scene, map) {
 
 // ---------------------------------------------------------------- prop models (shared/models.json)
 function buildModel(parts, colors = {}) {
-  const group = new THREE.Group(), wings = [], lights = [];
+  const group = new THREE.Group(), wings = [], lights = [], limbs = {};
   const col = (p) => (p.c ? (colors[p.c] || [200, 200, 200]) : p.color);
   for (const p of parts) {
     const pv = p.pivot || [0, 0, 0];
     const q = { ...p, pos: p.tag && p.pivot ? [p.pos[0] - pv[0], p.pos[1] - pv[1], p.pos[2] - pv[2]] : p.pos };
     const m = new THREE.Mesh(partGeometry(q), makeMaterial(col(p), p.mat, p.transp));
     m.castShadow = !p.noShadow; m.receiveShadow = true;
+    let parent = group;
     if (p.tag === 'wingL' || p.tag === 'wingR') {
-      const piv = new THREE.Group(); piv.position.set(...pv); piv.add(m); group.add(piv);
+      const piv = new THREE.Group(); piv.position.set(...pv); piv.add(m); group.add(piv); parent = piv;
       wings.push({ piv, side: p.tag === 'wingL' ? -1 : 1, base: 0 });
+    } else if (p.tag && p.pivot && p.tag !== 'light') {   // limbs: armL/armR/legL/legR/head... parts with one tag and pivot share a group
+      const key = limbs[p.tag] && limbs[p.tag].userData.pv.join() !== pv.join() ? `${p.tag}@${pv.join()}` : p.tag;
+      if (!limbs[key]) { const piv = new THREE.Group(); piv.position.set(...pv); piv.userData = { tag: p.tag, pv }; group.add(piv); limbs[key] = piv; }
+      limbs[key].add(m); parent = limbs[key];
     } else group.add(m);
+    if (p.name) { m.userData.part = p.name; m.userData.baseColor = col(p); }
+    if (p.text) { const pl = signPlane({ ...q, color: col(p) }); parent.add(pl); }
     if (p.tag === 'light') lights.push(p.pos);
   }
-  return { group, wings, lights };
+  return { group, wings, lights, limbs };
 }
 
 // ---------------------------------------------------------------- sky: gradient + procedural cumulus
@@ -498,6 +514,20 @@ Object.assign(ANIMS, {
   yell: () => ({ rSx: 1.9, rSz: 0.55, lSx: 1.9, lSz: -0.55, neckX: 0.15, leanX: 0.06 }),
   climb: (t) => { const c = Math.sin(t * 7); return { rSx: 2.7 + 0.35 * c, lSx: 2.7 - 0.35 * c, rHx: 0.6 + 0.5 * c, lHx: 0.6 - 0.5 * c }; },
   jump: () => ({ rSz: 2.6, lSz: -2.6, rHx: 0.4, lHx: -0.3 }),
+  // story 05
+  swing: (t) => { const u = Math.min(1, t / 0.45), k = u < 0.4 ? u / 0.4 : 1 - (u - 0.4) / 0.6;   // wind up over the head, then chop down
+    return { rSx: lerp(2.9, 0.9, smooth(Math.min(1, Math.max(0, (u - 0.35) / 0.4)))) * (0.6 + 0.4 * Math.min(1, u * 3)), rSz: -0.15, lSx: 0.4, leanX: 0.12 * k, twist: 0.25 * (1 - u) }; },
+  sleepdesk: () => ({ leanX: 0.75, neckX: -0.45, rSx: 1.6, rSz: 0.5, lSx: 1.6, lSz: -0.5, rHx: 1.5, lHx: 1.5 }),   // asleep on the desk (sitting)
+  draw: (t) => ({ rSx: 1.2, rSz: -0.15 + 0.12 * Math.sin(t * 14), lSx: 0.9, lSz: 0.35, neckX: -0.35, leanX: 0.18, rHx: 1.5, lHx: 1.5 }),   // sitting, drawing
+  wipe: (t) => { const r = Math.sin(t * 9), k = Math.min(1, t / 0.25);   // both forearms up to the eyes, rubbing in turn, head down, a sniff
+    return { rSx: 2.72 * k, rSz: (-0.74 + 0.1 * r) * k, lSx: 2.72 * k, lSz: (0.74 + 0.1 * r) * k, neckX: -0.2, leanX: 0.06, bob: 0.06 * Math.abs(Math.sin(t * 6)) }; },
+  sob: (t) => { const h = Math.abs(Math.sin(t * 7.5));   // crying: shoulders hunched and jerking with each sob, head dropping
+    return { rSx: 0.25, lSx: 0.25, rSz: -0.18, lSz: 0.18, neckX: -0.28 - 0.1 * h, leanX: 0.1 + 0.05 * h, bob: 0.12 * h }; },
+  sobrun: (t) => ({ neckX: -0.22 - 0.08 * Math.abs(Math.sin(t * 7.5)) }),
+  hand_out: () => ({ rSx: 1.45, rSz: 0.12, neckX: -0.3 }),           // holds out his hand, looking at it
+  colour_in: (t) => ({ rSx: 1.35, rSz: 0.35 + 0.15 * Math.sin(t * 12), lSx: 1.1, lSz: -0.25, neckX: -0.25 }),
+  stomp_run: (t) => ({ leanX: 0.25 }),
+  shrug: () => ({ rSz: 0.5, lSz: -0.5, rSx: 0.5, lSx: 0.5, neckX: -0.1 }),
 });
 
 // ---------------------------------------------------------------- story evaluation (mirrors roblox/src/Timeline.lua)
@@ -523,7 +553,7 @@ function buildTracks(story) {
     } else if (a.a === 'turn') {
       const { p, y, h } = lastPos(tr);
       tr.segs.push({ t0: a.t, t1: a.t + (a.d || 0.3), p0: p, p1: p, y0: y, y1: a.yaw, h0: h, h1: h, walk: false });
-    } else if (a.a === 'anim') tr.anims.push({ t0: a.t, t1: a.t + a.d, name: a.name });
+    } else if (a.a === 'anim') tr.anims.push({ t0: a.t, t1: a.t + a.d, name: a.name, arms: !!a.arms });   // arms: only the arms/neck (layer on a sit)
     else if (a.a === 'face') tr.faces.push({ t: a.t, face: a.face });
     else if (a.a === 'talk') tr.talks.push({ t: a.t, d: a.d || 1 });
     else if (a.a === 'num') tr.nums.push({ t: a.t, value: a.value, fx: a.fx, color: a.color || 'white' });
@@ -570,7 +600,8 @@ function drawCaption(g, cap, t) {
   g.strokeText(word, cx + CAPTION.shadow[0], cy + CAPTION.shadow[1]); g.fillText(word, cx + CAPTION.shadow[0], cy + CAPTION.shadow[1]);
   g.restore();
   g.lineWidth = CAPTION.stroke; g.strokeStyle = '#000'; g.strokeText(word, cx, cy);
-  g.fillStyle = '#fff'; g.fillText(word, cx, cy);
+  g.fillStyle = cap.text.startsWith('{y}') ? '#ffe14d' : cap.text.startsWith('{r}') ? '#ff5a4a' : cap.text.startsWith('{g}') ? '#7dff6a' : '#fff';   // keyword colours
+  g.fillText(word, cx, cy);
   g.restore();
 }
 
@@ -629,8 +660,11 @@ export async function init() {
     // deep in a spooky forest: thick cold fog close to the camera, desaturated, heavy vignette, ground mist
     woods: { night: 1, sun: 0.9, sunCol: new THREE.Color(0.5, 0.62, 0.95), amb: 1.15, sky: new THREE.Color(0x4a6478), gnd: new THREE.Color(0x18241f), fog: new THREE.Color(0.05, 0.085, 0.09), near: 6, far: 62, exp: 1.38, lamps: 1, windows: 1, spook: 1 },
   };
-  for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; }
-  PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.woods.mist = 1;
+  PRESETS.memory = { ...PRESETS.day, memory: 1, amb: (look.ambient || 0.9) * 0.9, exp: (look.exposure || 1.15) * 0.9 };   // warm sepia flashback
+  PRESETS.nightin = { ...PRESETS.night, amb: 0.3, sun: 0.3, exp: 0.95 };   // indoors at night: the room's lamps do the work
+  PRESETS.moon = { ...PRESETS.night, amb: 0.7, sun: 0.9, exp: 1.05 };       // a darker moonlit street than 'night'
+  for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; }
+  PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.woods.mist = 1;
   const lightKeys = story.actions.filter((a) => a.a === 'light').sort((a, b) => a.t - b.t);
   const lampLights = mapInfo.lamps.filter((p) => Math.abs(p[0]) < 260).map((p) => {
     const l = new THREE.PointLight(0xffd9a0, 0, 36, 1.2); l.position.set(p[0], p[1] - 0.6, p[2]); scene.add(l); return l;
@@ -640,7 +674,7 @@ export async function init() {
     let cur = PRESETS[story.lighting?.preset || 'day'], prev = cur, u = 1;
     for (const k of lightKeys) if (k.t <= t) { prev = cur; cur = PRESETS[k.preset]; u = clamp01((t - k.t) / (k.d || 0.01)); }
     const L = (a, b) => lerp(a, b, smooth(u)), C = (a, b) => a.clone().lerp(b, smooth(u));
-    return { night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist) };
+    return { night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist), memory: L(prev.memory, cur.memory) };
   }
 
   // ---- props: story.props {id: {model, pos:[x,y,z], yaw, scale, visible, colors, hover:{amp,freq}, flap:{amp,freq}, light}}
@@ -651,6 +685,12 @@ export async function init() {
     const m = buildModel(parts, pd.colors || {});
     const holder = new THREE.Group(); holder.add(m.group); scene.add(holder);
     holder.matrixAutoUpdate = false;
+    // alternate models (faces, erase stages, poses): story action {a:'model', prop, model}
+    const alts = { [pd.model]: m };
+    for (const e of story.actions) for (const mn of (e.prop === id && (e.a === 'model' || e.a === 'talk')) ? [e.model || e.open] : []) if (!alts[mn]) {
+      if (!models[mn]) { console.error('missing model ' + mn); continue; }
+      alts[mn] = buildModel(models[mn], pd.colors || {}); holder.add(alts[mn].group); alts[mn].group.visible = false;
+    }
     for (const lp of m.lights) {
       const spot = new THREE.SpotLight(0xfff1c8, pd.light ?? 700, 55, 0.45, 0.5, 1.0);
       spot.position.set(...lp); spot.castShadow = false;
@@ -661,15 +701,24 @@ export async function init() {
       m.cone = cone; m.spot = spot;
     }
     const evs = story.actions.filter((a) => a.prop === id).sort((a, b) => a.t - b.t);
-    props[id] = { def: pd, m, holder, evs };
+    props[id] = { def: pd, m, holder, evs, alts };
   }
   const BONES = { torso: (a) => [a.torsoPivot, [0, 1, 0]], back: (a) => [a.torsoPivot, [0, 1, 0.5]], chest: (a) => [a.torsoPivot, [0, 1.2, -0.5]],
     rhand: (a) => [a.rS, [0, -1.6, 0]], lhand: (a) => [a.lS, [0, -1.6, 0]], head: (a) => [a.head, [0, 0, 0]], root: (a) => [a.root, [0, 0, 0]] };
   function propState(P, t) {
     const d = P.def;
-    const st = { pos: [...(d.pos || [0, 0, 0])], yaw: d.yaw || 0, scale: d.scale || 1, visible: d.visible !== false, attach: d.attach || null, pitch: 0, roll: 0 };
+    const st = { pos: [...(d.pos || [0, 0, 0])], yaw: d.yaw || 0, scale: d.scale || 1, visible: d.visible !== false, attach: d.attach || null, pitch: 0, roll: 0, model: d.model, limbs: {}, stomp: null, opacity: d.opacity ?? 1, parts: {} };
     for (const e of P.evs) {
       if (e.t > t) break;
+      if (e.a === 'model') { st.model = e.model; continue; }
+      if (e.a === 'talk') { if (t < e.t + (e.d || 1)) { const env = story.voiceEnv, i = Math.floor(t * (env?.fps || 30)); const open = env ? (env.v[i] || 0) >= 2 : Math.floor(t * 9) % 2 === 0; if (open) st.talkModel = e.open; } continue; }
+      if (e.a === 'partfade') { const u = clamp01((t - e.t) / (e.d || 0.8)); st.parts[e.part] = u; continue; }
+      if (e.a === 'fade') { st.opacity = lerp(st.opacity, e.to, clamp01((t - e.t) / (e.d || 0.5))); continue; }
+      if (e.a === 'limb') {   // ease a limb pivot to rot (degrees, XYZ) over d
+        const prev = st.limbs[e.limb] || [0, 0, 0], u = (EASE[e.ease] || EASE.inout)(clamp01((t - e.t) / (e.d || 0.4)));
+        st.limbs[e.limb] = prev.map((v, i) => lerp(v, e.rot[i], u)); continue;
+      }
+      if (e.a === 'move' && e.stomp && t < e.t + (e.d || 1)) st.stomp = { ph: (t - e.t) * (e.freq || 4.5) * Math.PI, amp: e.stomp };
       if (e.a === 'wobble') { const lt2 = t - e.t; if (lt2 < (e.d || 0.5)) { const k = 1 - lt2 / (e.d || 0.5); st.roll = (e.amp || 10) * Math.sin(lt2 * 34) * k; st.pitch = (e.amp || 10) * 0.5 * Math.sin(lt2 * 27 + 1) * k; } }
       else if (e.a === 'laugh') {   // a big creature laughing: rocks back (nose up) and bounces, easing in and out
         const lt2 = t - e.t, d2 = e.d || 1;
@@ -678,7 +727,7 @@ export async function init() {
       }
       else if (e.a === 'show') st.visible = true;
       else if (e.a === 'hide') st.visible = false;
-      else if (e.a === 'place') { st.pos = [...e.pos]; if (e.yaw !== undefined) st.yaw = e.yaw; st.attach = null; if (e.scale) st.scale = e.scale; }
+      else if (e.a === 'place') { st.pos = [...e.pos]; if (e.yaw !== undefined) st.yaw = e.yaw; st.attach = null; if (e.scale) st.scale = e.scale; if (e.pitch !== undefined) st.pitch = e.pitch; if (e.roll !== undefined) st.roll = e.roll; }
       else if (e.a === 'move') {
         const u = (EASE[e.ease] || EASE.inout)(clamp01((t - e.t) / (e.d || 1)));
         st.pos = st.pos.map((v, i) => lerp(v, e.to[i], u)); if (e.yaw !== undefined) st.yaw = lerp(st.yaw, e.yaw, u);
@@ -695,7 +744,33 @@ export async function init() {
       const st = propState(P, t), d = P.def;
       P.holder.visible = st.visible;
       if (!st.visible) continue;
-      const hov = d.hover ? Math.sin(t * (d.hover.freq || 2) + (d.hover.phase || 0)) * (d.hover.amp || 0.3) : 0;
+      const showM = st.talkModel && P.alts[st.talkModel] ? st.talkModel : st.model;
+      for (const [name, alt] of Object.entries(P.alts)) alt.group.visible = name === showM;
+      P.m = P.alts[showM] || P.m;
+      for (const [key, piv] of Object.entries(P.m.limbs)) {
+        const tag = piv.userData.tag || key;
+        const r = st.limbs[tag] || [0, 0, 0];
+        let sx = 0;
+        if (st.stomp) { const sn = Math.sin(st.stomp.ph), A = st.stomp.amp * DEG; sx = tag === 'legL' ? A * sn : tag === 'legR' ? -A * sn : tag === 'armL' ? -0.6 * A * sn : tag === 'armR' ? 0.6 * A * sn : 0; }
+        piv.rotation.set(r[0] * DEG + sx, r[1] * DEG, r[2] * DEG);
+      }
+      const pkey = JSON.stringify(st.parts);
+      if (P.m.lastParts !== pkey) {   // named parts being erased: grey first (first 45%), then fade out
+        P.m.group.traverse((o) => { const nm = o.userData.part; if (!nm || !o.material) return;
+          let u = 0; for (const [k, v] of Object.entries(st.parts)) if (nm.startsWith(k)) u = Math.max(u, v);
+          if (!o.userData.ownMat) { o.material = o.material.clone(); o.userData.ownMat = true; o.userData.baseOp = o.material.opacity; o.userData.baseTr = o.material.transparent; }
+          const g = clamp01(u / 0.45), f = clamp01((u - 0.45) / 0.55), bc = o.userData.baseColor;
+          o.material.color.setRGB(...bc.map((c) => (c / 255) * (1 - g) + 0.6 * g));
+          o.material.transparent = f > 0 || o.userData.baseTr; o.material.opacity = (1 - f) * o.userData.baseOp; o.material.depthWrite = f < 0.5; o.visible = f < 0.999; });
+        P.m.lastParts = pkey;
+      }
+      if ((P.m.lastOpacity ?? 1) !== st.opacity) {   // fade a whole prop (e.g. dissolving into dust)
+        P.m.group.traverse((o) => { if (o.material) {
+          if (!o.userData.ownMat) { o.material = o.material.clone(); o.userData.ownMat = true; o.userData.baseOp = o.material.opacity; o.userData.baseTr = o.material.transparent; }
+          o.material.transparent = o.userData.baseTr || st.opacity < 1; o.material.opacity = st.opacity * o.userData.baseOp; o.material.depthWrite = st.opacity > 0.98; } });
+        P.m.lastOpacity = st.opacity;
+      }
+      const hov = (d.hover ? Math.sin(t * (d.hover.freq || 2) + (d.hover.phase || 0)) * (d.hover.amp || 0.3) : 0) + (st.stomp ? Math.abs(Math.sin(st.stomp.ph)) * 0.25 : 0);
       const local = new THREE.Matrix4().compose(new THREE.Vector3(0, hov, 0), new THREE.Quaternion().setFromEuler(new THREE.Euler(st.pitch * DEG, st.yaw * DEG, st.roll * DEG, 'YXZ')), new THREE.Vector3(st.scale, st.scale, st.scale));
       if (st.attach && actors[st.attach.actor]) {
         const [bone, off] = BONES[st.attach.bone](actors[st.attach.actor]);
@@ -729,6 +804,7 @@ export async function init() {
   }
   const fxHash = (i) => { const x = Math.sin(i * 127.1 + 3.7) * 43758.5453; return x - Math.floor(x); };
   function fxOrigin(e) {
+    if (e.kind === 'tears' && e.at.actor) { const a = actors[e.at.actor]; a.head.updateWorldMatrix(true, false); return new THREE.Vector3(0, 0, 0).applyMatrix4(a.head.matrixWorld); }
     if (Array.isArray(e.at)) return new THREE.Vector3(...e.at);
     if (e.at.prop) return propWorld(e.at.prop, e.at.local);
     const st = actorState(tracks[e.at.actor], e.t); return new THREE.Vector3(st.x, 0.2 + st.h + (e.at.y || 3), st.z);
@@ -748,8 +824,8 @@ export async function init() {
         r.visible = true; r.position.set(o.x, o.y + 0.03, o.z); r.scale.set(rad, rad, rad); r.material.opacity = 0.95 * (1 - ra / 1.8);
       }
       for (let i = 0; i < n && k < fxPool.length; i++) {
-        const born = (e.kind === 'fire' || e.kind === 'smoke') ? (i / n) * life : 0, age = lt0 - born;
-        const maxAge = e.kind === 'fire' ? 0.55 : e.kind === 'smoke' ? 1.2 : e.kind === 'shards' ? 0.9 : e.kind === 'splash' ? 1.4 : 1.0;
+        const born = (e.kind === 'fire' || e.kind === 'smoke' || e.kind === 'motes' || e.kind === 'tears') ? (i / n) * life : 0, age = lt0 - born;
+        const maxAge = e.kind === 'fire' ? 0.55 : e.kind === 'smoke' ? 1.2 : e.kind === 'shards' ? 0.9 : e.kind === 'splash' ? 1.4 : e.kind === 'motes' ? 1.6 : e.kind === 'tears' ? 0.75 : 1.0;
         if (age < 0 || age > maxAge) continue;
         const s = fxPool[k++], u = age / maxAge, r1 = fxHash(i + e.t * 13), r2 = fxHash(i * 3.1 + 1), r3 = fxHash(i * 7.7 + 2);
         const spread = new THREE.Vector3(r1 - 0.5, r2 - 0.5, r3 - 0.5);
@@ -777,6 +853,17 @@ export async function init() {
             size = S * (0.5 + 0.6 * r2) * (1 - 0.35 * u); col = new THREE.Color(0.92, 0.97, 1); op = 1 - u * u;
             if (pos.y < o.y - 0.05) op = 0;   // back in the water
           }
+        } else if (e.kind === 'motes') {   // soft glowing light motes spiralling up out of a picture coming alive
+          const a = r1 * Math.PI * 2 + age * (2 + r2 * 2), rr = (e.radius || 0.8) * (0.3 + 0.7 * r3) * (1 + age * 0.6), S = e.size || 1;
+          pos = o.clone().add(new THREE.Vector3(Math.cos(a) * rr, age * (1.2 + r2 * 1.6) * S, Math.sin(a) * rr));
+          size = S * (0.16 + 0.22 * r3) * (u < 0.2 ? u / 0.2 : 1 - (u - 0.2) / 0.8) * (0.8 + 0.4 * Math.sin(t * 20 + i));
+          col = new THREE.Color(...(e.color || [1, 0.92, 0.55])); op = 1;
+        } else if (e.kind === 'tears') {   // drops from both eyes: run down the cheek, then fall
+          const a = actors[e.at.actor], sc = a.scale, side = i % 2 ? 1 : -1;
+          a.head.updateWorldMatrix(true, false);
+          const cheek = new THREE.Vector3(side * 0.32 * (e.spread || 1), 0.12 - Math.min(age, 0.3) * 1.6, -0.62).applyMatrix4(a.head.matrixWorld);
+          pos = cheek; if (age > 0.3) pos.y -= 9 * (age - 0.3) * (age - 0.3) * sc;
+          size = 0.24 * sc * (e.size || 1) * (age < 0.3 ? 0.8 : 1); col = new THREE.Color(0.3, 0.6, 1); op = 1 - u * u * u;
         } else if (e.kind === 'shards') {
           const v = spread.clone().multiplyScalar(7); v.y = 3 + r2 * 5;
           pos = o.clone().addScaledVector(v, age); pos.y -= 9 * age * age; size = 0.22; col = new THREE.Color(...(e.color || [1, 0.96, 0.85])); op = 1 - u * u;
@@ -786,7 +873,7 @@ export async function init() {
         }
         s.visible = true; s.position.copy(pos); s.scale.set(size, size, size);
         s.material.color.copy(col); s.material.opacity = op;
-        s.material.blending = e.kind === 'smoke' || e.kind === 'shards' || e.kind === 'splash' ? THREE.NormalBlending : THREE.AdditiveBlending;
+        s.material.blending = e.kind === 'smoke' || e.kind === 'shards' || e.kind === 'splash' || e.kind === 'tears' ? THREE.NormalBlending : THREE.AdditiveBlending;
       }
     }
   }
@@ -797,6 +884,7 @@ export async function init() {
   for (const [id, spec] of Object.entries(story.actors)) {
     const a = buildActor(spec, hair, seed * 101);
     a.seed = seed++ * 1.7;
+    a.scale = spec.scale || 1;
     scene.add(a.root);
     actors[id] = a;
   }
@@ -837,6 +925,16 @@ export async function init() {
     const a = actors[lk.actor]; a.root.updateMatrixWorld(true);
     return new THREE.Vector3(a.root.position.x, a.root.position.y + lk.y, a.root.position.z);
   };
+  // camera position: [x,y,z] or {actor, off:[dx,dy,dz]} (a tracking camera that rides along with a walker) or {prop, off}
+  const resolvePos = (p, t) => {
+    if (Array.isArray(p)) return new THREE.Vector3(...p);
+    const o = p.off || [0, 0, 0];
+    if (p.prop) return propWorld(p.prop, [0, 0, 0]).add(new THREE.Vector3(...o));
+    const a = actors[p.actor]; a.root.updateMatrixWorld(true);
+    return new THREE.Vector3(a.root.position.x + o[0], a.root.position.y + o[1], a.root.position.z + o[2]);
+  };
+  // impact kicks: actions {a:'camkick', t, amp, d} add a sharp decaying shake on stomps, roars, crashes
+  const camKicks = story.actions.filter((e) => e.a === 'camkick');
   const noise = (t, s) => Math.sin(t * 13.1 + s) * 0.5 + Math.sin(t * 7.3 + s * 2.1) * 0.35 + Math.sin(t * 23.7 + s * 0.7) * 0.15;
 
   let lastT = 0;
@@ -864,6 +962,7 @@ export async function init() {
       const st = actorState(tr, t);
       a.root.position.set(st.x, 0.2 + st.h, st.z);
       a.root.rotation.y = st.yaw * DEG;
+      a.root.scale.setScalar(a.scale);
       const ride = tr.rides.filter((r) => r.t <= t).pop();
       a.riding = ride && ride.on ? ride : null;
       const pose = zeroPose();
@@ -893,6 +992,7 @@ export async function init() {
           const ww = t < an.t1 ? clamp01(lt / 0.15) : clamp01(1 - (t - an.t1) / 0.2);
           const target = { ...zeroPose(), ...ANIMS[an.name](lt) };
           for (const k in pose) {
+            if (an.arms && !/^(rS|lS|neck)/.test(k)) continue;
             if (/H[x]/.test(k) && st.walking) continue;
             if (/S[xz]/.test(k) && an.name === 'sad' && st.walking) continue;
             if (/S[xz]/.test(k) && an.name === 'sad') continue;
@@ -963,6 +1063,7 @@ export async function init() {
       const m = new THREE.Matrix4().compose(new THREE.Vector3(...o), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, (a.riding.yaw || 0) * DEG, 0)), new THREE.Vector3(1, 1, 1));
       m.premultiply(host.root.matrixWorld);
       m.decompose(a.root.position, a.root.quaternion, a.root.scale);
+      a.root.scale.setScalar(a.scale);
     }
     for (const a of Object.values(actors)) a.root.updateMatrixWorld(true);
     updateProps(t);
@@ -971,15 +1072,28 @@ export async function init() {
     let shot = story.shots[0];
     for (const s of story.shots) if (s.t <= t) shot = s;
     const u = (EASE[shot.ease] || EASE.inout)(clamp01((t - shot.t) / shot.d));
-    const p0 = new THREE.Vector3(...shot.from.pos), p1 = new THREE.Vector3(...shot.to.pos);
+    const p0 = resolvePos(shot.from.pos, t), p1 = resolvePos(shot.to.pos, t);
     camera.position.lerpVectors(p0, p1, u);
     const lk = resolveLook(shot.from.look, t).lerp(resolveLook(shot.to.look, t), u);
+    if (shot.orbit) {   // arc around the subject instead of sliding in a straight line (degrees over the shot)
+      const v = camera.position.clone().sub(lk).applyAxisAngle(new THREE.Vector3(0, 1, 0), shot.orbit * u * DEG);
+      camera.position.copy(lk).add(v);
+    }
     const sh = shot.shake || 0.012;
     camera.position.x += noise(t, 1) * sh; camera.position.y += noise(t, 2) * sh;
     lk.x += noise(t, 3) * sh * 0.5; lk.y += noise(t, 4) * sh * 0.5;
-    camera.fov = lerp(shot.fov[0], shot.fov[1], u);
+    if (shot.hand) {    // handheld: slow, breathing sway
+      const hA = shot.hand;
+      camera.position.x += hA * (Math.sin(t * 1.7) * 0.6 + Math.sin(t * 3.1 + 1) * 0.4); camera.position.y += hA * 0.7 * Math.sin(t * 2.3 + 2);
+      lk.x += hA * 0.5 * Math.sin(t * 1.3 + 0.5); lk.y += hA * 0.4 * Math.sin(t * 1.9 + 3);
+    }
+    let kick = 0;
+    for (const k of camKicks) { const dt = t - k.t; if (dt >= 0 && dt < (k.d || 0.5)) kick += (k.amp || 0.3) * Math.pow(1 - dt / (k.d || 0.5), 2); }
+    if (kick) { camera.position.x += kick * Math.sin(t * 71); camera.position.y += kick * Math.sin(t * 89 + 1); lk.y += kick * 0.6 * Math.sin(t * 63 + 2); }
+    camera.fov = lerp(shot.fov[0], shot.fov[1], u) - kick * 2.5;   // punch in a touch on impact
     camera.updateProjectionMatrix();
     camera.lookAt(lk);
+    if (shot.roll) camera.rotateZ(lerp(shot.roll[0], shot.roll[1], u) * DEG);   // dutch angle
     camFill.position.copy(camera.position); { const dd = camera.position.distanceTo(lk); camFill.intensity = Math.min(260, 1.6 * dd * dd) * lt.night; } // same gentle fill at any distance
     sun.target.position.copy(lk);
     sun.position.copy(lk).addScaledVector(sunDir, 150);
@@ -987,7 +1101,7 @@ export async function init() {
     renderer.render(scene, camera);
 
     // grade: warm, punchy, a little bloom (like the reference frames)
-    og.filter = (look.grade || 'saturate(1.18) contrast(1.08) sepia(0.12)') + (lt.spook > 0.01 ? ` saturate(${1 - 0.38 * lt.spook}) hue-rotate(${-10 * lt.spook}deg) contrast(${1 + 0.1 * lt.spook})` : '');
+    og.filter = (look.grade || 'saturate(1.18) contrast(1.08) sepia(0.12)') + (lt.spook > 0.01 ? ` saturate(${1 - 0.38 * lt.spook}) hue-rotate(${-10 * lt.spook}deg) contrast(${1 + 0.1 * lt.spook})` : '') + (lt.memory > 0.01 ? ` sepia(${0.55 * lt.memory}) brightness(${1 + 0.06 * lt.memory})` : '');
     og.drawImage(renderer.domElement, 0, 0);
     og.filter = 'none';
     gg.filter = 'blur(10px) brightness(1.15)'; gg.clearRect(0, 0, glow.width, glow.height); gg.drawImage(out, 0, 0, glow.width, glow.height);

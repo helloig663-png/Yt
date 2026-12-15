@@ -163,3 +163,38 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   handles, straps and hinges get tabs/anchors that overlap the body. Check every joint on a still.
 - `preview/node_modules` is not committed. In a session without package installs the engine can't run: check for
   `preview/node_modules/three` at the very start of "start vid" and tell the user right away if it's missing.
+
+## Story 05 (Midnight Drawings) — what went wrong, what the user asked, what worked
+- **The user asked for "frame by frame" before the voiceover.** `python3 tools/contact_sheets.py stories/<id>/story.json --out stories/<id>/review`
+  renders the first/middle/last frame of every shot (4 parallel renders, ~1.5 min for 92 shots), labelled, 12 shots per sheet.
+  `--only 3,7,12` re-checks just the fixed shots. Send the sheets and wait for the go-ahead before asking for the voice.
+- **"Make sure camera movement is very good"**: the engine now has per-shot `orbit` (degrees arced around the subject), `roll`
+  [from,to] dutch angle, `hand` (handheld sway), eases `snap`/`whip`/`drift`, tracking cameras (`pos: {actor, off}`) and
+  `{a:'camkick', t, amp, d}` impact shakes (generated from the stomp/crash/roar/rip SFX). Keep a CAMFX table in build_story.py.
+  Orbits in small rooms swing into walls or turn flat props edge-on: keep them ≤ 15° indoors and check the last frame.
+- **Check the voiceover's speed before speeding it up.** The first upload was the wrong voice. The right one ran 178.6 s raw for 531 words:
+  1.4× would have been 4.2 words/s, so 1.3× (3.9 words/s, 2:17) matched the channels' pace. `finish_short.sh ... 1.3`.
+  Keep a `make.sh` (build + retime) so every edit is re-timed.
+- Night lighting: the engine's 'night' reads as daylight in close shots. Use `moon` (street) and `nightin` (indoors, lamps on),
+  and include some sky in exterior night shots.
+- Flat cut-out props (paper drawings come alive) vanish edge-on: face them to the camera (yaw), and attached ones need the
+  attach `rot` checked from the front (Scribbles on the shoulder needed rot [0,90,0]).
+- An attached prop stays attached to its actor even after the actor is moved off-screen: `place` it back before reusing it
+  (the giant drawing went missing from the desk inserts until this was fixed).
+- Arm-only anims (`anim ... arms: true`) layer on top of a sit; a plain anim replaces the sit and stands the character up in the chair.
+- Wedge geometry was wound inside-out in the engine (fixed); dragons from older stories now light correctly too.
+- Captions keep their chunk colours now ({y} yellow keywords, {r} red danger words) through retime_to_vo.py.
+- A 2:18 final at finish_short's bitrate is ~105 MB: over GitHub's 100 MB limit. Send it to the user, keep it out of git.
+- **Round-1 notes on story 05 (and the fixes):** "monster didn't duck" (it must visibly bump the ceiling, then bow under it);
+  "monster on paper not the same" (draw the page from the 3D model: `giant_picture()` flattens the real giant);
+  "house overlaps the monster" (keep drawn objects apart); "add light particles when a picture comes alive" (`alive()` =
+  fx `motes` + sparkle); "dog has 2 legs" (engine bug: parts sharing a tag also shared ONE pivot, so back legs swung from
+  the front hip; limbs are now grouped by tag+pivot); "lock far from the box" (hang it on a staple at the lid seam, flush);
+  "Leo in a sit pose while standing" (end anims exactly when the pose changes); "sleeping inside the chair" (chair back
+  must stay below a slumped head); "FOR REN not seen" (frame the whole sign); "hands disappear more realistic" (`partfade`:
+  named parts go grey, then fade, one segment after another, with dust); "walked past streetlights" (big creatures break
+  what they touch: the lamp is a prop that topples with sparks); "crying not realistic" (fx `tears` + `sob` anim);
+  "wipe tears realistic" (both forearms up to the eyes, rubbing: rSx 2.72, rSz -0.74 right / +0.74 left).
+- R6 arm angles: for the right arm, negative rSz swings it INWARD across the body (left arm: positive). Test poses with a
+  one-actor-per-shot still sheet before using them.
+- The user said: "Don't change the camera movement except for wrong ones." Once camera work is approved, only fix broken shots.

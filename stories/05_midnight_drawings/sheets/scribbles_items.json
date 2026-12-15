@@ -1,0 +1,62 @@
+[
+ {
+  "label": "smile",
+  "prop": {
+   "model": "scribbles_smile"
+  },
+  "h": 3.2,
+  "cy": 1.45,
+  "dist": 7,
+  "views": [
+   "front"
+  ]
+ },
+ {
+  "label": "happy",
+  "prop": {
+   "model": "scribbles_happy"
+  },
+  "h": 3.2,
+  "cy": 1.45,
+  "dist": 7,
+  "views": [
+   "front"
+  ]
+ },
+ {
+  "label": "laugh",
+  "prop": {
+   "model": "scribbles_laugh"
+  },
+  "h": 3.2,
+  "cy": 1.45,
+  "dist": 7,
+  "views": [
+   "front"
+  ]
+ },
+ {
+  "label": "shock",
+  "prop": {
+   "model": "scribbles_shock"
+  },
+  "h": 3.2,
+  "cy": 1.45,
+  "dist": 7,
+  "views": [
+   "front"
+  ]
+ },
+ {
+  "label": "scared",
+  "prop": {
+   "model": "scribbles_scared"
+  },
+  "h": 3.2,
+  "cy": 1.45,
+  "dist": 7,
+  "views": [
+   "front"
+  ]
+ }
+]
