@@ -109,7 +109,11 @@ but make sure it's consistent": use exactly this mark, same shape and colours, e
   v2: arms go straight OUT from the shoulders, then the hands turn UP with open clawed fingers; the round head has a bright ring
   outline with the Destruction symbol inside; an ORANGE HALO behind the head (a ring with short spiky rays crossing it, a bit
   higher than the head), seen from the front and the back (`ref/sovereign_destruction_back.png`: from behind the head is a plain
-  white circle). Otherwise as v1: its HEAD is the Destruction symbol (glowing); a long
+  white circle). ARMS (latest, `ref/sovereign_destruction_arms.png`): hang down the sides from the shoulders in a soft curve,
+  opening out at the hips, hands turned out with palms up and fingers spread (natural); POSE (latest, `ref/sovereign_pose_reference.jpg`):
+  arms out wide, down to the elbows, forearms reaching out almost level, open hands palms up at waist height.
+  HEAD = the Destruction symbol itself, in glowing 3D (no ball). ROBE: shaped like the Enigmata Sovereign's cloak, soft faceted
+  folds that fade into darkness at the hem, no visible outline (`ref/robe_style_reference.jpg`, drapery style only). Otherwise as v1: its HEAD is the Destruction symbol (glowing); a long
   bell-shaped DRESS filled with stars; ARMS spread wide behind the body like someone opening for a hug (but it isn't one),
   elbows bent down, long clawed fingers; at the dress's hem, lots of glowing orange PARTICLES dripping down.
 - Sovereign designs arrive one by one from the user (Harmony next). Until a Sovereign is designed it is shown only as its

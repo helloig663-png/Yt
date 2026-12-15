@@ -125,14 +125,14 @@ def arch_window(x, y, z, w, h, glass, frame=STONE_L, yaw=0, glow=False, name='Wi
     add('Block', (w, 0.12, 0.1), (x + off[0] * 1.6, y + h * 0.15, z + off[1] * 1.6), (40, 36, 40), rot=(0, yaw, 0), name=name + 'Lead')
 
 
-def hoop(cx, cy, cz, r, color, yaw=0, n=28, t=0.35, mat='Neon', name='Hoop'):
+def hoop(cx, cy, cz, r, color, yaw=0, n=28, t=0.35, mat='Neon', name='Hoop', **kw):
     """an upright ring (outline) made of short blocks, in the plane facing yaw (0 = facing -Z)"""
     a = math.radians(yaw)
     for k in range(n):
         th = 2 * math.pi * k / n
         u, v = math.cos(th) * r, math.sin(th) * r
         add('Block', (2 * math.pi * r / n + 0.06, t, t), (cx + math.cos(a) * u, cy + v, cz - math.sin(a) * u), color, mat,
-            rot=(0, yaw, math.degrees(th) + 90), name=name)
+            rot=(0, yaw, math.degrees(th) + 90), name=name, **kw)
 
 
 def ehoop(cx, cy, cz, rx, ry, color, yaw=0, n=40, t=0.2, mat='Neon', name='EHoop', **kw):
@@ -1080,63 +1080,133 @@ def sovereign(pth, cx, cz, yaw, y0=14.0, H=60.0):
     rx, rz = math.cos(a), -math.sin(a)                                         # the figure's right (seen from the front: viewer's left)
     DRESS, GHOST = (10, 12, 30), tuple(int(v * 0.55 + 40) for v in c)
     dress_h = H * 0.68
-    n = 26
-    for j in range(n):                                                         # the dress: a smooth bell of thin rings, narrow at the shoulders
-        u = j / n
-        d = 9 + (1 - u) ** 1.6 * 26
-        vcyl(cx, y0 + u * dress_h, cz, dress_h / n + 0.05, d, DRESS, 'Neon', name='SovDress')
-    for j in range(n):                                                         # its glowing edge: a faint shell in the Path colour
-        u = j / n
-        d = 10.2 + (1 - u) ** 1.6 * 27.2
-        vcyl(cx, y0 + u * dress_h, cz, dress_h / n + 0.05, d, c, 'Neon', name='SovDressGlow', transp=0.8)
-    vcyl(cx, y0, cz, 0.6, 36, c, 'Neon', name='SovHem', transp=0.3)
-    for j in range(300):                                                       # stars in the dress, all round (the back has them too)
-        u = R.random() ** 0.8
-        d = 9 + (1 - u) ** 1.6 * 26
-        th = math.radians(R.uniform(-180, 180))
-        r_ = d / 2 + 0.7
-        px = cx + (math.sin(th) * rx + math.cos(th) * fx) * r_
-        pz = cz + (math.sin(th) * rz + math.cos(th) * fz) * r_
-        sz = 0.9 if R.random() < 0.12 else R.uniform(0.3, 0.55)
-        add('Ball', (sz, sz, sz), (px, y0 + u * dress_h, pz), R.choice([(255, 255, 255), (220, 230, 255), tuple(min(255, v + 80) for v in c)]), 'Neon', name='SovStar')
-    # the head: a round dark head with the Path's symbol glowing on it
+    # the robe (user: shaped like the Enigmata Sovereign's cloak, edges NOT obvious - style ref ref/robe_style_reference.jpg, drapery
+    # only): long faceted folds that gather at the shoulders and spread to the ground, catching light on some facets, full of
+    # stars, melting into darkness at the hem (no outline, no rim)
+    def euler_xyz(X, Y, Z):                                                    # local axes (world vectors) -> three.js 'XYZ' degrees
+        m13, m23, m33, m12, m11 = Z[0], Z[1] * 0 + Y[2] * 0 + 0, 0, 0, 0
+        R_ = [[X[0], Y[0], Z[0]], [X[1], Y[1], Z[1]], [X[2], Y[2], Z[2]]]
+        ry = math.asin(max(-1, min(1, R_[0][2])))
+        if abs(R_[0][2]) < 0.9999:
+            rx_ = math.atan2(-R_[1][2], R_[2][2]); rz_ = math.atan2(-R_[0][1], R_[0][0])
+        else:
+            rx_ = math.atan2(R_[2][1], R_[1][1]); rz_ = 0
+        return (math.degrees(rx_), math.degrees(ry), math.degrees(rz_))
+
+    def norm(v):
+        l = math.sqrt(sum(q * q for q in v)); return [q / l for q in v]
+
+    def cross(a_, b_):
+        return [a_[1] * b_[2] - a_[2] * b_[1], a_[2] * b_[0] - a_[0] * b_[2], a_[0] * b_[1] - a_[1] * b_[0]]
+
+    top = y0 + dress_h
+    # a dark core so the folds never show through to the stars behind
+    for j in range(16):
+        u = j / 16
+        vcyl(cx, y0 + u * dress_h, cz, dress_h / 16 + 0.05, 6 + (1 - u) ** 1.4 * 12, DRESS, 'Neon', name='SovRobeCore', transp=0.0 if u > 0.2 else 0.3 + (0.2 - u) * 3)
+    NF = 34
+    for k in range(NF):                                                        # the folds: long shards from the shoulders to the ground
+        ph = 2 * math.pi * (k + R.random() * 0.5) / NF
+        rt, rb = 4.0 + R.random() * 1.2, 13.5 + R.random() * 4.5
+        ex, ez = 1.0, 0.8                                                      # oval footprint: wider than deep (like a cloak)
+        def wpt(r, y, ph_):
+            lx, lz = math.cos(ph_) * r * ex, math.sin(ph_) * r * ez
+            return [cx + rx * lx + fx * lz, y, cz + rz * lx + fz * lz]
+        T = wpt(rt, top - R.random() * 3, ph)
+        B = wpt(rb, y0 - 0.5, ph + (R.random() - 0.5) * 0.18)
+        Y = norm([T[0] - B[0], T[1] - B[1], T[2] - B[2]])
+        out = norm([B[0] - cx, 0, B[2] - cz])
+        X = norm(cross(Y, out)); Z = cross(X, Y)
+        rot = euler_xyz(X, Y, Z)
+        Lt = math.dist(T, B)
+        lit = R.random()
+        base = (40, 42, 88) if lit < 0.4 else (64, 68, 128) if lit < 0.75 else (112, 120, 190) if lit < 0.93 else (176, 184, 236)   # some facets catch the light
+        if R.random() < 0.18:
+            base = (150, 70, 44)                                               # an ember-lit fold (Destruction)
+        segs = 6
+        for g in range(segs):                                                  # top to bottom, fading out toward the hem
+            f0, f1 = g / segs, (g + 1) / segs
+            P0 = [T[q] + (B[q] - T[q]) * f0 for q in range(3)]
+            P1 = [T[q] + (B[q] - T[q]) * f1 for q in range(3)]
+            mid = [(P0[q] + P1[q]) / 2 for q in range(3)]
+            wd = 2.6 + 3.6 * (f0 + f1) / 2                                     # wider toward the hem
+            shade = 1.0 - 0.35 * (f0 + f1) / 2                                 # a little darker toward the hem
+            col = tuple(int(v * shade) for v in base)
+            add('Block', (wd, Lt / segs + 0.05, 0.3), tuple(mid), col, 'Neon', rot=rot, name='SovFold',
+                transp=0 if g < 3 else (0.25, 0.55, 0.8)[g - 3])
+    for j in range(260):                                                       # stars caught in the folds
+        u = R.random() ** 0.9
+        r_ = 4.5 + (1 - u) * 13
+        ph_ = R.uniform(0, 2 * math.pi)
+        lx, lz = math.cos(ph_) * r_ * 1.0, math.sin(ph_) * r_ * 0.68
+        sz = 0.8 if R.random() < 0.1 else R.uniform(0.25, 0.5)
+        add('Ball', (sz, sz, sz), (cx + rx * lx + fx * (lz + 0.3), y0 + u * dress_h, cz + rz * lx + fz * (lz + 0.3)),
+            R.choice([(255, 255, 255), (220, 230, 255), (255, 200, 170)]), 'Neon', name='SovStar', transp=0 if u > 0.25 else 0.5)
+    # the head IS the symbol (user): the Destruction mark built in glowing 3D - the broken ring, the lightning crack, the core,
+    # the three flying shards - sitting on the shoulders, no ball behind it
     hy = y0 + dress_h + 9
-    add('Ball', (17, 17, 17), (cx, hy, cz), DRESS, 'Neon', name='SovHead')
-    add('Ball', (18.2, 18.2, 18.2), (cx, hy, cz), c, 'Neon', name='SovHeadGlow', transp=0.85)
-    hoop(cx + fx * 9.0, hy, cz + fz * 9.0, 8.0, (250, 246, 240), yaw=yaw, n=48, t=0.6, name='SovHeadRing')       # the head's bright outline (v2)
-    hoop(cx - fx * 9.0, hy, cz - fz * 9.0, 8.0, (250, 246, 240), yaw=yaw, n=48, t=0.6, name='SovHeadRingBack')  # the plain white head seen from behind
-    # the halo (user's back-view sketch; it belongs in the front view too): an orange ring behind the head, a little higher, with
-    # short spiky rays crossing it
-    hcx, hcz, hcy, HR = cx - fx * 5.0, cz - fz * 5.0, hy + 4.5, 12.5
-    hoop(hcx, hcy, hcz, HR, c, yaw=yaw, n=56, t=0.9, name='SovHalo')
-    for k in range(11):
-        th = math.radians(k * 360 / 11 + 8)
-        u, v = math.cos(th) * HR, math.sin(th) * HR
-        add('Block', (4.2, 0.7, 0.7), (hcx + rx * u, hcy + v, hcz + rz * u), c, 'Neon', rot=(0, yaw, math.degrees(th) + 70), name='SovHaloRay')
-    add('Block', (13, 13, 0.1), (cx + fx * 9.2, hy, cz + fz * 9.2), c, rot=(0, yaw, 0), name='SovSymbol', transp=1,
-        text={'text': '', 'image': f'/shared/marks/mark_{pth}.png', 'bg': None, 'glow': 1.4})
-    vcyl(cx, y0 + dress_h - 0.5, cz, 3, 6, DRESS, 'Neon', name='SovNeck')
-    # arms: from behind the shoulders out wide, elbows bending down, long clawed fingers spread
-    sy = y0 + dress_h - 6
+    SC = 10.5
+    for kind, data, role, w in symbol(pth):
+        col = c if role == 'main' else (255, 214, 190)
+        if kind == 'dot':
+            x, y, r_ = data
+            add('Ball', (2 * r_ * SC + 0.6,) * 3, (cx + rx * x * SC, hy - y * SC, cz + rz * x * SC), (255, 226, 200), 'Neon', name='SovSymCore')
+            continue
+        pts = list(data) + ([data[0]] if kind == 'fill' else [])
+        pts = pts[::4] + [pts[-1]] if len(pts) > 12 else pts
+        thick = 1.1 * w if kind == 'line' else 0.9
+        for (x0, y0_), (x1, y1_) in zip(pts, pts[1:]):
+            L = math.hypot(x1 - x0, y1_ - y0_) * SC
+            if L < 0.05:
+                continue
+            ang = math.degrees(math.atan2(-(y1_ - y0_), x1 - x0))
+            mx, my = (x0 + x1) / 2 * SC, -(y0_ + y1_) / 2 * SC
+            add('Block', (L + thick * 0.8, thick, thick * 0.9), (cx + rx * mx, hy + my, cz + rz * mx), col, 'Neon', rot=(0, yaw, ang), name='SovSym')
+            add('Block', (L + thick * 0.8, thick * 0.4, thick * 0.95), (cx + rx * mx + fx * 0.05, hy + my, cz + rz * mx + fz * 0.05), (255, 214, 190), 'Neon', rot=(0, yaw, ang), name='SovSymHot')
+        if kind == 'fill':
+            gx = sum(q[0] for q in data) / len(data) * SC; gy = -sum(q[1] for q in data) / len(data) * SC
+            add('Ball', (1.3, 1.3, 0.9), (cx + rx * gx, hy + gy, cz + rz * gx), col, 'Neon', name='SovSymShard')
+    add('Ball', (2 * SC + 3, 2 * SC + 3, 6), (cx, hy, cz), c, 'Neon', name='SovSymGlow', transp=0.9)
+    vcyl(cx, y0 + dress_h - 0.5, cz, 3.4, 3.6, DRESS, 'Neon', name='SovNeck')
+    hcx, hcz, hcy, HR = cx - fx * 5.0, cz - fz * 5.0, hy + 3.5, 12.5
+    # the halo (improved): a soft glow band, a thick outer ring and a thin bright inner ring, and a sunburst of tapered spikes
+    # (long and short in turn) radiating out from it
+    P_ = lambda u, v, back=0.0: (hcx + rx * u - fx * back, hcy + v, hcz + rz * u - fz * back)
+    hoop(hcx - fx * 0.4, hcy, hcz - fz * 0.4, HR + 0.4, c, yaw=yaw, n=64, t=3.2, name='SovHaloGlow', transp=0.82)
+    hoop(hcx, hcy, hcz, HR, c, yaw=yaw, n=64, t=1.0, name='SovHalo')
+    hoop(hcx + fx * 0.3, hcy, hcz + fz * 0.3, HR - 1.3, (255, 226, 170), yaw=yaw, n=64, t=0.35, name='SovHaloInner')
+    for k in range(18):
+        th = math.radians(k * 20 + 10)
+        L = 5.0 if k % 2 == 0 else 2.8
+        for seg, (w, l, off) in enumerate(((0.9, L * 0.55, 0.0), (0.55, L * 0.35, L * 0.55), (0.28, L * 0.2, L * 0.9))):   # a spike tapering to a point
+            r_ = HR + 0.5 + off + l / 2
+            add('Block', (l + 0.05, w, w), P_(math.cos(th) * r_, math.sin(th) * r_), c if seg < 2 else (255, 214, 160), 'Neon',
+                rot=(0, yaw, math.degrees(th)), name='SovHaloRay')
+    # arms (user's sketch ref/sovereign_destruction_arms.png): hanging down the sides from the shoulders in a soft curve, opening
+    # out at the hips, hands turned out with the palms up and fingers spread - a natural, open gesture
+    sy = y0 + dress_h - 1.0
+    Q = lambda u, v, d=0.0: (cx + rx * u + fx * d, sy + v, cz + rz * u + fz * d)       # u: out to the figure's right, v: up, d: toward us
+    ARM = GHOST
     for side in (-1, 1):
-        pts = [(4.0, 0.0), (16.0, -1.5), (27.0, -2.5), (29.5, 6.5)]           # (out, up) from the shoulder (user's v2): straight out, then the hands turn UP
-        for (u0, v0), (u1, v1) in zip(pts, pts[1:]):
+        curve = [(4.6, 0.0), (7.2, -2.6), (9.6, -5.8), (12.0, -9.0), (15.2, -10.6), (18.6, -11.6), (22.0, -12.2)]   # pose ref: out and down to the elbow, forearm reaching out almost level
+        for k, ((u0, v0), (u1, v1)) in enumerate(zip(curve, curve[1:])):
             L = math.hypot(u1 - u0, v1 - v0)
-            um, vm = (u0 + u1) / 2, (v0 + v1) / 2
-            ang_ = math.degrees(math.atan2(v1 - v0, u1 - u0)) * (1 if side > 0 else -1)
-            add('Block', (L + 1.4, 2.6, 2.6), (cx + rx * side * um - fx * 3, sy + vm, cz + rz * side * um - fz * 3), GHOST, 'Neon',
-                rot=(0, yaw, ang_ if side > 0 else 180 + ang_), name='SovArm')
-        wx, wy = pts[-1]
-        for f_ in range(5):                                                    # long clawed fingers fanning downward
-            fa = math.radians(55 + f_ * 16) if side > 0 else math.radians(125 - f_ * 16)   # open clawed fingers fanning upward
-            fl = 7.5 - abs(f_ - 2) * 0.8
-            mx, my = wx * side + math.cos(fa) * fl / 2, wy + math.sin(fa) * fl / 2
-            add('Block', (fl, 0.7, 0.7), (cx + rx * mx - fx * 3, sy + my, cz + rz * mx - fz * 3), GHOST, 'Neon',
-                rot=(0, yaw, math.degrees(fa)), name='SovFinger')
-            tx, ty = wx * side + math.cos(fa) * fl, wy + math.sin(fa) * fl
-            add('Block', (1.6, 0.5, 0.5), (cx + rx * tx - fx * 3, sy + ty, cz + rz * tx - fz * 3), (255, 255, 255), 'Neon',
-                rot=(0, yaw, math.degrees(fa) - 25 * side), name='SovClaw')
-    AMBIENT.append({'kind': 'drip', 'center': [cx, y0 + 0.4, cz], 'radius': 17.5, 'height': 30, 'n': 130, 'color': [min(255, int(v * 1.0)) for v in (c[0], c[1] * 0.75, c[2] * 0.5)], 'size': 2.4, 'speed': 9, 'opacity': 0.6})
+            th_ = 3.0 - k * 0.24                                              # strong upper arm tapering toward the wrist
+            ang = math.degrees(math.atan2(v1 - v0, (u1 - u0) * side))
+            add('Block', (L + th_ * 0.5, th_, th_), Q(side * (u0 + u1) / 2, (v0 + v1) / 2), ARM, 'Neon', rot=(0, yaw, ang), name='SovArm')
+            add('Ball', (th_ * 1.04,) * 3, Q(side * u1, v1), ARM, 'Neon', name='SovJoint')
+        wu, wv = curve[-1]
+        add('Block', (2.6, 0.8, 2.4), Q(side * (wu + 1.2), wv + 0.2), ARM, 'Neon', rot=(0, yaw, side * 12), name='SovPalm')   # palm, turned up
+        for f_ in range(4):                                                    # four fingers spread outward, curling a little up
+            d = -0.9 + f_ * 0.6
+            u, v = wu + 2.4, wv + 0.45
+            for l, up in ((1.4, 10), (1.1, 34)):
+                du, dv = math.cos(math.radians(up)) * l, math.sin(math.radians(up)) * l
+                add('Block', (l + 0.1, 0.5, 0.5), Q(side * (u + du / 2), v + dv / 2, d), ARM, 'Neon',
+                    rot=(0, yaw, up if side > 0 else 180 - up), name='SovFinger')
+                u, v = u + du, v + dv
+        add('Block', (1.3, 0.55, 0.55), Q(side * (wu + 1.0), wv + 0.9, 1.3), ARM, 'Neon', rot=(0, yaw, 50 if side > 0 else 130), name='SovThumb')
+    AMBIENT.append({'kind': 'drip', 'center': [cx, y0 + 0.4, cz], 'radius': 14.5, 'height': 30, 'n': 130, 'color': [min(255, int(v * 1.0)) for v in (c[0], c[1] * 0.75, c[2] * 0.5)], 'size': 2.4, 'speed': 9, 'opacity': 0.6})
 
 
 for k, pth in enumerate(PATHS6):                                               # round the sky, facing the middle: a Sovereign where it's
