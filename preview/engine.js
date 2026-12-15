@@ -337,13 +337,14 @@ function buildMap(scene, map) {
   for (const p of map.parts) if (p.name && p.name.startsWith('LampHead')) out.lamps.push(p.pos);
   for (const p of map.parts) {
     if (p.name === 'Baseplate') continue;
-    const key = `${p.color.join(',')}|${p.mat}|${p.transp || 0}|${p.noShadow ? 1 : 0}|${p.dside ? 1 : 0}`;
+    const key = `${p.color.join(',')}|${p.mat}|${p.transp || 0}|${p.noShadow ? 1 : 0}|${p.dside ? 1 : 0}|${p.nofog ? 1 : 0}`;
     if (!groups.has(key)) groups.set(key, { p, geoms: [] });
     groups.get(key).geoms.push(partGeometry(p));
   }
   for (const { p, geoms } of groups.values()) {
     const mesh = new THREE.Mesh(mergeGeometries(geoms), makeMaterial(p.color, p.mat, p.transp));
     if (p.dside) mesh.material.side = THREE.DoubleSide;   // domes / barriers seen from inside too
+    if (p.nofog) mesh.material.fog = false;               // the star sky: no fog greying it
     mesh.userData.label = 'map#' + p.color.map((c) => (c | 0).toString(16).padStart(2, '0')).join('') + '#' + p.mat;
     mesh.castShadow = !p.noShadow && p.mat !== 'Glass';
     mesh.receiveShadow = true;
@@ -375,7 +376,17 @@ function buildMap(scene, map) {
       scene.add(s); out.flames.push(s);
     }
   }
-  for (const f of (map.ambient || []).filter((q) => q.kind !== 'fire')) {
+  out.drips = [];
+  for (const f of (map.ambient || []).filter((q) => q.kind === 'drip')) {    // glowing particles dripping down from a ring (a Sovereign's hem)
+    const n = f.n || 60, R0 = rng(f.seed || Math.round(f.center[0] * 3 + f.center[2] * 5));
+    for (let i = 0; i < n; i++) {
+      const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, color: new THREE.Color(...(f.color || [255, 160, 80]).map((v) => v / 255)), transparent: true, depthWrite: false, fog: false }));   // normal blending: keeps its colour (additive washes to cream)
+      const a = R0() * Math.PI * 2, r = (f.radius || 10) * (0.85 + R0() * 0.15);
+      s.userData = { x: f.center[0] + Math.cos(a) * r, y0: f.center[1], z: f.center[2] + Math.sin(a) * r, h: f.height || 20, ph: R0(), sp: (f.speed || 3) * (0.6 + R0() * 0.8), sz: (f.size || 0.8) * (0.6 + R0() * 0.8), op: f.opacity ?? 0.9 };
+      scene.add(s); out.drips.push(s);
+    }
+  }
+  for (const f of (map.ambient || []).filter((q) => q.kind !== 'fire' && q.kind !== 'drip')) {
     const n = f.n || 60, R0 = rng(f.seed || 7);
     for (let i = 0; i < n; i++) {
       const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: moteTex, color: new THREE.Color(...(f.color || [180, 210, 255]).map((v) => v / 255)), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -1223,6 +1234,12 @@ export async function init() {
       m.material.color.setRGB(col[0], Math.max(0.15, col[1]), Math.max(0.05, col[2]));
       m.material.opacity = Math.min(1, (1 - k) * 1.6) * (0.75 + 0.25 * Math.sin(t * 23 + u.wob));
       m.scale.setScalar(u.sz * (k < 0.2 ? 0.6 + k * 2 : 1 - (k - 0.2) * 0.9));
+    }
+    for (const m of mapInfo.drips) {
+      const u = m.userData, k = ((t * u.sp / u.h) + u.ph) % 1;
+      m.position.set(u.x, u.y0 - k * k * u.h, u.z);                          // falls, speeding up
+      m.material.opacity = (1 - k) * u.op;
+      m.scale.set(u.sz * 0.7, u.sz * (1 + k * 1.4), 1);                       // stretches into a drip as it falls
     }
     for (const m of mapInfo.motes) {
       const u = m.userData, k = ((t * u.sp / u.h) + u.ph) % 1;

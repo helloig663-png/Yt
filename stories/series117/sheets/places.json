@@ -2338,19 +2338,19 @@
    "fov": 64
   },
   {
-   "label": "SKY - a Sovereign",
+   "label": "SKY - the Destruction Sovereign",
    "preset": "night",
    "pos": [
     -700,
-    8,
+    10,
     0
    ],
    "look": [
-    -644,
-    62,
-    97
+    -646,
+    58,
+    93
    ],
-   "fov": 72
+   "fov": 62
   },
   {
    "label": "SKY - looking up",
@@ -2362,10 +2362,10 @@
    ],
    "look": [
     -700,
-    70,
-    60
+    90,
+    50
    ],
-   "fov": 95
+   "fov": 90
   },
   {
    "label": "GREAT HALL - the Path tables",

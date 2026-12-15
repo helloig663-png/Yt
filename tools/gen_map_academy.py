@@ -1070,12 +1070,86 @@ def constellation(path, cx, cy, cz, yaw, scale=30.0):
     add('Cylinder', (0.2, scale * 2.3, scale * 2.3), back, c, 'Neon', rot=(0, yaw + 90, 0), name='ConstHalo', transp=0.9)        # a faint coloured nebula behind it
 
 
-for k, pth in enumerate(PATHS6):
-    ang = k * 60 + 30                                                          # round the camera, facing it
-    ar = math.radians(ang)
-    r = 112
-    constellation(pth, X3 + math.sin(ar) * r, 62 + (k % 2) * 22, math.cos(ar) * r, yaw=ang + 180)
+def sovereign(pth, cx, cz, yaw, y0=14.0, H=60.0):
+    """the DESTRUCTION Sovereign (user's sketch, ref/sovereign_destruction.png): its head is the Path's symbol, a long bell-shaped
+    dress full of stars, arms spread wide behind it as if for a hug (it isn't one) with long clawed fingers, glowing particles
+    dripping from the hem. Tinted in the Path's colour. Faces the room centre (yaw). y0 = the hem, H = hem to the crown."""
+    c = PCOL[pth]
+    a = math.radians(yaw)
+    fx, fz = -math.sin(a), -math.cos(a)                                        # toward the viewer
+    rx, rz = math.cos(a), -math.sin(a)                                         # the figure's right (seen from the front: viewer's left)
+    DRESS, GHOST = (10, 12, 30), tuple(int(v * 0.55 + 40) for v in c)
+    dress_h = H * 0.68
+    n = 26
+    for j in range(n):                                                         # the dress: a smooth bell of thin rings, narrow at the shoulders
+        u = j / n
+        d = 9 + (1 - u) ** 1.6 * 26
+        vcyl(cx, y0 + u * dress_h, cz, dress_h / n + 0.05, d, DRESS, 'Neon', name='SovDress')
+    for j in range(n):                                                         # its glowing edge: a faint shell in the Path colour
+        u = j / n
+        d = 10.2 + (1 - u) ** 1.6 * 27.2
+        vcyl(cx, y0 + u * dress_h, cz, dress_h / n + 0.05, d, c, 'Neon', name='SovDressGlow', transp=0.8)
+    vcyl(cx, y0, cz, 0.6, 36, c, 'Neon', name='SovHem', transp=0.3)
+    for j in range(300):                                                       # stars in the dress, all round (the back has them too)
+        u = R.random() ** 0.8
+        d = 9 + (1 - u) ** 1.6 * 26
+        th = math.radians(R.uniform(-180, 180))
+        r_ = d / 2 + 0.7
+        px = cx + (math.sin(th) * rx + math.cos(th) * fx) * r_
+        pz = cz + (math.sin(th) * rz + math.cos(th) * fz) * r_
+        sz = 0.9 if R.random() < 0.12 else R.uniform(0.3, 0.55)
+        add('Ball', (sz, sz, sz), (px, y0 + u * dress_h, pz), R.choice([(255, 255, 255), (220, 230, 255), tuple(min(255, v + 80) for v in c)]), 'Neon', name='SovStar')
+    # the head: a round dark head with the Path's symbol glowing on it
+    hy = y0 + dress_h + 9
+    add('Ball', (17, 17, 17), (cx, hy, cz), DRESS, 'Neon', name='SovHead')
+    add('Ball', (18.2, 18.2, 18.2), (cx, hy, cz), c, 'Neon', name='SovHeadGlow', transp=0.85)
+    hoop(cx + fx * 9.0, hy, cz + fz * 9.0, 8.0, (250, 246, 240), yaw=yaw, n=48, t=0.6, name='SovHeadRing')       # the head's bright outline (v2)
+    hoop(cx - fx * 9.0, hy, cz - fz * 9.0, 8.0, (250, 246, 240), yaw=yaw, n=48, t=0.6, name='SovHeadRingBack')  # the plain white head seen from behind
+    # the halo (user's back-view sketch; it belongs in the front view too): an orange ring behind the head, a little higher, with
+    # short spiky rays crossing it
+    hcx, hcz, hcy, HR = cx - fx * 5.0, cz - fz * 5.0, hy + 4.5, 12.5
+    hoop(hcx, hcy, hcz, HR, c, yaw=yaw, n=56, t=0.9, name='SovHalo')
+    for k in range(11):
+        th = math.radians(k * 360 / 11 + 8)
+        u, v = math.cos(th) * HR, math.sin(th) * HR
+        add('Block', (4.2, 0.7, 0.7), (hcx + rx * u, hcy + v, hcz + rz * u), c, 'Neon', rot=(0, yaw, math.degrees(th) + 70), name='SovHaloRay')
+    add('Block', (13, 13, 0.1), (cx + fx * 9.2, hy, cz + fz * 9.2), c, rot=(0, yaw, 0), name='SovSymbol', transp=1,
+        text={'text': '', 'image': f'/shared/marks/mark_{pth}.png', 'bg': None, 'glow': 1.4})
+    vcyl(cx, y0 + dress_h - 0.5, cz, 3, 6, DRESS, 'Neon', name='SovNeck')
+    # arms: from behind the shoulders out wide, elbows bending down, long clawed fingers spread
+    sy = y0 + dress_h - 6
+    for side in (-1, 1):
+        pts = [(4.0, 0.0), (16.0, -1.5), (27.0, -2.5), (29.5, 6.5)]           # (out, up) from the shoulder (user's v2): straight out, then the hands turn UP
+        for (u0, v0), (u1, v1) in zip(pts, pts[1:]):
+            L = math.hypot(u1 - u0, v1 - v0)
+            um, vm = (u0 + u1) / 2, (v0 + v1) / 2
+            ang_ = math.degrees(math.atan2(v1 - v0, u1 - u0)) * (1 if side > 0 else -1)
+            add('Block', (L + 1.4, 2.6, 2.6), (cx + rx * side * um - fx * 3, sy + vm, cz + rz * side * um - fz * 3), GHOST, 'Neon',
+                rot=(0, yaw, ang_ if side > 0 else 180 + ang_), name='SovArm')
+        wx, wy = pts[-1]
+        for f_ in range(5):                                                    # long clawed fingers fanning downward
+            fa = math.radians(55 + f_ * 16) if side > 0 else math.radians(125 - f_ * 16)   # open clawed fingers fanning upward
+            fl = 7.5 - abs(f_ - 2) * 0.8
+            mx, my = wx * side + math.cos(fa) * fl / 2, wy + math.sin(fa) * fl / 2
+            add('Block', (fl, 0.7, 0.7), (cx + rx * mx - fx * 3, sy + my, cz + rz * mx - fz * 3), GHOST, 'Neon',
+                rot=(0, yaw, math.degrees(fa)), name='SovFinger')
+            tx, ty = wx * side + math.cos(fa) * fl, wy + math.sin(fa) * fl
+            add('Block', (1.6, 0.5, 0.5), (cx + rx * tx - fx * 3, sy + ty, cz + rz * tx - fz * 3), (255, 255, 255), 'Neon',
+                rot=(0, yaw, math.degrees(fa) - 25 * side), name='SovClaw')
+    AMBIENT.append({'kind': 'drip', 'center': [cx, y0 + 0.4, cz], 'radius': 17.5, 'height': 30, 'n': 130, 'color': [min(255, int(v * 1.0)) for v in (c[0], c[1] * 0.75, c[2] * 0.5)], 'size': 2.4, 'speed': 9, 'opacity': 0.6})
 
+
+for k, pth in enumerate(PATHS6):                                               # round the sky, facing the middle: a Sovereign where it's
+    ang = k * 60 + 30                                                          # designed (Destruction so far), its constellation otherwise
+    ar = math.radians(ang)
+    if pth == 'destruction':
+        sovereign(pth, X3 + math.sin(ar) * 118, math.cos(ar) * 118, yaw=ang, y0=34)
+    else:
+        constellation(pth, X3 + math.sin(ar) * 112, 62 + (k % 2) * 22, math.cos(ar) * 112, yaw=ang + 180)
+
+for p in parts:                                                                # the star sky is fog-free (crisp stars, no grey horizon band)
+    if p['pos'][0] < X3 + SW / 2 + 5:
+        p['nofog'] = True
 out = os.path.join(here, '..', 'shared', 'maps', 'academy.json')
 from zfight_fix import fix_zfighting  # noqa: E402
 fix_zfighting(parts)       # user rule: never any Z-fighting (flush faces of different parts flicker)

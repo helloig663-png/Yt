@@ -105,8 +105,16 @@ but make sure it's consistent": use exactly this mark, same shape and colours, e
 - **Noct**: the hunters' leader, who secretly has the same mark. Part 4.
 - **Destruction Sovereign**: the god who wants Ren captured. Part 3 onward.
 - **Enigmata Sovereign**: the vanished god, appearing as the giant eye. Part 5.
-- **The other six Sovereigns are NOT designed yet** (user). Use the user's placeholder for them (one shared design, tinted in each
-  Path's colour) until they're designed. Only the Enigmata Sovereign has a design. Don't show the Enigmata Sovereign before Part 5.
+- **Destruction Sovereign** (user's improved sketch `ref/sovereign_destruction_v2.png` is the one to follow; v1 `ref/sovereign_destruction.png`):
+  v2: arms go straight OUT from the shoulders, then the hands turn UP with open clawed fingers; the round head has a bright ring
+  outline with the Destruction symbol inside; an ORANGE HALO behind the head (a ring with short spiky rays crossing it, a bit
+  higher than the head), seen from the front and the back (`ref/sovereign_destruction_back.png`: from behind the head is a plain
+  white circle). Otherwise as v1: its HEAD is the Destruction symbol (glowing); a long
+  bell-shaped DRESS filled with stars; ARMS spread wide behind the body like someone opening for a hug (but it isn't one),
+  elbows bent down, long clawed fingers; at the dress's hem, lots of glowing orange PARTICLES dripping down.
+- Sovereign designs arrive one by one from the user (Harmony next). Until a Sovereign is designed it is shown only as its
+  constellation in the sky.
+- Designed so far: Enigmata (the hooded eye), Destruction. Don't show the Enigmata Sovereign before Part 5.
   (Use the hooded Enigmata figure in `ref/` for this: the hood is the giant eye.)
 
 Arc implied by the cast: Part 1 the mark appears and everyone forgets the monster; Part 2 Ren erases Kai's memory
