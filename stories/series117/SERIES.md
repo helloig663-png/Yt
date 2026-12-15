@@ -75,7 +75,8 @@ but make sure it's consistent": use exactly this mark, same shape and colours, e
 Arc implied by the cast: Part 1 the mark appears and everyone forgets the monster; Part 2 Ren erases Kai's memory
 (the Enigmata power touches memory); Part 3 the Destruction Sovereign wants Ren captured, Mr Sable's secrets;
 Part 4 on the run from hunters, Lumi helps him escape, Noct has the same mark; Part 5 the Enigmata Sovereign appears.
-Each character keeps the exact same look in every part (cast specs live in `stories/series117/cast.py` once made).
+Each character keeps the exact same look in every part: specs in `stories/series117/cast.py`, descriptions in `CAST.md`.
+Look of the school: **magic academy** (user's call): capes lined in Path colours, glowing gem clasps, gold trim, crests.
 
 ## Parts so far
 - **Part 1** (`stories/08_series117_part1/script.txt`, user's own script): Pathless Ren saves Milo from a monster at the

@@ -1,0 +1,47 @@
+# Series 117 cast (recurring: same look in every part)
+
+Specs: `cast.py` → `cast_actors.json`. Hair: `new_hair.py` (→ `shared/hair.json`). Faces: `preview/faces.js` (milo, draven, sable).
+Sheets: `cast.jpg` (fronts), `sheets/cast_3d.jpg` (front / 3/4 / side / back), `faces.png`.
+**Magic academy look** (user): students wear navy academy blazers/vests with gold trim, a cape lined in their Path's colour,
+a gold clasp with a glowing gem in the Path colour, a Path crest on the chest and a big Path emblem on the cape's back.
+Path colours: Destruction crimson, The Hunt teal, Erudition blue, Preservation gold, Abundance green, Harmony pink, Enigmata violet.
+
+## Ren (hero)
+- Role: the Pathless noob, swept the training hall. Born with the forgotten Enigmata Path.
+- Look: classic noob, exactly `shared/characters.json` → `ren`. **No uniform** (Pathless: the contrast is the point).
+- After Part 1's ending: `ren_marked` = the Enigmata mark (glowing violet hooded eye with a star pupil) on the back/outside
+  of his RIGHT hand. Same place in every later part.
+
+## Milo (Harmony, little kid, Part 1)
+- Role: the kid Ren saves; the first to forget the monster ("What monster?").
+- Size: 0.78 scale (little). Skin: warm brown. Face **milo** (big sparkly eyes, gap tooth, blush, band-aid on his cheek).
+- Hair **wizard_floppy**: an oversized floppy midnight-blue wizard hat with a pink band, a yellow star on the front and a star
+  pompom on the bent tip, dark curls hugging the back of his head.
+- Outfit: navy/pink argyle sweater vest over a white shirt, pink bow tie, Harmony crest (three linked circles), small navy cape
+  lined pink, pink sleeve stripes, navy shorts, white knee socks with a pink stripe, white sneakers with pink toes.
+
+## Draven (Destruction, the bully, Parts 1-2)
+- Role: strongest Destruction student; freezes in front of the monster.
+- Skin: tan. Face **draven** (narrow eyes, stern brows, smirk, scar through the left brow and eye).
+- Hair **sweatband_spikes** + 3D spikes: short black hair, black sweatband with a crimson stripe, big black spikes with crimson
+  tips swept back.
+- Outfit: open navy academy blazer with crimson lapels and gold trim, sleeves shoved up (crimson cuffs), loose crimson tie over a
+  black tee, Destruction crest (shattered burst), navy cape lined crimson with the burst emblem on the back, spiked steel shoulder
+  guard on the left arm, steel Destruction gauntlet with a glowing crimson stone on the right hand, black fingerless glove (left),
+  crimson studded wristband, black cargo pants with a crimson side stripe, black boots.
+
+## Mr Sable (headmaster, Parts 1 and 3)
+- Role: the headmaster hiding secrets about the mark; goes pale when he sees it.
+- Size 1.06. Skin: brown. Face **sable** (heavy-lidded eyes, stern silver brows, round silver spectacles, wrinkles, never smiles).
+- Hair **mortarboard**: black mortarboard with a gold tassel over slicked silver hair and a low knot; 3D pointed silver goatee and
+  thin mustache.
+- Outfit: long midnight starry robe (silver stars) to the ankles with gold trim, wide sleeves with silver cuffs, a tall stiff mage
+  collar lined **violet** (a quiet Enigmata hint), plum waistcoat, white collar, silver lapels, a long silver chain with an **old
+  silver key** with a glowing violet stone (the forgotten Path's secret), starry cape lined violet with the academy star on the back.
+
+## Later parts (designed when they first appear, then fixed here)
+- Kai (Part 2), Lumi (Preservation, Part 4), Noct (hunters' leader, same mark, Part 4), Destruction Sovereign (Part 3+),
+  Enigmata Sovereign (Part 5: the hooded figure in `ref/`, the hood is the giant eye).
+
+## Background NPCs (keep the same in every shot)
+- Students in the same academy uniform with their Path's colour; teachers in plain dark academy robes with Path-coloured stoles.

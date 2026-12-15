@@ -69,6 +69,20 @@ def main():
         cy = y0 + 0.2 + h * it.get('cy', 0.52)
         dist = it.get('dist', max(4.2, h * 1.75))
         for v in it.get('views', ['front', '3/4', 'side', 'back']):
+            if v in ('back', '3/4 back') and 'actor' in it and 'prop' not in it:
+                # backs lit: a twin turned 180 deg toward the sun, seen from the sunny side (a back in shadow renders black)
+                aid = f'b{i}_{v}'
+                spec = dict(it['actor']); spec['start'] = [x + 23, z, 180]; spec['num'] = None
+                actors[aid] = spec
+                if it.get('face'):
+                    actions.append({'t': 0, 'a': 'face', 'actor': aid, 'face': it['face']})
+                a = math.radians(VIEW[v] - 180)
+                pos = [round(x + 23 + math.sin(a) * dist, 3), round(cy + h * 0.08, 3), round(z - math.cos(a) * dist, 3)]
+                shots.append({'id': f'{i} {v}', 't': round(t, 3), 'd': 0.1, 'ease': 'linear', 'fov': [40, 40],
+                              'from': {'pos': pos, 'look': [x + 23, cy, z]}, 'to': {'pos': pos, 'look': [x + 23, cy, z]}})
+                times.append(round(t + 0.05, 3))
+                t += 0.1
+                continue
             if v in ('top', 'high'):
                 el = math.radians(84 if v == 'top' else 50)
                 pos = [x, round(cy + math.sin(el) * dist, 3), round(z - math.cos(el) * dist, 3)]

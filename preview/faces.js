@@ -20,6 +20,9 @@ export const FACE_STYLES = {
   pell: { eyes: 'kind', brows: 'thin', browColor: '#9a9aa0', glasses: 'cateye', lip: '#8e1f3a', lipFill: true, wrinkles: true, mole: true }, // story 07 Mrs. Pell
   harold_alive: { eyes: 'kind', brows: 'thin', browColor: '#bdbdc2', wrinkles: true, blush: true },                          // story 07: the real Harold in his 1985 photo
   harold: { eyes: 'marble', brows: 'thin', browColor: '#c8c8cc', wrinkles: true, bags: true, grin: true },              // story 07 Harold: wet-marble eyes, too-wide smile
+  milo: { eyes: 'sparkle', blush: true, gap: true, brows: 'thin', bandage: true },                                     // Series 117 Milo: little kid, band-aid on his cheek
+  draven: { eyes: 'narrow', brows: 'stern', smirk: true, scar: true, bags: true },                                     // Series 117 Draven: Destruction bully, scar through his left brow
+  sable: { eyes: 'lidded', brows: 'stern', browColor: '#b9b9c0', glasses: 'round', glassColor: '#c9ccd4', wrinkles: true, noSmile: true }, // Series 117 headmaster (3D goatee in layers)
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
 // talk: 0 = the emotion's own mouth; 1..3 = talking mouth shapes (slightly open .. wide), eyes and brows keep the emotion
@@ -103,7 +106,9 @@ export function drawFace(g, style, kind, S = 256, talk = 0) {
     line([[cx - EX + 16, EY - 6], [cx + EX - 16, EY - 6]], 3.5, '#2a1a22');
     for (const s of [-1, 1]) line([[cx + s * (EX + 22), EY - 14], [cx + s * (EX + 34), EY + 30], [cx + s * (EX + 40), EY + 80]], 2, '#c9a54a');  // glasses chain
   }
-  else if (F.glasses && F.glasses !== 'half') for (const s of [-1, 1]) { g.strokeStyle = '#6b4a2a'; g.lineWidth = 3.5; g.beginPath(); g.arc(cx + s * EX, EY, 19, 0, 7); g.stroke(); if (s === 1) line([[cx - EX + 19, EY - 2], [cx + EX - 19, EY - 2]], 3, '#6b4a2a'); }
+  else if (F.glasses && F.glasses !== 'half') for (const s of [-1, 1]) { g.strokeStyle = F.glassColor || '#6b4a2a'; g.lineWidth = 3.5; g.beginPath(); g.arc(cx + s * EX, EY, 19, 0, 7); g.stroke(); if (s === 1) line([[cx - EX + 19, EY - 2], [cx + EX - 19, EY - 2]], 3, F.glassColor || '#6b4a2a'); }
+  if (F.scar) { const x = cx - EX; line([[x - 6, EY - 34], [x + 4, EY - 14]], 4, '#8a3a32'); line([[x + 7, EY + 6], [x + 13, EY + 20]], 4, '#8a3a32'); for (const t of [0.3, 0.7]) { const ax = x - 6 + 10 * t, ay = EY - 34 + 20 * t; line([[ax - 5, ay + 2], [ax + 5, ay - 2]], 2.5, '#8a3a32'); } }
+  if (F.bandage) { g.save(); g.translate(cx + 46, EY + 34); g.rotate(-0.5); g.fillStyle = '#f0c48e'; g.strokeStyle = '#b8875a'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(-22, -8, 44, 16, 8); g.fill(); g.stroke(); g.fillStyle = '#e2a874'; g.fillRect(-7, -6, 14, 12); g.fillStyle = 'rgba(150,100,60,0.6)'; for (const dx of [-15, -11, 11, 15]) for (const dy of [-3, 3]) { g.beginPath(); g.arc(dx, dy, 1.2, 0, 7); g.fill(); } g.restore(); }
   if (kind === 'sad') fillE(cx + EX + 5, EY + 28, 4.5, 8, '#5ab4ff');
   if (kind === 'cry') for (const sd of [-1, 1]) {   // two tear streams running from the eyes down the cheeks
     g.strokeStyle = 'rgba(90,180,255,0.9)'; g.lineWidth = 7; g.beginPath(); g.moveTo(cx + sd * (EX - 2), EY + 8); g.quadraticCurveTo(cx + sd * (EX + 6), EY + 40, cx + sd * (EX + 2), EY + 70); g.stroke();

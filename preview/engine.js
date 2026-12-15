@@ -430,7 +430,7 @@ function texFromCanvas(c) {
 
 const _layerMats = new Map();
 function layerMaterial(L) {
-  const key = JSON.stringify([L.c, L.fabric, L.fabric ? L.size : 0]);
+  const key = JSON.stringify([L.c, L.fabric, L.fabric ? L.size : 0, L.glow || 0]);
   if (_layerMats.has(key)) return _layerMats.get(key);
   let mat;
   if (L.fabric) {
@@ -439,7 +439,8 @@ function layerMaterial(L) {
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.repeat.set(Math.max(0.5, Math.max(L.size[0], L.size[2]) / 2), Math.max(0.5, L.size[1] / 2));
     mat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
-  } else mat = new THREE.MeshStandardMaterial({ color: rgb(L.c || [200, 200, 200]), roughness: L.shiny ? 0.3 : 0.8, metalness: L.shiny ? 0.6 : 0 });
+  } else mat = new THREE.MeshStandardMaterial({ color: rgb(L.c || [200, 200, 200]), roughness: L.shiny ? 0.3 : 0.8, metalness: L.shiny ? 0.6 : 0,
+    emissive: L.glow ? rgb(L.c || [200, 200, 200]) : 0x000000, emissiveIntensity: L.glow || 0 });   // glow: emblems / marks that light up (Studio: Neon)
   _layerMats.set(key, mat);
   return mat;
 }

@@ -253,7 +253,7 @@ function ActorBuilder.build(id, spec, hairStyles, cfg)
 				p.Name = "Layer" .. i
 				p.Size = Vector3.new(L.size[1], L.size[2], L.size[3])
 				p.Color = c3(L.fabric and L.fabric.color or L.c)
-				p.Material = L.shiny and Enum.Material.Metal or (L.fabric and Enum.Material.Fabric or Enum.Material.SmoothPlastic)
+				p.Material = L.glow and Enum.Material.Neon or (L.shiny and Enum.Material.Metal or (L.fabric and Enum.Material.Fabric or Enum.Material.SmoothPlastic))
 				p.TopSurface = Enum.SurfaceType.Smooth
 				p.BottomSurface = Enum.SurfaceType.Smooth
 				p.CanCollide = false
