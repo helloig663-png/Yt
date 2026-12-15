@@ -430,9 +430,16 @@ function texFromCanvas(c) {
 
 const _layerMats = new Map();
 function layerMaterial(L) {
-  const key = JSON.stringify([L.c, L.fabric, L.fabric ? L.size : 0, L.glow || 0]);
+  const key = JSON.stringify([L.c, L.fabric, L.fabric ? L.size : 0, L.glow || 0, L.img || '']);
   if (_layerMats.has(key)) return _layerMats.get(key);
   let mat;
+  if (L.img) {   // a picture on a flat decal (transparent PNG): Path marks on skin, enamel badges. glow lights it from inside.
+    const t = new THREE.Texture(IMAGES[L.img]); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true;
+    mat = new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: 0.03, depthWrite: false, roughness: L.shiny ? 0.35 : 0.7, metalness: L.shiny ? 0.3 : 0,
+      emissive: L.glow ? 0xffffff : 0x000000, emissiveMap: L.glow ? t : null, emissiveIntensity: L.glow || 0, polygonOffset: true, polygonOffsetFactor: -2 });
+    _layerMats.set(key, mat);
+    return mat;
+  }
   if (L.fabric) {
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
     fabricSwatch(cv, L.fabric, 7);
@@ -495,12 +502,13 @@ function buildActor(spec, hairStyles, seed) {
       if (L.shape === 'ball') geo = new THREE.SphereGeometry(0.5, 24, 16);
       else if (L.shape === 'cyl') geo = new THREE.CylinderGeometry(0.5 * (L.taper ?? 1), 0.5, 1, 28);
       else if (L.shape === 'wedge') geo = wedgeGeometry(1, 1, 1);
+      else if (L.shape === 'decal') { geo = new THREE.PlaneGeometry(1, 1); geo.rotateY(Math.PI); }   // faces -Z (the part's front) before rot; size z unused
       else geo = new THREE.BoxGeometry(1, 1, 1);
       const m = mesh(geo, layerMaterial(L));
       m.userData.part = 'layer' + spec.layers.indexOf(L) + ':' + L.on + ':' + (L.shape || 'block');
       m.scale.set(...L.size); m.position.set(...L.pos);
       if (L.rot) m.rotation.set(...L.rot.map((d) => d * DEG));
-      if (L.noShadow) m.castShadow = false;
+      if (L.noShadow || L.shape === 'decal') m.castShadow = false;
       (parents[L.on] || torso).add(m);
     }
   }
@@ -697,6 +705,7 @@ export async function init() {
     const scan = (parts) => { for (const q of parts || []) if (q.text && q.text.image) urls.add(q.text.image); };
     for (const k in models) scan(models[k]);
     scan(map.parts);
+    for (const k in story.actors || {}) for (const L of story.actors[k].layers || []) if (L.img) urls.add(L.img);   // layer pictures (Path marks, badges)
     await Promise.all([...urls].map((u) => new Promise((res) => { const im = new Image(); im.onload = () => { IMAGES[u] = im; res(); }; im.onerror = res; im.src = u; })));
   }
 

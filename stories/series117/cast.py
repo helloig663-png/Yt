@@ -19,20 +19,17 @@ NAVY, WHITE, SILVER = [34, 40, 74], [246, 246, 244], [206, 210, 220]
 ZF = -0.5 - T - 0.035       # just in front of a coat / vest front panel
 
 
-def crest(path, x=-0.55, y=0.42, z=ZF):
-    """the Path crest: a shield patch in the Path colour with a white symbol (sits on a blazer / vest front)."""
-    c, w = PATH[path], [250, 250, 250]
-    out = [_p('torso', [0.46, 0.4, 0.04], [x, y + 0.04, z], c=c),
-           _p('torso', [0.33, 0.33, 0.04], [x, y - 0.14, z], rot=[0, 0, 45], c=c)]
-    zs = z - 0.03
-    if path == 'destruction':      # a shattered burst
-        out += [_p('torso', [0.3, 0.05, 0.03], [x, y, zs], rot=[0, 0, a], c=w) for a in (20, -40, 80)]
-    elif path == 'harmony':        # three linked circles
-        out += [_p('torso', [0.12, 0.12, 0.03], [x + dx, y + dy, zs], c=w, shape='ball') for dx, dy in ((-0.08, -0.04), (0.08, -0.04), (0, 0.09))]
-    elif path == 'enigmata':       # the hooded eye
-        out += [_p('torso', [0.3, 0.13, 0.03], [x, y - 0.02, zs], c=w, shape='ball'), _p('torso', [0.09, 0.09, 0.02], [x, y - 0.02, zs - 0.015], c=[20, 16, 30], shape='ball'),
-                _p('torso', [0.34, 0.1, 0.03], [x, y + 0.1, zs], c=[196, 170, 246])]
-    return out
+def crest(path, x=-0.55, y=0.42, z=ZF, size=0.46):
+    """the Path badge on the chest: enamel + gold medallion with the glowing Path symbol (shared/marks/badge_<path>.png)."""
+    return [_p('torso', [size, size, 0.01], [x, y, z - 0.01], c=PATH.get(path, [200, 200, 200]), shape='decal',
+               img=f'/shared/marks/badge_{path}.png', glow=0.35, shiny=True)]
+
+
+def hand_mark(path, arm='rarm', size=0.6, glow=0.7, y=-0.62):
+    """a Path mark on the outside of the hand (right arm: +X side, left arm: -X side), glowing like it's under the skin"""
+    sx = 1 if arm == 'rarm' else -1
+    return [_p(arm, [size, size, 0.01], [sx * 0.512, y, 0], rot=[0, -90 * sx, 0], c=PATH[path], shape='decal',
+               img=f'/shared/marks/mark_{path}.png', glow=glow)]
 
 
 GOLD = [222, 180, 70]
@@ -54,21 +51,13 @@ def cape(outer, lining, gem, length=2.9, flare=6, z0=0.5 + 2 * T + 0.03, collar=
     return out
 
 
-def back_emblem(path, y=0.2, z=0.5 + 2 * T + 0.03 + 0.2, size=1.0, sym=None):
-    """a big Path emblem on the back of a cape: a gold ring with the Path colour inside and a white symbol"""
-    c, w = PATH.get(path, [60, 56, 100]), [250, 250, 250]
-    zz = z + 0.06
-    out = [_p('torso', [0.9 * size, 0.04, 0.9 * size], [0, y, zz], rot=[90, 0, 0], c=GOLD, shape='cyl'),
-           _p('torso', [0.76 * size, 0.04, 0.76 * size], [0, y, zz + 0.02], rot=[90, 0, 0], c=c, shape='cyl')]
-    z2 = zz + 0.05
-    if path == 'destruction':
-        out += [_p('torso', [0.6 * size, 0.08 * size, 0.03], [0, y, z2], rot=[0, 0, a], c=w) for a in (20, -40, 80)]
-    elif path == 'harmony':
-        out += [_p('torso', [0.2 * size, 0.2 * size, 0.03], [dx * size, y + dy * size, z2], c=w, shape='ball') for dx, dy in ((-0.13, -0.07), (0.13, -0.07), (0, 0.14))]
-    else:  # a silver eight-point star (the academy itself)
-        out += [_p('torso', [0.12 * size, 0.6 * size, 0.03], [0, y, z2], rot=[0, 0, a], c=w) for a in (0, 45, 90, 135)]
-    return out
-
+def back_emblem(path, y=0.2, cape_len=3.0, flare=6, z0=0.5 + 2 * T + 0.03, size=1.1):
+    """a big Path badge on the back of a cape, lying on the tilted outer panel"""
+    s_ = math.sin(math.radians(flare))
+    yc, zc = 1.0 - cape_len / 2, z0 + cape_len / 2 * s_ + 0.04
+    z = zc - (y - yc) * math.tan(math.radians(flare)) + T / 2 + 0.012
+    return [_p('torso', [size, size, 0.01], [0, y, z], rot=[-flare, 180, 0], c=PATH.get(path, [200, 200, 200]), shape='decal',
+               img=f'/shared/marks/badge_{path}.png', glow=0.3, shiny=True)]
 
 def gold_trim(open_w, length=2.0, depth=1):
     """gold piping down both edges of an open blazer / robe front"""
@@ -88,7 +77,7 @@ milo = {"name": "Milo", "role": "the little kid Ren saves; first to forget the m
         "pants": {"style": "shorts", "color": NAVY, "socks": [250, 250, 250], "socksStripe": PINK, "socksHigh": True}, "shoes": [240, 240, 244], "num": None,
         "layers": vest({'color': NAVY, 'color2': PINK, 'color3': [250, 250, 250], 'pattern': 'argyle'}, v_depth=0.6, open_w=0.66)
         + bowtie(PINK, y=0.84, z=-0.6) + crest('harmony', x=-0.56, y=0.1)
-        + cape({'color': NAVY}, PINK, PINK, length=2.6, collar=False) + back_emblem('harmony', y=0.1, z=0.5 + 2 * T + 0.03 + 0.12, size=0.9)
+        + cape({'color': NAVY}, PINK, PINK, length=2.6, collar=False) + back_emblem('harmony', y=0.1, cape_len=2.6, size=0.95) + hand_mark('harmony', 'rarm', size=0.38, y=-0.79)
         + [ring(a, PINK, 0.12, h=0.1, grow=0.02) for a in ('rarm', 'larm')]                     # pink stripe on the sleeves
         + [_p(leg, [0.64, 0.22, 0.4], [0, -0.92, -0.42], c=PINK) for leg in ('rleg', 'lleg')]}  # sneaker toe caps
 
@@ -110,14 +99,13 @@ draven = {"name": "Draven", "role": "the strongest Destruction student; the bull
           "pants": {"style": "pants", "color": [36, 36, 40], "stripe": CRIM}, "shoes": [24, 22, 22], "num": None,
           "layers": tie(CRIM, z=-0.56)
           + coat({'color': NAVY}, length=2.0, open_w=0.86) + lapels(CRIM, 0.86)
-          + sleeves({'color': NAVY}, 1.05, cuff=CRIM, cuff_h=0.2) + crest('destruction', x=-0.62, y=0.42) + gold_trim(0.86)
-          + cape({'color': NAVY}, CRIM, CRIM, length=3.0) + back_emblem('destruction', y=0.2, z=0.5 + 2 * T + 0.03 + 0.12)
+          + sleeves({'color': NAVY}, 1.05, cuff=CRIM, cuff_h=0.2) + crest('destruction', x=-0.76, y=0.36, size=0.4) + gold_trim(0.86)
+          + cape({'color': NAVY}, CRIM, CRIM, length=3.0) + back_emblem('destruction', y=0.2, cape_len=3.0) + hand_mark('destruction', 'larm', size=0.44, y=-0.74)
           + [_p('larm', [1.3, 0.5, 1.3], [0, 0.86, 0], c=[64, 64, 72], shape='ball', shiny=True),              # spiked shoulder guard
              _p('larm', [1.36, 0.1, 1.36], [0, 0.72, 0], c=CRIM, shape='cyl')]
           + [cone('larm', 0.2, 0.36, [x, 1.16, z], [rx, 0, rz], [180, 180, 190]) for x, z, rx, rz in ((-0.3, 0, 0, 30), (0, -0.25, -25, 0), (0, 0.25, 25, 0))]
           + [_p('rarm', [1.24, 0.46, 1.24], [0, -0.74, 0], c=[64, 64, 72], shiny=True),                     # Destruction gauntlet
              _p('rarm', [0.18, 0.18, 0.1], [0, -0.74, -0.65], c=CRIM, shape='ball', glow=0.9)]
-          + [ring('larm', [20, 20, 22], -0.8, h=0.34, grow=0.02)]                                              # fingerless glove
           + [ring('larm', CRIM, -0.5, h=0.16, grow=0.07)]
           + [_p('larm', [0.08, 0.08, 0.08], [s * 0.37, -0.5, z], c=SILVER, shape='ball', shiny=True) for s in (-1, 1) for z in (-0.2, 0.2)]
           + [_p(leg, [0.24, 0.3, 0.06], [0.52 if leg == 'rleg' else -0.52, -0.1, -0.1], rot=[0, 90, 0], c=[30, 30, 34]) for leg in ('rleg', 'lleg')]  # cargo pockets
@@ -143,7 +131,7 @@ sable = {"name": "Mr Sable", "role": "the headmaster hiding secrets about the ma
          + necklace(SILVER, n=13, r=0.36, z=-0.68, bead=0.06) + key
          + gold_trim(0.62, depth=2)
          + cape(ROBE, PATH['enigmata'], [230, 230, 250], length=3.4, flare=5, z0=0.5 + 3 * T + 0.05, collar=False)
-         + back_emblem('academy', y=0.25, z=0.5 + 3 * T + 0.05 + 0.13, size=1.1)
+         + back_emblem('academy', y=0.25, cape_len=3.4, flare=5, z0=0.5 + 3 * T + 0.05, size=1.15)
          + [_p('torso', [0.9, 0.9, T], [s_ * 0.7, 1.4, 0.2], rot=[-10, s_ * 25, s_ * -20], c=[30, 28, 52]) for s_ in (-1, 1)]       # tall stiff mage collar
          + [_p('torso', [0.86, 0.86, T], [s_ * 0.68, 1.4, 0.12], rot=[-10, s_ * 25, s_ * -20], c=PATH['enigmata']) for s_ in (-1, 1)]
          + [_p('head', [0.3, 0.42, 0.22], [0, -0.5, -0.5], c=[200, 200, 206], shape='ball'),          # goatee
@@ -157,12 +145,7 @@ for spec, spread in ((milo, 0.06), (draven, 0.08), (sable, 0.16)):
 # Ren after Part 1's ending: the Enigmata mark burning on the back of his right hand (glowing violet hooded eye)
 VIO = PATH['enigmata']
 ren_marked = copy.deepcopy(ren)
-ren_marked['layers'] = [_p('rarm', [0.5, 0.04, 0.5], [0.52, -0.62, 0], rot=[0, 0, 90], c=[40, 24, 70], shape='cyl'),              # dark ring
-                        _p('rarm', [0.42, 0.04, 0.42], [0.535, -0.62, 0], rot=[0, 0, 90], c=VIO, shape='cyl', glow=1.4),      # glowing violet
-                        _p('rarm', [0.04, 0.16, 0.34], [0.55, -0.64, 0], c=[250, 246, 255], shape='ball', glow=0.6),        # the eye white
-                        _p('rarm', [0.04, 0.12, 0.12], [0.56, -0.64, 0], c=[24, 14, 40], shape='ball'),                     # pupil
-                        _p('rarm', [0.04, 0.05, 0.05], [0.57, -0.64, 0], rot=[45, 0, 0], c=[250, 246, 255], glow=1.0),       # the star in it
-                        _p('rarm', [0.04, 0.1, 0.4], [0.55, -0.5, 0], c=[196, 170, 246], shape='ball', glow=0.8)]            # the hood over the eye
+ren_marked['layers'] = hand_mark('enigmata', 'rarm', size=0.66, glow=0.7)   # glow is raised in the burning shot
 
 A = {"ren": ren, "milo": milo, "draven": draven, "sable": sable, "ren_marked": ren_marked}
 json.dump(A, open(f'{D}/cast_actors.json', 'w'), indent=1)

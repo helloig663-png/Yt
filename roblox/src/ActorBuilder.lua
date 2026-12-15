@@ -260,6 +260,17 @@ function ActorBuilder.build(id, spec, hairStyles, cfg)
 				p.CanQuery = false
 				p.Massless = true
 				p.CastShadow = not L.noShadow
+				if L.shape == "decal" then
+					-- a picture layer (Path mark / badge): an invisible thin part carrying a Decal on its front.
+					-- Upload shared/marks/<file>.png to Roblox and put the asset id in L.asset ("rbxassetid://...").
+					p.Size = Vector3.new(L.size[1], L.size[2], 0.02)
+					p.Transparency = 1
+					p.CastShadow = false
+					local d = Instance.new("Decal")
+					d.Face = Enum.NormalId.Front
+					d.Texture = L.asset or ""
+					d.Parent = p
+				end
 				local turn = CFrame.new()
 				if L.shape == "ball" then
 					local mesh = Instance.new("SpecialMesh")

@@ -7,6 +7,21 @@ A multi-part series (Part 1, Part 2, Part 3 …) picked as genre 4 in "start vid
 - It's a series, so it comes in parts. Each part picks up where the last one ended.
 - Every part ends on a **cliffhanger** that makes viewers want the next part.
 
+## The Path marks (user's icon set, built by `tools/path_marks.py` -> `shared/marks/`)
+Sheet: `sheets/marks.jpg`. Every Path has one symbol and one colour, the same in every part:
+- Destruction (orange-red): a broken ring split by a lightning crack, a dot in the middle, three triangles flying off.
+- The Hunt (teal): a target (two rings, centre dot) with an arrow shot through it diagonally.
+- Erudition (blue): an open book with lines on its pages and a white four-point star above it.
+- Preservation (gold): a shield inside a shield, a small cream shield in the middle.
+- Abundance (green): a sprout with two leaves on a ground line, a pale green drop above it.
+- Harmony (pink): three overlapping rings with a white music note in the middle.
+- **Enigmata (violet, improved)**: a ring broken at the bottom where a drip hangs, a solid violet hood draped over a white
+  almond eye, a dark pupil with a glowing four-point star, shards breaking off the ring. Matches the hooded-eye logo.
+- Academy (silver): an eight-point star in a ring of seven dots (one per Path). On Mr Sable's cape (not Enigmata: he hides it).
+Two versions each: `mark_<path>.png` = the glowing mark on a hand (as if lit under the skin); `badge_<path>.png` = an enamel
+medallion with a bevelled gold rim for uniforms (chest badge + big badge on the cape's back).
+Marks sit on the OUTSIDE of the hand: Ren right hand, Milo right hand, Draven left hand (his right wears the gauntlet).
+
 ## Lore (from the user)
 - **Ren was born with the Enigmata path.** It's his from birth, not something he finds or joins.
 - **The path itself is long forgotten.** Nobody around him knows what it is any more.
