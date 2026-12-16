@@ -284,6 +284,9 @@ def add_models(M, P):
         return d
 
     M['barrier'] = barrier()
+    # one hex piece of the barrier (for the shatter): the same glowing gold disc, origin at its centre, facing -Z
+    M['barrier_shard'] = [P('Cylinder', [0.08, 1.35, 1.35], [0, 0, 0], GOLDG, 'Neon', rot=[0, 90, 0], transp=0.45),
+                          P('Cylinder', [0.1, 1.45, 1.45], [0, 0, 0.04], [255, 240, 190], 'Neon', rot=[0, 90, 0], transp=0.75)]
     M['barrier_cracked'] = barrier(True)
 
     # ---- Destruction training: a boulder and its two halves

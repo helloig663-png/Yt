@@ -178511,6 +178511,58 @@
 "transp": 0.82
 }
 ],
+"barrier_shard": [
+{
+"shape": "Cylinder",
+"size": [
+0.08,
+1.35,
+1.35
+],
+"pos": [
+0,
+0,
+0
+],
+"mat": "Neon",
+"color": [
+255,
+214,
+110
+],
+"rot": [
+0,
+90,
+0
+],
+"transp": 0.45
+},
+{
+"shape": "Cylinder",
+"size": [
+0.1,
+1.45,
+1.45
+],
+"pos": [
+0,
+0,
+0.04
+],
+"mat": "Neon",
+"color": [
+255,
+240,
+190
+],
+"rot": [
+0,
+90,
+0
+],
+"transp": 0.75
+}
+],
 "barrier_cracked": [
 {
 "shape": "Cylinder",
