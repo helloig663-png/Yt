@@ -302,6 +302,8 @@ def add_models(M, P):
             d.append(P('Hex', [0.09, 2 * r * 0.9, 2 * r * 0.9], [x, y, 0], GOLDG, 'Neon', rot=[0, 90, 0], transp=0.62))
             d.append(P('Hex', [0.05, 2 * r * 1.0, 2 * r * 1.0], [x, y, 0.06], [255, 244, 200], 'Neon', rot=[0, 90, 0], transp=0.3))
         R = 3.45
+        # one glowing hexagonal panel behind the honeycomb, right out to the rim: cells, panel and rim are one connected shield
+        d.append(P('Hex', [0.06, 2 * R, 2 * R], [0, 3.4, 0.12], GOLDG, 'Neon', rot=[0, 90, 0], transp=0.72))
         for k in range(6):                                                  # the rim: six glowing bars round the big hexagon
             a0, a1 = math.radians(k * 60), math.radians(k * 60 + 60)
             x0, y0, x1, y1 = math.cos(a0) * R, math.sin(a0) * R, math.cos(a1) * R, math.sin(a1) * R

@@ -322,7 +322,7 @@ function signPlane(p) {
   lines.forEach((ln, i) => g.fillText(ln, c.width / 2, c.height / 2 + (i - (lines.length - 1) / 2) * fs * 1.15, c.width * 0.92));
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const back = face === 'Back', top = face === 'Top';
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * 0.96, (top ? sz : sy) * 0.92), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, transparent: p.text.bg === null, polygonOffset: true, polygonOffsetFactor: -2,
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * 0.96, (top ? sz : sy) * 0.92), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, transparent: p.text.bg === null, depthWrite: p.text.bg !== null, polygonOffset: true, polygonOffsetFactor: -2,
     emissive: p.text.glow ? 0xffffff : 0x000000, emissiveMap: p.text.glow ? tex : null, emissiveIntensity: p.text.glow || 0 }));   // text.glow: stained glass, glowing marks
   const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rot || [0, 0, 0]).map((d) => d * DEG), 'XYZ'));
   const off = new THREE.Vector3(0, top ? sy / 2 + 0.01 : 0, top ? 0 : (back ? 1 : -1) * (sz / 2 + 0.02)).applyQuaternion(q);
