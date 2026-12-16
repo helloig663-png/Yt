@@ -118,7 +118,10 @@ but make sure it's consistent": use exactly this mark, same shape and colours, e
   elbows bent down, long clawed fingers; at the dress's hem, lots of glowing orange PARTICLES dripping down.
 - Sovereign designs arrive one by one from the user (Harmony next). Until a Sovereign is designed it is shown only as its
   constellation in the sky.
-- Designed so far: Enigmata (the hooded eye), Destruction.
+- **Harmony Sovereign** (user): the same as Destruction (symbol head - the Harmony rings in 3D, halo, faceted starry robe fading at
+  the hem, dripping particles), all in Harmony pink, but the HANDS are clasped in front at belly height with the fingers
+  interlaced (`ref/sovereign_harmony_hands.jpg`).
+- Designed so far: Enigmata (the hooded eye), Destruction, Harmony.
 - **Sky layout** (user, `ref/sky_layout.png`): Destruction (left) and Harmony (right) stand BIG in front, side by side (they matter
   most); Hunt, Erudition, Preservation and Abundance are small and far, high up behind them. Don't show the Enigmata Sovereign before Part 5.
   (Use the hooded Enigmata figure in `ref/` for this: the hood is the giant eye.)

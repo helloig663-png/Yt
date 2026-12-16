@@ -1160,7 +1160,7 @@ def constellation(path, cx, cy, cz, yaw, scale=30.0):
     add('Cylinder', (0.2, scale * 2.3, scale * 2.3), back, c, 'Neon', rot=(0, yaw + 90, 0), name='ConstHalo', transp=0.9)        # a faint coloured nebula behind it
 
 
-def sovereign(pth, cx, cz, yaw, y0=14.0, H=60.0):
+def sovereign(pth, cx, cz, yaw, y0=14.0, H=60.0, arms='open'):
     """the DESTRUCTION Sovereign (user's sketch, ref/sovereign_destruction.png): its head is the Path's symbol, a long bell-shaped
     dress full of stars, arms spread wide behind it as if for a hug (it isn't one) with long clawed fingers, glowing particles
     dripping from the hem. Tinted in the Path's colour. Faces the room centre (yaw). y0 = the hem, H = hem to the crown."""
@@ -1212,7 +1212,7 @@ def sovereign(pth, cx, cz, yaw, y0=14.0, H=60.0):
         lit = R.random()
         base = (40, 42, 88) if lit < 0.4 else (64, 68, 128) if lit < 0.75 else (112, 120, 190) if lit < 0.93 else (176, 184, 236)   # some facets catch the light
         if R.random() < 0.18:
-            base = (150, 70, 44)                                               # an ember-lit fold (Destruction)
+            base = (150, 70, 44) if pth == 'destruction' else tuple(int(v * 0.62) for v in c)   # folds lit in the Path's colour (embers for Destruction)
         segs = 6
         for g in range(segs):                                                  # top to bottom, fading out toward the hem
             f0, f1 = g / segs, (g + 1) / segs
@@ -1277,33 +1277,55 @@ def sovereign(pth, cx, cz, yaw, y0=14.0, H=60.0):
     sy = y0 + dress_h - 1.0
     Q = lambda u, v, d=0.0: (cx + rx * u + fx * d, sy + v, cz + rz * u + fz * d)       # u: out to the figure's right, v: up, d: toward us
     ARM = GHOST
-    for side in (-1, 1):
-        curve = [(4.6, 0.0), (7.2, -2.6), (9.6, -5.8), (12.0, -9.0), (15.2, -10.6), (18.6, -11.6), (22.0, -12.2)]   # pose ref: out and down to the elbow, forearm reaching out almost level
-        for k, ((u0, v0), (u1, v1)) in enumerate(zip(curve, curve[1:])):
-            L = math.hypot(u1 - u0, v1 - v0)
-            th_ = 3.0 - k * 0.24                                              # strong upper arm tapering toward the wrist
-            ang = math.degrees(math.atan2(v1 - v0, (u1 - u0) * side))
-            add('Block', (L + th_ * 0.5, th_, th_), Q(side * (u0 + u1) / 2, (v0 + v1) / 2), ARM, 'Neon', rot=(0, yaw, ang), name='SovArm')
-            add('Ball', (th_ * 1.04,) * 3, Q(side * u1, v1), ARM, 'Neon', name='SovJoint')
-        wu, wv = curve[-1]
-        add('Block', (2.6, 0.8, 2.4), Q(side * (wu + 1.2), wv + 0.2), ARM, 'Neon', rot=(0, yaw, side * 12), name='SovPalm')   # palm, turned up
-        for f_ in range(4):                                                    # four fingers spread outward, curling a little up
-            d = -0.9 + f_ * 0.6
-            u, v = wu + 2.4, wv + 0.45
-            for l, up in ((1.4, 10), (1.1, 34)):
-                du, dv = math.cos(math.radians(up)) * l, math.sin(math.radians(up)) * l
-                add('Block', (l + 0.1, 0.5, 0.5), Q(side * (u + du / 2), v + dv / 2, d), ARM, 'Neon',
-                    rot=(0, yaw, up if side > 0 else 180 - up), name='SovFinger')
-                u, v = u + du, v + dv
-        add('Block', (1.3, 0.55, 0.55), Q(side * (wu + 1.0), wv + 0.9, 1.3), ARM, 'Neon', rot=(0, yaw, 50 if side > 0 else 130), name='SovThumb')
-    AMBIENT.append({'kind': 'drip', 'center': [cx, y0 + 0.4, cz], 'radius': 14.5, 'height': 30, 'n': 130, 'color': [min(255, int(v * 1.0)) for v in (c[0], c[1] * 0.75, c[2] * 0.5)], 'size': 2.4, 'speed': 9, 'opacity': 0.6})
+    if arms == 'open':                                                         # Destruction: arms out wide, open hands palms up
+        for side in (-1, 1):
+            curve = [(4.6, 0.0), (7.2, -2.6), (9.6, -5.8), (12.0, -9.0), (15.2, -10.6), (18.6, -11.6), (22.0, -12.2)]   # pose ref: out and down to the elbow, forearm reaching out almost level
+            for k, ((u0, v0), (u1, v1)) in enumerate(zip(curve, curve[1:])):
+                L = math.hypot(u1 - u0, v1 - v0)
+                th_ = 3.0 - k * 0.24                                              # strong upper arm tapering toward the wrist
+                ang = math.degrees(math.atan2(v1 - v0, (u1 - u0) * side))
+                add('Block', (L + th_ * 0.5, th_, th_), Q(side * (u0 + u1) / 2, (v0 + v1) / 2), ARM, 'Neon', rot=(0, yaw, ang), name='SovArm')
+                add('Ball', (th_ * 1.04,) * 3, Q(side * u1, v1), ARM, 'Neon', name='SovJoint')
+            wu, wv = curve[-1]
+            add('Block', (2.6, 0.8, 2.4), Q(side * (wu + 1.2), wv + 0.2), ARM, 'Neon', rot=(0, yaw, side * 12), name='SovPalm')   # palm, turned up
+            for f_ in range(4):                                                    # four fingers spread outward, curling a little up
+                d = -0.9 + f_ * 0.6
+                u, v = wu + 2.4, wv + 0.45
+                for l, up in ((1.4, 10), (1.1, 34)):
+                    du, dv = math.cos(math.radians(up)) * l, math.sin(math.radians(up)) * l
+                    add('Block', (l + 0.1, 0.5, 0.5), Q(side * (u + du / 2), v + dv / 2, d), ARM, 'Neon',
+                        rot=(0, yaw, up if side > 0 else 180 - up), name='SovFinger')
+                    u, v = u + du, v + dv
+            add('Block', (1.3, 0.55, 0.55), Q(side * (wu + 1.0), wv + 0.9, 1.3), ARM, 'Neon', rot=(0, yaw, 50 if side > 0 else 130), name='SovThumb')
+    else:                                                                      # Harmony (user, ref/sovereign_harmony_hands.jpg): hands clasped in front at the belly, fingers interlaced
+        def limb(P0, P1, th_):
+            Y = norm([P1[q] - P0[q] for q in range(3)])
+            X = cross(Y, [fx, 0, fz]) if abs(Y[1]) < 0.99 else [rx, 0, rz]
+            X = norm(X); Z = cross(X, Y)
+            add('Block', (th_, math.dist(P0, P1) + th_ * 0.5, th_), tuple((P0[q] + P1[q]) / 2 for q in range(3)), ARM, 'Neon', rot=euler_xyz(X, Y, Z), name='SovArm')
+            add('Ball', (th_ * 1.04,) * 3, tuple(P1), ARM, 'Neon', name='SovJoint')
+        for side in (-1, 1):                                                   # shoulder -> elbow at the side -> wrist meeting in front of the belly
+            pts = [Q(side * 4.8, 0.0, 0.0), Q(side * 7.6, -5.0, 1.2), Q(side * 8.4, -9.5, 3.2), Q(side * 5.2, -12.2, 6.4), Q(side * 1.6, -12.8, 8.0)]
+            for k, (P0, P1) in enumerate(zip(pts, pts[1:])):
+                limb(list(P0), list(P1), 3.0 - k * 0.3)
+        # the clasped hands: two palms meeting, fingers laced across one another, thumbs crossed on top
+        for side in (-1, 1):
+            add('Block', (2.0, 2.4, 1.1), Q(side * 0.95, -12.9, 8.3), ARM, 'Neon', rot=(0, yaw, side * 8), name='SovPalm')
+        for f_ in range(4):
+            for side in (-1, 1):
+                v = -13.9 + f_ * 0.62 + (0.31 if side > 0 else 0)
+                add('Block', (2.6, 0.46, 0.5), Q(-side * 0.35, v, 8.95), ARM if f_ % 2 == 0 else tuple(min(255, int(q * 1.12)) for q in ARM), 'Neon',
+                    rot=(0, yaw, side * 6), name='SovFinger')
+        for side in (-1, 1):
+            add('Block', (1.6, 0.5, 0.5), Q(side * 0.4, -11.4, 8.7), ARM, 'Neon', rot=(0, yaw, -side * 20), name='SovThumb')
+    AMBIENT.append({'kind': 'drip', 'center': [cx, y0 + 0.4, cz], 'radius': 14.5, 'height': 30, 'n': 130, 'color': [int(v) for v in ((c[0], c[1] * 0.75, c[2] * 0.5) if pth == 'destruction' else c)], 'size': 2.4, 'speed': 9, 'opacity': 0.6})
 
 
 # the sky layout (user's sketch ref/sky_layout.png): DESTRUCTION (left) and HARMONY (right) stand big in front, side by side -
 # they matter most in the story - and the other four Sovereigns are small and far, high up behind them. All face the camera
 # spot (X3, 8, 0) looking +Z. A Sovereign that isn't designed yet is shown as its constellation in its place.
 sovereign('destruction', X3 + 30, 92, yaw=0, y0=26)                          # +X is the viewer's LEFT (camera looks +Z)
-sky_symbol('harmony', X3 - 30, 70, 92, yaw=0, SC=17, motes=70)              # Harmony's symbol holds its place until the user sends its design
+sovereign('harmony', X3 - 30, 92, yaw=0, y0=26, arms='clasped')             # same build as Destruction, hands clasped at the belly
 for k, (pth, x, y) in enumerate((('hunt', 62, 140), ('erudition', 20, 154), ('preservation', -22, 152), ('abundance', -64, 138))):
     sky_symbol(pth, X3 + x, y, 140, yaw=0, SC=9, motes=30)
 

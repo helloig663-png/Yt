@@ -9,11 +9,11 @@ Done and approved / in progress:
 - Props (`tools/models_s117.py`): the Crawler monster, arena wall (+cracked, rubble), broom, Book of Paths, sorting crystal (stands in
   the dais cradle at (420, 7.8, 30)), magic bow + arrow, barrier, boulder, lens, glow book, flowers.
 - Sovereigns: Destruction designed (`ref/sovereign_destruction*.png`, pose ref, robe style ref) - big, front LEFT in the sky shot.
-  Harmony - big, front RIGHT; design coming from the user (its symbol holds the spot). Hunt/Erudition/Preservation/Abundance =
+  Harmony - big, front RIGHT; designed (same as Destruction, pink, hands clasped at the belly, fingers interlaced). Hunt/Erudition/Preservation/Abundance =
   their 3D symbols, small, high behind. Enigmata not shown before Part 5.
 
 Sky shot plan (told the user): open low looking UP (tilt-up reveal through the stars to the Sovereigns), push in on Destruction
 and Harmony, a slow orbit; camera spot (-700, 8, 0) looking +Z.
 
-Next steps: Harmony Sovereign design (user) -> script approval -> build story.json (build_story.py + make.sh) -> review sheets ->
+Next steps: script approval -> build story.json (build_story.py + make.sh) -> review sheets ->
 ask for the voiceover -> re-time -> render -> QA -> deliver.
