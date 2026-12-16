@@ -23,75 +23,138 @@ def add_models(M, P):
     OBS, OBS_L, OBS_D = [56, 50, 70], [92, 86, 112], [36, 32, 46]
     BONE, GLOW, GLOW2 = [236, 230, 214], [168, 118, 255], [244, 236, 255]   # violet glow: a quiet hint of the forgotten Path
 
+    def _euler(X, Y, Z):                                                       # local axes (world) -> three.js 'XYZ' degrees
+        R_ = [[X[0], Y[0], Z[0]], [X[1], Y[1], Z[1]], [X[2], Y[2], Z[2]]]
+        ry = math.asin(max(-1, min(1, R_[0][2])))
+        if abs(R_[0][2]) < 0.9999:
+            rx_, rz_ = math.atan2(-R_[1][2], R_[2][2]), math.atan2(-R_[0][1], R_[0][0])
+        else:
+            rx_, rz_ = math.atan2(R_[2][1], R_[1][1]), 0
+        return [round(math.degrees(rx_), 2), round(math.degrees(ry), 2), round(math.degrees(rz_), 2)]
+
+    def _n(v):
+        l = math.sqrt(sum(q * q for q in v)); return [q / l for q in v]
+
+    def _x(a, b):
+        return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+    def seg(A, B, w, d, col, mat='Slate', shape='Block', **kw):
+        """a limb piece from point A to point B (its length along local Y), w wide, d deep"""
+        Y = _n([B[q] - A[q] for q in range(3)])
+        X = _n(_x(Y, [0, 0, 1])) if abs(Y[2]) < 0.95 else _n(_x(Y, [1, 0, 0]))
+        Z = _x(X, Y)
+        return P(shape, [w, math.dist(A, B) + min(w, d) * 0.4, d], [(A[q] + B[q]) / 2 for q in range(3)], col, mat, rot=_euler(X, Y, Z), **kw)
+
     def crawler(jaw=0):
+        """the arena monster (improved): a hunched brute that crawls on long front arms. Dark armoured hide with lighter bevelled
+        plates, a bone-white skull mask with a heavy brow and six eyes burning violet in their sockets, three-part curved horns,
+        bone ribs along the flanks, violet crystal clusters down the spine, hooked claws, a long spiked tail, glowing cracks.
+        Limbs: armL/armR (shoulders), legL/legR (hips), jaw, tail. Claw raise = armR [110,0,0]. Front = -Z."""
+        HIDE, PLATE, DEEP = [58, 50, 72], [96, 88, 116], [34, 30, 44]
+        BONE, BONE_D, GLOW, EYE = [232, 226, 210], [188, 180, 160], [176, 120, 255], [246, 236, 255]
         d = []
-        # ---- body: a hunched chest, a long armoured back, the belly low
-        d += [P('Block', [7.2, 5.4, 6.4], [0, 6.6, -1.6], OBS, 'Slate'),
-              P('Block', [6.4, 4.4, 7.6], [0, 6.0, 4.6], OBS, 'Slate', rot=[-8, 0, 0]),
-              P('Block', [5.6, 2.2, 10.0], [0, 3.9, 1.8], OBS_D, 'Slate')]
-        # back armour plates (overlapping, tipped back) with crystal spikes along the spine
-        for k in range(6):
-            z = -3.4 + k * 2.2
-            y = 9.4 - abs(k - 1.5) * 0.35
-            d.append(P('Block', [6.8 - k * 0.35, 0.8, 2.8], [0, y, z], OBS_L, 'Slate', rot=[-12, 0, 0]))
-            h = 2.6 - abs(k - 1.5) * 0.3
-            d.append(P('Wedge', [0.8, h, 1.6], [0, y + h / 2 + 0.3, z + 0.2], GLOW, 'Neon', rot=[0, 0, 0]))
+        # ---- body: thorax under a big shoulder hump, abdomen, hips, a dark belly
+        d += [P('Block', [8.4, 6.0, 7.0], [0, 7.8, -2.0], HIDE, 'Slate'),
+              P('Ball', [10.0, 5.6, 7.6], [0, 10.6, -1.2], HIDE, 'Slate'),
+              P('Block', [6.8, 4.8, 8.6], [0, 6.8, 5.2], HIDE, 'Slate', rot=[-10, 0, 0]),
+              P('Block', [6.2, 4.2, 4.2], [0, 6.4, 9.2], HIDE, 'Slate'),
+              P('Block', [5.6, 1.8, 13.0], [0, 4.4, 2.6], DEEP, 'Slate')]
+        for k, y in enumerate((9.6, 7.9, 6.2)):                                # layered chest plates, each with a bevelled lighter edge
+            d.append(P('Block', [6.6 - k * 0.6, 1.7, 0.7], [0, y, -5.62 - k * 0.06], PLATE, 'Slate', rot=[10, 0, 0]))
+            d.append(P('Block', [6.7 - k * 0.6, 0.18, 0.76], [0, y + 0.8, -5.66 - k * 0.06], BONE_D, 'Slate', rot=[10, 0, 0]))
+        for s in (-1, 1):                                                      # bone ribs curving round the flanks
+            for k in range(5):
+                d.append(P('Block', [0.5, 3.4 - k * 0.2, 0.7], [s * 3.78, 6.8, -2.6 + k * 1.75], BONE_D, 'Slate', rot=[0, 0, s * 14]))
+        for k in range(7):                                                     # armour plates down the back + violet crystal clusters
+            z = -3.0 + k * 2.1
+            y = 12.6 - k * 0.75 if k < 2 else 11.4 - (k - 2) * 0.55
+            w = 7.4 - k * 0.55
+            d.append(P('Block', [w, 0.9, 2.9], [0, y, z], PLATE, 'Slate', rot=[-12, 0, 0]))
+            d.append(P('Block', [w + 0.1, 0.2, 0.3], [0, y + 0.2, z - 1.4], BONE_D, 'Slate', rot=[-12, 0, 0]))
+            h = 3.4 - k * 0.35
+            d.append(P('Wedge', [0.9, h, 1.7], [0, y + h / 2 + 0.4, z + 0.2], GLOW, 'Neon'))
             for s in (-1, 1):
-                d.append(P('Wedge', [0.6, h * 0.6, 1.2], [s * 2.2, y + h * 0.3 + 0.2, z + 0.3], OBS_L, 'Slate', rot=[0, 0, s * 18]))
-        # glowing cracks across the chest and flanks (it is made of something breaking)
-        for x0, y0, x1, y1 in ((-2.6, 8.4, -0.6, 6.0), (-0.6, 6.0, -1.4, 4.6), (1.2, 8.8, 2.4, 6.6), (2.4, 6.6, 1.6, 5.0)):
-            L = math.hypot(x1 - x0, y1 - y0)
-            d.append(P('Block', [L, 0.18, 0.1], [(x0 + x1) / 2, (y0 + y1) / 2, -4.83], GLOW, 'Neon', rot=[0, 0, math.degrees(math.atan2(y1 - y0, x1 - x0))]))
+                d.append(P('Wedge', [0.6, h * 0.65, 1.2], [s * 0.9, y + h * 0.3 + 0.3, z + 0.4], GLOW, 'Neon', rot=[0, 0, s * 24]))
+                d.append(P('Wedge', [0.5, h * 0.5, 1.0], [s * (w / 2 - 0.4), y + h * 0.2 + 0.1, z + 0.4], PLATE, 'Slate', rot=[0, 0, s * 30]))
+        for path in (((-3.0, 9.6), (-1.2, 7.6), (-2.0, 5.6)), ((2.6, 9.4), (1.4, 7.4), (2.4, 5.4))):   # cracks across the chest
+            for (x0, y0), (x1, y1) in zip(path, path[1:]):
+                d.append(P('Block', [math.hypot(x1 - x0, y1 - y0) + 0.1, 0.2, 0.1], [(x0 + x1) / 2, (y0 + y1) / 2, -5.98], GLOW, 'Neon',
+                           rot=[10, 0, math.degrees(math.atan2(y1 - y0, x1 - x0))]))
+        for s in (-1, 1):                                                      # cracks along the flanks
+            for (z0, y0), (z1, y1) in (((0.5, 8.8), (2.6, 7.2)), ((2.6, 7.2), (5.0, 8.0)), ((5.0, 8.0), (7.6, 6.6))):
+                d.append(P('Block', [0.1, 0.2, math.hypot(z1 - z0, y1 - y0) + 0.1], [s * 4.24, (y0 + y1) / 2, (z0 + z1) / 2], GLOW, 'Neon',
+                           rot=[-math.degrees(math.atan2(y1 - y0, z1 - z0)), 0, 0]))
+        # ---- head: a neck, the skull under a bone-white mask, a heavy brow, six eyes in sockets, curved horns
+        d += [P('Block', [3.8, 3.2, 3.8], [0, 7.6, -6.4], HIDE, 'Slate', rot=[18, 0, 0]),
+              P('Block', [4.8, 3.4, 5.4], [0, 7.0, -9.4], HIDE, 'Slate'),
+              P('Block', [4.3, 0.7, 5.8], [0, 8.85, -9.8], BONE, 'Slate', rot=[8, 0, 0]),             # skull mask over the top
+              P('Block', [5.2, 0.9, 1.2], [0, 9.05, -12.0], BONE, 'Slate', rot=[-8, 0, 0]),           # heavy brow over the eyes
+              P('Block', [3.8, 1.6, 3.0], [0, 6.75, -13.2], HIDE, 'Slate'),                           # snout (below the eyes)
+              P('Block', [3.6, 1.4, 0.4], [0, 6.8, -14.72], BONE, 'Slate'),                           # bone plate on the snout
+              P('Ball', [0.5, 0.3, 0.3], [-0.7, 6.95, -14.95], DEEP), P('Ball', [0.5, 0.3, 0.3], [0.7, 6.95, -14.95], DEEP)]   # nostrils
         for s in (-1, 1):
-            for y0, z0, y1, z1 in ((8.2, 1.0, 6.4, 3.4), (6.4, 3.4, 7.0, 6.4)):
-                L = math.hypot(y1 - y0, z1 - z0)
-                d.append(P('Block', [0.1, 0.18, L], [s * 3.62, (y0 + y1) / 2, (z0 + z1) / 2], GLOW, 'Neon', rot=[-math.degrees(math.atan2(y1 - y0, z1 - z0)), 0, 0]))
-        # ---- head: long skull low in front, six glowing eyes, horns swept back, a jaw full of teeth
-        HZ = -6.6
-        d += [P('Block', [4.2, 3.0, 4.6], [0, 6.2, HZ], OBS, 'Slate'),
-              P('Block', [3.4, 1.4, 2.0], [0, 5.6, HZ - 3.0], OBS, 'Slate'),
-              P('Block', [4.4, 0.7, 4.8], [0, 7.8, HZ + 0.2], OBS_L, 'Slate', rot=[6, 0, 0])]
-        for s in (-1, 1):
-            for k, (x, y) in enumerate(((1.0, 6.9), (1.65, 6.35), (1.2, 5.75))):
-                d.append(P('Ball', [0.55 - k * 0.08] * 2 + [0.3], [s * x, y, HZ - 2.32], GLOW2, 'Neon'))
-                d.append(P('Ball', [0.85 - k * 0.1] * 2 + [0.2], [s * x, y, HZ - 2.28], GLOW, 'Neon', transp=0.5))
-            for k in range(4):   # horns: stacked, curving back and up
-                d.append(P('Cylinder', [1.4, 0.9 - k * 0.18, 0.9 - k * 0.18], [s * (2.0 + k * 0.5), 7.8 + k * 0.7, HZ + 1.2 + k * 1.0], BONE,
-                           rot=[0, 90 + s * 30, 35 + k * 12]))
-        # the mouth (closed): upper teeth hang from the snout (bottom y 4.9) down to the jaw top (4.3); the lower teeth stand up
-        # from the jaw OUTSIDE the upper row, so no two teeth or plates ever share a plane
-        jp = [0, 4.3, HZ + 1.6]                                       # the jaw hinges at the back of the skull
-        d.append(P('Block', [3.8, 0.9, 5.0], [0, 3.85, HZ - 1.0], OBS_D, 'Slate', tag='jaw', pivot=jp))
-        d.append(P('Block', [2.9, 0.06, 3.9], [0, 4.33, HZ - 1.4], [120, 40, 70], tag='jaw', pivot=jp))   # tongue / mouth inside
-        for k in range(6):
-            for s_ in (-1, 1):
-                d.append(P('Wedge', [0.26, 0.58, 0.4], [s_ * 1.72, 4.6, HZ - 3.2 + k * 0.75], BONE, tag='jaw', pivot=jp))
-                d.append(P('Wedge', [0.3, 0.58, 0.4], [s_ * 1.42, 4.6, HZ - 3.3 + k * 0.75], BONE, rot=[180, 0, 0]))
-            d.append(P('Wedge', [0.32, 0.58, 0.36], [-1.2 + k * 0.48, 4.6, HZ - 3.5], BONE, tag='jaw', pivot=jp))
-        # ---- front arms: shoulder -> elbow (out) -> forearm down -> a hand with three long bone claws
-        for s, tag in ((-1, 'armL'), (1, 'armR')):
-            sp = [s * 3.9, 7.6, -2.6]
-            d += [P('Ball', [2.6, 2.6, 2.6], sp, OBS_L, 'Slate', tag=tag, pivot=sp),
-                  P('Block', [1.8, 4.2, 1.8], [s * 4.5, 5.6, -3.0], OBS, 'Slate', rot=[14, 0, s * -14], tag=tag, pivot=sp),
-                  P('Block', [1.6, 4.0, 1.6], [s * 4.8, 2.2, -4.0], OBS, 'Slate', rot=[-12, 0, 0], tag=tag, pivot=sp),
-                  P('Block', [2.0, 0.8, 2.0], [s * 4.8, 0.45, -4.6], OBS_D, 'Slate', tag=tag, pivot=sp)]
-            for k in (-1, 0, 1):
-                d.append(P('Wedge', [0.36, 0.5, 2.6], [s * 4.8 + k * 0.6, 0.35, -6.4], BONE, rot=[0, k * 10, 0], tag=tag, pivot=sp))
-            d.append(P('Block', [0.08, 2.4, 0.12], [s * 4.8 + s * 0.82, 2.6, -4.0], GLOW, 'Neon', rot=[-12, 0, 0], tag=tag, pivot=sp))   # a crack down the arm
-        # ---- back legs: thick, bent, clawed feet
-        for s, tag in ((-1, 'legL'), (1, 'legR')):
-            hp = [s * 3.2, 5.6, 6.2]
-            d += [P('Block', [2.2, 4.0, 3.0], [s * 3.8, 4.6, 6.8], OBS, 'Slate', rot=[-20, 0, 0], tag=tag, pivot=hp),
-                  P('Block', [1.6, 3.4, 1.6], [s * 3.9, 1.8, 7.8], OBS, 'Slate', rot=[16, 0, 0], tag=tag, pivot=hp),
-                  P('Block', [2.0, 0.8, 2.6], [s * 3.9, 0.4, 7.2], OBS_D, 'Slate', tag=tag, pivot=hp)]
-            for k in (-1, 0, 1):
-                d.append(P('Wedge', [0.34, 0.45, 1.4], [s * 3.9 + k * 0.6, 0.3, 5.6], BONE, tag=tag, pivot=hp))
-        # ---- tail: segments tapering back and down, a crystal at the tip
-        tp = [0, 5.4, 9.6]
+            for k, (x, y, r) in enumerate(((0.95, 8.3, 0.62), (1.85, 8.15, 0.52), (1.45, 7.7, 0.42))):   # above the snout, under the brow
+                d.append(P('Ball', [r * 1.5, r * 1.3, 0.3], [s * x, y, -12.18], DEEP))                 # socket
+                d.append(P('Ball', [r, r * 0.85, 0.3], [s * x, y, -12.3], EYE, 'Neon'))                # burning eye
+                d.append(P('Ball', [r * 1.6, r * 1.4, 0.2], [s * x, y, -12.34], GLOW, 'Neon', transp=0.55))
+            hp = [s * 2.0, 8.6, -8.2]                                          # three-part horns curving back and up
+            prev = hp
+            for k, (dx, dy, dz) in enumerate(((0.9, 1.2, 1.4), (0.6, 1.4, 1.6), (0.2, 1.5, 1.2))):
+                nxt = [prev[0] + s * dx, prev[1] + dy, prev[2] + dz]
+                d.append(seg(prev, nxt, 1.0 - k * 0.25, 1.0 - k * 0.25, BONE if k else BONE_D))
+                prev = nxt
+        # ---- the mouth: upper teeth hang from the snout/skull bottom (y 5.95), the jaw closes under them, lower teeth outside the upper row
+        jp = [0, 5.6, -7.8]
+        d.append(P('Block', [4.1, 1.1, 6.2], [0, 5.0, -10.7], DEEP, 'Slate', tag='jaw', pivot=jp))
+        d.append(P('Block', [4.2, 0.3, 6.3], [0, 4.4, -10.7], BONE_D, 'Slate', tag='jaw', pivot=jp))          # jaw bone edge
+        d.append(P('Block', [3.0, 0.06, 4.8], [0, 5.58, -10.9], [130, 40, 70], tag='jaw', pivot=jp))          # tongue
         for k in range(7):
-            w = 2.8 - k * 0.34
-            d.append(P('Block', [w, w * 0.8, 2.2], [0, 5.0 - k * 0.55, 10.4 + k * 1.9], OBS if k % 2 else OBS_L, 'Slate', rot=[14, 0, 0], tag='tail', pivot=tp))
-        d.append(P('Wedge', [0.6, 1.6, 1.2], [0, 2.2, 23.8], GLOW, 'Neon', rot=[90, 0, 0], tag='tail', pivot=tp))
+            z = -13.9 + k * 0.82
+            for s in (-1, 1):
+                d.append(P('Wedge', [0.34, 0.62, 0.44], [s * 1.62, 5.6, z], BONE, tag='jaw', pivot=jp))          # lower teeth (up)
+                d.append(P('Wedge', [0.36, 0.62, 0.44], [s * 1.32, 5.63, z + 0.2], BONE, rot=[180, 0, 0]))     # upper teeth (down)
+        for k in range(5):
+            d.append(P('Wedge', [0.36, 0.7, 0.4], [-1.0 + k * 0.5, 5.6, -14.35], BONE, tag='jaw', pivot=jp))   # front lower fangs
+        # ---- front arms (long, powerful): shoulder pad, upper arm, forearm, a hand with three hooked claws
+        for s, tag in ((-1, 'armL'), (1, 'armR')):
+            sp = [s * 4.8, 9.2, -2.6]
+            el, wr = [s * 6.7, 4.8, -3.8], [s * 6.3, 1.1, -5.6]
+            d += [P('Ball', [3.8, 3.6, 3.8], sp, PLATE, 'Slate', tag=tag, pivot=sp),
+                  P('Block', [3.9, 0.3, 3.9], [sp[0], sp[1] + 1.4, sp[2]], BONE_D, 'Slate', tag=tag, pivot=sp),
+                  seg(sp, el, 2.6, 2.6, HIDE, tag=tag, pivot=sp),
+                  P('Ball', [2.4, 2.4, 2.4], el, HIDE, 'Slate', tag=tag, pivot=sp),
+                  seg(el, wr, 2.2, 2.2, HIDE, tag=tag, pivot=sp),
+                  P('Block', [2.8, 1.1, 2.8], [wr[0], 0.65, wr[2] - 0.3], DEEP, 'Slate', tag=tag, pivot=sp)]
+            d.append(seg([el[0] + s * 1.0, el[1] - 0.2, el[2]], [wr[0] + s * 0.95, wr[1] + 0.6, wr[2]], 0.14, 0.14, GLOW, 'Neon', tag=tag, pivot=sp))   # a glowing vein
+            for k in (-1, 0, 1):                                               # hooked claws: forward, then curling down
+                x0 = wr[0] + k * 0.85
+                p0, p1, p2, p3 = [x0, 0.9, wr[2] - 1.4], [x0, 1.1, wr[2] - 2.6], [x0, 0.8, wr[2] - 3.6], [x0, 0.2, wr[2] - 4.1]
+                for (A, B), w in zip(((p0, p1), (p1, p2), (p2, p3)), (0.5, 0.38, 0.24)):
+                    d.append(seg(A, B, w, w, BONE, 'Slate', tag=tag, pivot=sp))
+        # ---- back legs: thigh, a reversed shin, a clawed foot
+        for s, tag in ((-1, 'legL'), (1, 'legR')):
+            hp_ = [s * 3.4, 6.6, 8.8]
+            kn, an = [s * 4.4, 3.8, 6.6], [s * 4.3, 1.2, 9.6]
+            d += [P('Ball', [3.2, 3.2, 3.6], hp_, HIDE, 'Slate', tag=tag, pivot=hp_),
+                  seg(hp_, kn, 2.4, 2.8, HIDE, tag=tag, pivot=hp_), P('Ball', [2.1, 2.1, 2.1], kn, HIDE, 'Slate', tag=tag, pivot=hp_),
+                  seg(kn, an, 1.7, 1.7, HIDE, tag=tag, pivot=hp_),
+                  P('Block', [2.2, 0.9, 3.0], [an[0], 0.55, an[2] - 0.8], DEEP, 'Slate', tag=tag, pivot=hp_)]
+            for k in (-1, 0, 1):
+                x0 = an[0] + k * 0.7
+                d.append(seg([x0, 0.7, an[2] - 2.1], [x0, 0.6, an[2] - 3.3], 0.36, 0.36, BONE, tag=tag, pivot=hp_))
+                d.append(seg([x0, 0.6, an[2] - 3.3], [x0, 0.15, an[2] - 3.8], 0.24, 0.24, BONE, tag=tag, pivot=hp_))
+        # ---- the tail: long, dipping low then rising, spiked, a crystal at its tip
+        tp = [0, 6.4, 11.0]
+        pts = [[0, 6.2, 11.0]]
+        for k in range(10):
+            pts.append([0, 6.2 - 0.55 * k + 0.05 * k * k, 11.0 + (k + 1) * 1.7])
+        for k, (A, B) in enumerate(zip(pts, pts[1:])):
+            w = 2.8 - k * 0.24
+            d.append(seg(A, B, w, w * 0.85, HIDE if k % 2 else PLATE, tag='tail', pivot=tp))
+            if k % 2 == 0:
+                d.append(P('Wedge', [0.4, 0.9 - k * 0.05, 0.8], [0, (A[1] + B[1]) / 2 + w * 0.42 + 0.3, (A[2] + B[2]) / 2], GLOW, 'Neon', tag='tail', pivot=tp))
+        tip = pts[-1]
+        d.append(P('Block', [1.1, 1.1, 1.1], [tip[0], tip[1] + 0.4, tip[2] + 0.6], GLOW, 'Neon', rot=[35.26, 45, 0], tag='tail', pivot=tp))
         return d
 
     M['crawler'] = crawler()

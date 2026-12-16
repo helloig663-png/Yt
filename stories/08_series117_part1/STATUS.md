@@ -1,7 +1,7 @@
 # Series 117 Part 1 - status (pick up here next session)
 
 Done and approved / in progress:
-- Script: first person (Ren, "I") in `script.txt`, 359 words. **Waiting for the user's final "approved".**
+- Script: APPROVED - the user's third-person version in `script.txt` (352 words), with "the power" and "But Ren was".
 - Cast (`stories/series117/cast.py`, CAST.md, sheets): Ren, Ren (marked), Milo, Draven, Mr Sable. Path marks + badges (`tools/path_marks.py`).
 - Map `academy` (`tools/gen_map_academy.py`): courtyard + castle, Erudition tower + study (book of light), Destruction arena, Hunt range,
   great hall (Path tables, dais, emblem), training hall, Preservation bastion + golden dome, Abundance greenhouse, Harmony pavilion,
@@ -15,5 +15,5 @@ Done and approved / in progress:
 Sky shot plan (told the user): open low looking UP (tilt-up reveal through the stars to the Sovereigns), push in on Destruction
 and Harmony, a slow orbit; camera spot (-700, 8, 0) looking +Z.
 
-Next steps: script approval -> build story.json (build_story.py + make.sh) -> review sheets ->
+Next steps: (script APPROVED, third person, both fixes) build story.json (build_story.py + make.sh) -> review sheets ->
 ask for the voiceover -> re-time -> render -> QA -> deliver.
