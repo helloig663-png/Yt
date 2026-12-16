@@ -961,7 +961,7 @@ export async function init() {
         const prev = st.limbs[e.limb] || [0, 0, 0], u = (EASE[e.ease] || EASE.inout)(clamp01((t - e.t) / (e.d || 0.4)));
         st.limbs[e.limb] = prev.map((v, i) => lerp(v, e.rot[i], u)); continue;
       }
-      if (e.a === 'move' && e.stomp && t < e.t + (e.d || 1)) st.stomp = { ph: (t - e.t) * (e.freq || 4.5) * Math.PI, amp: e.stomp };
+      if (e.a === 'move' && e.stomp && t < e.t + (e.d || 1)) st.stomp = { ph: (t - e.t) * (e.freq || 4.5) * Math.PI, amp: e.stomp, sway: e.sway };
       if (e.a === 'wobble') { const lt2 = t - e.t; if (lt2 < (e.d || 0.5)) { const k = 1 - lt2 / (e.d || 0.5); st.roll = (e.amp || 10) * Math.sin(lt2 * 34) * k; st.pitch = (e.amp || 10) * 0.5 * Math.sin(lt2 * 27 + 1) * k; } }
       else if (e.a === 'laugh') {   // a big creature laughing: rocks back (nose up) and bounces, easing in and out
         const lt2 = t - e.t, d2 = e.d || 1;
@@ -1014,7 +1014,9 @@ export async function init() {
         P.m.lastOpacity = st.opacity;
       }
       const hov = (d.hover ? Math.sin(t * (d.hover.freq || 2) + (d.hover.phase || 0)) * (d.hover.amp || 0.3) : 0) + (st.stomp ? Math.abs(Math.sin(st.stomp.ph)) * 0.25 : 0);
-      const local = new THREE.Matrix4().compose(new THREE.Vector3(0, hov, 0), new THREE.Quaternion().setFromEuler(new THREE.Euler(st.pitch * DEG, st.yaw * DEG, st.roll * DEG, 'YXZ')), new THREE.Vector3(st.scale, st.scale, st.scale));
+      // a heavy walker sways as it steps: rolls side to side with each footfall and dips its head (stomp)
+      const swR = st.stomp ? Math.sin(st.stomp.ph) * (st.stomp.sway ?? 2.5) : 0, swP = st.stomp ? Math.sin(st.stomp.ph * 2) * (st.stomp.sway ?? 2.5) * 0.45 : 0;
+      const local = new THREE.Matrix4().compose(new THREE.Vector3(0, hov, 0), new THREE.Quaternion().setFromEuler(new THREE.Euler((st.pitch + swP) * DEG, st.yaw * DEG, (st.roll + swR) * DEG, 'YXZ')), new THREE.Vector3(st.scale, st.scale, st.scale));
       if (st.attach && actors[st.attach.actor]) {
         const [bone, off] = BONES[st.attach.bone](actors[st.attach.actor]);
         bone.updateWorldMatrix(true, false);

@@ -6,11 +6,12 @@ base = json.load(open(f'{ROOT}/stories/03_last_words/story.json'))
 look = dict(base['look']); look.update(sunDir=[-0.35, 0.85, 0.45])
 REN = json.load(open(f'{ROOT}/shared/characters.json'))['ren']
 sys.path.insert(0, f'{ROOT}/tools')
-from physics_fx import arrow_bounce, shatter_shards
-props = {'mon': {'model': 'crawler', 'pos': [0, 0.2, -178], 'yaw': 180, 'scale': 1},
-         'wall': {'model': 'arena_wall', 'pos': [0, 0.2, -161.0], 'yaw': 0, 'scale': 1},
-         'wallc': {'model': 'arena_wall_c1', 'pos': [0, 0.2, -161.0], 'yaw': 0, 'scale': 1},
-         'rubble': {'model': 'rubble', 'pos': [0, 0.2, -161], 'yaw': 0, 'scale': 0.6},
+from physics_fx import arrow_bounce, shatter_shards, tumble
+import random
+props = {'mon': {'model': 'crawler', 'pos': [0, 0.2, -181], 'yaw': 180, 'scale': 1},     # waits deep in the dark beast tunnel
+         'wall': {'model': 'arena_wall', 'pos': [0, 0.2, -130.0], 'yaw': 0, 'scale': 1},     # the breach wall (origin = arena centre)
+         'wallc': {'model': 'arena_wall_c1', 'pos': [0, 0.2, -130.0], 'yaw': 0, 'scale': 1},
+         'rubble': {'model': 'rubble', 'pos': [0, 0.2, -158.5], 'yaw': 0, 'scale': 1.3},
          'shield': {'model': 'barrier', 'pos': [-6.3, 0.2, -142.0], 'yaw': 0, 'scale': 1.2},
          'shieldc': {'model': 'barrier_cracked', 'pos': [-6.3, 0.2, -142.0], 'yaw': 0, 'scale': 1.2}}
 # the shield's hex pieces (same layout as models_s117 barrier()), in world space
@@ -25,28 +26,39 @@ for k in range(len(centres)):
     props[f'hex{k}'] = {'model': 'barrier_shard', 'pos': [0, -80, 0], 'yaw': 0, 'scale': SC}
 for k in range(3):
     props[f'arrow{k}'] = {'model': 'arrow', 'pos': [0, -80, 0], 'yaw': 0, 'scale': 1.3}
+# chunks of the burst wall, thrown into the arena with real gravity, bouncing and rolling to rest
+RD = random.Random(5)
+debris = []
+for k in range(20):
+    a = math.radians(RD.uniform(165, 195))
+    p0 = [math.sin(a) * 30.6, RD.uniform(1.0, 6.5), -130 + math.cos(a) * 30.6]
+    v = [-math.sin(a) * RD.uniform(4, 9) + RD.uniform(-5, 5), RD.uniform(4, 11), -math.cos(a) * RD.uniform(10, 22)]
+    nm = ('debris_l', 'debris_m', 'debris_s')[k % 3]
+    props[f'deb{k}'] = {'model': nm, 'pos': [0, -80, 0], 'yaw': 0, 'scale': 1}
+    debris.append((f'deb{k}', p0, v, (RD.uniform(-500, 500), RD.uniform(-300, 300), RD.uniform(-500, 500)), (0.5, 0.35, 0.3)[k % 3]))
 A = [
- # rumble: the wall glows and cracks, the ground shakes twice
- {'t': 0, 'a': 'hide', 'prop': 'wallc'}, {'t': 0, 'a': 'hide', 'prop': 'rubble'},
- {'t': 0.5, 'a': 'camkick', 'amp': 0.35, 'd': 0.45}, {'t': 0.55, 'a': 'hide', 'prop': 'wall'}, {'t': 0.55, 'a': 'show', 'prop': 'wallc'},
- {'t': 0.6, 'a': 'fx', 'kind': 'shards', 'at': [0, 6.5, -160.2], 'd': 0.6, 'n': 8, 'color': [0.62, 0.58, 0.54]},
- {'t': 1.15, 'a': 'camkick', 'amp': 0.55, 'd': 0.5}, {'t': 1.2, 'a': 'fx', 'kind': 'smoke', 'at': [0, 1.0, -160.4], 'd': 0.8, 'n': 14, 'color': [0.7, 0.65, 0.6]},
- # BURST: the wall blows inward, stone flies, a big dust cloud
+ # the monster is NOT visible until the wall breaks (it waits deep in the tunnel behind the wall)
+ {'t': 0, 'a': 'hide', 'prop': 'mon'}, {'t': 0, 'a': 'hide', 'prop': 'wallc'}, {'t': 0, 'a': 'hide', 'prop': 'rubble'},
+ # rumble: two thuds from behind the wall, the crack spreads, grit trickles down
+ {'t': 0.5, 'a': 'camkick', 'amp': 0.35, 'd': 0.45}, {'t': 0.55, 'a': 'fx', 'kind': 'smoke', 'at': [0, 6.8, -160.6], 'd': 0.6, 'n': 10, 'size': 1.4, 'color': [0.72, 0.66, 0.58]},
+ {'t': 1.05, 'a': 'camkick', 'amp': 0.6, 'd': 0.5}, {'t': 1.05, 'a': 'hide', 'prop': 'wall'}, {'t': 1.05, 'a': 'show', 'prop': 'wallc'},
+ {'t': 1.1, 'a': 'fx', 'kind': 'shards', 'at': [0, 5.0, -160.4], 'd': 0.6, 'n': 10, 'color': [0.55, 0.5, 0.46]},
+ {'t': 1.1, 'a': 'fx', 'kind': 'smoke', 'at': [0, 0.8, -160.2], 'd': 0.9, 'n': 18, 'size': 2.0, 'radius': 3.0, 'color': [0.72, 0.66, 0.58]},
+ {'t': 1.5, 'a': 'show', 'prop': 'mon'},
+ # BURST: the whole breach blows in - chunks fly with gravity, a pile of rubble, a huge rolling dust cloud
  {'t': 1.7, 'a': 'hide', 'prop': 'wallc'}, {'t': 1.7, 'a': 'show', 'prop': 'rubble'},
- {'t': 1.7, 'a': 'move', 'prop': 'rubble', 'to': [0, 0.2, -151], 'scale': 1.0, 'd': 0.45, 'ease': 'out'},
- {'t': 1.7, 'a': 'camkick', 'amp': 1.4, 'd': 0.8},
- {'t': 1.7, 'a': 'fx', 'kind': 'shards', 'at': [0, 4.0, -159.5], 'd': 1.1, 'n': 46, 'color': [0.62, 0.58, 0.54]},
- {'t': 1.72, 'a': 'fx', 'kind': 'smoke', 'at': [0, 3.0, -157], 'd': 2.6, 'n': 110, 'size': 5.0, 'radius': 5.0, 'color': [0.74, 0.68, 0.6]},
- {'t': 1.9, 'a': 'fx', 'kind': 'smoke', 'at': [0, 1.5, -154], 'd': 2.4, 'n': 80, 'size': 4.0, 'radius': 6.0, 'color': [0.7, 0.64, 0.56]},
- # in the dust: six violet eyes, then the claw slams out first
- {'t': 1.7, 'a': 'move', 'prop': 'mon', 'to': [0, 0.2, -168], 'd': 0.9, 'ease': 'linear', 'stomp': 14, 'freq': 5},
+ {'t': 1.7, 'a': 'camkick', 'amp': 1.5, 'd': 0.9},
+ {'t': 1.7, 'a': 'fx', 'kind': 'shards', 'at': [0, 4.0, -160.0], 'd': 1.2, 'n': 60, 'color': [0.58, 0.52, 0.48]},
+ {'t': 1.7, 'a': 'fx', 'kind': 'smoke', 'at': [0, 3.5, -158], 'd': 2.8, 'n': 120, 'size': 6.0, 'radius': 7.0, 'color': [0.72, 0.65, 0.56]},
+ {'t': 1.8, 'a': 'fx', 'kind': 'smoke', 'at': [0, 1.0, -153], 'd': 2.6, 'n': 90, 'size': 4.5, 'radius': 9.0, 'color': [0.76, 0.69, 0.58]},
+ # it charges out of the tunnel through the dust: heavy steps, the body swaying and dipping with each one
+ {'t': 1.7, 'a': 'move', 'prop': 'mon', 'to': [0, 0.2, -168], 'd': 1.0, 'ease': 'in', 'stomp': 22, 'freq': 5, 'sway': 3},
  {'t': 2.65, 'a': 'limb', 'prop': 'mon', 'limb': 'armR', 'rot': [70, 0, 0], 'd': 0.25},
  {'t': 2.95, 'a': 'limb', 'prop': 'mon', 'limb': 'armR', 'rot': [-8, 0, 0], 'd': 0.18, 'ease': 'in'},
- {'t': 3.12, 'a': 'camkick', 'amp': 0.9, 'd': 0.5}, {'t': 3.12, 'a': 'fx', 'kind': 'smoke', 'at': [6, 0.8, -157], 'd': 1.0, 'n': 20, 'color': [0.74, 0.68, 0.6]},
- # it drags itself out, low and heavy
+ {'t': 3.12, 'a': 'camkick', 'amp': 0.9, 'd': 0.5}, {'t': 3.12, 'a': 'fx', 'kind': 'smoke', 'at': [-6, 0.8, -157], 'd': 1.0, 'n': 24, 'size': 2.4, 'radius': 2.5, 'color': [0.74, 0.68, 0.6]},
  {'t': 3.2, 'a': 'limb', 'prop': 'mon', 'limb': 'armR', 'rot': [0, 0, 0], 'd': 0.3},
- {'t': 3.2, 'a': 'move', 'prop': 'mon', 'to': [0, 0.2, -156], 'd': 1.5, 'ease': 'linear', 'stomp': 20, 'freq': 5},
- {'t': 3.45, 'a': 'camkick', 'amp': 0.32, 'd': 0.3}, {'t': 3.85, 'a': 'camkick', 'amp': 0.32, 'd': 0.3}, {'t': 4.25, 'a': 'camkick', 'amp': 0.32, 'd': 0.3}, {'t': 4.65, 'a': 'camkick', 'amp': 0.32, 'd': 0.3},   # every heavy step
+ {'t': 3.2, 'a': 'move', 'prop': 'mon', 'to': [0, 0.2, -156], 'd': 1.6, 'ease': 'linear', 'stomp': 24, 'freq': 4.6, 'sway': 3.2},
+ {'t': 3.45, 'a': 'camkick', 'amp': 0.32, 'd': 0.3}, {'t': 3.9, 'a': 'camkick', 'amp': 0.32, 'd': 0.3}, {'t': 4.35, 'a': 'camkick', 'amp': 0.32, 'd': 0.3},   # every heavy step
  # ROAR: the jaw drops, the head throws forward, the whole screen shakes
  {'t': 4.9, 'a': 'limb', 'prop': 'mon', 'limb': 'jaw', 'rot': [-36, 0, 0], 'd': 0.25, 'ease': 'out'},
  {'t': 4.95, 'a': 'camkick', 'amp': 1.6, 'd': 1.5},
@@ -67,6 +79,9 @@ A = [
 ]
 for k in range(len(centres)):
     A.append({'t': 0, 'a': 'hide', 'prop': f'hex{k}'})
+for pid, p0, v, sp, half in debris:
+    A.append({'t': 0, 'a': 'hide', 'prop': pid})
+    A += tumble(pid, 1.7, p0, v, spin=sp, half=half, rest=0.3, friction=0.6, life=11.0, fade_at_rest=99)
 sh, ids = shatter_shards('hex', 8.32, centres, impact=[-6.3, 5.0], away=[0.25, 0, 1.0], seed=11)
 A += sh
 # THE HUNT'S ARROWS: three light-arrows hit the skull mask, a shoulder plate and the snout, glance off, tumble, land, fade

@@ -163,19 +163,28 @@ def add_models(M, P):
     STONE = [176, 168, 156]
 
     def wall(cracked=False):
+        """the breach wall: 4 curved segments of the arena ring (r 31, angles 166.5..193.5). ORIGIN = THE ARENA CENTRE (place the
+        prop at the arena centre, yaw 0). Stone courses like the map wall; cracked: glowing violet cracks spreading over it."""
         d = []
-        for row in range(5):                         # visible stone courses so it reads as the same wall
-            for k in range(5 - (row % 2)):
-                w = 1.96
-                x = -4.9 + w / 2 + k * w + (w / 2 if row % 2 else 0)
-                tint = [int(c * (0.9 + 0.1 * ((k + row) % 3) / 2)) for c in STONE]
-                d.append(P('Block', [w - 0.06, 1.34, 1.6], [x, 0.7 + row * 1.4, 0], tint, 'Cobblestone'))
-        d.append(P('Block', [9.9, 0.6, 2.0], [0, 7.3, 0], [196, 188, 176], 'Cobblestone'))
-        if cracked:
-            for x0, y0, x1, y1 in ((0, 6.8, -0.8, 5.2), (-0.8, 5.2, 0.6, 3.4), (0.6, 3.4, -0.3, 1.6), (-0.8, 5.2, -2.6, 4.4), (0.6, 3.4, 2.4, 2.6),
-                                   (-2.6, 4.4, -3.8, 4.9), (2.4, 2.6, 3.6, 1.8), (-0.3, 1.6, 0.4, 0.2)):
-                L = math.hypot(x1 - x0, y1 - y0)
-                d.append(P('Block', [L, 0.22, 0.1], [(x0 + x1) / 2, (y0 + y1) / 2, -0.84], GLOW, 'Neon', rot=[0, 0, math.degrees(math.atan2(y1 - y0, x1 - x0))]))
+        R0 = 31.0
+        for a in (166.5, 175.5, 184.5, 193.5):
+            ar = math.radians(a)
+            cx, cz = math.sin(ar) * R0, math.cos(ar) * R0
+            tx, tz = math.cos(ar), -math.sin(ar)                           # along the ring
+            for row in range(5):
+                for k in range(2):
+                    off = -1.22 + k * 2.44 + (0.6 if row % 2 else 0) - (1.22 if row % 2 and k == 1 else 0)
+                    w = 2.4 if not (row % 2 and k == 1) else 1.2
+                    tint = [int(c * (0.86 + 0.07 * ((k + row + int(a)) % 3))) for c in [128, 112, 104]]
+                    d.append(P('Block', [w - 0.05, 1.36, 1.6], [cx + tx * off, 0.7 + row * 1.4, cz + tz * off], tint, 'Cobblestone', rot=[0, a, 0]))
+            d.append(P('Block', [4.95, 0.6, 2.0], [cx, 7.3, cz], [96, 86, 82], 'Cobblestone', rot=[0, a, 0]))
+            if cracked:
+                inner = R0 - 0.83
+                ix, iz = math.sin(ar) * inner, math.cos(ar) * inner
+                for (u0, v0), (u1, v1) in (((-1.6, 6.6), (-0.4, 5.0)), ((-0.4, 5.0), (0.8, 3.4)), ((0.8, 3.4), (-0.2, 1.6)), ((-0.4, 5.0), (-2.2, 4.0)), ((0.8, 3.4), (2.3, 2.6)), ((-0.2, 1.6), (0.5, 0.3))):
+                    L = math.hypot(u1 - u0, v1 - v0)
+                    d.append(P('Block', [L + 0.1, 0.22, 0.1], [ix + tx * (u0 + u1) / 2, (v0 + v1) / 2, iz + tz * (u0 + u1) / 2], GLOW, 'Neon',
+                               rot=[0, a, math.degrees(math.atan2(v1 - v0, u1 - u0))]))
         return d
 
     M['arena_wall'] = wall()
@@ -188,6 +197,9 @@ def add_models(M, P):
         rub.append(P('Block', [s * 1.4, s * 0.9, s * 1.1], [math.cos(a) * r, s * 0.4, math.sin(a) * r * 0.8], [int(c * (0.85 + (k % 3) * 0.06)) for c in STONE],
                      'Cobblestone', rot=[(k * 23) % 40 - 20, (k * 47) % 180, (k * 31) % 30 - 15]))
     M['rubble'] = rub
+    # loose chunks of the burst wall (thrown with tools/physics_fx.tumble), three sizes
+    for nm, sz in (('debris_l', [2.2, 1.3, 1.5]), ('debris_m', [1.4, 0.9, 1.1]), ('debris_s', [0.8, 0.6, 0.7])):
+        M[nm] = [P('Block', sz, [0, 0, 0], [120, 106, 98], 'Cobblestone'), P('Block', [sz[0] * 0.7, sz[1] * 0.6, sz[2] * 1.02], [sz[0] * 0.1, sz[1] * 0.12, 0], [140, 126, 116], 'Cobblestone')]
 
     # ---- Ren's broom (grip at the origin, held upright-ish)
     M['broom'] = [P('Cylinder', [5.2, 0.24, 0.24], [0, -1.4, 0], [176, 124, 72], 'Wood', rot=[0, 0, 90]),

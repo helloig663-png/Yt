@@ -279,7 +279,7 @@ for k in range(N):
     a = k * 360 / N + 4.5
     if a < 13.5 or a > 346.5:          # the gate (north)
         continue
-    if 171 < a < 189:                   # the breakable wall (south): story prop 'arena_wall'
+    if 162 < a < 198:                   # the breach (south, 4 segments ~19 wide): story prop 'arena_wall' fills it
         continue
     ring_seg(AX, AZ, WALL_R, a, seg_w, 7.0, 1.6, 0.2, (128, 112, 104), name='ArenaWall')                 # dark, battle-worn stone
     ring_seg(AX, AZ, WALL_R - 0.1, a, seg_w, 0.6, 2.0, 7.2, (96, 86, 82), name='ArenaWallCap')
@@ -303,11 +303,24 @@ for s in (-1, 1):
 add('Block', (16, 2.0, 2.4), (AX, 10.2, AZ + WALL_R), STONE_L, 'Cobblestone', name='GateLintel')
 add('Block', (6.4, 6.0, 0.8), (AX, 14.2, AZ + WALL_R - 0.6), (110, 96, 88), 'Cobblestone', name='GatePlaque')       # a stone plaque standing on the lintel
 wall_mark(AX, 14.2, AZ + WALL_R - 1.06, 5.0, 'destruction', glow=0.8, name='GateMark')
-# the tunnel behind the breakable wall: dark, under the stands
-add('Block', (12, 7.2, 0.6), (AX, 3.8, AZ - 39.5), (24, 20, 22), 'Cobblestone', name='TunnelBack')
-for s in (-1, 1):
-    add('Block', (0.6, 7.2, 8.6), (AX + s * 5.6, 3.8, AZ - 35.4), (60, 54, 52), 'Cobblestone', name='TunnelSide')
-add('Block', (12, 0.4, 9), (AX, 0.0, AZ - 35.4), (60, 52, 44), 'Cobblestone', name='TunnelFloor')
+# the BEAST GATE behind the breach: no stands above it, two massive pillars, a lintel high above, and a deep dark tunnel the
+# monster waits in (out of sight from inside the arena until the wall bursts)
+BG = (44, 38, 40)
+for s_ in (-1, 1):
+    a = math.radians(180 + s_ * 20.5)
+    for r_ in (33.6, 37.6, 41.6, 45.6):
+        add('Block', (4.2, 19.0, 4.2), (AX + math.sin(a) * r_, 9.7, AZ + math.cos(a) * r_), (150, 136, 126), 'Cobblestone', rot=(0, math.degrees(a), 0), name='BeastGatePillar')
+add('Block', (28, 4.0, 14), (AX, 21.2, AZ - 39.6), (140, 126, 116), 'Cobblestone', name='BeastGateLintel')
+wall_mark(AX, 21.2, AZ - 32.52, 6.0, 'destruction', yaw=180, glow=0.6, name='BeastGateMark')        # faces into the arena
+add('Block', (16, 0.4, 34), (AX, 0.0, AZ - 48), (52, 44, 40), 'Cobblestone', name='BeastTunnelFloor')
+for s_ in (-1, 1):
+    add('Block', (1.2, 19.0, 34), (AX + s_ * 8.6, 9.7, AZ - 48), BG, 'Cobblestone', name='BeastTunnelSide')
+add('Block', (18.4, 1.2, 34), (AX, 19.8, AZ - 48), BG, 'Cobblestone', name='BeastTunnelRoof')
+add('Block', (18.4, 19.0, 1.2), (AX, 9.7, AZ - 65.4), (20, 16, 18), 'Cobblestone', name='BeastTunnelBack')
+for k in range(4):                                                             # chains and a raised portcullis inside
+    add('Block', (16, 0.5, 0.5), (AX, 18.6, AZ - 36 - k * 0.0 - 0.6), (50, 48, 50), 'Metal', name='Portcullis')
+for k in range(9):
+    add('Block', (0.45, 3.4, 0.45), (AX - 7 + k * 1.75, 17.0, AZ - 36.6), (50, 48, 50), 'Metal', name='PortcullisBar')
 # stands: five tiers all round (raised over the tunnel, open at the gate)
 for t in range(5):
     r = 33.3 + t * 2.6
@@ -317,19 +330,18 @@ for t in range(5):
         a = k * 360 / N + 4.5
         if a < 13.5 or a > 346.5:
             continue
-        if 171 < a < 189:
-            ring_seg(AX, AZ, r, a, w, top - 7.4 + 0.4, 2.62, 7.2, (168, 160, 148), name='Stand')      # over the tunnel
-        else:
-            ring_seg(AX, AZ, r, a, w, top, 2.62, 0.0, (168, 160, 148), name='Stand')
+        if 158 < a < 202:                                                      # no stands over the beast gate
+            continue
+        ring_seg(AX, AZ, r, a, w, top, 2.62, 0.0, (168, 160, 148), name='Stand')
         ring_seg(AX, AZ, r - 0.5, a, w - 0.06, 0.3, 1.2, top + (k % 2) * 0.025, WOOD if (k + t) % 2 else WOOD_D, 'WoodPlanks', name='Bench')   # neighbours at different heights: their overlapping ends never share a plane
 # outer wall behind the stands + banners on poles
 for k in range(N):
     a = k * 360 / N + 4.5
-    if a < 13.5 or a > 346.5:
+    if a < 13.5 or a > 346.5 or 158 < a < 202:
         continue
     ring_seg(AX, AZ, 47.0, a, 2 * 47 * math.sin(math.pi / N) + 0.15, 17.0, 1.4, 0.0, (128, 112, 104), name='ArenaOuter')
     ring_seg(AX, AZ, 46.2, a, 2 * 46.2 * math.sin(math.pi / N) + 0.12, 0.8, 0.2, 15.0, (206, 80, 50), 'Fabric', name='ArenaOuterBand')
-for a in (60, 120, 180, 240, 300):                                            # five wide Destruction banners on poles
+for a in (60, 120, 240, 300):                                                 # wide Destruction banners on poles (not over the beast gate)
     ar = math.radians(a)
     x, z = AX + math.sin(ar) * 47.6, AZ + math.cos(ar) * 47.6
     vcyl(x, 17.0, z, 11, 0.5, (60, 56, 52), 'Metal', name='BannerPole')
