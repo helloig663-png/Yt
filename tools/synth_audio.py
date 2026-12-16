@@ -249,6 +249,84 @@ def sfx(name):
         n, t = T(0.6)
         crackle = (np.random.rand(n) < 0.08) * np.random.randn(n)
         return (bandnoise(n, 900, 6000) * 0.6 + crackle * 0.5) * np.exp(-t * 3) * np.clip(t / 0.01, 0, 1) * 0.5
+    if name == 'rumble':  # a deep thud behind a wall + gravelly rattle
+        n, t = T(1.1)
+        boom = np.sin(2 * np.pi * (42 - 12 * t) * t) * np.exp(-t * 4.5)
+        rattle = bandnoise(n, 120, 1600) * np.exp(-t * 6) * (0.5 + 0.5 * np.sin(2 * np.pi * 23 * t))
+        return (boom * 0.9 + rattle * 0.35) * 0.8
+    if name == 'wallbreak':  # a stone wall blowing in: sharp crack, a huge low boom, then rubble crashing and trickling down
+        n, t = T(3.2)
+        crack = bandnoise(n, 1500, 9000) * np.exp(-t * 40) * 0.9
+        boom = (np.sin(2 * np.pi * (48 - 16 * t) * t) * np.exp(-t * 2.6) + bandnoise(n, 30, 220) * np.exp(-t * 3.2) * 0.8)
+        crumble = np.zeros(n)
+        for k in range(70):                                       # chunks landing: short gritty knocks, thinning out
+            st = int((0.08 + rng.exponential(0.55)) * SR)
+            if st >= n - 2000: continue
+            m = int(rng.uniform(0.04, 0.16) * SR); tt = np.arange(m) / SR
+            lo = rng.uniform(80, 400); hi = lo * rng.uniform(4, 12)
+            crumble[st:st + m] += bandnoise(m, lo, hi) * np.exp(-tt * rng.uniform(25, 60)) * rng.uniform(0.15, 0.5) * np.exp(-st / SR * 0.9)
+        dust = bandnoise(n, 400, 5000) * np.exp(-t * 1.2) * 0.12 * np.clip(t * 4, 0, 1)
+        out = crack + boom * 1.0 + crumble + dust
+        return out / np.abs(out).max() * 0.95
+    if name == 'debris':  # stones bouncing and rolling to rest
+        n, t = T(1.6); out = np.zeros(n)
+        for k in range(22):
+            st = int(rng.uniform(0.0, 1.2) * SR); m = int(0.08 * SR); tt = np.arange(m) / SR
+            if st + m < n: out[st:st + m] += bandnoise(m, 200, 3000) * np.exp(-tt * 45) * rng.uniform(0.1, 0.35)
+        return out * 0.8
+    if name == 'shatter':  # a magic shield breaking: a bright glassy crack, tinkling shards, a sparkling tail
+        n, t = T(1.8)
+        crack = bandnoise(n, 2500, 12000) * np.exp(-t * 30) * 0.8
+        tink = np.zeros(n)
+        for k in range(40):
+            st = int(rng.exponential(0.25) * SR)
+            if st >= n - 4000: continue
+            m = int(0.25 * SR); tt = np.arange(m) / SR; f = rng.uniform(2500, 7500)
+            tink[st:st + m] += np.sin(2 * np.pi * f * tt) * np.exp(-tt * rng.uniform(12, 30)) * rng.uniform(0.05, 0.16)
+        thump = np.sin(2 * np.pi * 70 * t) * np.exp(-t * 12) * 0.5
+        out = crack + tink + thump
+        return out / np.abs(out).max() * 0.85
+    if name == 'shieldup':  # a magic barrier springing up: rising shimmer + hum
+        n, t = T(0.9)
+        hum = np.sin(2 * np.pi * (220 + 180 * t) * t) * 0.25 + np.sin(2 * np.pi * (440 + 360 * t) * t) * 0.12
+        return (hum + sweep_noise(0.9, 800, 6000) * 0.25) * np.sin(np.pi * np.clip(t / 0.9, 0, 1)) * 0.6
+    if name == 'twang':  # a bow string released + the arrow's whoosh
+        n, t = T(0.6)
+        string = np.sin(2 * np.pi * 180 * t) * np.exp(-t * 18) * 0.5 + np.sin(2 * np.pi * 360 * t) * np.exp(-t * 25) * 0.2
+        return string + sweep_noise(0.6, 600, 4000) * np.exp(-t * 6) * 0.35
+    if name == 'clink':  # an arrow glancing off armour: a sharp metallic ping
+        n, t = T(0.5)
+        ping = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * dmp) for f, dmp in ((1850, 14), (3120, 18), (4700, 24))) * 0.22
+        out = ping + bandnoise(n, 2000, 9000) * np.exp(-t * 60) * 0.4
+        return out / np.abs(out).max() * 0.7
+    if name == 'thunk':  # an arrow hitting a target
+        n, t = T(0.35)
+        return (np.sin(2 * np.pi * 140 * t) * np.exp(-t * 30) + bandnoise(n, 300, 2500) * np.exp(-t * 45) * 0.5) * 0.7
+    if name == 'punch':  # a fist smashing stone: a heavy thud + crack
+        n, t = T(0.7)
+        out = np.sin(2 * np.pi * (70 - 30 * t) * t) * np.exp(-t * 10) + bandnoise(n, 800, 7000) * np.exp(-t * 30) * 0.6
+        return out / np.abs(out).max() * 0.85
+    if name == 'thud':  # a body landing hard on sand
+        n, t = T(0.5)
+        return (np.sin(2 * np.pi * 60 * t) * np.exp(-t * 14) + bandnoise(n, 100, 1200) * np.exp(-t * 20) * 0.5) * 0.8
+    if name in ('gasp', 'scream'):  # a crowd reacting (many voices: formant-ish noise bands, wavering)
+        d = 1.2 if name == 'gasp' else 2.6
+        n, t = T(d); out = np.zeros(n)
+        for k in range(14):
+            f0 = rng.uniform(500, 1400) if name == 'scream' else rng.uniform(350, 900)
+            vib = np.sin(2 * np.pi * rng.uniform(4, 7) * t) * rng.uniform(15, 40)
+            ph = 2 * np.pi * np.cumsum(f0 + vib) / SR
+            out += np.sin(ph) * rng.uniform(0.02, 0.05) + bandnoise(n, f0 * 0.7, f0 * 2.2) * rng.uniform(0.01, 0.03)
+        env = np.clip(t / 0.08, 0, 1) * np.exp(-t * (2.5 if name == 'gasp' else 0.7))
+        return out * env * (1.6 if name == 'scream' else 1.3)
+    if name == 'burn':  # the mark burning onto his hand: a hot sizzle + a low magical swell
+        n, t = T(1.6)
+        sizzle = bandnoise(n, 3000, 11000) * (0.6 + 0.4 * np.random.rand(n)) * np.exp(-t * 1.6) * 0.25
+        swell = np.sin(2 * np.pi * 110 * t) * 0.25 * np.sin(np.pi * t / 1.6) + np.sin(2 * np.pi * 220.5 * t) * 0.1 * np.sin(np.pi * t / 1.6)
+        return sizzle + swell
+    if name == 'magic':  # a soft magical whoosh-chime (powers in the opening montage)
+        n, t = T(0.9)
+        return sweep_noise(0.9, 500, 5000) * np.sin(np.pi * t / 0.9) ** 2 * 0.3 + sum(np.sin(2 * np.pi * f * t) * np.exp(-t * 5) * 0.08 for f in (1320, 1760, 2640))
     if name == 'stomp':  # giant footstep: low thud
         n, t = T(0.5)
         return (np.sin(2 * np.pi * (55 - 20 * t) * t) * np.exp(-t * 9) + bandnoise(n, 40, 300) * np.exp(-t * 14) * 0.6) * 0.8
