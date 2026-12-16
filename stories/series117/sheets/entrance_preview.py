@@ -7,7 +7,7 @@ look = dict(base['look']); look.update(sunDir=[-0.35, 0.85, 0.45])
 REN = json.load(open(f'{ROOT}/shared/characters.json'))['ren']
 sys.path.insert(0, f'{ROOT}/tools')
 from physics_fx import arrow_bounce, shatter_shards
-props = {'mon': {'model': 'crawler', 'pos': [0, 0.2, -170], 'yaw': 180, 'scale': 1},
+props = {'mon': {'model': 'crawler', 'pos': [0, 0.2, -178], 'yaw': 180, 'scale': 1},
          'wall': {'model': 'arena_wall', 'pos': [0, 0.2, -161.0], 'yaw': 0, 'scale': 1},
          'wallc': {'model': 'arena_wall_c1', 'pos': [0, 0.2, -161.0], 'yaw': 0, 'scale': 1},
          'rubble': {'model': 'rubble', 'pos': [0, 0.2, -161], 'yaw': 0, 'scale': 0.6},
@@ -36,15 +36,16 @@ A = [
  {'t': 1.7, 'a': 'move', 'prop': 'rubble', 'to': [0, 0.2, -151], 'scale': 1.0, 'd': 0.45, 'ease': 'out'},
  {'t': 1.7, 'a': 'camkick', 'amp': 1.4, 'd': 0.8},
  {'t': 1.7, 'a': 'fx', 'kind': 'shards', 'at': [0, 4.0, -159.5], 'd': 1.1, 'n': 46, 'color': [0.62, 0.58, 0.54]},
- {'t': 1.72, 'a': 'fx', 'kind': 'smoke', 'at': [0, 3.0, -157], 'd': 2.6, 'n': 70, 'color': [0.74, 0.68, 0.6]},
+ {'t': 1.72, 'a': 'fx', 'kind': 'smoke', 'at': [0, 3.0, -157], 'd': 2.6, 'n': 110, 'size': 5.0, 'radius': 5.0, 'color': [0.74, 0.68, 0.6]},
+ {'t': 1.9, 'a': 'fx', 'kind': 'smoke', 'at': [0, 1.5, -154], 'd': 2.4, 'n': 80, 'size': 4.0, 'radius': 6.0, 'color': [0.7, 0.64, 0.56]},
  # in the dust: six violet eyes, then the claw slams out first
- {'t': 1.7, 'a': 'move', 'prop': 'mon', 'to': [0, 0.2, -165], 'd': 0.9, 'ease': 'linear', 'stomp': 14, 'freq': 5},
+ {'t': 1.7, 'a': 'move', 'prop': 'mon', 'to': [0, 0.2, -168], 'd': 0.9, 'ease': 'linear', 'stomp': 14, 'freq': 5},
  {'t': 2.65, 'a': 'limb', 'prop': 'mon', 'limb': 'armR', 'rot': [70, 0, 0], 'd': 0.25},
  {'t': 2.95, 'a': 'limb', 'prop': 'mon', 'limb': 'armR', 'rot': [-8, 0, 0], 'd': 0.18, 'ease': 'in'},
  {'t': 3.12, 'a': 'camkick', 'amp': 0.9, 'd': 0.5}, {'t': 3.12, 'a': 'fx', 'kind': 'smoke', 'at': [6, 0.8, -157], 'd': 1.0, 'n': 20, 'color': [0.74, 0.68, 0.6]},
  # it drags itself out, low and heavy
  {'t': 3.2, 'a': 'limb', 'prop': 'mon', 'limb': 'armR', 'rot': [0, 0, 0], 'd': 0.3},
- {'t': 3.2, 'a': 'move', 'prop': 'mon', 'to': [0, 0.2, -155], 'd': 1.5, 'ease': 'linear', 'stomp': 20, 'freq': 5},
+ {'t': 3.2, 'a': 'move', 'prop': 'mon', 'to': [0, 0.2, -156], 'd': 1.5, 'ease': 'linear', 'stomp': 20, 'freq': 5},
  {'t': 3.6, 'a': 'camkick', 'amp': 0.3, 'd': 0.3}, {'t': 4.2, 'a': 'camkick', 'amp': 0.3, 'd': 0.3},
  # ROAR: the jaw drops, the head throws forward, the whole screen shakes
  {'t': 4.9, 'a': 'limb', 'prop': 'mon', 'limb': 'jaw', 'rot': [-36, 0, 0], 'd': 0.25, 'ease': 'out'},
@@ -76,10 +77,10 @@ for k, (st, hit, n, t0) in enumerate((([9, 6.0, -121], [0.2, 9.1, -143.1], [0, 0
     A += arrow_bounce(f'arrow{k}', t0, st, hit, n, seed=k + 3)
 shots = [
  {'id': 'rumble + burst (wide)', 't': 0, 'd': 2.6, 'ease': 'out', 'fov': [52, 46], 'from': {'pos': [9, 5, -127], 'look': [0, 5, -159]}, 'to': {'pos': [7, 4.6, -132], 'look': [0, 5, -159]}},
- {'id': 'claw slams out (low angle)', 't': 2.6, 'd': 2.2, 'ease': 'out', 'fov': [58, 52], 'from': {'pos': [7, 1.6, -141], 'look': [0, 6, -158]}, 'to': {'pos': [5, 1.4, -143], 'look': [0, 6.5, -156]}},
- {'id': 'roar (snap zoom)', 't': 4.8, 'd': 2.4, 'ease': 'snap', 'fov': [60, 40], 'from': {'pos': [4, 8, -136], 'look': [0, 7.5, -150]}, 'to': {'pos': [3, 8, -137], 'look': [0, 7.6, -150]}},
- {'id': 'shield cracks + shatters', 't': 7.2, 'd': 2.1, 'ease': 'out', 'fov': [60, 56], 'from': {'pos': [12, 6.5, -127], 'look': [-3.5, 5.5, -145]}, 'to': {'pos': [11, 6.3, -129], 'look': [-3.5, 5.3, -145]}},
- {'id': 'arrows bounce off', 't': 9.3, 'd': 3.6, 'ease': 'out', 'fov': [64, 60], 'from': {'pos': [17, 4.5, -135], 'look': [1, 5.5, -145]}, 'to': {'pos': [16, 4.3, -136], 'look': [1, 5, -145]}},
+ {'id': 'claw slams out (low angle)', 't': 2.6, 'd': 2.2, 'ease': 'out', 'fov': [58, 52], 'from': {'pos': [11, 1.8, -131], 'look': [0, 6, -156]}, 'to': {'pos': [10, 1.6, -133], 'look': [0, 6.5, -154]}},
+ {'id': 'roar (snap zoom)', 't': 4.8, 'd': 2.4, 'ease': 'snap', 'fov': [60, 40], 'from': {'pos': [6, 9, -125], 'look': [0, 8, -146]}, 'to': {'pos': [5, 9, -127], 'look': [0, 8.2, -146]}},
+ {'id': 'shield cracks + shatters', 't': 7.2, 'd': 2.1, 'ease': 'out', 'fov': [60, 56], 'from': {'pos': [10, 7, -124], 'look': [-3.5, 5.5, -146]}, 'to': {'pos': [9, 6.8, -126], 'look': [-3.5, 5.3, -146]}},
+ {'id': 'arrows bounce off', 't': 9.3, 'd': 3.6, 'ease': 'out', 'fov': [64, 60], 'from': {'pos': [20, 5, -130], 'look': [1, 6, -146]}, 'to': {'pos': [19, 4.8, -131], 'look': [1, 5.5, -146]}},
 ]
 story = {'id': 's117_entrance_preview', 'title': 'entrance', 'duration': 12.9, 'fps': 30, 'map': 'academy', 'frame': [1080, 1920],
          'lighting': {'clockTime': 14.5}, 'look': look, 'bgm': 'youtube', 'actors': {'dummy': dict(REN, start=[2000, 2000, 0], num=None)},

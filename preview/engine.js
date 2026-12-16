@@ -1038,7 +1038,7 @@ export async function init() {
   const fxKeys = story.actions.filter((a) => a.a === 'fx');
   const fxPool = [];
   const puffTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); return t; })();
-  for (let i = 0; i < 260; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.visible = false; scene.add(s); fxPool.push(s); }
+  for (let i = 0; i < 420; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.visible = false; scene.add(s); fxPool.push(s); }
   // ripple rings for kind 'splash' (flat rings growing on the water surface)
   const ripples = [];
   for (let i = 0; i < 6; i++) {
@@ -1097,7 +1097,8 @@ export async function init() {
           pos = o.clone().addScaledVector(dir, sp * age).addScaledVector(spread, 2.2 * age * sp / 6); pos.y += age * 2;
           size = (e.size || 1) * (0.6 + u * 2.4); col = new THREE.Color().setHSL(0.13 - u * 0.11, 1, 0.6 - u * 0.25); op = 1 - u;
         } else if (e.kind === 'smoke') {
-          pos = o.clone().addScaledVector(spread, 1.5).add(new THREE.Vector3(0, age * 2.2, 0)); size = 0.8 + u * 2.5; col = new THREE.Color(0.5, 0.5, 0.52); op = 0.5 * (1 - u);
+          const sc = (e.size || 1.6) / 1.6;   // e.size / e.radius / e.color: big dust clouds (a wall bursting), sandy colour
+          pos = o.clone().addScaledVector(spread, e.radius || 1.5).add(new THREE.Vector3(0, age * 2.2 * Math.sqrt(sc), 0)); size = (0.8 + u * 2.5) * sc; col = e.color ? new THREE.Color(...e.color) : new THREE.Color(0.5, 0.5, 0.52); op = (e.color ? 0.62 : 0.5) * (1 - u);
         } else if (e.kind === 'splash') {   // water: a tall column + a crown of big droplets (gravity) + thick foam on the surface
           const a = r1 * Math.PI * 2, S = e.size || 1, H = e.height || 1, g = i % 4;
           if (g === 0) {          // foam / spray mist spreading on the surface
