@@ -94,7 +94,7 @@ for x, y, z, rx, rz, s in ((0, 0.72, -0.1, 38, 0, 1.0), (-0.32, 0.66, -0.02, 42,
     spikes.append(cone('head', 0.36 * s, h, [x, y, z], [rx, 0, rz], [26, 22, 26]))
     spikes.append(cone('head', 0.2 * s, h * 0.42, [x + ax[0] * h * 0.42, y + ax[1] * h * 0.42, z + ax[2] * h * 0.42], [rx, 0, rz], CRIM))
 draven = {"name": "Draven", "role": "the strongest Destruction student; the bully who freezes", "skin": [198, 146, 104], "faceStyle": "draven", "face": "smug",
-          "hair": "sweatband_spikes", "hairColor": [26, 22, 26], "hatColor": [20, 20, 22], "hairColor2": CRIM,
+          "hair": "r_draven", "hairColor": [26, 22, 26], "hatColor": [20, 20, 22], "hairColor2": CRIM,
           "shirt": {"style": "tee", "color": [28, 28, 32]},
           "pants": {"style": "pants", "color": [36, 36, 40], "stripe": CRIM}, "shoes": [24, 22, 22], "num": None,
           "layers": tie(CRIM, z=-0.56)
@@ -109,7 +109,7 @@ draven = {"name": "Draven", "role": "the strongest Destruction student; the bull
           + [ring('larm', CRIM, -0.9, h=0.16, grow=0.07)]
           + [_p('larm', [0.08, 0.08, 0.08], [s * 0.37, -0.9, z], c=SILVER, shape='ball', shiny=True) for s in (-1, 1) for z in (-0.2, 0.2)]
           + [_p(leg, [0.24, 0.3, 0.06], [0.52 if leg == 'rleg' else -0.52, -0.1, -0.1], rot=[0, 90, 0], c=[30, 30, 34]) for leg in ('rleg', 'lleg')]  # cargo pockets
-          + spikes}
+          }   # (his crimson-tipped spikes are now locks in the r_draven hair)
 
 # ---- Mr Sable: the headmaster hiding secrets. Long black academic robe with silver trim and wide sleeves, a plum waistcoat,
 #      an old silver key on a long chain (the forgotten Path's secret), mortarboard, slicked silver hair and a 3D pointed goatee
@@ -119,7 +119,7 @@ key = [_p('torso', [0.2, 0.2, 0.05], [0, -0.06, -0.7], c=SILVER, shape='cyl', ro
        _p('torso', [0.12, 0.05, 0.05], [0.07, -0.42, -0.7], c=SILVER, shiny=True), _p('torso', [0.1, 0.05, 0.05], [0.06, -0.33, -0.7], c=SILVER, shiny=True),
        _p('torso', [0.09, 0.09, 0.03], [0, -0.06, -0.73], c=PATH['enigmata'], shape='ball', glow=0.6)]   # a violet stone in the bow
 sable = {"name": "Mr Sable", "role": "the headmaster hiding secrets about the mark", "skin": [140, 94, 66], "faceStyle": "sable", "face": "neutral",
-         "hair": "mortarboard", "hairColor": [200, 200, 206], "hatColor": [18, 18, 22], "hairColor2": [226, 180, 60], "scale": 1.06,
+         "hair": "r_mortarboard", "hairColor": [200, 200, 206], "hatColor": [18, 18, 22], "hairColor2": [226, 180, 60], "scale": 1.06,
          "shirt": {"style": "long", "color": [70, 66, 78]},
          "pants": {"style": "pants", "color": [30, 30, 36]}, "shoes": [16, 16, 18], "num": None,
          "layers": vest({'color': [92, 34, 64]}, v_depth=0.5, open_w=0.5) + flat_collar(WHITE)
@@ -141,7 +141,7 @@ sable = {"name": "Mr Sable", "role": "the headmaster hiding secrets about the ma
 # ---- the Preservation student who tanks the monster's first hit with her barrier (unnamed, Part 1)
 GOLDP = PATH['preservation']
 pres = {"name": "Preservation student", "role": "holds up the golden barrier; it shatters on the monster's first hit", "skin": [150, 100, 72],
-        "faceStyle": "mia", "face": "angry", "hair": "bob_clip", "hairColor": [40, 28, 24], "hatColor": GOLDP, "hairColor2": GOLDP,
+        "faceStyle": "mia", "face": "angry", "hair": "r_bob", "hairColor": [40, 28, 24], "hatColor": GOLDP, "hairColor2": GOLDP,
         "shirt": {"style": "long", "color": WHITE},
         "pants": {"style": "skirt", "color": NAVY, "socks": [250, 250, 250], "socksHigh": True}, "shoes": [30, 28, 34], "num": None,
         "layers": tie(GOLDP, z=-0.56) + coat({'color': NAVY}, length=2.0, open_w=0.6) + lapels(GOLDP, 0.6) + gold_trim(0.6)
@@ -169,18 +169,18 @@ def student(name, path, skin, face, hair, hair_c, girl=False, hat=None, scale=1.
 
 
 STUDENTS = {
-    'archer': student('Hunt archer', 'hunt', [214, 168, 128], 'confident', 'cap', [60, 40, 26], hat=list(PATH['hunt'])),
-    'reader': student('Erudition reader', 'erudition', [236, 204, 170], 'granny', 'short', [30, 26, 24]),
-    'healer': student('Abundance healer', 'abundance', [120, 82, 60], 'lashes', 'pigtails', [24, 20, 18], girl=True),
-    'smash1': student('Destruction kid', 'destruction', [190, 140, 100], 'smug', 'messy', [90, 50, 30]),
-    'smash2': student('Destruction kid', 'destruction', [150, 104, 76], 'anime', 'spiky', [20, 18, 18]),
-    's_hunt2': student('Hunt kid', 'hunt', [236, 196, 160], 'sparkle', 'ponytail', [200, 150, 60], girl=True),
-    's_ero2': student('Erudition kid', 'erudition', [176, 120, 84], 'anime', 'curly', [30, 22, 18], girl=True),
-    's_pres2': student('Preservation kid', 'preservation', [210, 160, 120], 'smug', 'beanie', [60, 40, 26], hat=list(PATH['preservation'])),
-    's_abun2': student('Abundance kid', 'abundance', [240, 210, 186], 'sparkle', 'buns', [140, 80, 40], girl=True),
-    's_harm2': student('Harmony kid', 'harmony', [160, 110, 80], 'lashes', 'long', [50, 30, 20], girl=True),
-    's_dest3': student('Destruction kid', 'destruction', [230, 190, 156], 'confident', 'short', [130, 60, 30], girl=True),
-    's_hunt3': student('Hunt kid', 'hunt', [110, 76, 56], 'smug', 'bucket', [20, 18, 18], hat=[70, 80, 60]),
+    'archer': student('Hunt archer', 'hunt', [214, 168, 128], 'confident', 'r_cap', [60, 40, 26], hat=list(PATH['hunt'])),
+    'reader': student('Erudition reader', 'erudition', [236, 204, 170], 'granny', 'r_short', [30, 26, 24]),
+    'healer': student('Abundance healer', 'abundance', [120, 82, 60], 'lashes', 'r_pigtails', [24, 20, 18], girl=True),
+    'smash1': student('Destruction kid', 'destruction', [190, 140, 100], 'smug', 'r_messy', [90, 50, 30]),
+    'smash2': student('Destruction kid', 'destruction', [150, 104, 76], 'anime', 'r_spiky', [20, 18, 18]),
+    's_hunt2': student('Hunt kid', 'hunt', [236, 196, 160], 'sparkle', 'r_ponytail', [200, 150, 60], girl=True),
+    's_ero2': student('Erudition kid', 'erudition', [176, 120, 84], 'anime', 'r_curly', [30, 22, 18], girl=True),
+    's_pres2': student('Preservation kid', 'preservation', [210, 160, 120], 'smug', 'r_beanie', [60, 40, 26], hat=list(PATH['preservation'])),
+    's_abun2': student('Abundance kid', 'abundance', [240, 210, 186], 'sparkle', 'r_buns', [140, 80, 40], girl=True),
+    's_harm2': student('Harmony kid', 'harmony', [160, 110, 80], 'lashes', 'r_long', [50, 30, 20], girl=True),
+    's_dest3': student('Destruction kid', 'destruction', [230, 190, 156], 'confident', 'r_short', [130, 60, 30], girl=True),
+    's_hunt3': student('Hunt kid', 'hunt', [110, 76, 56], 'smug', 'r_bucket', [20, 18, 18], hat=[70, 80, 60]),
 }
 
 
@@ -200,9 +200,9 @@ def teacher(name, path, skin, face, hair, hair_c, hat=None):
 
 
 TEACHERS = {
-    't_ero': teacher('Erudition teacher', 'erudition', [226, 196, 170], 'granny', 'granny_bun', [200, 200, 206]),
-    't_hunt': teacher('Hunt teacher', 'hunt', [170, 120, 86], 'elder', 'horseshoe', [120, 120, 126]),
-    't_pres': teacher('Preservation teacher', 'preservation', [236, 210, 186], 'lady', 'curlers_scarf', [140, 60, 40], hat=list(PATH['preservation'])),
+    't_ero': teacher('Erudition teacher', 'erudition', [226, 196, 170], 'granny', 'r_granny_bun', [200, 200, 206]),
+    't_hunt': teacher('Hunt teacher', 'hunt', [170, 120, 86], 'elder', 'r_swept', [150, 150, 156]),
+    't_pres': teacher('Preservation teacher', 'preservation', [236, 210, 186], 'lady', 'r_bob', [140, 60, 40], hat=list(PATH['preservation'])),
 }
 sable_pale = dict(copy.deepcopy(sable), skin=[196, 170, 156], name='Mr Sable (pale)')   # "went pale"
 

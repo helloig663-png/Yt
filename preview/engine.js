@@ -546,6 +546,45 @@ function templateBox(w, h, d, reg) {
   return g;
 }
 
+// a lock of hair: a tapered, gently curved strand (root at y -0.5, full width; tip at y +0.5, a point), bent toward +Z by 'bend'
+function lockGeometry(bend) {
+  const key = 'lock' + bend;
+  if (GEO_CACHE[key]) return GEO_CACHE[key];
+  // chunky like catalog hair: thick most of the way, then a soft rounded tip (never a needle point)
+  const prof = [new THREE.Vector2(0, -0.5)];
+  for (let k = 0; k <= 16; k++) {
+    const u = k / 16, cap = u > 0.7 ? Math.sqrt(Math.max(0, 1 - ((u - 0.7) / 0.3) ** 2)) : 1;
+    prof.push(new THREE.Vector2(Math.max(0.0001, 0.5 * (1 - 0.45 * u ** 1.4) * cap), -0.5 + u));
+  }
+  const g = new THREE.LatheGeometry(prof, 16);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i) + 0.5; p.setZ(i, p.getZ(i) + bend * y * y); p.setX(i, p.getX(i) * (1 - 0.12 * y)); }
+  g.computeVertexNormals();
+  return (GEO_CACHE[key] = g);
+}
+const GEO_CACHE = {};
+// hair: a fine combed-strand texture (light and dark streaks) used as colour + bump, with a soft sheen - reads as hair, not plastic
+let HAIR_TEX = null;
+function hairMaterial(col, tone = 1) {
+  if (!HAIR_TEX) {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 128; const g = c.getContext('2d');
+    g.fillStyle = '#bdbdbd'; g.fillRect(0, 0, 128, 128);
+    let seed = 7; const R = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    for (let k = 0; k < 260; k++) {
+      const x = R() * 128, w = 0.6 + R() * 1.6, v = Math.floor(120 + R() * 135);
+      g.strokeStyle = `rgba(${v},${v},${v},${0.35 + R() * 0.5})`; g.lineWidth = w; g.beginPath();
+      g.moveTo(x, -4); g.bezierCurveTo(x + (R() - 0.5) * 8, 40, x + (R() - 0.5) * 8, 90, x + (R() - 0.5) * 6, 132); g.stroke();
+    }
+    HAIR_TEX = new THREE.CanvasTexture(c); HAIR_TEX.wrapS = HAIR_TEX.wrapT = THREE.RepeatWrapping; HAIR_TEX.repeat.set(3, 1); HAIR_TEX.anisotropy = 8;
+  }
+  // very dark hair is lifted a little so its strands and shine still read (pure black hair renders as a flat blob)
+  const lum = 0.3 * col[0] + 0.59 * col[1] + 0.11 * col[2], lift = lum < 60 ? (60 - lum) * 0.9 : 0;
+  const c = rgb(col.map((v) => Math.min(255, v + lift))).multiplyScalar(1.25 * tone);
+  const sh = rgb(col.map((v) => Math.min(255, v * 1.6 + 70)));
+  return new THREE.MeshPhysicalMaterial({ color: c, map: HAIR_TEX, bumpMap: HAIR_TEX, bumpScale: 1.6, roughness: 0.42, metalness: 0.0,
+    sheen: 1.0, sheenColor: sh, sheenRoughness: 0.32, clearcoat: 0.35, clearcoatRoughness: 0.38 });
+}
+
 function classicHeadGeometry() {
   // Roblox classic head: a cylinder with rounded top/bottom edges, ~1.2 studs.
   const pts = [], r = 0.6, h = 0.6, b = 0.22;
@@ -628,8 +667,10 @@ function buildActor(spec, hairStyles, seed) {
   head.add(new THREE.Mesh(decal, faceMat));
   for (const h of hairStyles[spec.hair] || []) {
     const col = h.c === 'hair' ? spec.hairColor : h.c === 'hair2' ? (spec.hairColor2 || spec.hairColor) : h.c === 'hat' ? (spec.hatColor || spec.hairColor) : h.c;
-    const geo = h.shape === 'ball' ? new THREE.SphereGeometry(0.5, 28, 18) : h.shape === 'cyl' ? new THREE.CylinderGeometry(0.5, 0.5, 1, 28) : new THREE.BoxGeometry(1, 1, 1);
-    const m = mesh(geo, new THREE.MeshStandardMaterial({ color: rgb(col), roughness: 0.7 }));
+    const geo = h.shape === 'ball' ? new THREE.SphereGeometry(0.5, 28, 18) : h.shape === 'cyl' ? new THREE.CylinderGeometry(0.5 * (h.taper ?? 1), 0.5, 1, 28)
+      : h.shape === 'lock' ? lockGeometry(h.bend ?? 0.25) : h.shape === 'wedge' ? wedgeGeometry(1, 1, 1) : new THREE.BoxGeometry(1, 1, 1);
+    const isHair = h.c === 'hair' || h.c === 'hair2';
+    const m = mesh(geo, isHair && !h.plain ? hairMaterial(col, h.tone ?? 1) : new THREE.MeshStandardMaterial({ color: rgb(col), roughness: 0.7 }));
     m.scale.set(...h.size); m.position.set(...h.pos);
     if (h.rot) m.rotation.set(...h.rot.map((d) => d * DEG));
     if (h.noShadow) m.castShadow = false; // brims/visors: keep the face readable
@@ -1219,6 +1260,7 @@ export async function init() {
   };
   // impact kicks: actions {a:'camkick', t, amp, d} add a sharp decaying shake on stomps, roars, crashes
   const camKicks = story.actions.filter((e) => e.a === 'camkick');
+  const flashes = story.actions.filter((a) => a.a === 'flash');   // {a:'flash', color:[r,g,b], amp 0..1, d}: the whole frame lights up and fades (a blast of magic)
   const noise = (t, s) => Math.sin(t * 13.1 + s) * 0.5 + Math.sin(t * 7.3 + s * 2.1) * 0.35 + Math.sin(t * 23.7 + s * 0.7) * 0.15;
 
   let lastT = 0;
@@ -1323,6 +1365,9 @@ export async function init() {
         const env = story.voiceEnv, i = Math.floor(t * (env?.fps || 30));
         talk = env ? (env.v[i] || 0) : [0, 2, 3, 1][Math.floor(t * 12) % 4];
       }
+      if (talk > 0 || tr.talks.some((k) => t >= k.t && t < k.t + k.d)) {   // the head moves with the words too: a small nod on each syllable, a slow turn
+        a.neck.rotation.x += 0.045 * talk - 0.03; a.neck.rotation.y += 0.06 * Math.sin(t * 2.7); a.neck.rotation.z = 0.035 * Math.sin(t * 1.9);
+      } else a.neck.rotation.z = 0;
       const fk = f + '|' + talk;
       if (a.last.face !== fk) { a.faceMat.map = getFaceTex(a.spec.faceStyle || 'classic', f, talk); a.faceMat.needsUpdate = true; a.last.face = fk; }
       const n = stepAt(tr.nums, t);
@@ -1419,6 +1464,12 @@ export async function init() {
     const vg = og.createRadialGradient(W / 2, H / 2, H * 0.38, W / 2, H / 2, H * 0.78);
     vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${0.25 + 0.4 * (lt.spook || 0)})`);
     og.fillStyle = vg; og.fillRect(0, 0, W, H);
+    for (const f of flashes) {
+      const dt = t - f.t, d = f.d || 0.6;
+      if (dt < 0 || dt >= d) continue;
+      const k = (f.amp ?? 0.9) * (dt < 0.06 ? dt / 0.06 : Math.pow(1 - (dt - 0.06) / (d - 0.06), 2));
+      og.fillStyle = `rgba(${(f.color || [255, 255, 255]).join(',')},${k.toFixed(3)})`; og.fillRect(0, 0, W, H);
+    }
     let cap = null;
     for (const c of story.captions) if (c.t <= t) cap = c;
     drawCaption(og, cap, t);

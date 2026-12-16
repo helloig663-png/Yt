@@ -4,7 +4,7 @@
 import { drawFace } from './faces.js';
 const p = new URLSearchParams(location.search);
 const rows = JSON.parse(p.get('rows')); // [[label, style, [r,g,b]], ...]
-const kinds = ['smile','happy','laugh','neutral','sad','shock','scared','angry','smug','sleep'];
+const kinds = p.get('kinds') ? p.get('kinds').split(',') : ['smile','happy','laugh','neutral','sad','shock','scared','angry','smug','brace','confused'];
 const T = 150, L = 170, c = document.getElementById('c');
 c.width = L + kinds.length * T; c.height = 40 + rows.length * T;
 const g = c.getContext('2d');

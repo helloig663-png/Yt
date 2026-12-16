@@ -56,7 +56,7 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
    - Hold props realistically (`cradle` for an egg, `sit_hold` for a carried child), break things in stages (crack →
      cracks + glow → breaks), and give creatures a face for every beat (a laughing dragon gets a laughing face).
    - Read every script line literally: "Mia's dragon laughed" shows the dragon laughing, not Mia.
-   - Every quoted line gets a `talk` span for its speaker (lip sync).
+   - Every quoted line gets a `talk` span for its speaker (lip sync). **User rule: when a character speaks, the face must move with the words** (mouth follows the voice, head nods); check it in QA.
    - Keep a `make.sh` (map generator + build + retime) so every edit is re-timed. Poses must end where the actor is moved to
      a new place (the generator trims any anim at the next `place`), or he "sits on air" in the next scene.
    - **Continuity:** each character keeps their mark for a whole scene (Ren stays at the counter; he turns to look at whoever

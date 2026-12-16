@@ -399,3 +399,15 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   the Path mark in the middle; breaking = crack lines, a beat, then the cells fly apart with a gold particle burst.
 - **People hit by a monster fly**: the student is thrown high and far back (walk with a big `arc`, `knocked` pose), lands on her
   back (`downed`, whole-body tilt `rootX`), skids, dust bursts up.
+
+## Speaking characters (user rule, Series 117 onward)
+- **Whenever a character speaks, the face has to move with the words.** Every quoted line gets a `talk` span for its speaker
+  (build_story.py SPEAKERS list) and the mouth follows the voice loudness frame by frame (`story.voiceEnv`, written by
+  `tools/retime_to_vo.py` from the real voiceover). The head nods a little on each syllable and turns slowly while talking (engine).
+  Check it in the QA stills: inside a talk span the mouth must open and close in step with the words, and never move outside one.
+
+## Faces and hair (user: "make their face based on Roblox faces... make the hair better")
+- Faces are drawn 1.85x bigger with bolder strokes (faces.js FACE_SCALE, INK_W) so they fill the front of the head like Roblox
+  catalog faces. Tiny features on a big head "sting the eyes".
+- Hair is built from many tapered, curved locks ('lock' shape) on a skull cap, with a combed-strand texture and a soft sheen:
+  never a few smooth blobs (they read as helmets). Keep fringe tips above the brows (head y >= 0.4) so the face stays readable.

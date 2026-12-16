@@ -696,7 +696,7 @@
   ],
   "faceStyle": "draven",
   "face": "smug",
-  "hair": "sweatband_spikes",
+  "hair": "r_draven",
   "hairColor": [
    26,
    22,
@@ -1612,406 +1612,6 @@
      30,
      34
     ]
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.468,
-     1.014,
-     0.468
-    ],
-    "pos": [
-     0,
-     0.72,
-     -0.1
-    ],
-    "rot": [
-     38,
-     0,
-     0
-    ],
-    "c": [
-     26,
-     22,
-     26
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.26,
-     0.426,
-     0.26
-    ],
-    "pos": [
-     0.0,
-     1.056,
-     0.162
-    ],
-    "rot": [
-     38,
-     0,
-     0
-    ],
-    "c": [
-     206,
-     40,
-     44
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.421,
-     0.913,
-     0.421
-    ],
-    "pos": [
-     -0.32,
-     0.66,
-     -0.02
-    ],
-    "rot": [
-     42,
-     0,
-     22
-    ],
-    "c": [
-     26,
-     22,
-     26
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.234,
-     0.383,
-     0.234
-    ],
-    "pos": [
-     -0.427,
-     0.924,
-     0.236
-    ],
-    "rot": [
-     42,
-     0,
-     22
-    ],
-    "c": [
-     206,
-     40,
-     44
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.421,
-     0.913,
-     0.421
-    ],
-    "pos": [
-     0.32,
-     0.66,
-     -0.02
-    ],
-    "rot": [
-     42,
-     0,
-     -22
-    ],
-    "c": [
-     26,
-     22,
-     26
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.234,
-     0.383,
-     0.234
-    ],
-    "pos": [
-     0.427,
-     0.924,
-     0.236
-    ],
-    "rot": [
-     42,
-     0,
-     -22
-    ],
-    "c": [
-     206,
-     40,
-     44
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.445,
-     0.963,
-     0.445
-    ],
-    "pos": [
-     0,
-     0.66,
-     0.26
-    ],
-    "rot": [
-     62,
-     0,
-     0
-    ],
-    "c": [
-     26,
-     22,
-     26
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.247,
-     0.405,
-     0.247
-    ],
-    "pos": [
-     0.0,
-     0.85,
-     0.617
-    ],
-    "rot": [
-     62,
-     0,
-     0
-    ],
-    "c": [
-     206,
-     40,
-     44
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.374,
-     0.811,
-     0.374
-    ],
-    "pos": [
-     -0.36,
-     0.52,
-     0.3
-    ],
-    "rot": [
-     66,
-     0,
-     30
-    ],
-    "c": [
-     26,
-     22,
-     26
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.208,
-     0.341,
-     0.208
-    ],
-    "pos": [
-     -0.429,
-     0.64,
-     0.611
-    ],
-    "rot": [
-     66,
-     0,
-     30
-    ],
-    "c": [
-     206,
-     40,
-     44
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.374,
-     0.811,
-     0.374
-    ],
-    "pos": [
-     0.36,
-     0.52,
-     0.3
-    ],
-    "rot": [
-     66,
-     0,
-     -30
-    ],
-    "c": [
-     26,
-     22,
-     26
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.208,
-     0.341,
-     0.208
-    ],
-    "pos": [
-     0.429,
-     0.64,
-     0.611
-    ],
-    "rot": [
-     66,
-     0,
-     -30
-    ],
-    "c": [
-     206,
-     40,
-     44
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.374,
-     0.811,
-     0.374
-    ],
-    "pos": [
-     -0.2,
-     0.74,
-     -0.32
-    ],
-    "rot": [
-     22,
-     0,
-     14
-    ],
-    "c": [
-     26,
-     22,
-     26
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.208,
-     0.341,
-     0.208
-    ],
-    "pos": [
-     -0.276,
-     1.047,
-     -0.192
-    ],
-    "rot": [
-     22,
-     0,
-     14
-    ],
-    "c": [
-     206,
-     40,
-     44
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.374,
-     0.811,
-     0.374
-    ],
-    "pos": [
-     0.2,
-     0.74,
-     -0.32
-    ],
-    "rot": [
-     22,
-     0,
-     -14
-    ],
-    "c": [
-     26,
-     22,
-     26
-    ],
-    "taper": 0.04
-   },
-   {
-    "on": "head",
-    "shape": "cyl",
-    "size": [
-     0.208,
-     0.341,
-     0.208
-    ],
-    "pos": [
-     0.276,
-     1.047,
-     -0.192
-    ],
-    "rot": [
-     22,
-     0,
-     -14
-    ],
-    "c": [
-     206,
-     40,
-     44
-    ],
-    "taper": 0.04
    }
   ],
   "armSpread": 0.08
@@ -2026,7 +1626,7 @@
   ],
   "faceStyle": "sable",
   "face": "neutral",
-  "hair": "mortarboard",
+  "hair": "r_mortarboard",
   "hairColor": [
    200,
    200,
@@ -3573,7 +3173,7 @@
   ],
   "faceStyle": "mia",
   "face": "angry",
-  "hair": "bob_clip",
+  "hair": "r_bob",
   "hairColor": [
    40,
    28,
@@ -4326,7 +3926,7 @@
   ],
   "faceStyle": "sable",
   "face": "neutral",
-  "hair": "mortarboard",
+  "hair": "r_mortarboard",
   "hairColor": [
    200,
    200,
@@ -5797,7 +5397,7 @@
   ],
   "faceStyle": "confident",
   "face": "smile",
-  "hair": "cap",
+  "hair": "r_cap",
   "hairColor": [
    60,
    40,
@@ -6395,7 +5995,7 @@
   ],
   "faceStyle": "granny",
   "face": "smile",
-  "hair": "short",
+  "hair": "r_short",
   "hairColor": [
    30,
    26,
@@ -6988,7 +6588,7 @@
   ],
   "faceStyle": "lashes",
   "face": "smile",
-  "hair": "pigtails",
+  "hair": "r_pigtails",
   "hairColor": [
    24,
    20,
@@ -7708,7 +7308,7 @@
   ],
   "faceStyle": "smug",
   "face": "smile",
-  "hair": "messy",
+  "hair": "r_messy",
   "hairColor": [
    90,
    50,
@@ -8301,7 +7901,7 @@
   ],
   "faceStyle": "anime",
   "face": "smile",
-  "hair": "spiky",
+  "hair": "r_spiky",
   "hairColor": [
    20,
    18,
@@ -8894,7 +8494,7 @@
   ],
   "faceStyle": "sparkle",
   "face": "smile",
-  "hair": "ponytail",
+  "hair": "r_ponytail",
   "hairColor": [
    200,
    150,
@@ -9614,7 +9214,7 @@
   ],
   "faceStyle": "anime",
   "face": "smile",
-  "hair": "curly",
+  "hair": "r_curly",
   "hairColor": [
    30,
    22,
@@ -10334,7 +9934,7 @@
   ],
   "faceStyle": "smug",
   "face": "smile",
-  "hair": "beanie",
+  "hair": "r_beanie",
   "hairColor": [
    60,
    40,
@@ -10932,7 +10532,7 @@
   ],
   "faceStyle": "sparkle",
   "face": "smile",
-  "hair": "buns",
+  "hair": "r_buns",
   "hairColor": [
    140,
    80,
@@ -11652,7 +11252,7 @@
   ],
   "faceStyle": "lashes",
   "face": "smile",
-  "hair": "long",
+  "hair": "r_long",
   "hairColor": [
    50,
    30,
@@ -12372,7 +11972,7 @@
   ],
   "faceStyle": "confident",
   "face": "smile",
-  "hair": "short",
+  "hair": "r_short",
   "hairColor": [
    130,
    60,
@@ -13092,7 +12692,7 @@
   ],
   "faceStyle": "smug",
   "face": "smile",
-  "hair": "bucket",
+  "hair": "r_bucket",
   "hairColor": [
    20,
    18,
@@ -13690,7 +13290,7 @@
   ],
   "faceStyle": "granny",
   "face": "neutral",
-  "hair": "granny_bun",
+  "hair": "r_granny_bun",
   "hairColor": [
    200,
    200,
@@ -14244,11 +13844,11 @@
   ],
   "faceStyle": "elder",
   "face": "neutral",
-  "hair": "horseshoe",
+  "hair": "r_swept",
   "hairColor": [
-   120,
-   120,
-   126
+   150,
+   150,
+   156
   ],
   "shirt": {
    "style": "long",
@@ -14798,7 +14398,7 @@
   ],
   "faceStyle": "lady",
   "face": "neutral",
-  "hair": "curlers_scarf",
+  "hair": "r_bob",
   "hairColor": [
    140,
    60,

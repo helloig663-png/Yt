@@ -1,6 +1,6 @@
 // Classic-Roblox-style face decals, drawn procedurally (used by the preview and exported as PNGs for Studio).
 // Face styles = a set of features; the emotion ("kind") then reshapes eyes, brows and mouth.
-// kinds: smile, happy, laugh, neutral, sad, shock, scared, angry, smug, sleep, cry
+// kinds: smile, happy, laugh, neutral, sad, shock, scared, angry, smug, sleep, cry, brace (eyes screwed shut, teeth gritted), confused
 export const FACE_STYLES = {
   classic: { eyes: 'oval' },                                                     // Ren: the classic noob face
   lashes: { eyes: 'oval', lashes: true, lip: '#5a1f1f' },
@@ -26,16 +26,26 @@ export const FACE_STYLES = {
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
 // talk: 0 = the emotion's own mouth; 1..3 = talking mouth shapes (slightly open .. wide), eyes and brows keep the emotion
+// Roblox catalog faces fill the front of the head: big solid eyes, thick lines. The features are drawn in a 256 box and then
+// scaled up about the middle of the face (FACE_SCALE; a style can set its own 'scale').
+export const FACE_SCALE = 1.85;
+const INK_W = 1.3;   // every stroke a bit bolder, like the catalog decals
 export function drawFace(g, style, kind, S = 256, talk = 0) {
   g.clearRect(0, 0, S, S);
+  const F = FACE_STYLES[style] || FACE_STYLES.classic, K = F.scale ?? FACE_SCALE;
+  g.save(); g.translate(S / 2, S * 0.52); g.scale(K, K); g.translate(-S / 2, -S * 0.52);
+  drawFeatures(g, style, kind, S, talk);
+  g.restore();
+}
+function drawFeatures(g, style, kind, S, talk) {
   g.lineCap = 'round'; g.lineJoin = 'round';
   const F = FACE_STYLES[style] || FACE_STYLES.classic;
   if (F.noSmile && (kind === 'happy' || kind === 'laugh')) kind = 'smile'; // never smiles: joy reads as a tight frown
   const ink = '#141414';
   const cx = S / 2, EY = S * 0.43, EX = S * 0.115 * (F.eyes === 'anime' || F.eyes === 'sparkle' ? 1.22 : 1), MY = S * 0.6;
   const fillE = (x, y, rx, ry, c = ink) => { g.fillStyle = c; g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, 7); g.fill(); };
-  const line = (pts, w = 4.5, c = ink) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.moveTo(...pts[0]); for (const q of pts.slice(1)) g.lineTo(...q); g.stroke(); };
-  const arc = (x, y, r, a0, a1, w = 4.5, c = ink) => { g.strokeStyle = c; g.lineWidth = w; g.beginPath(); g.arc(x, y, r, a0 * Math.PI, a1 * Math.PI); g.stroke(); };
+  const line = (pts, w = 4.5, c = ink) => { g.strokeStyle = c; g.lineWidth = w * INK_W; g.beginPath(); g.moveTo(...pts[0]); for (const q of pts.slice(1)) g.lineTo(...q); g.stroke(); };
+  const arc = (x, y, r, a0, a1, w = 4.5, c = ink) => { g.strokeStyle = c; g.lineWidth = w * INK_W; g.beginPath(); g.arc(x, y, r, a0 * Math.PI, a1 * Math.PI); g.stroke(); };
   const smugK = kind === 'smug' || (F.smirk && (kind === 'smile'));
   // cheeks / skin details first (under the ink)
   if (F.blush || kind === 'happy' || kind === 'laugh') for (const s of [-1, 1]) fillE(cx + s * 44, EY + 30, 15, 8, F.blush ? 'rgba(240,110,120,0.45)' : 'rgba(240,110,120,0.25)');
@@ -58,6 +68,7 @@ export function drawFace(g, style, kind, S = 256, talk = 0) {
     else if (kind === 'laugh' || kind === 'happy' && F.eyes !== 'sparkle') { line([[x - 11, EY + 4], [x, EY - 8], [x + 11, EY + 4]], 5); }
     else if (kind === 'sleep') { arc(x, EY - 4, 11, 0.15, 0.85, 4.5); }
     else if (kind === 'cry') { line([[x - 11, EY + 2], [x, EY - 3], [x + 11, EY + 2]], 5); }   // eyes squeezed shut
+    else if (kind === 'brace') { line([[x + s * 11, EY - 4], [x - s * 3, EY + 1], [x + s * 11, EY + 6]], 5); }   // eyes screwed shut (> <), bracing
     else if (kind === 'angry') { fillE(x, EY + 3, 8, 9); }
     else if (F.eyes === 'anime' || F.eyes === 'sparkle') {
       const big = kind === 'shock' || kind === 'scared' ? 1.2 : 1;
@@ -84,7 +95,8 @@ export function drawFace(g, style, kind, S = 256, talk = 0) {
     const bc = F.browColor || ink, bw = F.brows === 'bushy' ? 8 : F.brows === 'thick' ? 6 : F.brows === 'thin' ? 3 : 4.5;
     const by = EY - (F.eyes === 'small' ? 20 : 26);
     // inner end of the brow is the one nearer the face centre (x - s*…)
-    if (kind === 'angry') line([[x - s * 12, by + 8], [x + s * 12, by - 3]], bw + 1, bc);              // inner low  = cross
+    if (kind === 'angry' || kind === 'brace') line([[x - s * 12, by + 8], [x + s * 12, by - 3]], bw + 1, bc);              // inner low  = cross / straining
+    else if (kind === 'confused') { if (s === 1) arc(x, by - 4, 13, 1.15, 1.85, bw, bc); else line([[x - 12, by + 4], [x + 12, by + 2]], bw, bc); }   // one brow up, one down
     else if (kind === 'sad' || kind === 'scared' || kind === 'cry') line([[x - s * 12, by - 5], [x + s * 12, by + 3]], bw, bc); // inner high = worried
     else if (kind === 'shock') arc(x, by - 2, 13, 1.15, 1.85, bw, bc);
     else if ((F.raisedOne || F.brows === 'raised') && s === 1 && kind !== 'sleep') arc(x, by - 6, 13, 1.15, 1.85, bw, bc);
@@ -158,5 +170,7 @@ export function drawFace(g, style, kind, S = 256, talk = 0) {
   else if (kind === 'shock') fillE(cx, my + 6, 9, 13, '#2a0f12');
   else if (kind === 'scared') { line([[cx - 16, my + 4], [cx - 8, my - 1], [cx, my + 4], [cx + 8, my - 1], [cx + 16, my + 4]], 4, lip); }
   else if (kind === 'angry') arc(cx, my + 18, 16, 1.2, 1.8, lw + 1, lip);
+  else if (kind === 'brace') { g.fillStyle = '#fff'; g.strokeStyle = ink; g.lineWidth = 3.5; g.beginPath(); g.rect(cx - 20, my - 7, 40, 14); g.fill(); g.stroke(); line([[cx - 20, my], [cx + 20, my]], 2, ink); for (const k of [-10, 0, 10]) line([[cx + k, my - 7], [cx + k, my + 7]], 2, ink); }   // teeth gritted
+  else if (kind === 'confused') line([[cx - 14, my + 4], [cx - 5, my - 1], [cx + 4, my + 3], [cx + 14, my - 3]], lw, lip);   // a crooked, unsure mouth
   else if (kind === 'sleep') { fillE(cx, my + 2, 5, 4, '#2a0f12'); g.fillStyle = '#7cc8ff'; g.globalAlpha = 0.85; g.beginPath(); g.arc(cx + 18, my + 2, 7, 0, 7); g.fill(); g.globalAlpha = 1; }
 }
