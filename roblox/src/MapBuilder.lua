@@ -24,7 +24,7 @@ function MapBuilder.makePart(p, color)
 		part.Shape = Enum.PartType.Ball
 	elseif p.shape == "Wedge" then
 		part = Instance.new("WedgePart") -- tall face at +Z, slope down toward -Z (same as the JSON)
-	elseif p.shape == "Cylinder" then
+	elseif p.shape == "Cylinder" or p.shape == "Hex" then   -- Hex: a hexagonal prism in the preview; a cylinder in Studio
 		part = Instance.new("Part")
 		part.Shape = Enum.PartType.Cylinder -- length runs along X, same as the JSON
 	else

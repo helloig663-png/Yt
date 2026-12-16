@@ -5,6 +5,7 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..')
 base = json.load(open(f'{ROOT}/stories/03_last_words/story.json'))
 look = dict(base['look']); look.update(sunDir=[-0.35, 0.85, 0.45])
 REN = json.load(open(f'{ROOT}/shared/characters.json'))['ren']
+CAST = json.load(open(f'{ROOT}/stories/series117/cast_actors.json'))
 sys.path.insert(0, f'{ROOT}/tools')
 from physics_fx import arrow_bounce, shatter_shards, tumble
 import random
@@ -12,16 +13,12 @@ props = {'mon': {'model': 'crawler', 'pos': [0, 0.2, -181], 'yaw': 180, 'scale':
          'wall': {'model': 'arena_wall', 'pos': [0, 0.2, -130.0], 'yaw': 0, 'scale': 1},     # the breach wall (origin = arena centre)
          'wallc': {'model': 'arena_wall_c1', 'pos': [0, 0.2, -130.0], 'yaw': 0, 'scale': 1},
          'rubble': {'model': 'rubble', 'pos': [0, 0.2, -158.5], 'yaw': 0, 'scale': 1.3},
-         'shield': {'model': 'barrier', 'pos': [-6.3, 0.2, -142.0], 'yaw': 0, 'scale': 1.2},
-         'shieldc': {'model': 'barrier_cracked', 'pos': [-6.3, 0.2, -142.0], 'yaw': 0, 'scale': 1.2}}
+         'shield': {'model': 'barrier', 'pos': [-6.3, 0.2, -141.2], 'yaw': 0, 'scale': 1.2},
+         'shieldc': {'model': 'barrier_cracked', 'pos': [-6.3, 0.2, -141.2], 'yaw': 0, 'scale': 1.2}}
 # the shield's hex pieces (same layout as models_s117 barrier()), in world space
-SC, SX, SZ = 1.2, -6.3, -142.0
-centres = []
-for row in range(-2, 3):
-    for col in range(-2, 3):
-        x = col * 1.4 + (0.7 if row % 2 else 0); y = 3.4 + row * 1.2
-        if x * x / 9 + (y - 3.4) ** 2 / 9 <= 1.0:
-            centres.append([SX + x * SC, 0.2 + y * SC, SZ])
+SC, SX, SZ = 1.2, -6.3, -141.2
+MODELS = json.load(open(f'{ROOT}/shared/models.json'))
+centres = [[SX + q['pos'][0] * SC, 0.2 + q['pos'][1] * SC, SZ] for q in MODELS['_barrier_cells']]   # the shield's hex cells, in world space
 for k in range(len(centres)):
     props[f'hex{k}'] = {'model': 'barrier_shard', 'pos': [0, -80, 0], 'yaw': 0, 'scale': SC}
 for k in range(3):
@@ -66,15 +63,30 @@ A = [
  {'t': 6.4, 'a': 'limb', 'prop': 'mon', 'limb': 'jaw', 'rot': [0, 0, 0], 'd': 0.4},
  # PRESERVATION'S SHIELD: the claw comes down on it - it cracks with a flash, holds a beat, then shatters into hex pieces
  {'t': 0, 'a': 'hide', 'prop': 'shield'}, {'t': 0, 'a': 'hide', 'prop': 'shieldc'},
+ # the Preservation student steps in front of it, throws up her golden barrier and braces
+ {'t': 0, 'a': 'place', 'actor': 'pres', 'pos': [2000, 2000], 'yaw': 0, 'h': 0},
+ {'t': 7.2, 'a': 'place', 'actor': 'pres', 'pos': [-6.3, -138.7], 'yaw': 0, 'h': 0},
+ {'t': 7.2, 'a': 'anim', 'actor': 'pres', 'name': 'shield_up', 'd': 1.12}, {'t': 7.2, 'a': 'face', 'actor': 'pres', 'face': 'angry'},
  {'t': 7.2, 'a': 'show', 'prop': 'shield'},
+ {'t': 7.2, 'a': 'fx', 'kind': 'sparkle', 'at': [-6.3, 4.3, -141.0], 'd': 0.4, 'n': 18, 'radius': 2.4, 'color': [1.0, 0.86, 0.5]},
  {'t': 7.35, 'a': 'limb', 'prop': 'mon', 'limb': 'armR', 'rot': [118, 0, 0], 'd': 0.4, 'ease': 'out'},
  {'t': 7.85, 'a': 'limb', 'prop': 'mon', 'limb': 'armR', 'rot': [30, 0, 0], 'd': 0.13, 'ease': 'in'},
  {'t': 7.98, 'a': 'hide', 'prop': 'shield'}, {'t': 7.98, 'a': 'show', 'prop': 'shieldc'},
  {'t': 7.98, 'a': 'camkick', 'amp': 0.8, 'd': 0.45},
  {'t': 7.98, 'a': 'fx', 'kind': 'sparkle', 'at': [-6.3, 5.0, -142.3], 'd': 0.5, 'n': 28, 'radius': 2.6, 'color': [1.0, 0.9, 0.6]},
  {'t': 8.05, 'a': 'wobble', 'prop': 'shieldc', 'amp': 4, 'd': 0.3},
+ {'t': 7.98, 'a': 'face', 'actor': 'pres', 'face': 'shock'},
  {'t': 8.32, 'a': 'hide', 'prop': 'shieldc'}, {'t': 8.32, 'a': 'camkick', 'amp': 0.6, 'd': 0.4},
- {'t': 8.32, 'a': 'fx', 'kind': 'shards', 'at': [-6.3, 4.4, -142.2], 'd': 0.8, 'n': 34, 'color': [1.0, 0.86, 0.45]},
+ # the blast throws her back off her feet: she flies, lands on her back and skids, dust puffing up
+ # SENT FLYING: high and far back, she lands hard on her back, skids, dust bursting up
+ {'t': 8.34, 'a': 'walk', 'actor': 'pres', 'to': [-4.8, -127.8], 'speed': 17, 'arc': 3.4, 'yaw': 0},
+ {'t': 8.34, 'a': 'anim', 'actor': 'pres', 'name': 'knocked', 'd': 0.66}, {'t': 9.0, 'a': 'anim', 'actor': 'pres', 'name': 'downed', 'd': 4.0},
+ {'t': 9.0, 'a': 'walk', 'actor': 'pres', 'to': [-4.6, -126.0], 'speed': 5, 'yaw': 0},
+ {'t': 9.0, 'a': 'camkick', 'amp': 0.45, 'd': 0.35}, {'t': 9.0, 'a': 'face', 'actor': 'pres', 'face': 'scared'},
+ {'t': 9.0, 'a': 'fx', 'kind': 'smoke', 'at': [-4.8, 0.6, -127.6], 'd': 1.0, 'n': 26, 'size': 2.6, 'radius': 2.0, 'color': [0.76, 0.69, 0.58]},
+ {'t': 8.32, 'a': 'fx', 'kind': 'shards', 'at': [-6.3, 4.4, -141.4], 'd': 0.9, 'n': 40, 'color': [1.0, 0.86, 0.45]},
+ {'t': 8.32, 'a': 'fx', 'kind': 'sparkle', 'at': [-6.3, 4.3, -141.4], 'd': 0.8, 'n': 45, 'radius': 4.0, 'color': [1.0, 0.9, 0.55]},   # a burst of golden light
+ {'t': 8.36, 'a': 'fx', 'kind': 'motes', 'at': [-6.3, 3.4, -141.0], 'd': 1.6, 'n': 50, 'radius': 3.6, 'size': 0.5, 'color': [1.0, 0.86, 0.5]},
  {'t': 8.6, 'a': 'limb', 'prop': 'mon', 'limb': 'armR', 'rot': [0, 0, 0], 'd': 0.5},
 ]
 for k in range(len(centres)):
@@ -98,12 +110,12 @@ shots = [   # every shot keeps moving: handheld sway, pushes, orbits, tracking (
  {'id': 'roar (snap zoom)', 't': 4.8, 'd': 2.4, 'ease': 'snap', 'fov': [62, 38], 'hand': 0.15, 'orbit': 10, 'roll': [4, -3],
   'from': {'pos': [6, 9, -125], 'look': [0, 8, -146]}, 'to': {'pos': [4.5, 8.6, -128], 'look': [0, 8.2, -146]}},
  {'id': 'shield cracks + shatters', 't': 7.2, 'd': 2.1, 'ease': 'inout', 'fov': [58, 50], 'hand': 0.16, 'orbit': -14,
-  'from': {'pos': [10, 7, -124], 'look': [-3.5, 5.5, -146]}, 'to': {'pos': [7, 6.2, -129], 'look': [-4.5, 5, -144]}},
+  'from': {'pos': [10, 6.5, -120], 'look': [-5, 4.5, -140]}, 'to': {'pos': [8, 5.0, -118], 'look': [-5, 2.0, -131]}},
  {'id': 'arrows bounce off (tracking)', 't': 9.3, 'd': 3.6, 'ease': 'inout', 'fov': [60, 52], 'hand': 0.16, 'orbit': 18,
   'from': {'pos': [20, 5, -128], 'look': [5, 6, -136]}, 'to': {'pos': [16, 4.2, -132], 'look': [1, 3, -142]}},
 ]
 story = {'id': 's117_entrance_preview', 'title': 'entrance', 'duration': 12.9, 'fps': 30, 'map': 'academy', 'frame': [1080, 1920],
-         'lighting': {'clockTime': 14.5}, 'look': look, 'bgm': 'youtube', 'actors': {'dummy': dict(REN, start=[2000, 2000, 0], num=None)},
+         'lighting': {'clockTime': 14.5}, 'look': look, 'bgm': 'youtube', 'actors': {'pres': dict(CAST['pres'], start=[2000, 2000, 0], num=None)},
          'props': props, 'shots': shots, 'actions': sorted(A, key=lambda a: a['t']), 'sfx': [], 'captionChunks': [], 'captions': []}
 os.makedirs(f'{ROOT}/stories/series117/preview', exist_ok=True)
 sp = 'stories/series117/preview/entrance_story.json'

@@ -392,3 +392,10 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   zoom + a long strong shake.
 - **Sovereigns are designed by the user one by one** (Destruction, Harmony: symbol head, halo, faceted starry robe, dripping
   particles; Harmony's hands clasped at the belly). Undesigned ones are shown as their glowing 3D symbol.
+- **A code comment swallowed real code**: a `//` comment appended mid-line in engine.js cut off `piv.add(m)`, so every
+  character rendered WITHOUT arms and legs for a while (and the z-fight scans "passed" because limbs were missing). After any
+  one-line engine edit, render one character still and look at it before anything else.
+- **Shields read as magic when they are hexagonal**: a big hexagon of honeycomb hex cells (engine shape `Hex`), a glowing rim,
+  the Path mark in the middle; breaking = crack lines, a beat, then the cells fly apart with a gold particle burst.
+- **People hit by a monster fly**: the student is thrown high and far back (walk with a big `arc`, `knocked` pose), lands on her
+  back (`downed`, whole-body tilt `rootX`), skids, dust bursts up.

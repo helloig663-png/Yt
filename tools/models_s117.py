@@ -279,26 +279,50 @@ def add_models(M, P):
     # ---- Preservation: a glowing gold hex barrier (faces -Z), and the same cracked through
     GOLDG = [255, 214, 110]
 
+    def barrier_cells(R=3.3, r=0.6):
+        """centres of the flat-top hex cells filling a big flat-top hexagon of radius R (the shield's face, centre at y 3.4)"""
+        out = []
+        dx, dy = 1.5 * r, math.sqrt(3) * r
+        for col in range(-6, 7):
+            for row in range(-6, 7):
+                x, y = col * dx, row * dy + (dy / 2 if col % 2 else 0)
+                # inside a flat-top hexagon of radius R (cells must fit: shrink by one cell radius)
+                ax, ay = abs(x), abs(y)
+                Rin = R - r * 0.45
+                if ay <= math.sqrt(3) / 2 * Rin and ax * math.sqrt(3) / 2 + ay * 0.5 <= math.sqrt(3) / 2 * Rin:
+                    out.append((x, 3.4 + y))
+        return out
+
     def barrier(cracked=False):
+        """Preservation's shield (user: hexagon): a big flat-top hexagon of glowing gold honeycomb cells, each cell with a bright
+        edge, a thick glowing gold rim round the whole hexagon, the Preservation mark in the middle. Faces -Z, centre at y 3.4."""
         d = []
-        for row in range(-2, 3):
-            for col in range(-2, 3):
-                x = col * 1.4 + (0.7 if row % 2 else 0)
-                y = 3.4 + row * 1.2
-                if x * x / 9 + (y - 3.4) ** 2 / 9 > 1.0:
-                    continue
-                d.append(P('Cylinder', [0.08, 1.35, 1.35], [x, y, 0], GOLDG, 'Neon', rot=[0, 90, 0], transp=0.55))
-                d.append(P('Cylinder', [0.1, 1.45, 1.45], [x, y, 0.04], [255, 240, 190], 'Neon', rot=[0, 90, 0], transp=0.82))
+        r = 0.6
+        for (x, y) in barrier_cells():
+            d.append(P('Hex', [0.09, 2 * r * 0.9, 2 * r * 0.9], [x, y, 0], GOLDG, 'Neon', rot=[0, 90, 0], transp=0.62))
+            d.append(P('Hex', [0.05, 2 * r * 1.0, 2 * r * 1.0], [x, y, 0.06], [255, 244, 200], 'Neon', rot=[0, 90, 0], transp=0.3))
+        R = 3.45
+        for k in range(6):                                                  # the rim: six glowing bars round the big hexagon
+            a0, a1 = math.radians(k * 60), math.radians(k * 60 + 60)
+            x0, y0, x1, y1 = math.cos(a0) * R, math.sin(a0) * R, math.cos(a1) * R, math.sin(a1) * R
+            d.append(P('Block', [R + 0.2, 0.32, 0.2], [(x0 + x1) / 2, 3.4 + (y0 + y1) / 2, -0.04], [255, 226, 130], 'Neon',
+                       rot=[0, 0, math.degrees(math.atan2(y1 - y0, x1 - x0))]))
+            d.append(P('Block', [R + 0.4, 0.7, 0.12], [(x0 + x1) / 2, 3.4 + (y0 + y1) / 2, 0.02], GOLDG, 'Neon', transp=0.6,
+                       rot=[0, 0, math.degrees(math.atan2(y1 - y0, x1 - x0))]))
+        d.append(P('Block', [2.0, 2.0, 0.04], [0, 3.4, -0.12], GOLDG, transp=1,
+                   text={'text': '', 'image': '/shared/marks/mark_preservation.png', 'bg': None, 'glow': 1.2}))
         if cracked:
-            for x0, y0, x1, y1 in ((-0.4, 6.2, 0.3, 4.6), (0.3, 4.6, -0.6, 3.2), (-0.6, 3.2, 0.5, 1.4), (0.3, 4.6, 1.9, 4.0), (-0.6, 3.2, -2.1, 2.6)):
+            for x0, y0, x1, y1 in ((-0.3, 6.2, 0.3, 4.7), (0.3, 4.7, -0.5, 3.3), (-0.5, 3.3, 0.5, 1.5), (0.3, 4.7, 2.2, 4.0), (-0.5, 3.3, -2.3, 2.6),
+                                   (2.2, 4.0, 2.9, 5.0), (-2.3, 2.6, -2.9, 1.6)):
                 L = math.hypot(x1 - x0, y1 - y0)
-                d.append(P('Block', [L, 0.14, 0.12], [(x0 + x1) / 2, (y0 + y1) / 2, -0.1], [80, 50, 20], rot=[0, 0, math.degrees(math.atan2(y1 - y0, x1 - x0))]))
+                d.append(P('Block', [L, 0.14, 0.12], [(x0 + x1) / 2, (y0 + y1) / 2, -0.16], [255, 255, 255], 'Neon', rot=[0, 0, math.degrees(math.atan2(y1 - y0, x1 - x0))]))
         return d
 
     M['barrier'] = barrier()
     # one hex piece of the barrier (for the shatter): the same glowing gold disc, origin at its centre, facing -Z
-    M['barrier_shard'] = [P('Cylinder', [0.08, 1.35, 1.35], [0, 0, 0], GOLDG, 'Neon', rot=[0, 90, 0], transp=0.45),
-                          P('Cylinder', [0.1, 1.45, 1.45], [0, 0, 0.04], [255, 240, 190], 'Neon', rot=[0, 90, 0], transp=0.75)]
+    M['barrier_shard'] = [P('Hex', [0.09, 1.08, 1.08], [0, 0, 0], GOLDG, 'Neon', rot=[0, 90, 0], transp=0.5),
+                          P('Hex', [0.05, 1.2, 1.2], [0, 0, 0.06], [255, 244, 200], 'Neon', rot=[0, 90, 0], transp=0.25)]
+    M['_barrier_cells'] = [P('Block', [0.01, 0.01, 0.01], [x, y, 0], [0, 0, 0], transp=1) for x, y in barrier_cells()]   # cell centres for the shatter (not a prop)
     M['barrier_cracked'] = barrier(True)
 
     # ---- Destruction training: a boulder and its two halves

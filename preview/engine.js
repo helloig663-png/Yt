@@ -287,6 +287,7 @@ function partGeometry(p) {
     for (let i = 0; i < uv.count; i++) { if (Math.abs(n.getY(i)) < 0.5) uv.setXY(i, uv.getX(i) * Math.PI * sy / 8, uv.getY(i) * sx / 8); else uv.setXY(i, uv.getX(i) * sy / 8, uv.getY(i) * sy / 8); }
     g.rotateZ(-Math.PI / 2);
   }
+  else if (p.shape === 'Hex') { g = new THREE.CylinderGeometry(sy / 2, sy / 2, sx, 6); g.rotateZ(-Math.PI / 2); }   // a hexagonal prism (axis X, like Cylinder; Studio: Cylinder)
   else if (p.shape === 'Wedge') g = wedgeGeometry(sx, sy, sz);
   else {
     g = new THREE.BoxGeometry(sx, sy, sz);
@@ -636,7 +637,8 @@ function buildActor(spec, hairStyles, seed) {
   }
   const limb = (parent, x, y, reg, mat) => {
     const piv = new THREE.Group(); piv.position.set(x, y, 0); parent.add(piv);
-    const m = mesh(parent === body ? templateBox(0.99, 2, 0.99, reg) : templateBox(1, 2, 0.99, reg), mat);   // arms 0.99 deep: their front/back never share the torso's plane where a swung arm dips into it piv.add(m); m.userData.part = 'body:' + (reg === REG.right ? 'R' : 'L') + (parent === body ? 'leg' : 'arm');
+    // arms 0.99 deep: their front/back never share the torso's plane where a swung arm dips into it
+    const m = mesh(parent === body ? templateBox(0.99, 2, 0.99, reg) : templateBox(1, 2, 0.99, reg), mat); piv.add(m); m.userData.part = 'body:' + (reg === REG.right ? 'R' : 'L') + (parent === body ? 'leg' : 'arm');
     return { piv, m };
   };
   // R6 joints: shoulders 0.5 below the top of the torso, hips at the bottom of the torso
@@ -678,7 +680,7 @@ function buildActor(spec, hairStyles, seed) {
 }
 
 // ---------------------------------------------------------------- poses (approximating Roblox's R6 defaults)
-function zeroPose() { return { rSx: 0, rSz: 0, lSx: 0, lSz: 0, rHx: 0, lHx: 0, neckX: 0, neckY: 0, leanX: 0, bob: 0, twist: 0 }; }
+function zeroPose() { return { rSx: 0, rSz: 0, lSx: 0, lSz: 0, rHx: 0, lHx: 0, neckX: 0, neckY: 0, leanX: 0, bob: 0, twist: 0, rootX: 0 }; }   // rootX: whole-body tilt (knocked down)
 function addPose(a, b, w) { for (const k in a) a[k] += (b[k] || 0) * w; return a; }
 function idlePose(t, seed) {
   const p = zeroPose(), s = Math.sin(t * 1.3 + seed);
@@ -742,7 +744,10 @@ Object.assign(ANIMS, {
   limp: (t) => { const k = Math.abs(Math.sin(t * 4.2)); return { leanX: 0.14 + 0.1 * k, twist: 0.08 * Math.sin(t * 4.2), rSx: 0.5, rSz: 0.1, neckX: -0.08 - 0.06 * k }; },
   slide: () => ({ rSx: 1.2, rSz: 0.05, leanX: 0.2, neckX: -0.2 }),             // pushes something across a counter
   uncork: (t) => ({ rSx: 1.0, rSz: -0.5, lSx: 1.3 + 0.5 * Math.min(1, t / 0.3), lSz: 0.5, neckX: -0.25 }),   // left hand pulls the cork
-  shove: () => ({ rSx: 1.4, lSx: 1.4, rSz: 0.2, lSz: -0.2, leanX: 0.15 }),       // slaps cash down on the counter
+  shove: () => ({ rSx: 1.4, lSx: 1.4, rSz: 0.2, lSz: -0.2, leanX: 0.15 }),
+  shield_up: () => ({ rSx: 1.62, lSx: 1.62, rSz: -0.14, lSz: 0.14, leanX: 0.14, rHx: -0.3, lHx: 0.4, bob: -0.15, neckX: -0.05 }),   // both arms thrust forward holding a barrier, braced in a lunge
+  knocked: (t) => { const u = Math.min(1, t / 0.4); return { rSx: 2.5, lSx: 2.2, rSz: 0.6, lSz: -0.6, leanX: -0.3 * u, rHx: 0.6, lHx: 0.25, neckX: 0.25, rootX: 0.75 * u }; },   // blown backwards off the feet
+  downed: () => ({ rootX: 1.5, bob: 0.52, rSx: 0.35, lSx: 0.15, rSz: 0.5, lSz: -0.6, rHx: 0.15, lHx: -0.1, neckX: -0.25 }),          // flat on the back on the ground       // slaps cash down on the counter
 });
 
 // ---------------------------------------------------------------- story evaluation (mirrors roblox/src/Timeline.lua)
@@ -1304,6 +1309,7 @@ export async function init() {
       a.neck.rotation.set(pose.neckX, pose.neckY, 0);
       a.torsoPivot.rotation.set(pose.leanX, pose.twist, 0);
       a.body.position.y = pose.bob;
+      a.body.rotation.x = pose.rootX || 0;   // whole-body tilt about the feet (knocked down, lying on the back)
       const f = stepAt(tr.faces, t).face;
       // lip sync: inside a 'talk' span the mouth follows the voice loudness (story.voiceEnv: 0..3 per frame)
       let talk = 0;

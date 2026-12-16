@@ -138,7 +138,19 @@ sable = {"name": "Mr Sable", "role": "the headmaster hiding secrets about the ma
             _p('head', [0.3, 0.07, 0.06], [-0.15, -0.16, -0.615], rot=[0, 0, 12], c=[200, 200, 206]),  # thin mustache
             _p('head', [0.3, 0.07, 0.06], [0.15, -0.16, -0.615], rot=[0, 0, -12], c=[200, 200, 206])]}
 
-for spec, spread in ((milo, 0.06), (draven, 0.08), (sable, 0.16)):
+# ---- the Preservation student who tanks the monster's first hit with her barrier (unnamed, Part 1)
+GOLDP = PATH['preservation']
+pres = {"name": "Preservation student", "role": "holds up the golden barrier; it shatters on the monster's first hit", "skin": [150, 100, 72],
+        "faceStyle": "mia", "face": "angry", "hair": "bob_clip", "hairColor": [40, 28, 24], "hatColor": GOLDP, "hairColor2": GOLDP,
+        "shirt": {"style": "long", "color": WHITE},
+        "pants": {"style": "skirt", "color": NAVY, "socks": [250, 250, 250], "socksHigh": True}, "shoes": [30, 28, 34], "num": None,
+        "layers": tie(GOLDP, z=-0.56) + coat({'color': NAVY}, length=2.0, open_w=0.6) + lapels(GOLDP, 0.6) + gold_trim(0.6)
+        + sleeves({'color': NAVY}, 1.8, cuff=GOLDP, cuff_h=0.18) + crest('preservation', x=-0.7, y=0.38, size=0.4)
+        + cape({'color': NAVY}, GOLDP, GOLDP, length=2.8) + back_emblem('preservation', y=0.15, cape_len=2.8)
+        + hand_mark('preservation', 'rarm', size=0.6, y=-0.62)
+        + skirt({'color': NAVY}, length=1.0, flare=10, top=0.12)}
+
+for spec, spread in ((milo, 0.06), (draven, 0.08), (sable, 0.16), (pres, 0.12)):
     spec['armSpread'] = spread
 
 # Ren after Part 1's ending: the Enigmata mark burning on the back of his right hand (glowing violet hooded eye)
@@ -146,9 +158,9 @@ VIO = PATH['enigmata']
 ren_marked = copy.deepcopy(ren)
 ren_marked['layers'] = hand_mark('enigmata', 'rarm', size=0.9, glow=0.45)   # lower glow keeps the violet strong on yellow skin; the burning shot adds fx   # glow is raised in the burning shot
 
-A = {"ren": ren, "milo": milo, "draven": draven, "sable": sable, "ren_marked": ren_marked}
+A = {"ren": ren, "milo": milo, "draven": draven, "sable": sable, "ren_marked": ren_marked, "pres": pres}
 json.dump(A, open(f'{D}/cast_actors.json', 'w'), indent=1)
-labels = {"ren": "REN", "milo": "MILO", "draven": "DRAVEN", "sable": "MR SABLE", "ren_marked": "REN (MARKED)"}
+labels = {"ren": "REN", "milo": "MILO", "draven": "DRAVEN", "sable": "MR SABLE", "ren_marked": "REN (MARKED)", "pres": "PRESERVATION STUDENT"}
 os.makedirs(f'{D}/sheets', exist_ok=True)
 main = ["ren", "milo", "draven", "sable"]
 json.dump([{"label": labels[k], "actor": A[k], "face": A[k].get('face', 'smile'), "views": ["front"]} for k in main], open(f'{D}/sheets/lineup_items.json', 'w'))
