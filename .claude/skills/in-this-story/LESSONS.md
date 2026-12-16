@@ -385,3 +385,10 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - The great hall: each Path gets a table under its banner with an object that stands for it (cracked orb, magic bow, lectern
   with a book, gold shield, small tree in a pot, golden lyre); chairs only on the wall side, never in the aisle.
 - Ren narrates in the first person ("I") even when the user writes the script in the third person: ask, and convert if so.
+- **Opening punch-in** (user sent a screen recording of the channel): every Short opens zoomed in and tilted with blur that
+  snaps straight within ~0.33 s on "In this world". Now built into `finish_short.sh` for every video.
+- **Monster entrances need a build-up**: rumble shakes + glowing cracks first, then the burst (stone flying, a big dust cloud,
+  a heavy shake), eyes in the dust, a claw slamming out first, then the body dragging itself out; the roar = jaw drop + snap
+  zoom + a long strong shake.
+- **Sovereigns are designed by the user one by one** (Destruction, Harmony: symbol head, halo, faceted starry robe, dripping
+  particles; Harmony's hands clasped at the belly). Undesigned ones are shown as their glowing 3D symbol.

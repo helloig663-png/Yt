@@ -120,6 +120,11 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
      off the hand; decals a hair off the door).
    Fix everything found, then check again.
 
+8b. **Opening punch-in (user rule, every video):** the channels' Shorts all open on the same hit - the first ~0.33 s after the
+   thumbnail frame start zoomed in (~x2) and tilted (~-24 deg) with motion blur and snap straight onto the first word.
+   `tools/finish_short.sh` adds it by default (PUNCH=0 turns it off). Big monster moments (bursting in, roars, slams) get a
+   screen shake too (`camkick` actions: a small rumble before, a big one on the hit/roar).
+
 9. **Thumbnail frame.** Pick the most striking frame in the video (usually the monster, the reveal or the hook)
    and put it as **the first frame only** (1 frame, 1/30 s) at the very start, so it can be chosen as the Shorts
    thumbnail. The voice and captions start right after it. Render candidates **without captions** and pick the one that
