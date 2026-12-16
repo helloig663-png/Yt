@@ -745,6 +745,12 @@ Object.assign(ANIMS, {
   slide: () => ({ rSx: 1.2, rSz: 0.05, leanX: 0.2, neckX: -0.2 }),             // pushes something across a counter
   uncork: (t) => ({ rSx: 1.0, rSz: -0.5, lSx: 1.3 + 0.5 * Math.min(1, t / 0.3), lSz: 0.5, neckX: -0.25 }),   // left hand pulls the cork
   shove: () => ({ rSx: 1.4, lSx: 1.4, rSz: 0.2, lSz: -0.2, leanX: 0.15 }),
+  sweep: (t) => { const w = Math.sin(t * 5.2); return { rSx: 0.95 + 0.3 * w, lSx: 0.75 + 0.3 * w, rSz: -0.45, lSz: 0.4, leanX: 0.22, twist: 0.14 * w, neckX: 0.15 }; },   // pushing a broom across the floor
+  punch: (t) => { const u = Math.min(1, t / 0.14), back = t < 0.5 ? 1 : Math.max(0, 1 - (t - 0.5) / 0.4); return { rSx: 1.6 * u * back + 0.3, rSz: -0.05, lSx: 0.45, lSz: 0.2, leanX: 0.18 * u * back, twist: -0.25 * u * back, rHx: -0.35, lHx: 0.35 }; },   // a straight right punch
+  bow_aim: () => ({ lSx: 1.57, lSz: 0.05, rSx: 1.45, rSz: -0.5, twist: 0.3, neckX: -0.02, rHx: -0.15, lHx: 0.2 }),          // bow held out in the left hand, the right drawing the string
+  trip: (t) => { const u = Math.min(1, t / 0.32); return { rootX: -1.48 * u, bob: 0.5 * u, rSx: 2.6 * u, lSx: 2.6 * u, rSz: -0.3, lSz: 0.3, neckX: -0.5 * u, rHx: -0.3 * u, lHx: 0.2 * u }; },   // falls flat on the face
+  kneel: () => ({ rHx: 1.55, lHx: -0.2, bob: -1.0, leanX: 0.18, rSx: 0.6, lSx: 0.3, rSz: -0.15, lSz: 0.15, neckX: 0.2 }),   // down on one knee
+  show_mark: () => ({ rSx: 1.9, rSz: -0.55, neckX: 0.25, neckY: -0.25 }),          // raises a hand, back of it to the face, looking at it
   shield_up: () => ({ rSx: 1.62, lSx: 1.62, rSz: -0.14, lSz: 0.14, leanX: 0.14, rHx: -0.3, lHx: 0.4, bob: -0.15, neckX: -0.05 }),   // both arms thrust forward holding a barrier, braced in a lunge
   knocked: (t) => { const u = Math.min(1, t / 0.4); return { rSx: 2.5, lSx: 2.2, rSz: 0.6, lSz: -0.6, leanX: -0.3 * u, rHx: 0.6, lHx: 0.25, neckX: 0.25, rootX: 0.75 * u }; },   // blown backwards off the feet
   downed: () => ({ rootX: 1.5, bob: 0.52, rSx: 0.35, lSx: 0.15, rSz: 0.5, lSz: -0.6, rHx: 0.15, lHx: -0.1, neckX: -0.25 }),          // flat on the back on the ground       // slaps cash down on the counter

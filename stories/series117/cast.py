@@ -150,6 +150,62 @@ pres = {"name": "Preservation student", "role": "holds up the golden barrier; it
         + hand_mark('preservation', 'rarm', size=0.6, y=-0.62)
         + skirt({'color': NAVY}, length=1.0, flare=10, top=0.12)}
 
+# ---- background students (consistent in every shot): the academy uniform in their Path's colour
+def student(name, path, skin, face, hair, hair_c, girl=False, hat=None, scale=1.0):
+    c = PATH[path]
+    L = (tie(c, z=-0.56) + coat({'color': NAVY}, length=2.0, open_w=0.62) + lapels(c, 0.62) + gold_trim(0.62)
+         + sleeves({'color': NAVY}, 1.8, cuff=c, cuff_h=0.16) + crest(path, x=-0.7, y=0.38, size=0.4)
+         + cape({'color': NAVY}, c, c, length=2.6, collar=False) + back_emblem(path, y=0.1, cape_len=2.6, size=0.9)
+         + hand_mark(path, 'rarm', size=0.6, y=-0.62))
+    if girl:
+        L += skirt({'color': NAVY}, length=1.0, flare=10, top=0.12)
+    spec = {"name": name, "role": f"{path} student", "skin": skin, "faceStyle": face, "face": "smile", "hair": hair, "hairColor": hair_c,
+            "shirt": {"style": "long", "color": WHITE},
+            "pants": {"style": "skirt" if girl else "pants", "color": NAVY, "socks": [250, 250, 250] if girl else None, "socksHigh": girl},
+            "shoes": [30, 28, 34], "num": None, "layers": L, "armSpread": 0.1 if girl else 0.06, "scale": scale}
+    if hat:
+        spec["hatColor"] = hat
+    return spec
+
+
+STUDENTS = {
+    'archer': student('Hunt archer', 'hunt', [214, 168, 128], 'confident', 'cap', [60, 40, 26], hat=list(PATH['hunt'])),
+    'reader': student('Erudition reader', 'erudition', [236, 204, 170], 'granny', 'short', [30, 26, 24]),
+    'healer': student('Abundance healer', 'abundance', [120, 82, 60], 'lashes', 'pigtails', [24, 20, 18], girl=True),
+    'smash1': student('Destruction kid', 'destruction', [190, 140, 100], 'smug', 'messy', [90, 50, 30]),
+    'smash2': student('Destruction kid', 'destruction', [150, 104, 76], 'anime', 'spiky', [20, 18, 18]),
+    's_hunt2': student('Hunt kid', 'hunt', [236, 196, 160], 'sparkle', 'ponytail', [200, 150, 60], girl=True),
+    's_ero2': student('Erudition kid', 'erudition', [176, 120, 84], 'anime', 'curly', [30, 22, 18], girl=True),
+    's_pres2': student('Preservation kid', 'preservation', [210, 160, 120], 'smug', 'beanie', [60, 40, 26], hat=list(PATH['preservation'])),
+    's_abun2': student('Abundance kid', 'abundance', [240, 210, 186], 'sparkle', 'buns', [140, 80, 40], girl=True),
+    's_harm2': student('Harmony kid', 'harmony', [160, 110, 80], 'lashes', 'long', [50, 30, 20], girl=True),
+    's_dest3': student('Destruction kid', 'destruction', [230, 190, 156], 'confident', 'short', [130, 60, 30], girl=True),
+    's_hunt3': student('Hunt kid', 'hunt', [110, 76, 56], 'smug', 'bucket', [20, 18, 18], hat=[70, 80, 60]),
+}
+
+
+def teacher(name, path, skin, face, hair, hair_c, hat=None):
+    c = PATH[path]
+    robe = {'color': [44, 40, 60]}
+    L = (vest({'color': [70, 60, 80]}, v_depth=0.5, open_w=0.5) + coat(robe, length=2.0, open_w=0.66, depth=2) + gold_trim(0.66, depth=2)
+         + [_p('torso', [0.3, 2.0, 0.04], [s_ * 0.5, 0.0, -0.5 - 2 * T - 0.06], c=c) for s_ in (-1, 1)]          # a stole in the Path colour
+         + sleeves(robe, 1.86, cuff=c, cuff_h=0.18) + skirt(robe, length=1.7, flare=5, top=0.12)
+         + crest(path, x=-0.62, y=0.4, size=0.36))
+    spec = {"name": name, "role": f"teacher ({path})", "skin": skin, "faceStyle": face, "face": "neutral", "hair": hair, "hairColor": hair_c,
+            "shirt": {"style": "long", "color": [90, 86, 100]}, "pants": {"style": "pants", "color": [40, 38, 46]}, "shoes": [20, 18, 22],
+            "num": None, "layers": L, "armSpread": 0.16, "scale": 1.08}
+    if hat:
+        spec["hatColor"] = hat
+    return spec
+
+
+TEACHERS = {
+    't_ero': teacher('Erudition teacher', 'erudition', [226, 196, 170], 'granny', 'granny_bun', [200, 200, 206]),
+    't_hunt': teacher('Hunt teacher', 'hunt', [170, 120, 86], 'elder', 'horseshoe', [120, 120, 126]),
+    't_pres': teacher('Preservation teacher', 'preservation', [236, 210, 186], 'lady', 'curlers_scarf', [140, 60, 40], hat=list(PATH['preservation'])),
+}
+sable_pale = dict(copy.deepcopy(sable), skin=[196, 170, 156], name='Mr Sable (pale)')   # "went pale"
+
 for spec, spread in ((milo, 0.06), (draven, 0.08), (sable, 0.16), (pres, 0.12)):
     spec['armSpread'] = spread
 
@@ -158,11 +214,12 @@ VIO = PATH['enigmata']
 ren_marked = copy.deepcopy(ren)
 ren_marked['layers'] = hand_mark('enigmata', 'rarm', size=0.9, glow=0.45)   # lower glow keeps the violet strong on yellow skin; the burning shot adds fx   # glow is raised in the burning shot
 
-A = {"ren": ren, "milo": milo, "draven": draven, "sable": sable, "ren_marked": ren_marked, "pres": pres}
+A = {"ren": ren, "milo": milo, "draven": draven, "sable": sable, "ren_marked": ren_marked, "pres": pres, "sable_pale": sable_pale, **STUDENTS, **TEACHERS}
 json.dump(A, open(f'{D}/cast_actors.json', 'w'), indent=1)
 labels = {"ren": "REN", "milo": "MILO", "draven": "DRAVEN", "sable": "MR SABLE", "ren_marked": "REN (MARKED)", "pres": "PRESERVATION STUDENT"}
 os.makedirs(f'{D}/sheets', exist_ok=True)
 main = ["ren", "milo", "draven", "sable"]
 json.dump([{"label": labels[k], "actor": A[k], "face": A[k].get('face', 'smile'), "views": ["front"]} for k in main], open(f'{D}/sheets/lineup_items.json', 'w'))
-json.dump([{"label": labels[k], "actor": A[k], "face": A[k].get('face', 'smile'), "views": ["front", "3/4", "side", "back"]} for k in A], open(f'{D}/sheets/cast_items.json', 'w'))
+json.dump([{"label": labels[k], "actor": A[k], "face": A[k].get('face', 'smile'), "views": ["front", "3/4", "side", "back"]} for k in labels], open(f'{D}/sheets/cast_items.json', 'w'))
+json.dump([{"label": v["name"].upper(), "actor": v, "face": "smile", "views": ["front"]} for k, v in {**STUDENTS, **TEACHERS, "sable_pale": sable_pale}.items()], open(f'{D}/sheets/npc_items.json', 'w'))
 print('cast:', ', '.join(f"{k} {len(v.get('layers', []))} layers" for k, v in A.items()))
