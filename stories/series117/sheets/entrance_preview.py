@@ -46,7 +46,7 @@ A = [
  # it drags itself out, low and heavy
  {'t': 3.2, 'a': 'limb', 'prop': 'mon', 'limb': 'armR', 'rot': [0, 0, 0], 'd': 0.3},
  {'t': 3.2, 'a': 'move', 'prop': 'mon', 'to': [0, 0.2, -156], 'd': 1.5, 'ease': 'linear', 'stomp': 20, 'freq': 5},
- {'t': 3.6, 'a': 'camkick', 'amp': 0.3, 'd': 0.3}, {'t': 4.2, 'a': 'camkick', 'amp': 0.3, 'd': 0.3},
+ {'t': 3.45, 'a': 'camkick', 'amp': 0.32, 'd': 0.3}, {'t': 3.85, 'a': 'camkick', 'amp': 0.32, 'd': 0.3}, {'t': 4.25, 'a': 'camkick', 'amp': 0.32, 'd': 0.3}, {'t': 4.65, 'a': 'camkick', 'amp': 0.32, 'd': 0.3},   # every heavy step
  # ROAR: the jaw drops, the head throws forward, the whole screen shakes
  {'t': 4.9, 'a': 'limb', 'prop': 'mon', 'limb': 'jaw', 'rot': [-36, 0, 0], 'd': 0.25, 'ease': 'out'},
  {'t': 4.95, 'a': 'camkick', 'amp': 1.6, 'd': 1.5},
@@ -75,12 +75,17 @@ for k, (st, hit, n, t0) in enumerate((([9, 6.0, -121], [0.2, 9.1, -143.1], [0, 0
                                       ([-3, 6.5, -121], [0.6, 7.0, -140.1], [0, 0.1, 0.99], 10.1))):
     A.append({'t': 0, 'a': 'hide', 'prop': f'arrow{k}'})
     A += arrow_bounce(f'arrow{k}', t0, st, hit, n, seed=k + 3)
-shots = [
- {'id': 'rumble + burst (wide)', 't': 0, 'd': 2.6, 'ease': 'out', 'fov': [52, 46], 'from': {'pos': [9, 5, -127], 'look': [0, 5, -159]}, 'to': {'pos': [7, 4.6, -132], 'look': [0, 5, -159]}},
- {'id': 'claw slams out (low angle)', 't': 2.6, 'd': 2.2, 'ease': 'out', 'fov': [58, 52], 'from': {'pos': [11, 1.8, -131], 'look': [0, 6, -156]}, 'to': {'pos': [10, 1.6, -133], 'look': [0, 6.5, -154]}},
- {'id': 'roar (snap zoom)', 't': 4.8, 'd': 2.4, 'ease': 'snap', 'fov': [60, 40], 'from': {'pos': [6, 9, -125], 'look': [0, 8, -146]}, 'to': {'pos': [5, 9, -127], 'look': [0, 8.2, -146]}},
- {'id': 'shield cracks + shatters', 't': 7.2, 'd': 2.1, 'ease': 'out', 'fov': [60, 56], 'from': {'pos': [10, 7, -124], 'look': [-3.5, 5.5, -146]}, 'to': {'pos': [9, 6.8, -126], 'look': [-3.5, 5.3, -146]}},
- {'id': 'arrows bounce off', 't': 9.3, 'd': 3.6, 'ease': 'out', 'fov': [64, 60], 'from': {'pos': [20, 5, -130], 'look': [1, 6, -146]}, 'to': {'pos': [19, 4.8, -131], 'look': [1, 5.5, -146]}},
+shots = [   # every shot keeps moving: handheld sway, pushes, orbits, tracking (user: "the camera is kinda still")
+ {'id': 'rumble + burst (wide push-in)', 't': 0, 'd': 2.6, 'ease': 'inout', 'fov': [54, 44], 'hand': 0.18, 'orbit': -8,
+  'from': {'pos': [12, 5.5, -120], 'look': [0, 5, -159]}, 'to': {'pos': [6, 4.4, -133], 'look': [0, 5.5, -159]}},
+ {'id': 'claw slams out (low angle, orbiting)', 't': 2.6, 'd': 2.2, 'ease': 'out', 'fov': [60, 50], 'hand': 0.22, 'orbit': 22, 'roll': [-6, 3],
+  'from': {'pos': [11, 1.8, -131], 'look': [0, 6, -156]}, 'to': {'pos': [8, 1.5, -134], 'look': [0, 7, -153]}},
+ {'id': 'roar (snap zoom)', 't': 4.8, 'd': 2.4, 'ease': 'snap', 'fov': [62, 38], 'hand': 0.15, 'orbit': 10, 'roll': [4, -3],
+  'from': {'pos': [6, 9, -125], 'look': [0, 8, -146]}, 'to': {'pos': [4.5, 8.6, -128], 'look': [0, 8.2, -146]}},
+ {'id': 'shield cracks + shatters', 't': 7.2, 'd': 2.1, 'ease': 'inout', 'fov': [58, 50], 'hand': 0.16, 'orbit': -14,
+  'from': {'pos': [10, 7, -124], 'look': [-3.5, 5.5, -146]}, 'to': {'pos': [7, 6.2, -129], 'look': [-4.5, 5, -144]}},
+ {'id': 'arrows bounce off (tracking)', 't': 9.3, 'd': 3.6, 'ease': 'inout', 'fov': [60, 52], 'hand': 0.16, 'orbit': 18,
+  'from': {'pos': [20, 5, -128], 'look': [5, 6, -136]}, 'to': {'pos': [16, 4.2, -132], 'look': [1, 3, -142]}},
 ]
 story = {'id': 's117_entrance_preview', 'title': 'entrance', 'duration': 12.9, 'fps': 30, 'map': 'academy', 'frame': [1080, 1920],
          'lighting': {'clockTime': 14.5}, 'look': look, 'bgm': 'youtube', 'actors': {'dummy': dict(REN, start=[2000, 2000, 0], num=None)},

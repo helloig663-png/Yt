@@ -1389,6 +1389,7 @@ export async function init() {
     camera.updateProjectionMatrix();
     camera.lookAt(lk);
     if (shot.roll) camera.rotateZ(lerp(shot.roll[0], shot.roll[1], u) * DEG);   // dutch angle
+    if (kick) camera.rotateZ(kick * 0.035 * Math.sin(t * 53 + 0.7));   // impacts rattle the frame (a little roll), not only slide it
     camFill.position.copy(camera.position); { const dd = camera.position.distanceTo(lk); camFill.intensity = Math.min(260, 1.6 * dd * dd) * lt.night; } // same gentle fill at any distance
     sun.target.position.copy(lk);
     sun.position.copy(lk).addScaledVector(sunDir, 150);
