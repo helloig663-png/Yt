@@ -171,17 +171,17 @@ def add_models(M, P):
             ar = math.radians(a)
             cx, cz = math.sin(ar) * R0, math.cos(ar) * R0
             tx, tz = math.cos(ar), -math.sin(ar)                           # along the ring
-            for row in range(5):
+            for row in range(14):                                          # bricked up to the lintel: the whole beast gate is sealed
                 for k in range(2):
                     off = -1.22 + k * 2.44 + (0.6 if row % 2 else 0) - (1.22 if row % 2 and k == 1 else 0)
                     w = 2.4 if not (row % 2 and k == 1) else 1.2
                     tint = [int(c * (0.86 + 0.07 * ((k + row + int(a)) % 3))) for c in [128, 112, 104]]
                     d.append(P('Block', [w - 0.05, 1.36, 1.6], [cx + tx * off, 0.7 + row * 1.4, cz + tz * off], tint, 'Cobblestone', rot=[0, a, 0]))
-            d.append(P('Block', [4.95, 0.6, 2.0], [cx, 7.3, cz], [96, 86, 82], 'Cobblestone', rot=[0, a, 0]))
             if cracked:
                 inner = R0 - 0.83
                 ix, iz = math.sin(ar) * inner, math.cos(ar) * inner
-                for (u0, v0), (u1, v1) in (((-1.6, 6.6), (-0.4, 5.0)), ((-0.4, 5.0), (0.8, 3.4)), ((0.8, 3.4), (-0.2, 1.6)), ((-0.4, 5.0), (-2.2, 4.0)), ((0.8, 3.4), (2.3, 2.6)), ((-0.2, 1.6), (0.5, 0.3))):
+                for (u0, v0), (u1, v1) in (((-1.6, 6.6), (-0.4, 5.0)), ((-0.4, 5.0), (0.8, 3.4)), ((0.8, 3.4), (-0.2, 1.6)), ((-0.4, 5.0), (-2.2, 4.0)), ((0.8, 3.4), (2.3, 2.6)), ((-0.2, 1.6), (0.5, 0.3)),
+                                           ((-1.6, 6.6), (-0.8, 9.6)), ((-0.8, 9.6), (0.9, 12.2)), ((0.9, 12.2), (0.2, 15.4)), ((-0.8, 9.6), (-2.3, 11.0))):
                     L = math.hypot(u1 - u0, v1 - v0)
                     d.append(P('Block', [L + 0.1, 0.22, 0.1], [ix + tx * (u0 + u1) / 2, (v0 + v1) / 2, iz + tz * (u0 + u1) / 2], GLOW, 'Neon',
                                rot=[0, a, math.degrees(math.atan2(v1 - v0, u1 - u0))]))

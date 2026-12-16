@@ -29,9 +29,9 @@ for k in range(3):
 # chunks of the burst wall, thrown into the arena with real gravity, bouncing and rolling to rest
 RD = random.Random(5)
 debris = []
-for k in range(20):
+for k in range(30):
     a = math.radians(RD.uniform(165, 195))
-    p0 = [math.sin(a) * 30.6, RD.uniform(1.0, 6.5), -130 + math.cos(a) * 30.6]
+    p0 = [math.sin(a) * 30.6, RD.uniform(1.0, 17.0), -130 + math.cos(a) * 30.6]
     v = [-math.sin(a) * RD.uniform(4, 9) + RD.uniform(-5, 5), RD.uniform(4, 11), -math.cos(a) * RD.uniform(10, 22)]
     nm = ('debris_l', 'debris_m', 'debris_s')[k % 3]
     props[f'deb{k}'] = {'model': nm, 'pos': [0, -80, 0], 'yaw': 0, 'scale': 1}
@@ -44,12 +44,12 @@ A = [
  {'t': 1.05, 'a': 'camkick', 'amp': 0.6, 'd': 0.5}, {'t': 1.05, 'a': 'hide', 'prop': 'wall'}, {'t': 1.05, 'a': 'show', 'prop': 'wallc'},
  {'t': 1.1, 'a': 'fx', 'kind': 'shards', 'at': [0, 5.0, -160.4], 'd': 0.6, 'n': 10, 'color': [0.55, 0.5, 0.46]},
  {'t': 1.1, 'a': 'fx', 'kind': 'smoke', 'at': [0, 0.8, -160.2], 'd': 0.9, 'n': 18, 'size': 2.0, 'radius': 3.0, 'color': [0.72, 0.66, 0.58]},
- {'t': 1.5, 'a': 'show', 'prop': 'mon'},
+ {'t': 1.7, 'a': 'show', 'prop': 'mon'},
  # BURST: the whole breach blows in - chunks fly with gravity, a pile of rubble, a huge rolling dust cloud
  {'t': 1.7, 'a': 'hide', 'prop': 'wallc'}, {'t': 1.7, 'a': 'show', 'prop': 'rubble'},
  {'t': 1.7, 'a': 'camkick', 'amp': 1.5, 'd': 0.9},
  {'t': 1.7, 'a': 'fx', 'kind': 'shards', 'at': [0, 4.0, -160.0], 'd': 1.2, 'n': 60, 'color': [0.58, 0.52, 0.48]},
- {'t': 1.7, 'a': 'fx', 'kind': 'smoke', 'at': [0, 3.5, -158], 'd': 2.8, 'n': 120, 'size': 6.0, 'radius': 7.0, 'color': [0.72, 0.65, 0.56]},
+ {'t': 1.7, 'a': 'fx', 'kind': 'smoke', 'at': [0, 6.0, -158], 'd': 2.8, 'n': 130, 'size': 7.0, 'radius': 8.0, 'color': [0.72, 0.65, 0.56]},
  {'t': 1.8, 'a': 'fx', 'kind': 'smoke', 'at': [0, 1.0, -153], 'd': 2.6, 'n': 90, 'size': 4.5, 'radius': 9.0, 'color': [0.76, 0.69, 0.58]},
  # it charges out of the tunnel through the dust: heavy steps, the body swaying and dipping with each one
  {'t': 1.7, 'a': 'move', 'prop': 'mon', 'to': [0, 0.2, -168], 'd': 1.0, 'ease': 'in', 'stomp': 22, 'freq': 5, 'sway': 3},
