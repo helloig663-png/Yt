@@ -525,9 +525,8 @@ offstage(thm, 'healer'); hide(thm, 'flower')
 MP = (HX, HZ - 4.4)
 place(thm, 'milo', *MP, 0, 0.8); face(thm, 'milo', 'happy')
 anim(thm + 0.05, 'milo', 'cheer', E(i['four']) - thm + 0.3, arms=True)
-for k, (who, dx) in enumerate((('s_abun2', -8.8), ('smash2', 8.8), ('s_ero2', -4.4), ('s_hunt3', 4.4))):
-    dz = 0.8                                                                     # beside him, not between him and the camera
-    place(thm, who, MP[0] + dx, MP[1] + dz, 0, 0.8)
+for k, (who, dx, dz) in enumerate((('s_abun2', -3.2, -3.6), ('smash2', 3.2, -3.6), ('s_ero2', -4.4, 0.8), ('s_hunt3', 4.4, 0.8))):
+    place(thm, who, MP[0] + dx, MP[1] + dz, 0, 0.8)                             # round him, clear of the drums and the harp
     tb_ = W(i['four'], 'buff') + 0.1 * k
     sparkle(tb_, A(who, 3.8), n=20, radius=1.3, color=c01(PC['harmony']), d=0.9)
     motes(tb_, A(who, 2.8), n=18, radius=1.0, color=c01(PC['harmony']), d=1.4, size=0.3)
@@ -611,10 +610,12 @@ shot('S08 the Hunt kids train at the range (behind the two archers, push in)', t
      cam([RX + 0.2, 6.0, RZ - 10.0], [RX, 4.4, RZ + 30.0]), fov=(60, 54), ease='inout')
 t = S(i['tower'])
 offstage(t, 's_hunt2', 's_hunt3'); hide(t, 'bow'); hide(t, 'bow2'); hide(t, 'arrowA'); hide(t, 'arrow0')
-for k, (who, yaw) in enumerate((('reader', 0), ('s_ero2', 120), ('t_ero', -120))):
-    a = math.radians([180, 60, 300][k])
-    x, z = X2 + math.sin(a) * 6.2, math.cos(a) * 6.2
-    place(t, who, x, z, yaw_to(x, z, X2, 0.0)); face(t, who, 'smile')
+for k, who in enumerate(('reader', 's_ero2', 't_ero')):                        # on the study's stools (top 2.2) round the table
+    a = math.radians([180, 90, 270][k])
+    x, z = X2 + math.sin(a) * 6.4, math.cos(a) * 6.4
+    sc = actors[who].get('scale') or 1.0
+    place(t, who, x, z, yaw_to(x, z, X2, 0.0), 2.2 - 0.2 - 1.5 * sc); face(t, who, 'smile')
+    anim(t, who, 'sit', E(i['tower']) - t + 0.4)
     anim(t, who, 'lookup', E(i['tower']) - t + 0.4, arms=True)
 motes(t, [X2, 9.0, 0.0], n=50, radius=4.0, color=[0.6, 0.8, 1.0], d=2.4, size=0.32)
 shot('S09 the Erudition kids study in the tower (rising past the book of light)', t, cam([X2 - 9.0, 3.0, -9.0], [X2, 8.0, 0.0]),

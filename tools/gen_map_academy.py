@@ -1234,7 +1234,7 @@ def sovereign(pth, cx, cz, yaw, y0=14.0, H=60.0, arms='open'):
             wd = 2.6 + 3.6 * (f0 + f1) / 2                                     # wider toward the hem
             shade = 1.0 - 0.35 * (f0 + f1) / 2                                 # a little darker toward the hem
             col = tuple(int(v * shade) for v in base)
-            add('Block', (wd, Lt / segs + 0.05, 0.3), tuple(mid), col, 'Neon', rot=rot, name='SovFold',
+            add('Block', (wd + (g % 2) * 0.04, Lt / segs + 0.05, 0.3 + (g % 2) * 0.04), tuple(mid), col, 'Neon', rot=rot, name='SovFold',   # neighbours a hair different: their overlapping ends never share a plane
                 transp=0 if g < 3 else (0.25, 0.55, 0.8)[g - 3])
     for j in range(260):                                                       # stars caught in the folds
         u = R.random() ** 0.9
