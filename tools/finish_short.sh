@@ -15,8 +15,8 @@ cp "$tmp/mixed_vo.mp3" "${out%.mp4}_vo.mp3"
 E="pow(max(0\,1-t/0.33)\,2)"
 if [ "${PUNCH:-1}" = "1" ]; then
   intro="[2:v]setsar=1,fps=30,split=2[pa][pb];\
-   [pa]trim=0:0.4,setpts=PTS-STARTPTS,rotate=a='-0.42*$E':ow=iw:oh=ih:fillcolor=black,scale=w='trunc(1080*(1+1.05*$E)/2)*2':h='trunc(1920*(1+1.05*$E)/2)*2':eval=frame,crop=1080:1920:'(iw-1080)/2':'(ih-1920)/2',tmix=frames=3,format=yuv420p[pi];\
-   [pb]trim=start=0.4,setpts=PTS-STARTPTS,format=yuv420p[pr];[pi][pr]concat=n=2:v=1:a=0[m]"
+   [pa]trim=0:0.4,setpts=PTS-STARTPTS,rotate=a='-0.42*$E':ow=iw:oh=ih:fillcolor=black,scale=w='trunc(1080*(1+1.05*$E)/2)*2':h='trunc(1920*(1+1.05*$E)/2)*2':eval=frame,crop=1080:1920:'(iw-1080)/2':'(ih-1920)/2',setsar=1,tmix=frames=3,format=yuv420p[pi];\
+   [pb]trim=start=0.4,setpts=PTS-STARTPTS,setsar=1,format=yuv420p[pr];[pi][pr]concat=n=2:v=1:a=0[m]"
 else
   intro="[2:v]setsar=1,fps=30,format=yuv420p[m]"
 fi
