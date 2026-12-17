@@ -365,12 +365,16 @@ for k in range(len(centres)):
     props[f'hex{k}'] = {'model': 'barrier_shard', 'pos': [0, -80, 0], 'yaw': 0, 'scale': SC, 'visible': False}
 RD = random.Random(5)
 debris = []
+SKIP_DEB = {0, 1, 17, 22}                 # these chunks would land where the fighters stand
 for k in range(30):
     a = math.radians(RD.uniform(165, 195))
     p0 = [math.sin(a) * 30.6, RD.uniform(1.0, 17.0), -130 + math.cos(a) * 30.6]
     v = [-math.sin(a) * RD.uniform(4, 9) + RD.uniform(-5, 5), RD.uniform(4, 11), -math.cos(a) * RD.uniform(10, 22)]
+    spin = (RD.uniform(-500, 500), RD.uniform(-300, 300), RD.uniform(-500, 500))   # drawn for every chunk: the others keep their throws
+    if k in SKIP_DEB:
+        continue
     props[f'deb{k}'] = {'model': ('debris_l', 'debris_m', 'debris_s')[k % 3], 'pos': [0, -80, 0], 'yaw': 0, 'scale': 1, 'visible': False}
-    debris.append((f'deb{k}', p0, v, (RD.uniform(-500, 500), RD.uniform(-300, 300), RD.uniform(-500, 500)), (0.5, 0.35, 0.3)[k % 3]))
+    debris.append((f'deb{k}', p0, v, spin, (0.5, 0.35, 0.3)[k % 3]))
 for k in range(3):   # chips of Draven's boulder
     props[f'chip{k}'] = {'model': 'debris_s', 'pos': [0, -80, 0], 'yaw': 0, 'scale': 0.8, 'visible': False}
 
@@ -439,7 +443,7 @@ t = S(i['dest'])
 offstage(t, *[w for w, _ in ROW])
 DR = (4.0, -112.0)
 place(t, 'draven', *DR, 0); face(t, 'draven', 'smug')
-BOULDER = [DR[0] + 1.5, 0.2, DR[1] - 3.5]
+BOULDER = [DR[0] + 1.5, 0.2, DR[1] - 3.9]
 pplace(t, 'boulder', BOULDER, yaw=20, scale=1.1)
 tb = W(i['dest'], 'break')
 anim(tb - 0.32, 'draven', 'punch', 0.95); face(tb - 0.32, 'draven', 'angry')
@@ -761,7 +765,7 @@ shot('S17b ...so he sat in the stands alone (Ren, close: the noise is for everyo
 # ================================================================ 17. the wall explodes; a monster crawls out of the dust
 t = S(i['burst'])
 # the trial goes on: Draven and the others drift to their places for the fight that follows
-for who, x, z, yw in (('draven', -1.5, -134.0, 0), ('pres', -9.5, -131.0, 0), ('archer', 9.0, -121.0, 180), ('s_hunt2', 3.0, -120.0, 180),
+for who, x, z, yw in (('draven', -1.5, -134.0, 0), ('pres', -9.5, -131.0, 0), ('archer', 11.0, -118.0, 180), ('s_hunt2', 3.0, -120.0, 180),
                       ('milo', 13.0, -126.0, 0), ('smash2', -1.5, -119.0, 0), ('smash1', -12.0, -123.0, 0), ('healer', 4.0, -114.0, 0)):
     place(t, who, x, z, yw); face(t, who, 'smile')
 tr_ = t + 0.15
@@ -848,9 +852,9 @@ t = S(i['arrows'])
 for k, who in enumerate(('archer', 's_hunt2')):
     face(t, who, 'angry'); anim(t, who, 'bow_aim', E(i['arrows']) - t + 0.3)
     attach(t, ('bow', 'bow2')[k], who, **BOW_GRIP); show(t, ('bow', 'bow2')[k])
-for k, (st, hit, n) in enumerate((([9.6, 6.0, -122.4], [0.2, 9.1, -143.1], [0, 0.3, 0.95]),
+for k, (st, hit, n) in enumerate((([11.6, 6.0, -119.4], [0.2, 9.1, -143.1], [0, 0.3, 0.95]),
                                   ([3.6, 5.0, -121.4], [4.6, 10.0, -151.6], [0.45, 0.6, 0.66]),
-                                  ([9.6, 6.5, -122.4], [0.6, 7.0, -140.1], [0, 0.1, 0.99]))):
+                                  ([11.6, 6.5, -119.4], [0.6, 7.0, -140.1], [0, 0.1, 0.99]))):
     t0 = t + 0.15 + k * 0.32
     actions.extend(arrow_bounce(f'arrow{k}', t0, st, hit, n, seed=k + 3))
     fx(t0, 'twang')
@@ -866,7 +870,7 @@ shot('S21b ...bounced right off (close on the skull: sparks, the arrows tumble a
 # ================================================================ 21. everyone ran - except Milo, who tripped
 t = S(i['ran'])
 fx(t, 'scream'); fx(t + 0.6, 'scream')
-for k, (who, x, z) in enumerate((('archer', 9.0, -121.0), ('s_hunt2', 3.0, -120.0), ('draven', -1.5, -134.0), ('smash2', -1.5, -119.0),
+for k, (who, x, z) in enumerate((('archer', 11.0, -118.0), ('s_hunt2', 3.0, -120.0), ('draven', -1.5, -134.0), ('smash2', -1.5, -119.0),
                                  ('smash1', -12.0, -123.0), ('healer', 4.0, -114.0))):
     face(t, who, 'scared')
     walk(t + 0.05 * k, who, -5.0 + k * 2.2, -100.0, 13.0)                          # out through the gate, spread across it
@@ -880,19 +884,16 @@ walk(t + 0.25 + math.dist((-4.6, -126.0), (8.2, -100.0)) / 11.0, 'pres', 8.2, -8
 for nm, tier, a, x, z, yw, h in CROWD_SEATS:
     tt_ = t + 0.08 * (int(nm[1:]) % 6)
     place(tt_, nm, *stand_on(tier, a)[:2], yw + 180, stand_on(tier, a)[2]); face(tt_, nm, 'scared')
-    a2 = a + (25 if 180 < a < 270 else -25 if a >= 270 else -25)
+    a2 = a + (25 if 180 < a < 270 else -25 if a >= 270 else 10)        # the north-east crowd runs east, away from the gate
     x2, z2, h2 = stand_on(tier, a2)
     walk(tt_ + 0.02, nm, x2, z2, 11.0, h=h2)
-    a3 = a2 + (25 if 180 < a < 270 else -25)
-    if a < 180:
-        a2, a3 = max(a2, 18.0), max(a3, 18.0)
-        x2, z2, h2 = stand_on(tier, a2)
+    a3 = a2 + (25 if 180 < a < 270 else -25 if a >= 270 else 10)
     x3, z3, h3 = stand_on(tier, a3)
     walk(tt_ + 0.02 + math.dist((x2, z2), stand_on(tier, a)[:2]) / 11.0, nm, x3, z3, 11.0, h=h3)
 shot('S22 everyone ran (the stands empty in a panic, wide)', t, cam([-20.0, 15.0, -118.0], [10.0, 9.0, -150.0]),
      cam([-14.0, 13.0, -116.0], [10.0, 8.0, -150.0]), fov=(66, 60), ease='inout')
 tm_ = W(i['ran'], 'Milo')
-place(tm_ - 0.6, 'milo', 5.0, -142.0, 0); face(tm_ - 0.6, 'milo', 'scared')
+place(tm_ - 0.6, 'milo', 5.0, -140.6, 0); face(tm_ - 0.6, 'milo', 'scared')
 walk(tm_ - 0.55, 'milo', 4.0, -136.5, 7.0, yaw=0)
 ttr = W(i['ran'], 'tripped')
 anim(ttr - 0.1, 'milo', 'trip', 30.0)
@@ -922,7 +923,7 @@ LAND = (AX + math.sin(math.radians(103.5)) * 25.0, AZ + math.cos(math.radians(10
 walk(tj, 'ren', *LAND, 9.0, h=0.0, arc=5.0)
 tl = tj + math.dist((x0_, z0_), LAND) / 9.0
 fx(tj, 'whoosh'); fx(tl, 'thud'); kick(tl, 0.6, 0.4); smoke(tl, [LAND[0], 0.5, LAND[1]], d=1.0, n=22, size=2.0, color=DUST)
-REN_STAND = (2.6, -140.2)
+REN_STAND = (2.6, -139.2)
 walk(tl + 0.12, 'ren', *REN_STAND, 15.0)
 tst = tl + 0.12 + math.dist(LAND, REN_STAND) / 15.0
 turn(tst, 'ren', 0, d=0.2)
