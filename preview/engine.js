@@ -1231,7 +1231,7 @@ export async function init() {
       if (e.kind === 'burst') {
         const o = fxOrigin(e), c = e.color || [0.75, 0.5, 1.0], sz = e.size || 1, u = lt0 / life;
         const env = lt0 < 0.07 ? lt0 / 0.07 : Math.max(0, 1 - (lt0 - 0.07) / (life - 0.07)) ** 1.6;   // a fast flare-up, a long falloff
-        if (bl < burstLights.length && env > 0) { const L = burstLights[bl++]; L.position.copy(o); L.color.setRGB(...c); L.intensity = 900 * env * sz; }
+        if (bl < burstLights.length && env > 0) { const L = burstLights[bl++]; L.position.copy(o); L.color.setRGB(...c); L.intensity = 900 * env * sz * sz; }   // small bursts are far dimmer (they sit right by the camera)
         for (const [scl, op, col] of [[9, 0.32, c], [3.6, 0.6, [Math.min(1, c[0] + 0.4), Math.min(1, c[1] + 0.4), Math.min(1, c[2] + 0.3)]], [1.3, 0.9, [1, 1, 1]]]) {
           if (k >= fxPool.length || env <= 0) break;
           const sp = fxPool[k++]; sp.position.copy(o); const g = scl * sz * (0.55 + 0.45 * Math.min(1, lt0 / 0.12));

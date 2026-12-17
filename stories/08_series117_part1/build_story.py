@@ -701,8 +701,8 @@ sparkle(t + 0.75, [X1 + 3.4, 3.2, 3.0], n=20, radius=1.6, color=[1.0, 0.86, 0.5]
 shot("S14 while everyone trained their powers (the training hall, the kids spar)", t, cam([X1 + 12.0, 7.0, -12.0], [X1, 4.0, 4.0]),
      cam([X1 + 10.0, 6.0, -10.0], [X1, 4.0, 4.0]), fov=(62, 56), ease='inout')
 tsw = W(i['swept'], 'swept')
-shot('S14b ...Ren swept the training hall (low tracking shot, the broom pushing dust along)', tsw - 0.15, cam([X1 - 6.0, 3.0, -21.0], A('ren', 2.8)),
-     cam([X1 - 1.0, 3.0, -21.0], A('ren', 2.8)), fov=(56, 50), ease='linear')
+shot('S14b ...Ren swept the training hall (low tracking shot, the broom pushing dust along)', tsw - 0.15, cam([X1 - 9.0, 3.0, -14.6], A('ren', 2.8)),
+     cam([X1 - 4.0, 3.0, -14.6], A('ren', 2.8)), fov=(56, 50), ease='linear')
 t = S(i['watched'])
 REN_W = (X1 + 12.0, -10.0)
 place(t, 'ren', *REN_W, yaw_to(*REN_W, X1, 3.0)); face(t, 'ren', 'sad')
@@ -1071,9 +1071,9 @@ tnb = W(i['end'], 'nobody')
 shot('S36b ...that nobody was supposed to know (Mr Sable in the box, pale, watching him)', tnb - 0.25, cam([-1.2, 16.6, -97.6], SB_HEAD),
      cam([-0.8, 16.5, -97.0], SB_HEAD), fov=(40, 32), ease='drift')
 TEND = E(i['end']) + 0.1
-act(TEND, 'fx', kind='burst', at=[mx, 4.2, mz], color=VIO, d=1.6, size=0.6, ground=0.25)   # the mark flares with real light
-flash(TEND, [190, 140, 250], amp=0.3, d=0.5); fx(TEND, 'sting'); kick(TEND, 0.6, 0.8)
-shot('S36c (sting: on the mark as it flares)', TEND - 0.3, cam(front_cam(mx, mz, YK, 3.4, 4.4, 0.3), [mx, 4.2, mz]), cam(front_cam(mx, mz, YK, 2.4, 4.3, 0.1), [mx, 4.2, mz]),
+act(TEND, 'fx', kind='burst', at=[mx + fwd(YK)[0] * 0.7, 4.2, mz + fwd(YK)[1] * 0.7], color=VIO, d=1.6, size=0.12, ground=0.25)   # small, just off his skin   # the mark flares with real light
+flash(TEND, [190, 140, 250], amp=0.15, d=0.4); fx(TEND, 'sting'); kick(TEND, 0.6, 0.8)
+shot('S36c (sting: on the mark as it flares, from above Milo)', TEND - 0.3, cam(front_cam(mx, mz, YK, 3.6, 6.2, 0.4), [mx, 4.2, mz]), cam(front_cam(mx, mz, YK, 2.8, 5.8, 0.2), [mx, 4.2, mz]),
      fov=(36, 30), ease='out')
 sparkle(TEND, [mx, 4.2, mz], n=40, radius=1.0, color=VIO, d=1.2)
 
