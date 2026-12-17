@@ -521,7 +521,7 @@ offstage(thm, 'healer'); hide(thm, 'flower')
 MP = (HX, HZ - 4.4)
 place(thm, 'milo', *MP, 0, 0.8); face(thm, 'milo', 'happy')
 anim(thm + 0.05, 'milo', 'cheer', E(i['four']) - thm + 0.3, arms=True)
-for k, (who, dx) in enumerate((('s_abun2', -5.0), ('smash2', 5.0), ('s_ero2', -2.6), ('s_hunt3', 2.6))):
+for k, (who, dx) in enumerate((('s_abun2', -8.8), ('smash2', 8.8), ('s_ero2', -4.4), ('s_hunt3', 4.4))):
     dz = 0.8                                                                     # beside him, not between him and the camera
     place(thm, who, MP[0] + dx, MP[1] + dz, 0, 0.8)
     tb_ = W(i['four'], 'buff') + 0.1 * k
@@ -628,8 +628,8 @@ place(t, 'sable', X0, 38.2, 180, 4.65 - 0.2 - 1.5 * 1.06); anim(t, 'sable', 'sit
 anim(t + 0.2, 'ren', 'point', E(i['ren']) - t + 0.4)
 tn = W(i['ren'], 'nothing')
 hide(tn - 0.1, 'crys_w'); show(tn - 0.1, 'crys_dim'); fx(tn - 0.1, 'womp'); face(tn, 'ren', 'sad')
-CROWD_HALL = [('draven', -4.0, 17.0), ('smash1', -1.8, 15.6), ('s_harm2', 2.0, 16.4), ('s_abun2', 4.2, 17.6), ('archer', -3.2, 13.4),
-              ('healer', 3.4, 13.8), ('milo', 0.4, 18.6), ('s_hunt2', -5.6, 14.6), ('s_pres2', 5.8, 15.0)]
+CROWD_HALL = [('draven', -6.9, 16.5), ('smash1', -2.3, 16.5), ('s_harm2', 2.3, 16.5), ('s_abun2', 6.9, 16.5), ('s_hunt2', -9.2, 11.5),
+              ('archer', -4.6, 11.5), ('milo', 0.0, 11.5), ('healer', 4.6, 11.5), ('s_pres2', 9.2, 11.5)]
 for who, dx, z in CROWD_HALL:
     place(t, who, X0 + dx, z, yaw_to(X0 + dx, z, X0, 30.0)); face(t, who, 'smile')
 shot('S10 but Ren was born with nothing (Ren touches the crystal: it stays dark)', t, cam([X0 - 8.0, 8.8, 27.0], [X0, 8.6, 28.6]),
@@ -670,8 +670,8 @@ shot('S13 the kids laughed (behind Ren on the dais: the hall laughing up at him)
      cam([X0 - 3.4, 10.6, 31.6], [X0 - 1.0, 5.0, 15.0]), fov=(58, 52), ease='inout')
 tq = talk_spans[0][0]
 face(tq - 0.3, 'draven', 'smug'); anim(tq - 0.3, 'draven', 'point', 1.4)
-shot('S13b ...and called him "Pathless." (Draven, smirking, points)', tq - 0.3, cam(front_cam(X0 - 4.0, 17.0, yaw_to(X0 - 4.0, 17.0, X0, 30.0), 4.4, 5.0, 0.6), A('draven', 4.7)),
-     cam(front_cam(X0 - 4.0, 17.0, yaw_to(X0 - 4.0, 17.0, X0, 30.0), 3.8, 5.0, 0.4), A('draven', 4.7)), fov=(46, 38), ease='snap')
+shot('S13b ...and called him "Pathless." (Draven, smirking, points)', tq - 0.3, cam(front_cam(X0 - 6.9, 16.5, yaw_to(X0 - 6.9, 16.5, X0, 30.0), 4.4, 5.0, 0.6), A('draven', 4.7)),
+     cam(front_cam(X0 - 6.9, 16.5, yaw_to(X0 - 6.9, 16.5, X0, 30.0), 3.8, 5.0, 0.4), A('draven', 4.7)), fov=(46, 38), ease='snap')
 
 # ================================================================ 13-14. Ren sweeps the training hall while they train
 t = S(i['swept'])
@@ -738,7 +738,7 @@ anim(tf - 0.3, 'draven', 'punch', 0.9); fx(tf - 0.12, 'punch'); kick(tf - 0.12, 
 walk(tf - 0.1, 'smash2', -1.5, -119.0, 9.0, yaw=0); anim(tf - 0.1, 'smash2', 'knocked', 0.4)
 smoke(tf - 0.1, [-1.5, 0.6, -121.0], d=1.0, n=18, size=1.8, color=DUST)
 sparkle(tf - 0.12, [-1.5, 4.2, -123.8], n=20, radius=1.0, color=c01(PC['destruction']), d=0.5)
-WAIT = [('pres', -9.0, -120.0), ('archer', 9.5, -119.0), ('s_hunt2', 12.0, -122.0), ('milo', 6.0, -117.0), ('smash1', -12.0, -123.0), ('healer', 4.0, -114.0)]
+WAIT = [('pres', -9.0, -120.0), ('archer', 9.5, -119.0), ('s_hunt2', 12.0, -122.0), ('milo', 6.0, -117.0), ('smash1', -12.0, -123.0), ('healer', 0.0, -112.0)]
 for who, x, z in WAIT:
     place(t, who, x, z, yaw_to(x, z, -1.5, -124.0)); face(t, who, 'happy')
 anim(t, 'milo', 'cheer', 3.0, arms=True)
@@ -869,10 +869,13 @@ fx(t, 'scream'); fx(t + 0.6, 'scream')
 for k, (who, x, z) in enumerate((('archer', 9.0, -121.0), ('s_hunt2', 3.0, -120.0), ('draven', -1.5, -134.0), ('smash2', -1.5, -119.0),
                                  ('smash1', -12.0, -123.0), ('healer', 4.0, -114.0))):
     face(t, who, 'scared')
-    walk(t + 0.05 * k, who, x * 0.3, -101.0, 13.0)
+    walk(t + 0.05 * k, who, -5.0 + k * 2.2, -100.0, 13.0)                          # out through the gate, spread across it
+    walk(t + 0.05 * k + math.dist((x, z), (-5.0 + k * 2.2, -100.0)) / 13.0, who, -5.0 + k * 2.2, -84.0, 13.0)
+    place(t + 4.5, who, OFF[0], OFF[1], 0)                                          # gone from the arena
 for k in range(2):
     hide(t, ('bow', 'bow2')[k])
-place(t, 'pres', -4.6, -126.0, 0); anim(t, 'pres', 'downed', 0.2); walk(t + 0.25, 'pres', -2.0, -101.0, 11.0)
+place(t, 'pres', -4.6, -126.0, 0); anim(t, 'pres', 'downed', 0.2); walk(t + 0.25, 'pres', 8.2, -100.0, 11.0)
+walk(t + 0.25 + math.dist((-4.6, -126.0), (8.2, -100.0)) / 11.0, 'pres', 8.2, -84.0, 11.0); place(t + 5.0, 'pres', OFF[0], OFF[1], 0)
 # the crowd jumps up and runs for the exits along their rows
 for nm, tier, a, x, z, yw, h in CROWD_SEATS:
     tt_ = t + 0.08 * (int(nm[1:]) % 6)
@@ -881,6 +884,9 @@ for nm, tier, a, x, z, yw, h in CROWD_SEATS:
     x2, z2, h2 = stand_on(tier, a2)
     walk(tt_ + 0.02, nm, x2, z2, 11.0, h=h2)
     a3 = a2 + (25 if 180 < a < 270 else -25)
+    if a < 180:
+        a2, a3 = max(a2, 18.0), max(a3, 18.0)
+        x2, z2, h2 = stand_on(tier, a2)
     x3, z3, h3 = stand_on(tier, a3)
     walk(tt_ + 0.02 + math.dist((x2, z2), stand_on(tier, a)[:2]) / 11.0, nm, x3, z3, 11.0, h=h3)
 shot('S22 everyone ran (the stands empty in a panic, wide)', t, cam([-20.0, 15.0, -118.0], [10.0, 9.0, -150.0]),
@@ -935,7 +941,7 @@ shot('S25 the monster raised its claw (low, beside Ren: the claw rising high ove
      cam([9.4, 1.6, -132.0], [0.0, 14.0, -152.0]), fov=(66, 62), ease='out', roll=[3, 6])
 tce = W(i['claw'], 'closed')
 face(tce - 0.1, 'ren', 'brace'); anim(tce - 0.1, 'ren', 'brace', E(i['never']) - tce + 0.4); fx(tce, 'heartbeat')
-pplace(tce - 0.05, 'broom', [REN_STAND[0] + 1.2, 0.34, REN_STAND[1] - 1.4], yaw=70, pitch=90)   # he drops the broom as he flinches
+pplace(tce - 0.05, 'broom', [REN_STAND[0] + 2.4, 0.34, REN_STAND[1] - 2.2], yaw=70, pitch=90)   # he drops the broom as he flinches
 fx(tce + 0.1, 'thud')
 shot('S25b ...and Ren closed his eyes, ready to be hit (Ren, close, braced)', tce - 0.2, cam(front_cam(*REN_STAND, 0, 3.6, 4.8, -0.5), A('ren', 4.6)),
      cam(front_cam(*REN_STAND, 0, 3.0, 4.8, -0.3), A('ren', 4.6)), fov=(44, 36), ease='drift')
