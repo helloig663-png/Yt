@@ -84,7 +84,7 @@ but make sure it's consistent": use exactly this mark, same shape and colours, e
 (signs, doors, skin, cards, the title card). Never switch to the other three.
 
 ## Still missing
-- The story so far and the recurring cast (grows with each part).
+- Sovereign designs for Hunt, Erudition, Preservation, Abundance (the user sends them one by one).
 
 ## World (from the Part 1 script)
 - Everyone is born with a mark that shows their Path. Paths: Destruction (break anything), The Hunt (speed and aim),
@@ -136,3 +136,58 @@ Look of the school: **magic academy** (user's call): capes lined in Path colours
 - **Part 1** (`stories/08_series117_part1/script.txt`, user's own script, told ABOUT Ren in the third person - "Ren ... he" - user's final version; "Ren's POV" meant the story follows Ren): Pathless Ren saves Milo from a monster at the
   Path Trials; the monster vanishes, the mark burns onto his hand. Cliffhanger: nobody remembers the monster except Ren,
   and his mark belongs to a Path nobody was supposed to know.
+  **DELIVERED (v2, 94.8 s)** - `renders/08_series117_part1_final.mp4` (local; over GitHub's 100 MB limit). Where Part 2 picks up:
+  Ren (`ren_marked`) has the violet Enigmata mark on the FRONT of his RIGHT forearm; the monster turned to ASH and blew away
+  (Thanos-snap style) when the claw came down on Ren, who stood arms spread in front of Milo; the breached arena wall is whole
+  again, no dust; Milo and everyone else remember NO monster; Mr Sable went pale in the teachers' box and watched Ren.
+
+## Reusable kit (built for Part 1 - use it again in every later part)
+Rebuild everything with `sh stories/08_series117_part1/make.sh` (map, models, hair, cast, story, re-time). A new part: copy
+`stories/08_series117_part1/build_story.py` (helpers, coordinates, crowd, physics, effects are all in it) and `make.sh`.
+
+**Characters** - specs `stories/series117/cast.py` -> `cast_actors.json`; close-up sheet `sheets/heads.jpg`, students/teachers `sheets/npcs.jpg`.
+- Main: `ren` (classic bald yellow noob - his signature look, keep it), `ren_marked` (+ Enigmata mark, right forearm), `milo`
+  (little Harmony kid, wizard hat over curls, band-aid, scale 0.78), `draven` (Destruction bully: black hair swept into
+  crimson-tipped spikes + black sweatband, scar, spiked shoulder guard, gauntlet; mark on his LEFT forearm), `sable` (headmaster:
+  mortarboard over slicked silver hair, round glasses, goatee, starry robe, violet-lined cape, old silver key), `sable_pale`
+  (same man, skin only a little ashen - user: never a different skin tone), `pres` (the Preservation girl: dark bob, gold clip).
+- 12 students (uniform: navy coat, Path-colour tie/lapels/cuffs/cape lining, crest + back emblem, sleeves ROLLED TO THE
+  ELBOW so the forearm mark shows): archer, reader, healer, smash1, smash2, s_hunt2, s_ero2, s_pres2, s_abun2, s_harm2, s_dest3, s_hunt3.
+- 3 teachers in robes with Path-colour stoles: t_ero (grey bun, glasses), t_hunt (full grey swept-back hair), t_pres (auburn bob).
+- Crowd: `build_story.py` clones the students into c0..c21 with other hair/skin/faces (`STU`, `HAIRS`, `SKINS`, `FACES`).
+- Faces (`preview/faces.js`): big bold Roblox-catalog style (FACE_SCALE 1.85, INK_W 1.3); kinds smile, happy, laugh, neutral,
+  sad, shock, scared, angry, smug, sleep, cry, **brace** (> < eyes, gritted teeth), **confused**.
+- Hair (`tools/hair_roblox.py` -> `shared/hair.json`, the `r_*` styles): r_short, r_messy, r_spiky, r_curly, r_long, r_ponytail,
+  r_pigtails, r_buns, r_bob, r_swept, r_cap, r_beanie, r_bucket, r_granny_bun, r_horseshoe, r_draven, r_mortarboard - many
+  tapered curved LOCKS + sub-strands, strand texture with sheen. Nobody bald except Ren.
+- Poses (engine ANIMS): raise_mark (arm up and out, the forearm mark faces the camera), show_mark (looks at his own hand),
+  arms_out (spread to protect), brace, hold_low, sweep, punch, smash, bow_aim, shield_up, knocked, downed, trip, kneel, sit,
+  pointlaugh, cheer, shrug, headshake, lookup, hand_out.
+- Talking: every line has a `talk` span; the mouth follows the voice and the head nods (user rule).
+
+**Props** (`tools/models_s117.py`): crawler (limbs armR/armL/legL/legR/jaw/tail; claw raise armR [110,0,0]); arena_wall /
+arena_wall_c1 (cracked) / rubble / debris_l,m,s; **broom** (real corn broom; grips in build_story: BROOM_SWEEP, BROOM_UP,
+BROOM_SPEAR, BROOM_ARMOUT); **sort_crystal** (six-sided quartz point, glass shell + glowing heart, colour 'main'; make one prop
+per colour and show/hide); **boulder / boulder_split** (real faceted rock, engine shape 'Rock'); bow (magic, attach BOW_GRIP to
+the left hand) + arrow; barrier / barrier_cracked / barrier_shard (+ `_barrier_cells` for the shatter); book_paths (six marks +
+a '?' page; yaw 0 reads the right way up from the hall side); lens (LENS_GRIP); glow_book (the only thing that may float);
+flower_wilt / flower_bloom.
+
+**Places** (map `academy`, `tools/gen_map_academy.py`; floor tops y 0.2; actor h = height above 0.2):
+- Courtyard (0, 30): fountain + crystal at (0, 20); castle facade z 72 with a real clock face on the spire.
+- Arena AC (0, -130): sand r 30, wall r 31, breach south (beast tunnel behind), gate north (z -99), teachers' box over the gate
+  (Sable's seat (0, 12.8 top, -94); a stone plaque on the gate lintel blocks the view from the sand - film the box from the side
+  or from inside it); stands: tier t bench top 7.7 + 1.6t at r 32.8 + 2.6t (`seat()`, `stand_on()` helpers); Ren's lonely
+  seat tier 2 at 103.5 deg (east); rough rock training stones at AC + (-14,-8), (-17,-4), (-12,-2).
+- Range RX -150, RZ 30: targets at x RX-16+8k, z RZ+44 (shoot down your OWN lane: x = target x).
+- Great hall X0 420: stage top 2.6 (h 2.4), dais top tier h 3.92, crystal cradle (420, 7.8, 30), teachers' table top 5.45 z 36.
+- Training hall X1 560 (z -16..16; keep cameras INSIDE the walls), study X2 700 (reading table top 3.7 with realistic candles,
+  four stools at r 6.4 - sit on them: h = 2.0 - 1.5 x scale), Preservation bastion (170, 20), Abundance greenhouse (170, -80),
+  Harmony pavilion (-150, -80; floor h 0.8; drums on the west side), the Sovereign sky X3 -700 (light 'night').
+
+**Effects** (engine, story actions): `disintegrate` (Thanos-snap: patchy shader dissolve + drifting dark ash, prop must stay
+visible until it ends), `fx` kind `burst` (a real light source flaring + glow + ground shockwave; size scales it - keep it
+small close to the camera), `edgeglow` (user's reference: dark smoky colour tendrils creeping in from the screen edges and
+pulsing - use INSTEAD of full-screen flashes), physics in `tools/physics_fx.py` (tumble, arrow_bounce, shatter_shards),
+smoke/shards/sparkle/motes, camkick on every impact. Engine shapes: Rock, Cone, Flame, Hex.
+

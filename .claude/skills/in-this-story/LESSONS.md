@@ -411,3 +411,30 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   catalog faces. Tiny features on a big head "sting the eyes".
 - Hair is built from many tapered, curved locks ('lock' shape) on a skull cap, with a combed-strand texture and a soft sheen:
   never a few smooth blobs (they read as helmets). Keep fringe tips above the brows (head y >= 0.4) so the face stays readable.
+
+## Series 117 Part 1 - what the user's notes taught (Dec 2026)
+- **No flat full-screen flashes.** Power moments use `edgeglow` (dark smoky colour tendrils creeping in from the screen edges,
+  pulsing - the user's own reference clip) plus a real light `burst` that lights the scene. Keep a burst small when the camera
+  is close to it, or it whites out the frame.
+- **Opening = a clean shake, no blur** (finish_short.sh: jolts + slight roll + a zoom that eases out; no tmix).
+- **A monster that "vanishes" turns to ash** like the Thanos snap: `disintegrate` (patchy dissolve, dark ash blowing away,
+  its shadow goes with it). Give it ~3 s so it is still crumbling as the hero opens his eyes.
+- **Hits must land.** Punches, smashes and arrows have to reach what they hit: a fist reaches ~2 studs in front of the shoulder,
+  so stand the striker 2.3 from a stone's centre / put the boulder's face there; archers shoot down their OWN lane at their own
+  target. "Training on air?" and "why wasn't the arrow accurate?" were both this.
+- **Real-looking props** beat blocky ones: rocks are faceted lumps (shape 'Rock'), crystals are six-sided points (Hex + Cone),
+  candles have drips, a wick and a teardrop flame (shape 'Flame'), a broom has a bound straw head and many bristles, a clock
+  needs a face. A plain disc or cube reads as "what's that circle?".
+- **Heroic poses:** protecting someone = arms spread wide (`arms_out`), eyes screwed shut (`brace` face) - not a flinch.
+- **"Went pale" keeps the character's own skin tone**, only a little ashen. A big skin change reads as "he changed his race".
+- **Camera checks that kept failing:** inside a character/prop/wall (the sweep shot ended up outside the training hall),
+  behind the hero on an emotional beat, the gate plaque blocking the teachers' box, the 9:16 frame being narrow (side-by-side
+  actors fall out of frame). Render a still of every changed shot before the full render.
+- **Comments in engine one-liners:** never append `// ...` to the middle of a JS line that still has code after it - it comments
+  out the rest (it hid every limb once, and broke page load once). Put comments at the end of the statement's line or above it.
+- **Off-stage parking:** the overlap scanner skips far actors, so real hits are real. Fleeing crowds must spread out and leave,
+  never pile up in a doorway; crowds running along the stands must not run past the end of the stands.
+- **Render memory:** 3 parallel `--range` parts are fine; a 4th process (scanner) on top can crash. Videos over 100 MB stay
+  local (.gitignore), never commit them.
+- The user prefers to watch the full video and give timestamped notes rather than review stills (saves their usage); still run
+  the overlap and z-fighting scans and fix every real hit before rendering.
