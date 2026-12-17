@@ -145,7 +145,7 @@ pres = {"name": "Preservation student", "role": "holds up the golden barrier; it
         "shirt": {"style": "long", "color": WHITE},
         "pants": {"style": "skirt", "color": NAVY, "socks": [250, 250, 250], "socksHigh": True}, "shoes": [30, 28, 34], "num": None,
         "layers": tie(GOLDP, z=-0.56) + coat({'color': NAVY}, length=2.0, open_w=0.6) + lapels(GOLDP, 0.6) + gold_trim(0.6)
-        + sleeves({'color': NAVY}, 1.8, cuff=GOLDP, cuff_h=0.18) + crest('preservation', x=-0.7, y=0.38, size=0.4)
+        + sleeves({'color': NAVY}, 1.0, cuff=GOLDP, cuff_h=0.18) + crest('preservation', x=-0.7, y=0.38, size=0.4)
         + cape({'color': NAVY}, GOLDP, GOLDP, length=2.8) + back_emblem('preservation', y=0.15, cape_len=2.8)
         + hand_mark('preservation', 'rarm', size=0.6, y=-0.62)
         + skirt({'color': NAVY}, length=1.0, flare=10, top=0.12)}
@@ -154,7 +154,7 @@ pres = {"name": "Preservation student", "role": "holds up the golden barrier; it
 def student(name, path, skin, face, hair, hair_c, girl=False, hat=None, scale=1.0):
     c = PATH[path]
     L = (tie(c, z=-0.56) + coat({'color': NAVY}, length=2.0, open_w=0.62) + lapels(c, 0.62) + gold_trim(0.62)
-         + sleeves({'color': NAVY}, 1.8, cuff=c, cuff_h=0.16) + crest(path, x=-0.7, y=0.38, size=0.4)
+         + sleeves({'color': NAVY}, 1.0, cuff=c, cuff_h=0.16) + crest(path, x=-0.7, y=0.38, size=0.4)   # sleeves rolled up to the elbow: the forearm mark shows
          + cape({'color': NAVY}, c, c, length=2.6, collar=False) + back_emblem(path, y=0.1, cape_len=2.6, size=0.9)
          + hand_mark(path, 'rarm', size=0.6, y=-0.62))
     if girl:
