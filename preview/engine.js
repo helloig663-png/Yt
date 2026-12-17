@@ -1371,7 +1371,43 @@ export async function init() {
   };
   // impact kicks: actions {a:'camkick', t, amp, d} add a sharp decaying shake on stomps, roars, crashes
   const camKicks = story.actions.filter((e) => e.a === 'camkick');
-  const flashes = story.actions.filter((a) => a.a === 'flash');   // {a:'flash', color:[r,g,b], amp 0..1, d}: the whole frame lights up and fades (a blast of magic)
+  const flashes = story.actions.filter((a) => a.a === 'flash');
+  // ---- edge glow (user's reference: dark smoky tendrils of colour creeping in from the screen edges and pulsing, like power or
+  // corruption seeping in): {a:'edgeglow', t, d, color:[r,g,b] (the bright fringe), dark:[r,g,b] (the core at the very edge), amp}
+  const edgeKeys = story.actions.filter((a) => a.a === 'edgeglow');
+  const EW = 216, EH = 384, edgeCv = document.createElement('canvas'); edgeCv.width = EW; edgeCv.height = EH;
+  const edgeCtx = edgeCv.getContext('2d'), edgeImg = edgeCtx.createImageData(EW, EH);
+  const NZ = 64, nzTab = new Float32Array(NZ * NZ); { let sd = 9; for (let i = 0; i < nzTab.length; i++) { sd = (sd * 16807) % 2147483647; nzTab[i] = sd / 2147483647; } }
+  const vnoise = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi, ux = fx * fx * (3 - 2 * fx), uy = fy * fy * (3 - 2 * fy);
+    const a = nzTab[((yi & 63) * NZ) + (xi & 63)], b = nzTab[((yi & 63) * NZ) + ((xi + 1) & 63)], c = nzTab[(((yi + 1) & 63) * NZ) + (xi & 63)], d = nzTab[(((yi + 1) & 63) * NZ) + ((xi + 1) & 63)];
+    return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy; };
+  const fbm = (x, y) => 0.55 * vnoise(x, y) + 0.3 * vnoise(x * 2.1 + 5.2, y * 2.1 - 1.7) + 0.15 * vnoise(x * 4.3 - 3.1, y * 4.3 + 7.7);
+  function drawEdgeGlow(t) {
+    let amp = 0, col = null, dark = null;
+    for (const e of edgeKeys) {
+      const dt = t - e.t, d = e.d || 1.5; if (dt < 0 || dt > d) continue;
+      const env = Math.min(1, dt / 0.35) * Math.min(1, (d - dt) / 0.6);       // creeps in fast, lingers, ebbs away
+      const a = (e.amp ?? 1) * env * (0.85 + 0.15 * Math.sin(dt * 7.5));       // a slow pulse, like breathing
+      if (a > amp) { amp = a; col = e.color || [150, 60, 240]; dark = e.dark || [24, 0, 46]; }
+    }
+    if (amp <= 0.01) return null;
+    const px = edgeImg.data, reach = 0.07 + 0.11 * amp;
+    for (let y = 0; y < EH; y++) for (let x = 0; x < EW; x++) {
+      const u = x / EW, v = y / EH, ex = Math.min(u, 1 - u), ey = Math.min(v, 1 - v) * 0.62;   // distance to the nearest edge (sides reach in further)
+      const e0 = Math.min(ex, ey);
+      const n = fbm(u * 5.0 + t * 0.35, v * 8.0 - t * 0.22), w = fbm(u * 11 - t * 0.6, v * 17 + t * 0.4);
+      const e1 = e0 + (n - 0.5) * 0.16 * (0.6 + amp) - (w - 0.5) * 0.05;         // ragged, smoky, moving
+      let k = 1 - e1 / reach; k = k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k);
+      const i4 = (y * EW + x) * 4, core = Math.min(1, k * 1.5) ** 2;           // deep dark right at the edge, bright wisps at the fringe
+      const fr = k * (1 - core) * 1.6 + 0.25 * k;
+      px[i4] = dark[0] * core + col[0] * Math.min(1, fr); px[i4 + 1] = dark[1] * core + col[1] * Math.min(1, fr); px[i4 + 2] = dark[2] * core + col[2] * Math.min(1, fr);
+      const pz = fbm(u * 3.2 + t * 0.18 + 9.1, v * 5.5 - t * 0.12 + 2.3);       // patchy: wisps and clouds with gaps, not a solid band
+      const patch = pz < 0.38 ? 0 : pz > 0.66 ? 1 : (pz - 0.38) / 0.28;
+      px[i4 + 3] = 255 * Math.pow(k, 1.3) * (0.3 + 0.7 * patch) * Math.min(0.92, amp);
+    }
+    edgeCtx.putImageData(edgeImg, 0, 0);
+    return edgeCv;
+  }   // {a:'flash', color:[r,g,b], amp 0..1, d}: the whole frame lights up and fades (a blast of magic)
   const noise = (t, s) => Math.sin(t * 13.1 + s) * 0.5 + Math.sin(t * 7.3 + s * 2.1) * 0.35 + Math.sin(t * 23.7 + s * 0.7) * 0.15;
 
   let lastT = 0;
@@ -1575,6 +1611,8 @@ export async function init() {
     const vg = og.createRadialGradient(W / 2, H / 2, H * 0.38, W / 2, H / 2, H * 0.78);
     vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${0.25 + 0.4 * (lt.spook || 0)})`);
     og.fillStyle = vg; og.fillRect(0, 0, W, H);
+    const eg = drawEdgeGlow(t);
+    if (eg) { og.save(); og.filter = 'blur(3px)'; og.drawImage(eg, 0, 0, W, H); og.restore(); }
     for (const f of flashes) {
       const dt = t - f.t, d = f.d || 0.6;
       if (dt < 0 || dt >= d) continue;

@@ -951,7 +951,7 @@ TSW = t + 0.1                                     # the claw swings down...
 limb(TSW, 'mon', 'armR', [40, 0, 0], d=0.16, ease='in')
 TF = TSW + 0.12                                   # ...and a violet blast swallows everything
 act(TF, 'fx', kind='burst', at=[REN_STAND[0] + 2.2, 4.2, REN_STAND[1] - 0.6], color=VIO, d=1.5, size=1.0, ground=0.25)   # a real light flares from his hand
-flash(TF, [210, 170, 255], amp=0.35, d=0.45)                                  # the eye's exposure jumps with it
+act(TF, 'edgeglow', d=E(i['opened']) - TF + 0.6, amp=1.0, color=[118, 24, 196], dark=[8, 0, 22])   # violet smoke creeps in from the screen edges (user's reference)
 fx(TF, 'magic'); fx(TF, 'whoosh'); kick(TF, 1.3, 0.9)
 sparkle(TF, A('ren', 3.4), n=50, radius=3.0, color=VIO, d=0.9)
 motes(TF + 0.1, A('ren', 3.0), n=50, radius=2.6, color=VIO, d=2.0, size=0.4)
@@ -1002,6 +1002,7 @@ shot('S29 and something was burning on his hand (Ren raises it: violet smoke)', 
 t = S(i['finally'])
 face(t, 'ren_marked', 'shock')
 sparkle(t + 0.1, {'actor': 'ren_marked', 'y': 4.6}, n=26, radius=0.6, color=VIO, d=0.8); fx(t + 0.1, 'sting')
+act(S(i['burning']), 'edgeglow', d=E(i['finally']) - S(i['burning']), amp=0.8, color=[118, 24, 196], dark=[8, 0, 22])   # the burn: faint violet at the edges
 # the mark faces the camera in front of him: the arm is raised up and out to his right (+X); forearm around (4.6, 6.9, -140.3)
 shot('S30 a mark, finally (extreme close-up: the hooded eye, glowing violet)', t, cam([4.8, 4.3, -143.4], [4.8, 4.2, -140.75]), cam([4.8, 4.25, -142.5], [4.8, 4.2, -140.75]),
      fov=(36, 28), ease='drift')
@@ -1072,7 +1073,7 @@ shot('S36b ...that nobody was supposed to know (Mr Sable in the box, pale, watch
      cam([-0.8, 16.5, -97.0], SB_HEAD), fov=(40, 32), ease='drift')
 TEND = E(i['end']) + 0.1
 act(TEND, 'fx', kind='burst', at=[mx + fwd(YK)[0] * 0.7, 4.2, mz + fwd(YK)[1] * 0.7], color=VIO, d=1.6, size=0.12, ground=0.25)   # small, just off his skin   # the mark flares with real light
-flash(TEND, [190, 140, 250], amp=0.15, d=0.4); fx(TEND, 'sting'); kick(TEND, 0.6, 0.8)
+act(TEND - 0.4, 'edgeglow', d=END - TEND + 0.4, amp=1.15, color=[118, 24, 196], dark=[8, 0, 22]); fx(TEND, 'sting'); kick(TEND, 0.6, 0.8)
 shot('S36c (sting: on the mark as it flares, from above Milo)', TEND - 0.3, cam(front_cam(mx, mz, YK, 3.6, 6.2, 0.4), [mx, 4.2, mz]), cam(front_cam(mx, mz, YK, 2.8, 5.8, 0.2), [mx, 4.2, mz]),
      fov=(36, 30), ease='out')
 sparkle(TEND, [mx, 4.2, mz], n=40, radius=1.0, color=VIO, d=1.2)
