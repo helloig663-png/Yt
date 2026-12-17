@@ -382,6 +382,7 @@ for k in range(3):   # chips of Draven's boulder
 BROOM_SWEEP = dict(offset=(0, 0, 0), rot=(-12, 0, 0))
 BROOM_UP = dict(offset=(0, 3.5, -0.25), rot=(0, 0, 0))
 BROOM_SPEAR = dict(offset=(0, 1.2, 0), rot=(0, 0, 0))
+BROOM_ARMOUT = dict(offset=(2.58, 0.35, 0), rot=(0, 0, -82))      # arm out to the side: the broom hangs straight down from the hand
 BOW_GRIP = dict(bone='lhand', offset=(0, 0, 0), rot=(-90, 0, 0))
 LENS_GRIP = dict(offset=(0, 0, 0), rot=(-90, 0, 0))
 
@@ -443,8 +444,8 @@ t = S(i['dest'])
 offstage(t, *[w for w, _ in ROW])
 DR = (4.0, -112.0)
 place(t, 'draven', *DR, 0); face(t, 'draven', 'smug')
-BOULDER = [DR[0] + 1.5, 0.2, DR[1] - 3.9]
-pplace(t, 'boulder', BOULDER, yaw=20, scale=1.1)
+BOULDER = [DR[0] + 1.5, 0.2, DR[1] - 3.8]                                    # its face is where his fist lands
+pplace(t, 'boulder', BOULDER, yaw=20, scale=1.25)
 tb = W(i['dest'], 'break')
 anim(tb - 0.32, 'draven', 'punch', 0.95); face(tb - 0.32, 'draven', 'angry')
 fx(tb - 0.18, 'whoosh')
@@ -585,7 +586,7 @@ for who in LINE + ['t_ero', 't_pres', 'sable']:
 BLOCKS = [(-14.0, -138.0), (-17.0, -134.0), (-12.0, -132.0)]
 for k, who in enumerate(('smash1', 'smash2', 's_dest3')):
     bx, bz = BLOCKS[k]
-    place(t, who, bx + 0.6, bz + 3.0, 0); face(t, who, 'angry')
+    place(t, who, bx, bz + 2.3, 0); face(t, who, 'angry')                     # right at the stone: the fists come down on it
     tk = t + 0.15 + k * 0.42
     anim(tk, who, 'smash', 0.6)
     fx(tk + 0.3, 'punch'); kick(tk + 0.3, 0.45, 0.3)
@@ -596,18 +597,18 @@ shot('S07 the Destruction kids train in the arena (crane down over the sand)', t
 t = S(i['range'])
 offstage(t, 'smash1', 'smash2', 's_dest3')
 for k, who in enumerate(('s_hunt2', 's_hunt3')):
-    x = RX - 2.6 + k * 5.2
+    x = RX - 8.0 + k * 8.0                                                     # each in her own lane, straight at its target
     place(t, who, x, RZ + 1.0, 180, 0.4); face(t, who, 'angry'); anim(t, who, 'bow_aim', E(i['range']) - t + 0.5)
     attach(t, ('bow', 'bow2')[k], who, **BOW_GRIP); show(t, ('bow', 'bow2')[k])
     ta_ = t + 0.35 + k * 0.45
     tgt = [x, 4.4, RZ + 44 - 0.45]
     arrow = ('arrowA', 'arrow0')[k]
-    pplace(ta_ - 0.03, arrow, [x + 0.6, 5.1, RZ + 3.4], yaw=180)
+    pplace(ta_ - 0.03, arrow, [x + 0.5, 5.1, RZ + 3.4], yaw=180)
     pmove(ta_, arrow, tgt, 0.4, yaw=180)
     fx(ta_, 'twang'); fx(ta_ + 0.4, 'thunk')
     sparkle(ta_ + 0.4, tgt, n=18, radius=0.7, color=c01(PC['hunt']), d=0.5)
-shot('S08 the Hunt kids train at the range (behind the two archers, push in)', t, cam([RX + 0.4, 6.4, RZ - 13.0], [RX, 4.4, RZ + 30.0]),
-     cam([RX + 0.2, 6.0, RZ - 10.0], [RX, 4.4, RZ + 30.0]), fov=(60, 54), ease='inout')
+shot('S08 the Hunt kids train at the range (behind the two archers, push in)', t, cam([RX - 4.0, 6.4, RZ - 13.0], [RX - 4.0, 4.4, RZ + 30.0]),
+     cam([RX - 4.0, 6.0, RZ - 10.0], [RX - 4.0, 4.4, RZ + 30.0]), fov=(60, 54), ease='inout')
 t = S(i['tower'])
 offstage(t, 's_hunt2', 's_hunt3'); hide(t, 'bow'); hide(t, 'bow2'); hide(t, 'arrowA'); hide(t, 'arrow0')
 for k, who in enumerate(('reader', 's_ero2', 't_ero')):                        # on the study's stools (top 2.2) round the table
@@ -700,8 +701,8 @@ sparkle(t + 0.75, [X1 + 3.4, 3.2, 3.0], n=20, radius=1.6, color=[1.0, 0.86, 0.5]
 shot("S14 while everyone trained their powers (the training hall, the kids spar)", t, cam([X1 + 12.0, 7.0, -12.0], [X1, 4.0, 4.0]),
      cam([X1 + 10.0, 6.0, -10.0], [X1, 4.0, 4.0]), fov=(62, 56), ease='inout')
 tsw = W(i['swept'], 'swept')
-shot('S14b ...Ren swept the training hall (low tracking shot, the broom pushing dust along)', tsw - 0.15, cam([X1 - 5.0, 2.6, -15.0], A('ren', 2.8)),
-     cam([X1 - 1.0, 2.6, -15.0], A('ren', 2.8)), fov=(56, 50), ease='linear')
+shot('S14b ...Ren swept the training hall (low tracking shot, the broom pushing dust along)', tsw - 0.15, cam([X1 - 6.0, 3.0, -21.0], A('ren', 2.8)),
+     cam([X1 - 1.0, 3.0, -21.0], A('ren', 2.8)), fov=(56, 50), ease='linear')
 t = S(i['watched'])
 REN_W = (X1 + 12.0, -10.0)
 place(t, 'ren', *REN_W, yaw_to(*REN_W, X1, 3.0)); face(t, 'ren', 'sad')
@@ -735,12 +736,12 @@ place(t, 'sable', AX, AZ + 36.0, 0, 12.8 - 0.2 - 1.5 * 1.06); anim(t, 'sable', '
 for w in ('t_ero', 't_hunt', 't_pres', 'sable'):
     face(t, w, 'neutral')
 # on the sand: the contestants. Draven fights a Destruction kid in the middle; the others wait their turn
-FIGHT = [('draven', -1.5, -126.0, 180), ('smash2', -1.5, -122.0, 0)]
+FIGHT = [('draven', -1.5, -126.0, 180), ('smash2', -1.5, -123.6, 0)]      # close enough for the punch to land
 for who, x, z, yw in FIGHT:
     place(t, who, x, z, yw); face(t, who, 'angry')
 tf = W(i['trials'], 'fights')
 anim(tf - 0.3, 'draven', 'punch', 0.9); fx(tf - 0.12, 'punch'); kick(tf - 0.12, 0.6, 0.35)
-walk(tf - 0.1, 'smash2', -1.5, -119.0, 9.0, yaw=0); anim(tf - 0.1, 'smash2', 'knocked', 0.4)
+walk(tf - 0.1, 'smash2', -1.5, -120.0, 9.0, yaw=0); anim(tf - 0.1, 'smash2', 'knocked', 0.4)
 smoke(tf - 0.1, [-1.5, 0.6, -121.0], d=1.0, n=18, size=1.8, color=DUST)
 sparkle(tf - 0.12, [-1.5, 4.2, -123.8], n=20, radius=1.0, color=c01(PC['destruction']), d=0.5)
 WAIT = [('pres', -9.0, -120.0), ('archer', 9.5, -119.0), ('s_hunt2', 12.0, -122.0), ('milo', 6.0, -117.0), ('smash1', -12.0, -123.0), ('healer', 0.0, -112.0)]
@@ -874,8 +875,8 @@ fx(t, 'scream'); fx(t + 0.6, 'scream')
 for k, (who, x, z) in enumerate((('archer', 11.0, -118.0), ('s_hunt2', 3.0, -120.0), ('draven', -1.5, -134.0), ('smash2', -1.5, -119.0),
                                  ('smash1', -12.0, -123.0), ('healer', 4.0, -114.0))):
     face(t, who, 'scared')
-    walk(t + 0.05 * k, who, -5.0 + k * 2.2, -100.0, 13.0)                          # out through the gate, spread across it
-    walk(t + 0.05 * k + math.dist((x, z), (-5.0 + k * 2.2, -100.0)) / 13.0, who, -5.0 + k * 2.2, -84.0, 13.0)
+    walk(t + 0.05 * k, who, -6.5 + k * 2.6, -100.0, 13.0)                          # out through the gate, spread across it
+    walk(t + 0.05 * k + math.dist((x, z), (-6.5 + k * 2.6, -100.0)) / 13.0, who, -6.5 + k * 2.6, -84.0, 13.0)
     place(t + 4.5, who, OFF[0], OFF[1], 0)                                          # gone from the arena
 for k in range(2):
     hide(t, ('bow', 'bow2')[k])
@@ -928,45 +929,49 @@ REN_STAND = (2.6, -139.2)
 walk(tl + 0.12, 'ren', *REN_STAND, 15.0)
 tst = tl + 0.12 + math.dist(LAND, REN_STAND) / 15.0
 turn(tst, 'ren', 0, d=0.2)
-attach(tst, 'broom', 'ren', **BROOM_SPEAR); anim(tst, 'ren', 'hold', E(i['claw']) - tst + 0.3, arms=True)
+attach(tst, 'broom', 'ren', **BROOM_ARMOUT); anim(tst, 'ren', 'arms_out', S(i['opened'], 0.6) - tst, arms=True); face(tst, 'ren', 'angry')
 shot('S24 he jumped down (over the wall, tracking with him)', t, cam([24.0, 10.0, -120.0], A('ren', 4.0)), cam([18.0, 6.0, -124.0], A('ren', 3.0)),
      fov=(58, 54), ease='linear')
 tb2 = W(i['jump'], 'stood')
-shot('S24b ...and stood between the monster and Milo (low, from behind Milo: Ren, the broom, the monster)', tb2 - 0.3, cam([13.0, 3.4, -131.0], [1.8, 5.6, -148.0]),
-     cam([11.6, 3.0, -132.2], [1.6, 6.2, -149.0]), fov=(60, 54), ease='out')
+shot('S24b ...and stood between the monster and Milo (low, from behind Milo: Ren, the broom, the monster)', tb2 - 0.3, cam([9.0, 3.4, -144.6], [2.6, 4.4, -138.2]),
+     cam([8.2, 3.2, -144.0], [2.6, 4.4, -138.2]), fov=(60, 54), ease='out')
 
 # ================================================================ 24-27. the claw, eyes shut... the hit never came; the monster is gone
 t = S(i['claw'])
 limb(t + 0.05, 'mon', 'armR', [110, 0, 0], d=0.6, ease='out')
 fx(t + 0.05, 'roar'); kick(t + 0.1, 0.8, 0.8)
-shot('S25 the monster raised its claw (low, beside Ren: the claw rising high over him)', t, cam([10.0, 1.8, -131.0], [1.0, 11.0, -152.0]),
-     cam([9.4, 1.6, -132.0], [0.0, 14.0, -152.0]), fov=(66, 62), ease='out', roll=[3, 6])
+shot('S25 the monster raised its claw (low behind Milo: Ren, arms spread, the claw rising over him)', t, cam([3.6, 1.1, -131.6], [1.6, 9.0, -152.0]),
+     cam([3.4, 1.0, -132.4], [1.0, 12.0, -152.0]), fov=(66, 62), ease='out', roll=[2, 4])
 tce = W(i['claw'], 'closed')
-face(tce - 0.1, 'ren', 'brace'); anim(tce - 0.1, 'ren', 'brace', E(i['never']) - tce + 0.4); fx(tce, 'heartbeat')
-pplace(tce - 0.05, 'broom', [REN_STAND[0] + 2.4, 0.34, REN_STAND[1] - 2.2], yaw=70, pitch=90)   # he drops the broom as he flinches
-fx(tce + 0.1, 'thud')
+face(tce - 0.1, 'ren', 'brace'); fx(tce, 'heartbeat')                       # arms still spread wide, eyes screwed shut
 shot('S25b ...and Ren closed his eyes, ready to be hit (Ren, close, braced)', tce - 0.2, cam(front_cam(*REN_STAND, 0, 3.6, 4.8, -0.5), A('ren', 4.6)),
      cam(front_cam(*REN_STAND, 0, 3.0, 4.8, -0.3), A('ren', 4.6)), fov=(44, 36), ease='drift')
 t = S(i['never'])
 TSW = t + 0.1                                     # the claw swings down...
 limb(TSW, 'mon', 'armR', [40, 0, 0], d=0.16, ease='in')
 TF = TSW + 0.12                                   # ...and a violet blast swallows everything
-flash(TF, [196, 140, 255], amp=0.95, d=1.1); fx(TF, 'magic'); fx(TF, 'whoosh'); kick(TF, 1.3, 0.9)
-sparkle(TF, A('ren', 3.4), n=60, radius=4.0, color=VIO, d=1.0)
-motes(TF, A('ren', 3.0), n=60, radius=3.0, color=VIO, d=2.0, size=0.5)
-GONE = TF + 0.18
-hide(GONE, 'mon'); hide(GONE, 'rubble'); show(GONE, 'wall')
+act(TF, 'fx', kind='burst', at=[REN_STAND[0] + 2.2, 4.2, REN_STAND[1] - 0.6], color=VIO, d=1.5, size=1.0, ground=0.25)   # a real light flares from his hand
+flash(TF, [210, 170, 255], amp=0.35, d=0.45)                                  # the eye's exposure jumps with it
+fx(TF, 'magic'); fx(TF, 'whoosh'); kick(TF, 1.3, 0.9)
+sparkle(TF, A('ren', 3.4), n=50, radius=3.0, color=VIO, d=0.9)
+motes(TF + 0.1, A('ren', 3.0), n=50, radius=2.6, color=VIO, d=2.0, size=0.4)
+TD = TF + 0.1                                                                   # the monster turns to ash from the front, and blows away
+act(TD, 'disintegrate', prop='mon', d=4.0, dir=[0.12, 0.3, -1.0], wind=[-0.55, 0.45, -0.75], n=600, color=[0.07, 0.06, 0.075], amp=9.0, size=1.0)   # dark ash (linear colour: shows as charcoal grey)   # patchy, all over, like the snap
+fx(TD + 0.05, 'dust')
+GONE = TD + 4.2
+hide(GONE, 'mon')
+hide(TF + 0.12, 'rubble'); show(TF + 0.12, 'wall')
 for pid, *_ in debris:
-    hide(GONE, pid)
+    hide(TF + 0.12, pid)
 for k in range(len(centres)):
-    hide(GONE, f'hex{k}')
+    hide(TF + 0.12, f'hex{k}')
 for k in range(3):
-    hide(GONE, f'arrow{k}')
-fx(GONE + 0.3, 'silence')
-shot('S26 but the hit never came (side on: the claw comes down - a blinding violet flash)', t, cam([24.0, 7.0, -138.0], [1.0, 6.0, -148.0]),
-     cam([22.6, 6.6, -138.8], [1.0, 5.4, -147.0]), fov=(60, 56), ease='inout')
+    hide(TF + 0.12, f'arrow{k}')
+fx(TD + 2.2, 'silence')
+shot('S26 but the hit never came (side on: the claw comes down - a burst of violet light - the monster crumbles to ash)', t, cam([24.0, 7.0, -138.0], [1.0, 6.0, -148.0]),
+     cam([21.6, 6.8, -139.2], [0.4, 6.4, -150.0]), fov=(60, 58), ease='inout')
 t = S(i['opened'])
-face(W(i['opened'], 'opened') - 0.05, 'ren', 'shock'); anim(t, 'ren', 'hold', 0.6, arms=True)
+face(W(i['opened'], 'opened') - 0.05, 'ren', 'shock')
 shot('S27 when he opened his eyes (Ren, close: the eyes snap open)', t, cam(front_cam(*REN_STAND, 0, 3.2, 4.8, 0.4), A('ren', 4.6)),
      cam(front_cam(*REN_STAND, 0, 3.0, 4.8, 0.3), A('ren', 4.6)), fov=(44, 40), ease='drift')
 tgo = W(i['opened'], 'gone')
@@ -987,6 +992,7 @@ shot('S28c ...nothing (high above: Ren tiny in the empty arena)', tno - 0.05, ca
 t = S(i['burning'])
 place(t, 'ren', OFF[0], OFF[1], 0)
 place(t, 'ren_marked', *REN_STAND, 0); face(t, 'ren_marked', 'brace')
+pplace(t, 'broom', [REN_STAND[0] + 2.6, 0.34, REN_STAND[1] - 1.6], yaw=70, pitch=90)   # the broom drops from his hand
 anim(t + 0.25, 'ren_marked', 'raise_mark', E(i['books']) - t)
 fx(t + 0.1, 'burn')
 motes(t + 0.1, {'actor': 'ren_marked', 'y': 4.6}, n=30, radius=0.5, color=VIO, d=2.4, size=0.32)
@@ -1058,16 +1064,18 @@ face(t, 'ren_marked', 'scared')
 motes(t, {'actor': 'ren_marked', 'y': 4.6}, n=40, radius=0.7, color=VIO, d=END - t, size=0.3)
 fx(t, 'riser')
 mx, mz = REN_K[0] + rgt(YK)[0] * 2.2 + fwd(YK)[0] * 0.55, REN_K[1] + rgt(YK)[1] * 2.2 + fwd(YK)[1] * 0.55   # the raised forearm's mark
-shot('S36 and the mark on his hand belonged to a Path (push into the mark)', t, cam(front_cam(mx, mz, YK, 4.2, 4.6, 0), [mx, 4.2, mz]),
-     cam(front_cam(mx, mz, YK, 2.0, 4.5, 0), [mx, 4.2, mz]), fov=(42, 30), ease='in')
+MID = [(REN_K[0] + mx) / 2, 4.5, (REN_K[1] + mz) / 2]                         # between his face and his raised, glowing hand
+shot('S36 and the mark on his hand belonged to a Path (low 3/4: Ren and his raised hand, slow push and orbit)', t,
+     cam(front_cam(*REN_K, YK, 7.2, 3.0, 2.4), MID), cam(front_cam(*REN_K, YK, 5.6, 3.4, 1.4), MID), fov=(46, 40), ease='inout', orbit=10)
 tnb = W(i['end'], 'nobody')
 shot('S36b ...that nobody was supposed to know (Mr Sable in the box, pale, watching him)', tnb - 0.25, cam([-1.2, 16.6, -97.6], SB_HEAD),
      cam([-0.8, 16.5, -97.0], SB_HEAD), fov=(40, 32), ease='drift')
 TEND = E(i['end']) + 0.1
-flash(TEND, [150, 80, 230], amp=0.7, d=1.4); fx(TEND, 'sting'); kick(TEND, 0.6, 0.8)
-shot('S36c (sting: the mark flares - hard cut)', TEND, cam(front_cam(mx, mz, YK, 1.9, 4.5, 0), [mx, 4.2, mz]), cam(front_cam(mx, mz, YK, 1.6, 4.5, 0), [mx, 4.2, mz]),
-     fov=(30, 24), ease='out')
-sparkle(TEND, [mx, 4.2, mz], n=50, radius=1.2, color=VIO, d=1.2)
+act(TEND, 'fx', kind='burst', at=[mx, 4.2, mz], color=VIO, d=1.6, size=0.6, ground=0.25)   # the mark flares with real light
+flash(TEND, [190, 140, 250], amp=0.3, d=0.5); fx(TEND, 'sting'); kick(TEND, 0.6, 0.8)
+shot('S36c (sting: on the mark as it flares)', TEND - 0.3, cam(front_cam(mx, mz, YK, 3.4, 4.4, 0.3), [mx, 4.2, mz]), cam(front_cam(mx, mz, YK, 2.4, 4.3, 0.1), [mx, 4.2, mz]),
+     fov=(36, 30), ease='out')
+sparkle(TEND, [mx, 4.2, mz], n=40, radius=1.0, color=VIO, d=1.2)
 
 # ---------------------------------------------------------------- lip sync spans (the face moves with the words)
 for who, (a, b) in zip(SPEAKERS, talk_spans):

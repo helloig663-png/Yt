@@ -170,6 +170,40 @@ def torch(x, y, z, name='Torch', r=18, i=14):
     AMBIENT.append({'kind': 'fire', 'center': [x, y + 0.3, z], 'radius': 0.25, 'height': 1.6, 'n': 18, 'size': 0.75, 'speed': 1.8})
 
 
+def candle(x, y0, z, h=0.8, d=0.26, lit=True, name='Candle'):
+    """a real candle in a brass dish: wax with drips and a melted pool on top, a black wick, a teardrop flame with a white-hot
+    core and a blue base, a soft halo, and (lit=True) a small flickering light"""
+    gold = (196, 156, 70)
+    vcyl(x, y0, z, 0.08, d * 2.6, gold, 'Metal', name=name + 'Dish')
+    vcyl(x, y0 + 0.08, z, 0.05, d * 2.9, gold, 'Metal', name=name + 'DishRim', transp=0)
+    top = y0 + 0.08 + h
+    vcyl(x, y0 + 0.08, z, h, d, (246, 238, 214), name=name)
+    vcyl(x, top - 0.03, z, 0.05, d * 0.78, (232, 222, 192), name=name + 'Pool')
+    for k, a in enumerate((20, 140, 250)):                                     # wax drips running down the side
+        ar = math.radians(a)
+        L = 0.18 + 0.12 * k
+        add('Ball', (0.07, L, 0.07), (x + math.sin(ar) * d / 2, top - L / 2 + 0.02, z + math.cos(ar) * d / 2), (248, 242, 222), name=name + 'Drip')
+    add('Ball', (d * 1.3, 0.06, d * 1.3), (x + 0.08, y0 + 0.1, z - 0.05), (244, 236, 212), name=name + 'Puddle')
+    add('Block', (0.025, 0.12, 0.025), (x, top + 0.06, z), (30, 24, 20), name=name + 'Wick')
+    light = {'color': [255, 186, 110], 'i': 3.2, 'r': 9, 'flicker': True} if lit else None
+    kw = {'light': light} if light else {}
+    add('Flame', (0.17, 0.44, 0.17), (x, top + 0.31, z), (255, 168, 58), 'Neon', name=name + 'Flame', transp=0.2, **kw)
+    add('Flame', (0.07, 0.22, 0.07), (x, top + 0.22, z), (255, 250, 226), 'Neon', name=name + 'FlameCore')
+    add('Ball', (0.08, 0.05, 0.08), (x, top + 0.12, z), (110, 150, 255), 'Neon', name=name + 'FlameBase', transp=0.35)
+    add('Ball', (0.7, 0.95, 0.7), (x, top + 0.32, z), (255, 180, 90), 'Neon', name=name + 'Halo', transp=0.9)
+
+
+def crystal(x, y0, z, sc, color, name='Crystal', light=None):
+    """a real six-sided quartz point standing on its lower tip at y0: a glass shell over a glowing heart"""
+    R_, B, Tt, Bt = 0.62 * sc, 2.1 * sc, 1.05 * sc, 0.75 * sc
+    add('Cone', (Bt, 2 * R_, 2 * R_), (x, y0 + Bt / 2, z), color, 'Glass', rot=(0, 0, -90), name=name, transp=0.45)
+    add('Hex', (B, 2 * R_, 2 * R_), (x, y0 + Bt + B / 2, z), color, 'Glass', rot=(0, 0, 90), name=name, transp=0.45)
+    add('Cone', (Tt, 2 * R_, 2 * R_), (x, y0 + Bt + B + Tt / 2, z), color, 'Glass', rot=(0, 0, 90), name=name, transp=0.45)
+    kw = {'light': light} if light else {}
+    add('Hex', (B * 0.9, 1.3 * R_, 1.3 * R_), (x, y0 + Bt + B / 2, z), color, 'Neon', rot=(0, 30, 90), name=name + 'Heart', transp=0.25, **kw)
+    add('Cone', (Tt * 0.8, 1.3 * R_, 1.3 * R_), (x, y0 + Bt + B + Tt * 0.4, z), color, 'Neon', rot=(0, 30, 90), name=name + 'Heart', transp=0.25)
+
+
 def brazier(x, z, y0=0.2, name='Brazier'):
     vcyl(x, y0, z, 3.0, 0.6, (60, 54, 50), 'Metal', name=name + 'Leg')
     vcyl(x, y0 + 3.0, z, 0.9, 2.4, (70, 62, 56), 'Metal', name=name + 'Bowl')
@@ -196,7 +230,7 @@ vcyl(0, 0.2, 20, 1.6, 15, STONE_D, 'Cobblestone', name='FountainBasin')
 vcyl(0, 0.2, 20, 1.75, 13.6, (70, 140, 200), 'Glass', name='FountainWater', transp=0.25)
 vcyl(0, 0.2, 20, 5.0, 2.2, STONE_L, 'Marble', name='FountainPillar')
 vcyl(0, 5.2, 20, 0.6, 3.4, GOLD, 'Metal', name='FountainCup')
-add('Ball', (1.8, 3.4, 1.8), (0, 7.45, 20), (200, 220, 255), 'Neon', name='FountainCrystal', transp=0.1)          # resting in its cup
+crystal(0, 5.8, 20, 1.15, (200, 222, 255), name='FountainCrystal', light={'color': [200, 220, 255], 'i': 8, 'r': 18})   # standing on its point in the cup
 
 # castle facade (faces -Z at z = 72)
 FZ = 72.0
@@ -239,7 +273,17 @@ for s in (-1, 1):
 add('Block', (16, 14, 12), (0, 41.2, FZ + 12), STONE, 'Cobblestone', name='Spire')
 cone(0, 48.2, FZ + 12, 22, 14, NAVY, name='SpireRoof')
 arch_window(0, 42, FZ + 5.9, 4, 6, (255, 226, 150), glow=True, name='SpireWin')
-add('Cylinder', (0.4, 7, 7), (0, 42.5, FZ + 5.7), (250, 250, 250), rot=(0, 90, 0), name='Clock')
+add('Cylinder', (0.4, 7, 7), (0, 42.5, FZ + 5.7), (244, 236, 214), rot=(0, 90, 0), name='Clock')                   # the face (front at FZ + 5.5)
+add('Cylinder', (0.5, 7.7, 7.7), (0, 42.5, FZ + 5.77), GOLD, 'Metal', rot=(0, 90, 0), name='ClockRim')
+for k in range(12):                                                            # hour marks
+    a = math.radians(k * 30)
+    big = k % 3 == 0
+    add('Block', (0.22 if big else 0.14, 0.7 if big else 0.42, 0.06), (math.sin(a) * 2.85, 42.5 + math.cos(a) * 2.85, FZ + 5.47), (40, 34, 30),
+        rot=(0, 0, -k * 30), name='ClockMark')
+for ang, L, w, zz in ((300, 1.7, 0.24, 5.43), (60, 2.6, 0.15, 5.39)):           # hour hand at ten, minute hand at ten past
+    a = math.radians(ang)
+    add('Block', (w, L, 0.05), (math.sin(a) * L / 2 * 0.85, 42.5 + math.cos(a) * L / 2 * 0.85, FZ + zz), (30, 26, 24), 'Metal', rot=(0, 0, -ang), name='ClockHand')
+add('Cylinder', (0.14, 0.42, 0.42), (0, 42.5, FZ + 5.3), GOLD, 'Metal', rot=(0, 90, 0), name='ClockPin')
 # the Erudition tower (behind, right): tall, blue-lit windows spiralling up, an open observatory at the top
 TX, TZ = 82.0, 96.0                 # beside the castle's right corner tower, seen from the courtyard
 vcyl(TX, 0.2, TZ, 92, 18, STONE_D, 'Cobblestone', name='EruditionTower')
@@ -363,7 +407,7 @@ for s in (-1, 1):
     add('Block', (2.0, 0.5, 1.8), (AX + s * 4.4, 12.2, AZ + 36.2), WOOD, 'Wood', name='TeacherChairSeat')
 # a Destruction training corner: stone blocks to smash, stacked
 for k, (x, z) in enumerate(((-14, -8), (-17, -4), (-12, -2))):
-    add('Block', (2.6, 2.6, 2.6), (AX + x, 1.5, AZ + z), (140, 134, 128), 'Cobblestone', rot=(0, k * 17, 0), name='TrainingBlock')
+    add('Rock', (3.0, 2.6, 2.8), (AX + x, 1.45, AZ + z), (140, 134, 128), 'Slate', rot=(0, k * 37, 0), name='TrainingBlock', seed=21 + k)   # rough stone to smash
 for k, a in enumerate((60, 120, 240, 300)):                                    # broken pillars, smashed in training
     ar = math.radians(a)
     x, z = AX + math.sin(ar) * 24.5, AZ + math.cos(ar) * 24.5
@@ -600,8 +644,7 @@ for s in (-1, 1):
             vcyl(x, TOP, z + dz, 1.3, 0.2, GOLD, 'Metal', name='CandelabraStem')
             add('Block', (0.12, 0.12, 1.2), (x, TOP + 1.3, z + dz), GOLD, 'Metal', name='CandelabraArm')
             for e in (-0.5, 0, 0.5):
-                vcyl(x, TOP + 1.36, z + dz + e, 0.6, 0.16, (250, 246, 230), name='HallCandle')
-                add('Ball', (0.16, 0.3, 0.16), (x, TOP + 2.1, z + dz + e), (255, 200, 90), 'Neon', name='HallCandleFlame')
+                candle(x, TOP + 1.28, z + dz + e, h=0.62, d=0.16, lit=False, name='HallCandle')
         for k2 in range(2):                                                    # plates
             for dz in (-2.0, 2.0):
                 add('Cylinder', (0.08, 0.9, 0.9), (x - s * 1.6, TOP + 0.04, z + dz + k2 * 0.0), (240, 240, 236), rot=(0, 0, 90), name='Plate')
@@ -815,8 +858,7 @@ AMBIENT.append({'center': [X2, 0.6, 0], 'radius': 13, 'height': 20, 'n': 110, 'c
 for k in range(4):                                                             # open books + candles on the table
     a = math.radians(k * 90 + 45)
     add('Block', (1.4, 0.15, 1.0), (X2 + math.sin(a) * 3, 3.55, math.cos(a) * 3), (245, 236, 210), rot=(0, k * 90 + 45, 0), name='OpenBook')
-    vcyl(X2 + math.sin(a + 0.6) * 3.4, 3.45, math.cos(a + 0.6) * 3.4, 0.8, 0.25, (250, 246, 230), name='StudyCandle')
-    add('Ball', (0.25, 0.4, 0.25), (X2 + math.sin(a + 0.6) * 3.4, 4.45, math.cos(a + 0.6) * 3.4), (255, 200, 90), 'Neon', name='StudyFlame')
+    candle(X2 + math.sin(a + 0.6) * 3.4, 3.7, math.cos(a + 0.6) * 3.4, h=0.8 - (k % 2) * 0.25, d=0.26, name='StudyCandle')   # standing on the table top (3.7)
 for k in range(4):                                                             # stools
     a = math.radians(k * 90)
     vcyl(X2 + math.sin(a) * 6.4, 0.2, math.cos(a) * 6.4, 2.0, 1.6, WOOD_D, 'Wood', name='Stool')

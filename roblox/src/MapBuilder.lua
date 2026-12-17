@@ -18,13 +18,13 @@ end
 -- Ball with unequal sizes (and "Egg") = ellipsoid: a block Part with a SpecialMesh Sphere (fills the part's box), like catalog hair.
 function MapBuilder.makePart(p, color)
 	local part
-	local ellipsoid = p.shape == "Egg" or (p.shape == "Ball" and not (p.size[1] == p.size[2] and p.size[2] == p.size[3]))
+	local ellipsoid = p.shape == "Egg" or p.shape == "Rock" or p.shape == "Flame" or (p.shape == "Ball" and not (p.size[1] == p.size[2] and p.size[2] == p.size[3]))   -- Rock/Flame: ellipsoids in Studio
 	if p.shape == "Ball" and not ellipsoid then
 		part = Instance.new("Part")
 		part.Shape = Enum.PartType.Ball
 	elseif p.shape == "Wedge" then
 		part = Instance.new("WedgePart") -- tall face at +Z, slope down toward -Z (same as the JSON)
-	elseif p.shape == "Cylinder" or p.shape == "Hex" then   -- Hex: a hexagonal prism in the preview; a cylinder in Studio
+	elseif p.shape == "Cylinder" or p.shape == "Hex" or p.shape == "Cone" then   -- Hex/Cone: a prism / a point in the preview; a cylinder in Studio
 		part = Instance.new("Part")
 		part.Shape = Enum.PartType.Cylinder -- length runs along X, same as the JSON
 	else

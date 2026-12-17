@@ -202,11 +202,29 @@ def add_models(M, P):
         M[nm] = [P('Block', sz, [0, 0, 0], [120, 106, 98], 'Cobblestone'), P('Block', [sz[0] * 0.7, sz[1] * 0.6, sz[2] * 1.02], [sz[0] * 0.1, sz[1] * 0.12, 0], [140, 126, 116], 'Cobblestone')]
 
     # ---- Ren's broom (grip at the origin, held upright-ish)
-    M['broom'] = [P('Cylinder', [5.2, 0.24, 0.24], [0, -1.4, 0], [176, 124, 72], 'Wood', rot=[0, 0, 90]),
-                  P('Cylinder', [0.3, 0.34, 0.34], [0, -3.9, 0], [200, 60, 50], rot=[0, 0, 90]),
-                  P('Block', [1.1, 0.5, 0.5], [0, -4.25, 0], [200, 60, 50]),
-                  P('Wedge', [1.5, 1.4, 0.6], [0, -5.0, 0], [222, 190, 110], 'Fabric', rot=[0, 0, 180]),
-                  P('Block', [1.3, 0.12, 0.62], [0, -4.6, 0], [150, 120, 70])]
+    # ---- Ren's broom (grip at the origin, the head 5.75 below it): a real corn broom - a turned wooden handle with a hang-cap,
+    #      a metal collar, the straw head bound and stitched with red twine, and dozens of straw bristles fanning out to the floor
+    import random as _r
+    rb = _r.Random(3)
+    broom = [P('Cylinder', [5.0, 0.2, 0.2], [0, -1.3, 0], [150, 104, 62], 'Wood', rot=[0, 0, 90]),
+             P('Cylinder', [0.08, 0.26, 0.26], [0, 1.22, 0], [120, 80, 46], 'Wood', rot=[0, 0, 90]),
+             P('Cylinder', [0.32, 0.27, 0.27], [0, -3.78, 0], [150, 150, 158], 'Metal', rot=[0, 0, 90]),
+             P('Block', [0.9, 0.62, 0.36], [0, -4.25, 0], [206, 172, 104], 'Fabric'),                      # the bound top of the head
+             P('Wedge', [0.9, 0.3, 0.36], [0, -3.79, 0], [206, 172, 104], 'Fabric', rot=[0, 0, 0])]
+    for y in (-4.08, -4.36):                                                                            # stitched twine bands
+        broom.append(P('Block', [0.94, 0.07, 0.4], [0, y, 0], [170, 40, 36], 'Fabric'))
+    n = 44
+    for k in range(n):                                                                                  # the straw, fanned out
+        u = (k % 22) / 21 - 0.5
+        zl = -0.09 if k < 22 else 0.09
+        L = 1.35 + rb.uniform(-0.08, 0.08)
+        ang = -u * 26 + rb.uniform(-3, 3)
+        x0 = u * 0.8
+        cx = x0 + math.sin(math.radians(-ang)) * L / 2
+        c = rb.choice([[214, 180, 110], [198, 162, 92], [226, 198, 130], [188, 150, 84]])
+        broom.append(P('Block', [0.055 + (k % 3) * 0.005, L, 0.06 + (k % 2) * 0.006], [cx, -4.56 - math.cos(math.radians(ang)) * L / 2, zl + rb.uniform(-0.03, 0.03)], c,
+                       rot=[rb.uniform(-4, 4), 0, ang]))
+    M['broom'] = broom
 
     # ---- the Book of Paths (open, lying flat, origin at its spine on the table; pages face up)
     M['book_paths'] = [P('Block', [3.6, 0.2, 2.5], [0, 0.1, 0], [90, 40, 40], 'Fabric'),
@@ -219,9 +237,17 @@ def add_models(M, P):
     # ---- sorting crystal (colors: main = its glow; white until a hand touches it)
     # the sorting crystal stands on its lowest point (origin = that point) in the gold cradle on the dais - nothing floats
     CH = 1.9 * math.sqrt(3) / 2
-    M['sort_crystal'] = [P('Block', [1.9, 1.9, 1.9], [0, CH, 0], 'main', 'Neon', rot=[35.26, 45, 0], transp=0.1),
-                         P('Block', [2.4, 2.4, 2.4], [0, 2.4 * math.sqrt(3) / 2 - 0.12, 0], 'main', 'Glass', rot=[35.26, 45, 0], transp=0.7),
-                         P('Ball', [0.8, 0.8, 0.8], [0, CH, 0], [255, 255, 255], 'Neon')]
+    # the sorting crystal: a real six-sided quartz point - a glass shell over a glowing core, pointed at both ends, standing on its
+    # lower point (origin) in the gold cradle; colours: main = its glow (white until a hand touches it)
+    def crystal(sc=1.0):
+        R_, B, Tt, Bt = 0.62 * sc, 2.1 * sc, 1.05 * sc, 0.75 * sc
+        return [P('Cone', [Bt, 2 * R_, 2 * R_], [0, Bt / 2, 0], 'main', 'Glass', rot=[0, 0, -90], transp=0.45),           # lower point
+                P('Hex', [B, 2 * R_, 2 * R_], [0, Bt + B / 2, 0], 'main', 'Glass', rot=[0, 0, 90], transp=0.45),          # the body
+                P('Cone', [Tt, 2 * R_, 2 * R_], [0, Bt + B + Tt / 2, 0], 'main', 'Glass', rot=[0, 0, 90], transp=0.45),   # upper point
+                P('Hex', [B * 0.9, 1.3 * R_, 1.3 * R_], [0, Bt + B / 2, 0], 'main', 'Neon', rot=[0, 30, 90], transp=0.25),   # the glowing heart
+                P('Cone', [Tt * 0.8, 1.3 * R_, 1.3 * R_], [0, Bt + B + Tt * 0.4, 0], 'main', 'Neon', rot=[0, 30, 90], transp=0.25),
+                P('Ball', [0.5 * sc, 0.9 * sc, 0.5 * sc], [0, Bt + B * 0.55, 0], [255, 255, 255], 'Neon', transp=0.2)]
+    M['sort_crystal'] = crystal()
 
     # ---- The Hunt: bow (grip at origin, string toward +Z) and arrow (tip at -Z)
     # a magic recurve bow (user: "make it look like a bow made from magic"): a dark silver core with glowing teal energy
@@ -329,10 +355,16 @@ def add_models(M, P):
 
     # ---- Destruction training: a boulder and its two halves
     ROCK = [128, 122, 116]
-    M['boulder'] = [P('Ball', [4.4, 3.8, 4.0], [0, 1.9, 0], ROCK, 'Slate'), P('Ball', [2.4, 2.0, 2.2], [1.4, 3.0, 0.6], [140, 134, 128], 'Slate')]
-    M['boulder_split'] = [P('Ball', [2.2, 3.6, 4.0], [-1.7, 1.8, 0], ROCK, 'Slate', rot=[0, 0, 14]),
-                          P('Ball', [2.2, 3.6, 4.0], [1.9, 1.7, 0.2], ROCK, 'Slate', rot=[0, 0, -18]),
-                          P('Block', [0.5, 0.4, 0.5], [0.2, 0.2, -1.4], ROCK, 'Slate'), P('Block', [0.4, 0.3, 0.6], [-0.3, 0.15, 1.6], ROCK, 'Slate')]
+    # a real boulder: lumpy faceted stone (engine 'Rock'), a second lump fused on, pebbles at its foot; split: two halves fall apart
+    M['boulder'] = [P('Rock', [4.4, 3.6, 4.0], [0, 1.7, 0], ROCK, 'Slate', seed=3),
+                    P('Rock', [2.6, 2.2, 2.4], [1.1, 2.9, 0.5], [138, 132, 124], 'Slate', seed=7),
+                    P('Rock', [0.7, 0.45, 0.6], [2.1, 0.2, -1.2], [120, 114, 108], 'Slate', seed=11),
+                    P('Rock', [0.5, 0.35, 0.5], [-2.0, 0.15, 0.9], [132, 126, 118], 'Slate', seed=13)]
+    M['boulder_split'] = [P('Rock', [2.3, 3.4, 4.0], [-1.6, 1.6, 0], ROCK, 'Slate', rot=[0, 0, 16], seed=3),
+                          P('Rock', [2.3, 3.2, 3.8], [1.8, 1.5, 0.2], [138, 132, 124], 'Slate', rot=[0, 0, -20], seed=5),
+                          P('Rock', [1.0, 0.7, 0.9], [0.1, 0.35, -1.5], [150, 144, 136], 'Slate', rot=[0, 30, 0], seed=9),
+                          P('Rock', [0.8, 0.5, 0.7], [-0.4, 0.25, 1.7], [146, 140, 132], 'Slate', seed=12),
+                          P('Rock', [0.6, 0.4, 0.5], [2.9, 0.2, -1.0], [140, 134, 126], 'Slate', seed=15)]
 
     # ---- a teacher's scanning lens (grip at origin, lens up and to the front)
     lens = [P('Cylinder', [1.6, 0.22, 0.22], [0, 0.7, 0], [92, 60, 36], 'Wood', rot=[0, 0, 90]),

@@ -10,13 +10,14 @@ vo="$1"; video="$2"; thumb="$3"; out="$4"; speed="${5:-1.4}"; bgm="${6:-}"; bgmv
 tmp="$(mktemp -d)"
 "$(dirname "$0")/mix_vo.sh" "$vo" "$video" "$tmp/mixed.mp4" "$speed" $bgm $( [ -n "$bgm" ] && echo "$bgmvol" ) >/dev/null
 cp "$tmp/mixed_vo.mp3" "${out%.mp4}_vo.mp3"
-# the opening punch-in (user: every channel video starts with it): the first ~0.33 s after the thumbnail frame start zoomed in
-# (x1.9) and tilted (-24 deg) with motion blur, then snap straight. PUNCH=0 turns it off.
-E="pow(max(0\,1-t/0.33)\,2)"
+# the opening shake (user: every channel video starts with it; "just shake the camera, no need to blur it"): for ~0.55 s after the
+# thumbnail frame the picture jolts hard - quick random-looking jerks in x/y, a little roll and a slight zoom snap - and settles. No blur.
+# PUNCH=0 turns it off.
+E="pow(max(0\\,1-t/0.55)\\,2)"
 if [ "${PUNCH:-1}" = "1" ]; then
   intro="[2:v]setsar=1,fps=30,split=2[pa][pb];\
-   [pa]trim=0:0.4,setpts=PTS-STARTPTS,rotate=a='-0.42*$E':ow=iw:oh=ih:fillcolor=black,scale=w='trunc(1080*(1+1.05*$E)/2)*2':h='trunc(1920*(1+1.05*$E)/2)*2':eval=frame,crop=1080:1920:'(iw-1080)/2':'(ih-1920)/2',setsar=1,tmix=frames=3,format=yuv420p[pi];\
-   [pb]trim=start=0.4,setpts=PTS-STARTPTS,setsar=1,format=yuv420p[pr];[pi][pr]concat=n=2:v=1:a=0[m]"
+   [pa]trim=0:0.6,setpts=PTS-STARTPTS,rotate=a='0.05*$E*sin(t*59+0.5)':ow=iw:oh=ih:fillcolor=black,scale=w='trunc(1080*(1+0.1*max(0\,1-t/0.6)+0.12*$E)/2)*2':h='trunc(1920*(1+0.1*max(0\,1-t/0.6)+0.12*$E)/2)*2':eval=frame,crop=1080:1920:x='(iw-1080)/2+48*$E*sin(t*67)':y='(ih-1920)/2+48*$E*sin(t*83+1.3)',setsar=1,format=yuv420p[pi];\
+   [pb]trim=start=0.6,setpts=PTS-STARTPTS,setsar=1,format=yuv420p[pr];[pi][pr]concat=n=2:v=1:a=0[m]"
 else
   intro="[2:v]setsar=1,fps=30,format=yuv420p[m]"
 fi

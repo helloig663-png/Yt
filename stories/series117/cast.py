@@ -204,7 +204,7 @@ TEACHERS = {
     't_hunt': teacher('Hunt teacher', 'hunt', [170, 120, 86], 'elder', 'r_swept', [150, 150, 156]),
     't_pres': teacher('Preservation teacher', 'preservation', [236, 210, 186], 'lady', 'r_bob', [140, 60, 40], hat=list(PATH['preservation'])),
 }
-sable_pale = dict(copy.deepcopy(sable), skin=[196, 170, 156], name='Mr Sable (pale)')   # "went pale"
+sable_pale = dict(copy.deepcopy(sable), skin=[150, 118, 100], name='Mr Sable (pale)')   # the same man, the colour draining out of his face (user: not a different skin tone)   # "went pale"
 
 for spec, spread in ((milo, 0.06), (draven, 0.08), (sable, 0.16), (pres, 0.12)):
     spec['armSpread'] = spread

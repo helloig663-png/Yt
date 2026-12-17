@@ -289,6 +289,28 @@ function partGeometry(p) {
   }
   else if (p.shape === 'Hex') { g = new THREE.CylinderGeometry(sy / 2, sy / 2, sx, 6); g.rotateZ(-Math.PI / 2); }   // a hexagonal prism (axis X, like Cylinder; Studio: Cylinder)
   else if (p.shape === 'Wedge') g = wedgeGeometry(sx, sy, sz);
+  else if (p.shape === 'Cone') {   // a pointed prism tip (axis X like Cylinder): p.sides faces (6 = a crystal point), p.top = tip radius fraction
+    g = new THREE.CylinderGeometry((p.top || 0) * sy / 2, sy / 2, sx, p.sides || 6); g.rotateZ(-Math.PI / 2);
+  }
+  else if (p.shape === 'Flame') {  // a candle flame: a teardrop, round at the bottom, drawn to a point at the top
+    const pts = []; for (let i = 0; i <= 24; i++) { const u = i / 24; pts.push(new THREE.Vector2(0.5 * Math.sin(Math.PI * Math.pow(u, 0.62)) * Math.pow(1 - u, 0.35), u - 0.5)); }
+    g = new THREE.LatheGeometry(pts, 20); g.scale(sx, sy, sz);
+  }
+  else if (p.shape === 'Rock') {   // a real stone: a lumpy, chipped, faceted solid (p.seed varies it), Studio: a Rock-material ball
+    g = new THREE.IcosahedronGeometry(0.5, 3);
+    const pos = g.attributes.position, sd = (p.seed || 1) * 1.7, v = new THREE.Vector3();
+    const n3 = (x, y, z) => Math.sin(x * 3.1 + sd) * Math.sin(y * 2.7 + sd * 1.3) * Math.sin(z * 3.3 + sd * 0.7);
+    for (let i = 0; i < pos.count; i++) {
+      v.fromBufferAttribute(pos, i).normalize();
+      let r = 0.5 * (1 + 0.22 * n3(v.x * 2, v.y * 2, v.z * 2) + 0.1 * n3(v.x * 5 + 1, v.y * 5, v.z * 5 - 2) + 0.05 * n3(v.x * 11, v.y * 11 + 3, v.z * 11));
+      const flat = Math.max(0, -v.y - 0.55); r *= 1 - flat * 0.9;                       // a flatter base it rests on
+      for (const [cx, cy, cz] of [[0.8, 0.5, 0.3], [-0.6, 0.6, -0.5], [0.1, -0.2, 0.95]]) {   // a few chipped-off planes
+        const d = v.x * cx + v.y * cy + v.z * cz; if (d > 0.82) r *= 1 - (d - 0.82) * 1.4;
+      }
+      pos.setXYZ(i, v.x * r, v.y * r, v.z * r);
+    }
+    g = g.toNonIndexed(); g.computeVertexNormals(); g.scale(sx, sy, sz);                 // flat facets, like split stone
+  }
   else {
     g = new THREE.BoxGeometry(sx, sy, sz);
     const uv = g.attributes.uv, n = g.attributes.normal;
@@ -1095,7 +1117,7 @@ export async function init() {
   const fxKeys = story.actions.filter((a) => a.a === 'fx');
   const fxPool = [];
   const puffTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,255,255,1)'); gr.addColorStop(0.5, 'rgba(255,255,255,0.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); return t; })();
-  for (let i = 0; i < 420; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.visible = false; scene.add(s); fxPool.push(s); }
+  for (let i = 0; i < 760; i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); s.visible = false; scene.add(s); fxPool.push(s); }
   // ripple rings for kind 'splash' (flat rings growing on the water surface)
   const ripples = [];
   for (let i = 0; i < 6; i++) {
@@ -1109,10 +1131,81 @@ export async function init() {
     if (e.at.prop) return propWorld(e.at.prop, e.at.local);
     const st = actorState(tracks[e.at.actor], e.t); return new THREE.Vector3(st.x, 0.2 + st.h + (e.at.y || 3), st.z);
   }
+  // ---- disintegration (Thanos snap): {a:'disintegrate', prop, t, d, dir:[x,y,z], wind:[x,y,z], n, color:[r,g,b] 0..1}
+  // The body is eaten away in patchy flakes along 'dir' (a shader discards everything behind a noisy moving front) while dark ash
+  // peels off the front and drifts away on the wind, swirling and fading. Stateless: every frame is computed from t alone.
+  const disKeys = story.actions.filter((a) => a.a === 'disintegrate');
+  for (const e of disKeys) {
+    const P = props[e.prop]; if (!P) continue;
+    e._U = { uS: { value: -1e9 }, uDir: { value: new THREE.Vector3(...(e.dir || [0, 0, -1])).normalize() }, uAmp: { value: e.amp ?? 1.6 } };
+    e._meshes = [];
+    for (const alt of Object.values(P.alts)) alt.group.traverse((m) => {
+      if (!m.isMesh) return;
+      m.material = m.material.clone();
+      m.material.customProgramCacheKey = () => 'disintegrate';
+      m.material.onBeforeCompile = (sh) => {
+        Object.assign(sh.uniforms, e._U);
+        sh.vertexShader = 'varying vec3 vWPos;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n  vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+        sh.fragmentShader = 'uniform float uS; uniform vec3 uDir; uniform float uAmp; varying vec3 vWPos;\n' +
+          sh.fragmentShader.replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+  vec3 dq = floor(vWPos * 2.6); float dn = fract(sin(dot(dq, vec3(12.9898, 78.233, 37.719))) * 43758.5453);
+  float dd = dot(uDir, vWPos) - (uS + dn * uAmp);
+  if (dd < 0.0) discard;`).replace('#include <dithering_fragment>', `#include <dithering_fragment>
+  gl_FragColor.rgb = mix(vec3(0.16, 0.14, 0.13), gl_FragColor.rgb, clamp(dd / 0.7, 0.0, 1.0));   // the edge turns to grey ash first`);
+      };
+      if (alt === P.m) e._meshes.push(m);
+    });
+    // ash sources: vertices sampled over the body (fixed, seeded), turned to world space each frame
+    e._src = [];
+    const nS = e.n || 340;
+    for (let i = 0; i < nS && e._meshes.length; i++) {
+      const m = e._meshes[Math.floor(fxHash(i * 3.17 + 1) * e._meshes.length)], pa = m.geometry.attributes.position;
+      e._src.push([m, Math.floor(fxHash(i * 7.31 + 2) * pa.count)]);
+    }
+  }
+  const vTmp = new THREE.Vector3();
+  function updateDisintegrate(t, startK) {
+    let k = startK;
+    for (const e of disKeys) {
+      if (!e._U) continue;
+      const lt = t - e.t, d = e.d || 2.0, dir = e._U.uDir.value;
+      if (lt < 0) { e._U.uS.value = -1e9; for (const m of e._meshes) m.castShadow = true; continue; }
+      // the extent of the body along dir (from the sampled points, now)
+      const pts = e._src.map(([m, vi]) => { m.updateWorldMatrix(true, false); return vTmp.fromBufferAttribute(m.geometry.attributes.position, vi).applyMatrix4(m.matrixWorld).clone(); });
+      let lo = 1e9, hi = -1e9; for (const q of pts) { const pr = q.dot(dir); lo = Math.min(lo, pr); hi = Math.max(hi, pr); }
+      const amp = e._U.uAmp.value, s0 = lo - amp - 0.2, s1 = hi + 0.2;
+      const front = s0 + (s1 - s0) * Math.min(1, lt / d);
+      e._U.uS.value = front;
+      for (const m of e._meshes) m.castShadow = lt < d * 0.3;                // the shadow goes with the body (a discarded mesh would leave its shadow behind)
+      const wind = new THREE.Vector3(...(e.wind || [1, 0.4, 0.3])), col = e.color || [0.2, 0.18, 0.2];
+      for (let i = 0; i < pts.length && k < fxPool.length; i++) {
+        const q = pts[i], pr = q.dot(dir) - fxHash(i * 5.1 + 3) * amp * 0.9;
+        const born = e.t + Math.max(0, (pr - s0) / (s1 - s0)) * d, age = t - born, life = 2.2 + fxHash(i * 2.3) * 1.6;
+        if (age < 0 || age > life) continue;
+        const r1 = fxHash(i * 1.7 + 4), r2 = fxHash(i * 9.2 + 6), acc = 1.6 + r1 * 2.2;
+        const sp = fxPool[k++];
+        sp.position.set(q.x + wind.x * (age * 1.2 + acc * age * age) + Math.sin(age * 3 + i) * 0.5 * age,
+                        q.y + wind.y * (age * 1.2 + acc * age * age) + age * (0.6 + r2) + Math.sin(age * 2.3 + i * 1.3) * 0.3 * age,
+                        q.z + wind.z * (age * 1.2 + acc * age * age) + Math.cos(age * 2.7 + i) * 0.5 * age);
+        const sz = (0.45 + r2 * 0.6) * (e.size || 1) * (1 - 0.45 * age / life);
+        sp.scale.set(sz, sz * (0.6 + r1 * 0.5), sz);
+        const shade = 0.75 + r1 * 0.5;
+        sp.material.color.setRGB(col[0] * shade, col[1] * shade, col[2] * shade);
+        sp.material.opacity = 0.95 * Math.min(1, age / 0.12) * (1 - Math.pow(age / life, 2));
+        sp.material.blending = THREE.NormalBlending; sp.visible = true;
+      }
+    }
+    return k;
+  }
+  // ---- light bursts: {a:'fx', kind:'burst', at, color:[r,g,b] 0..1, d, size}: a real light source flaring up (lights the scene),
+  // a glow + white-hot core, and a shockwave ring racing out over the ground
+  const burstLights = [0, 1].map(() => { const l = new THREE.PointLight(0xffffff, 0, 70, 1.3); l.castShadow = false; scene.add(l); return l; });
   function updateFx(t) {
     let k = 0, rk = 0;
+    let bl = 0; for (const l of burstLights) l.intensity = 0;
     for (const s of fxPool) s.visible = false;
     for (const r of ripples) r.visible = false;
+    k = updateDisintegrate(t, 0);
     for (const e of fxKeys) {
       const life = e.d || 1, lt0 = t - e.t;
       if (lt0 < 0 || lt0 > life + 1.2) continue;
@@ -1132,6 +1225,21 @@ export async function init() {
             s.scale.set(sz, sz * 0.35, sz); s.material.opacity = 0.8 * (1 - u);
           }
           s.visible = true; s.material.color.setRGB(0.9, 0.95, 1.0); s.material.blending = THREE.NormalBlending;
+        }
+        continue;
+      }
+      if (e.kind === 'burst') {
+        const o = fxOrigin(e), c = e.color || [0.75, 0.5, 1.0], sz = e.size || 1, u = lt0 / life;
+        const env = lt0 < 0.07 ? lt0 / 0.07 : Math.max(0, 1 - (lt0 - 0.07) / (life - 0.07)) ** 1.6;   // a fast flare-up, a long falloff
+        if (bl < burstLights.length && env > 0) { const L = burstLights[bl++]; L.position.copy(o); L.color.setRGB(...c); L.intensity = 900 * env * sz; }
+        for (const [scl, op, col] of [[9, 0.32, c], [3.6, 0.6, [Math.min(1, c[0] + 0.4), Math.min(1, c[1] + 0.4), Math.min(1, c[2] + 0.3)]], [1.3, 0.9, [1, 1, 1]]]) {
+          if (k >= fxPool.length || env <= 0) break;
+          const sp = fxPool[k++]; sp.position.copy(o); const g = scl * sz * (0.55 + 0.45 * Math.min(1, lt0 / 0.12));
+          sp.scale.set(g, g, g); sp.material.color.setRGB(...col); sp.material.opacity = op * env; sp.material.blending = THREE.AdditiveBlending; sp.visible = true;
+        }
+        if (rk < ripples.length && lt0 < 0.9) {     // the shockwave over the ground
+          const r = ripples[rk++], ru = lt0 / 0.9, rad = 1 + 24 * sz * (1 - (1 - ru) ** 2);
+          r.position.set(o.x, (e.ground ?? 0.25), o.z); r.scale.set(rad, rad, rad); r.material.color.setRGB(...c); r.material.opacity = 0.7 * (1 - ru); r.material.blending = THREE.AdditiveBlending; r.visible = true;
         }
         continue;
       }
