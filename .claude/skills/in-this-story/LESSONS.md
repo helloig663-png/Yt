@@ -450,3 +450,13 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   Flat coloured patches on the side of the head read as stickers. Things resting on top of hair (sunglasses) float: put them
   on the clothes instead (shades hooked on the polo).
 - A big afro must sit high and back (centre y 0.8, z 0.3) with a dense coat of small curls, or it hides the eyes.
+- **"Why is some of them bald? Why is it still a BLOB?" / "Why is some of their hair floating?"** I broke two standing rules:
+  nobody bald except Ren, and hair = many tapered LOCKS, never smooth balls (a ball may only be a hidden core under locks).
+  Hat-like pieces that hide the hair (a full headwrap) also count as "no hair". Rebuilt every style from locks:
+  curl clouds (afro, puffs) = `pompom()` (short curly locks radiating from a hidden core), tall styles get a hidden core ball
+  that the locks lie on, sides use `tight_sides()` (ring hugging the head: r_tip 0.615, bend 0.04).
+  Locks that taper to a point at the TOP of a pompadour read as a row of spikes; a slick-back (hairline to crown to nape) reads clean.
+- **`tools/qa_hair.py <styles>`**: measures every lock's root / middle / tip against the head and the style's balls (engine lock
+  geometry: bend offset = bend × depth). Run it on every new style: 0 floating before any sheet is shown. Long hair needs a
+  hidden fill behind the neck or it flares out like a bell. Then render `sheets/heads.jpg` (each head front / 3/4 / side / back).
+- Two `turnaround.py` renders at once share a server and swap their pictures: render sheets one at a time.

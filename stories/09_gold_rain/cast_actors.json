@@ -61,7 +61,7 @@
   ],
   "faceStyle": "gran9",
   "face": "smile",
-  "hair": "gran_wrap",
+  "hair": "gran_bun",
   "hairColor": [
    214,
    214,
@@ -903,9 +903,9 @@
   "face": "smile",
   "hair": "afro_puffs",
   "hairColor": [
-   46,
-   30,
-   22
+   66,
+   42,
+   30
   ],
   "hatColor": [
    255,
@@ -1389,7 +1389,7 @@
   ],
   "faceStyle": "leo9",
   "face": "smile",
-  "hair": "quiff_shades",
+  "hair": "quiff",
   "hairColor": [
    236,
    194,
@@ -2035,7 +2035,7 @@
   ],
   "faceStyle": "hend9",
   "face": "smile",
-  "hair": "combover",
+  "hair": "side_swoop",
   "hairColor": [
    196,
    96,
@@ -2436,11 +2436,11 @@
   ],
   "faceStyle": "mayor9",
   "face": "smile",
-  "hair": "pompadour",
+  "hair": "slick_back",
   "hairColor": [
-   22,
-   20,
-   22
+   46,
+   36,
+   32
   ],
   "hatColor": [
    22,
@@ -3028,11 +3028,11 @@
   ],
   "faceStyle": "mayor9",
   "face": "smile",
-  "hair": "pompadour",
+  "hair": "slick_back",
   "hairColor": [
-   22,
-   20,
-   22
+   46,
+   36,
+   32
   ],
   "hatColor": [
    22,
@@ -3765,9 +3765,9 @@
   "face": "happy",
   "hair": "afro_pick",
   "hairColor": [
-   26,
-   20,
-   18
+   52,
+   36,
+   28
   ],
   "hatColor": [
    226,

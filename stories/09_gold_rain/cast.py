@@ -14,7 +14,7 @@ fringe_ = [_p('torso', [0.06, 0.22, 0.04], [x, -0.18, -0.5 - T - 0.03], c=[190, 
 fringe_ += [_p('torso', [0.06, 0.22, 0.04], [x, -0.18, 0.5 + T + 0.03], c=[190, 136, 40]) for x in (-0.84, -0.56, -0.28, 0.0, 0.28, 0.56, 0.84)]
 grandma = {"name": "Grandma", "role": "keeps the family in the basement when it rains gold; 'Nothing falls from the sky for free.'",
            "skin": [120, 80, 56], "faceStyle": "gran9", "face": "smile",
-           "hair": "gran_wrap", "hairColor": [214, 214, 218], "hatColor": [150, 52, 92], "hairColor2": [232, 150, 50],
+           "hair": "gran_bun", "hairColor": [214, 214, 218], "hatColor": [150, 52, 92], "hairColor2": [232, 150, 50],
            "shirt": {"style": "long", "color": [46, 118, 78], "color2": [250, 220, 120], "pattern": "floral"},
            "pants": {"style": "longskirt", "color": [46, 118, 78], "color2": [250, 220, 120], "pattern": "floral"}, "shoes": [120, 40, 50], "num": None,
            "layers": coat(SHAWL, length=1.2, open_w=0.78) + sleeves(SHAWL, 0.8) + fringe_
@@ -26,7 +26,7 @@ grandma = {"name": "Grandma", "role": "keeps the family in the basement when it 
 # Bea: yellow raincoat (toggles, pockets, hood down at the back), pink polka-dot leggings, red rain boots; afro puffs
 RAIN = [255, 206, 36]
 bea = {"name": "Bea", "role": "Ren's little sister; 'Why can't we catch gold too?'", "skin": [168, 112, 78], "faceStyle": "bea9", "face": "smile",
-       "hair": "afro_puffs", "hairColor": [46, 30, 22], "hatColor": [255, 206, 36], "hairColor2": [255, 92, 150],
+       "hair": "afro_puffs", "hairColor": [66, 42, 30], "hatColor": [255, 206, 36], "hairColor2": [255, 92, 150],
        "shirt": {"style": "tee", "color": [255, 150, 190]},
        "pants": {"style": "pants", "color": [255, 160, 200], "color2": [255, 255, 255], "pattern": "polka"}, "shoes": [214, 40, 44], "num": None,
        "layers": coat(RAIN, length=1.96, open_w=0.24) + sleeves(RAIN, 1.7, cuff=[240, 180, 20], cuff_h=0.18)
@@ -46,7 +46,7 @@ pack += [_p('torso', [0.24, 2.02, T], [s * 0.5, 0.02, -0.5 - T / 2 - 0.02], c=[2
 pack += [_p('torso', [0.24, T, 1.2], [s * 0.5, 1.0 + T / 2 + 0.01, 0.06], c=[214, 160, 34]) for s in (-1, 1)]     # over the shoulders
 leo = {"name": "Leo", "role": "Ren's best friend; catches the most gold in town; 'You're just jealous, Basement Boy.'",
        "skin": [236, 200, 170], "faceStyle": "leo9", "face": "smile",
-       "hair": "quiff_shades", "hairColor": [236, 194, 88], "hatColor": [30, 30, 40], "hairColor2": GOLD,
+       "hair": "quiff", "hairColor": [236, 194, 88], "hatColor": [30, 30, 40], "hairColor2": GOLD,
        "shirt": {"style": "tee", "color": [252, 170, 196]},
        "pants": {"style": "shorts", "color": [36, 52, 104], "socks": [250, 250, 250], "socksHigh": False}, "shoes": GOLD, "num": None,
        "layers": [_p('torso', [0.5, 0.36, 0.06], [s * 0.26, 0.94, -0.56], rot=[-30, 0, s * 24], c=[252, 252, 252]) for s in (-1, 1)]   # popped collar
@@ -64,7 +64,7 @@ leo = {"name": "Leo", "role": "Ren's best friend; catches the most gold in town;
 ROBE = {'color': [124, 30, 44]}
 henderson = {"name": "Mr. Henderson", "role": "the neighbour the hook pulls up into the clouds, still hugging his sack of gold",
              "skin": [234, 178, 152], "faceStyle": "hend9", "face": "smile",
-             "hair": "combover", "hairColor": [196, 96, 40], "hatColor": [196, 96, 40],
+             "hair": "side_swoop", "hairColor": [196, 96, 40], "hatColor": [196, 96, 40],
              "shirt": {"style": "long", "color": [90, 130, 210], "color2": [245, 245, 250], "pattern": "stripes"},
              "pants": {"style": "pants", "color": [90, 130, 210], "color2": [245, 245, 250], "pattern": "stripes"}, "shoes": GOLD, "num": None,
              "layers": coat(ROBE, length=2.0, open_w=0.56) + lapels([96, 20, 34], 0.56) + sleeves(ROBE, 1.7, cuff=[96, 20, 34], cuff_h=0.24)
@@ -79,7 +79,7 @@ SUIT = {'color': [92, 50, 140]}
 sash = [_p('torso', [0.36, 2.62, 0.05], [0, 0, -0.5 - 2 * T - 0.04], rot=[0, 0, 38], c=GOLD, shiny=True),
         _p('torso', [0.36, 2.62, 0.05], [0, 0, 0.5 + T + 0.04], rot=[0, 0, -38], c=GOLD, shiny=True)]
 mayor = {"name": "The Mayor", "role": "built a 20-foot solid gold statue of himself in the town square", "skin": [96, 60, 42], "faceStyle": "mayor9", "face": "smile",
-         "hair": "pompadour", "hairColor": [22, 20, 22], "hatColor": [22, 20, 22], "hairColor2": [196, 196, 202],
+         "hair": "slick_back", "hairColor": [46, 36, 32], "hatColor": [22, 20, 22], "hairColor2": [196, 196, 202],
          "shirt": {"style": "long", "color": [250, 248, 240]},
          "pants": {"style": "pants", "color": [92, 50, 140]}, "shoes": [24, 20, 24], "num": None,
          "layers": tie([200, 36, 44], z=-0.56) + coat(SUIT, length=2.0, open_w=0.5, depth=2) + lapels([70, 36, 110], 0.5, depth=2)
@@ -109,7 +109,7 @@ wx = {"name": "The weather lady", "role": "the most famous person in town; 'Tomo
 LEATHER = {'color': [110, 62, 34]}
 grandpa = {"name": "Grandpa (1979)", "role": "in Grandma's photo next to a wheelbarrow full of gold; he 'didn't move to the city either'",
            "skin": [108, 70, 48], "faceStyle": "gpa9", "face": "happy",
-           "hair": "afro_pick", "hairColor": [26, 20, 18], "hatColor": [226, 60, 50],
+           "hair": "afro_pick", "hairColor": [52, 36, 28], "hatColor": [226, 60, 50],
            "shirt": {"style": "long", "color": [240, 130, 40]},
            "pants": {"style": "jeans", "color": [70, 100, 160]}, "shoes": [80, 46, 26], "num": None,
            "layers": coat(LEATHER, length=1.9, open_w=0.66) + lapels([88, 48, 26], 0.66) + sleeves(LEATHER, 1.8, cuff=[88, 48, 26])
