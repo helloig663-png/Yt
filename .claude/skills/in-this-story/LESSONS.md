@@ -438,3 +438,15 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   local (.gitignore), never commit them.
 - The user prefers to watch the full video and give timestamped notes rather than review stills (saves their usage); still run
   the overlap and z-fighting scans and fix every real hit before rendering.
+
+## Session: story 09 "Rain Is Gold" (script + cast)
+- The newest lessons were on another branch (stories 06, 07, Series 117). At the start of "start vid", check the other remote
+  branches for newer LESSONS.md / tools and merge them first (`git log HEAD..origin/<branch>`), or old ideas get repeated
+  (the first topic list re-used "Sell your memories").
+- "Other" after a topic list meant "more topics", and "choose topic" meant "let ME choose": never pick a topic for the user.
+- `turnaround.py --grid 5` makes the labelled lineup grid (`--cols` does nothing).
+- Hair: the `ring()` helper's locks flare out like a grass skirt on short/black hair, and big balls at the ears read as earmuffs or
+  headphones. Short sides = a `rim()` of overlapping flattened balls hugging the back half (±86°), or a smooth `back_shell`.
+  Flat coloured patches on the side of the head read as stickers. Things resting on top of hair (sunglasses) float: put them
+  on the clothes instead (shades hooked on the polo).
+- A big afro must sit high and back (centre y 0.8, z 0.3) with a dense coat of small curls, or it hides the eyes.

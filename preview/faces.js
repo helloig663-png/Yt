@@ -23,6 +23,13 @@ export const FACE_STYLES = {
   milo: { eyes: 'sparkle', blush: true, gap: true, brows: 'thin', bandage: true },                                     // Series 117 Milo: little kid, band-aid on his cheek
   draven: { eyes: 'narrow', brows: 'stern', smirk: true, scar: true, bags: true },                                     // Series 117 Draven: Destruction bully, scar through his left brow
   sable: { eyes: 'lidded', brows: 'stern', browColor: '#b9b9c0', glasses: 'round', glassColor: '#c9ccd4', wrinkles: true, noSmile: true }, // Series 117 headmaster (3D goatee in layers)
+  gran9: { eyes: 'kind', brows: 'thin', browColor: '#d6d6da', glasses: 'round', glassColor: '#c99a2e', lip: '#e0607e', lipFill: true, wrinkles: true, nose: true },   // story 09 Grandma: gold round glasses
+  bea9: { eyes: 'anime', lashes: true, blush: true, freckles: true, gap: true, brows: 'thin', iris: '#6b3a1e' },          // story 09 Bea: little sister
+  leo9: { eyes: 'oval', brows: 'thick', toothy: true, raisedOne: true },                                                // story 09 Leo: big showy grin
+  hend9: { eyes: 'small', brows: 'bushy', browColor: '#c0602a', nose: true, cheeks: true, bags: true, mSpace: 16 },      // story 09 Mr. Henderson (3D ginger walrus mustache)
+  mayor9: { eyes: 'oval', brows: 'thick', toothy: true, goldTooth: true, nose: true, cheeks: true },                  // story 09 the Mayor: gold tooth
+  wx9: { eyes: 'oval', lashes: true, brows: 'arch', lip: '#e2335a', lipFill: true, shadow: 'rgba(40,180,190,0.55)', mole: true },   // story 09 the weather lady
+  gpa9: { eyes: 'oval', brows: 'thick', mustache: '#1c1410', blush: true },                                            // story 09 Grandpa in 1979
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
 // talk: 0 = the emotion's own mouth; 1..3 = talking mouth shapes (slightly open .. wide), eyes and brows keep the emotion
@@ -52,6 +59,7 @@ function drawFeatures(g, style, kind, S, talk) {
   if (F.freckles) { g.fillStyle = 'rgba(150,80,40,0.75)'; for (const [dx, dy] of [[-40, 22], [-32, 28], [-46, 30], [40, 22], [32, 28], [46, 30], [-4, 24], [5, 26]]) { g.beginPath(); g.arc(cx + dx, EY + dy, 2.2, 0, 7); g.fill(); } }
   if (F.stubble) { g.fillStyle = 'rgba(60,40,30,0.35)'; for (let k = 0; k < 40; k++) { const a = k * 2.4, r = 18 + (k * 7 % 22); g.beginPath(); g.arc(cx + Math.cos(a) * r * 1.3, MY + 18 + Math.sin(a) * r * 0.45, 1.6, 0, 7); g.fill(); } }
   if (F.wrinkles) { for (const s of [-1, 1]) { arc(cx + s * 30, MY - 2, 16, s > 0 ? 1.6 : 0.9, s > 0 ? 2.0 : 1.4, 2, 'rgba(90,60,40,0.5)'); line([[cx + s * 50, EY - 6], [cx + s * 58, EY - 2]], 2, 'rgba(90,60,40,0.5)'); line([[cx + s * 50, EY + 2], [cx + s * 58, EY + 3]], 2, 'rgba(90,60,40,0.5)'); } }
+  if (F.shadow) for (const s of [-1, 1]) fillE(cx + s * S * 0.115, EY - 14, 21, 10, F.shadow);
   if (F.mole) fillE(cx + 30, MY - 6, 2.6, 2.6, '#3a2418');
   // eyes
   for (const s of [-1, 1]) {
@@ -142,6 +150,7 @@ function drawFeatures(g, style, kind, S, talk) {
     g.fillStyle = '#2a0f12'; g.beginPath(); g.moveTo(cx - w, my - 6); g.quadraticCurveTo(cx, my - 2, cx + w, my - 6); g.quadraticCurveTo(cx + w * 0.8, my + h, cx, my + h); g.quadraticCurveTo(cx - w * 0.8, my + h, cx - w, my - 6); g.fill();
     g.fillStyle = '#fff'; g.fillRect(cx - w * 0.68, my - 5, w * 1.36, 5);
     if (F.gap) { g.fillStyle = '#2a0f12'; g.fillRect(cx - 2, my - 5, 4, 5); }
+    if (F.goldTooth) { g.fillStyle = '#f2c230'; g.fillRect(cx + w * 0.22, my - 5, w * 0.22, 5); }
     g.fillStyle = '#e06b7d'; g.beginPath(); g.ellipse(cx, my + h - 8, w * 0.45, 5, 0, 0, 7); g.fill();
     if (F.lipFill) { g.strokeStyle = F.lip; g.lineWidth = 3; g.stroke(); }
   };
@@ -159,7 +168,12 @@ function drawFeatures(g, style, kind, S, talk) {
   }
   else if (smugK) { g.strokeStyle = lip; g.lineWidth = lw; g.beginPath(); g.moveTo(cx - 14, my + 2); g.quadraticCurveTo(cx + 6, my + 6, cx + 20, my - 8); g.stroke(); }
   else if (kind === 'smile') {
-    if (F.lipFill) { g.fillStyle = F.lip; g.beginPath(); g.moveTo(cx - 20, my - 2); g.quadraticCurveTo(cx, my + 16, cx + 20, my - 2); g.quadraticCurveTo(cx, my + 6, cx - 20, my - 2); g.fill(); }
+    if (F.toothy) {   // a wide D-shaped grin showing the top teeth
+      g.fillStyle = '#2a0f12'; g.beginPath(); g.moveTo(cx - 26, my - 6); g.quadraticCurveTo(cx, my - 2, cx + 26, my - 6); g.quadraticCurveTo(cx + 20, my + 16, cx, my + 16); g.quadraticCurveTo(cx - 20, my + 16, cx - 26, my - 6); g.fill();
+      g.fillStyle = '#fff'; g.beginPath(); g.moveTo(cx - 24, my - 5); g.quadraticCurveTo(cx, my - 1, cx + 24, my - 5); g.lineTo(cx + 21, my + 3); g.quadraticCurveTo(cx, my + 6, cx - 21, my + 3); g.fill();
+      if (F.goldTooth) { g.fillStyle = '#f2c230'; g.fillRect(cx + 7, my - 3, 6, 6.5); }
+    }
+    else if (F.lipFill) { g.fillStyle = F.lip; g.beginPath(); g.moveTo(cx - 20, my - 2); g.quadraticCurveTo(cx, my + 16, cx + 20, my - 2); g.quadraticCurveTo(cx, my + 6, cx - 20, my - 2); g.fill(); }
     else if (F.gap) openMouth(16, 14);
     else arc(cx, my - 18, 20, 0.25, 0.75, lw, lip);
   } else if (kind === 'neutral') line([[cx - 10, my + 1], [cx + 10, my - 1]], lw, lip);
