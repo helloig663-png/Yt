@@ -1,294 +1,467 @@
-"""Story 09 "Rain Is Gold" prop models (added to shared/models.json by tools/gen_models.py).
+"""Story 09 "Rain Is Gold" prop models (added to shared/models.json by tools/gen_models.py). Revamp 2: every prop rebuilt for detail.
 
-Model space: y up, front = -Z, origin on the ground (hand props: origin = the grip).
-  hook            the giant golden fishing hook (~22 studs tall, origin = the bottom of the bend). Its line goes 160 studs up.
-  hook_noline     the same without the line (close-ups from above the line)
-  coin            one cookie-sized gold coin lying flat (0.8 across); coin_up: standing on its edge, facing -Z
-  coin_pile       a heap of coins (~3.2 across)  |  coin_spill: a flat scatter (~6 x 6) for driveways and streets
-  coin_sack       a bulging burlap sack of gold tied with rope, coins showing at the neck (origin = bottom)
-  coin_sack_held  the same, origin = the knot (hand grip), hanging down
-  for_sale        a FOR SALE sign on a post (origin = ground, faces -Z)
-  umbrella_up     an umbrella held upside down to catch coins (origin = grip at the bottom of the handle); colors main / accent
-  bucket          a sand bucket (colors main), bucket_gold: full of coins, bucket_candy: full of candy (origin = bottom)
-  net             Leo's giant gold-catching net, as big as a car (origin = grip, handle up +Y, hoop at the top)
-  wheelbarrow_gold  Grandpa's 1979 wheelbarrow full of gold (origin = ground under the wheel axle line)
-  knob_plastic    close-up insert: Ren's door with a cheap plastic doorknob; knob_gold: a neighbour's gold doorknob
-  candy           one wrapped candy (colors main); candy_pile: a scatter of candy
-  statue_base     the plinth under the Mayor's 20-foot gold statue (the statue itself is the Mayor's actor with statue: true)
-  tv_70, tv_100   a TV on a stand showing the forecast (70% / 100% chance of gold)
+Model space: y up, front = -Z, origin on the ground (hand props: origin = the grip). Materials: 'Gold' (polished, reflects a
+soft sky), 'Burlap', 'Fabric', 'Shiny' (glossy plastic). Shapes 'Lathe' (turned profiles) and 'Torus' (rings) are engine shapes.
+  hook / hook_noline   the giant golden fishing hook (~24 studs, origin = bottom of the bend) on its braided line (160 up)
+  coin / coin_up       a hero coin: raised rim, reeded edge, sunken field, embossed cloud with rays and falling coins
+  coin_pile            a heap of overlapping coins (two layers, some on edge, short stacks, strays around it)
+  coin_spill           loose coins over ~6 x 6 (driveways, streets)
+  coin_sack(_held)     a burlap money bag tied with rope, patched, '$' stencil, coins spilling from the neck
+  for_sale             a realtor's FOR SALE sign on a white post with a bracket, hooks and a GOLDEN REALTY rider
+  umbrella_up          an umbrella turned upside down to catch coins: the crook handle up (origin = grip), the canopy a bowl below
+  bucket(_gold/_candy) a moulded sand bucket with a rolled rim, ridges, a starfish and a wire handle (colors main / accent)
+  net                  Leo's car-sized net: telescopic gold pole, foam grip, yoke, wrapped hoop, deep diamond-mesh bag with coins
+  wheelbarrow_gold     Grandpa's 1979 wheelbarrow (steel tub, rolled rim, tyre, spokes, frame, grips, rust) heaped with gold
+  knob_plastic / knob_gold   door close-ups: Ren's cheap cream plastic knob vs a neighbour's ornate gold knob
+  candy / candy_pile   wrapped sweets, peppermints, lollipops, toffees, gumdrops
+  statue_base          the marble plinth under the Mayor's gold statue (his actor with statue: true, scale 3.4, at h 3.6)
+  tv_70 / tv_100       a flat TV on a stand showing the forecast (pictures from make_assets.py)
 """
 import math
 import random
 
-GOLD, GOLD_D, GOLD_L = [244, 190, 58], [196, 140, 30], [255, 226, 120]
+GOLD, GOLD_D, GOLD_L, GOLD_DD = [238, 168, 34], [196, 128, 22], [252, 206, 90], [140, 88, 14]
+
+
+def _n(v):
+    l = math.sqrt(sum(q * q for q in v)) or 1.0
+    return [q / l for q in v]
+
+
+def _x(a, b):
+    return [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]]
+
+
+def _euler(X, Y, Z):
+    """three.js Euler 'XYZ' (degrees) for a part whose local axes map to world X, Y, Z"""
+    R = [[X[0], Y[0], Z[0]], [X[1], Y[1], Z[1]], [X[2], Y[2], Z[2]]]
+    ry = math.asin(max(-1.0, min(1.0, R[0][2])))
+    if abs(R[0][2]) < 0.9999:
+        rx, rz = math.atan2(-R[1][2], R[2][2]), math.atan2(-R[0][1], R[0][0])
+    else:
+        rx, rz = math.atan2(R[2][1], R[1][1]), 0.0
+    return [round(math.degrees(rx), 2), round(math.degrees(ry), 2), round(math.degrees(rz), 2)]
+
+
+def axis_rot(x_axis, up=(0, 1, 0)):
+    """rotation that turns the part's +X axis to x_axis (Cylinders and Cones run along X)"""
+    X = _n(x_axis)
+    u = list(up) if abs(sum(a * b for a, b in zip(X, up))) < 0.95 else [1, 0, 0]
+    Z = _n(_x(X, u))
+    Y = _x(Z, X)
+    return _euler(X, Y, Z)
+
+
+def yaxis_rot(y_axis, fwd=(0, 0, -1)):
+    """rotation that turns the part's +Y axis to y_axis (Lathe shapes and coins turn about Y)"""
+    Y = _n(y_axis)
+    f = list(fwd) if abs(sum(a * b for a, b in zip(Y, fwd))) < 0.95 else [1, 0, 0]
+    X = _n(_x(Y, f))
+    Z = _x(X, Y)
+    return _euler(X, Y, Z)
 
 
 def add_models(M, P):
-    def arc_tube(d, cx, cy, R, a0, a1, r, color, mat='Metal', n=16, z=0.0):
-        """a tube bent along a circle in the XY plane (angles in degrees, 0 = +X, counter-clockwise), from short cylinders"""
-        for k in range(n):
-            t0, t1 = math.radians(a0 + (a1 - a0) * k / n), math.radians(a0 + (a1 - a0) * (k + 1) / n)
-            x0, y0, x1, y1 = cx + R * math.cos(t0), cy + R * math.sin(t0), cx + R * math.cos(t1), cy + R * math.sin(t1)
-            L = math.hypot(x1 - x0, y1 - y0) * 1.12
-            ang = math.degrees(math.atan2(y1 - y0, x1 - x0))
-            d.append(P('Cylinder', [L, r * 2, r * 2], [(x0 + x1) / 2, (y0 + y1) / 2, z], color, mat, rot=[0, 0, ang]))
-            d.append(P('Ball', [r * 2, r * 2, r * 2], [x1, y1, z], color, mat))          # smooth joint
+    def seg(a, b, r, color, mat='SmoothPlastic', **kw):
+        """a cylinder (rod, rope, cord) from point a to point b"""
+        d = [b[i] - a[i] for i in range(3)]
+        L = math.sqrt(sum(q * q for q in d))
+        return P('Cylinder', [L, r * 2, r * 2], [(a[i] + b[i]) / 2 for i in range(3)], color, mat, rot=axis_rot(d), **kw)
 
-    # ---- the giant golden fishing hook: shank, round eye, J bend, a sharp point with a barb, and the line going up
+    def poly(pts, r, color, mat='SmoothPlastic', joints=True, **kw):
+        out = []
+        for k in range(len(pts) - 1):
+            out.append(seg(pts[k], pts[k + 1], r, color, mat, **kw))
+            if joints and k:
+                out.append(P('Ball', [r * 2] * 3, pts[k], color, mat, **kw))
+        return out
+
+    # ------------------------------------------------------------------ coins
+    COIN_PROF = [[0, 0.28], [0.36, 0.28], [0.385, 0.36], [0.4, 0.5], [0.47, 0.5], [0.5, 0.4], [0.5, -0.4], [0.47, -0.5],
+                 [0.4, -0.5], [0.385, -0.36], [0.36, -0.28], [0, -0.28]]      # raised rim, sunken field, bevelled edge
+
+    def coin_parts(c=(0, 0, 0), up=(0, 1, 0), s=1.0, hero=False, spin=0.0):
+        """a coin centred at c, its face normal = up. hero: reeded edge + full emblem; else a light version for piles"""
+        D, T = 0.82 * s, 0.13 * s
+        rot = yaxis_rot(up, fwd=(math.sin(spin), 0, -math.cos(spin)))
+        out = [P('Lathe', [D, T, D], list(c), GOLD, 'Gold', rot=rot, profile=COIN_PROF, seg=36 if hero else 22)]
+        U = _n(up)
+        f = [math.sin(spin), 0, -math.cos(spin)]
+        if abs(sum(a * b for a, b in zip(U, f))) > 0.95:
+            f = [1, 0, 0]
+        A = _n(_x(U, f))                                   # in-face axes
+        B = _x(A, U)
+        pt = lambda x, z, h: [c[i] + A[i] * x * s + B[i] * z * s + U[i] * h * s for i in range(3)]
+        for side in ((1, -1) if hero else (1,)):           # the emblem, embossed on the field: a cloud raining coins
+            h = side * 0.032
+            out += [P('Ball', [0.2 * s, 0.05 * s, 0.13 * s], pt(-0.07, -0.05, h), GOLD_L, 'Gold', rot=rot),
+                    P('Ball', [0.16 * s, 0.05 * s, 0.12 * s], pt(0.07, -0.07, h), GOLD_L, 'Gold', rot=rot),
+                    P('Ball', [0.14 * s, 0.05 * s, 0.1 * s], pt(0.0, -0.12, h), GOLD_L, 'Gold', rot=rot)]
+            if hero:
+                for k in range(3):                         # three little coins falling from it
+                    out.append(P('Lathe', [0.06 * s, 0.03 * s, 0.06 * s], pt(-0.09 + k * 0.09, 0.08 + (k % 2) * 0.05, h * 0.8), GOLD_L, 'Gold', rot=rot, profile=[[0, 0.5], [0.5, 0.3], [0.5, -0.3], [0, -0.5]], seg=12))
+                for k in range(16):                        # a ring of dots inside the rim
+                    a = k * math.pi / 8
+                    out.append(P('Ball', [0.032 * s] * 3, pt(math.cos(a) * 0.31, math.sin(a) * 0.31, h * 0.75), GOLD_L, 'Gold'))
+        if hero:
+            for k in range(44):                            # the reeded edge
+                a = k * 2 * math.pi / 44
+                n_ = [A[i] * math.cos(a) + B[i] * math.sin(a) for i in range(3)]
+                out.append(P('Block', [0.026 * s, 0.1 * s, 0.03 * s], [c[i] + n_[i] * 0.41 * s for i in range(3)], GOLD_D, 'Gold',
+                             rot=_euler(_n(_x(U, n_)), U, n_)))
+        return out
+
+    M['coin'] = coin_parts((0, 0.065, 0), hero=True)
+    M['coin_up'] = coin_parts((0, 0.41, 0), up=(0, 0, -1), hero=True)
+
+    def coin_pile(w=3.4, h=1.15, n1=70, n2=28, seed=3, strays=10, stacks=3):
+        rnd = random.Random(seed)
+        prof = [[0, 0.5]] + [[0.5 * math.sin(math.radians(a)), 0.5 * math.cos(math.radians(a)) ** 1.3 - 0.5 + 0.5] for a in range(8, 91, 8)] + [[0.5, -0.5], [0, -0.5]]
+        d = [P('Lathe', [w * 0.94, h, w * 0.86], [0, h / 2 - 0.05, 0], GOLD_DD, 'Gold', profile=[[0, 0.5], [0.22, 0.44], [0.36, 0.22], [0.45, -0.1], [0.5, -0.5], [0, -0.5]], seg=28)]
+        surf = lambda u: h * max(0.0, 1 - u ** 1.7)       # u = 0 at the top .. 1 at the edge
+        for layer, n in ((0, n1), (1, n2)):
+            for k in range(n):
+                a, u = rnd.random() * 2 * math.pi, math.sqrt(rnd.random()) * (0.96 if layer == 0 else 0.8)
+                x, z = math.cos(a) * u * w / 2, math.sin(a) * u * w * 0.46
+                y = surf(u) + 0.03 + layer * 0.09
+                slope = 1.7 * h * u ** 0.7 / (w / 2)       # the coin lies on the slope, plus a random tumble
+                nrm = _n([math.cos(a) * slope + rnd.uniform(-0.35, 0.35), 1.0, math.sin(a) * slope + rnd.uniform(-0.35, 0.35)])
+                d += coin_parts((x, y, z), nrm, spin=rnd.random() * 6.28)
+        for k in range(4):                                 # a few standing on edge, leaning into the heap
+            a = rnd.random() * 6.28
+            x, z = math.cos(a) * w * 0.33, math.sin(a) * w * 0.3
+            d += coin_parts((x, surf(0.66) * 0.7 + 0.36, z), _n([math.cos(a), 0.35, math.sin(a)]), spin=a)
+        for k in range(stacks):                            # short stacks at the foot of the heap
+            a = rnd.random() * 6.28
+            x, z = math.cos(a) * w * 0.6, math.sin(a) * w * 0.55
+            for j in range(4 + rnd.randrange(5)):
+                d += coin_parts((x + rnd.uniform(-0.03, 0.03), 0.065 + j * 0.13, z + rnd.uniform(-0.03, 0.03)), spin=rnd.random() * 6.28)
+        for k in range(strays):                            # strays rolled away on the ground
+            a = rnd.random() * 6.28
+            r_ = w * (0.55 + rnd.random() * 0.4)
+            d += coin_parts((math.cos(a) * r_, 0.065, math.sin(a) * r_ * 0.9), _n([rnd.uniform(-0.1, 0.1), 1, rnd.uniform(-0.1, 0.1)]), spin=rnd.random() * 6.28)
+        return d
+
+    M['coin_pile'] = coin_pile()
+
+    def coin_spill(w=6.0, n=70, seed=5):
+        rnd = random.Random(seed)
+        d = []
+        for k in range(n):
+            d += coin_parts((rnd.uniform(-w / 2, w / 2), 0.065, rnd.uniform(-w / 2, w / 2)), _n([rnd.uniform(-0.06, 0.06), 1, rnd.uniform(-0.06, 0.06)]), spin=rnd.random() * 6.28)
+        return d
+
+    M['coin_spill'] = coin_spill()
+
+    # ------------------------------------------------------------------ the giant golden fishing hook on its braided line
     def hook(line=True):
         d = []
-        r, R, cy = 0.95, 4.2, 5.15                                        # tube radius, bend radius, bend centre height
-        d.append(P('Cylinder', [15.5, r * 2, r * 2], [R, cy + 7.75, 0], GOLD, 'Metal', rot=[0, 0, 90]))   # the shank (right side)
-        arc_tube(d, 0, cy, R, 0, -180, r, GOLD)                            # the bend, down round the bottom to the left
-        d.append(P('Cylinder', [2.2, r * 2, r * 2], [-R, cy + 1.1, 0], GOLD, 'Metal', rot=[0, 0, 90]))   # up the left side
-        d.append(P('Cone', [3.4, r * 2, r * 2], [-R, cy + 3.9, 0], GOLD_L, 'Metal', rot=[0, 0, 90], sides=16, top=0.02))   # the point
-        d.append(P('Cone', [1.9, r * 1.3, r * 1.0], [-R + 0.75, cy + 3.3, 0], GOLD_L, 'Metal', rot=[0, 0, -62], sides=12, top=0.02))  # the barb, pointing back down inside
-        ey = cy + 15.5 + 1.5
-        arc_tube(d, R, ey, 1.5, -90, 270, 0.6, GOLD_D, n=20)              # the eye at the top of the shank
-        for k in range(4):                                                 # worn bands round the shank
-            d.append(P('Cylinder', [0.18, r * 2 + 0.06, r * 2 + 0.06], [R, cy + 9 + k * 1.6, 0], GOLD_D, 'Metal', rot=[0, 0, 90]))
-        for (x, y) in ((R - 0.75, cy + 11), (-R + 0.6, cy + 1.5), (0.6, cy - R + 0.6)):   # bright glints
-            d.append(P('Ball', [0.24, 0.5, 0.12], [x, y, -r * 0.92], [255, 252, 230], 'Neon'))
-        if line:   # the line, as thick as a tree: a braided pale cord tied through the eye with a knot, going up into the clouds
-            top = ey + 1.5
-            d.append(P('Ball', [1.9, 1.6, 1.9], [R, top + 0.2, 0], [214, 210, 196], 'Fabric'))                  # the knot
-            d.append(P('Cylinder', [160, 1.9, 1.9], [R, top + 80, 0], [222, 220, 208], 'Fabric', rot=[0, 0, 90]))
-            for k in range(0, 60):                                         # braid bands spiralling up (shows it is a rope)
-                d.append(P('Cylinder', [0.22, 1.96, 1.96], [R, top + 1.2 + k * 1.3, 0], [176, 170, 150], 'Fabric', rot=[8 * math.sin(k), 0, 90 + 6 * math.cos(k)]))
+        r, R = 0.95, 4.2
+        cy = R + r                                                      # the bend's centre (its bottom touches y 0)
+        d.append(P('Torus', [2 * R, 2 * R, 2 * R], [0, cy, 0], GOLD, 'Gold', rot=[0, 0, 180], tube=r / (2 * R), arc=180, seg=48))   # the bend
+        d.append(P('Lathe', [2 * r, 16.0, 2 * r], [R, cy + 8.0, 0], GOLD, 'Gold', profile=[[0.5, -0.5], [0.47, 0.5], [0, 0.5], [0, -0.5]], seg=28))   # the shank, tapering a hair
+        d.append(P('Lathe', [2 * r, 2.4, 2 * r], [-R, cy + 1.2, 0], GOLD, 'Gold', profile=[[0.5, -0.5], [0.46, 0.5], [0, 0.5], [0, -0.5]], seg=28))
+        d.append(P('Lathe', [2 * r * 0.92, 3.6, 2 * r * 0.92], [-R, cy + 4.2, 0], GOLD_L, 'Gold', profile=[[0.5, -0.5], [0.36, -0.1], [0.16, 0.3], [0.0, 0.5], [0, -0.5]], seg=28))   # the point
+        d.append(P('Cone', [2.0, r * 1.3, r * 0.9], [-R + 0.72, cy + 3.5, 0], GOLD_L, 'Gold', rot=[0, 0, -62], sides=14, top=0.02))   # the barb, pointing back inside
+        ey = cy + 16.0 + 1.55
+        d.append(P('Torus', [3.1, 3.1, 3.1], [R, ey, 0], GOLD_D, 'Gold', tube=0.62 / 3.1, seg=40))             # the eye
+        d.append(P('Lathe', [2 * r * 1.08, 0.7, 2 * r * 1.08], [R, cy + 16.0, 0], GOLD_D, 'Gold', profile=[[0.5, -0.5], [0.44, 0.5], [0, 0.5], [0, -0.5]]))   # the collar under the eye
+        for k in range(3):                                                # forged grooves round the shank
+            d.append(P('Torus', [2 * r + 0.02, 2 * r + 0.02, 2 * r + 0.02], [R, cy + 12.5 + k * 0.9, 0], GOLD_D, 'Gold', rot=[90, 0, 0], tube=0.04, seg=28))
+        if line:   # the line, as thick as a tree: three twisted plies, tied through the eye with a fat knot, going up into the clouds
+            top = ey + 1.55
+            d += [P('Ball', [2.2, 1.9, 2.2], [R, top + 0.25, 0], [226, 222, 208], 'Fabric'),
+                  P('Torus', [1.6, 1.6, 1.6], [R, ey + 0.4, 0], [226, 222, 208], 'Fabric', rot=[0, 90, 0], tube=0.18, seg=24)]   # the loop through the eye
+            for ply in range(3):                                          # three plies spiralling round each other
+                pts = []
+                for k in range(0, 121):
+                    y = top + 0.6 + k * 1.3
+                    a = ply * 2.094 + k * 0.55
+                    pts.append([R + math.cos(a) * 0.42, y, math.sin(a) * 0.42])
+                d += poly(pts, 0.6, [230 - ply * 12, 226 - ply * 12, 212 - ply * 14], 'Fabric', joints=False)
         return d
 
     M['hook'] = hook()
     M['hook_noline'] = hook(False)
 
-    # ---- coins (cookie-sized: 0.8 studs across) with a raised rim and a cloud emblem
-    def coin(x=0.0, y=0.0, z=0.0, tilt=(0, 0), s=1.0):
-        t = [90 + tilt[0], 0, tilt[1]]
-        return [P('Cylinder', [0.12 * s, 0.8 * s, 0.8 * s], [x, y + 0.06 * s, z], GOLD, 'Metal', rot=[0, 0, 90] if tilt == (0, 0) else [tilt[0], 0, 90 + tilt[1]]),
-                P('Cylinder', [0.14 * s, 0.58 * s, 0.58 * s], [x, y + 0.065 * s, z], GOLD_L, 'Metal', rot=[0, 0, 90] if tilt == (0, 0) else [tilt[0], 0, 90 + tilt[1]])]
-
-    M['coin'] = coin() + [P('Ball', [0.34, 0.06, 0.2], [-0.06, 0.138, 0.02], GOLD_D, 'Metal'), P('Ball', [0.22, 0.06, 0.16], [0.1, 0.138, 0.04], GOLD_D, 'Metal')]   # the cloud emblem
-    M['coin_up'] = [P('Cylinder', [0.12, 0.8, 0.8], [0, 0.4, 0], GOLD, 'Metal', rot=[0, 90, 0]),
-                    P('Cylinder', [0.14, 0.58, 0.58], [0, 0.4, 0], GOLD_L, 'Metal', rot=[0, 90, 0]),
-                    P('Ball', [0.34, 0.2, 0.06], [-0.06, 0.4, -0.078], GOLD_D, 'Metal'), P('Ball', [0.22, 0.16, 0.06], [0.1, 0.43, -0.078], GOLD_D, 'Metal')]
-
-    def coin_pile(w=3.2, h=1.1, n=46, seed=3):
-        rnd = random.Random(seed)
-        d = [P('Ball', [w, h * 2, w * 0.9], [0, 0, 0], GOLD_D, 'Metal')]   # the heap (its lower half is under the ground)
-        for k in range(n):
-            a, u = rnd.random() * 6.283, math.sqrt(rnd.random())
-            x, z = math.cos(a) * u * w * 0.48, math.sin(a) * u * w * 0.43
-            y = h * math.sqrt(max(0.0, 1 - u * u * 0.96))
-            d += coin(x, y - 0.05, z, (rnd.uniform(-28, 28), rnd.uniform(-28, 28)))
-        return d
-
-    M['coin_pile'] = coin_pile()
-
-    def coin_spill(w=6.0, n=60, seed=5):
-        rnd = random.Random(seed)
-        d = []
-        for k in range(n):
-            d += coin(rnd.uniform(-w / 2, w / 2), 0.0, rnd.uniform(-w / 2, w / 2), (rnd.uniform(-6, 6), rnd.uniform(-6, 6)))
-        return d
-
-    M['coin_spill'] = coin_spill()
-
-    # ---- the sack of gold (burlap, rope tie, coins at the neck)
+    # ------------------------------------------------------------------ the money bag
     def sack(held=False):
-        BUR, BUR_D, ROPE = [176, 136, 86], [146, 108, 64], [220, 196, 140]
-        oy = -3.0 if held else 0.0                                         # held: origin at the knot, the sack hangs below
-        d = [P('Ball', [2.5, 2.3, 2.3], [0, oy + 1.15, 0], BUR, 'Fabric'),                  # the heavy round body
-             P('Cone', [1.5, 2.1, 2.1], [0, oy + 2.2, 0], BUR, 'Fabric', rot=[0, 0, 90], sides=28, top=0.3),   # tapering smoothly up to the neck
-             P('Cone', [0.5, 1.2, 1.2], [0, oy + 3.25, 0], BUR_D, 'Fabric', rot=[0, 0, -90], sides=18, top=0.45),  # the ruffle flaring out above the tie
-             P('Cylinder', [0.6, 0.66, 0.66], [0, oy + 2.95, 0], BUR_D, 'Fabric', rot=[0, 0, 90]),   # the gathered neck
-             P('Cylinder', [0.22, 0.76, 0.76], [0, oy + 2.9, 0], ROPE, 'Fabric', rot=[0, 0, 90]),   # rope tie
-             P('Ball', [0.3, 0.24, 0.24], [0.3, oy + 2.88, -0.3], ROPE, 'Fabric'),
-             P('Cylinder', [0.8, 0.1, 0.1], [0.42, oy + 2.5, -0.4], ROPE, 'Fabric', rot=[0, 0, -70]),
-             ]
-        d.append(P('Block', [0.8, 0.7, 0.04], [0, oy + 1.1, -1.16], [120, 86, 44], 'Fabric', text={'text': '$', 'color': [250, 214, 80], 'bg': [120, 86, 44]}))
-        for k in range(7):                                                 # coins bursting out of the neck
-            a = k * 0.9
-            d += [P('Cylinder', [0.1, 0.62, 0.62], [math.cos(a) * 0.3, oy + 3.45 + (k % 3) * 0.08, math.sin(a) * 0.3], GOLD, 'Metal', rot=[0, math.degrees(a), 70 + 8 * k])]
+        BUR, BUR_D, ROPE = [186, 146, 92], [150, 112, 66], [226, 204, 150]
+        oy = -3.6 if held else 0.0
+        prof = [[0, -0.5], [0.38, -0.5], [0.47, -0.4], [0.5, -0.22], [0.47, -0.02], [0.38, 0.13], [0.25, 0.24], [0.15, 0.31], [0.12, 0.37], [0.12, 0.42], [0, 0.42]]
+        d = [P('Lathe', [2.7, 3.6, 2.5], [0, oy + 1.8, 0], BUR, 'Burlap', profile=prof, seg=36)]
+        d.append(P('Lathe', [1.25, 0.9, 1.25], [0, oy + 3.55, 0], BUR, 'Burlap', profile=[[0.18, -0.5], [0.3, -0.1], [0.5, 0.35], [0.44, 0.5], [0.0, 0.3], [0, -0.5]], seg=12))   # ruffled mouth
+        d += [P('Torus', [0.95, 0.95, 0.95], [0, oy + 3.17, 0], ROPE, 'Fabric', rot=[90, 0, 0], tube=0.1, seg=28),   # rope wound twice
+              P('Torus', [0.95, 0.95, 0.95], [0, oy + 3.34, 0], ROPE, 'Fabric', rot=[90, 0, 0], tube=0.1, seg=28),
+              P('Ball', [0.34, 0.3, 0.3], [0.3, oy + 3.25, -0.36], ROPE, 'Fabric')]
+        d += poly([[0.36, oy + 3.2, -0.42], [0.5, oy + 2.8, -0.62], [0.56, oy + 2.45, -0.76]], 0.06, ROPE, 'Fabric')   # rope ends hanging
+        d += poly([[0.24, oy + 3.2, -0.44], [0.2, oy + 2.75, -0.66], [0.26, oy + 2.5, -0.78]], 0.06, ROPE, 'Fabric')
+        rnd = random.Random(7)
+        for k in range(10):                                               # coins heaped in the open mouth, a few spilling over
+            a, u = rnd.random() * 6.28, rnd.random() * 0.36
+            d += coin_parts((math.cos(a) * u, oy + 3.85 + (0.36 - u) * 0.4, math.sin(a) * u), _n([math.cos(a) * 0.5, 1, math.sin(a) * 0.5]), spin=rnd.random() * 6)
+        if not held:
+            for k in range(5):
+                a = rnd.uniform(-1.2, 1.2) - 1.57
+                d += coin_parts((math.cos(a) * 1.7, 0.065, math.sin(a) * 1.5), spin=rnd.random() * 6)
         return d
 
     M['coin_sack'] = sack()
     M['coin_sack_held'] = sack(True)
 
-    # ---- a FOR SALE sign hanging from a post (faces -Z)
-    W, RED = [92, 64, 40], [204, 34, 40]
-    M['for_sale'] = [P('Block', [0.36, 5.2, 0.36], [-1.6, 2.6, 0], [246, 246, 244], 'Wood'),            # white post
-                     P('Block', [3.0, 0.3, 0.3], [-0.2, 4.9, 0], [246, 246, 244], 'Wood'),              # arm
-                     P('Block', [0.5, 0.3, 0.5], [-1.6, 5.3, 0], [246, 246, 244], 'Wood'),
-                     P('Block', [0.06, 0.6, 0.06], [-1.1, 4.45, 0], [60, 60, 66], 'Metal'), P('Block', [0.06, 0.6, 0.06], [0.9, 4.45, 0], [60, 60, 66], 'Metal'),   # chains
-                     P('Block', [2.6, 1.6, 0.12], [-0.1, 3.4, 0], RED, text={'text': 'FOR\nSALE', 'color': [255, 255, 255], 'bg': RED}),
-                     P('Block', [2.6, 1.6, 0.12], [-0.1, 3.4, 0], RED, text={'text': 'FOR\nSALE', 'color': [255, 255, 255], 'bg': RED, 'face': 'Back'}),
-                     P('Block', [2.74, 1.74, 0.1], [-0.1, 3.4, 0.03], [250, 250, 250])]                     # white border behind
+    # ------------------------------------------------------------------ FOR SALE sign
+    WH, RED, BLUE = [248, 248, 246], [206, 32, 40], [30, 60, 140]
+    fs = [P('Block', [0.42, 5.6, 0.42], [-1.7, 2.8, 0], WH, 'Wood'),
+          P('Lathe', [0.62, 0.62, 0.62], [-1.7, 5.85, 0], WH, 'Shiny', profile=[[0, -0.5], [0.36, -0.5], [0.24, -0.25], [0.5, 0.05], [0.0, 0.5]]),   # finial
+          P('Block', [3.4, 0.34, 0.34], [-0.2, 5.2, 0], WH, 'Wood'),
+          P('Block', [0.2, 1.5, 0.2], [-1.25, 4.62, 0], WH, 'Wood', rot=[0, 0, -45]),                      # brace
+          P('Block', [0.1, 0.1, 1.0], [-0.2, 5.2, 0], WH)]
+    for x in (-1.0, 0.8):                                                   # eye bolts + S-hooks
+        fs += [P('Torus', [0.18, 0.18, 0.18], [x, 4.98, 0], [70, 70, 76], 'Metal', rot=[0, 90, 0], tube=0.18),
+               P('Torus', [0.18, 0.18, 0.18], [x, 4.8, 0], [70, 70, 76], 'Metal', rot=[0, 0, 0], tube=0.18)]
+    fs += [P('Block', [2.8, 1.8, 0.14], [-0.1, 3.82, 0], WH),
+           P('Block', [2.62, 1.62, 0.15], [-0.1, 3.82, 0], RED, text={'text': 'FOR\nSALE', 'color': [255, 255, 255], 'bg': RED}),
+           P('Block', [2.62, 1.62, 0.15], [-0.1, 3.82, 0], RED, text={'text': 'FOR\nSALE', 'color': [255, 255, 255], 'bg': RED, 'face': 'Back'}),
+           P('Block', [2.4, 0.5, 0.1], [-0.1, 2.68, 0], BLUE, text={'text': 'GOLDEN REALTY', 'color': [255, 220, 90], 'bg': BLUE}),
+           P('Block', [2.4, 0.5, 0.1], [-0.1, 2.68, 0], BLUE, text={'text': 'GOLDEN REALTY', 'color': [255, 220, 90], 'bg': BLUE, 'face': 'Back'})]
+    fs += [P('Block', [0.06, 0.32, 0.06], [x, 2.98, 0], [70, 70, 76], 'Metal') for x in (-0.9, 0.7)]
+    fs += [P('Ball', [0.9, 0.3, 0.8], [-1.7, 0.05, 0], [110, 84, 54], 'Grass')]   # turned earth at the foot of the post
+    M['for_sale'] = fs
 
-    # ---- an umbrella held upside down (canopy opening upward like a bowl, coins inside), origin = the grip at the bottom
+    # ------------------------------------------------------------------ an umbrella turned upside down: crook up, canopy a bowl below
     def umbrella_up():
-        d = [P('Cylinder', [0.6, 0.26, 0.26], [0, 0.0, 0], [60, 40, 30], 'Wood', rot=[0, 0, 90]),          # grip
-             P('Cylinder', [3.4, 0.12, 0.12], [0, 1.9, 0], [70, 70, 76], 'Metal', rot=[0, 0, 90])]          # shaft
-        n = 8
-        for k in range(n):                                                 # 8 panels in two colours, a shallow bowl
-            a = (k + 0.5) * 360 / n
-            ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
-            d.append(P('Block', [1.5, 0.08, 1.24], [ca * 0.95, 3.85 + 0.42, sa * 0.95], 'main' if k % 2 else 'accent',
-                       rot=[0, -a, 30]))
-        for k in range(n):                                                 # ribs + tips
-            a = k * 360 / n
-            ca, sa = math.cos(math.radians(a)), math.sin(math.radians(a))
-            d.append(P('Cylinder', [1.9, 0.07, 0.07], [ca * 0.95, 4.27, sa * 0.95], [60, 60, 66], 'Metal', rot=[0, -a, 30]))
-            d.append(P('Ball', [0.14, 0.14, 0.14], [ca * 1.78, 4.78, sa * 1.78], [60, 60, 66], 'Metal'))
+        SH, RIB = [60, 60, 66], [44, 44, 48]
+        d = [P('Torus', [0.7, 0.7, 0.7], [0.35, 0.55, 0], [92, 52, 30], 'Wood', rot=[0, 0, 0], tube=0.16, arc=200, seg=24),   # the crook (J) handle pointing up
+             P('Lathe', [0.3, 0.9, 0.3], [0, 0.0, 0], [92, 52, 30], 'Wood', profile=[[0.5, -0.5], [0.5, 0.5], [0, 0.5], [0, -0.5]], seg=16),   # the straight grip (origin)
+             seg([0, -0.4, 0], [0, -2.55, 0], 0.06, SH, 'Metal'),                                                                 # the shaft down to the canopy
+             P('Lathe', [0.26, 0.4, 0.26], [0, -1.1, 0], [30, 30, 34], profile=[[0.5, -0.5], [0.5, 0.5], [0.2, 0.5], [0.2, -0.5]])]   # the runner
+        Rr, top_y, bot_y, n = 1.95, -0.7, -2.45, 8
+        prof = [[0.0, -0.5], [0.12, -0.46], [0.24, -0.36], [0.34, -0.2], [0.42, 0.02], [0.48, 0.28], [0.5, 0.5]]   # the bowl, low point at the centre
+        H = top_y - bot_y
+        for k in range(n):
+            d.append(P('Lathe', [2 * Rr, H, 2 * Rr], [0, (top_y + bot_y) / 2, 0], 'main' if k % 2 else 'accent', 'Fabric',
+                       profile=prof, phi=[k * 45, 45], seg=8, double=True))
+        for k in range(n):                                                        # ribs along the seams, tips, stretchers
+            a = math.radians(k * 45)
+            ca, sa = math.cos(a), math.sin(a)
+            pts = [[ca * r_ * 2 * Rr, (top_y + bot_y) / 2 + y_ * H, -sa * r_ * 2 * Rr] for r_, y_ in prof[1:]]
+            d += poly(pts, 0.035, RIB, 'Metal')
+            d.append(P('Lathe', [0.12, 0.3, 0.12], [pts[-1][0] * 1.01, pts[-1][1] + 0.12, pts[-1][2] * 1.01], [240, 240, 240], 'Shiny', profile=[[0.5, -0.5], [0.2, 0.5], [0, 0.5], [0, -0.5]]))
+            d.append(seg([0, -1.1, 0], [pts[2][0] * 1.0, pts[2][1] + 0.05, pts[2][2]], 0.025, RIB, 'Metal'))
+        d.append(P('Lathe', [0.16, 0.5, 0.16], [0, bot_y - 0.2, 0], [240, 240, 240], 'Shiny', profile=[[0.5, 0.5], [0.4, -0.2], [0, -0.5], [0, 0.5]]))   # the ferrule, pointing down
         rnd = random.Random(2)
-        for k in range(14):                                                # coins collected in the bowl
-            u, a = 0.2 + rnd.random() * 0.9, rnd.random() * 6.28
-            d += coin(math.cos(a) * u, 3.9 + u * 0.55, math.sin(a) * u, (rnd.uniform(-25, 25), rnd.uniform(-25, 25)), 0.8)
+        for k in range(18):                                                       # coins collected in the bowl
+            a, u = rnd.random() * 6.28, 0.25 + rnd.random() * 0.95
+            y = bot_y + (u / Rr) ** 1.6 * H * 0.9 + 0.1
+            d += coin_parts((math.cos(a) * u, y, math.sin(a) * u), _n([-math.cos(a) * 0.4, 1, -math.sin(a) * 0.4]), s=0.85, spin=rnd.random() * 6)
         return d
 
     M['umbrella_up'] = umbrella_up()
 
-    # ---- buckets (Bea's pink sand bucket; full of coins / candy)
+    # ------------------------------------------------------------------ candy
+    CANDY = [[255, 64, 90], [60, 190, 255], [255, 206, 40], [120, 214, 70], [190, 100, 255], [255, 140, 40]]
+
+    def wrapped(c, color, axis, s=1.0):
+        """a round sweet in a twist wrapper: glossy body, shine, pleated frilly ends"""
+        X = _n(axis)
+        out = [P('Ball', [0.6 * s, 0.46 * s, 0.46 * s], list(c), color, 'Shiny', rot=axis_rot(X))]
+        for sg in (-1, 1):
+            e = [c[i] + X[i] * sg * 0.32 * s for i in range(3)]
+            f = [c[i] + X[i] * sg * 0.5 * s for i in range(3)]
+            out.append(seg(e, [c[i] + X[i] * sg * 0.4 * s for i in range(3)], 0.07 * s, color, 'Shiny'))   # the twist
+            out.append(P('Cone', [0.24 * s, 0.4 * s, 0.4 * s], f, color, 'Shiny', rot=axis_rot([-sg * q for q in X]), sides=9, top=0.1, transp=0.15))   # the frill
+        return out
+
+    def peppermint(c, s=1.0):
+        out = [P('Lathe', [0.62 * s, 0.22 * s, 0.62 * s], list(c), [250, 250, 250], 'Shiny', profile=[[0, -0.5], [0.42, -0.45], [0.5, 0], [0.42, 0.45], [0, 0.5]], seg=28)]
+        for k in range(6):                                                      # red swirl wedges on top
+            a = k * math.pi / 3
+            out.append(P('Block', [0.26 * s, 0.02 * s, 0.07 * s], [c[0] + math.cos(a) * 0.15 * s, c[1] + 0.105 * s, c[2] + math.sin(a) * 0.15 * s], [220, 30, 40], 'Shiny', rot=[0, -math.degrees(a) - 25, 0]))
+        return out
+
+    def lollipop(c, color, s=1.0):
+        out = [P('Cylinder', [0.14 * s, 0.9 * s, 0.9 * s], [c[0], c[1] + 0.07 * s, c[2]], color, 'Shiny', rot=[0, 0, 90])]
+        for j in range(3):                                                      # the white spiral
+            out.append(P('Torus', [(0.25 + j * 0.2) * s] * 3, [c[0], c[1] + 0.15 * s, c[2]], [250, 250, 250], 'Shiny', rot=[90, 0, j * 60], tube=0.07, arc=300, seg=24))
+        out.append(seg([c[0] + 0.42 * s, c[1] + 0.06 * s, c[2]], [c[0] + 1.3 * s, c[1] + 0.05 * s, c[2] + 0.2 * s], 0.05 * s, [248, 248, 248]))
+        return out
+
+    def gumdrop(c, color, s=1.0):
+        return [P('Lathe', [0.44 * s, 0.4 * s, 0.44 * s], [c[0], c[1] + 0.2 * s, c[2]], color, 'Shiny', profile=[[0, -0.5], [0.5, -0.5], [0.42, 0.2], [0.2, 0.46], [0, 0.5]], seg=20)]
+
+    def candy_at(kind, c, k, rnd, s=1.0):
+        col = CANDY[k % len(CANDY)]
+        if kind == 0:
+            return wrapped((c[0], c[1] + 0.22 * s, c[2]), col, [math.cos(rnd.random() * 6.28), 0, math.sin(rnd.random() * 6.28)], s)
+        if kind == 1:
+            return peppermint((c[0], c[1] + 0.11 * s, c[2]), s)
+        if kind == 2:
+            return lollipop(c, col, s)
+        return gumdrop(c, col, s)
+
+    M['candy'] = wrapped((0, 0.22, 0), 'main', [1, 0, 0])
+    rnd = random.Random(8)
+    cp = []
+    for k in range(44):
+        cp += candy_at([0, 0, 1, 0, 3, 0, 2, 1][k % 8], (rnd.uniform(-3, 3), 0, rnd.uniform(-3, 3)), k, rnd)
+    M['candy_pile'] = cp
+
+    # ------------------------------------------------------------------ buckets
     def bucket(fill=None):
-        d = [P('Cone', [1.3, 1.5, 1.5], [0, 0.65, 0], 'main', rot=[0, 0, -90], sides=28, top=0.76),          # tapered (wide at the top)
-             P('Cylinder', [0.1, 1.56, 1.56], [0, 1.28, 0], 'accent', rot=[0, 0, 90]),                         # rolled rim
-             P('Cylinder', [0.04, 1.34, 1.34], [0, 1.25, 0], [120, 50, 80], rot=[0, 0, 90])]                   # the dark inside
-        d += [P('Block', [0.16, 0.3, 0.26], [s * 0.76, 1.12, 0], 'accent') for s in (-1, 1)]     # ears on the rim
-        for k in range(12):                                                # the wire handle, hooked into the ears
-            a0, a1 = math.radians(180 * k / 12), math.radians(180 * (k + 1) / 12)
-            x0, y0, x1, y1 = math.cos(a0) * 0.84, 1.16 + math.sin(a0) * 0.8, math.cos(a1) * 0.84, 1.16 + math.sin(a1) * 0.8
-            d.append(P('Cylinder', [math.hypot(x1 - x0, y1 - y0) * 1.15, 0.07, 0.07], [(x0 + x1) / 2, (y0 + y1) / 2, 0], [236, 236, 240], 'Metal',
-                       rot=[0, 0, math.degrees(math.atan2(y1 - y0, x1 - x0))]))
+        prof = [[0, -0.5], [0.33, -0.5], [0.36, -0.47], [0.47, 0.38], [0.5, 0.4], [0.51, 0.47], [0.48, 0.5], [0.45, 0.47], [0.44, 0.42], [0.32, -0.42], [0, -0.42]]
+        d = [P('Lathe', [1.6, 1.4, 1.6], [0, 0.7, 0], 'main', 'Shiny', profile=prof, seg=40)]
+        for y, r in ((0.35, 0.62), (0.9, 0.70)):                               # moulded ridges, on the wall
+            d.append(P('Torus', [2 * r, 2 * r, 2 * r], [0, y, 0], 'main', 'Shiny', rot=[90, 0, 0], tube=0.028 / (2 * r), seg=40))
+        for k in range(5):                                                     # a starfish moulded on the side
+            a = math.radians(k * 72 + 90)
+            d.append(P('Ball', [0.1, 0.34, 0.06], [math.cos(a) * 0.12, 0.62 + math.sin(a) * 0.12, -0.72], 'accent', 'Shiny', rot=[0, 0, k * 72]))
+        for s_ in (-1, 1):
+            d.append(P('Block', [0.12, 0.26, 0.2], [s_ * 0.78, 1.25, 0], 'accent', 'Shiny'))                    # handle lugs
+        d.append(P('Torus', [1.6, 1.4, 1.6], [0, 1.27, 0], [238, 238, 242], 'Metal', tube=0.022, arc=180, seg=32))   # wire handle (up over the top)
         if fill == 'gold':
+            d.append(P('Lathe', [1.4, 0.5, 1.4], [0, 1.3, 0], GOLD_DD, 'Gold', profile=[[0, 0.5], [0.3, 0.42], [0.5, -0.1], [0.5, -0.5], [0, -0.5]]))
             rnd = random.Random(4)
-            d.append(P('Ball', [1.3, 0.5, 1.3], [0, 1.28, 0], GOLD_D, 'Metal'))
-            for k in range(16):
-                u, a = math.sqrt(rnd.random()) * 0.55, rnd.random() * 6.28
-                d += coin(math.cos(a) * u, 1.35 + (0.55 - u) * 0.3, math.sin(a) * u, (rnd.uniform(-30, 30), rnd.uniform(-30, 30)), 0.75)
+            for k in range(22):
+                a, u = rnd.random() * 6.28, math.sqrt(rnd.random()) * 0.58
+                d += coin_parts((math.cos(a) * u, 1.42 + (0.58 - u) * 0.36, math.sin(a) * u), _n([math.cos(a) * u, 1, math.sin(a) * u]), s=0.8, spin=rnd.random() * 6)
         if fill == 'candy':
+            d.append(P('Lathe', [1.4, 0.5, 1.4], [0, 1.3, 0], [255, 150, 190], 'Shiny', profile=[[0, 0.5], [0.3, 0.42], [0.5, -0.1], [0.5, -0.5], [0, -0.5]]))
             rnd = random.Random(6)
-            d.append(P('Ball', [1.3, 0.5, 1.3], [0, 1.28, 0], [255, 120, 170]))
-            for k in range(12):
-                u, a = math.sqrt(rnd.random()) * 0.5, rnd.random() * 6.28
-                d += candy_parts(math.cos(a) * u, 1.42 + (0.5 - u) * 0.3, math.sin(a) * u, CANDY[k % len(CANDY)], rnd.uniform(0, 180), 0.8)
-        return d
-
-    # ---- wrapped candy (a round sweet with twisted wrapper ends)
-    CANDY = [[255, 70, 90], [70, 200, 255], [255, 210, 40], [140, 220, 80], [200, 110, 255], [255, 140, 40]]
-
-    def candy_parts(x, y, z, c, yaw=0.0, s=1.0):
-        ca, sa = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
-        d = [P('Ball', [0.5 * s, 0.4 * s, 0.4 * s], [x, y + 0.2 * s, z], c, rot=[0, -yaw, 0]),
-             P('Ball', [0.18 * s, 0.1 * s, 0.38 * s], [x, y + 0.36 * s, z], [255, 255, 255], transp=0.3, rot=[0, -yaw, 0])]   # shine stripe
-        for sgn in (-1, 1):
-            d.append(P('Cone', [0.34 * s, 0.4 * s, 0.4 * s], [x + sgn * ca * 0.36 * s, y + 0.2 * s, z + sgn * sa * 0.36 * s], c,
-                       rot=[0, -yaw + (180 if sgn < 0 else 0), 0], sides=6, top=0.05))
-            d.append(P('Cone', [0.2 * s, 0.34 * s, 0.34 * s], [x + sgn * ca * 0.56 * s, y + 0.2 * s, z + sgn * sa * 0.56 * s], c,
-                       rot=[0, -yaw + (0 if sgn < 0 else 180), 0], sides=6, top=0.1))        # the frilly flared end
+            for k in range(14):
+                a, u = rnd.random() * 6.28, math.sqrt(rnd.random()) * 0.52
+                d += candy_at([0, 1, 0, 3, 0, 2][k % 6], (math.cos(a) * u, 1.4 + (0.52 - u) * 0.3, math.sin(a) * u), k, rnd, 0.5)
         return d
 
     M['bucket'] = bucket()
     M['bucket_gold'] = bucket('gold')
     M['bucket_candy'] = bucket('candy')
-    M['candy'] = candy_parts(0, 0, 0, 'main')
-    rnd = random.Random(8)
-    cp = []
-    for k in range(40):
-        cp += candy_parts(rnd.uniform(-3, 3), 0, rnd.uniform(-3, 3), CANDY[k % len(CANDY)], rnd.uniform(0, 180))
-    M['candy_pile'] = cp
 
-    # ---- Leo's net "as big as a car": a long gold handle, a big gold hoop, a deep white mesh bag (origin = grip, handle up +Y)
+    # ------------------------------------------------------------------ Leo's car-sized net
     def net():
-        d = [P('Cylinder', [6.0, 0.24, 0.24], [0, 2.6, 0], GOLD, 'Metal', rot=[0, 0, 90]),
-             P('Cylinder', [0.9, 0.34, 0.34], [0, 0.0, 0], [30, 30, 34], 'SmoothPlastic', rot=[0, 0, 90])]   # rubber grip
-        hy, HR = 5.6 + 2.4, 2.4
-        for k in range(24):                                               # the hoop, in the XY plane above the handle
-            a0, a1 = math.radians(k * 15 - 90), math.radians((k + 1) * 15 - 90)
-            x0, y0, x1, y1 = HR * math.cos(a0), hy + HR * math.sin(a0), HR * math.cos(a1), hy + HR * math.sin(a1)
-            d.append(P('Cylinder', [math.hypot(x1 - x0, y1 - y0) * 1.15, 0.24, 0.24], [(x0 + x1) / 2, (y0 + y1) / 2, 0], GOLD, 'Metal',
-                       rot=[0, 0, math.degrees(math.atan2(y1 - y0, x1 - x0))]))
-        # the bag: a deep cone of mesh hanging back (+Z) from the hoop, drawn as see-through cloth + a grid of cords
-        d.append(P('Cone', [3.6, HR * 2, HR * 2], [0, hy, 1.8], [250, 250, 250], 'Fabric', rot=[0, -90, 0], sides=24, top=0.12, transp=0.55))
-        for k in range(12):                                               # cords running back to the bottom of the bag
-            a = math.radians(k * 30)
-            x0, y0 = HR * math.cos(a), hy + HR * math.sin(a)
-            x1, y1 = HR * 0.12 * math.cos(a), hy + HR * 0.12 * math.sin(a)
-            L = math.sqrt((x1 - x0) ** 2 + (y1 - y0) ** 2 + 3.6 ** 2)
-            yaw = math.degrees(math.atan2(-(3.6), x1 - x0)); pitch = math.degrees(math.asin((y1 - y0) / L))
-            d.append(P('Cylinder', [L, 0.06, 0.06], [(x0 + x1) / 2, (y0 + y1) / 2, 1.8], [236, 236, 236], 'Fabric', rot=[0, yaw, pitch]))
-        for j in range(1, 4):                                             # rings of cord across the bag
-            rr, zz = HR * (1 - j * 0.22), j * 0.9
-            for k in range(16):
-                a0, a1 = math.radians(k * 22.5), math.radians((k + 1) * 22.5)
-                x0, y0, x1, y1 = rr * math.cos(a0), hy + rr * math.sin(a0), rr * math.cos(a1), hy + rr * math.sin(a1)
-                d.append(P('Cylinder', [math.hypot(x1 - x0, y1 - y0) * 1.1, 0.06, 0.06], [(x0 + x1) / 2, (y0 + y1) / 2, zz], [236, 236, 236], 'Fabric',
-                           rot=[0, 0, math.degrees(math.atan2(y1 - y0, x1 - x0))]))
+        BLK, MESH = [28, 28, 32], [246, 246, 246]
+        d = [P('Lathe', [0.36, 1.3, 0.36], [0, 0.0, 0], BLK, 'Fabric', profile=[[0.5, -0.5], [0.5, 0.5], [0, 0.5], [0, -0.5]], seg=20),   # foam grip
+             P('Lathe', [0.4, 0.16, 0.4], [0, -0.7, 0], BLK, 'Shiny', profile=[[0.5, -0.5], [0.5, 0.3], [0.2, 0.5], [0, 0.5], [0, -0.5]])]   # end cap
+        for k in range(6):
+            d.append(P('Torus', [0.37, 0.37, 0.37], [0, -0.5 + k * 0.2, 0], BLK, 'Fabric', rot=[90, 0, 0], tube=0.08))   # grip ridges
+        for k, (y0, y1, r) in enumerate(((0.65, 3.0, 0.15), (3.0, 5.2, 0.13), (5.2, 7.0, 0.11))):   # telescopic gold pole + collars
+            d.append(seg([0, y0, 0], [0, y1, 0], r, GOLD, 'Gold'))
+            d.append(P('Lathe', [r * 2 + 0.1, 0.24, r * 2 + 0.1], [0, y0 + 0.12, 0], BLK, 'Shiny', profile=[[0.5, -0.5], [0.5, 0.5], [0, 0.5], [0, -0.5]]))
+        HR, hy = 2.45, 7.0 + 2.45 + 0.25
+        d += poly([[0, 7.0, 0], [-0.35, 7.25, 0]], 0.1, GOLD_D, 'Gold') + poly([[0, 7.0, 0], [0.35, 7.25, 0]], 0.1, GOLD_D, 'Gold')   # the yoke
+        d.append(P('Torus', [2 * HR, 2 * HR, 2 * HR], [0, hy, 0], GOLD, 'Gold', tube=0.07 / (2 * HR), seg=56))          # the hoop (XY plane)
+        d.append(P('Torus', [2 * HR + 0.04, 2 * HR + 0.04, 2 * HR + 0.04], [0, hy, 0.05], MESH, 'Fabric', tube=0.06 / (2 * HR), seg=56))   # cord lashing round it
+        DEP = 3.9
+        def bag(t, th):                                                          # the deep rounded bag behind the hoop (+Z)
+            rr = HR * math.sqrt(max(0.0, 1 - t ** 1.35)) * 0.98 + 0.08 * (1 - t)
+            return [math.cos(th) * rr, hy + math.sin(th) * rr - 0.35 * t, DEP * t]
+        NL, NS = 18, 9
+        for sgn in (-1, 1):                                                      # diamond mesh: cords spiralling both ways
+            for j in range(NL):
+                pts = [bag(k / NS * 0.96, j * 2 * math.pi / NL + sgn * k / NS * 1.6) for k in range(NS + 1)]
+                d += poly(pts, 0.022, MESH, 'Fabric', joints=False)
+        d.append(P('Lathe', [2 * HR, DEP, 2 * HR], [0, hy - 0.18, DEP / 2], MESH, 'Fabric', rot=[90, 0, 0], transp=0.86, double=True,
+                   profile=[[0.49, -0.5]] + [[0.49 * math.sqrt(max(0.0, 1 - (k / 8) ** 1.35)) + 0.01, -0.5 + k / 8] for k in range(1, 9)], seg=36))   # faint mesh sheen
+        rnd = random.Random(12)
+        for k in range(9):                                                       # a few coins caught at the bottom of the bag
+            a, u = rnd.random() * 6.28, rnd.random() * 0.5
+            p = bag(0.88, a)
+            d += coin_parts((p[0] * 0.4 + math.cos(a) * u * 0.3, hy - 1.0 + rnd.random() * 0.3, DEP * 0.84 + rnd.uniform(-0.2, 0.2)), _n([rnd.uniform(-0.5, 0.5), 1, -0.6]), s=0.9, spin=rnd.random() * 6)
         return d
 
     M['net'] = net()
 
-    # ---- Grandpa's 1979 wheelbarrow, heaped with gold
+    # ------------------------------------------------------------------ Grandpa's 1979 wheelbarrow, heaped with gold
     def wheelbarrow():
-        RD, WD = [190, 50, 40], [70, 50, 34]
-        d = [P('Block', [2.6, 0.12, 3.4], [0, 1.6, 0.2], RD, 'Metal'),                                # tray bottom
-             P('Block', [2.6, 1.1, 0.12], [0, 2.1, -1.55], RD, 'Metal', rot=[-24, 0, 0]),             # front (sloped)
-             P('Block', [2.6, 1.0, 0.12], [0, 2.1, 1.9], RD, 'Metal'),                                # back
-             P('Block', [0.12, 1.0, 3.5], [-1.3, 2.1, 0.2], RD, 'Metal', rot=[0, 0, -12]),
-             P('Block', [0.12, 1.0, 3.5], [1.3, 2.1, 0.2], RD, 'Metal', rot=[0, 0, 12]),
-             P('Cylinder', [0.4, 1.4, 1.4], [0, 0.7, -2.4], [30, 30, 32], 'SmoothPlastic'),             # wheel
-             P('Cylinder', [0.44, 0.5, 0.5], [0, 0.7, -2.4], [160, 160, 166], 'Metal')]               # hub
-        for s in (-1, 1):
-            d += [P('Block', [0.2, 0.2, 5.6], [s * 0.9, 1.4, 0.6], WD, 'Wood', rot=[-8, 0, 0]),        # handles
-                  P('Cylinder', [0.6, 0.26, 0.26], [s * 0.9, 1.75, 3.5], [30, 30, 34], rot=[0, 90, 0]),   # grips
-                  P('Block', [0.16, 1.4, 0.16], [s * 0.9, 0.75, 1.6], WD, 'Wood')]                    # legs
-        pile = coin_pile(w=2.6, h=1.2, n=38, seed=11)
+        RD, RD_D, FR, RUST = [188, 44, 36], [150, 32, 28], [44, 44, 48], [120, 62, 30]
+        d = []
+        # the steel tub: one pressed shell (wall + rolled rim + inner wall + floor), oval, a little deeper at the front
+        y0, y1 = 1.45, 2.65
+        tub = [[0, -0.5], [0.34, -0.5], [0.4, -0.44], [0.47, 0.3], [0.5, 0.44], [0.5, 0.5], [0.47, 0.5], [0.45, 0.34], [0.38, -0.4], [0.32, -0.44], [0, -0.44]]
+        d.append(P('Lathe', [3.0, y1 - y0, 3.9], [0, (y0 + y1) / 2, -0.25], RD, 'Metal', profile=tub, seg=40))
+        d.append(P('Torus', [3.0, 3.9, 3.0], [0, y1 - 0.02, -0.25], RD_D, 'Metal', rot=[90, 0, 0], tube=0.05 / 3.0, seg=48))   # rolled rim
+        # the wheel: a fat tyre with tread, a rim, spokes, a hub, an axle in fork brackets
+        wz, wr = -2.55, 0.78
+        d.append(P('Torus', [2 * wr - 0.2, 2 * wr - 0.2, 2 * wr - 0.2], [0, wr, wz], [30, 30, 32], 'SmoothPlastic', rot=[0, 90, 0], tube=0.2 / (2 * wr - 0.2), seg=36))
+        for k in range(18):
+            a = k * math.pi / 9
+            d.append(P('Block', [0.34, 0.05, 0.1], [0, wr + math.sin(a) * (wr - 0.02), wz + math.cos(a) * (wr - 0.02)], [22, 22, 24], rot=[-math.degrees(a), 0, 0]))
+        d.append(P('Cylinder', [0.26, 0.86, 0.86], [0, wr, wz], [200, 200, 206], 'Metal'))
+        for k in range(6):
+            a = k * math.pi / 3
+            d.append(seg([0, wr, wz], [0, wr + math.sin(a) * 0.42, wz + math.cos(a) * 0.42], 0.04, [170, 170, 176], 'Metal'))
+        d.append(P('Cylinder', [0.6, 0.3, 0.3], [0, wr, wz], [90, 90, 96], 'Metal'))
+        for s_ in (-1, 1):
+            d.append(seg([s_ * 0.3, wr, wz], [s_ * 0.55, y0 - 0.2, -0.8], 0.06, FR, 'Metal'))   # fork
+            # handles: from the fork, under the tub, out the back to the grips
+            d += poly([[s_ * 0.55, y0 - 0.2, -0.8], [s_ * 0.85, y0 - 0.25, 1.0], [s_ * 1.0, 1.75, 3.6]], 0.09, [96, 64, 40], 'Wood')
+            d.append(P('Lathe', [0.26, 0.8, 0.26], [s_ * 1.02, 1.8, 3.95], FR, 'Fabric', rot=[90, 0, 0], profile=[[0.5, -0.5], [0.5, 0.5], [0.3, 0.5], [0, 0.5], [0, -0.5]]))   # grips
+            d += poly([[s_ * 0.85, y0 - 0.25, 1.0], [s_ * 0.9, 0.05, 1.3]], 0.07, FR, 'Metal')                              # legs
+            d.append(P('Block', [0.3, 0.08, 0.6], [s_ * 0.9, 0.04, 1.3], FR, 'Metal'))
+        pile = coin_pile(w=2.25, h=1.0, n1=44, n2=14, seed=11, strays=0, stacks=0)
         for p in pile:
-            q = dict(p); q['pos'] = [p['pos'][0], p['pos'][1] + 2.1, p['pos'][2] * 1.2 + 0.2]
+            q = dict(p); q['pos'] = [p['pos'][0] * 0.95, p['pos'][1] + y1 - 0.42, p['pos'][2] * 1.25 - 0.25]
             d.append(q)
         return d
 
     M['wheelbarrow_gold'] = wheelbarrow()
 
-    # ---- door close-ups: Ren's cheap plastic doorknob vs a neighbour's gold one (a door section 3 wide, knob at the middle)
+    # ------------------------------------------------------------------ doorknob close-ups
     def knob(gold):
-        DOOR = [150, 120, 92] if not gold else [40, 60, 110]
-        d = [P('Block', [3.0, 3.4, 0.3], [0, 1.7, 0.15], DOOR, 'Wood')]
-        for (x, y) in ((-0.8, 2.6), (0.8, 2.6), (-0.8, 0.8), (0.8, 0.8)):
-            d.append(P('Block', [1.1, 1.3, 0.06], [x - 0.3, y, -0.03], [d_ * 0.85 for d_ in DOOR], 'Wood'))   # panels
+        DOOR = [150, 116, 86] if not gold else [32, 52, 104]
+        d = [P('Block', [3.0, 3.6, 0.3], [0, 1.8, 0.15], DOOR, 'Wood')]
+        for (x, y) in ((-0.75, 2.7), (-0.75, 0.9)):                                    # raised panels with mouldings
+            d.append(P('Block', [1.15, 1.35, 0.06], [x, y, -0.03], [v * 0.9 for v in DOOR], 'Wood'))
+            d.append(P('Block', [0.95, 1.15, 0.05], [x, y, -0.07], [v * 1.04 for v in DOOR], 'Wood'))
+        kx, ky = 0.85, 1.75
         if gold:
-            d += [P('Block', [0.5, 1.4, 0.08], [0.9, 1.7, -0.04], GOLD_D, 'Metal'),                          # ornate backplate
-                  P('Cylinder', [0.3, 0.3, 0.3], [0.9, 1.7, -0.22], GOLD, 'Metal', rot=[0, 90, 0]),
-                  P('Ball', [0.72, 0.72, 0.6], [0.9, 1.7, -0.56], GOLD, 'Metal'),
-                  P('Ball', [0.16, 0.3, 0.06], [0.76, 1.84, -0.84], [255, 250, 220], 'Neon'),                   # glint
-                  P('Ball', [0.2, 0.2, 0.12], [0.9, 2.25, -0.1], GOLD_L, 'Metal'), P('Ball', [0.2, 0.2, 0.12], [0.9, 1.15, -0.1], GOLD_L, 'Metal')]
+            d += [P('Block', [0.56, 1.6, 0.08], [kx, ky - 0.15, -0.04], GOLD_D, 'Gold'),
+                  P('Block', [0.46, 1.5, 0.04], [kx, ky - 0.15, -0.09], GOLD, 'Gold'),
+                  P('Lathe', [0.82, 0.62, 0.82], [kx, ky, -0.42], GOLD, 'Gold', rot=[-90, 0, 0],
+                    profile=[[0.0, -0.5], [0.18, -0.5], [0.12, -0.2], [0.14, -0.05], [0.42, 0.1], [0.5, 0.28], [0.42, 0.46], [0.0, 0.5]], seg=40),
+                  P('Torus', [0.62, 0.62, 0.62], [kx, ky, -0.48], GOLD_D, 'Gold', tube=0.04, seg=32),
+                  P('Lathe', [0.24, 0.12, 0.24], [kx, ky - 0.55, -0.12], [40, 30, 20], rot=[-90, 0, 0], profile=[[0, -0.5], [0.5, -0.5], [0.5, 0.5], [0, 0.5]])]   # keyhole
+            for y_ in (ky + 0.5, ky - 0.85):
+                d.append(P('Ball', [0.12, 0.12, 0.08], [kx, y_, -0.12], GOLD_L, 'Gold'))
         else:
-            d += [P('Cylinder', [0.08, 0.6, 0.6], [0.9, 1.7, -0.04], [238, 232, 216], rot=[0, 90, 0]),          # thin plastic rose
-                  P('Cylinder', [0.28, 0.22, 0.22], [0.9, 1.7, -0.2], [238, 232, 216], rot=[0, 90, 0]),
-                  P('Ball', [0.64, 0.64, 0.5], [0.9, 1.7, -0.5], [242, 236, 220]),                             # the knob: dull cream plastic
-                  P('Cylinder', [0.02, 0.66, 0.52], [0.9, 1.7, -0.5], [205, 198, 180], rot=[0, 90, 0]),           # moulding seam
-                  P('Block', [0.3, 0.04, 0.02], [0.9, 1.52, -0.76], [196, 188, 170]),                             # a scratch
-                  P('Block', [0.22, 0.22, 0.02], [0.92, 1.36, -0.06], [60, 50, 40])]                               # keyhole
+            CR = [236, 228, 204]
+            d += [P('Lathe', [0.66, 0.1, 0.66], [kx, ky, -0.05], CR, 'SmoothPlastic', rot=[-90, 0, 0], profile=[[0, -0.5], [0.5, -0.5], [0.46, 0.5], [0, 0.5]]),   # thin rose
+                  P('Lathe', [0.62, 0.62, 0.62], [kx, ky, -0.4], CR, 'SmoothPlastic', rot=[-90, 0, 0],
+                    profile=[[0.0, -0.5], [0.12, -0.5], [0.1, -0.2], [0.36, -0.05], [0.5, 0.18], [0.44, 0.44], [0.0, 0.5]], seg=24),
+                  P('Torus', [0.6, 0.6, 0.6], [kx, ky, -0.4], [208, 198, 172], tube=0.012, seg=24),   # moulding seam
+                  P('Block', [0.28, 0.025, 0.02], [kx - 0.06, ky - 0.12, -0.68], [196, 186, 160], rot=[0, 0, 24]),   # scuffs
+                  P('Block', [0.18, 0.025, 0.02], [kx + 0.08, ky + 0.1, -0.7], [196, 186, 160], rot=[0, 0, -12]),
+                  P('Block', [0.06, 0.16, 0.02], [kx, ky, -0.725], [140, 130, 110])]                                                 # push-button lock
         return d
 
     M['knob_plastic'] = knob(False)
     M['knob_gold'] = knob(True)
 
-    # ---- the plinth under the Mayor's gold statue (statue = his actor, statue: true, scale ~3.4, standing on top at h 3.0)
-    ST, ST_D = [214, 208, 196], [176, 170, 160]
-    M['statue_base'] = [P('Block', [9.0, 0.8, 9.0], [0, 0.4, 0], ST_D, 'Marble'),
-                        P('Block', [7.6, 1.6, 7.6], [0, 1.6, 0], ST, 'Marble'),
-                        P('Block', [8.2, 0.6, 8.2], [0, 2.7, 0], ST_D, 'Marble'),
-                        P('Block', [4.6, 1.0, 0.1], [0, 1.6, -3.85], GOLD, 'Metal', text={'text': 'OUR MAYOR', 'color': [70, 46, 10], 'bg': GOLD}),
-                        P('Block', [4.9, 1.3, 0.06], [0, 1.6, -3.82], GOLD_D, 'Metal')]
+    # ------------------------------------------------------------------ the statue plinth
+    ST, ST_D = [222, 216, 204], [184, 178, 166]
+    sb = [P('Block', [10.4, 0.5, 10.4], [0, 0.25, 0], ST_D, 'Marble'),                                   # bottom step
+          P('Block', [9.2, 0.5, 9.2], [0, 0.75, 0], ST, 'Marble'),
+          P('Block', [7.6, 2.0, 7.6], [0, 2.0, 0], ST, 'Marble'),                                      # the die
+          P('Block', [8.2, 0.3, 8.2], [0, 1.15, 0], ST_D, 'Marble'),                                   # base moulding
+          P('Block', [8.2, 0.3, 8.2], [0, 3.15, 0], ST_D, 'Marble'),                                   # cornice
+          P('Block', [7.8, 0.3, 7.8], [0, 3.45, 0], ST, 'Marble')]
+    sb += [P('Block', [5.0, 1.3, 0.08], [0, 2.05, -3.84], GOLD_D, 'Gold'),
+           P('Block', [4.7, 1.0, 0.06], [0, 2.05, -3.9], GOLD, 'Gold', text={'text': 'OUR MAYOR', 'color': [92, 60, 10], 'bg': GOLD})]
+    for x in (-2.3, 2.3):
+        sb.append(P('Ball', [0.16, 0.16, 0.08], [x, 2.55, -3.9], GOLD_L, 'Gold'))
+    M['statue_base'] = sb
 
-    # ---- the TV with the weather forecast (a set in the living room / the kitchen)
+    # ------------------------------------------------------------------ the TV with the forecast
     def tv(pct):
-        d = [P('Block', [5.2, 3.2, 0.3], [0, 3.6, 0], [24, 24, 28]),                                     # the TV
-             P('Block', [4.8, 2.8, 0.04], [0, 3.6, -0.17], [40, 150, 230], 'Neon',
-               text={'text': f'TOMORROW\n{pct}% GOLD', 'color': [255, 230, 80], 'bg': [30, 110, 210]}),
-             P('Block', [0.4, 1.4, 0.3], [0, 1.4, 0.2], [40, 40, 44], 'Metal'),
-             P('Block', [2.0, 0.12, 1.0], [0, 0.7, 0.2], [40, 40, 44], 'Metal'),
-             P('Block', [4.0, 0.7, 1.4], [0, 0.35, 0.2], [96, 70, 50], 'Wood')]                         # TV cabinet
-        for k in range(3):                                                 # coin icons raining on the forecast
-            d += [P('Cylinder', [0.02, 0.4, 0.4], [-1.6 + k * 1.6, 2.65, -0.2], GOLD, 'Neon', rot=[0, 90, 0])]
+        img = f'/stories/09_gold_rain/assets/forecast_{pct}.jpg'
+        d = [P('Block', [5.6, 3.3, 0.22], [0, 3.75, 0], [18, 18, 22], 'Shiny'),                            # thin bezel
+             P('Block', [5.36, 3.06, 0.02], [0, 3.75, -0.115], [30, 110, 210], 'Neon', text={'text': '', 'image': img, 'bg': [30, 110, 210]}),
+             P('Block', [0.8, 0.06, 0.02], [0, 2.17, -0.115], [200, 200, 206], 'Metal'),                    # logo strip
+             P('Block', [0.5, 1.4, 0.12], [0, 1.6, 0.15], [170, 170, 176], 'Metal'),                        # stand
+             P('Block', [2.2, 0.08, 1.0], [0, 0.92, 0.15], [170, 170, 176], 'Metal'),
+             P('Block', [4.4, 0.08, 1.6], [0, 0.84, 0.2], [70, 50, 36], 'Wood'),                            # cabinet top
+             P('Block', [4.2, 0.8, 1.5], [0, 0.4, 0.2], [96, 70, 50], 'Wood')]
+        for x in (-1.05, 1.05):
+            d += [P('Block', [2.0, 0.66, 0.02], [x, 0.42, -0.56], [110, 82, 58], 'Wood'), P('Block', [0.3, 0.05, 0.05], [x, 0.6, -0.59], [200, 190, 160], 'Metal')]
         return d
 
     M['tv_70'] = tv(70)

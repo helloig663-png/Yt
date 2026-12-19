@@ -467,3 +467,17 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - `turnaround.py`: the sheet's lawn is at y 0 (map floors at 0.2), so props there need "y": -0.2 or small ones hover; the lawn
   ends after ~15 items (white ground): split long prop lists into several sheets. Extras can be any actor spec and stand at "h".
 - Engine: actor spec `statue: true` (or a colour) turns a character into a solid polished-metal statue (the Mayor's gold statue).
+- **"Revamp all of them to make them very good"** (props round 2). What made the difference:
+  - Engine shapes `Lathe` (any turned profile [[r,y],...], optional `phi` sector; the engine flips a profile traced the wrong
+    way so faces point out; UVs at stud scale) and `Torus` (`tube`, `arc`). Round things (coins, buckets, sacks, bowls, tubs,
+    knobs, rings, rims, the hook's bend and eye) must be smooth turned shapes, not stacks of balls and boxes.
+  - Materials `Gold` (metal + its own soft sky environment map, `goldEnv()`), `Burlap` / `Fabric` (woven, 1024 px so threads
+    are small), `Shiny` (glossy plastic). Bright environments wash gold out to cream: keep the env darkish and the gold deep
+    ([238,168,34]). `statue: true` actors use the same gold.
+  - An umbrella upside down = the crook handle UP, the canopy a bowl hanging below it (8 alternating panels, ribs, tips, a
+    ferrule pointing down), coins lying in the bowl. A coin = a raised rim, a sunken field, a reeded edge, an embossed emblem.
+    A pile = coins lying ON the slope (tilted to the surface) in two layers, some on edge, short stacks and strays. A net =
+    telescopic pole, foam grip, yoke, lashed hoop, a deep bag of crossing spiral cords (diamond mesh).
+  - Flat parallelogram panels for a tapered box (a wheelbarrow tub) left seams and let coins poke through: a single Lathe shell
+    with a Torus rim is cleaner. Balls stuck on a surface for "rust" or "patches" read as blobs: leave them off.
+  - Screens and signs with real graphics: draw them with PIL (`make_assets.py`) and put them on a part with `text.image`.

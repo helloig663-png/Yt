@@ -132,6 +132,24 @@ function materialTexture(mat, color) {
         g.fillStyle = `rgba(60,40,25,${0.18 + R() * 0.25})`; g.beginPath(); g.ellipse(R() * S, R() * S, 2 + R() * 7, 1.5 + R() * 4, R() * 3, 0, 7); g.fill();
       }
     });
+  } else if (mat === 'Gold') {      // polished gold: fine brushed streaks, a few soft worn patches (the shine comes from goldEnv)
+    t = canvasTex(256, (g, S) => {
+      g.fillStyle = base; g.fillRect(0, 0, S, S);
+      blotches(g, S, 26, R, 0.07, 0.08, 40);
+      for (let i = 0; i < 900; i++) { const y = R() * S, a = 0.03 + R() * 0.05; g.fillStyle = R() < 0.4 ? `rgba(255,240,190,${a})` : `rgba(90,50,0,${a * 1.4})`; g.fillRect(R() * S, y, 6 + R() * 30, 1); }
+    });
+  } else if (mat === 'Burlap' || mat === 'Fabric') {   // woven cloth: over-under threads (burlap coarse and hairy, fabric fine)
+    t = canvasTex(1024, (g, S) => {
+      g.fillStyle = base; g.fillRect(0, 0, S, S);
+      const step = mat === 'Burlap' ? 6 : 4;
+      for (let y = 0; y < S; y += step) for (let x = 0; x < S; x += step) {
+        const over = ((x + y) / step) % 2 === 0, k = 0.85 + R() * 0.3;
+        g.fillStyle = css(color.map((v) => v * k * (over ? 1.06 : 0.86)));
+        if (over) g.fillRect(x, y + 1, step, step - 2); else g.fillRect(x + 1, y, step - 2, step);
+      }
+      if (mat === 'Burlap') for (let i = 0; i < 1600; i++) { g.strokeStyle = `rgba(60,40,20,${0.12 + R() * 0.15})`; g.lineWidth = 0.8; const x = R() * S, y = R() * S; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R() - 0.5) * 14, y + (R() - 0.5) * 14); g.stroke(); }
+      blotches(g, S, 16, R, 0.07, 0.04, 50);
+    });
   } else if (mat === 'Grass') {
     t = canvasTex(512, (g, S) => {
       g.fillStyle = base; g.fillRect(0, 0, S, S);
@@ -158,6 +176,7 @@ const MAT_PROPS = {
   Cobblestone: { roughness: 0.92 }, LeadGlass: { roughness: 0.2, metalness: 0 }, Marble: { roughness: 0.25, metalness: 0.05 }, Sand: { roughness: 1 },
   Metal: { roughness: 0.45, metalness: 0.4 }, DiamondPlate: { roughness: 0.4, metalness: 0.5 },
   Glass: { roughness: 0.05, metalness: 0.3 }, Neon: { roughness: 1 }, Cardboard: { roughness: 0.9 },
+  Gold: { roughness: 0.26, metalness: 0.9 }, Burlap: { roughness: 1 }, Fabric: { roughness: 0.95 }, Shiny: { roughness: 0.18, metalness: 0.05 },
   Wet: { roughness: 0.38, metalness: 0 },   // soaked cloth: dark and glossy
   WetGloss: { roughness: 0.08, metalness: 0.1 },   // standing water / running wet tracks: near-mirror
 };
@@ -227,12 +246,26 @@ function materialBump(mat, color) {
   if (!_bumpCache.has(key)) { const t = canvasTex(512, (g, S) => masonry(g, S, rng(color[0] * 7 + color[1] * 13 + color[2] * 17 + 11), color, true)); t.colorSpace = THREE.NoColorSpace; _bumpCache.set(key, t); }
   return _bumpCache.get(key);
 }
+// a soft studio/sky environment for polished metal (gold): sky above, a bright horizon band, warm ground, two hot spots
+let _goldEnv = null;
+function goldEnv() {
+  if (_goldEnv) return _goldEnv;
+  const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 256);
+  gr.addColorStop(0, '#5f86c4'); gr.addColorStop(0.4, '#c9d8ec'); gr.addColorStop(0.5, '#f4f0e6'); gr.addColorStop(0.55, '#8a6c40'); gr.addColorStop(1, '#2a1c0c');
+  g.fillStyle = gr; g.fillRect(0, 0, 512, 256);
+  for (const [x, y, r] of [[120, 60, 26], [360, 90, 18], [250, 120, 60]]) { const h = g.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, 'rgba(255,255,255,1)'); h.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = h; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  _goldEnv = new THREE.CanvasTexture(c); _goldEnv.mapping = THREE.EquirectangularReflectionMapping; _goldEnv.colorSpace = THREE.SRGBColorSpace;
+  return _goldEnv;
+}
 function makeMaterial(color, mat, transp) {
   const p = MAT_PROPS[mat] || MAT_PROPS.SmoothPlastic;
   const map = materialTexture(mat, color);
   const m = new THREE.MeshStandardMaterial({ color: map ? 0xffffff : rgb(color), roughness: p.roughness, metalness: p.metalness || 0, map });
   if (mat === 'Neon') { m.emissive = rgb(color); m.emissiveIntensity = 0.5; }
   if (mat === 'Glass') { m.envMapIntensity = 1.0; }
+  if (mat === 'Gold') { m.envMap = goldEnv(); m.envMapIntensity = 1.0; m.emissive = rgb(color.map((v) => v * 0.06)); }
+  if (mat === 'Shiny') { m.envMap = goldEnv(); m.envMapIntensity = 0.35; }
   if (mat === 'LeadGlass') { m.emissive = new THREE.Color(1, 1, 1); m.emissiveMap = map; m.emissiveIntensity = 0.45; }   // old glass catching the sky: never a black hole
   const bump = materialBump(mat, color); if (bump) { m.bumpMap = bump; m.bumpScale = 3.0; }   // carved depth on castle stone
   if (transp) { m.transparent = true; m.opacity = 1 - transp; if (mat === 'Glass' || transp > 0.5) m.depthWrite = false; } // see-through glass must not hide what's inside it
@@ -310,6 +343,17 @@ function partGeometry(p) {
       pos.setXYZ(i, v.x * r, v.y * r, v.z * r);
     }
     g = g.toNonIndexed(); g.computeVertexNormals(); g.scale(sx, sy, sz);                 // flat facets, like split stone
+  }
+  else if (p.shape === 'Lathe') {  // a turned shape about Y from a profile [[r, y], ...] (unit: r <= 0.5, y -0.5..0.5): bowls, buckets, sacks, coins
+    let pr = p.profile.map(([r, y]) => new THREE.Vector2(Math.max(0.0001, r), y));
+    let area = 0; for (let i = 0; i < pr.length; i++) { const A = pr[i], B = pr[(i + 1) % pr.length]; area += A.x * B.y - B.x * A.y; }
+    if (area < 0) pr = pr.reverse();                  // traced the other way round: flip it so the faces point outward
+    const ph = p.phi || [0, 360];
+    g = new THREE.LatheGeometry(pr, p.seg || 40, ph[0] * DEG, ph[1] * DEG); g.scale(sx, sy, sz);
+    { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * Math.PI * sx * ph[1] / 360 / 8, uv.getY(i) * sy / 8); }   // textures at stud scale (1 tile = 8 studs)
+  }
+  else if (p.shape === 'Torus') {  // a ring in the XY plane (axis Z): p.tube = tube radius (unit), p.arc = degrees (default a full ring)
+    g = new THREE.TorusGeometry(0.5, p.tube ?? 0.1, 12, p.seg || 40, (p.arc ?? 360) * DEG); g.scale(sx, sy, sz);
   }
   else {
     g = new THREE.BoxGeometry(sx, sy, sz);
@@ -443,6 +487,7 @@ function buildModel(parts, colors = {}) {
     const q = { ...p, pos: p.tag && p.pivot ? [p.pos[0] - pv[0], p.pos[1] - pv[1], p.pos[2] - pv[2]] : p.pos };
     const m = new THREE.Mesh(partGeometry(q), makeMaterial(col(p), p.mat, p.transp));
     m.castShadow = !p.noShadow; m.receiveShadow = true;
+    if (p.double) m.material.side = THREE.DoubleSide;   // open shells (an umbrella canopy, a net bag) are seen from both sides
     let parent = group;
     if (p.tag === 'wingL' || p.tag === 'wingR') {
       const piv = new THREE.Group(); piv.position.set(...pv); piv.add(m); group.add(piv); parent = piv;
@@ -733,8 +778,8 @@ function buildActor(spec, hairStyles, seed) {
     }
   }
   if (spec.statue) {   // a solid-metal statue of the character (story 09's gold mayor): every part one polished metal, face engraved
-    const sc = spec.statue === true ? [248, 196, 70] : spec.statue;
-    const metal = new THREE.MeshStandardMaterial({ color: rgb(sc), metalness: 0.45, roughness: 0.3, emissive: rgb(sc.map((v) => v * 0.22)) });
+    const sc = spec.statue === true ? [236, 172, 44] : spec.statue;
+    const metal = new THREE.MeshStandardMaterial({ color: rgb(sc), metalness: 0.85, roughness: 0.3, envMap: goldEnv(), envMapIntensity: 1.2, emissive: rgb(sc.map((v) => v * 0.12)) });
     root.traverse((o) => { if (o.isMesh && o.material !== faceMat) o.material = metal; });
     faceMat.color = rgb(sc.map((v) => v * 0.9));
   }
