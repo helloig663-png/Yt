@@ -61,10 +61,12 @@ def main():
             props[f'ex{i}_{k}'] = {'model': ep['model'], 'scale': ep.get('scale', 1), 'pos': [x + dp[0], 0.2 + dp[1], z + dp[2]], 'yaw': ep.get('yaw', 0)}
         for k, ex in enumerate(it.get('extra', [])):
             aid = f'x{i}_{k}'
-            spec = dict(REN if ex.get('actor') == 'ren' else ex['spec'])
+            spec = dict(REN if ex.get('actor') == 'ren' else (ex['actor'] if isinstance(ex.get('actor'), dict) else ex['spec']))
             spec['start'] = [x + ex.get('dx', 6), z + ex.get('dz', 0), ex.get('yaw', 0)]
             spec['num'] = None
             actors[aid] = spec
+            if ex.get('h'):   # standing on something (a plinth, a stair)
+                actions.append({'t': 0, 'a': 'place', 'actor': aid, 'pos': [x + ex.get('dx', 6), z + ex.get('dz', 0)], 'yaw': ex.get('yaw', 0), 'h': ex['h']})
         h = it.get('h', 5.5)
         cy = y0 + 0.2 + h * it.get('cy', 0.52)
         dist = it.get('dist', max(4.2, h * 1.75))

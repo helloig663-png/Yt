@@ -119,10 +119,11 @@ grandpa = {"name": "Grandpa (1979)", "role": "in Grandma's photo next to a wheel
 
 for spec, spread in ((grandma, 0.16), (bea, 0.06), (leo, 0.1), (henderson, 0.08), (mayor, 0.08), (mayor_pj, 0.04), (wx, 0.12), (grandpa, 0.08)):
     spec['armSpread'] = spread
-A = {"ren": ren, "grandma": grandma, "bea": bea, "leo": leo, "henderson": henderson, "mayor": mayor, "mayor_pj": mayor_pj, "wx": wx, "grandpa": grandpa}
+mayor_statue = dict(mayor, name="The Mayor's statue", role="20 feet of solid gold in the town square", statue=True, scale=3.4, face="smug")
+A = {"ren": ren, "grandma": grandma, "bea": bea, "leo": leo, "henderson": henderson, "mayor": mayor, "mayor_pj": mayor_pj, "wx": wx, "grandpa": grandpa, "mayor_statue": mayor_statue}
 json.dump(A, open(f'{D}/cast_actors.json', 'w'), indent=1)
 labels = {"ren": "REN", "grandma": "GRANDMA", "bea": "BEA", "leo": "LEO", "henderson": "MR. HENDERSON", "mayor": "THE MAYOR",
-          "mayor_pj": "THE MAYOR (PYJAMAS)", "wx": "THE WEATHER LADY", "grandpa": "GRANDPA (1979)"}
+          "mayor_pj": "THE MAYOR (PYJAMAS)", "wx": "THE WEATHER LADY", "grandpa": "GRANDPA (1979)", "mayor_statue": "THE MAYOR'S STATUE"}
 os.makedirs(f'{D}/sheets', exist_ok=True)
 json.dump([{"label": labels[k], "actor": v, "face": v.get('face', 'smile'), "views": ["front"]} for k, v in A.items()], open(f'{D}/sheets/lineup_items.json', 'w'))
 json.dump([{"label": labels[k], "actor": v, "face": v.get('face', 'smile'), "views": ["front", "3/4", "side", "back"]} for k, v in A.items()], open(f'{D}/sheets/cast_items.json', 'w'))

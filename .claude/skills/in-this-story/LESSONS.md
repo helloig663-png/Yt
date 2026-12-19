@@ -460,3 +460,10 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   geometry: bend offset = bend × depth). Run it on every new style: 0 floating before any sheet is shown. Long hair needs a
   hidden fill behind the neck or it flares out like a bell. Then render `sheets/heads.jpg` (each head front / 3/4 / side / back).
 - Two `turnaround.py` renders at once share a server and swap their pictures: render sheets one at a time.
+- Props (story 09): a sack of gold made of two stacked balls read as a snowman / a gourd; a single Egg read as an egg. A money
+  bag = a squat round body + a smooth Cone taper to a pinched neck + a flared ruffle. Thin "crease" blocks on a curved surface
+  stick out like sticks: leave them off. Euler XYZ rotates Z first: rot [0, -a, +30] tilts a radial panel's outer end UP
+  (an upside-down umbrella = a bowl); check bowls and cones from the side on a sheet before trusting the sign.
+- `turnaround.py`: the sheet's lawn is at y 0 (map floors at 0.2), so props there need "y": -0.2 or small ones hover; the lawn
+  ends after ~15 items (white ground): split long prop lists into several sheets. Extras can be any actor spec and stand at "h".
+- Engine: actor spec `statue: true` (or a colour) turns a character into a solid polished-metal statue (the Mayor's gold statue).

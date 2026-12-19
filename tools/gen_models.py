@@ -1648,6 +1648,9 @@ M['photo_harold'] = photo_frame()
 import sys as _s117; _s117.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from models_s117 import add_models as _add_s117
 _add_s117(M, P)        # Series 117 (magic academy) props + the arena crawler
+_s117.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'stories', '09_gold_rain'))
+from models import add_models as _add_s09
+_add_s09(M, P)         # story 09 Rain Is Gold: the hook, coins, sacks, signs, umbrellas, buckets, net, wheelbarrow, knobs, candy, statue plinth, TVs
 
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

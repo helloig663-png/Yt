@@ -732,6 +732,12 @@ function buildActor(spec, hairStyles, seed) {
       (parents[L.on] || torso).add(m);
     }
   }
+  if (spec.statue) {   // a solid-metal statue of the character (story 09's gold mayor): every part one polished metal, face engraved
+    const sc = spec.statue === true ? [248, 196, 70] : spec.statue;
+    const metal = new THREE.MeshStandardMaterial({ color: rgb(sc), metalness: 0.45, roughness: 0.3, emissive: rgb(sc.map((v) => v * 0.22)) });
+    root.traverse((o) => { if (o.isMesh && o.material !== faceMat) o.material = metal; });
+    faceMat.color = rgb(sc.map((v) => v * 0.9));
+  }
   const nc = document.createElement('canvas'); nc.width = 512; nc.height = 192;
   const ntex = new THREE.CanvasTexture(nc); ntex.colorSpace = THREE.SRGBColorSpace;
   const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: ntex, transparent: true }));
