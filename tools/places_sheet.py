@@ -42,6 +42,8 @@ def main():
         actors[aid] = dict(a, num=None)
         if a.get('face'):
             actions.append({'t': 0, 'a': 'face', 'actor': aid, 'face': a['face']})
+        if a.get('h'):   # standing on something (a plinth)
+            actions.append({'t': 0, 'a': 'place', 'actor': aid, 'pos': [a['start'][0], a['start'][1]], 'yaw': a['start'][2], 'h': a['h']})
     base = json.load(open(os.path.join(ROOT, 'stories', '03_last_words', 'story.json')))
     look = dict(base['look'])
     look.update(spec.get('look', {}))

@@ -452,16 +452,32 @@ def add_models(M, P):
 
     # ------------------------------------------------------------------ the TV with the forecast
     def tv(pct):
+        """a flat TV standing on its feet on a wooden media cabinet (doors, knobs, legs), a plant and a framed photo beside it.
+        origin = the floor under the cabinet's middle, the screen faces -Z"""
         img = f'/stories/09_gold_rain/assets/forecast_{pct}.jpg'
-        d = [P('Block', [5.6, 3.3, 0.22], [0, 3.75, 0], [18, 18, 22], 'Shiny'),                            # thin bezel
-             P('Block', [5.36, 3.06, 0.02], [0, 3.75, -0.115], [30, 110, 210], 'Neon', text={'text': '', 'image': img, 'bg': [30, 110, 210]}),
-             P('Block', [0.8, 0.06, 0.02], [0, 2.17, -0.115], [200, 200, 206], 'Metal'),                    # logo strip
-             P('Block', [0.5, 1.4, 0.12], [0, 1.6, 0.15], [170, 170, 176], 'Metal'),                        # stand
-             P('Block', [2.2, 0.08, 1.0], [0, 0.92, 0.15], [170, 170, 176], 'Metal'),
-             P('Block', [4.4, 0.08, 1.6], [0, 0.84, 0.2], [70, 50, 36], 'Wood'),                            # cabinet top
-             P('Block', [4.2, 0.8, 1.5], [0, 0.4, 0.2], [96, 70, 50], 'Wood')]
-        for x in (-1.05, 1.05):
-            d += [P('Block', [2.0, 0.66, 0.02], [x, 0.42, -0.56], [110, 82, 58], 'Wood'), P('Block', [0.3, 0.05, 0.05], [x, 0.6, -0.59], [200, 190, 160], 'Metal')]
+        WD, WD_D, WD_L = [124, 84, 52], [96, 62, 38], [150, 108, 70]
+        d = [P('Block', [7.0, 0.24, 2.2], [0, 2.02, 0.2], WD_L, 'Wood'),                                 # cabinet top
+             P('Block', [6.8, 1.6, 2.0], [0, 1.1, 0.2], WD, 'Wood'),                                     # carcass
+             P('Block', [6.9, 0.2, 2.1], [0, 0.32, 0.2], WD_D, 'Wood')]                                  # plinth
+        for x in (-2.55, -0.85, 0.85, 2.55):                                                              # four doors with knobs
+            d += [P('Block', [1.6, 1.3, 0.06], [x, 1.15, -0.83], WD_L, 'Wood'), P('Block', [1.3, 1.0, 0.04], [x, 1.15, -0.87], WD, 'Wood'),
+                  P('Ball', [0.14, 0.14, 0.12], [x + (0.55 if x < 0 else -0.55), 1.15, -0.92], [214, 178, 84], 'Gold')]
+        for sx in (-1, 1):
+            for sz in (-1, 1):
+                d.append(P('Lathe', [0.3, 0.24, 0.3], [sx * 3.2, 0.12, 0.2 + sz * 0.8], WD_D, 'Wood', profile=[[0, -0.5], [0.3, -0.5], [0.5, 0.5], [0, 0.5]]))   # little legs
+        # the TV: thin bezel on two feet resting on the cabinet top
+        ty = 2.14 + 0.25 + 1.65
+        d += [P('Block', [5.6, 3.3, 0.22], [0, ty, 0.3], [18, 18, 22], 'Shiny'),
+              P('Block', [5.36, 3.06, 0.02], [0, ty, 0.185], [30, 110, 210], 'Neon', text={'text': '', 'image': img, 'bg': [30, 110, 210]}),
+              P('Block', [0.7, 0.05, 0.02], [0, ty - 1.56, 0.185], [200, 200, 206], 'Metal')]
+        for sx in (-1, 1):
+            d += [P('Block', [0.14, 0.4, 0.14], [sx * 2.1, 2.34, 0.3], [40, 40, 44], 'Metal', rot=[0, 0, -sx * 14]),   # feet
+                  P('Block', [0.9, 0.06, 0.5], [sx * 2.2, 2.17, 0.3], [40, 40, 44], 'Metal')]
+        # a plant and a framed photo on the cabinet
+        d += [P('Lathe', [0.7, 0.7, 0.7], [-3.0, 2.5, -0.1], [200, 110, 70], 'Concrete', profile=[[0, -0.5], [0.36, -0.5], [0.5, 0.5], [0, 0.5]]),
+              P('Ball', [1.0, 1.1, 1.0], [-3.0, 3.25, -0.1], [70, 140, 70], 'Grass'),
+              P('Block', [0.8, 1.0, 0.1], [3.0, 2.64, 0.1], [90, 60, 40], 'Wood', rot=[-10, -12, 0]),
+              P('Block', [0.62, 0.8, 0.02], [3.0, 2.64, 0.04], [200, 210, 230], rot=[-10, -12, 0])]
         return d
 
     M['tv_70'] = tv(70)

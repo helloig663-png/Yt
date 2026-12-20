@@ -150,6 +150,19 @@ function materialTexture(mat, color) {
       if (mat === 'Burlap') for (let i = 0; i < 1600; i++) { g.strokeStyle = `rgba(60,40,20,${0.12 + R() * 0.15})`; g.lineWidth = 0.8; const x = R() * S, y = R() * S; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (R() - 0.5) * 14, y + (R() - 0.5) * 14); g.stroke(); }
       blotches(g, S, 16, R, 0.07, 0.04, 50);
     });
+  } else if (mat === 'Wallpaper') {  // old-fashioned floral wallpaper: soft stripes with little rose sprigs between them
+    t = canvasTex(512, (g, S) => {
+      g.fillStyle = base; g.fillRect(0, 0, S, S);
+      const dk = css(color.map((v) => v * 0.86)), fl = css(color.map((v, j) => Math.min(255, v * [1.0, 0.72, 0.74][j]))), lf = css(color.map((v, j) => v * [0.7, 0.86, 0.66][j]));
+      for (let x = 0; x < S; x += 64) { g.fillStyle = dk; g.fillRect(x + 28, 0, 8, S); g.fillRect(x + 40, 0, 2, S); }
+      for (let y = 0; y < S; y += 64) for (let x = 0; x < S; x += 64) {
+        const cx = x + 8 + ((y / 64) % 2) * 0, cy = y + 32;
+        g.fillStyle = lf; g.beginPath(); g.ellipse(cx - 6, cy + 6, 6, 3, 0.6, 0, 7); g.fill(); g.beginPath(); g.ellipse(cx + 6, cy + 6, 6, 3, -0.6, 0, 7); g.fill();
+        g.fillStyle = fl; for (let k = 0; k < 5; k++) { const a = k * 1.2566; g.beginPath(); g.arc(cx + Math.cos(a) * 4, cy + Math.sin(a) * 4, 4, 0, 7); g.fill(); }
+        g.fillStyle = 'rgba(255,240,200,0.8)'; g.beginPath(); g.arc(cx, cy, 2.4, 0, 7); g.fill();
+      }
+      blotches(g, S, 20, R, 0.05, 0.04, 70);
+    });
   } else if (mat === 'Grass') {
     t = canvasTex(512, (g, S) => {
       g.fillStyle = base; g.fillRect(0, 0, S, S);
@@ -176,7 +189,7 @@ const MAT_PROPS = {
   Cobblestone: { roughness: 0.92 }, LeadGlass: { roughness: 0.2, metalness: 0 }, Marble: { roughness: 0.25, metalness: 0.05 }, Sand: { roughness: 1 },
   Metal: { roughness: 0.45, metalness: 0.4 }, DiamondPlate: { roughness: 0.4, metalness: 0.5 },
   Glass: { roughness: 0.05, metalness: 0.3 }, Neon: { roughness: 1 }, Cardboard: { roughness: 0.9 },
-  Gold: { roughness: 0.26, metalness: 0.9 }, Burlap: { roughness: 1 }, Fabric: { roughness: 0.95 }, Shiny: { roughness: 0.18, metalness: 0.05 },
+  Gold: { roughness: 0.26, metalness: 0.9 }, Burlap: { roughness: 1 }, Wallpaper: { roughness: 0.9 }, Fabric: { roughness: 0.95 }, Shiny: { roughness: 0.18, metalness: 0.05 },
   Wet: { roughness: 0.38, metalness: 0 },   // soaked cloth: dark and glossy
   WetGloss: { roughness: 0.08, metalness: 0.1 },   // standing water / running wet tracks: near-mirror
 };
@@ -508,9 +521,9 @@ function buildModel(parts, colors = {}) {
 function buildSky(scene, sunDir) {
   const mat = new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
-    uniforms: { sunDir: { value: sunDir }, night: { value: 0 } },
+    uniforms: { sunDir: { value: sunDir }, night: { value: 0 }, gold: { value: 0 } },
     vertexShader: 'varying vec3 vP; void main(){ vP = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0);} ',
-    fragmentShader: `varying vec3 vP; uniform vec3 sunDir; uniform float night;
+    fragmentShader: `varying vec3 vP; uniform vec3 sunDir; uniform float night; uniform float gold;
       float h(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
       float n(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f);
         return mix(mix(h(i),h(i+vec2(1,0)),f.x), mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x), f.y); }
@@ -536,6 +549,8 @@ function buildSky(scene, sunDir) {
         ncol += vec3(0.85,0.9,1.0) * st * (0.6 + 0.4 * h(sg + 3.0));
         float moon = smoothstep(0.9993, 0.9996, dot(d, normalize(sunDir)));
         ncol += vec3(0.9,0.93,1.0) * moon + vec3(0.25,0.3,0.45) * pow(max(dot(d, normalize(sunDir)), 0.0), 60.0) * 0.4;
+        vec3 gcol = vec3(dot(col, vec3(0.3, 0.55, 0.15))) * vec3(1.32, 0.98, 0.42) + vec3(0.06, 0.03, 0.0);   // the gold storm: heavy yellow clouds
+        col = mix(col, gcol, gold);
         gl_FragColor = vec4(mix(col, ncol, night), 1.0);
       }`,
   });
@@ -1022,8 +1037,10 @@ export async function init() {
   PRESETS.memory = { ...PRESETS.day, memory: 1, amb: (look.ambient || 0.9) * 0.9, exp: (look.exposure || 1.15) * 0.9 };   // warm sepia flashback
   PRESETS.nightin = { ...PRESETS.night, amb: 0.3, sun: 0.3, exp: 0.95 };   // indoors at night: the room's lamps do the work
   PRESETS.moon = { ...PRESETS.night, amb: 0.7, sun: 0.9, exp: 1.05 };       // a darker moonlit street than 'night'
-  for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; }
-  PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.woods.mist = 1;
+  PRESETS.goldstorm = { ...PRESETS.day, gold: 1, sun: 1.7, sunCol: new THREE.Color(1.0, 0.8, 0.42), amb: 1.0, sky: new THREE.Color(0xf4cf6a), gnd: new THREE.Color(0x6a5a2a), fog: new THREE.Color(0.86, 0.72, 0.4), near: 50, far: 380, exp: 1.12 };   // story 09: yellow clouds raining gold
+  PRESETS.goldnight = { ...PRESETS.moon, gold: 0.35, fog: new THREE.Color(0.16, 0.13, 0.08) };   // the night after the gold storm
+  for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
+  PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
   const lightKeys = story.actions.filter((a) => a.a === 'light').sort((a, b) => a.t - b.t);
   const lampLights = mapInfo.lamps.filter((p) => Math.abs(p[0]) < 260).map((p) => {
     const l = new THREE.PointLight(0xffd9a0, 0, 36, 1.2); l.position.set(p[0], p[1] - 0.6, p[2]); scene.add(l); return l;
@@ -1033,7 +1050,7 @@ export async function init() {
     let cur = PRESETS[story.lighting?.preset || 'day'], prev = cur, u = 1;
     for (const k of lightKeys) if (k.t <= t) { prev = cur; cur = PRESETS[k.preset]; u = clamp01((t - k.t) / (k.d || 0.01)); }
     const L = (a, b) => lerp(a, b, smooth(u)), C = (a, b) => a.clone().lerp(b, smooth(u));
-    return { night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist), memory: L(prev.memory, cur.memory) };
+    return { gold: L(prev.gold, cur.gold), night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist), memory: L(prev.memory, cur.memory) };
   }
 
   // ---- props: story.props {id: {model, pos:[x,y,z], yaw, scale, visible, colors, hover:{amp,freq}, flap:{amp,freq}, light}}
@@ -1465,7 +1482,7 @@ export async function init() {
   function renderFrame(t) {
     lastT = t;
     lt = lightingAt(t);
-    skyMat.uniforms.night.value = lt.night;
+    skyMat.uniforms.night.value = lt.night; skyMat.uniforms.gold.value = lt.gold || 0;
     sun.intensity = lt.sun; sun.color.copy(lt.sunCol);
     hemi.intensity = lt.amb; hemi.color.copy(lt.sky); hemi.groundColor.copy(lt.gnd);
     scene.fog.color.copy(lt.fog); scene.fog.near = lt.near; scene.fog.far = lt.far;

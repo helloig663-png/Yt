@@ -481,3 +481,14 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   - Flat parallelogram panels for a tapered box (a wheelbarrow tub) left seams and let coins poke through: a single Lathe shell
     with a Torus rim is cleaner. Balls stuck on a surface for "rust" or "patches" read as blobs: leave them off.
   - Screens and signs with real graphics: draw them with PIL (`make_assets.py`) and put them on a part with `text.image`.
+- Places (story 09): **"The living room is so plain the hell. Also, why is the TV floating?"** A room needs layers like a real
+  home: patterned wallpaper (engine material `Wallpaper`), chair rail, crown moulding, baseboards, a patterned rug with a
+  fringe, a cushioned couch with throw pillows and a throw, an armchair, side tables with lamps, a coffee table WITH things on
+  it (doily, teapot, cups, magazines, remote, fruit bowl), a full bookshelf, photos, a clock, a mirror, a window with a view built
+  on the wall, curtains, plants, a radiator, doors with trim - and walls on ALL sides (a reverse shot showed a black void).
+  A TV on a thin pole above a low cabinet reads as floating: stand it on its feet on a real media cabinet.
+  Render every room from 4-5 angles (toward / away / both sides / a close-up of the main surface) before showing it.
+- The sky dome is a sphere r 900 round the origin: outdoor sets must be inside it (the first town square at x 1500 was black).
+  Interior sets can sit far away. A camera put "in the street" landed inside a south house: check positions against lots.
+- A pool below ground level is hidden by the baseplate (top y 0): build it as a raised deck with the basin inside it.
+- Engine: `goldstorm` / `goldnight` light presets and a `gold` sky uniform (yellow clouds) for the coin rain.
