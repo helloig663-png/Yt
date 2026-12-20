@@ -299,6 +299,15 @@ def sfx(name):
         ping = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * dmp) for f, dmp in ((1850, 14), (3120, 18), (4700, 24))) * 0.22
         out = ping + bandnoise(n, 2000, 9000) * np.exp(-t * 60) * 0.4
         return out / np.abs(out).max() * 0.7
+    if name == 'coins':  # story 09: a shower of gold coins landing (many bright clinks + a jingle bed)
+        n, t = T(1.6)
+        out = bandnoise(n, 3000, 11000) * np.exp(-t * 2.2) * 0.12
+        rg = np.random.default_rng(9)
+        for k in range(26):
+            t0 = rg.uniform(0, 1.3); f = rg.uniform(2200, 5200); i0 = int(t0 * SR)
+            tt = t[:n - i0]
+            out[i0:] += np.sin(2 * np.pi * f * tt) * np.exp(-tt * rg.uniform(25, 45)) * rg.uniform(0.15, 0.35)
+        return out / np.abs(out).max() * 0.6
     if name == 'thunk':  # an arrow hitting a target
         n, t = T(0.35)
         return (np.sin(2 * np.pi * 140 * t) * np.exp(-t * 30) + bandnoise(n, 300, 2500) * np.exp(-t * 45) * 0.5) * 0.7

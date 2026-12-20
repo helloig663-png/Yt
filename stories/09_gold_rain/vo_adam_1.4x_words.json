@@ -1,0 +1,3197 @@
+[
+{
+"text": "In",
+"start": 0.029,
+"end": 0.15
+},
+{
+"text": "this",
+"start": 0.15,
+"end": 0.329
+},
+{
+"text": "world,",
+"start": 0.329,
+"end": 0.7
+},
+{
+"text": "when",
+"start": 0.821,
+"end": 0.914
+},
+{
+"text": "it",
+"start": 0.914,
+"end": 0.993
+},
+{
+"text": "rains,",
+"start": 0.993,
+"end": 1.45
+},
+{
+"text": "it",
+"start": 1.557,
+"end": 1.657
+},
+{
+"text": "rains",
+"start": 1.657,
+"end": 1.971
+},
+{
+"text": "gold.",
+"start": 1.971,
+"end": 2.457
+},
+{
+"text": "Real",
+"start": 2.729,
+"end": 3.071
+},
+{
+"text": "gold",
+"start": 3.071,
+"end": 3.286
+},
+{
+"text": "coins,",
+"start": 3.286,
+"end": 3.679
+},
+{
+"text": "the",
+"start": 3.779,
+"end": 3.843
+},
+{
+"text": "size",
+"start": 3.843,
+"end": 4.086
+},
+{
+"text": "of",
+"start": 4.086,
+"end": 4.15
+},
+{
+"text": "cookies.",
+"start": 4.15,
+"end": 4.586
+},
+{
+"text": "And",
+"start": 4.936,
+"end": 5.021
+},
+{
+"text": "when",
+"start": 5.021,
+"end": 5.086
+},
+{
+"text": "the",
+"start": 5.086,
+"end": 5.15
+},
+{
+"text": "clouds",
+"start": 5.15,
+"end": 5.471
+},
+{
+"text": "turn",
+"start": 5.471,
+"end": 5.657
+},
+{
+"text": "yellow,",
+"start": 5.657,
+"end": 5.929
+},
+{
+"text": "the",
+"start": 6.093,
+"end": 6.164
+},
+{
+"text": "whole",
+"start": 6.164,
+"end": 6.436
+},
+{
+"text": "town",
+"start": 6.436,
+"end": 6.75
+},
+{
+"text": "runs",
+"start": 6.75,
+"end": 6.95
+},
+{
+"text": "outside",
+"start": 6.95,
+"end": 7.276
+},
+{
+"text": "to",
+"start": 7.276,
+"end": 7.336
+},
+{
+"text": "catch",
+"start": 7.336,
+"end": 7.593
+},
+{
+"text": "them.",
+"start": 7.593,
+"end": 7.743
+},
+{
+"text": "Everyone",
+"start": 8.121,
+"end": 8.471
+},
+{
+"text": "except",
+"start": 8.471,
+"end": 8.7
+},
+{
+"text": "my",
+"start": 8.7,
+"end": 8.814
+},
+{
+"text": "family.",
+"start": 8.814,
+"end": 9.221
+},
+{
+"text": "You",
+"start": 9.586,
+"end": 9.657
+},
+{
+"text": "see,",
+"start": 9.657,
+"end": 9.893
+},
+{
+"text": "nobody",
+"start": 10.093,
+"end": 10.379
+},
+{
+"text": "here",
+"start": 10.379,
+"end": 10.564
+},
+{
+"text": "has",
+"start": 10.564,
+"end": 10.671
+},
+{
+"text": "worked",
+"start": 10.671,
+"end": 10.854
+},
+{
+"text": "a",
+"start": 10.854,
+"end": 10.914
+},
+{
+"text": "day",
+"start": 10.914,
+"end": 11.157
+},
+{
+"text": "in",
+"start": 11.157,
+"end": 11.343
+},
+{
+"text": "years.",
+"start": 11.343,
+"end": 11.807
+},
+{
+"text": "The",
+"start": 12.157,
+"end": 12.229
+},
+{
+"text": "weather",
+"start": 12.229,
+"end": 12.471
+},
+{
+"text": "lady",
+"start": 12.471,
+"end": 12.693
+},
+{
+"text": "is",
+"start": 12.693,
+"end": 12.769
+},
+{
+"text": "the",
+"start": 12.769,
+"end": 12.829
+},
+{
+"text": "most",
+"start": 12.829,
+"end": 13.021
+},
+{
+"text": "famous",
+"start": 13.021,
+"end": 13.357
+},
+{
+"text": "person",
+"start": 13.357,
+"end": 13.629
+},
+{
+"text": "in",
+"start": 13.629,
+"end": 13.714
+},
+{
+"text": "town:",
+"start": 13.714,
+"end": 14.043
+},
+{
+"text": "\"Tomorrow,",
+"start": 14.293,
+"end": 14.75
+},
+{
+"text": "seventy",
+"start": 14.857,
+"end": 15.2
+},
+{
+"text": "percent",
+"start": 15.2,
+"end": 15.486
+},
+{
+"text": "chance",
+"start": 15.486,
+"end": 15.721
+},
+{
+"text": "of",
+"start": 15.721,
+"end": 15.8
+},
+{
+"text": "gold!\"",
+"start": 15.8,
+"end": 16.3
+},
+{
+"text": "People",
+"start": 16.593,
+"end": 16.843
+},
+{
+"text": "hold",
+"start": 16.843,
+"end": 17.007
+},
+{
+"text": "their",
+"start": 17.007,
+"end": 17.193
+},
+{
+"text": "umbrellas",
+"start": 17.193,
+"end": 17.486
+},
+{
+"text": "upside",
+"start": 17.486,
+"end": 17.771
+},
+{
+"text": "down.",
+"start": 17.771,
+"end": 18.1
+},
+{
+"text": "The",
+"start": 18.421,
+"end": 18.507
+},
+{
+"text": "baker",
+"start": 18.507,
+"end": 18.821
+},
+{
+"text": "paved",
+"start": 18.821,
+"end": 19.038
+},
+{
+"text": "her",
+"start": 19.038,
+"end": 19.193
+},
+{
+"text": "whole",
+"start": 19.193,
+"end": 19.471
+},
+{
+"text": "driveway",
+"start": 19.471,
+"end": 19.921
+},
+{
+"text": "in",
+"start": 19.921,
+"end": 20.007
+},
+{
+"text": "coins.",
+"start": 20.007,
+"end": 20.471
+},
+{
+"text": "Kids",
+"start": 20.786,
+"end": 20.986
+},
+{
+"text": "get",
+"start": 20.986,
+"end": 21.061
+},
+{
+"text": "a",
+"start": 21.061,
+"end": 21.121
+},
+{
+"text": "new",
+"start": 21.121,
+"end": 21.286
+},
+{
+"text": "bike",
+"start": 21.286,
+"end": 21.536
+},
+{
+"text": "every",
+"start": 21.536,
+"end": 21.693
+},
+{
+"text": "week.",
+"start": 21.693,
+"end": 21.957
+},
+{
+"text": "And",
+"start": 22.221,
+"end": 22.29
+},
+{
+"text": "the",
+"start": 22.29,
+"end": 22.35
+},
+{
+"text": "mayor",
+"start": 22.35,
+"end": 22.607
+},
+{
+"text": "built",
+"start": 22.607,
+"end": 22.776
+},
+{
+"text": "a",
+"start": 22.776,
+"end": 22.836
+},
+{
+"text": "solid",
+"start": 22.836,
+"end": 23.221
+},
+{
+"text": "gold",
+"start": 23.221,
+"end": 23.436
+},
+{
+"text": "statue",
+"start": 23.436,
+"end": 23.804
+},
+{
+"text": "of",
+"start": 23.804,
+"end": 23.864
+},
+{
+"text": "himself",
+"start": 23.864,
+"end": 24.183
+},
+{
+"text": "in",
+"start": 24.183,
+"end": 24.243
+},
+{
+"text": "the",
+"start": 24.243,
+"end": 24.307
+},
+{
+"text": "town",
+"start": 24.307,
+"end": 24.557
+},
+{
+"text": "square.",
+"start": 24.557,
+"end": 24.95
+},
+{
+"text": "Twenty",
+"start": 25.107,
+"end": 25.407
+},
+{
+"text": "feet",
+"start": 25.407,
+"end": 25.621
+},
+{
+"text": "tall.",
+"start": 25.621,
+"end": 26.007
+},
+{
+"text": "The",
+"start": 26.4,
+"end": 26.479
+},
+{
+"text": "only",
+"start": 26.479,
+"end": 26.629
+},
+{
+"text": "weird",
+"start": 26.629,
+"end": 26.914
+},
+{
+"text": "thing?",
+"start": 26.914,
+"end": 27.15
+},
+{
+"text": "Every",
+"start": 27.479,
+"end": 27.65
+},
+{
+"text": "time",
+"start": 27.65,
+"end": 27.833
+},
+{
+"text": "it",
+"start": 27.833,
+"end": 27.893
+},
+{
+"text": "rains,",
+"start": 27.893,
+"end": 28.264
+},
+{
+"text": "there's",
+"start": 28.421,
+"end": 28.571
+},
+{
+"text": "one",
+"start": 28.571,
+"end": 28.771
+},
+{
+"text": "more",
+"start": 28.771,
+"end": 28.993
+},
+{
+"text": "For",
+"start": 28.993,
+"end": 29.171
+},
+{
+"text": "Sale",
+"start": 29.171,
+"end": 29.493
+},
+{
+"text": "sign",
+"start": 29.493,
+"end": 29.75
+},
+{
+"text": "on",
+"start": 29.75,
+"end": 29.829
+},
+{
+"text": "our",
+"start": 29.829,
+"end": 29.921
+},
+{
+"text": "street.",
+"start": 29.921,
+"end": 30.264
+},
+{
+"text": "Everyone",
+"start": 30.643,
+"end": 30.936
+},
+{
+"text": "says",
+"start": 30.936,
+"end": 31.143
+},
+{
+"text": "those",
+"start": 31.143,
+"end": 31.329
+},
+{
+"text": "families",
+"start": 31.329,
+"end": 31.629
+},
+{
+"text": "got",
+"start": 31.629,
+"end": 31.786
+},
+{
+"text": "rich",
+"start": 31.786,
+"end": 32.086
+},
+{
+"text": "and",
+"start": 32.086,
+"end": 32.157
+},
+{
+"text": "moved",
+"start": 32.157,
+"end": 32.357
+},
+{
+"text": "to",
+"start": 32.357,
+"end": 32.421
+},
+{
+"text": "the",
+"start": 32.421,
+"end": 32.486
+},
+{
+"text": "city.",
+"start": 32.486,
+"end": 32.821
+},
+{
+"text": "Me?",
+"start": 33.093,
+"end": 33.364
+},
+{
+"text": "I",
+"start": 33.707,
+"end": 33.793
+},
+{
+"text": "live",
+"start": 33.793,
+"end": 33.926
+},
+{
+"text": "in",
+"start": 33.926,
+"end": 33.986
+},
+{
+"text": "the",
+"start": 33.986,
+"end": 34.093
+},
+{
+"text": "only",
+"start": 34.093,
+"end": 34.357
+},
+{
+"text": "house",
+"start": 34.357,
+"end": 34.579
+},
+{
+"text": "in",
+"start": 34.579,
+"end": 34.671
+},
+{
+"text": "town",
+"start": 34.671,
+"end": 34.929
+},
+{
+"text": "with",
+"start": 34.929,
+"end": 34.997
+},
+{
+"text": "a",
+"start": 34.997,
+"end": 35.057
+},
+{
+"text": "plastic",
+"start": 35.057,
+"end": 35.457
+},
+{
+"text": "doorknob.",
+"start": 35.457,
+"end": 36.279
+},
+{
+"text": "Every",
+"start": 36.279,
+"end": 36.45
+},
+{
+"text": "time",
+"start": 36.45,
+"end": 36.633
+},
+{
+"text": "the",
+"start": 36.633,
+"end": 36.693
+},
+{
+"text": "clouds",
+"start": 36.693,
+"end": 37.007
+},
+{
+"text": "turn",
+"start": 37.007,
+"end": 37.186
+},
+{
+"text": "yellow,",
+"start": 37.186,
+"end": 37.507
+},
+{
+"text": "Grandma",
+"start": 37.664,
+"end": 37.957
+},
+{
+"text": "locks",
+"start": 37.957,
+"end": 38.243
+},
+{
+"text": "the",
+"start": 38.243,
+"end": 38.314
+},
+{
+"text": "doors,",
+"start": 38.314,
+"end": 38.689
+},
+{
+"text": "shuts",
+"start": 38.689,
+"end": 39.064
+},
+{
+"text": "the",
+"start": 39.064,
+"end": 39.129
+},
+{
+"text": "curtains,",
+"start": 39.129,
+"end": 39.5
+},
+{
+"text": "and",
+"start": 39.671,
+"end": 39.786
+},
+{
+"text": "takes",
+"start": 39.786,
+"end": 39.986
+},
+{
+"text": "me",
+"start": 39.986,
+"end": 40.157
+},
+{
+"text": "and",
+"start": 40.157,
+"end": 40.221
+},
+{
+"text": "my",
+"start": 40.221,
+"end": 40.321
+},
+{
+"text": "little",
+"start": 40.321,
+"end": 40.493
+},
+{
+"text": "sister",
+"start": 40.493,
+"end": 40.757
+},
+{
+"text": "Bea",
+"start": 40.757,
+"end": 41.029
+},
+{
+"text": "down",
+"start": 41.029,
+"end": 41.25
+},
+{
+"text": "to",
+"start": 41.25,
+"end": 41.314
+},
+{
+"text": "the",
+"start": 41.314,
+"end": 41.379
+},
+{
+"text": "basement",
+"start": 41.379,
+"end": 41.75
+},
+{
+"text": "until",
+"start": 41.75,
+"end": 41.95
+},
+{
+"text": "it",
+"start": 41.95,
+"end": 42.014
+},
+{
+"text": "stops.",
+"start": 42.014,
+"end": 42.429
+},
+{
+"text": "Bea",
+"start": 42.429,
+"end": 43.0
+},
+{
+"text": "always",
+"start": 43.0,
+"end": 43.314
+},
+{
+"text": "asks,",
+"start": 43.314,
+"end": 43.643
+},
+{
+"text": "\"Why",
+"start": 43.893,
+"end": 44.0
+},
+{
+"text": "can't",
+"start": 44.0,
+"end": 44.214
+},
+{
+"text": "we",
+"start": 44.214,
+"end": 44.3
+},
+{
+"text": "catch",
+"start": 44.3,
+"end": 44.514
+},
+{
+"text": "gold",
+"start": 44.514,
+"end": 44.806
+},
+{
+"text": "too?\"",
+"start": 44.806,
+"end": 45.049
+},
+{
+"text": "And",
+"start": 45.049,
+"end": 45.291
+},
+{
+"text": "Grandma",
+"start": 45.291,
+"end": 45.729
+},
+{
+"text": "always",
+"start": 45.729,
+"end": 46.064
+},
+{
+"text": "says",
+"start": 46.064,
+"end": 46.236
+},
+{
+"text": "the",
+"start": 46.236,
+"end": 46.307
+},
+{
+"text": "same",
+"start": 46.307,
+"end": 46.55
+},
+{
+"text": "thing:",
+"start": 46.55,
+"end": 46.836
+},
+{
+"text": "\"Nothing",
+"start": 47.136,
+"end": 47.457
+},
+{
+"text": "falls",
+"start": 47.457,
+"end": 47.736
+},
+{
+"text": "from",
+"start": 47.736,
+"end": 47.84
+},
+{
+"text": "the",
+"start": 47.84,
+"end": 47.9
+},
+{
+"text": "sky",
+"start": 47.9,
+"end": 48.186
+},
+{
+"text": "for",
+"start": 48.186,
+"end": 48.307
+},
+{
+"text": "free.\"",
+"start": 48.307,
+"end": 48.693
+},
+{
+"text": "At",
+"start": 49.193,
+"end": 49.279
+},
+{
+"text": "school,",
+"start": 49.279,
+"end": 49.629
+},
+{
+"text": "they",
+"start": 49.786,
+"end": 49.886
+},
+{
+"text": "call",
+"start": 49.886,
+"end": 50.029
+},
+{
+"text": "me",
+"start": 50.029,
+"end": 50.136
+},
+{
+"text": "Basement",
+"start": 50.136,
+"end": 50.521
+},
+{
+"text": "Boy.",
+"start": 50.521,
+"end": 50.786
+},
+{
+"text": "Except",
+"start": 51.064,
+"end": 51.314
+},
+{
+"text": "Leo.",
+"start": 51.314,
+"end": 51.657
+},
+{
+"text": "Leo's",
+"start": 51.914,
+"end": 52.186
+},
+{
+"text": "my",
+"start": 52.186,
+"end": 52.3
+},
+{
+"text": "best",
+"start": 52.3,
+"end": 52.543
+},
+{
+"text": "friend.",
+"start": 52.543,
+"end": 52.879
+},
+{
+"text": "He",
+"start": 53.15,
+"end": 53.257
+},
+{
+"text": "has",
+"start": 53.257,
+"end": 53.386
+},
+{
+"text": "gold",
+"start": 53.386,
+"end": 53.65
+},
+{
+"text": "sneakers,",
+"start": 53.65,
+"end": 54.107
+},
+{
+"text": "a",
+"start": 54.107,
+"end": 54.293
+},
+{
+"text": "gold",
+"start": 54.293,
+"end": 54.564
+},
+{
+"text": "backpack,",
+"start": 54.564,
+"end": 54.92
+},
+{
+"text": "and",
+"start": 54.92,
+"end": 55.097
+},
+{
+"text": "a",
+"start": 55.097,
+"end": 55.204
+},
+{
+"text": "net",
+"start": 55.204,
+"end": 55.382
+},
+{
+"text": "as",
+"start": 55.382,
+"end": 55.524
+},
+{
+"text": "big",
+"start": 55.524,
+"end": 55.701
+},
+{
+"text": "as",
+"start": 55.701,
+"end": 55.843
+},
+{
+"text": "a",
+"start": 55.843,
+"end": 55.95
+},
+{
+"text": "car.",
+"start": 55.95,
+"end": 56.364
+},
+{
+"text": "After",
+"start": 56.693,
+"end": 56.914
+},
+{
+"text": "every",
+"start": 56.914,
+"end": 57.157
+},
+{
+"text": "storm",
+"start": 57.157,
+"end": 57.493
+},
+{
+"text": "he",
+"start": 57.493,
+"end": 57.564
+},
+{
+"text": "tries",
+"start": 57.564,
+"end": 57.783
+},
+{
+"text": "to",
+"start": 57.783,
+"end": 57.843
+},
+{
+"text": "give",
+"start": 57.843,
+"end": 57.971
+},
+{
+"text": "me",
+"start": 57.971,
+"end": 58.047
+},
+{
+"text": "a",
+"start": 58.047,
+"end": 58.107
+},
+{
+"text": "coin.",
+"start": 58.107,
+"end": 58.5
+},
+{
+"text": "I",
+"start": 58.8,
+"end": 58.864
+},
+{
+"text": "never",
+"start": 58.864,
+"end": 59.179
+},
+{
+"text": "take",
+"start": 59.179,
+"end": 59.386
+},
+{
+"text": "it.",
+"start": 59.386,
+"end": 59.543
+},
+{
+"text": "Then",
+"start": 59.979,
+"end": 60.293
+},
+{
+"text": "the",
+"start": 60.386,
+"end": 60.457
+},
+{
+"text": "weather",
+"start": 60.457,
+"end": 60.686
+},
+{
+"text": "lady",
+"start": 60.686,
+"end": 60.886
+},
+{
+"text": "said",
+"start": 60.886,
+"end": 61.071
+},
+{
+"text": "it.",
+"start": 61.071,
+"end": 61.2
+},
+{
+"text": "\"Tomorrow,",
+"start": 61.507,
+"end": 62.0
+},
+{
+"text": "one",
+"start": 62.121,
+"end": 62.35
+},
+{
+"text": "hundred",
+"start": 62.35,
+"end": 62.65
+},
+{
+"text": "percent",
+"start": 62.65,
+"end": 62.943
+},
+{
+"text": "chance",
+"start": 62.943,
+"end": 63.179
+},
+{
+"text": "of",
+"start": 63.179,
+"end": 63.264
+},
+{
+"text": "gold!\"",
+"start": 63.264,
+"end": 63.779
+},
+{
+"text": "The",
+"start": 64.086,
+"end": 64.157
+},
+{
+"text": "biggest",
+"start": 64.157,
+"end": 64.5
+},
+{
+"text": "storm",
+"start": 64.5,
+"end": 64.857
+},
+{
+"text": "in",
+"start": 64.857,
+"end": 64.929
+},
+{
+"text": "history.",
+"start": 64.929,
+"end": 65.4
+},
+{
+"text": "Leo",
+"start": 65.729,
+"end": 65.979
+},
+{
+"text": "grinned.",
+"start": 65.979,
+"end": 66.65
+},
+{
+"text": "\"I'm",
+"start": 66.65,
+"end": 66.786
+},
+{
+"text": "catching",
+"start": 66.786,
+"end": 67.011
+},
+{
+"text": "a",
+"start": 67.011,
+"end": 67.071
+},
+{
+"text": "thousand",
+"start": 67.071,
+"end": 67.471
+},
+{
+"text": "coins,",
+"start": 67.471,
+"end": 67.807
+},
+{
+"text": "Ren.",
+"start": 67.807,
+"end": 68.233
+},
+{
+"text": "The",
+"start": 68.233,
+"end": 68.293
+},
+{
+"text": "most",
+"start": 68.293,
+"end": 68.593
+},
+{
+"text": "in",
+"start": 68.593,
+"end": 68.707
+},
+{
+"text": "town.\"",
+"start": 68.707,
+"end": 69.114
+},
+{
+"text": "That",
+"start": 69.6,
+"end": 69.793
+},
+{
+"text": "night,",
+"start": 69.793,
+"end": 70.043
+},
+{
+"text": "the",
+"start": 70.2,
+"end": 70.286
+},
+{
+"text": "gold",
+"start": 70.286,
+"end": 70.557
+},
+{
+"text": "came",
+"start": 70.557,
+"end": 70.764
+},
+{
+"text": "down",
+"start": 70.764,
+"end": 70.971
+},
+{
+"text": "so",
+"start": 70.971,
+"end": 71.229
+},
+{
+"text": "hard",
+"start": 71.229,
+"end": 71.507
+},
+{
+"text": "it",
+"start": 71.507,
+"end": 71.671
+},
+{
+"text": "dented",
+"start": 71.671,
+"end": 72.0
+},
+{
+"text": "cars.",
+"start": 72.0,
+"end": 72.471
+},
+{
+"text": "Then",
+"start": 72.836,
+"end": 72.957
+},
+{
+"text": "it",
+"start": 72.957,
+"end": 73.036
+},
+{
+"text": "stopped.",
+"start": 73.036,
+"end": 73.443
+},
+{
+"text": "And",
+"start": 73.707,
+"end": 73.769
+},
+{
+"text": "I",
+"start": 73.769,
+"end": 73.829
+},
+{
+"text": "couldn't",
+"start": 73.829,
+"end": 74.036
+},
+{
+"text": "sleep.",
+"start": 74.036,
+"end": 74.357
+},
+{
+"text": "So",
+"start": 74.657,
+"end": 74.769
+},
+{
+"text": "I",
+"start": 74.769,
+"end": 74.829
+},
+{
+"text": "looked",
+"start": 74.829,
+"end": 75.021
+},
+{
+"text": "out",
+"start": 75.021,
+"end": 75.147
+},
+{
+"text": "the",
+"start": 75.147,
+"end": 75.207
+},
+{
+"text": "basement",
+"start": 75.207,
+"end": 75.521
+},
+{
+"text": "window.",
+"start": 75.521,
+"end": 75.857
+},
+{
+"text": "And",
+"start": 76.193,
+"end": 76.307
+},
+{
+"text": "that's",
+"start": 76.307,
+"end": 76.493
+},
+{
+"text": "when",
+"start": 76.493,
+"end": 76.604
+},
+{
+"text": "I",
+"start": 76.604,
+"end": 76.664
+},
+{
+"text": "saw",
+"start": 76.664,
+"end": 76.929
+},
+{
+"text": "it.",
+"start": 76.929,
+"end": 77.057
+},
+{
+"text": "Something",
+"start": 77.414,
+"end": 77.729
+},
+{
+"text": "was",
+"start": 77.729,
+"end": 77.836
+},
+{
+"text": "coming",
+"start": 77.836,
+"end": 78.071
+},
+{
+"text": "down",
+"start": 78.071,
+"end": 78.321
+},
+{
+"text": "out",
+"start": 78.321,
+"end": 78.397
+},
+{
+"text": "of",
+"start": 78.397,
+"end": 78.457
+},
+{
+"text": "the",
+"start": 78.457,
+"end": 78.514
+},
+{
+"text": "clouds.",
+"start": 78.514,
+"end": 79.261
+},
+{
+"text": "A",
+"start": 79.261,
+"end": 79.321
+},
+{
+"text": "hook.",
+"start": 79.321,
+"end": 79.793
+},
+{
+"text": "A",
+"start": 79.793,
+"end": 80.029
+},
+{
+"text": "giant",
+"start": 80.029,
+"end": 80.414
+},
+{
+"text": "golden",
+"start": 80.414,
+"end": 80.879
+},
+{
+"text": "hook,",
+"start": 80.879,
+"end": 81.121
+},
+{
+"text": "on",
+"start": 81.25,
+"end": 81.311
+},
+{
+"text": "a",
+"start": 81.311,
+"end": 81.371
+},
+{
+"text": "line",
+"start": 81.371,
+"end": 81.671
+},
+{
+"text": "as",
+"start": 81.671,
+"end": 81.859
+},
+{
+"text": "thick",
+"start": 81.859,
+"end": 82.188
+},
+{
+"text": "as",
+"start": 82.188,
+"end": 82.376
+},
+{
+"text": "a",
+"start": 82.376,
+"end": 82.516
+},
+{
+"text": "tree.",
+"start": 82.516,
+"end": 82.798
+},
+{
+"text": "It",
+"start": 82.798,
+"end": 82.986
+},
+{
+"text": "swung",
+"start": 82.986,
+"end": 83.314
+},
+{
+"text": "slowly",
+"start": 83.314,
+"end": 83.8
+},
+{
+"text": "over",
+"start": 83.8,
+"end": 83.936
+},
+{
+"text": "the",
+"start": 83.936,
+"end": 84.0
+},
+{
+"text": "street,",
+"start": 84.0,
+"end": 84.314
+},
+{
+"text": "stopping",
+"start": 84.443,
+"end": 84.814
+},
+{
+"text": "over",
+"start": 84.814,
+"end": 85.014
+},
+{
+"text": "every",
+"start": 85.014,
+"end": 85.271
+},
+{
+"text": "roof,",
+"start": 85.271,
+"end": 85.571
+},
+{
+"text": "like",
+"start": 85.571,
+"end": 85.819
+},
+{
+"text": "it",
+"start": 85.819,
+"end": 85.879
+},
+{
+"text": "was",
+"start": 85.879,
+"end": 85.964
+},
+{
+"text": "sniffing.",
+"start": 85.964,
+"end": 86.379
+},
+{
+"text": "Then",
+"start": 86.721,
+"end": 86.864
+},
+{
+"text": "it",
+"start": 86.864,
+"end": 86.943
+},
+{
+"text": "stopped",
+"start": 86.943,
+"end": 87.207
+},
+{
+"text": "over",
+"start": 87.207,
+"end": 87.336
+},
+{
+"text": "Mr.",
+"start": 87.336,
+"end": 87.548
+},
+{
+"text": "Henderson's",
+"start": 87.548,
+"end": 87.893
+},
+{
+"text": "house.",
+"start": 87.893,
+"end": 88.171
+},
+{
+"text": "It",
+"start": 88.386,
+"end": 88.457
+},
+{
+"text": "went",
+"start": 88.457,
+"end": 88.607
+},
+{
+"text": "straight",
+"start": 88.607,
+"end": 88.95
+},
+{
+"text": "through",
+"start": 88.95,
+"end": 89.114
+},
+{
+"text": "his",
+"start": 89.114,
+"end": 89.229
+},
+{
+"text": "roof.",
+"start": 89.229,
+"end": 89.5
+},
+{
+"text": "And",
+"start": 89.75,
+"end": 89.871
+},
+{
+"text": "came",
+"start": 89.871,
+"end": 90.064
+},
+{
+"text": "back",
+"start": 90.064,
+"end": 90.257
+},
+{
+"text": "up",
+"start": 90.257,
+"end": 90.4
+},
+{
+"text": "with",
+"start": 90.4,
+"end": 90.486
+},
+{
+"text": "Mr.",
+"start": 90.486,
+"end": 90.721
+},
+{
+"text": "Henderson",
+"start": 90.721,
+"end": 91.071
+},
+{
+"text": "hanging",
+"start": 91.071,
+"end": 91.364
+},
+{
+"text": "on",
+"start": 91.364,
+"end": 91.461
+},
+{
+"text": "to",
+"start": 91.461,
+"end": 91.558
+},
+{
+"text": "his",
+"start": 91.558,
+"end": 91.679
+},
+{
+"text": "sack",
+"start": 91.679,
+"end": 91.943
+},
+{
+"text": "of",
+"start": 91.943,
+"end": 92.029
+},
+{
+"text": "gold.",
+"start": 92.029,
+"end": 92.379
+},
+{
+"text": "He",
+"start": 92.657,
+"end": 92.743
+},
+{
+"text": "didn't",
+"start": 92.743,
+"end": 92.886
+},
+{
+"text": "let",
+"start": 92.886,
+"end": 93.021
+},
+{
+"text": "go.",
+"start": 93.021,
+"end": 93.321
+},
+{
+"text": "He",
+"start": 93.521,
+"end": 93.6
+},
+{
+"text": "went",
+"start": 93.6,
+"end": 93.743
+},
+{
+"text": "up",
+"start": 93.743,
+"end": 93.857
+},
+{
+"text": "into",
+"start": 93.857,
+"end": 93.986
+},
+{
+"text": "the",
+"start": 93.986,
+"end": 94.064
+},
+{
+"text": "clouds,",
+"start": 94.064,
+"end": 94.471
+},
+{
+"text": "kicking.",
+"start": 94.471,
+"end": 94.843
+},
+{
+"text": "The",
+"start": 95.243,
+"end": 95.307
+},
+{
+"text": "next",
+"start": 95.307,
+"end": 95.5
+},
+{
+"text": "morning,",
+"start": 95.5,
+"end": 95.786
+},
+{
+"text": "there",
+"start": 95.929,
+"end": 96.021
+},
+{
+"text": "was",
+"start": 96.021,
+"end": 96.104
+},
+{
+"text": "a",
+"start": 96.104,
+"end": 96.164
+},
+{
+"text": "For",
+"start": 96.164,
+"end": 96.371
+},
+{
+"text": "Sale",
+"start": 96.371,
+"end": 96.679
+},
+{
+"text": "sign",
+"start": 96.679,
+"end": 96.971
+},
+{
+"text": "on",
+"start": 96.971,
+"end": 97.043
+},
+{
+"text": "his",
+"start": 97.043,
+"end": 97.136
+},
+{
+"text": "lawn.",
+"start": 97.136,
+"end": 97.471
+},
+{
+"text": "I",
+"start": 97.821,
+"end": 97.893
+},
+{
+"text": "told",
+"start": 97.893,
+"end": 98.079
+},
+{
+"text": "Grandma",
+"start": 98.079,
+"end": 98.4
+},
+{
+"text": "everything.",
+"start": 98.45,
+"end": 98.871
+},
+{
+"text": "She",
+"start": 99.171,
+"end": 99.3
+},
+{
+"text": "didn't",
+"start": 99.3,
+"end": 99.443
+},
+{
+"text": "look",
+"start": 99.443,
+"end": 99.564
+},
+{
+"text": "surprised.",
+"start": 99.564,
+"end": 100.064
+},
+{
+"text": "She",
+"start": 100.25,
+"end": 100.379
+},
+{
+"text": "just",
+"start": 100.379,
+"end": 100.529
+},
+{
+"text": "pulled",
+"start": 100.529,
+"end": 100.764
+},
+{
+"text": "out",
+"start": 100.764,
+"end": 100.876
+},
+{
+"text": "an",
+"start": 100.876,
+"end": 100.936
+},
+{
+"text": "old",
+"start": 100.936,
+"end": 101.164
+},
+{
+"text": "photo:",
+"start": 101.164,
+"end": 101.543
+},
+{
+"text": "a",
+"start": 101.543,
+"end": 101.864
+},
+{
+"text": "man",
+"start": 101.864,
+"end": 102.179
+},
+{
+"text": "standing",
+"start": 102.179,
+"end": 102.486
+},
+{
+"text": "next",
+"start": 102.486,
+"end": 102.643
+},
+{
+"text": "to",
+"start": 102.643,
+"end": 102.714
+},
+{
+"text": "a",
+"start": 102.714,
+"end": 102.844
+},
+{
+"text": "wheelbarrow",
+"start": 102.844,
+"end": 103.407
+},
+{
+"text": "full",
+"start": 103.407,
+"end": 103.571
+},
+{
+"text": "of",
+"start": 103.571,
+"end": 103.65
+},
+{
+"text": "gold.",
+"start": 103.65,
+"end": 104.029
+},
+{
+"text": "\"That's",
+"start": 104.371,
+"end": 104.593
+},
+{
+"text": "your",
+"start": 104.593,
+"end": 104.671
+},
+{
+"text": "grandpa.",
+"start": 104.671,
+"end": 105.186
+},
+{
+"text": "1979.",
+"start": 105.186,
+"end": 106.707
+},
+{
+"text": "He",
+"start": 106.707,
+"end": 106.807
+},
+{
+"text": "didn't",
+"start": 106.807,
+"end": 106.987
+},
+{
+"text": "move",
+"start": 106.987,
+"end": 107.121
+},
+{
+"text": "to",
+"start": 107.121,
+"end": 107.186
+},
+{
+"text": "the",
+"start": 107.186,
+"end": 107.264
+},
+{
+"text": "city",
+"start": 107.264,
+"end": 107.514
+},
+{
+"text": "either.\"",
+"start": 107.514,
+"end": 107.843
+},
+{
+"text": "Then",
+"start": 108.214,
+"end": 108.364
+},
+{
+"text": "she",
+"start": 108.364,
+"end": 108.479
+},
+{
+"text": "whispered,",
+"start": 108.479,
+"end": 108.843
+},
+{
+"text": "\"The",
+"start": 109.15,
+"end": 109.221
+},
+{
+"text": "sky",
+"start": 109.221,
+"end": 109.55
+},
+{
+"text": "isn't",
+"start": 109.55,
+"end": 109.75
+},
+{
+"text": "giving",
+"start": 109.75,
+"end": 109.971
+},
+{
+"text": "us",
+"start": 109.971,
+"end": 110.086
+},
+{
+"text": "gold,",
+"start": 110.086,
+"end": 110.393
+},
+{
+"text": "Ren.",
+"start": 110.393,
+"end": 110.708
+},
+{
+"text": "It's",
+"start": 110.708,
+"end": 111.086
+},
+{
+"text": "fishing.",
+"start": 111.086,
+"end": 111.521
+},
+{
+"text": "And",
+"start": 111.807,
+"end": 111.904
+},
+{
+"text": "the",
+"start": 111.904,
+"end": 111.964
+},
+{
+"text": "gold",
+"start": 111.964,
+"end": 112.35
+},
+{
+"text": "is",
+"start": 112.35,
+"end": 112.45
+},
+{
+"text": "the",
+"start": 112.45,
+"end": 112.514
+},
+{
+"text": "bait.\"",
+"start": 112.514,
+"end": 112.921
+},
+{
+"text": "My",
+"start": 113.371,
+"end": 113.457
+},
+{
+"text": "stomach",
+"start": 113.457,
+"end": 113.843
+},
+{
+"text": "dropped.",
+"start": 113.843,
+"end": 114.2
+},
+{
+"text": "Because",
+"start": 114.5,
+"end": 114.707
+},
+{
+"text": "the",
+"start": 114.707,
+"end": 114.786
+},
+{
+"text": "hook",
+"start": 114.786,
+"end": 115.071
+},
+{
+"text": "always",
+"start": 115.071,
+"end": 115.429
+},
+{
+"text": "goes",
+"start": 115.429,
+"end": 115.714
+},
+{
+"text": "for",
+"start": 115.714,
+"end": 115.8
+},
+{
+"text": "the",
+"start": 115.8,
+"end": 115.864
+},
+{
+"text": "biggest",
+"start": 115.864,
+"end": 116.214
+},
+{
+"text": "pile.",
+"start": 116.214,
+"end": 116.564
+},
+{
+"text": "And",
+"start": 116.793,
+"end": 116.869
+},
+{
+"text": "the",
+"start": 116.869,
+"end": 116.929
+},
+{
+"text": "biggest",
+"start": 116.929,
+"end": 117.236
+},
+{
+"text": "pile",
+"start": 117.236,
+"end": 117.493
+},
+{
+"text": "in",
+"start": 117.493,
+"end": 117.579
+},
+{
+"text": "town",
+"start": 117.579,
+"end": 117.929
+},
+{
+"text": "was",
+"start": 118.1,
+"end": 118.197
+},
+{
+"text": "a",
+"start": 118.197,
+"end": 118.257
+},
+{
+"text": "thousand",
+"start": 118.257,
+"end": 118.757
+},
+{
+"text": "coins.",
+"start": 118.757,
+"end": 119.271
+},
+{
+"text": "Leo.",
+"start": 119.921,
+"end": 120.314
+},
+{
+"text": "I",
+"start": 120.421,
+"end": 120.493
+},
+{
+"text": "ran",
+"start": 120.493,
+"end": 120.729
+},
+{
+"text": "out",
+"start": 120.729,
+"end": 120.864
+},
+{
+"text": "into",
+"start": 120.864,
+"end": 120.993
+},
+{
+"text": "the",
+"start": 120.993,
+"end": 121.079
+},
+{
+"text": "rain",
+"start": 121.079,
+"end": 121.35
+},
+{
+"text": "for",
+"start": 121.35,
+"end": 121.421
+},
+{
+"text": "the",
+"start": 121.421,
+"end": 121.493
+},
+{
+"text": "first",
+"start": 121.493,
+"end": 121.814
+},
+{
+"text": "time",
+"start": 121.814,
+"end": 121.997
+},
+{
+"text": "in",
+"start": 121.997,
+"end": 122.057
+},
+{
+"text": "my",
+"start": 122.057,
+"end": 122.179
+},
+{
+"text": "life.",
+"start": 122.179,
+"end": 122.543
+},
+{
+"text": "Leo",
+"start": 122.843,
+"end": 123.1
+},
+{
+"text": "was",
+"start": 123.1,
+"end": 123.221
+},
+{
+"text": "in",
+"start": 123.221,
+"end": 123.286
+},
+{
+"text": "his",
+"start": 123.286,
+"end": 123.386
+},
+{
+"text": "room,",
+"start": 123.386,
+"end": 123.729
+},
+{
+"text": "counting.",
+"start": 123.829,
+"end": 124.207
+},
+{
+"text": "\"You're",
+"start": 124.486,
+"end": 124.614
+},
+{
+"text": "just",
+"start": 124.614,
+"end": 124.8
+},
+{
+"text": "jealous,",
+"start": 124.8,
+"end": 125.171
+},
+{
+"text": "Basement",
+"start": 125.171,
+"end": 125.557
+},
+{
+"text": "Boy.\"",
+"start": 125.557,
+"end": 125.85
+},
+{
+"text": "Then",
+"start": 126.143,
+"end": 126.471
+},
+{
+"text": "the",
+"start": 126.6,
+"end": 126.7
+},
+{
+"text": "roof",
+"start": 126.7,
+"end": 127.036
+},
+{
+"text": "exploded.",
+"start": 127.064,
+"end": 127.664
+},
+{
+"text": "The",
+"start": 127.907,
+"end": 128.014
+},
+{
+"text": "hook",
+"start": 128.014,
+"end": 128.236
+},
+{
+"text": "came",
+"start": 128.236,
+"end": 128.414
+},
+{
+"text": "straight",
+"start": 128.414,
+"end": 128.736
+},
+{
+"text": "through",
+"start": 128.736,
+"end": 128.857
+},
+{
+"text": "the",
+"start": 128.857,
+"end": 128.921
+},
+{
+"text": "ceiling",
+"start": 128.921,
+"end": 129.229
+},
+{
+"text": "and",
+"start": 129.229,
+"end": 129.343
+},
+{
+"text": "snagged",
+"start": 129.343,
+"end": 129.737
+},
+{
+"text": "Leo's",
+"start": 129.737,
+"end": 130.043
+},
+{
+"text": "sack",
+"start": 130.043,
+"end": 130.3
+},
+{
+"text": "of",
+"start": 130.3,
+"end": 130.386
+},
+{
+"text": "gold.",
+"start": 130.386,
+"end": 130.721
+},
+{
+"text": "Leo",
+"start": 130.95,
+"end": 131.214
+},
+{
+"text": "hugged",
+"start": 131.214,
+"end": 131.61
+},
+{
+"text": "it.",
+"start": 131.61,
+"end": 131.807
+},
+{
+"text": "Up",
+"start": 131.807,
+"end": 131.943
+},
+{
+"text": "he",
+"start": 131.943,
+"end": 132.029
+},
+{
+"text": "went.",
+"start": 132.029,
+"end": 132.321
+},
+{
+"text": "I",
+"start": 132.557,
+"end": 132.621
+},
+{
+"text": "grabbed",
+"start": 132.621,
+"end": 132.871
+},
+{
+"text": "his",
+"start": 132.871,
+"end": 132.979
+},
+{
+"text": "legs,",
+"start": 132.979,
+"end": 133.264
+},
+{
+"text": "and",
+"start": 133.264,
+"end": 133.464
+},
+{
+"text": "up",
+"start": 133.464,
+"end": 133.607
+},
+{
+"text": "I",
+"start": 133.607,
+"end": 133.714
+},
+{
+"text": "went",
+"start": 133.714,
+"end": 133.936
+},
+{
+"text": "too.",
+"start": 133.936,
+"end": 134.429
+},
+{
+"text": "\"Leo!",
+"start": 134.429,
+"end": 134.786
+},
+{
+"text": "Let",
+"start": 134.921,
+"end": 135.071
+},
+{
+"text": "go",
+"start": 135.071,
+"end": 135.214
+},
+{
+"text": "of",
+"start": 135.214,
+"end": 135.286
+},
+{
+"text": "the",
+"start": 135.286,
+"end": 135.568
+},
+{
+"text": "gold!\"",
+"start": 135.568,
+"end": 135.907
+},
+{
+"text": "\"It's",
+"start": 135.907,
+"end": 136.064
+},
+{
+"text": "mine!\"",
+"start": 136.064,
+"end": 136.579
+},
+{
+"text": "\"My",
+"start": 136.743,
+"end": 136.85
+},
+{
+"text": "grandpa",
+"start": 136.85,
+"end": 137.229
+},
+{
+"text": "didn't",
+"start": 137.229,
+"end": 137.357
+},
+{
+"text": "let",
+"start": 137.357,
+"end": 137.507
+},
+{
+"text": "go",
+"start": 137.507,
+"end": 137.679
+},
+{
+"text": "either!\"",
+"start": 137.679,
+"end": 138.021
+},
+{
+"text": "Leo",
+"start": 138.279,
+"end": 138.507
+},
+{
+"text": "looked",
+"start": 138.507,
+"end": 138.671
+},
+{
+"text": "down",
+"start": 138.671,
+"end": 138.893
+},
+{
+"text": "at",
+"start": 138.893,
+"end": 138.957
+},
+{
+"text": "me.",
+"start": 138.957,
+"end": 139.129
+},
+{
+"text": "Then",
+"start": 139.35,
+"end": 139.65
+},
+{
+"text": "he",
+"start": 139.75,
+"end": 139.85
+},
+{
+"text": "let",
+"start": 139.85,
+"end": 139.986
+},
+{
+"text": "go.",
+"start": 139.986,
+"end": 140.3
+},
+{
+"text": "We",
+"start": 140.529,
+"end": 140.643
+},
+{
+"text": "fell",
+"start": 140.643,
+"end": 140.807
+},
+{
+"text": "straight",
+"start": 140.807,
+"end": 141.186
+},
+{
+"text": "into",
+"start": 141.186,
+"end": 141.364
+},
+{
+"text": "his",
+"start": 141.364,
+"end": 141.486
+},
+{
+"text": "pool.",
+"start": 141.486,
+"end": 141.864
+},
+{
+"text": "The",
+"start": 142.086,
+"end": 142.164
+},
+{
+"text": "hook",
+"start": 142.164,
+"end": 142.428
+},
+{
+"text": "swung",
+"start": 142.428,
+"end": 142.735
+},
+{
+"text": "around,",
+"start": 142.735,
+"end": 143.086
+},
+{
+"text": "sniffing.",
+"start": 143.086,
+"end": 143.529
+},
+{
+"text": "Then",
+"start": 143.764,
+"end": 143.879
+},
+{
+"text": "it",
+"start": 143.879,
+"end": 143.957
+},
+{
+"text": "stopped",
+"start": 143.957,
+"end": 144.3
+},
+{
+"text": "over",
+"start": 144.3,
+"end": 144.414
+},
+{
+"text": "the",
+"start": 144.414,
+"end": 144.486
+},
+{
+"text": "town",
+"start": 144.486,
+"end": 144.736
+},
+{
+"text": "square.",
+"start": 144.736,
+"end": 145.136
+},
+{
+"text": "Over",
+"start": 145.343,
+"end": 145.486
+},
+{
+"text": "the",
+"start": 145.486,
+"end": 145.557
+},
+{
+"text": "biggest",
+"start": 145.557,
+"end": 145.943
+},
+{
+"text": "pile",
+"start": 145.943,
+"end": 146.236
+},
+{
+"text": "of",
+"start": 146.236,
+"end": 146.307
+},
+{
+"text": "gold",
+"start": 146.307,
+"end": 146.607
+},
+{
+"text": "in",
+"start": 146.607,
+"end": 146.714
+},
+{
+"text": "town.",
+"start": 146.714,
+"end": 147.093
+},
+{
+"text": "Twenty",
+"start": 147.257,
+"end": 147.614
+},
+{
+"text": "feet",
+"start": 147.614,
+"end": 147.864
+},
+{
+"text": "tall.",
+"start": 147.864,
+"end": 148.25
+},
+{
+"text": "And",
+"start": 148.436,
+"end": 148.519
+},
+{
+"text": "the",
+"start": 148.519,
+"end": 148.579
+},
+{
+"text": "mayor's",
+"start": 148.579,
+"end": 148.829
+},
+{
+"text": "statue",
+"start": 148.829,
+"end": 149.236
+},
+{
+"text": "went",
+"start": 149.236,
+"end": 149.371
+},
+{
+"text": "up",
+"start": 149.371,
+"end": 149.471
+},
+{
+"text": "into",
+"start": 149.471,
+"end": 149.593
+},
+{
+"text": "the",
+"start": 149.593,
+"end": 149.664
+},
+{
+"text": "clouds,",
+"start": 149.664,
+"end": 150.136
+},
+{
+"text": "head",
+"start": 150.136,
+"end": 150.564
+},
+{
+"text": "first.",
+"start": 150.564,
+"end": 151.064
+},
+{
+"text": "The",
+"start": 151.064,
+"end": 151.129
+},
+{
+"text": "mayor",
+"start": 151.129,
+"end": 151.357
+},
+{
+"text": "came",
+"start": 151.357,
+"end": 151.557
+},
+{
+"text": "out",
+"start": 151.557,
+"end": 151.671
+},
+{
+"text": "in",
+"start": 151.671,
+"end": 151.736
+},
+{
+"text": "his",
+"start": 151.736,
+"end": 151.829
+},
+{
+"text": "pajamas,",
+"start": 151.829,
+"end": 152.343
+},
+{
+"text": "screaming.",
+"start": 152.379,
+"end": 152.9
+},
+{
+"text": "Now",
+"start": 153.186,
+"end": 153.45
+},
+{
+"text": "when",
+"start": 153.45,
+"end": 153.561
+},
+{
+"text": "the",
+"start": 153.561,
+"end": 153.621
+},
+{
+"text": "clouds",
+"start": 153.621,
+"end": 153.943
+},
+{
+"text": "turn",
+"start": 153.943,
+"end": 154.15
+},
+{
+"text": "yellow,",
+"start": 154.15,
+"end": 154.429
+},
+{
+"text": "the",
+"start": 154.579,
+"end": 154.65
+},
+{
+"text": "whole",
+"start": 154.65,
+"end": 154.9
+},
+{
+"text": "town",
+"start": 154.9,
+"end": 155.243
+},
+{
+"text": "goes",
+"start": 155.243,
+"end": 155.414
+},
+{
+"text": "down",
+"start": 155.414,
+"end": 155.614
+},
+{
+"text": "to",
+"start": 155.614,
+"end": 155.679
+},
+{
+"text": "the",
+"start": 155.679,
+"end": 155.743
+},
+{
+"text": "basement.",
+"start": 155.743,
+"end": 156.143
+},
+{
+"text": "Even",
+"start": 156.364,
+"end": 156.579
+},
+{
+"text": "Leo.",
+"start": 156.579,
+"end": 156.957
+},
+{
+"text": "The",
+"start": 157.179,
+"end": 157.25
+},
+{
+"text": "gold",
+"start": 157.25,
+"end": 157.543
+},
+{
+"text": "just",
+"start": 157.543,
+"end": 157.757
+},
+{
+"text": "lies",
+"start": 157.757,
+"end": 158.086
+},
+{
+"text": "in",
+"start": 158.086,
+"end": 158.147
+},
+{
+"text": "the",
+"start": 158.147,
+"end": 158.207
+},
+{
+"text": "street.",
+"start": 158.207,
+"end": 158.564
+},
+{
+"text": "Nobody",
+"start": 158.779,
+"end": 159.171
+},
+{
+"text": "touches",
+"start": 159.171,
+"end": 159.45
+},
+{
+"text": "it.",
+"start": 159.45,
+"end": 159.614
+},
+{
+"text": "Then",
+"start": 159.864,
+"end": 160.157
+},
+{
+"text": "last",
+"start": 160.236,
+"end": 160.471
+},
+{
+"text": "night,",
+"start": 160.471,
+"end": 160.714
+},
+{
+"text": "it",
+"start": 160.864,
+"end": 160.964
+},
+{
+"text": "rained",
+"start": 160.964,
+"end": 161.214
+},
+{
+"text": "again.",
+"start": 161.214,
+"end": 161.536
+},
+{
+"text": "But",
+"start": 161.736,
+"end": 161.836
+},
+{
+"text": "not",
+"start": 161.836,
+"end": 162.007
+},
+{
+"text": "gold.",
+"start": 162.007,
+"end": 162.414
+},
+{
+"text": "Candy.",
+"start": 162.621,
+"end": 163.093
+},
+{
+"text": "And",
+"start": 163.293,
+"end": 163.386
+},
+{
+"text": "from",
+"start": 163.386,
+"end": 163.493
+},
+{
+"text": "the",
+"start": 163.493,
+"end": 163.557
+},
+{
+"text": "basement",
+"start": 163.557,
+"end": 163.893
+},
+{
+"text": "window,",
+"start": 163.893,
+"end": 164.221
+},
+{
+"text": "I",
+"start": 164.379,
+"end": 164.457
+},
+{
+"text": "watched",
+"start": 164.457,
+"end": 164.815
+},
+{
+"text": "Bea",
+"start": 164.815,
+"end": 165.014
+},
+{
+"text": "run",
+"start": 165.014,
+"end": 165.143
+},
+{
+"text": "outside",
+"start": 165.143,
+"end": 165.514
+},
+{
+"text": "with",
+"start": 165.514,
+"end": 165.614
+},
+{
+"text": "her",
+"start": 165.614,
+"end": 165.686
+},
+{
+"text": "bucket.",
+"start": 165.686,
+"end": 166.261
+},
+{
+"text": "I",
+"start": 166.261,
+"end": 166.321
+},
+{
+"text": "guess",
+"start": 166.321,
+"end": 166.479
+},
+{
+"text": "the",
+"start": 166.479,
+"end": 166.671
+},
+{
+"text": "sky",
+"start": 166.671,
+"end": 166.864
+},
+{
+"text": "changed",
+"start": 166.864,
+"end": 167.186
+},
+{
+"text": "its",
+"start": 167.186,
+"end": 167.307
+},
+{
+"text": "bait.",
+"start": 167.307,
+"end": 167.621
+}
+]

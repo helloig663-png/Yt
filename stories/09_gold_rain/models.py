@@ -482,3 +482,132 @@ def add_models(M, P):
 
     M['tv_70'] = tv(70)
     M['tv_100'] = tv(100)
+
+    # ------------------------------------------------------------------ a family car (and the same car dented by the gold), front = -Z
+    def car(dented=False, col=(60, 120, 200)):
+        C, CD, GL, TY = list(col), [int(v * 0.78) for v in col], [40, 54, 70], [26, 26, 28]
+        d = [P('Block', [5.4, 1.6, 11.0], [0, 1.9, 0], C, 'Shiny'),                                      # body
+             P('Block', [5.0, 1.8, 5.6], [0, 3.55, 0.6], C, 'Shiny'),                                     # cabin
+             P('Block', [4.8, 1.5, 0.1], [0, 3.55, -2.25], GL, 'Glass', rot=[-28, 0, 0]),                # windscreen
+             P('Block', [4.8, 1.4, 0.1], [0, 3.55, 3.45], GL, 'Glass', rot=[24, 0, 0]),                  # rear window
+             P('Block', [0.1, 1.3, 4.6], [-2.52, 3.6, 0.6], GL, 'Glass'), P('Block', [0.1, 1.3, 4.6], [2.52, 3.6, 0.6], GL, 'Glass'),
+             P('Block', [0.12, 1.4, 0.2], [-2.53, 3.6, 0.6], C), P('Block', [0.12, 1.4, 0.2], [2.53, 3.6, 0.6], C),
+             P('Block', [5.5, 0.5, 0.4], [0, 1.4, -5.55], [200, 200, 206], 'Metal'), P('Block', [5.5, 0.5, 0.4], [0, 1.4, 5.55], [200, 200, 206], 'Metal')]
+        for s in (-1, 1):
+            d += [P('Block', [1.0, 0.5, 0.1], [s * 1.9, 2.2, -5.52], [255, 250, 220], 'Neon'), P('Block', [1.0, 0.4, 0.1], [s * 1.9, 2.2, 5.52], [220, 30, 30], 'Neon')]
+            for z in (-3.5, 3.5):
+                d += [P('Cylinder', [0.9, 2.2, 2.2], [s * 2.5, 1.1, z], TY), P('Cylinder', [0.95, 1.2, 1.2], [s * 2.5, 1.1, z], [190, 190, 196], 'Metal')]
+        if dented:                                                                                         # coin dents: dark dimples, a cracked windscreen
+            for (x, y, z, r) in ((-1.2, 4.46, 1.2, 0.7), (0.9, 4.46, -0.4, 0.55), (1.6, 2.72, -3.6, 0.6), (-1.8, 2.72, 3.9, 0.5), (0.2, 4.46, 2.4, 0.45)):
+                d.append(P('Lathe', [r * 2, 0.12, r * 2], [x, y, z], CD, 'Shiny', profile=[[0, 0.5], [0.5, 0.5], [0.3, -0.5], [0, -0.5]]))
+            for k in range(6):
+                d.append(P('Block', [0.04, 1.0, 0.04], [0.4 + 0.3 * math.cos(k), 3.6 + 0.3 * math.sin(k * 1.7), -2.3], [230, 240, 250], rot=[-28, 0, k * 30 + 10]))
+            d += coin_parts((-1.2, 4.6, 1.2), s=1.0) + coin_parts((1.6, 2.82, -3.6), s=1.0)
+        return d
+
+    M['car'] = car()
+    M['car_dented'] = car(True, (200, 50, 50))
+    M['car_red'] = car(False, (200, 50, 50))
+
+    # ------------------------------------------------------------------ a shiny gold bike (front = -Z)
+    def bike():
+        d = []
+        for z in (-1.9, 1.9):
+            d += [P('Torus', [2.2, 2.2, 2.2], [0, 1.1, z], [30, 30, 34], rot=[0, 90, 0], tube=0.1, seg=36),
+                  P('Torus', [2.0, 2.0, 2.0], [0, 1.1, z], GOLD, 'Gold', rot=[0, 90, 0], tube=0.03, seg=36),
+                  P('Cylinder', [0.3, 0.3, 0.3], [0, 1.1, z], GOLD_D, 'Gold')]
+            for k in range(6):
+                a = k * math.pi / 3
+                d.append(seg([0, 1.1, z], [0, 1.1 + math.sin(a) * 1.0, z + math.cos(a) * 1.0], 0.025, [220, 220, 226], 'Metal'))
+        F = [[0, 1.1, 1.9], [0, 2.7, 0.3], [0, 1.3, 0.0], [0, 1.1, 1.9]]
+        d += poly(F, 0.1, GOLD, 'Gold') + poly([[0, 2.7, 0.3], [0, 2.8, -1.4], [0, 1.1, -1.9]], 0.1, GOLD, 'Gold') + poly([[0, 1.3, 0.0], [0, 2.8, -1.4]], 0.1, GOLD, 'Gold')
+        d += [seg([0, 2.7, 0.3], [0, 3.1, 0.5], 0.06, [60, 60, 64], 'Metal'), P('Block', [0.6, 0.2, 1.0], [0, 3.15, 0.5], [30, 30, 34], 'Shiny'),     # seat
+              seg([0, 2.8, -1.4], [0, 3.4, -1.6], 0.07, [60, 60, 64], 'Metal'), seg([-1.0, 3.4, -1.6], [1.0, 3.4, -1.6], 0.07, [60, 60, 64], 'Metal')]   # bars
+        d += [P('Cylinder', [0.4, 0.24, 0.24], [s * 1.1, 3.4, -1.6], [30, 30, 34]) for s in (-1, 1)]
+        d += [P('Cylinder', [0.2, 0.5, 0.5], [0, 1.3, 0.0], GOLD_D, 'Gold')]
+        return d
+
+    M['bike_gold'] = bike()
+
+    # ------------------------------------------------------------------ a hole torn in a roof (on Mr. Henderson's roof slope): jagged dark hole, broken shingles,
+    # snapped rafters sticking up. Origin = the hole's centre on the roof surface, the hole faces +Y (pitch it to the slope in the story)
+    def roof_hole():
+        rnd = random.Random(21)
+        d = [P('Lathe', [5.6, 0.2, 5.6], [0, -0.05, 0], [16, 12, 10], profile=[[0, -0.5], [0.5, -0.5], [0.5, 0.5], [0, 0.5]], seg=11)]
+        for k in range(14):                                                    # broken shingles round the rim
+            a = k * 2 * math.pi / 14 + rnd.uniform(-0.1, 0.1)
+            r = 2.7 + rnd.uniform(0.0, 0.5)
+            d.append(P('Block', [1.2, 0.18, 0.8], [math.cos(a) * r, 0.1 + rnd.uniform(0, 0.25), math.sin(a) * r], [60, 50, 50], 'RoofShingles', rot=[rnd.uniform(-25, 25), -math.degrees(a), rnd.uniform(-30, 30)]))
+        for k in range(4):                                                     # snapped rafters
+            x = -1.8 + k * 1.2
+            d.append(P('Block', [0.35, 0.35, 2.4], [x, 0.4 + rnd.uniform(0, 0.4), rnd.uniform(-1.6, 1.6)], [120, 86, 56], 'Wood', rot=[rnd.uniform(-35, 35), 0, rnd.uniform(-20, 20)]))
+        return d
+
+    M['roof_hole'] = roof_hole()
+
+    # ------------------------------------------------------------------ the hole in Leo's ceiling: the night sky through it, broken boards and plaster hanging down
+    # origin = the centre of the hole on the ceiling's underside; hangs downward (-Y)
+    def ceiling_hole():
+        rnd = random.Random(31)
+        d = [P('Lathe', [6.0, 0.3, 6.0], [0, 0.18, 0], [10, 14, 34], 'Neon', profile=[[0, -0.5], [0.5, -0.5], [0.5, 0.5], [0, 0.5]], seg=9)]
+        for k in range(5):
+            d.append(P('Ball', [0.12, 0.12, 0.12], [rnd.uniform(-2, 2), 0.02, rnd.uniform(-2, 2)], [240, 240, 255], 'Neon'))
+        for k in range(12):                                                    # jagged plaster edge + broken boards hanging into the room
+            a = k * 2 * math.pi / 12 + rnd.uniform(-0.15, 0.15)
+            r = 3.0 + rnd.uniform(-0.2, 0.3)
+            d.append(P('Block', [1.4, 0.3, 0.9], [math.cos(a) * r, -0.12 - rnd.uniform(0, 0.3), math.sin(a) * r], [228, 224, 212], 'Concrete', rot=[rnd.uniform(-35, 35), -math.degrees(a), rnd.uniform(-35, 35)]))
+        for k in range(3):
+            d.append(P('Block', [0.3, 0.2, 2.6], [-1.5 + k * 1.5, -0.8, rnd.uniform(-1.2, 1.2)], [130, 96, 64], 'Wood', rot=[rnd.uniform(30, 60), rnd.uniform(-30, 30), 0]))
+        return d
+
+    M['ceiling_hole'] = ceiling_hole()
+
+    # ------------------------------------------------------------------ what you see out of Ren's basement window: the lawn at eye level, the sidewalk,
+    # the street and the houses across it. Origin = the window's middle at the ground line outside; the view runs to -Z
+    def basement_view():
+        d = [P('Block', [60, 1.0, 10], [0, -0.5, -5], [96, 140, 56], 'Grass'),
+             P('Block', [60, 0.4, 5], [0, -0.2, -12.5], [196, 178, 150], 'Concrete'),
+             P('Block', [60, 0.2, 16], [0, -0.3, -23], [70, 72, 78], 'Asphalt'),
+             P('Block', [60, 0.4, 5], [0, -0.2, -33.5], [196, 178, 150], 'Concrete'),
+             P('Block', [60, 0.6, 20], [0, -0.4, -46], [96, 140, 56], 'Grass')]
+        for k, x in enumerate((-22, 0, 22)):
+            col = [(214, 196, 160), (170, 190, 170), (206, 170, 150)][k]
+            d += [P('Block', [16, 10, 10], [x, 5, -58], col, 'WoodPlanks'), P('Wedge', [16, 5, 5], [x, 12.5, -55.5], [110, 60, 50], rot=[0, 180, 0]),
+                  P('Wedge', [16, 5, 5], [x, 12.5, -60.5], [110, 60, 50]),
+                  P('Block', [3, 6, 0.3], [x - 3, 3, -52.9], [90, 60, 40], 'Wood'), P('Block', [4, 3, 0.3], [x + 4, 5, -52.9], [56, 72, 96], 'Glass'),
+                  P('Ball', [0.4, 0.4, 0.3], [x - 2, 3, -52.7], GOLD, 'Gold')]
+        for x in (-11, 11):
+            d += [P('Cylinder', [6, 1, 1], [x, 3, -40], [100, 70, 44], 'Wood', rot=[0, 0, 90]), P('Ball', [7, 6, 7], [x, 8, -40], [70, 140, 60], 'Grass')]
+        d += [P('Cylinder', [9, 0.4, 0.4], [6, 4.5, -32], [40, 40, 44], 'Metal', rot=[0, 0, 90]), P('Ball', [1.2, 1.4, 1.2], [6, 9.2, -32], [255, 230, 180], 'Neon')]   # a street lamp
+        return d
+
+    M['basement_view'] = basement_view()
+
+    # ------------------------------------------------------------------ Grandma's old photo: a 1979 snapshot (rendered from Grandpa's model) in a worn frame
+    M['photo_1979'] = [P('Block', [2.0, 1.5, 0.06], [0, 0, 0], [236, 226, 200]),                               # the print's white border
+                       P('Block', [1.76, 1.2, 0.02], [0, 0.04, -0.04], [200, 170, 120], text={'text': '', 'image': '/stories/09_gold_rain/assets/photo_1979.jpg', 'bg': [200, 170, 120]}),
+                       P('Block', [1.0, 0.16, 0.02], [0, -0.64, -0.04], [236, 226, 200], text={'text': '1979', 'color': [90, 70, 50], 'bg': [236, 226, 200]})]
+
+    # ------------------------------------------------------------------ drawn curtains (two red panels with folds meeting in the middle, a pelmet), front = -Z
+    def curtains_shut(w=8.6, h=8.4, col=(150, 50, 60)):
+        d = []
+        n = 16
+        for k in range(n):
+            x = -w / 2 + (k + 0.5) * w / n
+            d.append(P('Cylinder', [h, w / n * 1.5, 0.45], [x, h / 2, -0.12 * (k % 2)], [int(c * (0.9 + 0.1 * (k % 2))) for c in col], 'Fabric', rot=[0, 0, 90]))   # folds
+        d += [P('Block', [w + 0.8, 1.2, 0.6], [0, h + 0.4, -0.2], col, 'Fabric'), P('Block', [0.1, h, 0.5], [0, h / 2, -0.3], [int(c * 0.7) for c in col])]
+        return d
+
+    M['curtains_shut'] = curtains_shut()
+    M['coin_hand'] = coin_parts((0, 0, 0), up=(0, 0, -1), s=1.1)     # a coin held up between the fingers (attach to rhand)
+
+    # ------------------------------------------------------------------ two stacked wooden crates (Ren stands on them to reach the basement window), 3.0 tall
+    def crates():
+        d = []
+        for k, (y, w, yaw) in enumerate(((0.75, 2.4, 0), (2.25, 2.0, 12))):
+            d.append(P('Block', [w, 1.5, w], [0, y, 0], [170, 128, 84], 'Wood', rot=[0, yaw, 0]))
+            for j in range(3):
+                d.append(P('Block', [w + 0.04, 0.14, w + 0.04], [0, y - 0.5 + j * 0.5, 0], [130, 94, 58], 'Wood', rot=[0, yaw, 0]))
+        return d
+
+    M['crates'] = crates()

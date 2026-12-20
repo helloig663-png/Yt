@@ -574,7 +574,8 @@ facade(X5, 34, 30, 22, (226, 220, 206), -1, 'TOWN HALL', (60, 70, 90), name='Tow
 facade(X5 + 28, 30, 22, 16, (236, 230, 210), -1, 'GOLD BANK', GOLDC, name='Bank', gold=True)
 facade(X5 - 20, -34, 22, 12, (150, 170, 196), 1, 'TOYS', (60, 110, 200), awning=[(60, 110, 200), (250, 250, 250)], name='ToyShop')
 facade(X5 + 20, -34, 22, 12, (190, 170, 140), 1, 'GOLD BIKES', (40, 40, 44), awning=[(240, 180, 40), (40, 40, 44)], name='BikeShop')
-add('Lathe', (5.0, 5.0, 5.0), (X5, 17.0, 34 - 0.4), (250, 250, 250), 'Marble', profile=[[0, -0.5], [0.5, -0.5], [0.5, 0.5], [0, 0.5]], rot=(90, 0, 0), name='TownHallClockFace')
+add('Cylinder', (0.4, 5.0, 5.0), (X5, 17.0, 34 - 0.3), (250, 250, 250), 'SmoothPlastic', rot=(0, 90, 0), name='TownHallClockFace')
+add('Torus', (5.3, 5.3, 5.3), (X5, 17.0, 34 - 0.45), GOLD_D, 'Gold', tube=0.05, name='TownHallClockRim')
 add('Block', (0.3, 1.8, 0.1), (X5, 17.7, 33.3), (30, 30, 34), name='TownHallClockHand')
 add('Block', (1.4, 0.3, 0.1), (X5 + 0.5, 17.0, 33.3), (30, 30, 34), name='TownHallClockHand')
 for k in range(5):                                                           # town hall steps

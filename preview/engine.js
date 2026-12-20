@@ -865,6 +865,12 @@ Object.assign(ANIMS, {
   colour_in: (t) => ({ rSx: 1.35, rSz: 0.35 + 0.15 * Math.sin(t * 12), lSx: 1.1, lSz: -0.25, neckX: -0.25 }),
   stomp_run: (t) => ({ leanX: 0.25 }),
   shrug: () => ({ rSz: 0.5, lSz: -0.5, rSx: 0.5, lSx: 0.5, neckX: -0.1 }),
+  // story 09
+  hang: (t) => { const k = Math.sin(t * 9); return { rSx: 2.95, lSx: 2.95, rSz: -0.12, lSz: 0.12, rHx: 0.35 * k, lHx: -0.35 * k, neckX: 0.28 }; },   // hanging by the arms, legs kicking
+  reach_up: (t) => { const k = Math.sin(t * 7); return { rSx: 2.8, lSx: 2.8, rSz: -0.28, lSz: 0.28, rHx: 0.25 * k, lHx: -0.25 * k, neckX: 0.4 }; },   // hanging on to someone above
+  count: (t) => ({ rSx: 1.15 + 0.18 * Math.max(0, Math.sin(t * 12)), rSz: -0.12, lSx: 1.0, lSz: 0.3, neckX: -0.38 }),   // counting coins on the desk in front
+  hold_up: (t) => ({ rSx: 1.9 + 0.08 * Math.sin(t * 3), lSx: 1.9 + 0.08 * Math.sin(t * 3), rSz: 0.22, lSz: -0.22, neckX: 0.3 }),   // holding something up to the sky (net, umbrella, bucket)
+  flail: (t) => ({ rSz: 2.3 + 0.6 * Math.sin(t * 14), lSz: -2.3 - 0.6 * Math.sin(t * 14 + 1.1), rHx: 0.5 * Math.sin(t * 10), lHx: -0.5 * Math.sin(t * 10), neckX: 0.2 }),   // falling
   // story 06
   handhead: () => ({ rSx: 2.64, rSz: 0.0, neckX: -0.12 }),                     // rests a hand on top of someone's head (in front of him)
   tap: (t) => ({ rSx: 0.95 + 0.22 * Math.max(0, Math.sin(t * 10)), rSz: -0.08, neckX: -0.15 }),   // taps something with a cane
@@ -1038,7 +1044,7 @@ export async function init() {
   PRESETS.nightin = { ...PRESETS.night, amb: 0.3, sun: 0.3, exp: 0.95 };   // indoors at night: the room's lamps do the work
   PRESETS.moon = { ...PRESETS.night, amb: 0.7, sun: 0.9, exp: 1.05 };       // a darker moonlit street than 'night'
   PRESETS.goldstorm = { ...PRESETS.day, gold: 1, sun: 1.7, sunCol: new THREE.Color(1.0, 0.8, 0.42), amb: 1.0, sky: new THREE.Color(0xf4cf6a), gnd: new THREE.Color(0x6a5a2a), fog: new THREE.Color(0.86, 0.72, 0.4), near: 50, far: 380, exp: 1.12 };   // story 09: yellow clouds raining gold
-  PRESETS.goldnight = { ...PRESETS.moon, gold: 0.35, fog: new THREE.Color(0.16, 0.13, 0.08) };   // the night after the gold storm
+  PRESETS.goldnight = { ...PRESETS.moon, night: 0.68, gold: 1, sky: new THREE.Color(0x8a7650), fog: new THREE.Color(0.2, 0.16, 0.09), amb: 0.85, exp: 1.08 };   // the night under the gold storm: dark golden clouds, not a black sky
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
   PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
   const lightKeys = story.actions.filter((a) => a.a === 'light').sort((a, b) => a.t - b.t);
@@ -1267,6 +1273,40 @@ export async function init() {
   }
   // ---- light bursts: {a:'fx', kind:'burst', at, color:[r,g,b] 0..1, d, size}: a real light source flaring up (lights the scene),
   // a glow + white-hot core, and a shockwave ring racing out over the ground
+  // story 09: real 3D coins (or candy) raining down: {a:'fx', kind:'coinrain'|'candyrain', t, d (how long it rains), at:[x,y,z] (the ground
+  // centre), size:[w,d] (area), n, h (fall height, 34), stay (how long landed pieces stay after it stops, 999 = for good), until (hide at)}
+  const rains = fxKeys.filter((e) => e.kind === 'coinrain' || e.kind === 'candyrain').map((e) => {
+    const n = e.n || 500, candy = e.kind === 'candyrain';
+    const geo = candy ? new THREE.SphereGeometry(0.26, 12, 8) : new THREE.CylinderGeometry(0.41, 0.41, 0.12, 18);
+    const mat = candy ? new THREE.MeshStandardMaterial({ roughness: 0.2, metalness: 0.0, envMap: goldEnv(), envMapIntensity: 0.4 })
+      : new THREE.MeshStandardMaterial({ color: rgb([238, 168, 34]), roughness: 0.26, metalness: 0.9, envMap: goldEnv(), envMapIntensity: 1.0, emissive: rgb([24, 16, 3]) });
+    const mesh = new THREE.InstancedMesh(geo, mat, n); mesh.frustumCulled = false; mesh.castShadow = true; mesh.visible = false; scene.add(mesh);
+    if (candy) { const CC = [[255, 64, 90], [60, 190, 255], [255, 206, 40], [120, 214, 70], [190, 100, 255], [255, 140, 40], [250, 250, 250]]; for (let i = 0; i < n; i++) mesh.setColorAt(i, rgb(CC[i % CC.length])); }
+    return { e, mesh, n };
+  });
+  const _rm = new THREE.Matrix4(), _rq = new THREE.Quaternion(), _re = new THREE.Euler(), _rv = new THREE.Vector3(), _rs = new THREE.Vector3();
+  function updateRain(t) {
+    for (const R of rains) {
+      const e = R.e, lt = t - e.t, life = e.d || 4, stay = e.stay ?? 999;
+      R.mesh.visible = lt >= 0 && lt <= life + stay && !(e.until !== undefined && t >= e.until);
+      if (!R.mesh.visible) continue;
+      const [cx, gy, cz] = e.at, [w, dd] = e.size || [30, 30], H = e.h || 34, G = 30, candy = e.kind === 'candyrain';
+      for (let i = 0; i < R.n; i++) {
+        const r1 = fxHash(i * 1.37 + 2), r2 = fxHash(i * 2.11 + 7), r3 = fxHash(i * 3.7 + 1), r4 = fxHash(i * 5.3 + 3);
+        const spawn = r1 * life, age = lt - spawn, h0 = H * (0.75 + 0.5 * r4), tf = Math.sqrt(2 * h0 / G);
+        const x = cx + (r2 - 0.5) * w, z = cz + (r3 - 0.5) * dd;
+        if (age < 0) { _rs.set(0, 0, 0); _rm.compose(_rv.set(x, -100, z), _rq.identity(), _rs); R.mesh.setMatrixAt(i, _rm); continue; }
+        if (age < tf) {                // falling, spinning
+          _rv.set(x, gy + h0 - 0.5 * G * age * age, z); _re.set(age * (6 + r2 * 8), r3 * 6.28, age * (4 + r4 * 6));
+        } else {                       // landed: lying flat (a little bounce first), a random turn and tilt
+          const b = age - tf, bounce = b < 0.25 ? Math.sin(b / 0.25 * Math.PI) * 0.35 * (1 - b / 0.25) : 0;
+          _rv.set(x, gy + (candy ? 0.2 : 0.06) + bounce + (i % 7) * 0.004, z); _re.set((r2 - 0.5) * 0.15, r3 * 6.28, (r4 - 0.5) * 0.15);
+        }
+        _rs.set(1, 1, 1); _rm.compose(_rv, _rq.setFromEuler(_re), _rs); R.mesh.setMatrixAt(i, _rm);
+      }
+      R.mesh.instanceMatrix.needsUpdate = true;
+    }
+  }
   const burstLights = [0, 1].map(() => { const l = new THREE.PointLight(0xffffff, 0, 70, 1.3); l.castShadow = false; scene.add(l); return l; });
   function updateFx(t) {
     let k = 0, rk = 0;
@@ -1274,9 +1314,11 @@ export async function init() {
     for (const s of fxPool) s.visible = false;
     for (const r of ripples) r.visible = false;
     k = updateDisintegrate(t, 0);
+    updateRain(t);
     for (const e of fxKeys) {
       const life = e.d || 1, lt0 = t - e.t;
       if (lt0 < 0 || lt0 > life + 1.2) continue;
+      if (e.kind === 'coinrain' || e.kind === 'candyrain') continue;   // 3D pieces: updateRain
       if (e.kind === 'drips') {   // water dripping off a prop for the whole span: drops fall from local points to its floor
         const P = props[e.at.prop]; if (!P || !P.holder.visible) continue;
         const pts = e.points || [[0, 1, 0]], n = e.n || 24, base = propWorld(e.at.prop, [0, 0, 0]).y, G = 38;
