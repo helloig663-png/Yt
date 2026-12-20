@@ -517,3 +517,6 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - `qa_zfight.mjs` on a 2:48 story with step 1.0 takes > 20 min: run it with a big step (shot start/middle/end only) in the background,
   never inside a 20-min timeout, and not while the 3-part render runs.
 - Synth SFX: a new sound must not create a local named `rng` inside `sfx()` (it shadows the module rng and breaks other sounds).
+- Story 09 delivery: Adam take 234.8 s raw -> 1.4x = 2:48 (639 words); 3-part render ~38 min (~0.7 fps per part); music at 0.5 was
+  17.1 dB under the voice (too quiet) -> `finish_short.sh ... 0.65` = 14.9 dB under. Final 160 MB (stays local, over GitHub's limit).
+  Thumbnail frame: the golden hook hanging over Mr. Henderson's roof (caption-free still rendered from a copy of story.json with no captions).
