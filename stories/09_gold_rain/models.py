@@ -139,7 +139,7 @@ def add_models(M, P):
         for k in range(strays):                            # strays rolled away on the ground
             a = rnd.random() * 6.28
             r_ = w * (0.55 + rnd.random() * 0.4)
-            d += coin_parts((math.cos(a) * r_, 0.065, math.sin(a) * r_ * 0.9), _n([rnd.uniform(-0.1, 0.1), 1, rnd.uniform(-0.1, 0.1)]), spin=rnd.random() * 6.28)
+            d += coin_parts((math.cos(a) * r_, 0.065 + k * 0.006, math.sin(a) * r_ * 0.9), _n([rnd.uniform(-0.1, 0.1), 1, rnd.uniform(-0.1, 0.1)]), spin=rnd.random() * 6.28)
         return d
 
     M['coin_pile'] = coin_pile()
@@ -148,7 +148,7 @@ def add_models(M, P):
         rnd = random.Random(seed)
         d = []
         for k in range(n):
-            d += coin_parts((rnd.uniform(-w / 2, w / 2), 0.065, rnd.uniform(-w / 2, w / 2)), _n([rnd.uniform(-0.06, 0.06), 1, rnd.uniform(-0.06, 0.06)]), spin=rnd.random() * 6.28)
+            d += coin_parts((rnd.uniform(-w / 2, w / 2), 0.065 + k * 0.004, rnd.uniform(-w / 2, w / 2)), _n([rnd.uniform(-0.06, 0.06), 1, rnd.uniform(-0.06, 0.06)]), spin=rnd.random() * 6.28)
         return d
 
     M['coin_spill'] = coin_spill()
@@ -203,7 +203,7 @@ def add_models(M, P):
         if not held:
             for k in range(5):
                 a = rnd.uniform(-1.2, 1.2) - 1.57
-                d += coin_parts((math.cos(a) * 1.7, 0.065, math.sin(a) * 1.5), spin=rnd.random() * 6)
+                d += coin_parts((math.cos(a) * 1.7, 0.065 + k * 0.006, math.sin(a) * 1.5), spin=rnd.random() * 6)   # each a hair higher: never coplanar
         return d
 
     M['coin_sack'] = sack()

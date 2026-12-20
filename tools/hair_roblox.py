@@ -49,6 +49,7 @@ def lock(root, tip, w, c='hair', depth=None, bend=0.22, out=None):
     global _TONE
     _TONE += 1
     tone = round(0.86 + 0.28 * ((math.sin(_TONE * 12.9898) * 43758.5453) % 1.0), 3)   # each strand a shade lighter or darker
+    mid = mid + o * (0.0025 * (_TONE % 5))          # every lock a hair further out than its neighbours: no two locks share a plane (no flicker)
     return {'shape': 'lock', 'size': [round(w, 3), round(L, 3), round(depth or w * 0.45, 3)], 'pos': [round(v, 3) for v in mid],
             'rot': _euler_xyz(m), 'c': c, 'bend': bend, 'tone': tone}
 

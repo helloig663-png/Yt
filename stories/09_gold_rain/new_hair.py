@@ -31,11 +31,11 @@ def pompom(cx, cy, cz, R, n, w, c='hair', seed=0, skip=None):
 
 def tight_sides(y_root=0.46, y_tip=0.02, n=13, c='hair'):
     """short sides and back combed flat to the head (locks hug the skull, no flare)"""
-    return ring(80, 280, n, y_root, y_tip, r_root=0.6, r_tip=0.615, w=0.4, bend=0.04, c=c)
+    return ring(86, 274, n, y_root, y_tip, r_root=0.6, r_tip=0.615, w=0.4, bend=0.04, c=c)   # clear of the sideburns (no shared roots)
 
 
 def sideburns(c='hair', y=0.06):
-    return [lock(P(s * 76, 0.6, 0.46), P(s * 80, 0.618, y), 0.24, c, depth=0.1, bend=0.03) for s in (-1, 1)]
+    return [lock(P(s * 72, 0.605, 0.42), P(s * 77, 0.62, y), 0.24, c, depth=0.1, bend=0.03) for s in (-1, 1)]
 
 
 # Grandma: silver hair combed up from the nape and temples into a high twisted bun, a wide magenta headband with a bow (hat / hair2)
@@ -78,7 +78,7 @@ for k, a in enumerate((-48, -32, -16, 0, 16, 32, 48)):                  # the fr
     q += strands([x * 0.42, 0.9 + 0.03 * math.cos(k * 1.7), -0.32], P(a, 0.6, 0.56), 0.54, bend=0.18, out=[x, 0.3, -1], n=2)
 for k, a in enumerate((-44, -22, 0, 22, 44)):                           # rolling back over the top to the crown
     x = math.sin(math.radians(a))
-    q += strands([x * 0.4, 0.92, -0.3], [x * 0.46, 0.66, 0.36], 0.54, bend=0.1, out=[x * 0.5, 1, 0], n=2)
+    q += strands([x * 0.4, 0.93, -0.24], [x * 0.46, 0.66, 0.38], 0.54, bend=0.1, out=[x * 0.5, 1, 0], n=2)
 H['quiff'] = q
 
 # Mr. Henderson: thick ginger hair with a deep side parting, combed across the top in a big swoop, short sides, sideburns
@@ -106,7 +106,7 @@ H['slick_back'] = pm
 # The weather lady: long glossy red hair to the shoulders, a swept side fringe, the ends curling up (curled locks)
 gc = dome(h=0.74, y=0.4, w=1.4) + back_shell(h=1.04, y=0.1, w=1.4, d=1.06)
 gc += [ball([1.26, 1.3, 0.56], [0, -0.36, 0.42])]                       # hidden fill: the hair lies on the back of the neck and shoulders
-gc += ring(66, 294, 15, 0.52, -0.5, r_root=0.62, r_tip=0.68, w=0.52, bend=0.06)
+gc += ring(72, 288, 15, 0.52, -0.5, r_root=0.62, r_tip=0.68, w=0.52, bend=0.06)
 gc += fringe([-50, -34, -18, -2], y_tip=0.46, sweep=34, w=0.46, bend=0.35, lens=[0.0, 0.02, 0.04, 0.06])
 for k in range(15):                                                      # the ends flip out and curl up
     a = 66 + k * 228 / 14

@@ -39,8 +39,8 @@ bea = {"name": "Bea", "role": "Ren's little sister; 'Why can't we catch gold too
 
 # Leo: white polo with a popped collar, gold chain, gold watch, gold backpack, navy chino shorts, white socks, gold sneakers; blond quiff + shades
 pack = [_p('torso', [1.36, 1.46, 0.5], [0, -0.04, 0.5 + T + 0.27], c=GOLD, shiny=True),                         # the bag
-        _p('torso', [1.0, 0.6, 0.18], [0, -0.38, 0.5 + T + 0.6], c=[214, 160, 34], shiny=True),                 # front pocket
-        _p('torso', [1.02, 0.06, 0.2], [0, -0.06, 0.5 + T + 0.61], c=[150, 110, 20]),                           # its zip
+        _p('torso', [1.0, 0.6, 0.18], [0, -0.38, 0.5 + T + 0.64], c=[214, 160, 34], shiny=True),                 # front pocket
+        _p('torso', [1.02, 0.06, 0.2], [0, -0.06, 0.5 + T + 0.66], c=[150, 110, 20]),                           # its zip
         _p('torso', [0.5, 0.1, 0.1], [0, 0.74, 0.5 + T + 0.3], c=[150, 110, 20])]                              # top handle
 pack += [_p('torso', [0.24, 2.02, T], [s * 0.5, 0.02, -0.5 - T / 2 - 0.02], c=[214, 160, 34]) for s in (-1, 1)]   # straps down the front
 pack += [_p('torso', [0.24, T, 1.2], [s * 0.5, 1.0 + T / 2 + 0.01, 0.06], c=[214, 160, 34]) for s in (-1, 1)]     # over the shoulders

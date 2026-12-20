@@ -492,3 +492,10 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   Interior sets can sit far away. A camera put "in the street" landed inside a south house: check positions against lots.
 - A pool below ground level is hidden by the baseplate (top y 0): build it as a raised deck with the basin inside it.
 - Engine: `goldstorm` / `goldnight` light presets and a `gold` sky uniform (yellow clouds) for the coin rain.
+- Pre-video check of the places (story 09) found, besides the obvious: a basement window hidden behind the porch deck, stairs
+  with no stringers (floating treads), a solid window frame covering the window's own sky, flower beds that read as candy,
+  19 parts floating 0.1-0.35 off their shelf / wall / ceiling, and 4 Z-fighting pairs (pool tile wall flush with the deck, two
+  ground coins at the same height, a backpack pocket against the bag, a sideburn sharing its root with a hair ring lock).
+  New tool `tools/qa_floating.py <map>` (every part must touch the ground or another part) - run it with qa_zfight on every map.
+  Hair: `lock()` now nudges each lock 0-0.01 outward so neighbours never share a plane; sideburns and side rings must not start
+  at the same point.

@@ -103,13 +103,17 @@ add('Block', (1.6, 0.9, 0.2), (-4.0, 8.2, F + 0.2), (200, 200, 196), 'Metal', na
 add('Block', (0.4, 3.2, 0.4), (-16.4, 1.6, 13.8), (120, 110, 96), 'Wood', name='RenMailPost')        # a dented tin mailbox
 add('Block', (1.2, 1.1, 1.8), (-16.4, 3.6, 13.8), (176, 180, 184), 'Metal', name='RenMailbox', rot=(0, 0, 6))
 add('Ball', (0.5, 0.4, 0.2), (-16.0, 3.7, 12.95), (150, 154, 158), 'Metal', name='RenMailDent')
-add('Block', (6.0, 0.06, 3.0), (-4.5, 0.82, F + 0.6), (130, 126, 120), 'Concrete', name='RenWellRim')      # basement window, low by the porch
-add('Block', (4.6, 1.6, 0.2), (-4.5, 0.5, F + 0.12), (40, 44, 52), 'Glass', name='RenBasementWin')
-add('Block', (5.0, 0.2, 0.3), (-4.5, 1.35, F + 0.15), PEEL, name='RenBasementWinTrim')
+BWX, BWZ = -12.0 - 13.0, F - 4.0                                         # the basement window: low on the side wall, in a window well
+add('Block', (2.6, 0.5, 6.0), (BWX - 1.3, 0.05, BWZ), (130, 126, 120), 'Concrete', name='RenWell')
+add('Block', (0.3, 1.0, 6.0), (BWX - 2.6, 0.5, BWZ), (130, 126, 120), 'Concrete', name='RenWellWall')
+add('Block', (0.2, 1.4, 4.6), (BWX - 0.1, 1.2, BWZ), (40, 44, 52), 'Glass', name='RenBasementWin')
+for (sz, pos) in (((0.3, 0.25, 5.0), (BWX - 0.15, 2.0, BWZ)), ((0.3, 0.25, 5.0), (BWX - 0.15, 0.45, BWZ)), ((0.3, 1.8, 0.25), (BWX - 0.15, 1.2, BWZ - 2.4)),
+                  ((0.3, 1.8, 0.25), (BWX - 0.15, 1.2, BWZ + 2.4)), ((0.24, 1.4, 0.16), (BWX - 0.15, 1.2, BWZ))):
+    add('Block', sz, pos, PEEL, name='RenBasementWinTrim')
 for x in (-19.0, -5.0):                                                # weeds, a cracked path, no flowers
     add('Ball', (1.0, 0.7, 1.0), (x, 0.3, F + 9.6), (96, 120, 52), 'Grass', name='RenWeed')
 for k in range(3):
-    add('Block', (R.uniform(0.8, 1.6), 0.05, 0.08), (REN_DOOR + R.uniform(-1.2, 1.2), 0.43, F + 10 + k * 1.3), (90, 88, 84), rot=(0, R.uniform(-40, 40), 0), name='RenPathCrack')
+    add('Block', (R.uniform(0.8, 1.6), 0.05, 0.08), (REN_DOOR + R.uniform(-1.2, 1.2), 0.23, F + 10 + k * 1.3), (90, 88, 84), rot=(0, R.uniform(-40, 40), 0), name='RenPathCrack')
 
 # ---- MR. HENDERSON's house (rich): cream siding, gold trim, a gold door knob, a gold mailbox, gold flower boxes
 house(34.0, 30.64, (236, 226, 200), GOLD_D, (110, 50, 40), shutter=(120, 40, 40), door=(110, 40, 40), flowers=[(230, 60, 60), (255, 220, 80)], chimney=1, name='Henderson')
@@ -154,8 +158,8 @@ for (x0, x1, z0, z1) in ((PX0 - 2.4, PX0, PZ0 - 2.4, PZ1 + 2.4), (PX1, PX1 + 2.4
 for (x0, x1, z0, z1) in ((PX0 - 0.3, PX0, PZ0, PZ1), (PX1, PX1 + 0.3, PZ0, PZ1), (PX0, PX1, PZ0 - 0.3, PZ0), (PX0, PX1, PZ1, PZ1 + 0.3)):
     add('Block', (x1 - x0, 0.25, z1 - z0), ((x0 + x1) / 2, DY + 0.12, (z0 + z1) / 2), (250, 248, 240), 'Marble', name='PoolCoping')
 add('Block', (PX1 - PX0, 0.2, PZ1 - PZ0), ((PX0 + PX1) / 2, 0.1, (PZ0 + PZ1) / 2), (80, 170, 220), name='PoolFloor')
-for (sz, pos) in (((0.06, DY - 0.2, PZ1 - PZ0), (PX0 + 0.03, 0.2 + (DY - 0.2) / 2, (PZ0 + PZ1) / 2)), ((0.06, DY - 0.2, PZ1 - PZ0), (PX1 - 0.03, 0.2 + (DY - 0.2) / 2, (PZ0 + PZ1) / 2)),
-                  ((PX1 - PX0, DY - 0.2, 0.06), ((PX0 + PX1) / 2, 0.2 + (DY - 0.2) / 2, PZ0 + 0.03)), ((PX1 - PX0, DY - 0.2, 0.06), ((PX0 + PX1) / 2, 0.2 + (DY - 0.2) / 2, PZ1 - 0.03))):
+for (sz, pos) in (((0.06, DY - 0.26, PZ1 - PZ0), (PX0 + 0.03, 0.2 + (DY - 0.26) / 2, (PZ0 + PZ1) / 2)), ((0.06, DY - 0.26, PZ1 - PZ0), (PX1 - 0.03, 0.2 + (DY - 0.26) / 2, (PZ0 + PZ1) / 2)),
+                  ((PX1 - PX0, DY - 0.26, 0.06), ((PX0 + PX1) / 2, 0.2 + (DY - 0.26) / 2, PZ0 + 0.03)), ((PX1 - PX0, DY - 0.26, 0.06), ((PX0 + PX1) / 2, 0.2 + (DY - 0.26) / 2, PZ1 - 0.03))):
     add('Block', sz, pos, (110, 196, 230), name='PoolTileWall')
 for k in range(int((PX1 - PX0) / 1.0)):                                  # lane line on the floor
     pass
@@ -239,9 +243,14 @@ add('Block', (5.8, 0.3, 1.0), (wx, 7.0, -D1 / 2 + 0.5), (160, 156, 148), 'Concre
 for k in range(11):
     add('Block', (3.6, 0.3, 1.4), (X1 - W1 / 2 + 1.9, 0.5 + k * 0.84, D1 / 2 - 1.4 - k * 1.3), (130, 96, 64), 'WoodPlanks', name='BasementStep')
     add('Block', (3.6, 0.84, 0.2), (X1 - W1 / 2 + 1.9, 0.2 + k * 0.84 + 0.42, D1 / 2 - 0.8 - k * 1.3), (110, 80, 54), 'Wood', name='BasementRiser')
+rise, run = 0.84 * 10, 1.3 * 10
+ang = math.degrees(math.atan2(rise, run))
+for sx in (X1 - W1 / 2 + 0.25, X1 - W1 / 2 + 3.55):                            # stringers carrying the treads (wall side + open side)
+    add('Block', (0.3, 1.0, math.hypot(rise, run) + 1.6), (sx, 0.2 + rise / 2 - 0.1, D1 / 2 - 1.4 - run / 2), (100, 72, 46), 'Wood', rot=(ang, 0, 0), name='BasementStringer')
+add('Block', (0.4, rise + 0.3, 0.4), (X1 - W1 / 2 + 3.7, 0.2 + (rise + 0.3) / 2, D1 / 2 - 1.4 - run), (100, 72, 46), 'Wood', name='BasementStairPost')
 for k in range(6):
-    add('Block', (0.16, 3.0, 0.16), (X1 - W1 / 2 + 3.7, 1.9 + k * 1.68, D1 / 2 - 1.4 - k * 2.6), (90, 64, 40), 'Wood', name='BasementBaluster')
-add('Block', (0.2, 0.2, 15.0), (X1 - W1 / 2 + 3.7, 5.2, 0.6), (90, 64, 40), 'Wood', name='BasementRail', rot=(-33, 0, 0))
+    add('Block', (0.16, 3.0, 0.16), (X1 - W1 / 2 + 3.7, 0.5 + k * 1.68 + 0.3 + 1.5, D1 / 2 - 1.4 - k * 2.6), (90, 64, 40), 'Wood', name='BasementBaluster')
+add('Block', (0.24, 0.24, math.hypot(rise, run) + 0.6), (X1 - W1 / 2 + 3.7, 0.5 + rise / 2 + 3.3, D1 / 2 - 1.4 - run / 2), (90, 64, 40), 'Wood', name='BasementRail', rot=(ang, 0, 0))
 add('Block', (3.8, 6.2, 0.3), (X1 - W1 / 2 + 1.9, 12.0, -D1 / 2 + 0.8), (120, 90, 64), 'Wood', name='BasementUpDoor')
 # furniture: an old couch with a knitted blanket, Grandma's armchair, a rug, a crate table with the flashlight, a lamp
 add('Block', (8.0, 1.6, 3.0), (X1 - 2, 1.0, 6.6), (120, 80, 60), 'Fabric', name='BasementCouch')
@@ -489,7 +498,7 @@ add('Block', (0.3, 1.4, 0.3), (X3 + 8.0, 0.9, 5.4), (40, 40, 44), 'Metal', name=
 add('Block', (10.0, 0.3, 1.4), (X3 + 2.0, 8.0, D3 / 2 - 0.8), GOLD_D, 'Gold', name='LeoTrophyShelf')
 for k in range(6):
     tx = X3 - 2.0 + k * 1.6
-    add('Lathe', (1.0, 1.4, 1.0), (tx, 9.0, D3 / 2 - 0.8), GOLDC, 'Gold', profile=[[0, -0.5], [0.4, -0.5], [0.15, -0.3], [0.12, 0.0], [0.5, 0.3], [0.5, 0.5], [0.0, 0.2]], name='LeoTrophy')
+    add('Lathe', (1.0, 1.4, 1.0), (tx, 8.85, D3 / 2 - 0.8), GOLDC, 'Gold', profile=[[0, -0.5], [0.4, -0.5], [0.15, -0.3], [0.12, 0.0], [0.5, 0.3], [0.5, 0.5], [0.0, 0.2]], name='LeoTrophy')
 add('Ball', (2.0, 1.6, 2.6), (X3 + 13.0, 1.0, -8.0), GOLDC, 'Gold', name='LeoPiggy')
 add('Ball', (0.8, 0.7, 0.6), (X3 + 13.0, 1.2, -9.3), GOLD_D, 'Gold', name='LeoPiggySnout')
 for x, t in ((X3 - 5.0, 'RICH\nKID'), (X3 + 13.0, '$$$')):
@@ -498,11 +507,13 @@ for x, t in ((X3 - 5.0, 'RICH\nKID'), (X3 + 13.0, '$$$')):
 add('Block', (0.2, 5.0, 6.0), (X3 + W3 / 2 - 0.05, 6.6, -2.0), NIGHTSKY, 'Neon', name='LeoWinSky')
 for k in range(6):
     add('Block', (0.05, 0.12, 0.12), (X3 + W3 / 2 - 0.2, R.uniform(4.6, 8.6), R.uniform(-4.6, 0.6)), (230, 236, 255), 'Neon', name='LeoWinStar')
-add('Block', (0.3, 5.6, 6.6), (X3 + W3 / 2 - 0.1, 6.6, -2.0), GOLDC, 'Gold', name='LeoWinFrame')
+for (sz, pos) in (((0.3, 0.3, 6.6), (X3 + W3 / 2 - 0.15, 9.25, -2.0)), ((0.3, 0.3, 6.6), (X3 + W3 / 2 - 0.15, 3.95, -2.0)), ((0.3, 5.6, 0.3), (X3 + W3 / 2 - 0.15, 6.6, -5.15)),
+                  ((0.3, 5.6, 0.3), (X3 + W3 / 2 - 0.15, 6.6, 1.15)), ((0.2, 5.0, 0.16), (X3 + W3 / 2 - 0.15, 6.6, -2.0))):
+    add('Block', sz, pos, GOLDC, 'Gold', name='LeoWinFrame')
 add('Block', (0.12, 5.0, 6.0), (X3 + W3 / 2 - 0.3, 6.6, -2.0), (170, 200, 240), 'Glass', transp=0.85, name='LeoWinGlass')
 for z in (-5.8, 1.8):
     add('Block', (0.4, 8.0, 1.6), (X3 + W3 / 2 - 0.5, 6.0, z), (200, 30, 40), 'Fabric', name='LeoCurtain')
-add('Ball', (1.0, 0.6, 1.0), (X3, H3 - 0.2, 0), (255, 240, 200), 'Neon', name='LeoRoomLight', light={'color': [255, 226, 170], 'i': 14, 'r': 26})
+add('Ball', (1.0, 0.6, 1.0), (X3, H3 - 0.05, 0), (255, 240, 200), 'Neon', name='LeoRoomLight', light={'color': [255, 226, 170], 'i': 14, 'r': 26})
 lamp(X3 + 11.0, 4.6, 9.6, name='LeoDeskLamp', i=8)
 
 # ---- the WEATHER 9 STUDIO (X4)
@@ -511,7 +522,7 @@ room(X4, W4, D4, H4, (20, 40, 90), (40, 40, 48), ceil=(20, 20, 24), name='Studio
 add('Block', (16.0, 9.0, 0.3), (X4 + 3.0, 6.8, D4 / 2 - 1.0), (20, 20, 24), 'Shiny', name='StudioScreenBezel')
 add('Block', (15.4, 8.6, 0.05), (X4 + 3.0, 6.8, D4 / 2 - 1.17), (30, 110, 210), 'Neon', name='StudioScreen',
     text={'text': '', 'image': '/stories/09_gold_rain/assets/forecast_70.jpg', 'bg': [30, 110, 210]})
-add('Block', (8.0, 1.6, 0.1), (X4 - 9.0, 10.6, D4 / 2 - 0.4), (14, 36, 96), name='StudioLogo', text={'text': 'WEATHER 9', 'color': [255, 255, 255], 'bg': [14, 36, 96]})
+add('Block', (8.0, 1.6, 0.1), (X4 - 9.0, 10.6, D4 / 2 - 0.05), (14, 36, 96), name='StudioLogo', text={'text': 'WEATHER 9', 'color': [255, 255, 255], 'bg': [14, 36, 96]})
 for k in range(12):                                                         # glowing panel lines on the walls
     add('Block', (0.15, 8.0, 0.05), (X4 - W4 / 2 + 1 + k * 1.3, 5.0, D4 / 2 - 0.05), (60, 120, 230), 'Neon', name='StudioLine')
 add('Lathe', (12.0, 0.2, 12.0), (X4 - 2.0, 0.3, 2.0), (30, 60, 140), 'Shiny', profile=[[0, -0.5], [0.5, -0.5], [0.5, 0.5], [0, 0.5]], name='StudioDais')
@@ -527,9 +538,16 @@ add('Ball', (0.3, 0.3, 0.3), (X4 + 0.5, 5.6, -8.0), (255, 40, 40), 'Neon', name=
 X5 = -275.0                     # inside the sky dome (r 900 round the origin): at the west end of the street
 add('Block', (110, 0.4, 110), (X5, 0.04, 0), (176, 168, 156), 'Cobblestone', name='SquarePlaza')   # 0.04 above the street's sidewalks (no flicker)
 add('Lathe', (20.0, 0.3, 20.0), (X5, 0.25, 0), (206, 196, 180), 'Marble', profile=[[0, -0.5], [0.5, -0.5], [0.5, 0.5], [0, 0.5]], name='SquareCircle')
-for k in range(16):                                                         # flower beds round the circle
-    a = k * math.pi / 8
-    add('Ball', (1.6, 1.0, 1.6), (X5 + math.cos(a) * 11.4, 0.6, math.sin(a) * 11.4), [(230, 60, 80), (255, 210, 60), (250, 250, 250), (200, 90, 220)][k % 4], 'Grass', name='SquareFlowers')
+add('Torus', (23.6, 23.6, 23.6), (X5, 0.3, 0), (96, 70, 44), 'Grass', rot=(90, 0, 0), tube=0.06, seg=64, name='SquareFlowerBed')   # a ring of soil
+for k in range(18):                                                         # bushes with little flowers round the circle
+    a = k * math.pi / 9
+    bx, bz = X5 + math.cos(a) * 11.8, math.sin(a) * 11.8
+    add('Ball', (1.8, 1.3, 1.8), (bx, 0.9, bz), (64, 128, 56), 'Grass', name='SquareBush')
+    fc = [(230, 60, 80), (255, 210, 60), (250, 250, 250), (200, 90, 220)][k % 4]
+    for j in range(5):
+        b = j * 1.256 + k
+        add('Ball', (0.34, 0.2, 0.34), (bx + math.cos(b) * 0.55, 1.5 - (j % 2) * 0.15, bz + math.sin(b) * 0.55), fc, name='SquareFlower')
+        add('Ball', (0.12, 0.08, 0.12), (bx + math.cos(b) * 0.55, 1.58 - (j % 2) * 0.15, bz + math.sin(b) * 0.55), (255, 220, 80), name='SquareFlowerEye')
 
 
 def facade(cx, cz, w, h, col, face, sign=None, sign_col=(30, 30, 34), awning=None, door=(90, 60, 40), win_col=(56, 72, 96), roof=(90, 60, 50), name='Shop', gold=False):
@@ -544,7 +562,7 @@ def facade(cx, cz, w, h, col, face, sign=None, sign_col=(30, 30, 34), awning=Non
     for k in range(int(w / 6)):
         add('Block', (2.6, 3.2, 0.3), (cx - w / 2 + 3 + k * 6, h - 3.8, fz), win_col, 'Glass', name=name + 'UpWindow')
     if sign:
-        add('Block', (min(w - 2, 14), 1.8, 0.3), (cx, 9.0, fz + face * 0.2), sign_col, name=name + 'Sign',
+        add('Block', (min(w - 2, 14), 1.8, 0.3), (cx, 9.0, fz + face * 0.1), sign_col, name=name + 'Sign',
             text={'text': sign, 'color': [255, 255, 255] if not gold else [80, 50, 10], 'bg': list(sign_col), 'face': 'Front' if face < 0 else 'Back'})
     if awning:
         for k in range(int(w / 1.6)):
@@ -586,8 +604,8 @@ for k in range(int(D6 / 1.6)):
         add('Block', (0.06, 0.6, 1.2), (X6 + s_ * (W6 / 2 - 1.52), 6.4, z), [max(0, c - 40) for c in col], name='LockerVent')
         add('Block', (0.1, 0.6, 0.16), (X6 + s_ * (W6 / 2 - 1.55), 3.8, z + 0.45), (200, 200, 206), 'Metal', name='LockerHandle')
 for k in range(5):
-    add('Block', (4.0, 0.3, 1.4), (X6, H6 - 0.1, -D6 / 2 + 6 + k * 12), (255, 252, 240), 'Neon', name='SchoolLight', light={'color': [255, 252, 240], 'i': 10, 'r': 22})
-add('Block', (10.0, 1.6, 0.2), (X6, 9.0, D6 / 2 - 0.2), (40, 90, 180), name='SchoolBanner', text={'text': 'GOLDEN HILLS SCHOOL', 'color': [255, 220, 80], 'bg': [40, 90, 180], 'face': 'Front'})
+    add('Block', (4.0, 0.3, 1.4), (X6, H6 + 0.05, -D6 / 2 + 6 + k * 12), (255, 252, 240), 'Neon', name='SchoolLight', light={'color': [255, 252, 240], 'i': 10, 'r': 22})
+add('Block', (10.0, 1.6, 0.2), (X6, 9.0, D6 / 2 - 0.12), (40, 90, 180), name='SchoolBanner', text={'text': 'GOLDEN HILLS SCHOOL', 'color': [255, 220, 80], 'bg': [40, 90, 180], 'face': 'Front'})
 for k in range(int(D6 / 2)):                                                 # checker floor tiles
     add('Block', (W6 - 3.2, 0.02, 1.0), (X6, 0.21, -D6 / 2 + 1 + k * 2), (170, 166, 156), name='SchoolTile')
 
