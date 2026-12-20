@@ -499,3 +499,21 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   New tool `tools/qa_floating.py <map>` (every part must touch the ground or another part) - run it with qa_zfight on every map.
   Hair: `lock()` now nudges each lock 0-0.01 outward so neighbours never share a plane; sideburns and side rings must not start
   at the same point.
+
+### Story 09: building the video (what the first contact sheets caught)
+- **Yaw convention bit me everywhere**: yaw 0 faces -Z, yaw 180 faces +Z, yaw 90 faces -X, yaw 270 faces +X (fwd = (-sin, -cos)).
+  A sofa whose back is at +Z seats people facing -Z (yaw 0). Two people facing each other along X: the one at +X has yaw 90.
+  Check every `place` against the furniture's back side before rendering; sitters facing the wrong way sit on the backrest.
+- **Sit height** = seat top - 0.2 - 2 x scale (the hips stay at standing height, legs go forward). Seated neighbours need >= 4 apart.
+- **Inserts must sit inside the sky dome (r 900)**: a macro at x 2400 rendered on a black void. Do macros on real ground in the map.
+- **A front camera on someone facing a second person lands inside the second person.** Restage (stand them side by side / 3/4) or
+  use an explicit side camera; front_cam() with a big side offset still clipped furniture.
+- **The giant hook's bend hides whoever it is attached to** from the front: shoot hooked/hanging characters from the side (the bend
+  turns edge-on) or from above-front.
+- Camera inside a lamp pole / a parked car / a studio camera / a chair back / a window mullion: all happened. Keep a list of the
+  set's tall props (lamp posts every ~23 studs on both sidewalks) and keep cameras >= 1.5 from them.
+- Night presets: a plain night sky is pitch black in 9:16 (no clouds). `goldnight` = night 0.68 + gold 1 keeps dark golden clouds.
+- 3D rain: engine fx `coinrain` / `candyrain` (instanced coins / sweets that fall, spin, land and stay). Sprites read as dots.
+- `qa_zfight.mjs` on a 2:48 story with step 1.0 takes > 20 min: run it with a big step (shot start/middle/end only) in the background,
+  never inside a 20-min timeout, and not while the 3-part render runs.
+- Synth SFX: a new sound must not create a local named `rng` inside `sfx()` (it shadows the module rng and breaks other sounds).
