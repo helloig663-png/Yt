@@ -520,7 +520,7 @@ place(t, 'k2', *OFF, 0); place(t, 'k3', *OFF, 0); hide(t, 'bike1'); hide(t, 'bik
 place(t, 'mayor_statue', X5, 0.0, 0, h=3.64); anim(t, 'mayor_statue', 'arms_out', 60.0, arms=True); face(t, 'mayor_statue', 'smug')
 fx(t + 0.2, 'chime')
 shot('S10 the mayor built a solid gold statue of himself (tilt up from the plaque)', t,
-     cam([X5 + 0.6, 3.8, -10.0], [X5, 3.2, -3.9]), cam([X5 + 0.6, 5.2, -25.0], [X5, 12.5, 0.0]), fov=(50, 62), ease='inout')
+     cam([X5 + 0.6, 3.8, -12.2], [X5, 4.6, -3.9]), cam([X5 + 0.6, 5.2, -25.0], [X5, 12.5, 0.0]), fov=(58, 62), ease='out')
 t = S(i['tall'])
 place(t, 'ren', X5 + 4.6, -6.5, 20); face(t, 'ren', 'shock'); anim(t, 'ren', 'lookup', 2.0)
 fx(t, 'whoosh')
@@ -587,7 +587,7 @@ place(tb, 'ren', X1 - 0.4, 6.3, 0, h=SIT_B['ren']); anim(tb, 'ren', 'sit', 30.0)
 fx(ttk, 'creak')
 # a diagonal from the front-left corner (over the boxes): all three in frame, Bea and Ren on the couch, Grandma in her armchair, the bulb above
 shot('S17b ...takes me and Bea down to the basement until it stops (the bare bulb, the three of them)', tb,
-     cam([X1 - 9.0, 6.8, -9.0], [X1 - 0.2, 3.4, 4.0]), cam([X1 - 8.2, 6.5, -8.0], [X1 - 0.2, 3.4, 4.0]), fov=(66, 62), ease='out', hand=0.03)
+     cam([X1 - 9.4, 6.4, -9.6], [X1 + 0.4, 3.0, 4.0]), cam([X1 - 8.8, 6.2, -9.0], [X1 + 0.4, 3.0, 4.0]), fov=(82, 78), ease='out', hand=0.03)
 
 # ---------------------------------------------------------------- 17-18. Bea: "Why can't we catch gold too?"  Grandma: "Nothing falls from the sky for free."
 t = S(i['bea'])
