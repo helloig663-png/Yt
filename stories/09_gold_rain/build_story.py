@@ -220,8 +220,12 @@ def light(t, preset, d=0.01):
     act(t, 'light', preset=preset, d=d)
 
 
-def smoke(t, at, d=1.2, n=12, size=None):
+def smoke(t, at, d=1.2, n=12, size=None, color=None, radius=None):
     kw = {'size': size} if size else {}
+    if color:
+        kw['color'] = color
+    if radius:
+        kw['radius'] = radius
     act(t, 'fx', kind='smoke', at=at, d=d, n=n, **kw)
 
 
@@ -230,8 +234,10 @@ def sparkle(t, at, n=16, radius=0.6, color=None, d=0.9):
     act(t, 'fx', kind='sparkle', at=at, d=d, n=n, radius=radius, **kw)
 
 
-def attach(t, prop, who, bone='rhand', offset=(0, 0, 0), rot=(0, 0, 0), scale=None):
+def attach(t, prop, who, bone='rhand', offset=(0, 0, 0), rot=(0, 0, 0), scale=None, upright=False):
     kw = {'actor': who, 'bone': bone, 'offset': [round(v, 3) for v in offset], 'rot': list(rot)}
+    if upright:
+        kw['upright'] = True
     if scale is not None:
         kw['scale'] = scale
     Pp(t, 'attach', prop, **kw)
@@ -251,15 +257,36 @@ def lift(t, who, x, z, h1, d, yaw=None):
     walk(t, who, x + 0.06, z, round(0.06 / max(d, 0.05), 4), h=h1, yaw=yaw, arc=0.001)
 
 
-def rain(t, d, at, size=(40, 40), n=500, kind='coinrain', h=34, stay=999, until=None):
+def rain(t, d, at, size=(40, 40), n=500, kind='coinrain', h=34, stay=999, until=None, landed=False, model=None):
     kw = {'kind': kind, 'at': [round(v, 3) for v in at], 'd': round(d, 3), 'size': list(size), 'n': n, 'h': h, 'stay': stay}
+    if model:
+        kw['model'] = model
     if until is not None:
         kw['until'] = round(until, 3)
+    if landed:
+        kw['landed'] = True
     act(t, 'fx', **kw)
+
+
+def scatter(t, stay, x=4.0, w=104.0, n=950):
+    """the street left covered in coins after a storm: scattered one by one over the road and both sidewalks (never in clumps)"""
+    rain(t, 0.1, [x, 0.2, 0.0], size=(w, 15.4), n=n, stay=stay, landed=True)                 # the road (top 0.2, |z| < 7.95)
+    for z in (-10.75, 10.75):                                                                # the sidewalks (top 0.4)
+        rain(t, 0.1, [x, 0.4, z], size=(w, 4.3), n=n // 4, stay=stay, landed=True)
 
 
 def splash(t, at, size=1.4, n=160, height=5):
     act(t, 'fx', kind='splash', at=at, d=1.4, size=size, n=n, height=height)
+
+
+def debris(t, at, d, n=70, up=13.0, spread=5.0, push=(0, 0), pieces=None, land=None, ground=0.0):
+    """3D pieces (shingles, snapped planks...) bursting out, tumbling, settling on a roof slope / the ground (engine fx 'debris')"""
+    kw = {'kind': 'debris', 'at': [round(v, 3) for v in at], 'd': round(d, 3), 'n': n, 'up': up, 'spread': spread, 'push': list(push), 'ground': ground}
+    if pieces:
+        kw['pieces'] = pieces
+    if land:
+        kw['land'] = land
+    act(t, 'fx', **kw)
 
 
 def shards(t, at, n=30, d=1.0, color=None):
@@ -392,9 +419,9 @@ light(0, 'goldstorm')
 # ---------------------------------------------------------------- 0. HOOK: in this world, when it rains, it rains gold
 t = S(i['hook'])
 rain(t - 0.5, 26.0, [-2.0, 0.2, 4.0], size=(60, 50), n=700, until=E(i['except']))
-place(t, 't1', 12.0, 2.0, 200); attach(t, 'umb1', 't1', 'rhand', (0, 0.5, -0.4)); anim(t, 't1', 'hold_up', 9.0); face(t, 't1', 'happy')
+place(t, 't1', 12.0, 2.0, 200); attach(t, 'umb1', 't1', 'rhand', (0, 0.1, 0), upright=True); anim(t, 't1', 'hold_side', 9.0); face(t, 't1', 'happy')
 place(t, 't2', -8.0, -6.0, 160); attach(t, 'bucket1', 't2', 'rhand', (0, -1.0, -0.4)); anim(t, 't2', 'cheer', 9.0); face(t, 't2', 'laugh')
-place(t, 't4', 22.0, -3.0, 220); attach(t, 'umb2', 't4', 'rhand', (0, 0.5, -0.4)); anim(t, 't4', 'hold_up', 9.0); face(t, 't4', 'happy')
+place(t, 't4', 22.0, -3.0, 220); attach(t, 'umb2', 't4', 'rhand', (0, 0.1, 0), upright=True); anim(t, 't4', 'hold_side', 9.0); face(t, 't4', 'happy')
 fx(t, 'rumble'); fx(t + 0.3, 'coins')
 shot('S01 in this world (looking straight up into the yellow clouds, coins falling at the lens)', t - 0.5,
      cam([-16.0, 1.6, 6.0], [-15.0, 40.0, -2.0]), cam([-16.0, 2.0, 6.0], [-14.0, 30.0, -8.0]), fov=(70, 66), ease='linear', roll=[-6, -2])
@@ -405,7 +432,7 @@ kick(tg - 0.3, 0.25, 0.3)
 
 # ---------------------------------------------------------------- 1. real gold coins, the size of cookies (macro: coins land and bounce on the sidewalk)
 t = S(i['real'])
-rain(t - 0.6, 4.0, [-40.0, 0.2, -10.5], size=(5, 3), n=70, h=12, stay=4)
+rain(t - 0.6, 4.0, [-40.0, 0.4, -10.5], size=(8, 4.2), n=40, h=12, stay=4, model='coin_rain_hero')
 fx(t, 'clink'); fx(t + 0.35, 'clink'); fx(t + 0.7, 'clink'); fx(t + 1.1, 'clink')
 shot('S02 real gold coins, the size of cookies (macro on the sidewalk, coins landing and bouncing)', t,
      cam([-38.6, 1.0, -7.6], [-40.0, 0.3, -10.6]), cam([-39.0, 0.8, -8.4], [-40.0, 0.25, -10.6]), fov=(50, 44), ease='out')
@@ -413,7 +440,7 @@ shot('S02 real gold coins, the size of cookies (macro on the sidewalk, coins lan
 # ---------------------------------------------------------------- 2. when the clouds turn yellow, the whole town runs outside to catch them
 t = S(i['yellow'])
 place(t, 't1', *OFF, 0); place(t, 't4', *OFF, 0); hide(t, 'umb1'); hide(t, 'umb2')
-light(t - 0.6, 'day'); light(W(i['yellow'], 'yellow') - 0.2, 'goldstorm', d=1.0)
+light(t, 'goldstorm')                       # the same yellow storm sky as the opening (no blue-to-gold change mid-sequence)
 place(t, 't3', 30.64, F + 2.5, 0); walk(t + 0.3, 't3', 30.64, -12.0, 7.5); face(t, 't3', 'happy')
 place(t, 't5', -58.0 + 3.0, F + 2.5, 0); walk(t + 0.6, 't5', -56.0, -11.0, 6.0); face(t, 't5', 'happy')
 place(t, 'k1', 80.0 - 6.0, F + 3.0, 0); walk(t + 0.2, 'k1', 70.0, -11.5, 9.0); face(t, 'k1', 'laugh')
@@ -423,9 +450,13 @@ shot('S03 the clouds turn yellow (low on the road, the whole street runs out of 
 
 # ---------------------------------------------------------------- 3. everyone except my family (Ren's plain house, curtains shut)
 t = S(i['except'])
+place(t, 't3', *OFF, 0); place(t, 'k1', *OFF, 0)
+# neighbours run along the sidewalk across the foreground with their buckets; behind them Ren's grey house stays shut
+place(t - 0.05, 't2', -21.0, -11.2, 270); walk(t + 0.1, 't2', -1.0, -11.2, 12.0); face(t, 't2', 'laugh')
+place(t - 0.05, 't5', -26.0, -10.0, 270); walk(t + 0.35, 't5', -2.0, -10.0, 11.0); face(t, 't5', 'happy')
 fx(t + 0.2, 'whoosh')
 shot('S04 everyone except my family (push in on the only house nobody runs out of)', t,
-     cam([-6.0, 6.0, 6.0], [-12.0, 7.0, -27.0]), cam([-9.0, 6.6, -6.0], [-12.0, 7.0, -27.0]), fov=(60, 52), ease='out')
+     cam([-12.0, 4.0, 7.0], [-12.0, 6.4, -27.0]), cam([-12.0, 5.0, 1.5], [-12.0, 7.0, -27.0]), fov=(62, 54), ease='inout')
 
 # ---------------------------------------------------------------- 4. nobody here has worked a day in years (Mr. Henderson lounging on his porch in the gold)
 t = S(i['worked'])
@@ -457,11 +488,11 @@ t = S(i['umb'])
 place(t, 'wx', *OFF, 0)
 light(t, 'goldstorm')
 rain(t - 0.3, 5.0, [-34.0, 0.2, 2.0], size=(30, 20), n=260, stay=0.3)
-for k, (who, x, z, yw) in enumerate((('t1', -40.0, -9.0, 160), ('t2', -34.0, -10.0, 200), ('t4', -28.0, -9.5, 180))):
-    place(t, who, x, z, yw); attach(t, f'umb{k + 1}', who, 'rhand', (0, 0.5, -0.4)); anim(t, who, 'hold_up', 5.0); face(t, who, 'happy')
+for k, (who, x, z, yw) in enumerate((('t1', -39.0, -9.4, 170), ('t2', -33.5, -10.0, 190), ('t4', -28.0, -9.6, 180))):
+    place(t, who, x, z, yw); attach(t, f'umb{k + 1}', who, 'rhand', (0, 0.1, 0), upright=True); anim(t, who, 'hold_side', 5.0); face(t, who, 'happy')
 fx(t + 0.2, 'coins')
 shot('S07 people hold their umbrellas upside down (low, the bowls filling with coins)', t,
-     cam([-30.0, 10.0, 2.0], [-34.0, 3.0, -9.6]), cam([-37.0, 9.4, 1.0], [-34.0, 3.0, -9.6]), fov=(60, 54), ease='inout')
+     cam([-27.0, 5.2, 2.4], [-28.6, 2.5, -9.6]), cam([-39.0, 5.2, 2.4], [-37.4, 2.5, -9.6]), fov=(54, 54), ease='linear')
 
 # ---------------------------------------------------------------- 7. the baker paved her whole driveway in coins
 t = S(i['baker'])
@@ -489,7 +520,7 @@ place(t, 'k2', *OFF, 0); place(t, 'k3', *OFF, 0); hide(t, 'bike1'); hide(t, 'bik
 place(t, 'mayor_statue', X5, 0.0, 0, h=3.64); anim(t, 'mayor_statue', 'arms_out', 60.0, arms=True); face(t, 'mayor_statue', 'smug')
 fx(t + 0.2, 'chime')
 shot('S10 the mayor built a solid gold statue of himself (tilt up from the plaque)', t,
-     cam([X5 + 1.0, 3.0, -10.0], [X5, 2.6, -3.9]), cam([X5 + 2.0, 5.0, -16.0], [X5, 16.0, 0.0]), fov=(52, 60), ease='inout')
+     cam([X5 + 0.6, 3.8, -10.0], [X5, 3.2, -3.9]), cam([X5 + 0.6, 5.2, -25.0], [X5, 12.5, 0.0]), fov=(50, 62), ease='inout')
 t = S(i['tall'])
 place(t, 'ren', X5 + 4.6, -6.5, 20); face(t, 'ren', 'shock'); anim(t, 'ren', 'lookup', 2.0)
 fx(t, 'whoosh')
@@ -549,12 +580,14 @@ shot('S17 Grandma locks the doors, shuts the curtains (the gold light snaps off)
 fx(t + 0.1, 'lock')
 ttk = W(i['locks'], 'takes')
 light(ttk - 0.1, 'nightin')
-place(ttk, 'grandma', X1 + 7.0, 3.7, 0, h=SIT_B['grandma']); anim(ttk, 'grandma', 'sit', 30.0); face(ttk, 'grandma', 'neutral')
-place(ttk, 'bea', X1 - 4.4, 6.3, 0, h=SIT_B['bea']); anim(ttk, 'bea', 'sit', 30.0); face(ttk, 'bea', 'sad')
-place(ttk, 'ren', X1 - 0.4, 6.3, 0, h=SIT_B['ren']); anim(ttk, 'ren', 'sit', 30.0); face(ttk, 'ren', 'neutral')
+tb = ttk - 0.2                     # they are already down there on the cut (no empty-room beat)
+place(tb, 'grandma', X1 + 7.0, 3.7, 0, h=SIT_B['grandma']); anim(tb, 'grandma', 'sit', 30.0); face(tb, 'grandma', 'neutral')
+place(tb, 'bea', X1 - 4.4, 6.3, 0, h=SIT_B['bea']); anim(tb, 'bea', 'sit', 30.0); face(tb, 'bea', 'sad')
+place(tb, 'ren', X1 - 0.4, 6.3, 0, h=SIT_B['ren']); anim(tb, 'ren', 'sit', 30.0); face(tb, 'ren', 'neutral')
 fx(ttk, 'creak')
-shot('S17b ...takes me and Bea down to the basement until it stops (the bare bulb, the three of them)', ttk - 0.2,
-     cam([X1 + 1.6, 7.0, -9.6], [X1 + 1.4, 3.2, 5.0]), cam([X1 + 1.2, 6.4, -8.0], [X1 + 1.4, 3.2, 5.0]), fov=(68, 62), ease='out', hand=0.03)
+# a diagonal from the front-left corner (over the boxes): all three in frame, Bea and Ren on the couch, Grandma in her armchair, the bulb above
+shot('S17b ...takes me and Bea down to the basement until it stops (the bare bulb, the three of them)', tb,
+     cam([X1 - 9.0, 6.8, -9.0], [X1 - 0.2, 3.4, 4.0]), cam([X1 - 8.2, 6.5, -8.0], [X1 - 0.2, 3.4, 4.0]), fov=(66, 62), ease='out', hand=0.03)
 
 # ---------------------------------------------------------------- 17-18. Bea: "Why can't we catch gold too?"  Grandma: "Nothing falls from the sky for free."
 t = S(i['bea'])
@@ -682,10 +715,9 @@ Pp(tdn - 0.25, 'hide', 'car'); Pp(tdn - 0.25, 'show', 'cardent'); fx(tdn - 0.25,
 shot('S31 that night the gold came down so hard (the street pounded by gold at night)', t - 0.4,
      cam([-48.0, 10.0, 18.0], [-34.0, 2.0, 3.0]), cam([-45.0, 7.0, 15.0], [-34.0, 2.4, 3.0]), fov=(62, 56), ease='linear', hand=0.04)
 shot('S31b ...it dented cars (on the car, the roof caving in)', tdn - 0.45,
-     cam([-40.0, 7.6, 11.0], [-34.0, 3.6, 4.5]), cam([-39.4, 7.2, 10.4], [-34.0, 3.6, 4.5]), fov=(54, 46), ease='snap')
+     cam([-50.0, 11.0, 10.5], [-34.5, 2.6, 4.5]), cam([-48.0, 10.0, 9.6], [-34.5, 2.6, 4.5]), fov=(44, 40), ease='snap')
 t = S(i['stopped'])
-for k in (1, 2, 3, 5):
-    Pp(t, 'show', f'spill{k}')
+scatter(t, 0.9 + E(i['stopped']) - t)                     # coins scattered over the whole street
 fx(t, 'silence')
 shot('S32 then it stopped (silence: the street buried in gold, high and still)', t,
      cam([20.0, 22.0, 20.0], [6.0, 0.0, -2.0]), cam([18.0, 24.0, 18.0], [6.0, 0.0, -2.0]), fov=(60, 58), ease='linear')
@@ -744,17 +776,28 @@ shot('S40 then it stopped over Mr. Henderson\'s house (hanging dead still over h
 t = S(i['through'])
 Pp(t + 0.3, 'place', 'roofhole', pos=[40.0, 25.4, -36.0], yaw=0, roll=-34.7)
 pmove(t + 0.05, 'hook', [40.0, 14.0, -36.0], 0.35, ease='in')
-Pp(t + 0.32, 'show', 'roofhole'); fx(t + 0.32, 'wallbreak'); fx(t + 0.4, 'debris'); kick(t + 0.32, 0.6, 0.5)
-smoke(t + 0.32, [40.0, 26.5, -36.0], d=1.6, n=22, size=2.6); shards(t + 0.32, [40.0, 26.0, -36.0], n=40, color=[90, 60, 50])
+Pp(t + 0.32, 'show', 'roofhole'); fx(t + 0.32, 'wallbreak'); fx(t + 0.4, 'debris'); kick(t + 0.32, 0.7, 0.55)
+# the roof bursts: real shingles, snapped battens and rafter ends, plaster chunks fly up, tumble and come down on the roof slope and the
+# lawn (they are still lying there the next morning); a thick dust cloud rolls out of the hole
+HROOF = {'box': [33.4, 47.6, -45.2, -25.8], 'y': [40.5, 25.215, -0.6925, 0.0, 0.0]}
+debris(t + 0.32, [40.0, 25.8, -36.0], E(i['morning']) - t + 0.2, n=90, up=14.0, spread=6.0, push=(1.6, 1.2), land=HROOF, pieces=[
+    {'size': [1.0, 0.1, 0.62], 'color': [110, 50, 40], 'share': 5},                # shingles
+    {'size': [0.2, 0.16, 1.7], 'color': [156, 116, 72], 'mat': 'Wood', 'share': 2},   # snapped battens
+    {'size': [0.34, 0.3, 2.4], 'color': [140, 100, 62], 'mat': 'Wood', 'share': 1},   # rafter ends
+    {'size': [0.6, 0.22, 0.5], 'color': [226, 222, 212], 'share': 1}])             # ceiling plaster
+DUST = [0.46, 0.38, 0.3]
+smoke(t + 0.32, [40.0, 26.5, -36.0], d=2.4, n=46, size=3.0, color=DUST, radius=3.2); smoke(t + 0.5, [41.5, 27.0, -34.0], d=2.0, n=30, size=2.4, color=[0.36, 0.3, 0.25], radius=2.6)
+shards(t + 0.32, [40.0, 26.0, -36.0], n=26, color=[90, 60, 50])
 shot('S41 it went straight through his roof (wide, the roof bursts)', t,
      cam([46.0, 14.0, 10.0], [40.0, 24.0, -36.0]), cam([47.0, 14.6, 12.0], [40.0, 24.0, -36.0]), fov=(60, 62), ease='out')
 
 # ---------------------------------------------------------------- 42-44. came back up with Mr. Henderson hanging on to his sack; he didn't let go; up into the clouds, kicking
 t = S(i['cameup'])
 HX, HZ = 40.0, -36.0
-place(t, 'henderson', HX, HZ, 180, h=8.0); anim(t, 'henderson', 'hang', 30.0); face(t, 'henderson', 'angry')
-attach(t, 'sack_h', 'henderson', 'root', (0, 6.9, 0))
-attach(t, 'hook', 'henderson', 'root', (0, 8.8, 0.0))
+place(t, 'henderson', HX, HZ, 180, h=8.0); anim(t, 'henderson', 'hang_sack', 30.0); face(t, 'henderson', 'angry')
+# his hands grip the bottom of the sack (the arms angle in to it), the hook's bend runs through the sack's tied neck
+attach(t, 'sack_h', 'henderson', 'root', (0, 4.9, -0.42))
+attach(t, 'hook', 'henderson', 'root', (0, 5.95, -0.42))
 lift(t, 'henderson', HX, HZ, 30.0, E(i['cameup']) - t, yaw=180)
 fx(t, 'wallbreak'); fx(t + 0.3, 'scream')
 shot('S42 it came back up with Mr. Henderson hanging on to his sack of gold', t,
@@ -1012,7 +1055,7 @@ place(t, 'mayor_pj', *OFF, 0)
 light(t, 'nightin')
 for who, x, z in (('grandma', X1 + 7.0, 3.7), ('bea', X1 - 4.4, 6.3), ('ren', X1 - 0.4, 6.3)):
     place(t, who, x, z, 0, h=SIT_B[who]); anim(t, who, 'sit', 30.0); face(t, who, 'neutral')
-place(t, 'leo', X1 + 3.0, 2.0, 340); face(t, 'leo', 'neutral')                 # standing by the couch, dripping
+place(t, 'leo', X1 + 3.4, -0.7, 340); face(t, 'leo', 'neutral')                 # standing by the couch, dripping
 place(t, 't1', X1 - 9.0, 2.0, 150); place(t, 't2', X1 + 11.0, 0.0, 210); place(t, 't5', X1 + 10.0, -3.0, 200); place(t, 'k1', X1 - 4.6, -1.4, 170)
 for who in ('t1', 't2', 't5', 'k1'):
     face(t, who, 'neutral')
@@ -1022,11 +1065,10 @@ shot('S79 now the whole town goes down to the basement (Ren\'s basement, packed)
 t = S(i['even'])
 face(t, 'leo', 'smile'); anim(t, 'leo', 'shrug', 1.2, arms=True)
 shot('S80 even Leo (soaked and sheepish, next to Ren)', t,
-     cam(front_cam(X1 + 3.0, 2.0, 340, 6.4, 5.0, 0.0), A('leo', 4.6)), cam(front_cam(X1 + 3.0, 2.0, 340, 5.8, 4.9, 0.0), A('leo', 4.6)), fov=(50, 42), ease='snap')
+     cam(front_cam(X1 + 3.4, -0.7, 340, 6.4, 5.0, 0.0), A('leo', 4.6)), cam(front_cam(X1 + 3.4, -0.7, 340, 5.8, 4.9, 0.0), A('leo', 4.6)), fov=(50, 42), ease='snap')
 t = S(i['lies'])
 light(t, 'goldstorm')
-for k in (1, 2, 3, 4, 5):
-    Pp(t, 'show', f'spill{k}')
+scatter(t, E(i['lies']) - t + 0.3)                        # the street covered, coins scattered
 rain(t, E(i['nobody']) - t + 0.4, [4.0, 0.2, 0.0], size=(50, 40), n=300, stay=0)
 shot('S81 the gold just lies in the street (the empty street, gold everywhere)', t,
      cam([-24.0, 3.0, 6.0], [10.0, 1.0, -2.0]), cam([-14.0, 3.0, 5.0], [16.0, 1.0, -2.0]), fov=(62, 58), ease='linear')

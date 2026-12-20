@@ -520,3 +520,26 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Story 09 delivery: Adam take 234.8 s raw -> 1.4x = 2:48 (639 words); 3-part render ~38 min (~0.7 fps per part); music at 0.5 was
   17.1 dB under the voice (too quiet) -> `finish_short.sh ... 0.65` = 14.9 dB under. Final 160 MB (stays local, over GitHub's limit).
   Thumbnail frame: the golden hook hanging over Mr. Henderson's roof (caption-free still rendered from a copy of story.json with no captions).
+
+## Story 09 — fix round after the first cut (user's 14 notes)
+- ONE coin everywhere: rain coins (engine coinrain) now instance the parts of models `coin_rain` (`coin_rain_hero` for macro shots via
+  rain(..., model=)), the map driveway uses the same Lathe profile + emblem. A plain cylinder next to the detailed prop coin = "inconsistent".
+- Coins must never cut into each other: rain landing = dart throwing (pieces a width apart, extra pieces stack a layer up); spill/pile models
+  use `spaced()` + layers 0.15 apart; stacks 0.134 apart (coin 0.13 thick). Landing height comes from the low map parts under each coin
+  (road 0.2 / curb / sidewalk 0.4 / lawn 0) — never one fixed gy for a whole street.
+- "Street covered in gold" = scatter (landed:true rain over road + sidewalks), never a few coin_spill clumps (reads "in one spot").
+- Keep one sky per sequence: don't fade day->gold inside the opening run of shots (user saw it as inconsistent).
+- Watch for leftover extras: an NPC placed in an earlier shot stays there and can end up in front of the next camera (S04 bucket girl).
+- walk(t, who, x, z, SPEED) — the 5th arg is speed, not duration.
+- Attached props take the arm's rotation: an umbrella on a raised arm ended up sideways ("beach balls"). Use attach(upright=True)
+  for things that hang (umbrella, bucket) + pose `hold_side`. User's sketch: crook in hand, shallow bowl hanging at the side.
+- Gold statue: flat R6 boxes in a uniform env read as plastic. Statue now = RoundedBoxGeometry bevels + castBump hammered surface +
+  metalness 1 / roughness .24 + live CubeCamera reflections (engine statueCams).
+- Car realism: Extrude shape (side profile extruded across X, bevel, dents[[x,y,z,r,depth]] that push the surface in). Dented car:
+  roof crater with the coin in it, glass dented with the same crush, crazed windscreen, smashed side window, low on its wheels.
+  Frame damage from a high front 3/4, not a close side angle.
+- Roof breaks: engine fx 'debris' (3D shingles/planks/plaster, tumble, settle on a roof plane `land` or the ground, stay for later shots)
+  + brown smoke with radius (a lone smoke at one point = a flat white disc).
+- Hanging on: compute where the hands are (shoulder 3.5*scale, arm 2) and put the held thing there; pose `hang_sack` angles the arms in.
+- Basement crate at (X1+2.6, z 1.6): don't stand anyone at (X1+3, 2) — Leo is at (X1+3.4, -0.7).
+- Bea's boots: a ring whose end is flush with the leg end z-fights on close-ups of seated legs: let it run 0.03 past.

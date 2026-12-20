@@ -86,8 +86,19 @@ for p in parts:
         p['color'], p['mat'] = list(GOLD_D), 'Gold'
 
 
+COIN_PROF = [[0, 0.28], [0.36, 0.28], [0.385, 0.36], [0.4, 0.5], [0.47, 0.5], [0.5, 0.4], [0.5, -0.4], [0.47, -0.5],
+             [0.4, -0.5], [0.385, -0.36], [0.36, -0.28], [0, -0.28]]      # the same coin as models.coin_parts (rim, sunken field, emblem)
+GOLD_L = [252, 206, 90]
+
+
 def coin(x, y, z, tilt=0.0, yaw=0.0, s=1.0):
-    add('Cylinder', (0.12 * s, 0.82 * s, 0.82 * s), (x, y + 0.06 * s, z), GOLDC, 'Gold', rot=(tilt, yaw, 90), name='Coin')
+    """a coin lying flat (tilt is ignored: flat coins never cut into their neighbours), bottom at y"""
+    D, T = 0.82 * s, 0.13 * s
+    add('Lathe', (D, T, D), (x, y + T / 2, z), GOLDC, 'Gold', name='Coin', profile=COIN_PROF, seg=22)
+    a = math.radians(yaw)
+    for ex, ez, sx, sz in ((-0.07, -0.05, 0.2, 0.13), (0.07, -0.07, 0.16, 0.12), (0.0, -0.12, 0.14, 0.1)):   # the cloud emblem
+        rx, rz = ex * math.cos(a) - ez * math.sin(a), ex * math.sin(a) + ez * math.cos(a)
+        add('Ball', (sx * s, 0.05 * s, sz * s), (x + rx * s, y + T / 2 + 0.032 * s, z + rz * s), GOLD_L, 'Gold', rot=(0, -yaw, 0), name='Coin')
 
 
 # ---- REN's house: the plain one (faded siding, peeling trim, a cream plastic knob, a dented tin mailbox, a basement window well)
@@ -180,9 +191,9 @@ for k in range(3):                                                     # steps u
 
 # ---- the BAKER's driveway, paved in gold coins (south house at x 11)
 add('Block', (10.0, 0.42, 19.0), (14.0, 0.01, 22.5), GOLD_D, 'Gold', name='CoinDriveway')
-for i in range(22):
-    for j in range(12):
-        coin(14.0 - 4.4 + j * 0.8 + (i % 2) * 0.4, 0.21, 13.4 + i * 0.84, tilt=R.uniform(-4, 4), yaw=R.uniform(0, 180))
+for i in range(25):                                                   # hex-packed: neighbours 0.86 apart, never overlapping
+    for j in range(11):
+        coin(14.0 - 4.3 + j * 0.86 + (i % 2) * 0.43, 0.21, 13.4 + i * 0.745, yaw=R.uniform(0, 360))
 
 # ======================================================================== interior sets
 NIGHTSKY = NAVY

@@ -113,19 +113,35 @@ def add_models(M, P):
 
     M['coin'] = coin_parts((0, 0.065, 0), hero=True)
     M['coin_up'] = coin_parts((0, 0.41, 0), up=(0, 0, -1), hero=True)
+    M['coin_rain'] = coin_parts((0, 0, 0))
+    M['coin_rain_hero'] = coin_parts((0, 0, 0), hero=True)   # close-ups of the rain (reeded edge, full emblem)            # the falling coin (engine coinrain instances these parts): the same design as every coin prop
+
+    def spaced(rnd, n, gen, gap, tries=60):
+        """n points from gen() kept at least gap apart (coins that never cut into each other)"""
+        pts = []
+        for _ in range(n):
+            for _ in range(tries):
+                q = gen()
+                if all((q[0] - a[0]) ** 2 + (q[1] - a[1]) ** 2 >= gap * gap for a in pts):
+                    pts.append(q)
+                    break
+        return pts
 
     def coin_pile(w=3.4, h=1.15, n1=70, n2=28, seed=3, strays=10, stacks=3):
         rnd = random.Random(seed)
         prof = [[0, 0.5]] + [[0.5 * math.sin(math.radians(a)), 0.5 * math.cos(math.radians(a)) ** 1.3 - 0.5 + 0.5] for a in range(8, 91, 8)] + [[0.5, -0.5], [0, -0.5]]
         d = [P('Lathe', [w * 0.94, h, w * 0.86], [0, h / 2 - 0.05, 0], GOLD_DD, 'Gold', profile=[[0, 0.5], [0.22, 0.44], [0.36, 0.22], [0.45, -0.1], [0.5, -0.5], [0, -0.5]], seg=28)]
         surf = lambda u: h * max(0.0, 1 - u ** 1.7)       # u = 0 at the top .. 1 at the edge
-        for layer, n in ((0, n1), (1, n2)):
-            for k in range(n):
-                a, u = rnd.random() * 2 * math.pi, math.sqrt(rnd.random()) * (0.96 if layer == 0 else 0.8)
-                x, z = math.cos(a) * u * w / 2, math.sin(a) * u * w * 0.46
-                y = surf(u) + 0.03 + layer * 0.09
-                slope = 1.7 * h * u ** 0.7 / (w / 2)       # the coin lies on the slope, plus a random tumble
-                nrm = _n([math.cos(a) * slope + rnd.uniform(-0.35, 0.35), 1.0, math.sin(a) * slope + rnd.uniform(-0.35, 0.35)])
+        # three layers of coins over the mound: in a layer no two coins touch; each layer rides 0.15 above the one below
+        # (more than a coin's thickness), so coins overlap like a real heap but never cut through each other
+        for layer, n, rr in ((0, n1, 0.97), (1, n2 + n1 // 3, 0.85), (2, n2, 0.66)):
+            def gen(rr=rr):
+                a, u = rnd.random() * 2 * math.pi, math.sqrt(rnd.random()) * rr
+                return (math.cos(a) * u * w / 2, math.sin(a) * u * w * 0.46, a, u)
+            for x, z, a, u in spaced(rnd, n, gen, 0.84):
+                y = surf(u) + 0.03 + layer * 0.15
+                slope = 1.7 * h * u ** 0.7 / (w / 2)       # the coin lies on the slope, plus a little tumble
+                nrm = _n([math.cos(a) * slope + rnd.uniform(-0.12, 0.12), 1.0, math.sin(a) * slope + rnd.uniform(-0.12, 0.12)])
                 d += coin_parts((x, y, z), nrm, spin=rnd.random() * 6.28)
         for k in range(4):                                 # a few standing on edge, leaning into the heap
             a = rnd.random() * 6.28
@@ -135,7 +151,7 @@ def add_models(M, P):
             a = rnd.random() * 6.28
             x, z = math.cos(a) * w * 0.6, math.sin(a) * w * 0.55
             for j in range(4 + rnd.randrange(5)):
-                d += coin_parts((x + rnd.uniform(-0.03, 0.03), 0.065 + j * 0.13, z + rnd.uniform(-0.03, 0.03)), spin=rnd.random() * 6.28)
+                d += coin_parts((x + rnd.uniform(-0.03, 0.03), 0.066 + j * 0.134, z + rnd.uniform(-0.03, 0.03)), spin=rnd.random() * 6.28)
         for k in range(strays):                            # strays rolled away on the ground
             a = rnd.random() * 6.28
             r_ = w * (0.55 + rnd.random() * 0.4)
@@ -145,10 +161,11 @@ def add_models(M, P):
     M['coin_pile'] = coin_pile()
 
     def coin_spill(w=6.0, n=70, seed=5):
+        """loose coins scattered over w x w: each lies flat in its own spot (none cut into another)"""
         rnd = random.Random(seed)
         d = []
-        for k in range(n):
-            d += coin_parts((rnd.uniform(-w / 2, w / 2), 0.065 + k * 0.004, rnd.uniform(-w / 2, w / 2)), _n([rnd.uniform(-0.06, 0.06), 1, rnd.uniform(-0.06, 0.06)]), spin=rnd.random() * 6.28)
+        for x, z in spaced(rnd, n, lambda: (rnd.uniform(-w / 2, w / 2), rnd.uniform(-w / 2, w / 2)), 0.86):
+            d += coin_parts((x, 0.065, z), spin=rnd.random() * 6.28)
         return d
 
     M['coin_spill'] = coin_spill()
@@ -230,30 +247,35 @@ def add_models(M, P):
 
     # ------------------------------------------------------------------ an umbrella turned upside down: crook up, canopy a bowl below
     def umbrella_up():
-        SH, RIB = [60, 60, 66], [44, 44, 48]
-        d = [P('Torus', [0.7, 0.7, 0.7], [0.35, 0.55, 0], [92, 52, 30], 'Wood', rot=[0, 0, 0], tube=0.16, arc=200, seg=24),   # the crook (J) handle pointing up
-             P('Lathe', [0.3, 0.9, 0.3], [0, 0.0, 0], [92, 52, 30], 'Wood', profile=[[0.5, -0.5], [0.5, 0.5], [0, 0.5], [0, -0.5]], seg=16),   # the straight grip (origin)
-             seg([0, -0.4, 0], [0, -2.55, 0], 0.06, SH, 'Metal'),                                                                 # the shaft down to the canopy
-             P('Lathe', [0.26, 0.4, 0.26], [0, -1.1, 0], [30, 30, 34], profile=[[0.5, -0.5], [0.5, 0.5], [0.2, 0.5], [0.2, -0.5]])]   # the runner
-        Rr, top_y, bot_y, n = 1.95, -0.7, -2.45, 8
-        prof = [[0.0, -0.5], [0.12, -0.46], [0.24, -0.36], [0.34, -0.2], [0.42, 0.02], [0.48, 0.28], [0.5, 0.5]]   # the bowl, low point at the centre
+        """held by the crook (origin = the grip in the hand), hanging straight down at the holder's side; the canopy opened
+        the wrong way up into a wide shallow bowl (8 panels, ribs on the seams, tips) catching coins: like the user's sketch"""
+        SH, RIB, WOOD = [60, 60, 66], [44, 44, 48], [92, 52, 30]
+        d = [P('Torus', [0.56, 0.56, 0.56], [0.28, 0.38, 0], WOOD, 'Wood', tube=0.13, arc=200, seg=24),          # the crook, over the hand
+             P('Lathe', [0.26, 0.7, 0.26], [0, 0.0, 0], WOOD, 'Wood', profile=[[0.5, -0.5], [0.5, 0.5], [0, 0.5], [0, -0.5]], seg=16),   # the grip
+             seg([0, -0.3, 0], [0, -2.0, 0], 0.05, SH, 'Metal'),                                                  # the shaft down into the bowl
+             P('Lathe', [0.2, 0.3, 0.2], [0, -0.75, 0], [30, 30, 34], profile=[[0.5, -0.5], [0.5, 0.5], [0.2, 0.5], [0.2, -0.5]])]   # the runner
+        Rr, top_y, bot_y, n = 1.2, -1.1, -2.0, 8
+        prof = [[0.0, -0.5], [0.14, -0.47], [0.26, -0.38], [0.36, -0.22], [0.43, -0.02], [0.48, 0.24], [0.5, 0.5]]   # a wide shallow bowl
         H = top_y - bot_y
         for k in range(n):
             d.append(P('Lathe', [2 * Rr, H, 2 * Rr], [0, (top_y + bot_y) / 2, 0], 'main' if k % 2 else 'accent', 'Fabric',
                        profile=prof, phi=[k * 45, 45], seg=8, double=True))
-        for k in range(n):                                                        # ribs along the seams, tips, stretchers
+        for k in range(n):                                                        # ribs along the seams, tips, stretchers up to the runner
             a = math.radians(k * 45)
             ca, sa = math.cos(a), math.sin(a)
-            pts = [[ca * r_ * 2 * Rr, (top_y + bot_y) / 2 + y_ * H, -sa * r_ * 2 * Rr] for r_, y_ in prof[1:]]
-            d += poly(pts, 0.035, RIB, 'Metal')
-            d.append(P('Lathe', [0.12, 0.3, 0.12], [pts[-1][0] * 1.01, pts[-1][1] + 0.12, pts[-1][2] * 1.01], [240, 240, 240], 'Shiny', profile=[[0.5, -0.5], [0.2, 0.5], [0, 0.5], [0, -0.5]]))
-            d.append(seg([0, -1.1, 0], [pts[2][0] * 1.0, pts[2][1] + 0.05, pts[2][2]], 0.025, RIB, 'Metal'))
-        d.append(P('Lathe', [0.16, 0.5, 0.16], [0, bot_y - 0.2, 0], [240, 240, 240], 'Shiny', profile=[[0.5, 0.5], [0.4, -0.2], [0, -0.5], [0, 0.5]]))   # the ferrule, pointing down
+            pts = [[ca * r_ * 2 * Rr * 1.012, (top_y + bot_y) / 2 + y_ * H + 0.012, -sa * r_ * 2 * Rr * 1.012] for r_, y_ in prof[1:]]
+            d += poly(pts, 0.026, RIB, 'Metal')
+            d.append(P('Lathe', [0.09, 0.22, 0.09], [pts[-1][0], pts[-1][1] + 0.1, pts[-1][2]], [240, 240, 240], 'Shiny', profile=[[0.5, -0.5], [0.2, 0.5], [0, 0.5], [0, -0.5]]))
+            d.append(seg([0, -0.75, 0], [pts[3][0] * 0.98, pts[3][1] + 0.04, pts[3][2] * 0.98], 0.018, RIB, 'Metal'))
+        d.append(P('Lathe', [0.12, 0.32, 0.12], [0, bot_y - 0.14, 0], [240, 240, 240], 'Shiny', profile=[[0.5, 0.5], [0.4, -0.2], [0, -0.5], [0, 0.5]]))   # the ferrule, pointing down
         rnd = random.Random(2)
-        for k in range(18):                                                       # coins collected in the bowl
-            a, u = rnd.random() * 6.28, 0.25 + rnd.random() * 0.95
-            y = bot_y + (u / Rr) ** 1.6 * H * 0.9 + 0.1
-            d += coin_parts((math.cos(a) * u, y, math.sin(a) * u), _n([-math.cos(a) * 0.4, 1, -math.sin(a) * 0.4]), s=0.85, spin=rnd.random() * 6)
+        pts_ = spaced(rnd, 14, lambda: (lambda a, u: (math.cos(a) * u, math.sin(a) * u))(rnd.random() * 6.28, 0.15 + rnd.random() * 0.65), 0.5)
+        for x, z in pts_:                                                         # coins collected in the bowl
+            r_ = math.hypot(x, z) / (2 * Rr)
+            j = max(k for k in range(len(prof) - 1) if prof[k][0] <= r_)        # the bowl's surface height under the coin
+            f_ = (r_ - prof[j][0]) / (prof[j + 1][0] - prof[j][0])
+            y = (top_y + bot_y) / 2 + H * (prof[j][1] + f_ * (prof[j + 1][1] - prof[j][1])) + 0.09
+            d += coin_parts((x, y, z), _n([-x * 0.5, 1, -z * 0.5]), s=0.58, spin=rnd.random() * 6)
         return d
 
     M['umbrella_up'] = umbrella_up()
@@ -485,24 +507,73 @@ def add_models(M, P):
 
     # ------------------------------------------------------------------ a family car (and the same car dented by the gold), front = -Z
     def car(dented=False, col=(60, 120, 200)):
-        C, CD, GL, TY = list(col), [int(v * 0.78) for v in col], [40, 54, 70], [26, 26, 28]
-        d = [P('Block', [5.4, 1.6, 11.0], [0, 1.9, 0], C, 'Shiny'),                                      # body
-             P('Block', [5.0, 1.8, 5.6], [0, 3.55, 0.6], C, 'Shiny'),                                     # cabin
-             P('Block', [4.8, 1.5, 0.1], [0, 3.55, -2.25], GL, 'Glass', rot=[-28, 0, 0]),                # windscreen
-             P('Block', [4.8, 1.4, 0.1], [0, 3.55, 3.45], GL, 'Glass', rot=[24, 0, 0]),                  # rear window
-             P('Block', [0.1, 1.3, 4.6], [-2.52, 3.6, 0.6], GL, 'Glass'), P('Block', [0.1, 1.3, 4.6], [2.52, 3.6, 0.6], GL, 'Glass'),
-             P('Block', [0.12, 1.4, 0.2], [-2.53, 3.6, 0.6], C), P('Block', [0.12, 1.4, 0.2], [2.53, 3.6, 0.6], C),
-             P('Block', [5.5, 0.5, 0.4], [0, 1.4, -5.55], [200, 200, 206], 'Metal'), P('Block', [5.5, 0.5, 0.4], [0, 1.4, 5.55], [200, 200, 206], 'Metal')]
-        for s in (-1, 1):
-            d += [P('Block', [1.0, 0.5, 0.1], [s * 1.9, 2.2, -5.52], [255, 250, 220], 'Neon'), P('Block', [1.0, 0.4, 0.1], [s * 1.9, 2.2, 5.52], [220, 30, 30], 'Neon')]
-            for z in (-3.5, 3.5):
-                d += [P('Cylinder', [0.9, 2.2, 2.2], [s * 2.5, 1.1, z], TY), P('Cylinder', [0.95, 1.2, 1.2], [s * 2.5, 1.1, z], [190, 190, 196], 'Metal')]
-        if dented:                                                                                         # coin dents: dark dimples, a cracked windscreen
-            for (x, y, z, r) in ((-1.2, 4.46, 1.2, 0.7), (0.9, 4.46, -0.4, 0.55), (1.6, 2.72, -3.6, 0.6), (-1.8, 2.72, 3.9, 0.5), (0.2, 4.46, 2.4, 0.45)):
-                d.append(P('Lathe', [r * 2, 0.12, r * 2], [x, y, z], CD, 'Shiny', profile=[[0, 0.5], [0.5, 0.5], [0.3, -0.5], [0, -0.5]]))
-            for k in range(6):
-                d.append(P('Block', [0.04, 1.0, 0.04], [0.4 + 0.3 * math.cos(k), 3.6 + 0.3 * math.sin(k * 1.7), -2.3], [230, 240, 250], rot=[-28, 0, k * 30 + 10]))
-            d += coin_parts((-1.2, 4.6, 1.2), s=1.0) + coin_parts((1.6, 2.82, -3.6), s=1.0)
+        """a family sedan (front = -Z), 11 long, 5.2 wide: a shaped body (hood, beltline, trunk, wheel arches), a glass greenhouse
+        with pillars and a roof panel, bumpers, grille, lights, mirrors, door seams, tyres with rims. dented: the roof caved in
+        under a coin, dimpled hood and trunk, the windscreen crazed white, a side window smashed, coins lying in the craters,
+        the car sitting low on burst suspension"""
+        C, GL, TY, CH, DK = list(col), [44, 58, 74], [24, 24, 26], [205, 208, 214], [30, 30, 34]
+        W = 5.2
+        y0 = -0.18 if dented else 0.0
+        Y = lambda q: [[z, y + y0] for z, y in q]
+        arch = lambda cz: [[cz + 1.4 * math.cos(math.radians(a_)), 1.1 + 1.4 * math.sin(math.radians(a_))] for a_ in range(0, 181, 15)]
+        lower = [[-5.55, 0.95], [-5.68, 1.6], [-5.6, 2.25], [-5.25, 2.6], [-2.6, 2.98], [-2.3, 3.06], [3.7, 3.06], [4.0, 3.02], [5.2, 2.92],
+                 [5.52, 2.62], [5.62, 1.6], [5.52, 0.95], [4.9, 0.95]] + arch(3.5) + [[2.1, 0.95], [-2.1, 0.95]] + arch(-3.5) + [[-4.9, 0.95]]
+        dents = []
+        if dented:                                                            # craters in the hood and trunk lid (local studs)
+            dents = [[1.0, 2.85 + y0, -3.9, 1.4, 0.6], [-1.4, 2.8 + y0, -4.5, 0.9, 0.3], [-0.9, 3.0 + y0, 4.6, 0.95, 0.3], [1.5, 2.95 + y0, -2.0, 0.7, 0.18]]
+        d = [P('Extrude', [W, 1, 1], [0, 0, 0], C, 'Shiny', profile=Y(lower), bevel=0.22, dents=dents)]
+        # the greenhouse: glass all round, a roof panel on top (crushed into a V on the dented car), pillars
+        glass = [[-2.32, 3.02], [-0.88, 4.28], [2.14, 4.28], [3.72, 3.02]]
+        roof = [[-1.02, 4.22], [2.3, 4.22], [2.2, 4.5], [-0.8, 4.52]]
+        crush = [[0.3, 4.5 + y0, 0.7, 2.3, 0.85], [-1.4, 4.5 + y0, 1.9, 1.0, 0.2]] if dented else None   # the roof caved in round the big coin
+        d.append(P('Extrude', [W - 0.42, 1, 1], [0, 0, 0], GL, 'Glass', profile=Y(glass), bevel=0.04, dents=crush))
+        d.append(P('Extrude', [W - 0.3, 1, 1], [0, 0, 0], C, 'Shiny', profile=Y(roof), bevel=0.1, dents=crush))
+        top_f, top_r = [-0.88, 4.36], [2.14, 4.36]
+        for sx_ in (-1, 1):
+            x = sx_ * (W / 2 - 0.2)
+            d += [seg([x, 3.06 + y0, -2.34], [x, top_f[1] + y0, top_f[0]], 0.14, C, 'Shiny'),               # A pillar
+                  seg([x, 3.06 + y0, 3.74], [x, top_r[1] + y0, top_r[0]], 0.16, C, 'Shiny'),                # C pillar
+                  P('Block', [0.3, (top_f[1] - 3.06) * (0.72 if dented else 1.0), 0.34], [x * 1.01, 3.06 + y0 + (top_f[1] - 3.06) * (0.36 if dented else 0.5), 0.75], C, 'Shiny'),   # B pillar (buckled)
+                  P('Block', [0.1, 0.08, 4.9], [sx_ * (W / 2 + 0.06), 3.0 + y0, 0.6], CH, 'Metal'),                 # chrome window trim
+                  P('Block', [0.06, 1.7, 0.06], [sx_ * (W / 2 + 0.03), 2.05 + y0, 0.75], DK),                          # door seams
+                  P('Block', [0.06, 1.7, 0.06], [sx_ * (W / 2 + 0.03), 2.05 + y0, -2.0], DK),
+                  P('Block', [0.06, 1.6, 0.06], [sx_ * (W / 2 + 0.03), 2.1 + y0, 2.9], DK),
+                  P('Block', [0.12, 0.14, 0.6], [sx_ * (W / 2 + 0.07), 2.6 + y0, -0.9], CH, 'Metal'),                # door handles
+                  P('Block', [0.12, 0.14, 0.6], [sx_ * (W / 2 + 0.07), 2.6 + y0, 1.9], CH, 'Metal'),
+                  P('Block', [0.5, 0.42, 0.7], [sx_ * (W / 2 + 0.3), 3.22 + y0, -2.05], C, 'Shiny', rot=[0, sx_ * 10, 0]),   # mirrors
+                  P('Block', [0.06, 0.34, 0.56], [sx_ * (W / 2 + 0.56), 3.22 + y0, -2.0], [150, 170, 190], 'Glass', rot=[0, sx_ * 10, 0])]
+            for z in (-3.5, 3.5):                                                                              # wheels: tyre, rim, hub
+                tilt = (sx_ * (9 if z < 0 else 6)) if dented else 0
+                d += [P('Cylinder', [0.95, 2.3, 2.3], [sx_ * (W / 2 - 0.3), 1.15, z], TY, rot=[0, 0, tilt]),
+                      P('Cylinder', [0.99, 1.5, 1.5], [sx_ * (W / 2 - 0.3), 1.15, z], CH, 'Metal', rot=[0, 0, tilt]),
+                      P('Cylinder', [1.02, 0.5, 0.5], [sx_ * (W / 2 - 0.3), 1.15, z], [120, 122, 128], 'Metal', rot=[0, 0, tilt])]
+                d += [P('Block', [1.0, 0.12, 1.1], [sx_ * (W / 2 - 0.3), 1.15, z], [150, 152, 158], 'Metal', rot=[k * 60, 0, tilt]) for k in range(3)]   # spokes
+        # front: bumper, grille, headlights, plate; back: bumper, tail lights, plate
+        d += [P('Block', [W + 0.1, 0.55, 0.5], [0, 1.3 + y0, -5.62], CH, 'Metal'), P('Block', [W + 0.1, 0.55, 0.5], [0, 1.3 + y0, 5.62], CH, 'Metal'),
+              P('Block', [2.4, 0.6, 0.1], [0, 2.05 + y0, -5.66], DK), P('Block', [1.3, 0.5, 0.06], [0, 1.3 + y0, -5.9], [240, 240, 236]),
+              P('Block', [1.3, 0.5, 0.06], [0, 1.6 + y0, 5.66], [240, 240, 236])]
+        d += [P('Block', [2.2, 0.06, 0.06], [0, 1.88 + y0 + k * 0.17, -5.7], CH, 'Metal') for k in range(3)]
+        for sx_ in (-1, 1):
+            d += [P('Block', [1.1, 0.45, 0.1], [sx_ * 1.85, 2.15 + y0, -5.62], [255, 250, 225], 'Neon'),
+                  P('Block', [1.0, 0.42, 0.1], [sx_ * 1.9, 2.2 + y0, 5.6], [220, 30, 30], 'Neon')]
+        if dented:
+            # the windscreen crazed white round the impact, cracks running out; the driver's window smashed (glass chips on the sill)
+            cz, cy = -1.75, 3.55 + y0
+            d.append(P('Ball', [0.32, 0.06, 0.32], [0.6, cy + 0.05, cz - 0.05], [236, 240, 244], 'Glass', rot=[-42, 0, 0]))
+            for k in range(9):
+                a_ = k * 40 + 10
+                L = 0.6 + (k % 3) * 0.35
+                d.append(P('Block', [0.04, L, 0.03], [0.6 + math.cos(math.radians(a_)) * L / 2, cy + math.sin(math.radians(a_)) * L / 2 * 0.74 + 0.05, cz - 0.06 - math.sin(math.radians(a_)) * L / 2 * 0.66],
+                           [238, 242, 246], rot=[-42, 0, a_ - 90]))
+            d.append(P('Block', [0.08, 0.9, 2.2], [-(W / 2 - 0.16), 3.5 + y0, -0.6], [30, 34, 40]))           # the hole where the window was
+            rnd = random.Random(4)
+            for k in range(10):
+                d.append(P('Block', [0.16, 0.04, 0.12], [-(W / 2 - 0.1) + rnd.uniform(-0.1, 0.1), 3.08 + y0, rnd.uniform(-1.6, 0.4)], [200, 220, 230], 'Glass', rot=[0, rnd.uniform(0, 90), 0]))
+            # the coins that did it, sitting in their craters
+            d += coin_parts((0.3, 3.8 + y0, 0.7), _n([0.06, 1, 0.1]), s=1.6, hero=True, spin=0.4)
+            d += coin_parts((1.0, 2.52 + y0, -3.9), _n([-0.05, 1, 0.04]), s=1.3, spin=1.2)
+            d += coin_parts((-0.9, 2.76 + y0, 4.6), _n([0.1, 1, -0.1]), s=1.2, spin=2.0)
+            d += coin_parts((3.6, 0.27, -1.0), s=1.2, spin=0.7) + coin_parts((-3.7, 0.27, 2.4), s=1.2, spin=2.4)
         return d
 
     M['car'] = car()

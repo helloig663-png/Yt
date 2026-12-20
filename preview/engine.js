@@ -4,7 +4,8 @@
 // so the timing, shots, blocking and captions match what the Studio Director plays back.
 import * as THREE from 'three';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { drawShirt, drawPants, fabricSwatch, REG, TW, TH } from './clothing.js';
 import { drawFace, FACE_STYLES } from './faces.js';
 export { drawFace };
@@ -261,6 +262,16 @@ function materialBump(mat, color) {
 }
 // a soft studio/sky environment for polished metal (gold): sky above, a bright horizon band, warm ground, two hot spots
 let _goldEnv = null;
+let _castBump = null;
+function castBump() {   // a soft hammered / cast-metal surface for statues
+  if (_castBump) return _castBump;
+  const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+  g.fillStyle = '#808080'; g.fillRect(0, 0, 256, 256);
+  const R = rng(91);
+  for (let i = 0; i < 900; i++) { const x = R() * 256, y = R() * 256, r = 4 + R() * 14, v = Math.round(110 + R() * 40); const h = g.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, `rgba(${v},${v},${v},0.5)`); h.addColorStop(1, `rgba(${v},${v},${v},0)`); g.fillStyle = h; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  _castBump = new THREE.CanvasTexture(c); _castBump.wrapS = _castBump.wrapT = THREE.RepeatWrapping;
+  return _castBump;
+}
 function goldEnv() {
   if (_goldEnv) return _goldEnv;
   const c = document.createElement('canvas'); c.width = 512; c.height = 256; const g = c.getContext('2d');
@@ -364,6 +375,27 @@ function partGeometry(p) {
     const ph = p.phi || [0, 360];
     g = new THREE.LatheGeometry(pr, p.seg || 40, ph[0] * DEG, ph[1] * DEG); g.scale(sx, sy, sz);
     { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * Math.PI * sx * ph[1] / 360 / 8, uv.getY(i) * sy / 8); }   // textures at stud scale (1 tile = 8 studs)
+  }
+  else if (p.shape === 'Extrude') {  // a side profile [[z, y], ...] (studs, about pos) extruded across X by size[0], rounded edges (p.bevel):
+    // car bodies, roofs. p.dents: [[x, y, z, r, depth], ...] push the surface in (smooth craters) = a coin-dented car
+    const src = p.profile, dense = [];
+    for (let i = 0; i < src.length; i++) {
+      const A = src[i], B = src[(i + 1) % src.length], k = Math.max(1, Math.ceil(Math.hypot(B[0] - A[0], B[1] - A[1]) / 0.3));
+      for (let j = 0; j < k; j++) dense.push(new THREE.Vector2(A[0] + (B[0] - A[0]) * j / k, A[1] + (B[1] - A[1]) * j / k));
+    }
+    const b = p.bevel ?? 0.15, depth = Math.max(0.01, sx - 2 * b);
+    g = new THREE.ExtrudeGeometry(new THREE.Shape(dense), { depth, steps: Math.max(1, Math.ceil(sx / 0.3)), bevelEnabled: b > 0, bevelThickness: b, bevelSize: b, bevelSegments: 3, curveSegments: 4 });
+    g.translate(0, 0, -depth / 2); g.rotateY(-Math.PI / 2);
+    if (p.dents) {
+      const pa = g.attributes.position, v = new THREE.Vector3();
+      for (let i = 0; i < pa.count; i++) {
+        v.fromBufferAttribute(pa, i);
+        for (const [dx, dy, dz, r, dep] of p.dents) { const d = Math.hypot(v.x - dx, v.y - dy, v.z - dz); if (d < r) { const f = (1 - (d / r) ** 2) ** 2; v.y -= dep * f; } }
+        pa.setXYZ(i, v.x, v.y, v.z);
+      }
+    }
+    { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 8, uv.getY(i) / 8); }
+    g = toCreasedNormals(g.index ? g.toNonIndexed() : g, 40 * DEG);
   }
   else if (p.shape === 'Torus') {  // a ring in the XY plane (axis Z): p.tube = tube radius (unit), p.arc = degrees (default a full ring)
     g = new THREE.TorusGeometry(0.5, p.tube ?? 0.1, 12, p.seg || 40, (p.arc ?? 360) * DEG); g.scale(sx, sy, sz);
@@ -793,10 +825,20 @@ function buildActor(spec, hairStyles, seed) {
     }
   }
   if (spec.statue) {   // a solid-metal statue of the character (story 09's gold mayor): every part one polished metal, face engraved
-    const sc = spec.statue === true ? [236, 172, 44] : spec.statue;
-    const metal = new THREE.MeshStandardMaterial({ color: rgb(sc), metalness: 0.85, roughness: 0.3, envMap: goldEnv(), envMapIntensity: 1.2, emissive: rgb(sc.map((v) => v * 0.12)) });
-    root.traverse((o) => { if (o.isMesh && o.material !== faceMat) o.material = metal; });
-    faceMat.color = rgb(sc.map((v) => v * 0.9));
+    // polished cast gold: full metal, gold reflectance, fine casting streaks; its envMap is swapped for a live reflection of
+    // the scene around it (statue cube camera, set up after the actors), so its faces mirror the square, the sky, the people
+    // cast, not plastic: every block gets rounded (bevelled) edges that catch light and dark, and a faint hammered surface
+    // (bump noise) breaks the reflections up across the big flat faces
+    const sc = spec.statue === true ? [242, 162, 40] : spec.statue;
+    const metal = new THREE.MeshStandardMaterial({ color: rgb(sc), metalness: 1.0, roughness: 0.24, envMap: goldEnv(), envMapIntensity: 1.2, bumpMap: castBump(), bumpScale: 1.2 });
+    root.traverse((o) => {
+      if (!o.isMesh || o.material === faceMat) return;
+      const g = o.geometry;
+      if (g && g.type === 'BoxGeometry') { const { width: w, height: h, depth: d } = g.parameters; o.geometry = new RoundedBoxGeometry(w, h, d, 3, Math.min(w, h, d) * 0.16); }
+      o.material = metal;
+    });
+    faceMat.color = rgb(sc.map((v) => v * 0.85));
+    root.userData.statueMat = metal;
   }
   const nc = document.createElement('canvas'); nc.width = 512; nc.height = 192;
   const ntex = new THREE.CanvasTexture(nc); ntex.colorSpace = THREE.SRGBColorSpace;
@@ -832,7 +874,8 @@ const ANIMS = {
 const CARRY = { rSx: 1.45, rSz: -0.05, lSx: 1.45, lSz: 0.05 };
 Object.assign(ANIMS, {
   carry: () => ({ ...CARRY }),
-  hold: () => ({ rSx: 1.35, rSz: -0.1, neckX: 0.05 }),                     // one arm forward (flashlight)
+  hold: () => ({ rSx: 1.35, rSz: -0.1, neckX: 0.05 }),
+  hold_side: (t) => ({ rSx: 0.22 + 0.04 * Math.sin(t * 5), rSz: 0.45, lSz: -0.12, neckX: -0.12 }),   // carrying something that hangs at the side (an upside-down umbrella catching coins)                     // one arm forward (flashlight)
   cradle: () => ({ rSx: 1.05, rSz: -0.55, lSx: 1.05, lSz: 0.55, neckX: -0.12 }),   // both forearms meet under an egg held against the belly
   sit_hold: () => ({ rHx: 1.5, lHx: 1.5, rSx: 1.05, rSz: -0.55, lSx: 1.05, lSz: 0.55, neckX: -0.05 }),   // sitting, hugging something in her lap
   point: () => ({ rSx: 1.57, neckY: -0.1 }),
@@ -867,6 +910,7 @@ Object.assign(ANIMS, {
   shrug: () => ({ rSz: 0.5, lSz: -0.5, rSx: 0.5, lSx: 0.5, neckX: -0.1 }),
   // story 09
   hang: (t) => { const k = Math.sin(t * 9); return { rSx: 2.95, lSx: 2.95, rSz: -0.12, lSz: 0.12, rHx: 0.35 * k, lHx: -0.35 * k, neckX: 0.28 }; },   // hanging by the arms, legs kicking
+  hang_sack: (t) => { const k = Math.sin(t * 9); return { rSx: 2.9, lSx: 2.9, rSz: -0.42, lSz: 0.42, rHx: 0.4 * k, lHx: -0.4 * k, neckX: 0.32 }; },   // both hands up gripping a sack above the head, legs kicking
   reach_up: (t) => { const k = Math.sin(t * 7); return { rSx: 2.8, lSx: 2.8, rSz: -0.28, lSz: 0.28, rHx: 0.25 * k, lHx: -0.25 * k, neckX: 0.4 }; },   // hanging on to someone above
   count: (t) => ({ rSx: 1.15 + 0.18 * Math.max(0, Math.sin(t * 12)), rSz: -0.12, lSx: 1.0, lSz: 0.3, neckX: -0.38 }),   // counting coins on the desk in front
   hold_up: (t) => ({ rSx: 1.9 + 0.08 * Math.sin(t * 3), lSx: 1.9 + 0.08 * Math.sin(t * 3), rSz: 0.22, lSz: -0.22, neckX: 0.3 }),   // holding something up to the sky (net, umbrella, bucket)
@@ -1128,7 +1172,7 @@ export async function init() {
         if (e.scale !== undefined) st.scale = lerp(st.scale, e.scale, u); st.attach = null;
         if (e.pitch !== undefined) st.pitch = lerp(st.pitch, e.pitch, u); if (e.roll !== undefined) st.roll = lerp(st.roll, e.roll, u);
       } else if (e.a === 'scale') st.scale = lerp(st.scale, e.to, (EASE[e.ease] || EASE.out)(clamp01((t - e.t) / (e.d || 0.5))));
-      else if (e.a === 'attach') { st.attach = { actor: e.actor, bone: e.bone || 'rhand', offset: e.offset || [0, 0, 0], rot: e.rot || [0, 0, 0] }; if (e.scale) st.scale = e.scale; }
+      else if (e.a === 'attach') { st.attach = { actor: e.actor, bone: e.bone || 'rhand', offset: e.offset || [0, 0, 0], rot: e.rot || [0, 0, 0], upright: !!e.upright }; if (e.scale) st.scale = e.scale; }
       else if (e.a === 'detach') { st.attach = null; st.pos = [...e.pos]; if (e.yaw !== undefined) st.yaw = e.yaw; }
     }
     return st;
@@ -1173,7 +1217,14 @@ export async function init() {
         bone.updateWorldMatrix(true, false);
         const o = st.attach.offset;
         const rel = new THREE.Matrix4().compose(new THREE.Vector3(off[0] + o[0], off[1] + o[1], off[2] + o[2]), new THREE.Quaternion().setFromEuler(new THREE.Euler(...st.attach.rot.map((r) => r * DEG), 'XYZ')), new THREE.Vector3(1, 1, 1));
-        P.holder.matrix.copy(bone.matrixWorld).multiply(rel).multiply(local);
+        P.holder.matrix.copy(bone.matrixWorld).multiply(rel);
+        if (st.attach.upright) {   // hangs straight down from the grip whatever the arm does (an umbrella, a bucket): keep only the holder's yaw
+          const pW = new THREE.Vector3().setFromMatrixPosition(P.holder.matrix), qR = new THREE.Quaternion();
+          actors[st.attach.actor].root.getWorldQuaternion(qR);
+          const yaw = new THREE.Euler().setFromQuaternion(qR, 'YXZ').y, sc = new THREE.Vector3().setFromMatrixScale(P.holder.matrix);
+          P.holder.matrix.compose(pW, new THREE.Quaternion().setFromEuler(new THREE.Euler(0, yaw, 0)), sc);
+        }
+        P.holder.matrix.multiply(local);
       } else {
         P.holder.matrix.makeTranslation(...st.pos).multiply(local);
       }
@@ -1274,37 +1325,142 @@ export async function init() {
   // ---- light bursts: {a:'fx', kind:'burst', at, color:[r,g,b] 0..1, d, size}: a real light source flaring up (lights the scene),
   // a glow + white-hot core, and a shockwave ring racing out over the ground
   // story 09: real 3D coins (or candy) raining down: {a:'fx', kind:'coinrain'|'candyrain', t, d (how long it rains), at:[x,y,z] (the ground
-  // centre), size:[w,d] (area), n, h (fall height, 34), stay (how long landed pieces stay after it stops, 999 = for good), until (hide at)}
+  // centre), size:[w,d] (area), n, h (fall height, 34), stay (how long landed pieces stay after it stops, 999 = for good), until (hide at),
+  // from (show only from), landed (true: every piece already lies on the ground: a street left covered after the storm)}
   const rains = fxKeys.filter((e) => e.kind === 'coinrain' || e.kind === 'candyrain').map((e) => {
     const n = e.n || 500, candy = e.kind === 'candyrain';
-    const geo = candy ? new THREE.SphereGeometry(0.26, 12, 8) : new THREE.CylinderGeometry(0.41, 0.41, 0.12, 18);
-    const mat = candy ? new THREE.MeshStandardMaterial({ roughness: 0.2, metalness: 0.0, envMap: goldEnv(), envMapIntensity: 0.4 })
-      : new THREE.MeshStandardMaterial({ color: rgb([238, 168, 34]), roughness: 0.26, metalness: 0.9, envMap: goldEnv(), envMapIntensity: 1.0, emissive: rgb([24, 16, 3]) });
-    const mesh = new THREE.InstancedMesh(geo, mat, n); mesh.frustumCulled = false; mesh.castShadow = true; mesh.visible = false; scene.add(mesh);
-    if (candy) { const CC = [[255, 64, 90], [60, 190, 255], [255, 206, 40], [120, 214, 70], [190, 100, 255], [255, 140, 40], [250, 250, 250]]; for (let i = 0; i < n; i++) mesh.setColorAt(i, rgb(CC[i % CC.length])); }
-    return { e, mesh, n };
+    const meshes = [];
+    const coinParts = !candy && typeof models !== 'undefined' && models[e.model || 'coin_rain'];
+    if (coinParts) {          // the SAME coin as every coin prop (rim, sunken field, emblem): one instanced mesh per part
+      for (const p of coinParts) {
+        const im = new THREE.InstancedMesh(partGeometry(p), makeMaterial(p.color, p.mat), n);
+        im.frustumCulled = false; im.castShadow = true; im.receiveShadow = true; im.visible = false; scene.add(im); meshes.push(im);
+      }
+    } else {
+      const geo = candy ? new THREE.SphereGeometry(0.26, 12, 8) : new THREE.CylinderGeometry(0.41, 0.41, 0.12, 18);
+      const mat = candy ? new THREE.MeshStandardMaterial({ roughness: 0.2, metalness: 0.0, envMap: goldEnv(), envMapIntensity: 0.4 })
+        : new THREE.MeshStandardMaterial({ color: rgb([238, 168, 34]), roughness: 0.26, metalness: 0.9, envMap: goldEnv(), envMapIntensity: 1.0 });
+      const mesh = new THREE.InstancedMesh(geo, mat, n); mesh.frustumCulled = false; mesh.castShadow = true; mesh.visible = false; scene.add(mesh);
+      if (candy) { const CC = [[255, 64, 90], [60, 190, 255], [255, 206, 40], [120, 214, 70], [190, 100, 255], [255, 140, 40], [250, 250, 250]]; for (let i = 0; i < n; i++) mesh.setColorAt(i, rgb(CC[i % CC.length])); }
+      meshes.push(mesh);
+    }
+    // where each piece lands: random spots kept a piece's width apart (dart throwing, in spawn order), so pieces never overlap;
+    // when the ground is full, later pieces land ON the earlier ones (a second layer, again spaced), so nothing sinks into another
+    const [w, dd] = e.size || [30, 30], gap = candy ? 0.56 : 0.86, CS = gap;
+    const order = [...Array(n).keys()].sort((a, b) => fxHash(a * 1.37 + 2) - fxHash(b * 1.37 + 2));   // by spawn time
+    const land = new Array(n), layers = [];
+    let seed = 0;
+    order.forEach((i) => {
+      for (let L = 0; L < 6; L++) {
+        const grid = layers[L] || (layers[L] = new Map());
+        for (let k = 0; k < 24; k++) {
+          const x = (fxHash(i * 6.1 + k * 3.3 + L * 1.9 + 5 + seed) - 0.5) * w, z = (fxHash(i * 7.7 + k * 5.9 + L * 2.7 + 9 + seed) - 0.5) * dd;
+          const gx = Math.floor(x / CS), gz = Math.floor(z / CS);
+          let ok = true;
+          for (let ax = -1; ax <= 1 && ok; ax++) for (let az = -1; az <= 1 && ok; az++) {
+            const c = grid.get((gx + ax) + ',' + (gz + az));
+            if (c) for (const [qx, qz] of c) if ((qx - x) ** 2 + (qz - z) ** 2 < gap * gap) { ok = false; break; }
+          }
+          if (!ok) continue;
+          const key = gx + ',' + gz; if (!grid.has(key)) grid.set(key, []); grid.get(key).push([x, z]);
+          land[i] = [x, z, L]; return;
+        }
+      }
+      land[i] = [(fxHash(i * 3.1) - 0.5) * w, (fxHash(i * 4.3) - 0.5) * dd, 6];
+      seed += 0.001;
+    });
+    // the ground under each piece: the top of the low map part it lands on (road 0.2, curb 0.42, sidewalk 0.4, lawn 0.0, a driveway...),
+    // so nothing sinks into a sidewalk or hovers over a lawn
+    const [cx0, gy0, cz0] = e.at;
+    const low = (map.parts || []).filter((p) => (p.shape || 'Block') === 'Block' && !(p.rot && p.rot.some((v) => Math.abs(v) > 0.01))
+      && Math.abs(p.pos[0] - cx0) <= (p.size[0] + w) / 2 && Math.abs(p.pos[2] - cz0) <= (p.size[2] + dd) / 2
+      && p.pos[1] + p.size[1] / 2 >= gy0 - 0.5 && p.pos[1] + p.size[1] / 2 <= gy0 + 0.9 && !p.transp);
+    const ground = land.map(([lx, lz]) => {
+      const x = cx0 + lx, z = cz0 + lz, r = candy ? 0.26 : 0.41;
+      let g = -1e9;
+      for (const p of low) if (Math.abs(x - p.pos[0]) <= p.size[0] / 2 - r * 0.3 && Math.abs(z - p.pos[2]) <= p.size[2] / 2 - r * 0.3) g = Math.max(g, p.pos[1] + p.size[1] / 2);
+      for (const p of low) if (Math.abs(x - p.pos[0]) < p.size[0] / 2 + r && Math.abs(z - p.pos[2]) < p.size[2] / 2 + r) {   // straddling a higher edge (a curb): lift onto it
+        const top = p.pos[1] + p.size[1] / 2; if (top > g && top - g < 0.5) g = top;
+      }
+      return g > -1e8 ? g : gy0;
+    });
+    return { e, meshes, n, land, ground };
   });
   const _rm = new THREE.Matrix4(), _rq = new THREE.Quaternion(), _re = new THREE.Euler(), _rv = new THREE.Vector3(), _rs = new THREE.Vector3();
   function updateRain(t) {
     for (const R of rains) {
       const e = R.e, lt = t - e.t, life = e.d || 4, stay = e.stay ?? 999;
-      R.mesh.visible = lt >= 0 && lt <= life + stay && !(e.until !== undefined && t >= e.until);
-      if (!R.mesh.visible) continue;
-      const [cx, gy, cz] = e.at, [w, dd] = e.size || [30, 30], H = e.h || 34, G = 30, candy = e.kind === 'candyrain';
+      const vis = lt >= 0 && lt <= life + stay && !(e.until !== undefined && t >= e.until) && !(e.from !== undefined && t < e.from);
+      for (const m of R.meshes) m.visible = vis;
+      if (!vis) continue;
+      const [cx, gy, cz] = e.at, H = e.h || 34, G = 30, candy = e.kind === 'candyrain';
       for (let i = 0; i < R.n; i++) {
         const r1 = fxHash(i * 1.37 + 2), r2 = fxHash(i * 2.11 + 7), r3 = fxHash(i * 3.7 + 1), r4 = fxHash(i * 5.3 + 3);
-        const spawn = r1 * life, age = lt - spawn, h0 = H * (0.75 + 0.5 * r4), tf = Math.sqrt(2 * h0 / G);
-        const x = cx + (r2 - 0.5) * w, z = cz + (r3 - 0.5) * dd;
-        if (age < 0) { _rs.set(0, 0, 0); _rm.compose(_rv.set(x, -100, z), _rq.identity(), _rs); R.mesh.setMatrixAt(i, _rm); continue; }
-        if (age < tf) {                // falling, spinning
-          _rv.set(x, gy + h0 - 0.5 * G * age * age, z); _re.set(age * (6 + r2 * 8), r3 * 6.28, age * (4 + r4 * 6));
-        } else {                       // landed: lying flat (a little bounce first), a random turn and tilt
-          const b = age - tf, bounce = b < 0.25 ? Math.sin(b / 0.25 * Math.PI) * 0.35 * (1 - b / 0.25) : 0;
-          _rv.set(x, gy + (candy ? 0.2 : 0.06) + bounce + (i % 7) * 0.004, z); _re.set((r2 - 0.5) * 0.15, r3 * 6.28, (r4 - 0.5) * 0.15);
+        const spawn = r1 * life, age = e.landed ? 99 : lt - spawn, h0 = H * (0.75 + 0.5 * r4), tf = Math.sqrt(2 * h0 / G);
+        const [lx, lz, layer] = R.land[i], x = cx + lx, z = cz + lz;
+        if (age < 0) { _rs.set(0, 0, 0); _rm.compose(_rv.set(x, -100, z), _rq.identity(), _rs); }
+        else {
+          if (age < tf) {                // falling, spinning
+            _rv.set(x, R.ground[i] + h0 - 0.5 * G * age * age, z); _re.set(age * (6 + r2 * 8), r3 * 6.28, age * (4 + r4 * 6));
+          } else {                       // landed: lying flat in its own spot (a little bounce first), a random turn
+            const b = age - tf, bounce = b < 0.25 ? Math.sin(b / 0.25 * Math.PI) * 0.35 * (1 - b / 0.25) : 0;
+            _rv.set(x, R.ground[i] + (candy ? 0.27 + layer * 0.5 : 0.07 + layer * 0.134) + bounce, z); _re.set(0, r3 * 6.28, 0);
+          }
+          _rs.set(1, 1, 1); _rm.compose(_rv, _rq.setFromEuler(_re), _rs);
         }
-        _rs.set(1, 1, 1); _rm.compose(_rv, _rq.setFromEuler(_re), _rs); R.mesh.setMatrixAt(i, _rm);
+        for (const m of R.meshes) m.setMatrixAt(i, _rm);
       }
-      R.mesh.instanceMatrix.needsUpdate = true;
+      for (const m of R.meshes) m.instanceMatrix.needsUpdate = true;
+    }
+  }
+  // story 09: 3D debris bursting out of a roof: {a:'fx', kind:'debris', t, at:[x,y,z], n, d (how long they stay), up (launch speed),
+  // spread, pieces:[{size:[x,y,z], color:[r,g,b], mat, share}], ground (y), land:{box:[x0,x1,z0,z1], y:[x0, y0, dydx, dydz]} (a roof slope
+  // the pieces settle on), dust}: shingles and snapped planks fly up, tumble, fall back and lie on the roof / the lawn
+  const debrisSets = fxKeys.filter((e) => e.kind === 'debris').map((e) => {
+    const n = e.n || 60, kinds = e.pieces || [{ size: [0.9, 0.09, 0.55], color: [110, 50, 40] }];
+    const tot = kinds.reduce((a, k) => a + (k.share || 1), 0);
+    const groups = [];
+    let start = 0;
+    kinds.forEach((k, ki) => {
+      const cnt = ki === kinds.length - 1 ? n - start : Math.round(n * (k.share || 1) / tot);
+      const im = new THREE.InstancedMesh(new THREE.BoxGeometry(...k.size), makeMaterial(k.color, k.mat || 'SmoothPlastic'), cnt);
+      im.castShadow = true; im.receiveShadow = true; im.frustumCulled = false; im.visible = false; scene.add(im);
+      groups.push({ im, start, cnt, half: k.size[1] / 2 }); start += cnt;
+    });
+    return { e, groups, n };
+  });
+  const _de = new THREE.Euler();
+  function updateDebris(t) {
+    for (const D of debrisSets) {
+      const e = D.e, lt = t - e.t, vis = lt >= 0 && lt <= (e.d || 3);
+      for (const g of D.groups) g.im.visible = vis;
+      if (!vis) continue;
+      const [ax, ay, az] = e.at, up = e.up || 14, sp = e.spread || 6, G = 26, gy = e.ground ?? 0.2, L = e.land;
+      const surf = (x, z) => {
+        if (L && x >= L.box[0] && x <= L.box[1] && z >= L.box[2] && z <= L.box[3]) return L.y[1] + L.y[2] * (x - L.y[0]) + L.y[3] * (z - (L.y[4] ?? 0));
+        return gy;
+      };
+      for (const g of D.groups) for (let j = 0; j < g.cnt; j++) {
+        const i = g.start + j;
+        const r1 = fxHash(i * 1.91 + 3), r2 = fxHash(i * 2.73 + 5), r3 = fxHash(i * 3.31 + 7), r4 = fxHash(i * 4.17 + 1), r5 = fxHash(i * 5.9 + 2);
+        const delay = r5 * 0.12, a = r1 * Math.PI * 2, hs = sp * (0.25 + 0.75 * r2);
+        const vx = Math.cos(a) * hs + (e.push ? e.push[0] : 0), vz = Math.sin(a) * hs + (e.push ? e.push[1] : 0), vy = up * (0.45 + 0.75 * r3);
+        let tt = Math.max(0, lt - delay);
+        // when it lands: solve y(t) = surface under x(t), z(t) by stepping
+        let x = ax, y = ay, z = az, landed = false, tl = 0;
+        for (let k = 1; k <= 60; k++) {
+          const q = k * 0.05, X = ax + vx * q, Y = ay + vy * q - 0.5 * G * q * q, Z = az + vz * q;
+          if (vy - G * q < 0 && Y <= surf(X, Z) + g.half) { tl = q; landed = true; break; }
+        }
+        if (landed && tt >= tl) { x = ax + vx * tl; z = az + vz * tl; y = surf(x, z) + g.half + (i % 5) * 0.012; }
+        else { x = ax + vx * tt; y = ay + vy * tt - 0.5 * G * tt * tt; z = az + vz * tt; }
+        const spin = Math.min(tt, landed ? tl : tt);
+        if (landed && tt >= tl) _de.set(0, r4 * 6.28, L && surf(x, z) !== gy ? Math.atan(L.y[2]) : 0, 'ZYX');   // lying flat on the slope / the lawn
+        else _de.set(spin * (5 + r2 * 9), r4 * 6.28 + spin * 3, spin * (4 + r3 * 8), 'XYZ');
+        _rs.set(1, 1, 1); _rm.compose(_rv.set(x, y, z), _rq.setFromEuler(_de), _rs);
+        g.im.setMatrixAt(j, _rm);
+      }
+      for (const g of D.groups) g.im.instanceMatrix.needsUpdate = true;
     }
   }
   const burstLights = [0, 1].map(() => { const l = new THREE.PointLight(0xffffff, 0, 70, 1.3); l.castShadow = false; scene.add(l); return l; });
@@ -1314,11 +1470,11 @@ export async function init() {
     for (const s of fxPool) s.visible = false;
     for (const r of ripples) r.visible = false;
     k = updateDisintegrate(t, 0);
-    updateRain(t);
+    updateRain(t); updateDebris(t);
     for (const e of fxKeys) {
       const life = e.d || 1, lt0 = t - e.t;
       if (lt0 < 0 || lt0 > life + 1.2) continue;
-      if (e.kind === 'coinrain' || e.kind === 'candyrain') continue;   // 3D pieces: updateRain
+      if (e.kind === 'coinrain' || e.kind === 'candyrain' || e.kind === 'debris') continue;   // 3D pieces: updateRain / updateDebris
       if (e.kind === 'drips') {   // water dripping off a prop for the whole span: drops fall from local points to its floor
         const P = props[e.at.prop]; if (!P || !P.holder.visible) continue;
         const pts = e.points || [[0, 1, 0]], n = e.n || 24, base = propWorld(e.at.prop, [0, 0, 0]).y, G = 38;
@@ -1435,6 +1591,24 @@ export async function init() {
     actors[id] = a;
   }
   const tracks = buildTracks(story);
+  // statues: a cube camera at the chest renders the scene around them each frame (the statue itself hidden) = real reflections
+  const statueCams = [];
+  for (const a of Object.values(actors)) if (a.root.userData.statueMat) {
+    const rt = new THREE.WebGLCubeRenderTarget(256, { generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
+    const cc = new THREE.CubeCamera(0.5, 1500, rt); scene.add(cc);
+    a.root.userData.statueMat.envMap = rt.texture; a.root.userData.statueMat.envMapIntensity = 1.15;
+    statueCams.push({ a, cc });
+  }
+  const _sp = new THREE.Vector3();
+  function updateStatueCams() {
+    for (const { a, cc } of statueCams) {
+      if (!a.root.visible) continue;
+      a.root.getWorldPosition(_sp);
+      if (_sp.distanceTo(camera.position) > 220) continue;
+      cc.position.set(_sp.x, _sp.y + 4.2 * (a.scale || 1), _sp.z);
+      a.root.visible = false; cc.update(renderer, scene); a.root.visible = true;
+    }
+  }
 
   const spTex = sparkleTexture();
   const sparkles = [];
@@ -1710,6 +1884,7 @@ export async function init() {
     sun.target.position.copy(lk);
     sun.position.copy(lk).addScaledVector(sunDir, 150);
 
+    updateStatueCams();
     renderer.render(scene, camera);
 
     // grade: warm, punchy, a little bloom (like the reference frames)

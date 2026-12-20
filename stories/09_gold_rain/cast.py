@@ -33,7 +33,7 @@ bea = {"name": "Bea", "role": "Ren's little sister; 'Why can't we catch gold too
        + [_p('torso', [0.12, 0.26, 0.08], [s * 0.2, y, -0.66], c=[150, 90, 40], shape='cyl', rot=[0, 0, 90]) for y in (0.5, 0.0, -0.5) for s in (-1, 1)]   # toggles
        + [_p('torso', [0.5, 0.42, 0.05], [s * 0.6, -0.52, -0.62], c=[240, 180, 20]) for s in (-1, 1)]                         # pockets
        + [_p('torso', [1.3, 0.52, 0.5], [0, 0.86, 0.76], c=RAIN, shape='ball')]                                             # hood down at the back
-       + [ring(leg, [214, 40, 44], -0.6, h=0.8, grow=0.1) for leg in ('rleg', 'lleg')]                                     # rain boots
+       + [ring(leg, [214, 40, 44], -0.615, h=0.83, grow=0.1) for leg in ('rleg', 'lleg')]                                   # rain boots (sole 0.03 past the leg end: no shared face)
        + [ring(leg, [255, 240, 240], -0.18, h=0.06, grow=0.14) for leg in ('rleg', 'lleg')],
        "scale": 0.78}
 
