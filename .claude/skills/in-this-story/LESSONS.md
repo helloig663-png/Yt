@@ -543,3 +543,47 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Hanging on: compute where the hands are (shoulder 3.5*scale, arm 2) and put the held thing there; pose `hang_sack` angles the arms in.
 - Basement crate at (X1+2.6, z 1.6): don't stand anyone at (X1+3, 2) — Leo is at (X1+3.4, -0.7).
 - Bea's boots: a ring whose end is flush with the leg end z-fights on close-ups of seated legs: let it run 0.03 past.
+
+## Session: story 10 "Snowmen Come Alive on the First Night of Winter" (Dec 2026)
+- Flow: genre 2 (fantasy) -> 5 topics -> picked 1 -> script. The user wants the script presented as **ONE paragraph** (no blank lines).
+  "Pip" was rejected as too generic: give named characters distinctive names (Bartholomew). They asked to trim 569 -> 540 words (2:36).
+- Cast round: "the red scarf sinks into him" (a torus round a neck must clear BOTH balls: size it to the neck gap, centre it on the
+  head's z), "improve or remove the shoes" (removed), "improve the snow texture" -> engine material `Snow` (cold-blue hollows, pat
+  marks, grain, crystals, a strong lumpy bump) and `WetSnow` (same grain, glossy) for melting.
+- Props/places round 1 (12 notes): every prop needs real detail (sled: slats + curled runners; wagon: stake rails, rolled rim,
+  wheels as limbs that spin; shovel: curved scoop + wear strip + D grip; mug: thick rim, curled handle, whipped cream; cards: real
+  printed faces + patterned back as images; snowballs: hand-packed, a few chunks). **"All the houses look the same"** -> five
+  house builders in tools/gen_map_snow.py (front-gable porch house, side-gabled colonial, hipped bungalow with stone base + garage,
+  Tudor cottage, Victorian with a turret), never the same design twice in a row, thick roof snow with a rounded lip + icicles,
+  drifts against the walls, snowy bushes. **"The hall is too plain"**: furnish interiors densely (chandelier, clock, rocking chair +
+  knitting basket, console with a frozen teacup, gilt mirror, umbrella stand, painting, radiator, drifts in corners).
+  Wall photos are best **rendered from the 3D cast** (places_sheet stills -> crop -> age with sepia/dust: photos_from_renders.py),
+  never PIL stick figures. make_assets.py must not overwrite rendered pictures.
+- South-side houses: build them with the north builder, then turn the parts half round (x' = 2cx - x, z' = -z, rot (-rx, ry+180, rz)).
+- Night on snow: 'night' presets blew out (white snow + warm street lamps). `snownight` = lamps 0.18, sun 0.9, amb 1.0.
+  The sun is at +z: south-house fronts are always backlit.
+- **Contact sheets caught (3 passes before the first render)**: cameras inside porch columns (columns at z F+6.6 every 6.5 from the
+  corner), lamp posts (lamps every 34 on both sidewalks: keep snowmen/cameras 6+ away), a mailbox, a freezer, the roof (crane paths
+  must clear roof heights), actors; sitters facing the wrong way on the couch (couch faces +Z -> yaw 180); a character standing
+  inside a freezer (leave 4+ between a wall row and the rink boards); duplicate props on one spot (hide the hero prop while a stand-in
+  is shown); "porch underside" reading as a black night sky in day shots (frame lower/wider).
+- Render processes started with `nohup ... &` inside a normal Bash call died after ~7 min. Start long renders with run_in_background
+  and `wait` inside; frames are per-file, so a stopped render resumes with --range from the last frame.
+- **The user's 28 notes on the first cut** (fix list for every future video):
+  - "Camera work is bad" x9: tight crops, heads cut, characters at the frame edge. Default to medium shots with the whole character,
+    the subject centred, the camera 7-10 away (9:16 is narrow); close-ups only for faces.
+  - Nobody mimes with nothing: a kid "dressing" a snowman must carry the hat (attach a prop) and it must land on the snowman (swap model);
+    a ticket comes OUT of the hand (pworld(local hand) -> pmove to where it lands) and lies flat where it lands.
+  - Sleeping characters get cartoon **Zzz** (letter_z props rising, small -> big, looping: zzz()).
+  - Chimney smoke must be a soft drifting column (engine fx 'chimney'), not puffs.
+  - "Make the sun rise when the narration says so": a visible sun prop (Neon ball + halos) rising in the shot, placed CLOSE (<= 80 out)
+    and high enough to clear the rooftops from the camera, plus a dusk -> thaw light fade.
+  - A reaction line belongs to the listener's FACE: Ren turns to Tess and his face reacts; don't change the snowman's face instead.
+  - Pointing: turn the whole body to the target and point forward (armR [0, 90, 0]); a turned head on a front-facing body reads "wrong way".
+    Reset head/arm limbs when the scene changes (a head left at -90 walked sideways across the street).
+  - Knocking: the arm must reach the door (put the snowman's front at the door, armL [0, -90, 0], tap it).
+  - Melt water: a soft-edged PNG puddle on a flat plane (bg null), not hard-edged discs; no ice "teeth" at the base.
+  - Wave AT someone in frame or at the camera, never at a wall; a pulled wagon's handle must be in the hand (turn the wagon so the
+    handle points at her, put her right hand on the grip); a carried prop must sit in the arms.
+  - Kids standing still don't shake (no shiver/scared idle anims) and never overlap (3+ apart in parkas).
+  - A sticky note must not cover the month on a calendar.
