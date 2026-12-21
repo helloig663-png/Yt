@@ -582,8 +582,22 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   - Pointing: turn the whole body to the target and point forward (armR [0, 90, 0]); a turned head on a front-facing body reads "wrong way".
     Reset head/arm limbs when the scene changes (a head left at -90 walked sideways across the street).
   - Knocking: the arm must reach the door (put the snowman's front at the door, armL [0, -90, 0], tap it).
-  - Melt water: a soft-edged PNG puddle on a flat plane (bg null), not hard-edged discs; no ice "teeth" at the base.
+  - Melt water: NEVER a PNG/picture on a flat plane (user, round 2: "why the hell the melting water is a PNG?"). Build it as geometry:
+    low overlapping flattened Balls of the glossy 'MeltWater' material (dark blue-grey [58,78,104], reflects the sky envMap, ripple bump)
+    sitting in a grey soaked-slush bed, a thin lumpy WetSnow rim and a few floating slush bits; a trail of water = puddles JOINED by
+    narrow wet streaks (wet_streak props scaled to the gap), not separate dots. No ice "teeth" at the base.
   - Wave AT someone in frame or at the camera, never at a wall; a pulled wagon's handle must be in the hand (turn the wagon so the
     handle points at her, put her right hand on the grip); a carried prop must sit in the arms.
   - Kids standing still don't shake (no shiver/scared idle anims) and never overlap (3+ apart in parkas).
   - A sticky note must not cover the month on a calendar.
+
+- Round 2 notes on story 10 (things marked fixed in round 1 that still failed). Lesson: check EVERY fix in a still at the exact
+  timestamp the user gave, at full size, before saying it's fixed.
+  - attach() to a prop that was never pplace()d shows nothing: the kid "held" an invisible hat. Place the prop at the hands
+    (pplace at actor pos + fwd*1.3, hand height) and pmove it onto the target; then see the prop in the still.
+  - A camera ending 2.6 from a 3x4 calendar showed only the picture and "ARY". Insert shots of a printed thing: frame the readable
+    part (note + month), distance >= 3.5, no snap.
+  - "The kids huddled": 3 kids spread 8.4 wide don't fit a 9:16 frame at 9 away. Keep a group within ~5.5 wide (2.4 apart) and
+    check the frame width: half-width = dist * tan(fov/2) * 9/16.
+  - A count in the narration ("three more freezers") must be countable on screen: all three in frame at the payoff. For 9:16,
+    stack (two on the pallet, one on top) instead of a wide row.
