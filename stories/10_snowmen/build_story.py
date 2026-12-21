@@ -346,6 +346,7 @@ for j in range(9):
     prop(f'z{j}', 'letter_z')
 for j in range(8):
     prop(f'trail{j}', 'puddle', 0.45)
+    prop(f'wet{j}', 'wet_streak')
 STREET_SM = [((-104.0, -17.0), 'plain_top_happy'), ((80.0, -17.0), 'plain_bobble_happy'), ((-81.0, 17.0), 'plain_fedora_happy'),
              ((15.0, 17.5), 'plain_none_happy'), ((57.0, 17.0), 'plain_derby_happy'), ((126.0, -17.0), 'plain_cloche_happy'), ((-127.0, 17.0), 'plain_bowler_happy')]
 for j, (_, m) in enumerate(STREET_SM):
@@ -429,12 +430,17 @@ light(t, 'winter')
 chimneys(t, E(7) - t)
 model(t, 'police', 'police_sleep'); model(t, 'chef', 'chefbare_sleep'); limb(t, 'chef', 'head', [0, 0, 0], d=0.01)
 limb(t, 'police', 'armL', [0, 0, 0], d=0.01); limb(t, 'police', 'armR', [0, 0, 0], d=0.01)
-place(t, 'kid1', CHEF[0] + 2.6, CHEF[1] - 0.6, 270, h=LAWN); anim(t, 'kid1', 'hold_up', E(2) - t, arms=True); face(t, 'kid1', 'happy')
-attach(t, 'chefhat', 'kid1', 'rhand', (0, -0.3, -0.6), scale=0.8)
+KX, KZ = CHEF[0] + 2.4, CHEF[1] - 2.6
+ky = yaw_to(KX, KZ, *CHEF)
+place(t, 'kid1', KX, KZ, ky, h=LAWN); anim(t, 'kid1', 'hold_up', E(2) - t, arms=True); face(t, 'kid1', 'happy')
 th = S(2, 0.62)
+HAND = [KX + fwd(ky)[0] * 1.3, 4.3, KZ + fwd(ky)[1] * 1.3]                # the hat held up in both hands, over the kid's head
+pplace(t, 'chefhat', HAND, yaw=0, scale=0.8)
+pmove(th - 0.6, 'chefhat', [CHEF[0] + 0.9, 6.0, CHEF[1] - 1.0], 0.3, ease='out')     # lifted up and over...
+pmove(th - 0.3, 'chefhat', [CHEF[0], LY + 5.3, CHEF[1]], 0.3, ease='in')             # ...and down onto the head
 hide(th, 'chefhat'); model(th, 'chef', 'chef_happy'); fx(th, 'pop'); sparkle(th, [CHEF[0], 6.0, CHEF[1]], n=18, color=[1, 1, 1])
 shot('S03 here a snowman becomes whatever you dress it as (a kid puts the chef hat on: tilt from the hat up)', t,
-     cam([CHEF[0] + 1.0, 3.6, CHEF[1] - 9.0], [CHEF[0] + 1.4, 3.6, CHEF[1]]), cam([CHEF[0] + 0.4, 5.0, CHEF[1] - 7.0], [CHEF[0], 5.8, CHEF[1]]), fov=(58, 50), ease='inout', orbit=-8)
+     cam([CHEF[0] + 2.2, 5.0, CHEF[1] - 13.4], [CHEF[0] + 1.2, 4.2, CHEF[1] - 1.0]), cam([CHEF[0] + 1.8, 5.4, CHEF[1] - 11.8], [CHEF[0] + 0.8, 4.8, CHEF[1] - 0.8]), fov=(54, 50), ease='inout', orbit=-6)
 
 # ---------------------------------------------------------------- 3. chef hat -> bakes snow cakes all night (night, stirring over a tray)
 t = S(3)
@@ -506,7 +512,7 @@ light(t, 'nightin')
 pplace(t, 'cal', [X2 - 16.85, 3.4, -9.5], yaw=-90)
 fx(t, 'pop')
 shot('S09 we call it Melting Day (snap onto the calendar note: MELTING DAY, MARCH 20)', t,
-     cam([X2 - 12.0, 5.6, -9.5], [X2 - 16.85, 5.6, -9.5]), cam([X2 - 14.2, 6.6, -10.1], [X2 - 16.85, 6.6, -10.1]), fov=(50, 40), ease='snap')
+     cam([X2 - 10.85, 5.4, -9.5], [X2 - 16.85, 5.4, -9.5]), cam([X2 - 12.75, 6.1, -9.0], [X2 - 16.85, 6.1, -9.0]), fov=(52, 46), ease='inout')
 
 # ---------------------------------------------------------------- 9-10. Mom: "Don't get attached, Ren. Everything made of snow says goodbye."
 t = S(9)
@@ -692,12 +698,12 @@ shot('S28b ...the only chimney that never smokes (tilt up the roofs: smoke from 
      cam([-6.0, 20.0, -14.0], [-6.0, 28.0, 32.0]), cam([-6.0, 24.0, -16.0], [-5.0, 31.0, 32.0]), fov=(72, 68), ease='inout')
 t = S(28)
 place(t, 'n1', *OFF, 0); hide(t, 'shovel')
-place(t, 'kid1', -15.6, 10.4, 180, h=0.0); face(t, 'kid1', 'scared')
-place(t, 'kid3', -11.4, 10.2, 190, h=0.0); face(t, 'kid3', 'smug'); anim(t, 'kid3', 'point', 3.0)
-place(t, 'tess', -7.2, 10.6, 170, h=0.0); face(t, 'tess', 'scared')
+place(t, 'kid1', -14.0, 10.0, 172, h=0.0); face(t, 'kid1', 'scared')
+place(t, 'kid3', -11.4, 11.4, 182, h=0.0); face(t, 'kid3', 'smug'); anim(t, 'kid3', 'point', 3.0)
+place(t, 'tess', -8.8, 10.0, 192, h=0.0); face(t, 'tess', 'scared')
 fx(t + 0.3, 'whisper') if False else fx(t + 0.3, 'wind')
 shot('S29 the kids say she\'s a witch who can\'t feel the cold (the kids huddled on the sidewalk, staring at her house)', t,
-     cam([-11.4, 4.4, 19.2], [-11.4, 3.0, 10.4]), cam([-11.4, 4.2, 18.6], [-11.4, 3.0, 10.4]), fov=(72, 66), ease='inout')
+     cam([-11.4, 4.6, 20.6], [-11.4, 3.2, 10.4]), cam([-11.4, 4.4, 20.0], [-11.4, 3.2, 10.4]), fov=(72, 70), ease='inout')
 
 # ---------------------------------------------------------------- 29-32. pointed all night; next morning still pointing; I turned him around; he turned right back
 t = S(29)
@@ -857,7 +863,13 @@ for j in range(8):
     else:
         u = (f - 0.55) / 0.45
         px, pz = path[2][0], path[2][1] + (path[3][1] - path[2][1]) * u
-    pplace(tj + 0.3, f'trail{j}', [px, 0.22 if abs(pz) < 13 else 0.02, pz], yaw=j * 40, scale=0.5)
+    py = 0.22 if abs(pz) < 13 else 0.02
+    pplace(tj + 0.3, f'trail{j}', [px, py, pz], yaw=j * 40, scale=0.5)
+    if j:                                                                        # the wet track joining it to the last puddle
+        qx, qz = prev
+        L = math.hypot(px - qx, pz - qz)
+        pplace(tj + 0.3, f'wet{j}', [(px + qx) / 2, py, (pz + qz) / 2], yaw=yaw_to(qx, qz, px, pz), scale=round(max(0.4, L / 3.0), 3))
+    prev = (px, pz)
 fx(t, 'drip'); fx(t + 0.6, 'step'); fx(t + 1.2, 'step')
 shot('S48 straight across the street, leaving a trail of water (high: the little snowman crossing the road, a trail of puddles behind him)', t,
      cam([-2.0, 16.0, -6.0], [-14.0, 0.0, 2.0]), cam([-4.0, 13.0, -2.0], [-15.0, 0.0, 8.0]), fov=(60, 56), ease='linear')
@@ -1034,7 +1046,7 @@ for j in range(len(CELLAR_SM)):
 for j in range(3):
     hide(t, f'card{j}')
 for j in range(8):
-    hide(t, f'trail{j}')
+    hide(t, f'trail{j}'); hide(t, f'wet{j}')
 place(t, 'n1', -24.0, -9.0, 140, h=0.0); walk(t + 0.1, 'n1', -21.0, 9.0, 5.0); face(t, 'n1', 'happy')
 place(t, 'n2', -6.0, -9.6, 200, h=0.0); walk(t + 0.1, 'n2', -11.0, 9.0, 5.0); face(t, 'n2', 'happy')
 place(t, 'kid1', -14.6, -11.0, 180, h=0.0); walk(t + 0.1, 'kid1', -16.0, 9.0, 6.0); face(t, 'kid1', 'laugh')
@@ -1105,7 +1117,7 @@ for who in ('ren', 'tess', 'mom'):
 hide(t, 'mug')
 pplace(t, 'lumpy', [X3 + 24.0, 0.2, 10.0], yaw=0); model(t, 'lumpy', 'lumpy_happy'); limb(t, 'lumpy', 'head', [0, 0, 0], d=0.01)
 pplace(t, 'barth', [X3 + 21.0, 0.2, 10.4], yaw=10); model(t, 'barth', 'barth_happy')
-place(t, 'ren', X3 + 28.0, 10.6, 0, h=0.0); face(t, 'ren', 'happy'); anim(t, 'ren', 'wave', E(79) - t + 0.4)
+place(t, 'ren', X3 + 28.6, 10.6, 0, h=0.0); face(t, 'ren', 'happy'); anim(t, 'ren', 'wave', E(79) - t + 0.4)
 limb(t + 0.2, 'lumpy', 'armR', [0, 0, 50], d=0.3); limb(t + 0.5, 'lumpy', 'armR', [0, 0, 10], d=0.3)
 limb(t + 0.4, 'barth', 'armL', [0, 0, 40], d=0.25); limb(t + 0.7, 'barth', 'armL', [0, 0, 10], d=0.25)
 for j, (x, z, sc, m, rink, yw) in enumerate(CELLAR_SM[:14]):
@@ -1120,15 +1132,15 @@ place(t, 'ren', *OFF, 0)
 for j in range(14):
     hide(t, f'c{j}')
 hide(t, 'lumpy'); hide(t, 'barth')
-pplace(t, 'boxes', [-5.6, 0.02, 16.0], yaw=0)
+pplace(t, 'boxes', [-5.0, 0.02, 16.0], yaw=0)
 pplace(t, 'hdoor', [-17.26, 0.8, 26.85], yaw=0); limb(t, 'hdoor', 'door', [0, -100, 0], d=0.01)
-place(t, 'holloway', -11.2, 16.4, 0, h=0.0); face(t, 'holloway', 'happy'); anim(t, 'holloway', 'cheer', END - t)
+place(t, 'holloway', -10.9, 16.6, 0, h=0.0); face(t, 'holloway', 'happy'); anim(t, 'holloway', 'cheer', END - t)
 tf_ = W(80, 'freezers.'.strip('.'))
 fx(tf_, 'ding'); fx(tf_ + 0.3, 'laugh')
 shot('S80 but this morning, Mrs. Holloway ordered (her porch, a delivery pallet)', t,
-     cam([-8.4, 5.0, 2.0], [-8.4, 3.2, 16.4]), cam([-8.4, 4.6, 4.0], [-8.4, 3.2, 16.4]), fov=(64, 58), ease='inout')
+     cam([-9.4, 5.2, 7.6], A('holloway', 4.4)), cam([-9.8, 5.0, 9.0], A('holloway', 4.4)), fov=(54, 48), ease='inout')
 shot('S80b ...three more freezers (snap: the stacked ARCTIC KING boxes, her cheering behind)', tf_ - 0.1,
-     cam([-6.0, 3.4, 8.0], [-6.4, 2.8, 16.0]), cam([-6.4, 3.8, 9.4], [-7.4, 3.2, 16.0]), fov=(58, 52), ease='snap')
+     cam([-6.9, 4.4, 5.0], [-6.9, 4.0, 16.0]), cam([-6.9, 4.8, 1.6], [-6.9, 4.0, 16.0]), fov=(56, 62), ease='snap')
 kick(tf_, 0.12, 0.25)
 
 # ---------------------------------------------------------------- lip sync spans

@@ -14,6 +14,7 @@ Faces (one model per face, swap the model): smile, happy, laugh, neutral, sad, s
                      round wire glasses and a tweed flat cap (~2.2 tall)
 """
 import math
+import random
 import os
 import sys
 
@@ -326,12 +327,29 @@ def add_models(M, P):
     STEEL, RUB = [176, 180, 188], [28, 28, 32]
 
     def puddle(cx, cz, r, seed=0, ripples=True):
-        """melt water: a flat soft-edged picture (wet dark snow round a glassy pool reflecting the sky, highlight streaks,
-        ripple rings) lying on the snow, so the edge fades into the snow instead of ending in a hard rim"""
-        img = f'/stories/10_snowmen/assets/puddle_{seed % 4}.png'
-        return [P('Block', [r * 2.2, 0.01, r * 1.7], [cx, 0.012, cz], [200, 210, 225], rot=[0, seed * 37 % 360, 0],
-                  text={'text': '', 'image': img, 'bg': None, 'face': 'Top'})]
+        """melt water as real geometry: a shallow uneven pool of clear glassy water (several low overlapping domes that
+        reflect the sky) sitting in a dip of soaked grey-blue slush, with a lumpy slush rim and a few floating slush bits"""
+        rnd = random.Random(seed * 97 + 13)
+        out = []
+        n = 10
+        for j in range(n):                                                      # the soaked slush rim
+            a = 2 * math.pi * j / n + rnd.uniform(-0.2, 0.2)
+            rr = r * rnd.uniform(0.92, 1.08)
+            out.append(P('Ball', [r * rnd.uniform(0.35, 0.5), rnd.uniform(0.07, 0.11), r * rnd.uniform(0.25, 0.35)],
+                         [cx + math.cos(a) * rr * 1.02, 0.0, cz + math.sin(a) * rr * 0.8], [178, 192, 208], 'WetSnow', rot=[0, -math.degrees(a), 0]))
+        out.append(P('Ball', [r * 2.15, 0.06, r * 1.65], [cx, 0.0, cz], [150, 166, 184], 'WetSnow'))   # soaked grey slush the pool sits in   # the dark wet bed under the water
+        for j in range(5):                                                      # the water: uneven overlapping pools
+            a = rnd.uniform(0, 2 * math.pi); d_ = 0 if j == 0 else r * rnd.uniform(0.3, 0.5)
+            w = r * (1.9 if j == 0 else rnd.uniform(0.8, 1.2))
+            out.append(P('Ball', [w, 0.1, w * rnd.uniform(0.7, 0.85)], [cx + math.cos(a) * d_, 0.012 + 0.004 * j, cz + math.sin(a) * d_ * 0.8],
+                         [58, 78, 104], 'MeltWater', rot=[0, rnd.uniform(0, 180), 0]))
+        for j in range(3 if ripples else 1):                                    # floating slush bits
+            a = rnd.uniform(0, 2 * math.pi); d_ = r * rnd.uniform(0.2, 0.6)
+            out.append(P('Ball', [r * 0.12, 0.06, r * 0.09], [cx + math.cos(a) * d_, 0.05, cz + math.sin(a) * d_ * 0.8], [220, 230, 242], 'WetSnow'))
+        return out
     M['puddle'] = puddle(0, 0, 1.8)
+    # a wet track between the trail puddles: a long, narrow, uneven run of shallow water (origin = its middle, runs along Z)
+    M['wet_streak'] = [P('Ball', [0.7 + 0.25 * math.sin(k * 1.7), 0.06, 1.3], [0.12 * math.sin(k * 2.1), 0.008, -1.0 + k * 0.5], [58, 78, 104], 'MeltWater') for k in range(5)]
     M['water_trail'] = sum((puddle(0.3 * math.sin(j * 2.3), -j * 1.7, 0.7 + 0.15 * math.sin(j * 1.3), seed=j, ripples=(j % 3 == 0)) for j in range(8)), [])
 
     # the police snowman's ticket book (origin = the grip, held in the twig hand) and a single ticket
@@ -422,16 +440,16 @@ def add_models(M, P):
     M['wagon'] = wg
 
     # three more freezers: big boxes with the printed freezer picture, tape, corner guards, on a pallet with a hand truck
-    fb = [P('Block', [9.4, 0.5, 3.4], [0, 0.25, 0], [176, 140, 96], 'WoodPlanks')]
-    for x in (-4.0, 0.0, 4.0):
+    fb = [P('Block', [6.8, 0.5, 3.4], [0, 0.25, 0], [176, 140, 96], 'WoodPlanks')]
+    for x in (-2.9, 0.0, 2.9):
         fb.append(P('Block', [0.8, 0.5, 3.5], [x, 0.25, 0], [150, 116, 76], 'Wood'))
-    for j, x in enumerate((-3.0, 0.1, 3.2)):
-        h, yaw = 3.6, (j - 1) * 4
-        fb += [P('Block', [2.9, h, 2.8], [x, 0.5 + h / 2, 0], [196, 160, 112], 'Cardboard', rot=[0, yaw, 0]),
-               P('Block', [2.5, 2.6, 0.02], [x, 0.5 + h * 0.52, -1.41], [196, 160, 112], rot=[0, yaw, 0],
+    h = 3.6
+    for j, (x, y0, yaw) in enumerate(((-1.55, 0.5, -3), (1.55, 0.5, 3), (0.1, 0.5 + h + 0.02, -5))):    # two on the pallet, the third on top
+        fb += [P('Block', [2.9, h, 2.8], [x, y0 + h / 2, 0], [196, 160, 112], 'Cardboard', rot=[0, yaw, 0]),
+               P('Block', [2.5, 2.6, 0.02], [x, y0 + h * 0.52, -1.41], [196, 160, 112], rot=[0, yaw, 0],
                  text={'text': '', 'image': '/stories/10_snowmen/assets/freezer_box.jpg', 'bg': [196, 160, 112]}),
-               P('Block', [2.94, 0.12, 0.5], [x, 0.5 + h + 0.01, 0], [214, 190, 150], 'Shiny', rot=[0, yaw, 0]),          # tape across the top
-               P('Block', [0.5, 0.12, 2.84], [x, 0.5 + h + 0.015, 0], [214, 190, 150], 'Shiny', rot=[0, yaw, 0])]
+               P('Block', [2.94, 0.12, 0.5], [x, y0 + h + 0.01, 0], [214, 190, 150], 'Shiny', rot=[0, yaw, 0]),          # tape across the top
+               P('Block', [0.5, 0.12, 2.84], [x, y0 + h + 0.015, 0], [214, 190, 150], 'Shiny', rot=[0, yaw, 0])]
     M['freezer_boxes'] = fb
 
     # playing cards: printed faces and a red patterned back (images), fanned in a hand; a deck and a few cards on the table

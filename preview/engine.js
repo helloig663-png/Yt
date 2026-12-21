@@ -209,6 +209,7 @@ const MAT_PROPS = {
   Snow: { roughness: 0.92 }, WetSnow: { roughness: 0.28 }, Ice: { roughness: 0.12, metalness: 0.08 },
   Wet: { roughness: 0.38, metalness: 0 },   // soaked cloth: dark and glossy
   WetGloss: { roughness: 0.08, metalness: 0.1 },   // standing water / running wet tracks: near-mirror
+  MeltWater: { roughness: 0.04, metalness: 0.2 },   // melt water on snow: clear, glassy, reflects the sky, small ripples
 };
 
 // castle masonry (Cobblestone): courses of cut stones of varied width, each with its own tone, a light top-left bevel and a dark
@@ -275,6 +276,10 @@ function materialBump(mat, color) {
     if (!_bumpCache.has('Snow')) { const R = rng(77); const t = canvasTex(512, (g, S) => { g.fillStyle = '#808080'; g.fillRect(0, 0, S, S); for (let i = 0; i < 420; i++) { const x = R() * S, y = R() * S, r = 8 + R() * 46, v = Math.round(90 + R() * 80); const h = g.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, `rgba(${v},${v},${v},0.55)`); h.addColorStop(1, `rgba(${v},${v},${v},0)`); g.fillStyle = h; g.fillRect(x - r, y - r, 2 * r, 2 * r); } for (let i = 0; i < 26000; i++) { const v = Math.round(60 + R() * 140); g.fillStyle = `rgba(${v},${v},${v},0.5)`; g.fillRect(R() * S, R() * S, 1.5, 1.5); } }); t.colorSpace = THREE.NoColorSpace; _bumpCache.set('Snow', t); }
     return _bumpCache.get('Snow');
   }
+  if (mat === 'MeltWater') {   // fine wind ripples and a few soft rings on standing water
+    if (!_bumpCache.has('MeltWater')) { const R = rng(311); const t = canvasTex(256, (g, S) => { g.fillStyle = '#808080'; g.fillRect(0, 0, S, S); for (let i = 0; i < 160; i++) { const x = R() * S, y = R() * S, r = 6 + R() * 26, v = Math.round(100 + R() * 56); const h = g.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, `rgba(${v},${v},${v},0.35)`); h.addColorStop(1, `rgba(${v},${v},${v},0)`); g.fillStyle = h; g.fillRect(x - r, y - r, 2 * r, 2 * r); } g.lineWidth = 1.5; for (let i = 0; i < 6; i++) { const x = R() * S, y = R() * S; for (let k = 1; k < 4; k++) { g.strokeStyle = `rgba(160,160,160,${0.3 / k})`; g.beginPath(); g.ellipse(x, y, k * 9, k * 7, 0, 0, 7); g.stroke(); } } }); t.colorSpace = THREE.NoColorSpace; _bumpCache.set('MeltWater', t); }
+    return _bumpCache.get('MeltWater');
+  }
   if (mat !== 'Cobblestone') return null;
   const key = mat + '|' + color.join(',');
   if (!_bumpCache.has(key)) { const t = canvasTex(512, (g, S) => masonry(g, S, rng(color[0] * 7 + color[1] * 13 + color[2] * 17 + 11), color, true)); t.colorSpace = THREE.NoColorSpace; _bumpCache.set(key, t); }
@@ -312,9 +317,10 @@ function makeMaterial(color, mat, transp) {
   if (mat === 'Shiny') { m.envMap = goldEnv(); m.envMapIntensity = 0.35; }
   if (mat === 'Snow') { m.emissive = rgb(color.map((v) => v * 0.06)); m.roughness = 0.82; }   // snow never goes mud-grey in the shade, but keeps its form
   if (mat === 'Ice') { m.envMap = goldEnv(); m.envMapIntensity = 0.55; }
+  if (mat === 'MeltWater') { m.envMap = goldEnv(); m.envMapIntensity = 1.0; }
   if (mat === 'WetSnow') { m.envMap = goldEnv(); m.envMapIntensity = 0.45; m.emissive = rgb(color.map((v) => v * 0.05)); const b = materialBump('Snow', color); if (b) { m.bumpMap = b; m.bumpScale = 1.4; } }
   if (mat === 'LeadGlass') { m.emissive = new THREE.Color(1, 1, 1); m.emissiveMap = map; m.emissiveIntensity = 0.45; }   // old glass catching the sky: never a black hole
-  const bump = materialBump(mat, color); if (bump) { m.bumpMap = bump; m.bumpScale = mat === 'Snow' ? 2.4 : 3.0; }   // carved depth on castle stone
+  const bump = materialBump(mat, color); if (bump) { m.bumpMap = bump; m.bumpScale = mat === 'Snow' ? 2.4 : mat === 'MeltWater' ? 0.6 : 3.0; }   // carved depth on castle stone
   if (transp) { m.transparent = true; m.opacity = 1 - transp; if (mat === 'Glass' || transp > 0.5) m.depthWrite = false; } // see-through glass must not hide what's inside it
   return m;
 }
