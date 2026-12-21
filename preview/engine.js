@@ -1521,6 +1521,19 @@ export async function init() {
         }
         continue;
       }
+      if (e.kind === 'chimney') {   // chimney smoke: a thin grey column that rises, drifts with the wind, spreads and fades (continuous)
+        if (lt0 > life) continue;
+        const o = fxOrigin(e), n = e.n || 40, per = e.life || 4.5, wind = e.wind || [0.9, 0, 0.25], S = e.size || 1;
+        for (let i = 0; i < n && k < fxPool.length; i++) {
+          const r1 = fxHash(i * 1.13 + 2), r2 = fxHash(i * 2.71 + 5), age = (lt0 + (i / n) * per) % per, u = age / per;
+          const s = fxPool[k++], rise = 1.5 * age - 0.06 * age * age;
+          s.position.set(o.x + wind[0] * age * age * 0.35 + (r1 - 0.5) * 0.5 * (0.3 + u), o.y + rise, o.z + wind[2] * age * age * 0.35 + (r2 - 0.5) * 0.5 * (0.3 + u));
+          const sz = S * (0.7 + 3.4 * u); s.scale.set(sz, sz, sz);
+          const g = 0.78 + 0.12 * r1; s.material.color.setRGB(g, g, g + 0.02);
+          s.material.opacity = 0.42 * Math.min(1, u * 8) * (1 - u) ** 1.4; s.material.blending = THREE.NormalBlending; s.visible = true;
+        }
+        continue;
+      }
       if (e.kind === 'snowfall') {   // gently falling snow over a box: at = ground centre, size [w, d], h = height; flakes drift and sway
         if (lt0 > life) continue;
         const o = fxOrigin(e), [w, dd] = e.size || [30, 30], h = e.h || 18, v = e.speed || 2.2, per = h / v, n = e.n || 260;

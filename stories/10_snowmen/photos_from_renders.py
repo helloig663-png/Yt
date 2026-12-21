@@ -11,20 +11,19 @@ YEARS = (1970, 1984, 1997, 2011, 2025)
 for k in range(5):
     im = Image.open(f'{src}/still_{k * 0.5 + 0.25:.2f}.jpg').convert('RGB')
     W, H = im.size
-    top = int(H * 0.27)
+    top = int(H * (0.19 if k == 0 else 0.27))
     im = im.crop((0, top, W, top + int(W * 0.75)))
     age = (1.0, 0.75, 0.5, 0.25, 0.0)[k]                      # how old the print is
     sep = ImageOps.colorize(ImageOps.grayscale(im), (52, 34, 20), (246, 228, 196))
-    im = Image.blend(im, sep, age * 0.85)
-    im = ImageEnhance.Contrast(im).enhance(1.0 - 0.25 * age)
-    im = ImageEnhance.Brightness(im).enhance(1.0 + 0.08 * age)
-    im = im.filter(ImageFilter.GaussianBlur(0.6 + 1.4 * age))
+    im = Image.blend(im, sep, age * 0.7)
+    im = ImageEnhance.Contrast(im).enhance(1.05 - 0.1 * age)
+    im = im.filter(ImageFilter.GaussianBlur(0.4 + 0.6 * age))
     rnd = random.Random(k)
     g = ImageDraw.Draw(im)
     for _ in range(int(400 * age)):                            # dust and scratches on the old ones
         x, y = rnd.random() * im.width, rnd.random() * im.height
         g.point((x, y), fill=(250, 244, 230))
-    for _ in range(int(6 * age)):
+    for _ in range(int(2 * age)):
         x = rnd.random() * im.width
         g.line([(x, 0), (x + rnd.uniform(-20, 20), im.height)], fill=(236, 226, 206), width=1)
     b = 40

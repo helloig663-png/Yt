@@ -223,10 +223,43 @@ def calendar(out):
     g.text((115, 50), 'MELTING DAY', font=font(28), fill=(30, 30, 40), anchor='mm')
     g.text((115, 110), 'MARCH 20', font=font(40), fill=(200, 40, 50), anchor='mm')
     g.text((115, 160), ':(', font=font(32), fill=(30, 30, 40), anchor='mm')
-    nt = nt.rotate(8, expand=True, fillcolor=(250, 250, 248))
-    im.paste(nt, (W - 280, 150))
+    nt = nt.resize((172, 150)).rotate(8, expand=True, fillcolor=(150, 190, 230))
+    im.paste(nt, (24, 40))                                                # on the picture, clear of the month
     im.save(out, quality=92)
 
 
 calendar(f'{D}/calendar.jpg')
 print('calendar written')
+
+
+def puddle(seed, out):
+    """a puddle of melt water seen from above, transparent PNG: wet darker snow fading out, a glassy pool reflecting the blue sky,
+    white highlight streaks, a few ripple rings. Soft ragged edges so it sinks into the snow."""
+    import numpy as np
+    rnd = random.Random(seed)
+    W = 512
+    yy, xx = np.mgrid[0:W, 0:W] / W - 0.5
+    ang = np.arctan2(yy, xx)
+    rad = np.hypot(xx, yy)
+    edge = 0.36 + sum(rnd.uniform(0.01, 0.03) * np.sin(k * ang + rnd.uniform(0, 6)) for k in (2, 3, 5))
+    wet = np.clip((edge + 0.09 - rad) / 0.09, 0, 1)                     # the wet halo
+    pool = np.clip((edge - 0.03 - rad) / 0.05, 0, 1)                    # the water itself
+    img = np.zeros((W, W, 4))
+    wet_col = np.array([170, 180, 196]); water = np.array([96, 128, 166]); sky = np.array([170, 200, 235])
+    grad = np.clip(0.5 + yy * 1.4, 0, 1)[..., None]
+    water_col = water * (1 - grad) + sky * grad
+    col = wet_col * (1 - pool[..., None]) + water_col * pool[..., None]
+    img[..., :3] = col
+    img[..., 3] = np.maximum(wet * 0.55, pool * 0.85) * 255
+    im = Image.fromarray(img.astype('uint8'), 'RGBA')
+    d = ImageDraw.Draw(im)
+    for k in range(3):                                                   # soft sky reflections
+        x0, y0 = W * rnd.uniform(0.35, 0.55), W * rnd.uniform(0.35, 0.55)
+        d.ellipse([x0, y0, x0 + W * 0.14, y0 + W * 0.03], fill=(235, 245, 255, 110))
+    im = im.filter(ImageFilter.GaussianBlur(2))
+    im.save(out)
+
+
+for k in range(4):
+    puddle(k, f'{D}/puddle_{k}.png')
+print('puddles written')

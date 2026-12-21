@@ -169,12 +169,14 @@ def add_models(M, P):
             out.append(q)
         balls = [(q['pos'], q['size']) for q in out if q.get('shape') == 'Ball' and q.get('mat') == 'WetSnow' and q['size'][0] > 1.0]
         n = 0
-        for (c, sz) in balls:                                                   # drops hanging off the bottom curve of each ball, streaks down the front
-            for j in range(3 + 2 * m):
+        for (c, sz) in balls:                                                   # small drops hanging off the upper balls only
+            if c[1] < 1.4:
+                continue
+            for j in range(2 + m):
                 a = math.radians(j * 360 / (3 + 2 * m) + n * 23)
                 rx, rz = sz[0] / 2 * 0.86, sz[2] / 2 * 0.86
                 p0 = [c[0] + math.cos(a) * rx, c[1] - sz[1] * 0.2, c[2] + math.sin(a) * rz]
-                out.append(P('Flame', [0.16, 0.34 + 0.1 * m, 0.16], [p0[0], p0[1] - 0.2, p0[2]], [190, 220, 245], 'Ice', rot=[180, 0, 0]))
+                out.append(P('Flame', [0.1, 0.22 + 0.05 * m, 0.1], [p0[0], p0[1] - 0.12, p0[2]], [200, 226, 248], 'Ice', rot=[180, 0, 0]))
                 n += 1
         out += puddle(0.1, -0.2, 1.4 + 0.6 * m, seed=m)
         return out
@@ -200,7 +202,7 @@ def add_models(M, P):
         return d
 
     # ------------------------------------------------------------------ the chef snowman
-    def chef(kind='smile'):
+    def chef(kind='smile', hat=True):
         b0, b1, hd = ([2.7, 2.5, 2.7], [0, 1.2, 0]), ([2.0, 1.9, 2.0], [0, 3.2, 0]), ([1.5, 1.44, 1.5], [0, 4.72, 0])
         hc, hr = hd[1], 0.75
         H = dict(tag='head', pivot=[0, 4.04, 0])
@@ -213,8 +215,9 @@ def add_models(M, P):
             b = on_sphere(hc, hr, s * 30, -6, 1.0)
             c = [b[0] + s * 0.08, b[1] + 0.14, b[2] + 0.02]
             d += [seg(a, b, 0.045, STICK, 'Wood', **H), seg(b, c, 0.04, STICK, 'Wood', **H)]
-        d.append(P('Cylinder', [1.0, 1.34, 1.34], [0, 5.68, 0.04], [250, 250, 250], 'Fabric', rot=[0, 0, 90], **H))   # the chef hat
-        d.append(P('Ball', [1.9, 1.1, 1.9], [0, 6.36, 0.04], [250, 250, 250], 'Fabric', **H))
+        if hat:
+            d.append(P('Cylinder', [1.0, 1.34, 1.34], [0, 5.68, 0.04], [250, 250, 250], 'Fabric', rot=[0, 0, 90], **H))   # the chef hat
+            d.append(P('Ball', [1.9, 1.1, 1.9], [0, 6.36, 0.04], [250, 250, 250], 'Fabric', **H))
         d.append(P('Torus', [1.5, 1.5, 1.3], [0, 4.06, 0], [210, 40, 40], 'Fabric', rot=[90, 0, 0], tube=0.15))   # red neckerchief
         d.append(P('Wedge', [0.5, 0.56, 0.22], [0, 3.74, -0.86], [210, 40, 40], 'Fabric', rot=[0, 0, 180]))
         d += stick_arm([1.0, 3.4, 0], [1, 0.3, -0.2], 1.8, 0.08, 'armR')
@@ -323,22 +326,11 @@ def add_models(M, P):
     STEEL, RUB = [176, 180, 188], [28, 28, 32]
 
     def puddle(cx, cz, r, seed=0, ripples=True):
-        """melt water: a dark wet-snow rim, overlapping glossy patches with a ragged edge (clear water over the snow), ripple rings"""
-        out = []
-        for j in range(9):                                                     # dark slushy rim, wider than the water
-            a = j * 40 + seed * 17
-            rr = r * (0.75 + 0.25 * math.sin(j * 2.1 + seed))
-            out.append(P('Lathe', [rr * 1.5, 0.025, rr * 1.1], [cx + math.cos(math.radians(a)) * r * 0.45, 0.012, cz + math.sin(math.radians(a)) * r * 0.4],
-                         [176, 186, 202], 'WetSnow', rot=[0, a, 0], profile=[[0, -0.5], [0.5, -0.5], [0.46, 0.5], [0, 0.5]]))
-        for j in range(7):                                                     # the water itself
-            a = j * 51 + seed * 31
-            rr = r * (0.55 + 0.2 * math.sin(j * 1.7 + seed))
-            out.append(P('Lathe', [rr * 1.5, 0.03, rr * 1.05], [cx + math.cos(math.radians(a)) * r * 0.35, 0.035 + 0.001 * j, cz + math.sin(math.radians(a)) * r * 0.3],
-                         [96, 132, 170], 'WetGloss', rot=[0, a, 0], transp=0.25, profile=[[0, -0.5], [0.5, -0.5], [0.48, 0.5], [0, 0.5]]))
-        if ripples:
-            for j in range(2):
-                out.append(P('Torus', [r * (0.5 + 0.4 * j), r * (0.5 + 0.4 * j), 0.6], [cx, 0.05, cz], [190, 214, 236], 'WetGloss', rot=[90, 0, 0], tube=0.012, transp=0.4))
-        return out
+        """melt water: a flat soft-edged picture (wet dark snow round a glassy pool reflecting the sky, highlight streaks,
+        ripple rings) lying on the snow, so the edge fades into the snow instead of ending in a hard rim"""
+        img = f'/stories/10_snowmen/assets/puddle_{seed % 4}.png'
+        return [P('Block', [r * 2.2, 0.01, r * 1.7], [cx, 0.012, cz], [200, 210, 225], rot=[0, seed * 37 % 360, 0],
+                  text={'text': '', 'image': img, 'bg': None, 'face': 'Top'})]
     M['puddle'] = puddle(0, 0, 1.8)
     M['water_trail'] = sum((puddle(0.3 * math.sin(j * 2.3), -j * 1.7, 0.7 + 0.15 * math.sin(j * 1.3), seed=j, ripples=(j % 3 == 0)) for j in range(8)), [])
 
@@ -541,6 +533,13 @@ def add_models(M, P):
         M[f'chef_melt1_{f}'] = melted(chef(f), 1, 6)
         M[f'chef_melt2_{f}'] = melted(chef(f), 2, 6)
 
+    # a chef hat to carry (origin = the grip at its band); the letter Z for sleeping snowmen; the sun (scale it up a lot, far away)
+    M['hat_chef'] = [P('Cylinder', [1.0, 1.34, 1.34], [0, 0.5, 0], [250, 250, 250], 'Fabric', rot=[0, 0, 90]), P('Ball', [1.9, 1.1, 1.9], [0, 1.18, 0], [250, 250, 250], 'Fabric')]
+    M['letter_z'] = [P('Block', [0.6, 0.12, 0.08], [0, 0.29, 0], [220, 236, 255], 'Neon'), P('Block', [0.6, 0.12, 0.08], [0, -0.29, 0], [220, 236, 255], 'Neon'),
+                     P('Block', [0.76, 0.12, 0.08], [0, 0, 0], [220, 236, 255], 'Neon', rot=[0, 0, 44])]
+    M['sun'] = [P('Ball', [1.0, 1.0, 1.0], [0, 0, 0], [255, 246, 200], 'Neon'), P('Ball', [1.5, 1.5, 1.5], [0, 0, 0], [255, 220, 120], 'Neon', transp=0.6),
+                P('Ball', [2.4, 2.4, 2.4], [0, 0, 0], [255, 200, 100], 'Neon', transp=0.82), P('Ball', [4.0, 4.0, 4.0], [0, 0, 0], [255, 200, 120], 'Neon', transp=0.92)]
+
     # the kitchen calendar: January, every day crossed off up to TODAY, a sticky note: MELTING DAY = MARCH 20 (origin = its bottom middle)
     M['calendar'] = [P('Block', [3.0, 4.0, 0.06], [0, 2.0, 0], [250, 250, 248], text={'text': '', 'image': '/stories/10_snowmen/assets/calendar.jpg', 'bg': [250, 250, 248]}),
                      P('Cylinder', [0.2, 0.2, 0.2], [0, 4.1, 0.02], [150, 150, 156], 'Metal', rot=[0, 90, 0])]
@@ -552,5 +551,6 @@ def add_models(M, P):
         M[f'lumpy_{f}'] = lumpy(f)
         M[f'police_{f}'] = police(f)
         M[f'chef_{f}'] = chef(f)
+        M[f'chefbare_{f}'] = chef(f, hat=False)
         M[f'robe_{f}'] = robe(f)
         M[f'barth_{f}'] = barth(f)
