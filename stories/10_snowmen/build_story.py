@@ -829,7 +829,7 @@ shot('S50 he didn\'t stop (behind him: up her walkway toward the dark porch)', t
 
 # ---------------------------------------------------------------- 51-55. the door; there she was; "Well, don't just stand there. Get him inside before he drips on my carpet."
 t = S(51)
-pplace(t, 'lumpy', [-14.4, 0.85, 24.6], yaw=180)
+pplace(t, 'lumpy', [-13.4, 0.85, 23.6], yaw=180)
 place(t, 'ren', -18.6, 22.6, 160, h=0.8); face(t, 'ren', 'scared')
 tk_ = W(51, 'knocked')
 for q in range(3):
@@ -868,7 +868,7 @@ for who in ('holloway',):
     place(t, who, X1 - 1.0, 4.0, 0, h=0.0)
 hide(t, 'hdoor')
 place(t, 'ren', X1 + 0.6, -12.6, 0, h=0.0); walk(t + 0.1, 'ren', X1 + 1.0, -8.0, 4.0); face(t, 'ren', 'scared'); anim(t, 'ren', 'shiver', 3.0)
-pplace(t, 'lumpy', [X1 - 1.4, 0.25, -10.6], yaw=180)
+pplace(t, 'lumpy', [X1 - 4.2, 0.25, -10.6], yaw=180)
 fx(t, 'wind'); fx(t + 0.4, 'stuck')
 shot('S56 her house was freezing (inside the door: Ren shivering, icicles everywhere)', t,
      cam([X1 + 2.0, 6.6, -3.0], A('ren', 4.2)), cam([X1 + 1.6, 6.2, -4.4], A('ren', 4.2)), fov=(60, 54), ease='inout')
@@ -923,8 +923,8 @@ shot('S61c wearing hats from fifty years ago (along the hat racks: top hats, bow
 # ---------------------------------------------------------------- 62-63. "Every Melting Day, they find their way to me. And I keep them cold until next winter."
 t = S(62)
 place(t, 'holloway', X3 + 12.0, 12.0, 210, h=0.0); face(t, 'holloway', 'happy'); anim(t, 'holloway', 'hand_out', E(62) - t + 0.4)
-place(t, 'ren', X3 + 14.6, 9.6, 240, h=0.0); face(t, 'ren', 'shock')
-pplace(t, 'lumpy', [X3 + 15.4, 0.2, 6.6], yaw=240); model(t, 'lumpy', 'lumpy_melt2_shock')
+place(t, 'ren', X3 + 15.8, 10.8, 240, h=0.0); face(t, 'ren', 'shock')
+pplace(t, 'lumpy', [X3 + 18.0, 0.2, 6.0], yaw=240); model(t, 'lumpy', 'lumpy_melt2_shock')
 
 shot('S62 "Every Melting Day, they find their way to me." (Mrs. Holloway, warm now, the snowmen behind her)', t,
      cam(front_cam(X3 + 12.0, 12.0, 210, 7.0, 4.6, side=-1.4), A('holloway', 4.6)),
@@ -989,10 +989,10 @@ for j in range(3):
     hide(t, f'card{j}')
 for j in range(8):
     hide(t, f'trail{j}')
-place(t, 'n1', -22.0, -9.0, 140, h=0.0); walk(t + 0.1, 'n1', -17.0, 9.0, 5.0); face(t, 'n1', 'happy')
+place(t, 'n1', -24.0, -9.0, 140, h=0.0); walk(t + 0.1, 'n1', -21.0, 9.0, 5.0); face(t, 'n1', 'happy')
 place(t, 'n2', -6.0, -9.6, 200, h=0.0); walk(t + 0.1, 'n2', -11.0, 9.0, 5.0); face(t, 'n2', 'happy')
-place(t, 'kid1', -10.0, -11.0, 180, h=0.0); walk(t + 0.1, 'kid1', -13.0, 9.0, 6.0); face(t, 'kid1', 'laugh')
-pplace(t, 'st3', [-6.6, 0.2, -9.0], yaw=180, scale=0.45); pmove(t + 0.1, 'st3', [-11.6, 0.2, 7.6], 3.2, yaw=200, stomp=0.15, freq=2.4)
+place(t, 'kid1', -14.6, -11.0, 180, h=0.0); walk(t + 0.1, 'kid1', -16.0, 9.0, 6.0); face(t, 'kid1', 'laugh')
+pplace(t, 'st3', [-2.4, 0.2, -9.0], yaw=180, scale=0.45); pmove(t + 0.1, 'st3', [-6.4, 0.2, 7.6], 3.2, yaw=200, stomp=0.15, freq=2.4)
 fx(t + 0.2, 'cheer')
 shot('S72 that afternoon, the whole street came (high: neighbours and snowmen crossing toward her house)', t,
      cam([2.0, 17.0, -19.0], [-13.0, 0.0, 6.0]), cam([1.0, 15.0, -18.0], [-13.0, 0.0, 8.0]), fov=(62, 58), ease='inout')
@@ -1045,7 +1045,7 @@ for who in ('kid2', 'kid3'):
 hide(t, 'st4'); hide(t, 'st5')
 place(t, 'ren', -16.8, -11.0, 180, h=0.0); walk(t + 0.1, 'ren', -16.8, 12.0, 4.0); face(t, 'ren', 'happy')
 pplace(t, 'lumpy', [-12.6, 0.2, -11.0], yaw=180); model(t, 'lumpy', 'lumpy_happy'); pmove(t + 0.1, 'lumpy', [-12.6, 0.2, 12.0], 23.0 / 4.0, yaw=180, stomp=0.2, freq=2.4)
-place(t, 'tess', -20.6, -11.4, 180, h=0.0); walk(t + 0.1, 'tess', -20.6, 11.0, 4.0); face(t, 'tess', 'happy')
+place(t, 'tess', -21.6, -11.4, 180, h=0.0); walk(t + 0.1, 'tess', -21.6, 11.0, 4.0); face(t, 'tess', 'happy')
 shot('S77 we just walk our snowmen across the street (behind them: Ren, Lumpy and Tess crossing to her door)', t,
      cam([-15.0, 4.6, -20.0], [-15.0, 3.0, 4.0]), cam([-15.0, 4.6, -16.0], [-15.0, 3.4, 10.0]), fov=(60, 54), ease='linear')
 t = S(78)
@@ -1059,7 +1059,7 @@ for who in ('ren', 'tess', 'mom'):
 hide(t, 'mug')
 pplace(t, 'lumpy', [X3 + 24.0, 0.2, 10.0], yaw=180); model(t, 'lumpy', 'lumpy_happy')
 pplace(t, 'barth', [X3 + 21.0, 0.2, 10.4], yaw=170); model(t, 'barth', 'barth_happy')
-place(t, 'ren', X3 + 26.8, 10.6, 180, h=0.0); face(t, 'ren', 'happy'); anim(t, 'ren', 'wave', E(79) - t + 0.4)
+place(t, 'ren', X3 + 28.0, 10.6, 180, h=0.0); face(t, 'ren', 'happy'); anim(t, 'ren', 'wave', E(79) - t + 0.4)
 limb(t + 0.2, 'lumpy', 'armR', [0, 0, 50], d=0.3); limb(t + 0.5, 'lumpy', 'armR', [0, 0, 10], d=0.3)
 limb(t + 0.4, 'barth', 'armL', [0, 0, 40], d=0.25); limb(t + 0.7, 'barth', 'armL', [0, 0, 10], d=0.25)
 for j, (x, z, sc, m, rink, yw) in enumerate(CELLAR_SM[:14]):
