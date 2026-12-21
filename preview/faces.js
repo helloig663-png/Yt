@@ -30,6 +30,11 @@ export const FACE_STYLES = {
   mayor9: { eyes: 'oval', brows: 'thick', toothy: true, goldTooth: true, nose: true, cheeks: true },                  // story 09 the Mayor: gold tooth
   wx9: { eyes: 'oval', lashes: true, brows: 'arch', lip: '#e2335a', lipFill: true, shadow: 'rgba(40,180,190,0.55)', mole: true },   // story 09 the weather lady
   gpa9: { eyes: 'oval', brows: 'thick', mustache: '#1c1410', blush: true },                                            // story 09 Grandpa in 1979
+  mom10: { eyes: 'oval', lashes: true, brows: 'arch', glasses: 'square', glassColor: '#b8283a', lip: '#d4586a', lipFill: true, blush: true },   // story 10 Mom: red square glasses
+  tess10: { eyes: 'anime', lashes: true, brows: 'thick', iris: '#3a2414', dimples: true, freckles: true, blush: true },               // story 10 Tess: dimples
+  patel10: { eyes: 'lidded', brows: 'bushy', browColor: '#2a2422', nose: true, bags: true, mSpace: 16 },                            // story 10 Mr. Patel: sleepy (3D chevron mustache)
+  holl10: { eyes: 'kind', brows: 'thin', browColor: '#e4e4e8', glasses: 'half', rednose: true, wrinkles: true, lip: '#a8485a', blush: true }, // story 10 Mrs. Holloway: cold red nose
+  wx10: { eyes: 'oval', brows: 'raised', toothy: true, cheeks: true, nose: true },                                                   // story 10 the weatherman: TV grin
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
 // talk: 0 = the emotion's own mouth; 1..3 = talking mouth shapes (slightly open .. wide), eyes and brows keep the emotion
@@ -114,6 +119,8 @@ function drawFeatures(g, style, kind, S, talk) {
   }
   if (F.cheeks) for (const s of [-1, 1]) line([[cx + s * 46, EY + 22], [cx + s * 40, MY + 2]], 2.2, 'rgba(80,50,40,0.45)');
   if (F.nose) arc(cx, MY - 24, 9, 0.1, 0.9, 3, 'rgba(110,70,50,0.6)');
+  if (F.rednose) { fillE(cx, MY - 22, 11, 9, 'rgba(225,70,80,0.8)'); fillE(cx - 3, MY - 25, 3.5, 2.5, 'rgba(255,220,220,0.8)'); }
+  if (F.dimples) for (const s of [-1, 1]) arc(cx + s * 40, MY + 2, 5, s > 0 ? 0.6 : -0.6, s > 0 ? 1.2 : 0.0, 2.4, 'rgba(90,50,40,0.6)');
   if (F.glasses === 'half') for (const s of [-1, 1]) { arc(cx + s * EX, EY - 2, 17, 0, 1, 3.5, '#b08a3a'); line([[cx + s * EX - 17, EY - 2], [cx + s * EX + 17, EY - 2]], 3.5, '#b08a3a'); if (s === 1) line([[cx - EX + 17, EY - 2], [cx + EX - 17, EY - 2]], 2.5, '#b08a3a'); }
   if (F.monocle) { g.strokeStyle = '#d4a632'; g.lineWidth = 4; g.beginPath(); g.arc(cx + EX, EY, 18, 0, 7); g.stroke(); g.fillStyle = 'rgba(200,230,255,0.18)'; g.fill(); line([[cx + EX + 13, EY + 13], [cx + EX + 30, EY + 50], [cx + EX + 24, EY + 90]], 2, '#d4a632'); }
   if (F.glasses === 'cateye') {
@@ -126,6 +133,7 @@ function drawFeatures(g, style, kind, S, talk) {
     line([[cx - EX + 16, EY - 6], [cx + EX - 16, EY - 6]], 3.5, '#2a1a22');
     for (const s of [-1, 1]) line([[cx + s * (EX + 22), EY - 14], [cx + s * (EX + 34), EY + 30], [cx + s * (EX + 40), EY + 80]], 2, '#c9a54a');  // glasses chain
   }
+  else if (F.glasses === 'square') for (const s of [-1, 1]) { g.strokeStyle = F.glassColor || '#6b4a2a'; g.lineWidth = 4; g.beginPath(); g.roundRect(cx + s * EX - 20, EY - 16, 40, 30, 5); g.stroke(); if (s === 1) line([[cx - EX + 20, EY - 4], [cx + EX - 20, EY - 4]], 3, F.glassColor || '#6b4a2a'); }
   else if (F.glasses && F.glasses !== 'half') for (const s of [-1, 1]) { g.strokeStyle = F.glassColor || '#6b4a2a'; g.lineWidth = 3.5; g.beginPath(); g.arc(cx + s * EX, EY, 19, 0, 7); g.stroke(); if (s === 1) line([[cx - EX + 19, EY - 2], [cx + EX - 19, EY - 2]], 3, F.glassColor || '#6b4a2a'); }
   if (F.scar) { const x = cx - EX; line([[x - 6, EY - 34], [x + 4, EY - 14]], 4, '#8a3a32'); line([[x + 7, EY + 6], [x + 13, EY + 20]], 4, '#8a3a32'); for (const t of [0.3, 0.7]) { const ax = x - 6 + 10 * t, ay = EY - 34 + 20 * t; line([[ax - 5, ay + 2], [ax + 5, ay - 2]], 2.5, '#8a3a32'); } }
   if (F.bandage) { g.save(); g.translate(cx + 46, EY + 34); g.rotate(-0.5); g.fillStyle = '#f0c48e'; g.strokeStyle = '#b8875a'; g.lineWidth = 2.5; g.beginPath(); g.roundRect(-22, -8, 44, 16, 8); g.fill(); g.stroke(); g.fillStyle = '#e2a874'; g.fillRect(-7, -6, 14, 12); g.fillStyle = 'rgba(150,100,60,0.6)'; for (const dx of [-15, -11, 11, 15]) for (const dy of [-3, 3]) { g.beginPath(); g.arc(dx, dy, 1.2, 0, 7); g.fill(); } g.restore(); }

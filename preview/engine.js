@@ -103,6 +103,19 @@ function materialTexture(mat, color) {
       speckle(g, S, 26000, R, 0.12, 1.6); blotches(g, S, 50, R, 0.07, 0.05, 70);
       for (let k = 0; k < 14; k++) { g.strokeStyle = 'rgba(0,0,0,0.05)'; g.lineWidth = 3; g.beginPath(); const y = R() * S; g.moveTo(0, y); g.bezierCurveTo(S / 3, y + 12, S * 2 / 3, y - 12, S, y); g.stroke(); }
     });
+  } else if (mat === 'Snow') {          // packed snow: soft cold-blue hollows, fine grain, tiny glints
+    t = canvasTex(512, (g, S) => {
+      g.fillStyle = base; g.fillRect(0, 0, S, S);
+      for (let i = 0; i < 70; i++) { const x = R() * S, y = R() * S, r = 14 + R() * 60; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(150,175,215,${0.05 + R() * 0.07})`); gr.addColorStop(1, 'rgba(150,175,215,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+      speckle(g, S, 14000, R, 0.05, 1.4);
+      for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(255,255,255,${0.5 + R() * 0.5})`; g.fillRect(R() * S, R() * S, 1.5, 1.5); }
+    });
+  } else if (mat === 'Ice') {           // clear blue ice: streaks and frosted cracks
+    t = canvasTex(512, (g, S) => {
+      g.fillStyle = base; g.fillRect(0, 0, S, S);
+      blotches(g, S, 40, R, 0.05, 0.12, 90);
+      for (let k = 0; k < 30; k++) { g.strokeStyle = `rgba(255,255,255,${0.15 + R() * 0.25})`; g.lineWidth = 1 + R() * 1.5; g.beginPath(); let x = R() * S, y = R() * S; g.moveTo(x, y); for (let j = 0; j < 4; j++) { x += (R() - 0.5) * 80; y += (R() - 0.5) * 80; g.lineTo(x, y); } g.stroke(); }
+    });
   } else if (mat === 'RoofShingles') {
     t = canvasTex(512, (g, S) => {
       g.fillStyle = css(color.map((v) => v * 0.6)); g.fillRect(0, 0, S, S);
@@ -191,6 +204,7 @@ const MAT_PROPS = {
   Metal: { roughness: 0.45, metalness: 0.4 }, DiamondPlate: { roughness: 0.4, metalness: 0.5 },
   Glass: { roughness: 0.05, metalness: 0.3 }, Neon: { roughness: 1 }, Cardboard: { roughness: 0.9 },
   Gold: { roughness: 0.26, metalness: 0.9 }, Burlap: { roughness: 1 }, Wallpaper: { roughness: 0.9 }, Fabric: { roughness: 0.95 }, Shiny: { roughness: 0.18, metalness: 0.05 },
+  Snow: { roughness: 0.92 }, Ice: { roughness: 0.12, metalness: 0.08 },
   Wet: { roughness: 0.38, metalness: 0 },   // soaked cloth: dark and glossy
   WetGloss: { roughness: 0.08, metalness: 0.1 },   // standing water / running wet tracks: near-mirror
 };
@@ -255,6 +269,10 @@ function masonry(g, S, R, color, bump) {
 }
 const _bumpCache = new Map();
 function materialBump(mat, color) {
+  if (mat === 'Snow') {   // soft lumpy packed snow
+    if (!_bumpCache.has('Snow')) { const R = rng(77); const t = canvasTex(256, (g, S) => { g.fillStyle = '#808080'; g.fillRect(0, 0, S, S); for (let i = 0; i < 260; i++) { const x = R() * S, y = R() * S, r = 6 + R() * 22, v = Math.round(100 + R() * 60); const h = g.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, `rgba(${v},${v},${v},0.6)`); h.addColorStop(1, `rgba(${v},${v},${v},0)`); g.fillStyle = h; g.fillRect(x - r, y - r, 2 * r, 2 * r); } }); t.colorSpace = THREE.NoColorSpace; _bumpCache.set('Snow', t); }
+    return _bumpCache.get('Snow');
+  }
   if (mat !== 'Cobblestone') return null;
   const key = mat + '|' + color.join(',');
   if (!_bumpCache.has(key)) { const t = canvasTex(512, (g, S) => masonry(g, S, rng(color[0] * 7 + color[1] * 13 + color[2] * 17 + 11), color, true)); t.colorSpace = THREE.NoColorSpace; _bumpCache.set(key, t); }
@@ -290,8 +308,10 @@ function makeMaterial(color, mat, transp) {
   if (mat === 'Glass') { m.envMapIntensity = 1.0; }
   if (mat === 'Gold') { m.envMap = goldEnv(); m.envMapIntensity = 1.0; m.emissive = rgb(color.map((v) => v * 0.06)); }
   if (mat === 'Shiny') { m.envMap = goldEnv(); m.envMapIntensity = 0.35; }
+  if (mat === 'Snow') { m.emissive = rgb(color.map((v) => v * 0.1)); }   // snow never goes mud-grey in the shade
+  if (mat === 'Ice') { m.envMap = goldEnv(); m.envMapIntensity = 0.55; }
   if (mat === 'LeadGlass') { m.emissive = new THREE.Color(1, 1, 1); m.emissiveMap = map; m.emissiveIntensity = 0.45; }   // old glass catching the sky: never a black hole
-  const bump = materialBump(mat, color); if (bump) { m.bumpMap = bump; m.bumpScale = 3.0; }   // carved depth on castle stone
+  const bump = materialBump(mat, color); if (bump) { m.bumpMap = bump; m.bumpScale = mat === 'Snow' ? 1.2 : 3.0; }   // carved depth on castle stone
   if (transp) { m.transparent = true; m.opacity = 1 - transp; if (mat === 'Glass' || transp > 0.5) m.depthWrite = false; } // see-through glass must not hide what's inside it
   return m;
 }
