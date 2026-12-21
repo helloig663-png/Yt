@@ -103,3 +103,90 @@ forecast(f'{D}/forecast_melt.jpg')
 for k in range(5):
     photo(k, f'{D}/photo_{k}.jpg')
 print('assets written')
+
+
+# ---- playing cards (faces + the red back) and the freezer box label
+FR = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'
+SUIT = {'H': ('\u2665', (200, 24, 36)), 'D': ('\u2666', (200, 24, 36)), 'S': ('\u2660', (20, 20, 26)), 'C': ('\u2663', (20, 20, 26))}
+
+
+def card_face(code, out):
+    rank, s = code[:-1], code[-1]
+    sym, col = SUIT[s]
+    W, H = 420, 600
+    im = Image.new('RGB', (W, H), (252, 252, 248))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([4, 4, W - 5, H - 5], 26, outline=(170, 170, 176), width=4)
+    for (x, y, rot) in ((26, 18, 0), (W - 26, H - 18, 180)):
+        layer = Image.new('RGBA', (110, 170), (0, 0, 0, 0))
+        g = ImageDraw.Draw(layer)
+        g.text((55, 0), rank, font=ImageFont.truetype(FB, 64), fill=col, anchor='mt')
+        g.text((55, 72), sym, font=ImageFont.truetype(FR, 60), fill=col, anchor='mt')
+        layer = layer.rotate(rot)
+        im.paste(layer, (x - 26 if rot == 0 else x - 84, y if rot == 0 else y - 170), layer)
+    if rank in ('K', 'Q', 'J'):                                       # a court card: a framed picture with the letter and a crown
+        d.rectangle([90, 120, W - 90, H - 120], outline=col, width=6, fill=(250, 236, 200))
+        d.polygon([(150, 250), (170, 190), (195, 235), (210, 175), (225, 235), (250, 190), (270, 250)], fill=(236, 186, 48), outline=(140, 90, 20))
+        d.text((W / 2, 330), rank, font=ImageFont.truetype(FB, 150), fill=col, anchor='mm')
+        d.text((W / 2, 430), sym, font=ImageFont.truetype(FR, 80), fill=col, anchor='mm')
+    elif rank == 'A':
+        d.text((W / 2, H / 2), sym, font=ImageFont.truetype(FR, 260), fill=col, anchor='mm')
+    else:
+        n = int(rank)
+        cols = [(W * 0.34, W * 0.66)] if n > 3 else [(W / 2,)]
+        rows = max(1, (n + 1) // 2 if n > 3 else n)
+        k = 0
+        for r in range(rows):
+            for x in (cols[0]):
+                if k >= n:
+                    break
+                y = 130 + r * (340 / max(1, rows - 1)) if rows > 1 else H / 2
+                d.text((x, y), sym, font=ImageFont.truetype(FR, 80), fill=col, anchor='mm')
+                k += 1
+    im.save(out, quality=92)
+
+
+def card_back(out):
+    W, H = 420, 600
+    im = Image.new('RGB', (W, H), (252, 252, 248))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([16, 16, W - 17, H - 17], 20, fill=(176, 26, 38))
+    for x in range(30, W - 20, 28):
+        for y in range(30, H - 20, 28):
+            d.polygon([(x, y - 12), (x + 12, y), (x, y + 12), (x - 12, y)], outline=(236, 200, 120), width=2)
+    d.rounded_rectangle([16, 16, W - 17, H - 17], 20, outline=(250, 250, 250), width=8)
+    d.ellipse([W / 2 - 70, H / 2 - 70, W / 2 + 70, H / 2 + 70], fill=(176, 26, 38), outline=(250, 250, 250), width=6)
+    d.text((W / 2, H / 2), '*', font=ImageFont.truetype(FB, 140), fill=(250, 250, 250), anchor='mm')
+    im.save(out, quality=92)
+
+
+def freezer_box(out):
+    """the side of the freezer's shipping box: brand, a printed picture of the chest freezer, a snowflake, handling marks"""
+    W, H = 520, 540
+    im = Image.new('RGB', (W, H), (196, 160, 112))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 90], fill=(20, 70, 150))
+    d.text((W / 2, 46), 'ARCTIC KING', font=font(54), fill=(255, 255, 255), anchor='mm')
+    # the freezer picture: a white chest freezer in 3/4 with a lid, a handle and a green light
+    d.polygon([(110, 220), (380, 220), (430, 180), (160, 180)], fill=(236, 240, 246), outline=(120, 130, 150))
+    d.polygon([(110, 220), (380, 220), (380, 400), (110, 400)], fill=(250, 252, 255), outline=(120, 130, 150))
+    d.polygon([(380, 220), (430, 180), (430, 360), (380, 400)], fill=(214, 220, 230), outline=(120, 130, 150))
+    d.rectangle([200, 232, 290, 244], fill=(150, 156, 166))
+    d.rectangle([118, 380, 372, 396], fill=(170, 176, 186))
+    d.ellipse([340, 232, 356, 248], fill=(60, 200, 90))
+    for k in range(6):                                                     # a big snowflake
+        a = math.radians(k * 60)
+        d.line([(440, 130), (440 + math.cos(a) * 34, 130 + math.sin(a) * 34)], fill=(40, 120, 220), width=6)
+    d.text((W / 2, 440), 'CHEST FREEZER  500 L', font=font(34), fill=(20, 40, 90), anchor='mm')
+    d.text((W / 2, 488), 'KEEPS EVERYTHING FROZEN', font=font(24), fill=(20, 40, 90), anchor='mm')
+    for x in (40, W - 40):                                                 # this way up arrows
+        d.polygon([(x, 120), (x - 18, 150), (x + 18, 150)], fill=(30, 30, 34))
+        d.rectangle([x - 6, 150, x + 6, 180], fill=(30, 30, 34))
+    im.save(out, quality=92)
+
+
+for c in ('AH', 'KS', 'QD', 'JC', '10H', '7D', 'AS', '9C', 'KH'):
+    card_face(c, f'{D}/card_{c}.jpg')
+card_back(f'{D}/card_back.jpg')
+freezer_box(f'{D}/freezer_box.jpg')
+print('cards + box written')

@@ -51,6 +51,7 @@ function blotches(g, S, n, R, dark = 0.08, light = 0.05, rmax = 60) {
   }
 }
 function materialTexture(mat, color) {
+  if (mat === 'WetSnow') return materialTexture('Snow', color);   // melting snow: the same grain, but wet and glossy (see makeMaterial)
   const key = mat + '|' + color.join(',');
   if (texCache.has(key)) return texCache.get(key);
   const R = rng(color[0] * 7 + color[1] * 13 + color[2] * 17 + mat.length);
@@ -205,7 +206,7 @@ const MAT_PROPS = {
   Metal: { roughness: 0.45, metalness: 0.4 }, DiamondPlate: { roughness: 0.4, metalness: 0.5 },
   Glass: { roughness: 0.05, metalness: 0.3 }, Neon: { roughness: 1 }, Cardboard: { roughness: 0.9 },
   Gold: { roughness: 0.26, metalness: 0.9 }, Burlap: { roughness: 1 }, Wallpaper: { roughness: 0.9 }, Fabric: { roughness: 0.95 }, Shiny: { roughness: 0.18, metalness: 0.05 },
-  Snow: { roughness: 0.92 }, Ice: { roughness: 0.12, metalness: 0.08 },
+  Snow: { roughness: 0.92 }, WetSnow: { roughness: 0.28 }, Ice: { roughness: 0.12, metalness: 0.08 },
   Wet: { roughness: 0.38, metalness: 0 },   // soaked cloth: dark and glossy
   WetGloss: { roughness: 0.08, metalness: 0.1 },   // standing water / running wet tracks: near-mirror
 };
@@ -311,6 +312,7 @@ function makeMaterial(color, mat, transp) {
   if (mat === 'Shiny') { m.envMap = goldEnv(); m.envMapIntensity = 0.35; }
   if (mat === 'Snow') { m.emissive = rgb(color.map((v) => v * 0.06)); m.roughness = 0.82; }   // snow never goes mud-grey in the shade, but keeps its form
   if (mat === 'Ice') { m.envMap = goldEnv(); m.envMapIntensity = 0.55; }
+  if (mat === 'WetSnow') { m.envMap = goldEnv(); m.envMapIntensity = 0.45; m.emissive = rgb(color.map((v) => v * 0.05)); const b = materialBump('Snow', color); if (b) { m.bumpMap = b; m.bumpScale = 1.4; } }
   if (mat === 'LeadGlass') { m.emissive = new THREE.Color(1, 1, 1); m.emissiveMap = map; m.emissiveIntensity = 0.45; }   // old glass catching the sky: never a black hole
   const bump = materialBump(mat, color); if (bump) { m.bumpMap = bump; m.bumpScale = mat === 'Snow' ? 2.4 : 3.0; }   // carved depth on castle stone
   if (transp) { m.transparent = true; m.opacity = 1 - transp; if (mat === 'Glass' || transp > 0.5) m.depthWrite = false; } // see-through glass must not hide what's inside it

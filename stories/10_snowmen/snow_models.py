@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 from models import axis_rot   # noqa: E402  (turns a part's +X axis, the axis of Cylinders and Cones, to a direction)
 
 SNOW = [244, 247, 252]
+SNOW_D = [230, 237, 247]
 OLD_SNOW = [208, 216, 230]
 COAL = [28, 28, 32]
 CARROT = [240, 120, 30]
@@ -150,30 +151,32 @@ def add_models(M, P):
         return d
 
     def melted(d, m, top):
-        """melting: everything sags (squashed toward the ground, spread out), the snow goes wet and glassy, drips hang off him,
-        a puddle spreads round the base"""
-        k = 1 - 0.1 * m
+        """melting: everything slumps (squashed down, spread out, the top sliding forward), the snow turns wet and glassy, water
+        runs down in shiny streaks and hangs in drops off every ball, and a puddle with a slushy rim spreads round the base"""
+        k = 1 - 0.14 * m
+        sp = 1 + 0.07 * m
         out = []
         for q in d:
             q = dict(q)
-            q['pos'] = [q['pos'][0] * (1 + 0.04 * m), q['pos'][1] * k, q['pos'][2] * (1 + 0.04 * m)]
+            y = q['pos'][1]
+            lean = 0.06 * m * y                                                 # the higher, the further it slides forward
+            q['pos'] = [q['pos'][0] * sp, y * k, q['pos'][2] * sp - lean]
             if 'pivot' in q:
-                q['pivot'] = [q['pivot'][0] * (1 + 0.04 * m), q['pivot'][1] * k, q['pivot'][2] * (1 + 0.04 * m)]
+                q['pivot'] = [q['pivot'][0] * sp, q['pivot'][1] * k, q['pivot'][2] * sp - 0.06 * m * q['pivot'][1]]
             if q.get('mat') == 'Snow':
-                q['size'] = [q['size'][0] * (1 + 0.05 * m), q['size'][1] * k, q['size'][2] * (1 + 0.05 * m)]
-                q['color'] = [226, 236, 248]
+                q['size'] = [q['size'][0] * (1 + 0.07 * m), q['size'][1] * k * 0.96, q['size'][2] * (1 + 0.07 * m)]
+                q['mat'], q['color'] = 'WetSnow', [228, 236, 246]
             out.append(q)
-        for j in range(5 + 4 * m):                                              # drips hanging off the balls
-            a = j * 67.0
-            y = 0.9 + (j % 4) * 0.7 * k
-            r = 1.1 - 0.12 * (j % 4)
-            out.append(P('Cone', [0.3 + 0.1 * m, 0.14, 0.14], [math.cos(math.radians(a)) * r, y, math.sin(math.radians(a)) * r], [200, 228, 250], 'Ice', rot=[0, 0, -90], sides=6))
-        R0 = 1.4 + 0.5 * m                                                      # the puddle: overlapping wet patches, not one disc
-        for j in range(6):
-            a = j * 60 + 20
-            rr = R0 * (0.7 + 0.25 * ((j * 7) % 3) / 2)
-            out.append(P('Lathe', [rr * 1.6, 0.03, rr * 1.2], [math.cos(math.radians(a)) * R0 * 0.55, 0.015 + 0.002 * j, math.sin(math.radians(a)) * R0 * 0.5],
-                         [120, 160, 205], 'WetGloss', rot=[0, a, 0], profile=[[0, -0.5], [0.5, -0.5], [0.44, 0.5], [0, 0.5]]))
+        balls = [(q['pos'], q['size']) for q in out if q.get('shape') == 'Ball' and q.get('mat') == 'WetSnow' and q['size'][0] > 1.0]
+        n = 0
+        for (c, sz) in balls:                                                   # drops hanging off the bottom curve of each ball, streaks down the front
+            for j in range(3 + 2 * m):
+                a = math.radians(j * 360 / (3 + 2 * m) + n * 23)
+                rx, rz = sz[0] / 2 * 0.86, sz[2] / 2 * 0.86
+                p0 = [c[0] + math.cos(a) * rx, c[1] - sz[1] * 0.2, c[2] + math.sin(a) * rz]
+                out.append(P('Flame', [0.16, 0.34 + 0.1 * m, 0.16], [p0[0], p0[1] - 0.2, p0[2]], [190, 220, 245], 'Ice', rot=[180, 0, 0]))
+                n += 1
+        out += puddle(0.1, -0.2, 1.4 + 0.6 * m, seed=m)
         return out
 
     # ------------------------------------------------------------------ Tess's giant police snowman
@@ -239,12 +242,6 @@ def add_models(M, P):
         mask = on_sphere(hc, hr, 0, 16, 0.96)                                   # a sleep mask pushed up on the forehead
         d.append(P('Torus', [1.44, 1.44, 1.44], [hc[0], hc[1] + 0.26, hc[2]], [90, 60, 140], 'Fabric', rot=[90, 0, 0], tube=0.04, **H))
         d.append(P('Ball', [0.98, 0.36, 0.3], [mask[0], mask[1] + 0.3, mask[2] - 0.02], [110, 80, 170], 'Fabric', rot=[-30, 0, 0], **H))
-        for s in (-1, 1):                                                       # fluffy slippers left on the snow in front (toes out)
-            x, z = s * 0.62, -1.56
-            d.append(P('Ball', [0.5, 0.12, 0.98], [x, 0.06, z], [200, 110, 140], 'Fabric', rot=[0, s * 12, 0]))      # sole
-            d.append(P('Ball', [0.5, 0.36, 0.62], [x - s * 0.03, 0.18, z - 0.16], PINK, 'Fabric', rot=[0, s * 12, 0]))   # the toe cap
-            d.append(P('Torus', [0.5, 0.42, 0.5], [x + s * 0.04, 0.24, z + 0.2], [252, 220, 232], 'Fabric', rot=[90, s * 12, 0], tube=0.16))   # fur trim round the opening
-            d.append(P('Ball', [0.22, 0.2, 0.22], [x - s * 0.05, 0.38, z - 0.3], [252, 220, 232], 'Fabric'))   # pompom on the toe
         d += stick_arm([0.98, 3.0, 0], [0.7, -0.6, -0.2], 1.6, 0.08, 'armR')    # arms hanging down, asleep
         d += stick_arm([-0.98, 3.0, 0], [-0.7, -0.6, -0.2], 1.6, 0.08, 'armL')
         return d
@@ -317,15 +314,34 @@ def add_models(M, P):
         cd.append(P('Block', [sx, sy, 0.04], [x, y, -0.33], [240, 246, 252], 'Snow', **H))
     M['cellar_door'] = cd
 
-    for f in ('sad', 'smile', 'neutral', 'shock'):
-        M[f'lumpy_melt1_{f}'] = lumpy(f, 1)
-        M[f'lumpy_melt2_{f}'] = lumpy(f, 2)
     M['stick_arm'] = [dict(q, tag=None) for q in stick_arm([0, 0.1, 0], [1, 0.02, 0.1], 1.7, 0.07, 'x')]   # Lumpy's arm, fallen on the snow
     for q in M['stick_arm']:
         q.pop('tag', None); q.pop('pivot', None)
 
     # ------------------------------------------------------------------ hand props and street props
-    W, WD = [250, 250, 250], [150, 104, 62]
+    W, WD, WDD = [250, 250, 250], [150, 104, 62], [110, 74, 42]
+    STEEL, RUB = [176, 180, 188], [28, 28, 32]
+
+    def puddle(cx, cz, r, seed=0, ripples=True):
+        """melt water: a dark wet-snow rim, overlapping glossy patches with a ragged edge (clear water over the snow), ripple rings"""
+        out = []
+        for j in range(9):                                                     # dark slushy rim, wider than the water
+            a = j * 40 + seed * 17
+            rr = r * (0.75 + 0.25 * math.sin(j * 2.1 + seed))
+            out.append(P('Lathe', [rr * 1.5, 0.025, rr * 1.1], [cx + math.cos(math.radians(a)) * r * 0.45, 0.012, cz + math.sin(math.radians(a)) * r * 0.4],
+                         [176, 186, 202], 'WetSnow', rot=[0, a, 0], profile=[[0, -0.5], [0.5, -0.5], [0.46, 0.5], [0, 0.5]]))
+        for j in range(7):                                                     # the water itself
+            a = j * 51 + seed * 31
+            rr = r * (0.55 + 0.2 * math.sin(j * 1.7 + seed))
+            out.append(P('Lathe', [rr * 1.5, 0.03, rr * 1.05], [cx + math.cos(math.radians(a)) * r * 0.35, 0.035 + 0.001 * j, cz + math.sin(math.radians(a)) * r * 0.3],
+                         [96, 132, 170], 'WetGloss', rot=[0, a, 0], transp=0.25, profile=[[0, -0.5], [0.5, -0.5], [0.48, 0.5], [0, 0.5]]))
+        if ripples:
+            for j in range(2):
+                out.append(P('Torus', [r * (0.5 + 0.4 * j), r * (0.5 + 0.4 * j), 0.6], [cx, 0.05, cz], [190, 214, 236], 'WetGloss', rot=[90, 0, 0], tube=0.012, transp=0.4))
+        return out
+    M['puddle'] = puddle(0, 0, 1.8)
+    M['water_trail'] = sum((puddle(0.3 * math.sin(j * 2.3), -j * 1.7, 0.7 + 0.15 * math.sin(j * 1.3), seed=j, ripples=(j % 3 == 0)) for j in range(8)), [])
+
     # the police snowman's ticket book (origin = the grip, held in the twig hand) and a single ticket
     M['ticket_pad'] = [P('Block', [0.9, 1.3, 0.12], [0, 0.4, 0], [40, 60, 120]), P('Block', [0.84, 1.2, 0.08], [0, 0.42, -0.06], [255, 246, 214],
                        text={'text': 'TICKET', 'color': [200, 30, 30], 'bg': [255, 246, 214], 'size': 300}),
@@ -341,50 +357,142 @@ def add_models(M, P):
     for j, x in enumerate((-0.8, 0.0, 0.8)):
         sc += [P('Lathe', [0.7, 0.5, 0.7], [x, 0.37, 0], SNOW, 'Snow', profile=[[0, -0.5], [0.46, -0.5], [0.5, 0.3], [0.38, 0.5], [0, 0.5]]),
                P('Ball', [0.62, 0.2, 0.62], [x, 0.62, 0], [250, 250, 255], 'Snow'),
-               P('Ball', [0.14, 0.14, 0.14], [x, 0.74, 0], [214, 40, 48], 'Shiny')]   # a cherry on top
+               P('Ball', [0.14, 0.14, 0.14], [x, 0.74, 0], [214, 40, 48], 'Shiny')]
     M['snow_cakes'] = sc
     M['spoon'] = [P('Cylinder', [1.4, 0.1, 0.1], [0, 0.7, 0], WD, 'Wood', rot=[0, 0, 90]), P('Ball', [0.34, 0.5, 0.14], [0, 1.5, 0], WD, 'Wood')]
-    # sleds: a wooden sled with red runners and a rope, a blue plastic saucer
-    sl = [P('Block', [1.6, 0.12, 3.4], [0, 0.6, 0], WD, 'WoodPlanks')]
-    for x in (-0.6, 0.6):
-        sl += [P('Block', [0.12, 0.1, 3.2], [x, 0.12, 0.1], [200, 30, 36], 'Metal'), P('Torus', [0.8, 0.8, 0.8], [x, 0.5, -1.55], [200, 30, 36], 'Metal', rot=[0, 90, 0], tube=0.07, arc=180),
-               P('Block', [0.1, 0.5, 0.1], [x, 0.36, 0.9], [200, 30, 36], 'Metal'), P('Block', [0.1, 0.5, 0.1], [x, 0.36, -0.6], [200, 30, 36], 'Metal')]
-    sl += [P('Torus', [1.2, 1.2, 1.2], [0, 0.62, -2.1], [214, 190, 140], 'Fabric', rot=[90, 0, 0], tube=0.04, arc=200)]
+
+    # sled: five ash slats with gaps on two side rails, steel runners curling up at the front into a steering bar, braces, a tow rope
+    sl = []
+    for j in range(5):
+        sl.append(P('Block', [0.3, 0.1, 3.6], [-0.66 + j * 0.33, 0.86, 0.1], [196, 150, 96] if j % 2 else [184, 138, 86], 'WoodPlanks'))
+    for x in (-0.78, 0.78):
+        sl.append(P('Block', [0.12, 0.2, 3.7], [x, 0.74, 0.1], WDD, 'Wood'))
+    for z in (-1.2, 0.0, 1.3):
+        sl.append(P('Block', [1.8, 0.14, 0.24], [0, 0.66, z], WDD, 'Wood'))
+    for x in (-0.66, 0.66):
+        sl.append(P('Block', [0.1, 0.08, 3.4], [x, 0.06, 0.4], [196, 36, 40], 'Metal'))                       # the runner on the snow
+        sl.append(P('Torus', [1.0, 1.0, 1.0], [x, 0.56, -1.3], [196, 36, 40], 'Metal', rot=[0, 90, -90], tube=0.05, arc=180))   # curling up at the front
+        for z in (-0.6, 0.4, 1.4):
+            sl.append(P('Block', [0.08, 0.56, 0.08], [x, 0.36, z], [196, 36, 40], 'Metal', rot=[0, 0, 0]))
+        sl.append(P('Ball', [0.12, 0.12, 0.12], [x, 0.92, -0.5], STEEL, 'Metal'))
+    sl += [P('Cylinder', [1.5, 0.1, 0.1], [0, 1.06, -1.3], [196, 36, 40], 'Metal'),                            # steering bar
+           P('Torus', [1.6, 0.9, 1.0], [0, 1.0, -2.1], [214, 190, 140], 'Fabric', rot=[90, 0, 0], tube=0.03, arc=200, seg=24)]   # rope loop
     M['sled'] = sl
     M['saucer'] = [P('Lathe', [2.6, 0.5, 2.6], [0, 0.25, 0], [60, 140, 230], 'Shiny', profile=[[0, -0.5], [0.4, -0.45], [0.5, 0.2], [0.48, 0.5], [0.4, 0.1], [0, 0.0]]),
                    P('Block', [0.5, 0.1, 0.2], [0.9, 0.5, 0], [30, 30, 34], rot=[0, 0, 20]), P('Block', [0.5, 0.1, 0.2], [-0.9, 0.5, 0], [30, 30, 34], rot=[0, 0, -20])]
-    M['snowball'] = [P('Ball', [0.55, 0.52, 0.55], [0, 0, 0], SNOW, 'Snow')]
-    M['snowball_pile'] = [P('Ball', [0.6, 0.56, 0.6], [math.cos(j * 2.4) * 0.4 * (j % 3), 0.28 + (0.42 if j > 5 else 0), math.sin(j * 2.4) * 0.4 * (j % 3)], SNOW, 'Snow') for j in range(8)]
-    # Tess's red wagon: a steel bed, four wheels, a long handle (origin = the bed's middle on the ground, the handle points -Z)
-    wg = [P('Block', [2.4, 0.9, 4.0], [0, 1.25, 0], [210, 36, 40], 'Shiny'), P('Block', [2.2, 0.7, 3.8], [0, 1.4, 0], [150, 24, 28])]
-    for x in (-1.2, 1.2):
-        for z in (-1.4, 1.4):
-            wg += [P('Cylinder', [0.3, 1.1, 1.1], [x * 1.08, 0.55, z], [30, 30, 34], rot=[0, 0, 0]), P('Cylinder', [0.32, 0.5, 0.5], [x * 1.1, 0.55, z], [220, 220, 226], 'Metal')]
-    wg += [P('Block', [0.12, 0.12, 2.6], [0, 1.0, -3.2], [60, 60, 66], 'Metal', rot=[-24, 0, 0]), P('Cylinder', [0.8, 0.16, 0.16], [0, 1.55, -4.4], [30, 30, 34])]
-    wg += [P('Block', [2.3, 0.3, 0.06], [0, 1.25, -2.03], W, text={'text': 'RADIO FLYER', 'color': [250, 250, 250], 'bg': [210, 36, 40], 'size': 200})] if False else []
-    M['wagon'] = wg
-    # three freezers in boxes on a hand truck (the last shot): brown boxes with FREEZER on them and a snowflake
-    fb = []
-    for j, (x, z, h) in enumerate(((-2.6, 0, 4.4), (0.2, 0.3, 4.4), (3.0, -0.2, 4.4))):
-        fb += [P('Block', [2.6, h, 2.4], [x, h / 2, z], [190, 150, 104], 'Cardboard', rot=[0, (j - 1) * 6, 0]),
-               P('Block', [2.0, 0.7, 0.02], [x, h * 0.62, z - 1.22], [190, 150, 104], rot=[0, (j - 1) * 6, 0], text={'text': 'FREEZER', 'color': [30, 60, 140], 'bg': [190, 150, 104]}),
-               P('Block', [2.62, 0.2, 2.42], [x, h * 0.9, z], [214, 180, 120], 'Cardboard', rot=[0, (j - 1) * 6, 0])]
-    M['freezer_boxes'] = fb
-    # playing cards: a fanned hand (held) and a little deck + a few cards on the table
-    M['cards_hand'] = [P('Block', [0.36, 0.5, 0.01], [0.1 * (j - 2), 0.25, -0.01 * j], [250, 250, 250], rot=[0, 0, (j - 2) * 14],
-                         text={'text': 'AKQJ9'[j], 'color': [200, 30, 30] if j % 2 else [20, 20, 24], 'bg': [250, 250, 250], 'size': 300}) for j in range(5)]
-    M['cards_table'] = [P('Block', [0.5, 0.2, 0.7], [0, 0.1, 0], [40, 60, 160])] + [P('Block', [0.5, 0.01, 0.7], [0.7 * math.cos(j), 0.01, 0.7 * math.sin(j)], [250, 250, 250], rot=[0, j * 40, 0]) for j in range(4)]
-    # Mom's cocoa mug (origin = the bottom), marshmallows on top
-    M['mug'] = [P('Lathe', [0.7, 0.8, 0.7], [0, 0.4, 0], [200, 50, 60], 'Shiny', profile=[[0, -0.5], [0.46, -0.5], [0.5, 0.5], [0.44, 0.5], [0.4, -0.4], [0, -0.4]]),
-                P('Torus', [0.4, 0.4, 0.4], [0.4, 0.42, 0], [200, 50, 60], 'Shiny', tube=0.14),
-                P('Cylinder', [0.02, 0.6, 0.6], [0, 0.72, 0], [110, 64, 40], rot=[0, 0, 90])] + \
-               [P('Block', [0.14, 0.12, 0.14], [0.12 * math.cos(j * 2.1), 0.76, 0.12 * math.sin(j * 2.1)], [250, 246, 240], rot=[0, j * 30, 0]) for j in range(4)]
-    # a snow shovel leaning on things; the water trail Lumpy leaves across the street (pieces of wet track)
-    M['shovel'] = [P('Cylinder', [4.0, 0.16, 0.16], [0, 2.4, 0], WD, 'Wood', rot=[0, 0, 90]), P('Block', [1.8, 1.4, 0.1], [0, 0.7, -0.05], [60, 120, 200], 'Shiny', rot=[-14, 0, 0]),
-                   P('Block', [0.8, 0.14, 0.14], [0, 4.4, 0], [30, 30, 34])]
-    M['water_trail'] = [P('Lathe', [1.6 + 0.4 * math.sin(j * 1.7), 0.03, 1.2], [0.25 * math.sin(j * 2.3), 0.015, -j * 1.5], [130, 170, 214], 'WetGloss',
-                          profile=[[0, -0.5], [0.5, -0.5], [0.46, 0.5], [0, 0.5]]) for j in range(8)]
 
+    # snowballs: a hand-packed ball, not perfect: flattened where the palms pressed, chunks packed on, crumbs
+    def snowball(cx, cy, cz, s=1.0, seed=0):
+        out = [P('Ball', [0.56 * s, 0.5 * s, 0.53 * s], [cx, cy, cz], SNOW, 'Snow', rot=[seed * 37 % 90, seed * 53 % 180, 0])]
+        for j in range(3):
+            a, b = math.radians(j * 120 + seed * 29), math.radians((j % 3 - 1) * 35)
+            out.append(P('Ball', [0.16 * s, 0.12 * s, 0.15 * s], [cx + math.cos(a) * math.cos(b) * 0.2 * s, cy + math.sin(b) * 0.18 * s, cz + math.sin(a) * math.cos(b) * 0.2 * s],
+                         SNOW_D, 'Snow', rot=[j * 30, j * 50, 0]))
+        return out
+    M['snowball'] = snowball(0, 0, 0)
+    sp = []
+    for j, (x, y, z) in enumerate(((-0.3, 0.26, -0.25), (0.3, 0.26, -0.2), (0.0, 0.26, 0.3), (-0.45, 0.26, 0.35), (0.45, 0.26, 0.4), (0.0, 0.7, 0.0), (-0.2, 0.68, 0.35), (0.2, 0.68, 0.32))):
+        sp += snowball(x * 1.3, y, z * 1.3, 1.0, j)
+    for j in range(10):
+        sp.append(P('Ball', [0.08, 0.06, 0.08], [math.cos(j * 2.4) * 1.2, 0.03, math.sin(j * 2.4) * 1.1], SNOW, 'Snow'))
+    M['snowball_pile'] = sp
+
+    # Tess's red wagon: a steel bed with a rolled lip, wooden stake rails, four wheels that spin (limbs wFL wFR wBL wBR, rot [deg, 0, 0]),
+    # axles, a hinged handle with a T grip (origin = the bed's middle on the ground, the handle points -Z)
+    RED, RED_D = [210, 36, 40], [160, 24, 28]
+    wg = [P('Block', [2.4, 0.9, 4.0], [0, 1.3, 0], RED, 'Shiny'), P('Block', [2.2, 0.1, 3.8], [0, 1.72, 0], RED_D)]
+    for (sz, pos) in (((2.56, 0.16, 0.16), (0, 1.78, -2.0)), ((2.56, 0.16, 0.16), (0, 1.78, 2.0)), ((0.16, 0.16, 4.16), (-1.2, 1.78, 0)), ((0.16, 0.16, 4.16), (1.2, 1.78, 0))):
+        wg.append(P('Block', sz, pos, RED, 'Shiny'))                                         # rolled lip
+    for x in (-1.24, 1.24):                                                                  # stake rails
+        for z in (-1.7, 0.0, 1.7):
+            wg.append(P('Block', [0.14, 1.6, 0.24], [x, 2.5, z], [196, 150, 96], 'Wood'))
+        for y in (2.2, 3.0):
+            wg.append(P('Block', [0.1, 0.36, 4.0], [x * 1.04, y, 0], [214, 170, 112], 'WoodPlanks'))
+    for z in (-2.08, 2.08):
+        for y in (2.2, 3.0):
+            wg.append(P('Block', [2.4, 0.36, 0.1], [0, y, z * 1.02], [214, 170, 112], 'WoodPlanks'))
+    wg.append(P('Block', [2.4, 0.5, 0.02], [1.22, 1.3, 0], RED, rot=[0, -90, 0], text={'text': 'TESS', 'color': [250, 250, 250], 'bg': RED}))
+    for z, tag in ((-1.4, 'F'), (1.4, 'B')):
+        wg.append(P('Cylinder', [2.9, 0.16, 0.16], [0, 0.55, z], STEEL, 'Metal'))               # axle
+        wg.append(P('Block', [1.6, 0.5, 0.2], [0, 0.82, z], [40, 40, 44], 'Metal'))
+        for sx, side in ((-1, 'L'), (1, 'R')):
+            L = dict(tag=f'w{tag}{side}', pivot=[sx * 1.3, 0.55, z])
+            wg += [P('Torus', [1.0, 1.0, 1.0], [sx * 1.3, 0.55, z], RUB, rot=[0, 90, 0], tube=0.22, **L),               # tyre
+                   P('Cylinder', [0.22, 0.64, 0.64], [sx * 1.3, 0.55, z], [240, 240, 244], 'Shiny', **L),               # white rim
+                   P('Cylinder', [0.28, 0.26, 0.26], [sx * 1.32, 0.55, z], RED, 'Shiny', **L)]                          # hub cap
+            for k in range(4):                                                               # spokes (show the spin)
+                a = k * 45
+                wg.append(P('Block', [0.24, 0.06, 0.56], [sx * 1.3, 0.55, z], RED_D, rot=[a, 0, 0], **L))
+    wg += [P('Cylinder', [0.4, 0.18, 0.18], [0, 0.9, -2.2], [40, 40, 44], 'Metal'),
+           P('Block', [0.14, 0.14, 3.0], [0, 1.2, -3.6], RED, 'Shiny', rot=[-14, 0, 0]),
+           P('Cylinder', [1.0, 0.22, 0.22], [0, 1.6, -5.1], RUB, 'SmoothPlastic'),
+           P('Ball', [0.24, 0.24, 0.24], [0.52, 1.6, -5.1], RUB), P('Ball', [0.24, 0.24, 0.24], [-0.52, 1.6, -5.1], RUB)]
+    M['wagon'] = wg
+
+    # three more freezers: big boxes with the printed freezer picture, tape, corner guards, on a pallet with a hand truck
+    fb = [P('Block', [9.4, 0.5, 3.4], [0, 0.25, 0], [176, 140, 96], 'WoodPlanks')]
+    for x in (-4.0, 0.0, 4.0):
+        fb.append(P('Block', [0.8, 0.5, 3.5], [x, 0.25, 0], [150, 116, 76], 'Wood'))
+    for j, x in enumerate((-3.0, 0.1, 3.2)):
+        h, yaw = 3.6, (j - 1) * 4
+        fb += [P('Block', [2.9, h, 2.8], [x, 0.5 + h / 2, 0], [196, 160, 112], 'Cardboard', rot=[0, yaw, 0]),
+               P('Block', [2.5, 2.6, 0.02], [x, 0.5 + h * 0.52, -1.41], [196, 160, 112], rot=[0, yaw, 0],
+                 text={'text': '', 'image': '/stories/10_snowmen/assets/freezer_box.jpg', 'bg': [196, 160, 112]}),
+               P('Block', [2.94, 0.12, 0.5], [x, 0.5 + h + 0.01, 0], [214, 190, 150], 'Shiny', rot=[0, yaw, 0]),          # tape across the top
+               P('Block', [0.5, 0.12, 2.84], [x, 0.5 + h + 0.015, 0], [214, 190, 150], 'Shiny', rot=[0, yaw, 0])]
+    M['freezer_boxes'] = fb
+
+    # playing cards: printed faces and a red patterned back (images), fanned in a hand; a deck and a few cards on the table
+    def card(face, pos, rot):
+        return [P('Block', [0.42, 0.6, 0.008], pos, [250, 250, 250], rot=rot, text={'text': '', 'image': f'/stories/10_snowmen/assets/card_{face}.jpg', 'bg': [250, 250, 250], 'face': 'Front'}),
+                P('Block', [0.42, 0.6, 0.008], [pos[0], pos[1], pos[2] + 0.009], [190, 30, 40], rot=rot, text={'text': '', 'image': '/stories/10_snowmen/assets/card_back.jpg', 'bg': [190, 30, 40], 'face': 'Back'})]
+    ch = []
+    for j, f in enumerate(('AH', 'KS', 'QD', 'JC', '10H')):
+        a = (j - 2) * 14
+        ch += card(f, [math.sin(math.radians(a)) * 0.3, 0.3 + math.cos(math.radians(a)) * 0.3 - 0.3, -0.02 * j], [0, 0, -a])
+    M['cards_hand'] = ch
+    ct = [P('Block', [0.44, 0.24, 0.62], [0, 0.12, 0], [190, 30, 40], text={'text': '', 'image': '/stories/10_snowmen/assets/card_back.jpg', 'bg': [190, 30, 40], 'face': 'Top'})]
+    for j, f in enumerate(('7D', 'AS', '9C', 'KH')):
+        ct.append(P('Block', [0.42, 0.008, 0.6], [0.8 * math.cos(j * 1.3 + 0.4), 0.005 + 0.002 * j, 0.7 * math.sin(j * 1.3 + 0.4)], [250, 250, 250], rot=[0, j * 37, 0],
+                    text={'text': '', 'image': f'/stories/10_snowmen/assets/card_{f}.jpg', 'bg': [250, 250, 250], 'face': 'Top'}))
+    M['cards_table'] = ct
+
+    # Mom's cocoa mug: a thick glazed mug with a snowflake, a curled handle, cocoa, whipped cream and mini marshmallows
+    MUG = [196, 40, 52]
+    mg = [P('Lathe', [0.8, 0.9, 0.8], [0, 0.45, 0], MUG, 'Shiny', profile=[[0, -0.5], [0.42, -0.5], [0.46, -0.46], [0.48, 0.42], [0.5, 0.5], [0.44, 0.5], [0.42, -0.36], [0, -0.36]]),
+          P('Torus', [0.5, 0.56, 0.5], [0.42, 0.46, 0], MUG, 'Shiny', tube=0.15, arc=220, rot=[0, 0, -110]),
+          P('Cylinder', [0.02, 0.68, 0.68], [0, 0.78, 0], [96, 54, 34], rot=[0, 0, 90])]
+    for j, (r, y) in enumerate(((0.3, 0.84), (0.22, 0.94), (0.14, 1.02))):                     # a swirl of whipped cream
+        mg.append(P('Torus', [r * 2, r * 2, r * 2], [0.02 * j, y, 0], [252, 248, 240], 'Shiny', rot=[90, j * 40, 0], tube=0.22))
+    mg.append(P('Cone', [0.18, 0.12, 0.12], [0.04, 1.12, 0], [252, 248, 240], 'Shiny', rot=[0, 0, 90], sides=10))
+    for j in range(7):
+        a = j * 51
+        mg.append(P('Cylinder', [0.08, 0.09, 0.09], [math.cos(math.radians(a)) * 0.3, 0.82, math.sin(math.radians(a)) * 0.28], [255, 236, 244] if j % 2 else W, rot=[j * 20, 0, 90]))
+    mg.append(P('Hex', [0.02, 0.3, 0.3], [0, 0.48, -0.47], W, rot=[0, 90, 0]))                  # a white snowflake on the mug
+    for j in range(3):
+        mg.append(P('Block', [0.36, 0.03, 0.02], [0, 0.48, -0.49], W, rot=[0, 0, j * 60]))
+    M['mug'] = mg
+
+    # the snow shovel: a wide curved scoop (back wall, raised sides, a steel wear strip), a wooden shaft with a black grip, a D handle
+    BL = [40, 110, 200]
+    sh = []
+    for j in range(7):                                                                           # the curved scoop, in strips
+        a = math.radians(-30 + j * 10)
+        sh.append(P('Block', [1.9, 0.08, 0.26], [0, 0.18 + (1 - math.cos(a)) * 0.9 - 0.02, -0.55 + math.sin(a) * 0.9 + 0.45], BL, 'Shiny', rot=[math.degrees(a), 0, 0]))
+    sh += [P('Block', [1.9, 0.7, 0.08], [0, 0.55, 0.66], BL, 'Shiny', rot=[12, 0, 0]),             # back wall
+           P('Wedge', [0.08, 0.5, 1.2], [0.95, 0.4, 0.1], BL, 'Shiny'), P('Wedge', [0.08, 0.5, 1.2], [-0.95, 0.4, 0.1], BL, 'Shiny'),
+           P('Block', [1.94, 0.1, 0.1], [0, 0.06, -0.62], STEEL, 'Metal')]                         # wear strip
+    for x in (-0.6, 0.0, 0.6):
+        sh.append(P('Ball', [0.06, 0.06, 0.04], [x, 0.1, -0.66], STEEL, 'Metal'))
+    sh += [P('Cylinder', [4.2, 0.16, 0.16], [0, 2.4, 0.72], WD, 'Wood', rot=[0, 0, 90]),
+           P('Cylinder', [0.7, 0.2, 0.2], [0, 3.9, 0.72], RUB, rot=[0, 0, 90]),
+           P('Torus', [0.8, 0.8, 0.8], [0, 4.7, 0.72], RUB, tube=0.1, rot=[0, 0, 0]),
+           P('Cylinder', [0.6, 0.18, 0.18], [0, 4.98, 0.72], RUB)]
+    M['shovel'] = sh
+
+    for f in ('sad', 'smile', 'neutral', 'shock'):
+        M[f'lumpy_melt1_{f}'] = lumpy(f, 1)
+        M[f'lumpy_melt2_{f}'] = lumpy(f, 2)
     for f in FACES:
         M[f'lumpy_{f}'] = lumpy(f)
         M[f'police_{f}'] = police(f)
