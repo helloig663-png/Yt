@@ -1521,6 +1521,18 @@ export async function init() {
         }
         continue;
       }
+      if (e.kind === 'snowfall') {   // gently falling snow over a box: at = ground centre, size [w, d], h = height; flakes drift and sway
+        if (lt0 > life) continue;
+        const o = fxOrigin(e), [w, dd] = e.size || [30, 30], h = e.h || 18, v = e.speed || 2.2, per = h / v, n = e.n || 260;
+        for (let i = 0; i < n && k < fxPool.length; i++) {
+          const r1 = fxHash(i * 1.71 + 3), r2 = fxHash(i * 2.33 + 7), r3 = fxHash(i * 3.97 + 11), age = (lt0 + r2 * per) % per;
+          const s = fxPool[k++], sz = (e.flake || 0.16) * (0.6 + 0.8 * r3);
+          s.position.set(o.x + (r1 - 0.5) * w + Math.sin(t * 1.3 + i) * 0.35, o.y + h - v * age, o.z + (r3 - 0.5) * dd + Math.cos(t * 1.1 + i * 0.7) * 0.3);
+          s.scale.set(sz, sz, sz); s.material.color.setRGB(1, 1, 1); s.material.opacity = 0.92 * Math.min(1, age * 2, (per - age) * 2);
+          s.material.blending = THREE.NormalBlending; s.visible = true;
+        }
+        continue;
+      }
       if (e.kind === 'burst') {
         const o = fxOrigin(e), c = e.color || [0.75, 0.5, 1.0], sz = e.size || 1, u = lt0 / life;
         const env = lt0 < 0.07 ? lt0 / 0.07 : Math.max(0, 1 - (lt0 - 0.07) / (life - 0.07)) ** 1.6;   // a fast flare-up, a long falloff

@@ -178,6 +178,9 @@ def bungalow(cx, door_x, col, trim, roof, door, stone=(150, 140, 130), lit=(), n
         name=name + 'HipRoof')
     add('Lathe', ((W + 3.3) / hs, 6.5, (D + 3.3) / hs), (cx, yT + 3.6, zc), SNOW, 'Snow', profile=[[0, -0.5], [0.5, -0.5], [0, 0.5]], seg=4, phi=[45, 360],
         name=name + 'HipSnow')
+    chx = cx + W / 4                                                # a brick chimney up through the hip roof
+    add('Block', (2.4, 12.0, 2.4), (chx, yT + 5.0, zc - 2.0), (150, 70, 56), 'Brick', name=name + 'Chimney')
+    add('Block', (2.8, 0.5, 2.8), (chx, yT + 11.2, zc - 2.0), (110, 106, 100), 'Concrete', name=name + 'ChimneyCap')
     add('Block', (W + 3.0, 0.5, 0.4), (cx, yT - 0.1, F + 1.5), trim, name=name + 'Fascia')
     for k in range(int((W + 2) / 1.1)):                             # icicles along the front eave
         ln = R.uniform(0.4, 1.6)
@@ -436,10 +439,10 @@ add('Block', (6.0, 7.6, 0.1), (X1, 4.0, -16.2), (200, 214, 232), 'Neon', name='H
 for side in (-1, 1):                                                              # ice sheets over the wallpaper, jagged tops
     for k in range(6):
         z0 = -13 + k * 5.0
-        h = R.uniform(5.0, 9.5)
+        h = R.uniform(3.0, 5.4)
         add('Block', (0.12, h, 4.6), (X1 + side * (W1 / 2 - 0.12), 0.2 + h / 2, z0), [210, 232, 248], 'Ice', name='HallIce')
         for j in range(3):
-            add('Cone', (R.uniform(0.8, 1.6), 1.2, 0.12), (X1 + side * (W1 / 2 - 0.12), 0.2 + h + 0.4, z0 - 1.6 + j * 1.6), ICE, 'Ice', rot=(0, 0, 90), sides=4, name='HallIceTip')
+            add('Cone', (R.uniform(0.6, 1.2), 0.5, 0.5), (X1 + side * (W1 / 2 - 0.3), 0.2 + h + 0.3, z0 - 1.6 + j * 1.6), ICE, 'Ice', rot=(0, 0, 90), sides=4, name='HallIceTip')
 for k in range(60):                                                               # icicles all over the ceiling
     x, z = X1 + R.uniform(-W1 / 2 + 1, W1 / 2 - 1), R.uniform(-13, 13)
     ln = R.uniform(0.6, 2.2)
@@ -505,6 +508,7 @@ for dx in (-1.2, 1.2):
         add('Block', (0.2, 2.8, 0.2), (X1 - 10.6 + dx, 1.6, 4.0 + dz), (90, 62, 40), 'Wood', name='HallTableLeg')
 add('Block', (0.12, 4.0, 3.0), (X1 - W1 / 2 + 0.25, 7.6, 4.0), (200, 214, 230), 'Glass', name='HallMirror')
 add('Block', (0.06, 3.6, 2.6), (X1 - W1 / 2 + 0.33, 7.6, 4.0), (236, 244, 252), 'Snow', name='HallMirrorFrost', transp=0.35)
+add('Block', (3.8, 7.4, 0.04), (X1, 3.9, D1 / 2 - 0.03), (170, 210, 255), 'Neon', name='CellarGlow')   # blue light from below, seen when the cellar door opens
 # the basement door's sign
 add('Block', (3.0, 1.0, 0.1), (X1, 9.6, D1 / 2 - 0.1), (230, 236, 244), name='CellarSign', text={'text': 'KEEP COLD', 'color': [30, 90, 170], 'bg': [230, 236, 244], 'face': 'Front'})
 
@@ -621,7 +625,7 @@ for p in parts:
     if p.get('name', '').startswith('Cellar') and p.get('name', '').startswith(('CellarWall',)):
         p['mat'] = 'Concrete'
 # the rink: a raised ice sheet with boards round it
-RX0, RX1, RZ0, RZ1 = X3 - 30.0, X3 + 8.0, -20.0, 20.0
+RX0, RX1, RZ0, RZ1 = X3 - 26.0, X3 + 8.0, -20.0, 20.0
 add('Block', (RX1 - RX0, 0.3, RZ1 - RZ0), ((RX0 + RX1) / 2, 0.35, (RZ0 + RZ1) / 2), [214, 234, 248], 'Ice', name='Rink')
 for k in range(6):                                                              # skate scratches
     add('Block', (R.uniform(6, 14), 0.02, 0.06), (R.uniform(RX0 + 6, RX1 - 6), 0.51, R.uniform(RZ0 + 3, RZ1 - 3)), (240, 248, 255), rot=(0, R.uniform(-60, 60), 0), name='RinkScratch')

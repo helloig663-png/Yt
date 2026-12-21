@@ -1,0 +1,2702 @@
+[
+{
+"text": "In",
+"start": 0.054,
+"end": 0.169
+},
+{
+"text": "this",
+"start": 0.169,
+"end": 0.315
+},
+{
+"text": "world,",
+"start": 0.315,
+"end": 0.669
+},
+{
+"text": "on",
+"start": 0.785,
+"end": 0.917
+},
+{
+"text": "the",
+"start": 0.917,
+"end": 0.977
+},
+{
+"text": "first",
+"start": 0.977,
+"end": 1.262
+},
+{
+"text": "night",
+"start": 1.262,
+"end": 1.415
+},
+{
+"text": "of",
+"start": 1.415,
+"end": 1.5
+},
+{
+"text": "winter,",
+"start": 1.5,
+"end": 1.831
+},
+{
+"text": "every",
+"start": 2.069,
+"end": 2.338
+},
+{
+"text": "snowman",
+"start": 2.338,
+"end": 2.831
+},
+{
+"text": "comes",
+"start": 2.831,
+"end": 3.038
+},
+{
+"text": "alive.",
+"start": 3.038,
+"end": 3.431
+},
+{
+"text": "At",
+"start": 3.808,
+"end": 3.915
+},
+{
+"text": "midnight",
+"start": 3.915,
+"end": 4.292
+},
+{
+"text": "they",
+"start": 4.292,
+"end": 4.377
+},
+{
+"text": "wake",
+"start": 4.377,
+"end": 4.615
+},
+{
+"text": "up,",
+"start": 4.615,
+"end": 4.815
+},
+{
+"text": "and",
+"start": 5.023,
+"end": 5.131
+},
+{
+"text": "they",
+"start": 5.131,
+"end": 5.223
+},
+{
+"text": "live",
+"start": 5.223,
+"end": 5.523
+},
+{
+"text": "until",
+"start": 5.523,
+"end": 5.723
+},
+{
+"text": "the",
+"start": 5.723,
+"end": 5.785
+},
+{
+"text": "snow",
+"start": 5.785,
+"end": 6.038
+},
+{
+"text": "melts.",
+"start": 6.038,
+"end": 6.408
+},
+{
+"text": "You",
+"start": 6.754,
+"end": 6.823
+},
+{
+"text": "see,",
+"start": 6.823,
+"end": 7.054
+},
+{
+"text": "here",
+"start": 7.285,
+"end": 7.492
+},
+{
+"text": "a",
+"start": 7.492,
+"end": 7.606
+},
+{
+"text": "snowman",
+"start": 7.606,
+"end": 7.946
+},
+{
+"text": "becomes",
+"start": 7.946,
+"end": 8.269
+},
+{
+"text": "whatever",
+"start": 8.269,
+"end": 8.531
+},
+{
+"text": "you",
+"start": 8.531,
+"end": 8.654
+},
+{
+"text": "dress",
+"start": 8.654,
+"end": 8.855
+},
+{
+"text": "it",
+"start": 8.855,
+"end": 8.915
+},
+{
+"text": "as.",
+"start": 8.915,
+"end": 9.254
+},
+{
+"text": "Give",
+"start": 9.254,
+"end": 9.481
+},
+{
+"text": "it",
+"start": 9.481,
+"end": 9.633
+},
+{
+"text": "a",
+"start": 9.633,
+"end": 9.746
+},
+{
+"text": "chef",
+"start": 9.746,
+"end": 10.008
+},
+{
+"text": "hat,",
+"start": 10.008,
+"end": 10.238
+},
+{
+"text": "and",
+"start": 10.238,
+"end": 10.4
+},
+{
+"text": "it",
+"start": 10.4,
+"end": 10.528
+},
+{
+"text": "bakes",
+"start": 10.528,
+"end": 10.754
+},
+{
+"text": "snow",
+"start": 10.754,
+"end": 11.046
+},
+{
+"text": "cakes",
+"start": 11.046,
+"end": 11.323
+},
+{
+"text": "all",
+"start": 11.323,
+"end": 11.454
+},
+{
+"text": "night.",
+"start": 11.454,
+"end": 12.054
+},
+{
+"text": "Give",
+"start": 12.054,
+"end": 12.143
+},
+{
+"text": "it",
+"start": 12.143,
+"end": 12.203
+},
+{
+"text": "a",
+"start": 12.203,
+"end": 12.246
+},
+{
+"text": "police",
+"start": 12.246,
+"end": 12.546
+},
+{
+"text": "cap,",
+"start": 12.546,
+"end": 12.735
+},
+{
+"text": "and",
+"start": 12.735,
+"end": 12.924
+},
+{
+"text": "it",
+"start": 12.924,
+"end": 13.075
+},
+{
+"text": "writes",
+"start": 13.075,
+"end": 13.377
+},
+{
+"text": "tickets",
+"start": 13.377,
+"end": 13.692
+},
+{
+"text": "to",
+"start": 13.692,
+"end": 13.769
+},
+{
+"text": "sleds.",
+"start": 13.769,
+"end": 14.16
+},
+{
+"text": "Mr.",
+"start": 14.16,
+"end": 14.606
+},
+{
+"text": "Patel's",
+"start": 14.606,
+"end": 15.108
+},
+{
+"text": "snowman",
+"start": 15.108,
+"end": 15.523
+},
+{
+"text": "wears",
+"start": 15.523,
+"end": 15.678
+},
+{
+"text": "a",
+"start": 15.678,
+"end": 15.738
+},
+{
+"text": "bathrobe,",
+"start": 15.738,
+"end": 16.254
+},
+{
+"text": "so",
+"start": 16.431,
+"end": 16.548
+},
+{
+"text": "it",
+"start": 16.548,
+"end": 16.608
+},
+{
+"text": "just",
+"start": 16.608,
+"end": 16.762
+},
+{
+"text": "sleeps",
+"start": 16.762,
+"end": 17.062
+},
+{
+"text": "on",
+"start": 17.062,
+"end": 17.138
+},
+{
+"text": "his",
+"start": 17.138,
+"end": 17.238
+},
+{
+"text": "lawn.",
+"start": 17.238,
+"end": 17.592
+},
+{
+"text": "But",
+"start": 17.954,
+"end": 18.046
+},
+{
+"text": "on",
+"start": 18.046,
+"end": 18.117
+},
+{
+"text": "the",
+"start": 18.117,
+"end": 18.177
+},
+{
+"text": "last",
+"start": 18.177,
+"end": 18.492
+},
+{
+"text": "day",
+"start": 18.492,
+"end": 18.615
+},
+{
+"text": "of",
+"start": 18.615,
+"end": 18.7
+},
+{
+"text": "winter,",
+"start": 18.7,
+"end": 19.023
+},
+{
+"text": "the",
+"start": 19.177,
+"end": 19.277
+},
+{
+"text": "whole",
+"start": 19.277,
+"end": 19.585
+},
+{
+"text": "town",
+"start": 19.585,
+"end": 19.969
+},
+{
+"text": "cries.",
+"start": 19.969,
+"end": 20.431
+},
+{
+"text": "Because",
+"start": 20.738,
+"end": 20.946
+},
+{
+"text": "when",
+"start": 20.946,
+"end": 21.032
+},
+{
+"text": "the",
+"start": 21.032,
+"end": 21.092
+},
+{
+"text": "sun",
+"start": 21.092,
+"end": 21.354
+},
+{
+"text": "comes",
+"start": 21.354,
+"end": 21.569
+},
+{
+"text": "out,",
+"start": 21.569,
+"end": 21.762
+},
+{
+"text": "every",
+"start": 21.977,
+"end": 22.254
+},
+{
+"text": "snowman",
+"start": 22.254,
+"end": 22.731
+},
+{
+"text": "melts.",
+"start": 22.731,
+"end": 23.108
+},
+{
+"text": "We",
+"start": 23.4,
+"end": 23.5
+},
+{
+"text": "call",
+"start": 23.5,
+"end": 23.692
+},
+{
+"text": "it",
+"start": 23.692,
+"end": 23.769
+},
+{
+"text": "Melting",
+"start": 23.769,
+"end": 24.146
+},
+{
+"text": "Day.",
+"start": 24.146,
+"end": 24.4
+},
+{
+"text": "My",
+"start": 24.792,
+"end": 24.885
+},
+{
+"text": "mom",
+"start": 24.885,
+"end": 25.123
+},
+{
+"text": "always",
+"start": 25.123,
+"end": 25.331
+},
+{
+"text": "says,",
+"start": 25.331,
+"end": 25.615
+},
+{
+"text": "\"Don't",
+"start": 25.838,
+"end": 26.008
+},
+{
+"text": "get",
+"start": 26.008,
+"end": 26.138
+},
+{
+"text": "attached,",
+"start": 26.138,
+"end": 26.515
+},
+{
+"text": "Ren.",
+"start": 26.515,
+"end": 27.046
+},
+{
+"text": "Everything",
+"start": 27.046,
+"end": 27.4
+},
+{
+"text": "made",
+"start": 27.4,
+"end": 27.525
+},
+{
+"text": "of",
+"start": 27.525,
+"end": 27.585
+},
+{
+"text": "snow",
+"start": 27.585,
+"end": 27.869
+},
+{
+"text": "says",
+"start": 27.869,
+"end": 28.062
+},
+{
+"text": "goodbye.\"",
+"start": 28.062,
+"end": 28.477
+},
+{
+"text": "Me?",
+"start": 28.862,
+"end": 29.192
+},
+{
+"text": "I",
+"start": 29.508,
+"end": 29.592
+},
+{
+"text": "build",
+"start": 29.592,
+"end": 29.771
+},
+{
+"text": "the",
+"start": 29.771,
+"end": 29.831
+},
+{
+"text": "worst",
+"start": 29.831,
+"end": 30.177
+},
+{
+"text": "snowmen",
+"start": 30.177,
+"end": 30.546
+},
+{
+"text": "in",
+"start": 30.546,
+"end": 30.646
+},
+{
+"text": "town.",
+"start": 30.646,
+"end": 30.977
+},
+{
+"text": "Every",
+"start": 31.262,
+"end": 31.508
+},
+{
+"text": "year",
+"start": 31.508,
+"end": 31.723
+},
+{
+"text": "mine",
+"start": 31.723,
+"end": 31.954
+},
+{
+"text": "falls",
+"start": 31.954,
+"end": 32.231
+},
+{
+"text": "over",
+"start": 32.231,
+"end": 32.4
+},
+{
+"text": "before",
+"start": 32.4,
+"end": 32.646
+},
+{
+"text": "midnight.",
+"start": 32.646,
+"end": 33.062
+},
+{
+"text": "This",
+"start": 33.385,
+"end": 33.569
+},
+{
+"text": "year",
+"start": 33.569,
+"end": 33.694
+},
+{
+"text": "I",
+"start": 33.694,
+"end": 33.754
+},
+{
+"text": "didn't",
+"start": 33.754,
+"end": 33.908
+},
+{
+"text": "even",
+"start": 33.908,
+"end": 34.046
+},
+{
+"text": "have",
+"start": 34.046,
+"end": 34.148
+},
+{
+"text": "a",
+"start": 34.148,
+"end": 34.208
+},
+{
+"text": "hat,",
+"start": 34.208,
+"end": 34.562
+},
+{
+"text": "so",
+"start": 34.708,
+"end": 34.808
+},
+{
+"text": "he",
+"start": 34.808,
+"end": 34.892
+},
+{
+"text": "got",
+"start": 34.892,
+"end": 34.994
+},
+{
+"text": "a",
+"start": 34.994,
+"end": 35.054
+},
+{
+"text": "bucket",
+"start": 35.054,
+"end": 35.392
+},
+{
+"text": "and",
+"start": 35.392,
+"end": 35.485
+},
+{
+"text": "one",
+"start": 35.485,
+"end": 35.578
+},
+{
+"text": "of",
+"start": 35.578,
+"end": 35.638
+},
+{
+"text": "my",
+"start": 35.638,
+"end": 35.746
+},
+{
+"text": "socks.",
+"start": 35.746,
+"end": 36.208
+},
+{
+"text": "I",
+"start": 36.462,
+"end": 36.531
+},
+{
+"text": "named",
+"start": 36.531,
+"end": 36.746
+},
+{
+"text": "him",
+"start": 36.746,
+"end": 36.823
+},
+{
+"text": "Lumpy.",
+"start": 36.823,
+"end": 37.269
+},
+{
+"text": "My",
+"start": 37.646,
+"end": 37.746
+},
+{
+"text": "best",
+"start": 37.746,
+"end": 37.962
+},
+{
+"text": "friend",
+"start": 37.962,
+"end": 38.192
+},
+{
+"text": "Tess",
+"start": 38.192,
+"end": 38.436
+},
+{
+"text": "built",
+"start": 38.436,
+"end": 38.72
+},
+{
+"text": "a",
+"start": 38.72,
+"end": 38.842
+},
+{
+"text": "giant",
+"start": 38.842,
+"end": 39.127
+},
+{
+"text": "snowman",
+"start": 39.127,
+"end": 39.492
+},
+{
+"text": "in",
+"start": 39.492,
+"end": 39.552
+},
+{
+"text": "a",
+"start": 39.552,
+"end": 39.6
+},
+{
+"text": "police",
+"start": 39.6,
+"end": 39.892
+},
+{
+"text": "cap.",
+"start": 39.892,
+"end": 40.146
+},
+{
+"text": "She",
+"start": 40.369,
+"end": 40.531
+},
+{
+"text": "laughed.",
+"start": 40.531,
+"end": 40.908
+},
+{
+"text": "\"Ren,",
+"start": 40.908,
+"end": 41.685
+},
+{
+"text": "your",
+"start": 41.685,
+"end": 41.808
+},
+{
+"text": "snowman",
+"start": 41.808,
+"end": 42.223
+},
+{
+"text": "looks",
+"start": 42.223,
+"end": 42.369
+},
+{
+"text": "sick.\"",
+"start": 42.369,
+"end": 42.808
+},
+{
+"text": "At",
+"start": 43.246,
+"end": 43.362
+},
+{
+"text": "midnight,",
+"start": 43.362,
+"end": 43.754
+},
+{
+"text": "the",
+"start": 43.854,
+"end": 43.962
+},
+{
+"text": "whole",
+"start": 43.962,
+"end": 44.208
+},
+{
+"text": "street",
+"start": 44.208,
+"end": 44.523
+},
+{
+"text": "came",
+"start": 44.523,
+"end": 44.723
+},
+{
+"text": "alive.",
+"start": 44.723,
+"end": 45.092
+},
+{
+"text": "Snowmen",
+"start": 45.092,
+"end": 45.777
+},
+{
+"text": "dancing,",
+"start": 45.777,
+"end": 46.315
+},
+{
+"text": "sledding,",
+"start": 46.315,
+"end": 46.808
+},
+{
+"text": "throwing",
+"start": 46.938,
+"end": 47.231
+},
+{
+"text": "snowballs.",
+"start": 47.231,
+"end": 47.808
+},
+{
+"text": "Tess's",
+"start": 47.808,
+"end": 48.275
+},
+{
+"text": "snowman",
+"start": 48.275,
+"end": 48.8
+},
+{
+"text": "gave",
+"start": 48.8,
+"end": 48.946
+},
+{
+"text": "Mr.",
+"start": 48.946,
+"end": 49.189
+},
+{
+"text": "Patel's",
+"start": 49.189,
+"end": 49.462
+},
+{
+"text": "snowman",
+"start": 49.462,
+"end": 49.84
+},
+{
+"text": "a",
+"start": 49.84,
+"end": 49.9
+},
+{
+"text": "ticket",
+"start": 49.9,
+"end": 50.177
+},
+{
+"text": "for",
+"start": 50.177,
+"end": 50.269
+},
+{
+"text": "sleeping.",
+"start": 50.269,
+"end": 50.685
+},
+{
+"text": "And",
+"start": 50.969,
+"end": 51.085
+},
+{
+"text": "Lumpy?",
+"start": 51.085,
+"end": 51.558
+},
+{
+"text": "Lumpy",
+"start": 51.558,
+"end": 52.031
+},
+{
+"text": "woke",
+"start": 52.031,
+"end": 52.262
+},
+{
+"text": "up,",
+"start": 52.262,
+"end": 52.469
+},
+{
+"text": "slowly",
+"start": 52.623,
+"end": 53.023
+},
+{
+"text": "turned",
+"start": 53.023,
+"end": 53.215
+},
+{
+"text": "his",
+"start": 53.215,
+"end": 53.346
+},
+{
+"text": "head,",
+"start": 53.346,
+"end": 53.592
+},
+{
+"text": "and",
+"start": 53.708,
+"end": 53.862
+},
+{
+"text": "pointed.",
+"start": 53.862,
+"end": 54.231
+},
+{
+"text": "Straight",
+"start": 54.485,
+"end": 54.777
+},
+{
+"text": "across",
+"start": 54.777,
+"end": 55.046
+},
+{
+"text": "the",
+"start": 55.046,
+"end": 55.108
+},
+{
+"text": "street.",
+"start": 55.108,
+"end": 55.462
+},
+{
+"text": "At",
+"start": 55.462,
+"end": 55.613
+},
+{
+"text": "Mrs.",
+"start": 55.613,
+"end": 55.915
+},
+{
+"text": "Holloway's",
+"start": 55.915,
+"end": 56.369
+},
+{
+"text": "house.",
+"start": 56.369,
+"end": 56.654
+},
+{
+"text": "Mrs.",
+"start": 56.654,
+"end": 57.238
+},
+{
+"text": "Holloway",
+"start": 57.238,
+"end": 57.546
+},
+{
+"text": "never",
+"start": 57.546,
+"end": 57.785
+},
+{
+"text": "comes",
+"start": 57.785,
+"end": 57.985
+},
+{
+"text": "outside",
+"start": 57.985,
+"end": 58.354
+},
+{
+"text": "in",
+"start": 58.354,
+"end": 58.454
+},
+{
+"text": "winter.",
+"start": 58.454,
+"end": 58.731
+},
+{
+"text": "Her",
+"start": 58.731,
+"end": 59.054
+},
+{
+"text": "curtains",
+"start": 59.054,
+"end": 59.369
+},
+{
+"text": "are",
+"start": 59.369,
+"end": 59.462
+},
+{
+"text": "always",
+"start": 59.462,
+"end": 59.7
+},
+{
+"text": "shut,",
+"start": 59.7,
+"end": 60.177
+},
+{
+"text": "and",
+"start": 60.177,
+"end": 60.292
+},
+{
+"text": "hers",
+"start": 60.292,
+"end": 60.554
+},
+{
+"text": "is",
+"start": 60.554,
+"end": 60.646
+},
+{
+"text": "the",
+"start": 60.646,
+"end": 60.762
+},
+{
+"text": "only",
+"start": 60.762,
+"end": 61.069
+},
+{
+"text": "chimney",
+"start": 61.069,
+"end": 61.377
+},
+{
+"text": "on",
+"start": 61.377,
+"end": 61.448
+},
+{
+"text": "the",
+"start": 61.448,
+"end": 61.508
+},
+{
+"text": "street",
+"start": 61.508,
+"end": 61.769
+},
+{
+"text": "that",
+"start": 61.769,
+"end": 61.915
+},
+{
+"text": "never",
+"start": 61.915,
+"end": 62.169
+},
+{
+"text": "smokes.",
+"start": 62.169,
+"end": 62.585
+},
+{
+"text": "The",
+"start": 62.908,
+"end": 62.992
+},
+{
+"text": "kids",
+"start": 62.992,
+"end": 63.192
+},
+{
+"text": "say",
+"start": 63.192,
+"end": 63.354
+},
+{
+"text": "she's",
+"start": 63.354,
+"end": 63.494
+},
+{
+"text": "a",
+"start": 63.494,
+"end": 63.554
+},
+{
+"text": "witch",
+"start": 63.554,
+"end": 63.885
+},
+{
+"text": "who",
+"start": 63.885,
+"end": 63.962
+},
+{
+"text": "can't",
+"start": 63.962,
+"end": 64.177
+},
+{
+"text": "feel",
+"start": 64.177,
+"end": 64.409
+},
+{
+"text": "the",
+"start": 64.409,
+"end": 64.469
+},
+{
+"text": "cold.",
+"start": 64.469,
+"end": 64.869
+},
+{
+"text": "Lumpy",
+"start": 64.869,
+"end": 65.515
+},
+{
+"text": "pointed",
+"start": 65.515,
+"end": 65.823
+},
+{
+"text": "all",
+"start": 65.823,
+"end": 66.1
+},
+{
+"text": "night.",
+"start": 66.1,
+"end": 66.354
+},
+{
+"text": "The",
+"start": 66.669,
+"end": 66.746
+},
+{
+"text": "next",
+"start": 66.746,
+"end": 66.931
+},
+{
+"text": "morning,",
+"start": 66.931,
+"end": 67.208
+},
+{
+"text": "he",
+"start": 67.208,
+"end": 67.285
+},
+{
+"text": "was",
+"start": 67.285,
+"end": 67.385
+},
+{
+"text": "still",
+"start": 67.385,
+"end": 67.638
+},
+{
+"text": "pointing.",
+"start": 67.638,
+"end": 67.992
+},
+{
+"text": "I",
+"start": 68.3,
+"end": 68.369
+},
+{
+"text": "turned",
+"start": 68.369,
+"end": 68.594
+},
+{
+"text": "him",
+"start": 68.594,
+"end": 68.654
+},
+{
+"text": "around.",
+"start": 68.654,
+"end": 69.031
+},
+{
+"text": "He",
+"start": 69.238,
+"end": 69.338
+},
+{
+"text": "turned",
+"start": 69.338,
+"end": 69.538
+},
+{
+"text": "right",
+"start": 69.538,
+"end": 69.785
+},
+{
+"text": "back.",
+"start": 69.785,
+"end": 70.062
+},
+{
+"text": "Then",
+"start": 70.377,
+"end": 70.515
+},
+{
+"text": "on",
+"start": 70.515,
+"end": 70.586
+},
+{
+"text": "the",
+"start": 70.586,
+"end": 70.646
+},
+{
+"text": "second",
+"start": 70.646,
+"end": 70.946
+},
+{
+"text": "night,",
+"start": 70.946,
+"end": 71.169
+},
+{
+"text": "Tess's",
+"start": 71.169,
+"end": 71.577
+},
+{
+"text": "snowman",
+"start": 71.577,
+"end": 72.023
+},
+{
+"text": "stopped",
+"start": 72.023,
+"end": 72.308
+},
+{
+"text": "writing",
+"start": 72.308,
+"end": 72.546
+},
+{
+"text": "tickets.",
+"start": 72.546,
+"end": 72.892
+},
+{
+"text": "And",
+"start": 73.115,
+"end": 73.223
+},
+{
+"text": "pointed",
+"start": 73.223,
+"end": 73.6
+},
+{
+"text": "at",
+"start": 73.6,
+"end": 73.696
+},
+{
+"text": "Mrs.",
+"start": 73.696,
+"end": 73.888
+},
+{
+"text": "Holloway's",
+"start": 73.888,
+"end": 74.177
+},
+{
+"text": "house.",
+"start": 74.177,
+"end": 74.462
+},
+{
+"text": "Then",
+"start": 74.692,
+"end": 74.832
+},
+{
+"text": "the",
+"start": 74.832,
+"end": 74.892
+},
+{
+"text": "chef.",
+"start": 74.892,
+"end": 75.238
+},
+{
+"text": "Then",
+"start": 75.454,
+"end": 75.592
+},
+{
+"text": "the",
+"start": 75.592,
+"end": 75.654
+},
+{
+"text": "bathrobe.",
+"start": 75.654,
+"end": 76.146
+},
+{
+"text": "By",
+"start": 76.415,
+"end": 76.508
+},
+{
+"text": "the",
+"start": 76.508,
+"end": 76.585
+},
+{
+"text": "third",
+"start": 76.585,
+"end": 76.862
+},
+{
+"text": "night,",
+"start": 76.862,
+"end": 77.077
+},
+{
+"text": "every",
+"start": 77.262,
+"end": 77.523
+},
+{
+"text": "snowman",
+"start": 77.523,
+"end": 77.938
+},
+{
+"text": "on",
+"start": 77.938,
+"end": 78.023
+},
+{
+"text": "our",
+"start": 78.023,
+"end": 78.123
+},
+{
+"text": "street",
+"start": 78.123,
+"end": 78.392
+},
+{
+"text": "was",
+"start": 78.392,
+"end": 78.508
+},
+{
+"text": "pointing",
+"start": 78.508,
+"end": 78.823
+},
+{
+"text": "at",
+"start": 78.823,
+"end": 78.9
+},
+{
+"text": "that",
+"start": 78.9,
+"end": 79.038
+},
+{
+"text": "house.",
+"start": 79.038,
+"end": 79.354
+},
+{
+"text": "Then",
+"start": 79.646,
+"end": 79.817
+},
+{
+"text": "the",
+"start": 79.817,
+"end": 79.877
+},
+{
+"text": "weatherman",
+"start": 79.877,
+"end": 80.269
+},
+{
+"text": "said",
+"start": 80.269,
+"end": 80.454
+},
+{
+"text": "it.",
+"start": 80.454,
+"end": 80.569
+},
+{
+"text": "\"Big",
+"start": 80.9,
+"end": 81.108
+},
+{
+"text": "warm",
+"start": 81.108,
+"end": 81.392
+},
+{
+"text": "front",
+"start": 81.392,
+"end": 81.608
+},
+{
+"text": "coming.",
+"start": 81.608,
+"end": 81.931
+},
+{
+"text": "Melting",
+"start": 82.054,
+"end": 82.423
+},
+{
+"text": "Day",
+"start": 82.423,
+"end": 82.554
+},
+{
+"text": "is",
+"start": 82.554,
+"end": 82.654
+},
+{
+"text": "tomorrow.\"",
+"start": 82.654,
+"end": 83.108
+},
+{
+"text": "Two",
+"start": 83.369,
+"end": 83.646
+},
+{
+"text": "whole",
+"start": 83.646,
+"end": 83.9
+},
+{
+"text": "months",
+"start": 83.9,
+"end": 84.192
+},
+{
+"text": "early.",
+"start": 84.192,
+"end": 84.508
+},
+{
+"text": "The",
+"start": 84.838,
+"end": 84.9
+},
+{
+"text": "next",
+"start": 84.9,
+"end": 85.1
+},
+{
+"text": "morning,",
+"start": 85.1,
+"end": 85.408
+},
+{
+"text": "the",
+"start": 85.515,
+"end": 85.615
+},
+{
+"text": "sun",
+"start": 85.615,
+"end": 85.892
+},
+{
+"text": "came",
+"start": 85.892,
+"end": 86.085
+},
+{
+"text": "out.",
+"start": 86.085,
+"end": 86.277
+},
+{
+"text": "Tess",
+"start": 86.523,
+"end": 86.754
+},
+{
+"text": "was",
+"start": 86.754,
+"end": 86.885
+},
+{
+"text": "crying.",
+"start": 86.885,
+"end": 87.315
+},
+{
+"text": "Lumpy's",
+"start": 87.315,
+"end": 87.815
+},
+{
+"text": "head",
+"start": 87.815,
+"end": 87.992
+},
+{
+"text": "was",
+"start": 87.992,
+"end": 88.154
+},
+{
+"text": "dripping.",
+"start": 88.154,
+"end": 88.554
+},
+{
+"text": "His",
+"start": 88.685,
+"end": 88.808
+},
+{
+"text": "arm",
+"start": 88.808,
+"end": 89.092
+},
+{
+"text": "fell",
+"start": 89.092,
+"end": 89.285
+},
+{
+"text": "off.",
+"start": 89.285,
+"end": 89.5
+},
+{
+"text": "And",
+"start": 89.777,
+"end": 89.885
+},
+{
+"text": "then",
+"start": 89.885,
+"end": 89.969
+},
+{
+"text": "he",
+"start": 89.969,
+"end": 90.038
+},
+{
+"text": "started",
+"start": 90.038,
+"end": 90.285
+},
+{
+"text": "walking.",
+"start": 90.285,
+"end": 90.669
+},
+{
+"text": "Straight",
+"start": 90.877,
+"end": 91.162
+},
+{
+"text": "across",
+"start": 91.162,
+"end": 91.438
+},
+{
+"text": "the",
+"start": 91.438,
+"end": 91.5
+},
+{
+"text": "street,",
+"start": 91.5,
+"end": 91.846
+},
+{
+"text": "leaving",
+"start": 91.969,
+"end": 92.171
+},
+{
+"text": "a",
+"start": 92.171,
+"end": 92.231
+},
+{
+"text": "trail",
+"start": 92.231,
+"end": 92.592
+},
+{
+"text": "of",
+"start": 92.592,
+"end": 92.654
+},
+{
+"text": "water.",
+"start": 92.654,
+"end": 93.008
+},
+{
+"text": "\"Lumpy,",
+"start": 93.008,
+"end": 93.608
+},
+{
+"text": "stop!",
+"start": 93.608,
+"end": 94.038
+},
+{
+"text": "You're",
+"start": 94.038,
+"end": 94.262
+},
+{
+"text": "melting!\"",
+"start": 94.262,
+"end": 94.785
+},
+{
+"text": "He",
+"start": 95.1,
+"end": 95.192
+},
+{
+"text": "didn't",
+"start": 95.192,
+"end": 95.346
+},
+{
+"text": "stop.",
+"start": 95.346,
+"end": 95.669
+},
+{
+"text": "He",
+"start": 95.946,
+"end": 96.031
+},
+{
+"text": "walked",
+"start": 96.031,
+"end": 96.24
+},
+{
+"text": "to",
+"start": 96.24,
+"end": 96.3
+},
+{
+"text": "Mrs.",
+"start": 96.3,
+"end": 96.534
+},
+{
+"text": "Holloway's",
+"start": 96.534,
+"end": 96.885
+},
+{
+"text": "door",
+"start": 96.885,
+"end": 97.154
+},
+{
+"text": "and",
+"start": 97.154,
+"end": 97.261
+},
+{
+"text": "knocked",
+"start": 97.261,
+"end": 97.454
+},
+{
+"text": "with",
+"start": 97.454,
+"end": 97.562
+},
+{
+"text": "his",
+"start": 97.562,
+"end": 97.654
+},
+{
+"text": "last",
+"start": 97.654,
+"end": 97.946
+},
+{
+"text": "arm.",
+"start": 97.946,
+"end": 98.215
+},
+{
+"text": "The",
+"start": 98.508,
+"end": 98.569
+},
+{
+"text": "door",
+"start": 98.569,
+"end": 98.792
+},
+{
+"text": "creaked",
+"start": 98.792,
+"end": 99.092
+},
+{
+"text": "open.",
+"start": 99.092,
+"end": 99.354
+},
+{
+"text": "And",
+"start": 99.577,
+"end": 99.692
+},
+{
+"text": "there",
+"start": 99.692,
+"end": 99.815
+},
+{
+"text": "she",
+"start": 99.815,
+"end": 99.923
+},
+{
+"text": "was,",
+"start": 99.923,
+"end": 100.269
+},
+{
+"text": "wearing",
+"start": 100.377,
+"end": 100.646
+},
+{
+"text": "four",
+"start": 100.646,
+"end": 100.923
+},
+{
+"text": "sweaters",
+"start": 100.923,
+"end": 101.315
+},
+{
+"text": "and",
+"start": 101.315,
+"end": 101.375
+},
+{
+"text": "a",
+"start": 101.375,
+"end": 101.415
+},
+{
+"text": "scarf.",
+"start": 101.415,
+"end": 101.838
+},
+{
+"text": "\"Well,",
+"start": 102.131,
+"end": 102.238
+},
+{
+"text": "don't",
+"start": 102.238,
+"end": 102.385
+},
+{
+"text": "just",
+"start": 102.385,
+"end": 102.538
+},
+{
+"text": "stand",
+"start": 102.538,
+"end": 102.854
+},
+{
+"text": "there.",
+"start": 102.854,
+"end": 103.069
+},
+{
+"text": "Get",
+"start": 103.185,
+"end": 103.346
+},
+{
+"text": "him",
+"start": 103.346,
+"end": 103.415
+},
+{
+"text": "inside",
+"start": 103.415,
+"end": 103.754
+},
+{
+"text": "before",
+"start": 103.754,
+"end": 103.955
+},
+{
+"text": "he",
+"start": 103.955,
+"end": 104.015
+},
+{
+"text": "drips",
+"start": 104.015,
+"end": 104.269
+},
+{
+"text": "on",
+"start": 104.269,
+"end": 104.338
+},
+{
+"text": "my",
+"start": 104.338,
+"end": 104.446
+},
+{
+"text": "carpet.\"",
+"start": 104.446,
+"end": 104.885
+},
+{
+"text": "Her",
+"start": 105.246,
+"end": 105.354
+},
+{
+"text": "house",
+"start": 105.354,
+"end": 105.569
+},
+{
+"text": "was",
+"start": 105.569,
+"end": 105.7
+},
+{
+"text": "freezing.",
+"start": 105.7,
+"end": 106.192
+},
+{
+"text": "Ice",
+"start": 106.192,
+"end": 106.404
+},
+{
+"text": "on",
+"start": 106.404,
+"end": 106.573
+},
+{
+"text": "the",
+"start": 106.573,
+"end": 106.785
+},
+{
+"text": "walls.",
+"start": 106.785,
+"end": 107.185
+},
+{
+"text": "And",
+"start": 107.185,
+"end": 107.423
+},
+{
+"text": "when",
+"start": 107.423,
+"end": 107.585
+},
+{
+"text": "she",
+"start": 107.585,
+"end": 107.708
+},
+{
+"text": "opened",
+"start": 107.708,
+"end": 107.894
+},
+{
+"text": "the",
+"start": 107.894,
+"end": 107.954
+},
+{
+"text": "basement",
+"start": 107.954,
+"end": 108.3
+},
+{
+"text": "door,",
+"start": 108.3,
+"end": 108.538
+},
+{
+"text": "I",
+"start": 108.685,
+"end": 108.754
+},
+{
+"text": "couldn't",
+"start": 108.754,
+"end": 108.985
+},
+{
+"text": "believe",
+"start": 108.985,
+"end": 109.262
+},
+{
+"text": "it.",
+"start": 109.262,
+"end": 109.4
+},
+{
+"text": "Snowmen.",
+"start": 109.4,
+"end": 110.408
+},
+{
+"text": "Hundreds",
+"start": 110.408,
+"end": 110.792
+},
+{
+"text": "of",
+"start": 110.792,
+"end": 110.892
+},
+{
+"text": "them.",
+"start": 110.892,
+"end": 111.054
+},
+{
+"text": "Skating,",
+"start": 111.054,
+"end": 111.769
+},
+{
+"text": "playing",
+"start": 111.769,
+"end": 112.085
+},
+{
+"text": "cards,",
+"start": 112.085,
+"end": 112.492
+},
+{
+"text": "wearing",
+"start": 112.569,
+"end": 112.838
+},
+{
+"text": "hats",
+"start": 112.838,
+"end": 113.131
+},
+{
+"text": "from",
+"start": 113.131,
+"end": 113.269
+},
+{
+"text": "fifty",
+"start": 113.269,
+"end": 113.569
+},
+{
+"text": "years",
+"start": 113.569,
+"end": 113.808
+},
+{
+"text": "ago.",
+"start": 113.808,
+"end": 114.085
+},
+{
+"text": "\"Every",
+"start": 114.438,
+"end": 114.738
+},
+{
+"text": "Melting",
+"start": 114.738,
+"end": 115.092
+},
+{
+"text": "Day,",
+"start": 115.092,
+"end": 115.262
+},
+{
+"text": "they",
+"start": 115.262,
+"end": 115.369
+},
+{
+"text": "find",
+"start": 115.369,
+"end": 115.677
+},
+{
+"text": "their",
+"start": 115.677,
+"end": 115.777
+},
+{
+"text": "way",
+"start": 115.777,
+"end": 115.94
+},
+{
+"text": "to",
+"start": 115.94,
+"end": 116.0
+},
+{
+"text": "me.",
+"start": 116.0,
+"end": 116.238
+},
+{
+"text": "And",
+"start": 116.431,
+"end": 116.523
+},
+{
+"text": "I",
+"start": 116.523,
+"end": 116.585
+},
+{
+"text": "keep",
+"start": 116.585,
+"end": 116.762
+},
+{
+"text": "them",
+"start": 116.762,
+"end": 116.892
+},
+{
+"text": "cold",
+"start": 116.892,
+"end": 117.238
+},
+{
+"text": "until",
+"start": 117.238,
+"end": 117.454
+},
+{
+"text": "next",
+"start": 117.454,
+"end": 117.646
+},
+{
+"text": "winter.\"",
+"start": 117.646,
+"end": 117.938
+},
+{
+"text": "One",
+"start": 118.162,
+"end": 118.3
+},
+{
+"text": "in",
+"start": 118.3,
+"end": 118.362
+},
+{
+"text": "the",
+"start": 118.362,
+"end": 118.423
+},
+{
+"text": "corner",
+"start": 118.423,
+"end": 118.708
+},
+{
+"text": "waved.",
+"start": 118.708,
+"end": 119.108
+},
+{
+"text": "A",
+"start": 119.354,
+"end": 119.415
+},
+{
+"text": "tiny",
+"start": 119.415,
+"end": 119.746
+},
+{
+"text": "old",
+"start": 119.746,
+"end": 119.9
+},
+{
+"text": "snowman",
+"start": 119.9,
+"end": 120.444
+},
+{
+"text": "in",
+"start": 120.444,
+"end": 120.504
+},
+{
+"text": "a",
+"start": 120.504,
+"end": 120.531
+},
+{
+"text": "red",
+"start": 120.531,
+"end": 120.723
+},
+{
+"text": "scarf.",
+"start": 120.723,
+"end": 121.154
+},
+{
+"text": "\"That's",
+"start": 121.154,
+"end": 121.654
+},
+{
+"text": "Bartholomew.",
+"start": 121.654,
+"end": 122.238
+},
+{
+"text": "I",
+"start": 122.492,
+"end": 122.569
+},
+{
+"text": "built",
+"start": 122.569,
+"end": 122.748
+},
+{
+"text": "him",
+"start": 122.748,
+"end": 122.808
+},
+{
+"text": "when",
+"start": 122.808,
+"end": 122.917
+},
+{
+"text": "I",
+"start": 122.917,
+"end": 122.977
+},
+{
+"text": "was",
+"start": 122.977,
+"end": 123.092
+},
+{
+"text": "seven.",
+"start": 123.092,
+"end": 123.446
+},
+{
+"text": "He's",
+"start": 123.446,
+"end": 123.718
+},
+{
+"text": "sixty-three",
+"start": 123.718,
+"end": 124.262
+},
+{
+"text": "now.\"",
+"start": 124.262,
+"end": 124.554
+},
+{
+"text": "I",
+"start": 124.554,
+"end": 124.725
+},
+{
+"text": "asked",
+"start": 124.725,
+"end": 125.123
+},
+{
+"text": "her",
+"start": 125.123,
+"end": 125.408
+},
+{
+"text": "why",
+"start": 125.408,
+"end": 125.546
+},
+{
+"text": "she",
+"start": 125.546,
+"end": 125.662
+},
+{
+"text": "never",
+"start": 125.662,
+"end": 125.823
+},
+{
+"text": "told",
+"start": 125.823,
+"end": 126.062
+},
+{
+"text": "anyone.",
+"start": 126.062,
+"end": 126.385
+},
+{
+"text": "She",
+"start": 126.654,
+"end": 126.785
+},
+{
+"text": "just",
+"start": 126.785,
+"end": 126.931
+},
+{
+"text": "shrugged.",
+"start": 126.931,
+"end": 127.323
+},
+{
+"text": "\"Nobody",
+"start": 127.615,
+"end": 127.9
+},
+{
+"text": "ever",
+"start": 127.9,
+"end": 128.069
+},
+{
+"text": "asked.\"",
+"start": 128.069,
+"end": 128.438
+},
+{
+"text": "That",
+"start": 128.892,
+"end": 129.031
+},
+{
+"text": "afternoon,",
+"start": 129.031,
+"end": 129.508
+},
+{
+"text": "the",
+"start": 129.669,
+"end": 129.746
+},
+{
+"text": "whole",
+"start": 129.746,
+"end": 130.023
+},
+{
+"text": "street",
+"start": 130.023,
+"end": 130.331
+},
+{
+"text": "came.",
+"start": 130.331,
+"end": 130.662
+},
+{
+"text": "Tess",
+"start": 130.662,
+"end": 130.934
+},
+{
+"text": "pulled",
+"start": 130.934,
+"end": 131.296
+},
+{
+"text": "her",
+"start": 131.296,
+"end": 131.523
+},
+{
+"text": "snowman",
+"start": 131.523,
+"end": 131.954
+},
+{
+"text": "over",
+"start": 131.954,
+"end": 132.148
+},
+{
+"text": "in",
+"start": 132.148,
+"end": 132.208
+},
+{
+"text": "a",
+"start": 132.208,
+"end": 132.254
+},
+{
+"text": "wagon.",
+"start": 132.254,
+"end": 132.654
+},
+{
+"text": "Mr.",
+"start": 132.654,
+"end": 133.1
+},
+{
+"text": "Patel",
+"start": 133.1,
+"end": 133.423
+},
+{
+"text": "carried",
+"start": 133.423,
+"end": 133.723
+},
+{
+"text": "his,",
+"start": 133.723,
+"end": 134.115
+},
+{
+"text": "still",
+"start": 134.115,
+"end": 134.346
+},
+{
+"text": "asleep.",
+"start": 134.346,
+"end": 134.692
+},
+{
+"text": "Lumpy",
+"start": 135.054,
+"end": 135.377
+},
+{
+"text": "got",
+"start": 135.377,
+"end": 135.509
+},
+{
+"text": "a",
+"start": 135.509,
+"end": 135.569
+},
+{
+"text": "new",
+"start": 135.569,
+"end": 135.754
+},
+{
+"text": "arm.",
+"start": 135.754,
+"end": 136.069
+},
+{
+"text": "Now",
+"start": 136.438,
+"end": 136.662
+},
+{
+"text": "on",
+"start": 136.662,
+"end": 136.838
+},
+{
+"text": "Melting",
+"start": 136.838,
+"end": 137.138
+},
+{
+"text": "Day,",
+"start": 137.138,
+"end": 137.377
+},
+{
+"text": "nobody",
+"start": 137.546,
+"end": 137.9
+},
+{
+"text": "cries.",
+"start": 137.9,
+"end": 138.346
+},
+{
+"text": "We",
+"start": 138.6,
+"end": 138.7
+},
+{
+"text": "just",
+"start": 138.7,
+"end": 138.846
+},
+{
+"text": "walk",
+"start": 138.846,
+"end": 139.1
+},
+{
+"text": "our",
+"start": 139.1,
+"end": 139.192
+},
+{
+"text": "snowmen",
+"start": 139.192,
+"end": 139.577
+},
+{
+"text": "across",
+"start": 139.577,
+"end": 139.862
+},
+{
+"text": "the",
+"start": 139.862,
+"end": 139.923
+},
+{
+"text": "street.",
+"start": 139.923,
+"end": 140.254
+},
+{
+"text": "Mom",
+"start": 140.615,
+"end": 140.831
+},
+{
+"text": "was",
+"start": 140.831,
+"end": 140.931
+},
+{
+"text": "wrong.",
+"start": 140.931,
+"end": 141.285
+},
+{
+"text": "Not",
+"start": 141.569,
+"end": 141.723
+},
+{
+"text": "everything",
+"start": 141.723,
+"end": 142.038
+},
+{
+"text": "made",
+"start": 142.038,
+"end": 142.163
+},
+{
+"text": "of",
+"start": 142.163,
+"end": 142.223
+},
+{
+"text": "snow",
+"start": 142.223,
+"end": 142.531
+},
+{
+"text": "says",
+"start": 142.531,
+"end": 142.731
+},
+{
+"text": "goodbye.",
+"start": 142.731,
+"end": 143.177
+},
+{
+"text": "But",
+"start": 143.546,
+"end": 143.669
+},
+{
+"text": "this",
+"start": 143.669,
+"end": 143.808
+},
+{
+"text": "morning,",
+"start": 143.808,
+"end": 144.131
+},
+{
+"text": "Mrs.",
+"start": 144.131,
+"end": 144.538
+},
+{
+"text": "Holloway",
+"start": 144.538,
+"end": 144.869
+},
+{
+"text": "ordered",
+"start": 144.869,
+"end": 145.131
+},
+{
+"text": "three",
+"start": 145.131,
+"end": 145.4
+},
+{
+"text": "more",
+"start": 145.4,
+"end": 145.608
+},
+{
+"text": "freezers.",
+"start": 145.608,
+"end": 146.108
+}
+]

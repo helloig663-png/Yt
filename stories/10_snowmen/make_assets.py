@@ -100,8 +100,7 @@ def photo(k, out):
 
 
 forecast(f'{D}/forecast_melt.jpg')
-for k in range(5):
-    photo(k, f'{D}/photo_{k}.jpg')
+# (the wall photos are rendered: photos_from_renders.py)
 print('assets written')
 
 
@@ -190,3 +189,44 @@ for c in ('AH', 'KS', 'QD', 'JC', '10H', '7D', 'AS', '9C', 'KH'):
 card_back(f'{D}/card_back.jpg')
 freezer_box(f'{D}/freezer_box.jpg')
 print('cards + box written')
+
+
+def calendar(out):
+    W, H = 600, 800
+    im = Image.new('RGB', (W, H), (250, 250, 248))
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, 0, W, 300], fill=(150, 190, 230))                       # a winter picture: snowy hills, a snowman
+    d.polygon([(0, 300), (0, 220), (200, 160), (420, 230), (600, 180), (600, 300)], fill=(244, 248, 252))
+    snowman(d, 470, 280, 110)
+    d.rectangle([0, 300, W, 370], fill=(30, 70, 150))
+    d.text((W / 2, 335), 'JANUARY', font=font(52), fill=(255, 255, 255), anchor='mm')
+    cw, ch = W / 7, 70
+    for k, dn in enumerate('SMTWTFS'):
+        d.text((cw * (k + 0.5), 392), dn, font=font(24), fill=(90, 90, 100), anchor='mm')
+    day = 1
+    for r in range(5):
+        for c in range(7):
+            if (r == 0 and c < 3) or day > 31:
+                continue
+            x, y = cw * c, 410 + r * ch
+            d.rectangle([x + 2, y, x + cw - 2, y + ch - 4], outline=(200, 200, 206), width=2)
+            d.text((x + 12, y + 6), str(day), font=font(22), fill=(50, 50, 60))
+            if day < 20:                                                     # crossed off
+                d.line([(x + 10, y + 10), (x + cw - 10, y + ch - 12)], fill=(200, 40, 50), width=5)
+                d.line([(x + cw - 10, y + 10), (x + 10, y + ch - 12)], fill=(200, 40, 50), width=5)
+            if day == 20:
+                d.ellipse([x + 4, y + 2, x + cw - 4, y + ch - 6], outline=(200, 40, 50), width=6)
+                d.text((x + cw / 2, y + ch - 20), 'TODAY', font=font(16), fill=(200, 40, 50), anchor='mm')
+            day += 1
+    nt = Image.new('RGB', (230, 200), (255, 236, 110))                       # the sticky note
+    g = ImageDraw.Draw(nt)
+    g.text((115, 50), 'MELTING DAY', font=font(28), fill=(30, 30, 40), anchor='mm')
+    g.text((115, 110), 'MARCH 20', font=font(40), fill=(200, 40, 50), anchor='mm')
+    g.text((115, 160), ':(', font=font(32), fill=(30, 30, 40), anchor='mm')
+    nt = nt.rotate(8, expand=True, fillcolor=(250, 250, 248))
+    im.paste(nt, (W - 280, 150))
+    im.save(out, quality=92)
+
+
+calendar(f'{D}/calendar.jpg')
+print('calendar written')

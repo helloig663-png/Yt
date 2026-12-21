@@ -490,6 +490,61 @@ def add_models(M, P):
            P('Cylinder', [0.6, 0.18, 0.18], [0, 4.98, 0.72], RUB)]
     M['shovel'] = sh
 
+    # ------------------------------------------------------------------ plain snowmen for the crowds (the street, the basement), in old hats
+    def hat(kind, top, r, H):
+        """a hat sitting on a head ball whose top is at y top (radius r), tagged to the head"""
+        c = {'top': [30, 30, 34], 'bowler': [60, 46, 36], 'cloche': [140, 40, 60], 'fedora': [96, 84, 70], 'bobble': [200, 60, 60], 'derby': [40, 60, 110]}[kind]
+        d = []
+        if kind == 'top':
+            d += [P('Cylinder', [r * 1.3, r * 1.1, r * 1.1], [0, top + r * 0.55, 0], c, 'Fabric', rot=[0, 0, 90], **H),
+                  P('Cylinder', [0.06, r * 1.8, r * 1.8], [0, top - 0.02, 0], c, 'Fabric', rot=[0, 0, 90], **H),
+                  P('Cylinder', [r * 0.2, r * 1.12, r * 1.12], [0, top + r * 0.12, 0], [150, 30, 40], 'Fabric', rot=[0, 0, 90], **H)]
+        elif kind in ('bowler', 'derby'):
+            d += [P('Ball', [r * 1.2, r * 1.0, r * 1.2], [0, top + r * 0.2, 0], c, 'Fabric', **H),
+                  P('Cylinder', [0.06, r * 1.7, r * 1.7], [0, top - 0.04, 0], c, 'Fabric', rot=[0, 0, 90], **H)]
+        elif kind == 'cloche':
+            d += [P('Ball', [r * 1.5, r * 1.1, r * 1.5], [0, top - r * 0.05, 0], c, 'Fabric', **H),
+                  P('Torus', [r * 1.4, r * 1.4, r * 1.4], [0, top - r * 0.2, 0], [220, 200, 120], 'Fabric', rot=[90, 0, 0], tube=0.05, **H)]
+        elif kind == 'fedora':
+            d += [P('Cylinder', [r * 0.7, r * 1.0, r * 1.0], [0, top + r * 0.32, 0], c, 'Fabric', rot=[0, 0, 90], **H),
+                  P('Cylinder', [0.06, r * 1.9, r * 1.9], [0, top - 0.02, 0], c, 'Fabric', rot=[0, 0, 90], **H),
+                  P('Cylinder', [r * 0.18, r * 1.02, r * 1.02], [0, top + r * 0.08, 0], [30, 30, 34], 'Fabric', rot=[0, 0, 90], **H)]
+        else:
+            d += [P('Ball', [r * 1.6, r * 1.1, r * 1.6], [0, top - r * 0.1, 0], c, 'Fabric', **H),
+                  P('Ball', [r * 0.6, r * 0.6, r * 0.6], [0, top + r * 0.6, 0], [250, 250, 250], 'Fabric', **H),
+                  P('Torus', [r * 1.7, r * 1.7, r * 1.7], [0, top - r * 0.5, 0], [250, 250, 250], 'Fabric', rot=[90, 0, 0], tube=0.1, **H)]
+        return d
+
+    def plain(kind='happy', hatk=None, scarf=None):
+        b0, b1, hd = ([2.6, 2.4, 2.6], [0, 1.16, 0]), ([1.9, 1.8, 1.9], [0, 3.06, 0]), ([1.44, 1.38, 1.44], [0, 4.5, 0])
+        hc, hr = hd[1], 0.72
+        H = dict(tag='head', pivot=[0, 3.84, 0])
+        d = body([b0, b1, hd])
+        d.append(P('Ball', hd[0], hc, SNOW, 'Snow', **H))
+        d += buttons(b1[1], 0.95, (10, -14))
+        d += face(hc, hr, kind, tag=H)
+        if hatk:
+            d += hat(hatk, hc[1] + hr * 0.92, hr, H)
+        if scarf:
+            d.append(P('Torus', [1.5, 1.5, 1.3], [0, 3.92, 0], scarf, 'Fabric', rot=[90, 0, 0], tube=0.15))
+            d.append(P('Block', [0.36, 1.0, 0.08], [0.3, 3.4, -0.98], scarf, 'Fabric', rot=[-10, 0, -6]))
+        d += stick_arm([0.95, 3.3, 0], [1, 0.4, -0.1], 1.8, 0.08, 'armR')
+        d += stick_arm([-0.95, 3.3, 0], [-1, 0.4, -0.1], 1.8, 0.08, 'armL')
+        return d
+    for hk, sc_ in (('top', None), ('bowler', [40, 120, 200]), ('cloche', None), ('fedora', [230, 180, 40]), ('bobble', None), ('derby', [60, 160, 90]), (None, [200, 60, 60])):
+        for f in ('happy', 'laugh', 'neutral'):
+            M[f'plain_{hk or "none"}_{f}'] = plain(f, hk, sc_)
+
+    # melting versions of Tess's police snowman and the chef (Melting Day)
+    for f in ('sad', 'neutral', 'shock'):
+        M[f'police_melt1_{f}'] = melted(police(f), 1, 10)
+        M[f'chef_melt1_{f}'] = melted(chef(f), 1, 6)
+        M[f'chef_melt2_{f}'] = melted(chef(f), 2, 6)
+
+    # the kitchen calendar: January, every day crossed off up to TODAY, a sticky note: MELTING DAY = MARCH 20 (origin = its bottom middle)
+    M['calendar'] = [P('Block', [3.0, 4.0, 0.06], [0, 2.0, 0], [250, 250, 248], text={'text': '', 'image': '/stories/10_snowmen/assets/calendar.jpg', 'bg': [250, 250, 248]}),
+                     P('Cylinder', [0.2, 0.2, 0.2], [0, 4.1, 0.02], [150, 150, 156], 'Metal', rot=[0, 90, 0])]
+
     for f in ('sad', 'smile', 'neutral', 'shock'):
         M[f'lumpy_melt1_{f}'] = lumpy(f, 1)
         M[f'lumpy_melt2_{f}'] = lumpy(f, 2)
