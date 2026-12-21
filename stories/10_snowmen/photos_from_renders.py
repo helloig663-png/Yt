@@ -11,7 +11,7 @@ YEARS = (1970, 1984, 1997, 2011, 2025)
 for k in range(5):
     im = Image.open(f'{src}/still_{k * 0.5 + 0.25:.2f}.jpg').convert('RGB')
     W, H = im.size
-    top = int(H * (0.19 if k == 0 else 0.27))
+    top = int(H * 0.27)
     im = im.crop((0, top, W, top + int(W * 0.75)))
     age = (1.0, 0.75, 0.5, 0.25, 0.0)[k]                      # how old the print is
     sep = ImageOps.colorize(ImageOps.grayscale(im), (52, 34, 20), (246, 228, 196))

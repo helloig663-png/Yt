@@ -274,8 +274,8 @@ def zzz(t0, t1, mouth, k=1.0):
             tj = t + j * 0.45
             if tj > t1:
                 break
-            p0 = [mouth[0] + 0.2 * k, mouth[1] + 0.1 * k, mouth[2]]
-            pplace(tj, pid, p0, yaw=0, scale=(0.5 + 0.35 * j) * k)
+            p0 = [mouth[0] + 0.5 * k, mouth[1] + 0.4 * k, mouth[2]]
+            pplace(tj, pid, p0, yaw=0, scale=(0.4 + 0.25 * j) * k)
             pmove(tj, pid, [p0[0] + (0.5 + 0.3 * j) * k, p0[1] + (1.5 + 0.4 * j) * k, p0[2]], 1.2, ease='out')
             hide(tj + 1.2, pid)
         t += 1.6
@@ -403,7 +403,7 @@ pplace(t, 'hdoor', [-17.26, 0.8, 26.85], yaw=0)
 for j, ((x, z), m) in enumerate(STREET_SM):
     pplace(t, f'st{j}', [x, LY, z], yaw=180 if z < 0 else 0)
 tw = W(0, 'alive')
-zzz(t + 0.2, tw - 0.2, pworld([POLICE[0], LY, POLICE[1]], 180, [0.4, 7.0, -1.15]), k=1.2)
+zzz(t + 0.2, tw - 0.2, pworld([POLICE[0], LY, POLICE[1]], 180, [1.4, 8.4, -0.9]), k=0.7)
 shot('S01 in this world, on the first night of winter (snow falling past a sleeping giant snowman, push in on its face)', t,
      cam([POLICE[0] + 1.0, 7.4, POLICE[1] + 7.0], [POLICE[0], 7.4, POLICE[1]]), cam([POLICE[0] + 0.6, 7.5, POLICE[1] + 3.6], [POLICE[0], 7.5, POLICE[1]]), fov=(52, 44), ease='in')
 model(tw - 0.1, 'police', 'police_happy'); fx(tw - 0.1, 'magic'); kick(tw - 0.05, 0.2, 0.3)
@@ -490,13 +490,13 @@ t = S(7)
 for who in ('kid2', 'kid3'):
     place(t, who, *OFF, 0)
 hide(t, 'cakes'); model(t, 'chef', 'chef_melt1_sad'); limb(t, 'chef', 'head', [0, 0, 0], d=0.01)
-pplace(t, 'sun', [CHEF[0] + 60.0, 20.0, CHEF[1] + 300.0], scale=40); pmove(t, 'sun', [CHEF[0] + 60.0, 150.0, CHEF[1] + 300.0], E(7) - t, ease='out')
+pplace(t, 'sun', [CHEF[0] + 6.0, 34.0, CHEF[1] + 44.0], scale=7); pmove(t, 'sun', [CHEF[0] + 6.0, 62.0, CHEF[1] + 44.0], E(7) - t, ease='out')
 light(t, 'dusk'); light(t + 0.1, 'thaw', d=1.6)
 tm = W(7, 'melts')
 model(tm, 'chef', 'chef_melt2_sad'); fx(tm, 'drip'); fx(tm + 0.3, 'drip')
 drips(t, E(7) - t + 0.4, 'chef', [[0.9, 2.6, -0.5], [-0.8, 3.0, -0.4], [0.4, 4.4, -0.6], [-0.3, 1.3, -1.2]], n=30)
 shot('S08 when the sun comes out (looking up past the chef at the blazing sun)', t,
-     cam([CHEF[0] - 3.0, 1.2, CHEF[1] - 7.0], [CHEF[0] + 6.0, 30.0, CHEF[1] + 300.0]), cam([CHEF[0] - 3.0, 1.4, CHEF[1] - 7.0], [CHEF[0] + 6.0, 70.0, CHEF[1] + 300.0]), fov=(66, 62), ease='inout')
+     cam([CHEF[0] + 1.0, 1.2, CHEF[1] - 7.0], [CHEF[0] + 5.0, 38.0, CHEF[1] + 44.0]), cam([CHEF[0] + 1.0, 1.4, CHEF[1] - 7.0], [CHEF[0] + 5.0, 58.0, CHEF[1] + 44.0]), fov=(72, 68), ease='inout')
 shot('S08b ...every snowman melts (the chef slumping into a puddle)', tm - 0.35,
      cam([CHEF[0] - 2.4, 4.2, CHEF[1] - 9.4], [CHEF[0], 2.6, CHEF[1]]), cam([CHEF[0] - 2.0, 3.6, CHEF[1] - 8.0], [CHEF[0], 2.2, CHEF[1]]), fov=(58, 52), ease='out')
 
@@ -581,7 +581,7 @@ t = S(18)
 anim(t, 'tess', 'pointlaugh', E(18) - t + 0.3)
 face(t, 'ren', 'sad'); turn(t, 'ren', yaw_to(LUMPY[0] + 2.6, LUMPY[1] + 0.8, TS[0], TS[1]), d=0.4)
 shot('S19 "Ren, your snowman looks sick." (over Tess\'s shoulder: Lumpy and Ren, both sad)', t,
-     cam([TS[0] - 2.4, 4.6, TS[1] + 1.6], A('ren', 4.2)), cam([TS[0] - 1.8, 4.5, TS[1] + 1.2], A('ren', 4.2)), fov=(48, 44), ease='in')
+     cam([TS[0] - 5.4, 4.8, TS[1] - 2.2], A('ren', 4.2)), cam([TS[0] - 5.0, 4.7, TS[1] - 2.1], A('ren', 4.2)), fov=(46, 42), ease='in')
 
 # ---------------------------------------------------------------- 19. at midnight, the whole street came alive
 t = S(19)
@@ -692,12 +692,12 @@ shot('S28b ...the only chimney that never smokes (tilt up the roofs: smoke from 
      cam([-6.0, 20.0, -14.0], [-6.0, 28.0, 32.0]), cam([-6.0, 24.0, -16.0], [-5.0, 31.0, 32.0]), fov=(72, 68), ease='inout')
 t = S(28)
 place(t, 'n1', *OFF, 0); hide(t, 'shovel')
-place(t, 'kid1', -14.6, 10.4, 180, h=0.0); face(t, 'kid1', 'scared')
+place(t, 'kid1', -15.6, 10.4, 180, h=0.0); face(t, 'kid1', 'scared')
 place(t, 'kid3', -11.4, 10.2, 190, h=0.0); face(t, 'kid3', 'smug'); anim(t, 'kid3', 'point', 3.0)
-place(t, 'tess', -8.2, 10.6, 170, h=0.0); face(t, 'tess', 'scared')
+place(t, 'tess', -7.2, 10.6, 170, h=0.0); face(t, 'tess', 'scared')
 fx(t + 0.3, 'whisper') if False else fx(t + 0.3, 'wind')
 shot('S29 the kids say she\'s a witch who can\'t feel the cold (the kids huddled on the sidewalk, staring at her house)', t,
-     cam([-11.4, 4.0, 20.6], [-11.4, 3.0, 10.4]), cam([-11.4, 3.8, 19.4], [-11.4, 3.0, 10.4]), fov=(62, 56), ease='inout')
+     cam([-11.4, 4.4, 19.2], [-11.4, 3.0, 10.4]), cam([-11.4, 4.2, 18.6], [-11.4, 3.0, 10.4]), fov=(72, 66), ease='inout')
 
 # ---------------------------------------------------------------- 29-32. pointed all night; next morning still pointing; I turned him around; he turned right back
 t = S(29)
@@ -741,33 +741,34 @@ model(ts_, 'police', 'police_neutral')
 shot('S34 the second night, Tess\'s snowman stopped writing tickets (the ticket book drops into the snow)', t,
      cam([POLICE[0] - 1.0, 6.0, POLICE[1] + 12.0], [POLICE[0] - 2.0, 6.0, POLICE[1]]), cam([POLICE[0] - 2.4, 4.4, POLICE[1] + 9.6], [HAND_P[0], 2.4, HAND_P[2]]), fov=(60, 56), ease='inout')
 t = S(34)
-py = yaw_side(*POLICE, *HOUSE_H)
+py = yaw_to(*POLICE, *HOUSE_H)
 pmove(t, 'police', [POLICE[0], LY, POLICE[1]], 0.6, yaw=py, ease='inout'); hide(t, 'pad')
-limb(t + 0.3, 'police', 'head', [0, -90, 0], d=0.6); limb(t + 0.6, 'police', 'armR', [0, 0, -22], d=0.35, ease='out'); fx(t + 0.6, 'sting')
+limb(t + 0.6, 'police', 'armR', [0, 90, 0], d=0.35, ease='out'); fx(t + 0.6, 'sting')
 shot('S35 and pointed at Mrs. Holloway\'s house (the giant turns and points)', t,
      cam([POLICE[0] + 8.0, 5.0, POLICE[1] + 12.0], [POLICE[0], 6.0, POLICE[1]]), cam([POLICE[0] + 6.0, 5.4, POLICE[1] + 11.0], [POLICE[0] + 1.0, 6.4, POLICE[1]]), fov=(58, 52), ease='inout')
 t = S(35)
-cy_ = yaw_side(*CHEF, *HOUSE_H)
+cy_ = yaw_to(*CHEF, *HOUSE_H)
 model(t, 'chef', 'chef_neutral')
-pmove(t, 'chef', [CHEF[0], LY, CHEF[1]], 0.4, yaw=cy_, ease='inout'); limb(t + 0.2, 'chef', 'head', [0, -90, 0], d=0.4); limb(t + 0.4, 'chef', 'armR', [0, 0, -22], d=0.3, ease='out')
+pmove(t, 'chef', [CHEF[0], LY, CHEF[1]], 0.4, yaw=cy_, ease='inout'); limb(t + 0.2, 'chef', 'head', [0, 0, 0], d=0.2); limb(t + 0.4, 'chef', 'armR', [0, 90, 0], d=0.3, ease='out')
 fx(t + 0.4, 'thunk')
 shot('S36 then the chef (snap onto the chef pointing)', t - 0.05,
-     cam(front_cam(*CHEF, cy_, 7.0, 4.6, side=1.0), [CHEF[0], 4.4, CHEF[1]]), cam(front_cam(*CHEF, cy_, 6.0, 4.6, side=1.4), [CHEF[0], 4.4, CHEF[1]]), fov=(52, 48), ease='snap')
+     cam(front_cam(*CHEF, cy_, 8.0, 4.6, side=-3.0), [CHEF[0], 4.0, CHEF[1]]), cam(front_cam(*CHEF, cy_, 7.0, 4.6, side=-3.4), [CHEF[0], 4.0, CHEF[1]]), fov=(56, 50), ease='snap')
 t = S(36)
-ry_ = yaw_side(*ROBE, *HOUSE_H)
+ry_ = yaw_to(*ROBE, *HOUSE_H)
 model(t, 'robe', 'robe_neutral'); limb(t, 'robe', 'head', [0, 0, 0], d=0.2)
-pmove(t, 'robe', [ROBE[0], LY, ROBE[1]], 0.4, yaw=ry_, ease='inout'); limb(t + 0.25, 'robe', 'head', [0, -90, 0], d=0.4); limb(t + 0.4, 'robe', 'armR', [0, 0, -22], d=0.3, ease='out')
+pmove(t, 'robe', [ROBE[0], LY, ROBE[1]], 0.4, yaw=ry_, ease='inout'); limb(t + 0.4, 'robe', 'armR', [40, 90, 0], d=0.3, ease='out')
 fx(t + 0.4, 'thunk')
 shot('S37 then the bathrobe (even the sleeper wakes and points)', t - 0.05,
-     cam(front_cam(*ROBE, ry_, 7.0, 4.4, side=1.0), [ROBE[0], 4.2, ROBE[1]]), cam(front_cam(*ROBE, ry_, 6.0, 4.4, side=1.4), [ROBE[0], 4.2, ROBE[1]]), fov=(52, 48), ease='snap')
+     cam(front_cam(*ROBE, ry_, 8.0, 4.4, side=-3.0), [ROBE[0], 3.8, ROBE[1]]), cam(front_cam(*ROBE, ry_, 7.0, 4.4, side=-3.4), [ROBE[0], 3.8, ROBE[1]]), fov=(56, 50), ease='snap')
 t = S(37)
-for j, ((x, z), m) in enumerate(STREET_SM):
-    yy = yaw_side(x, z, *HOUSE_H)
+NEAR = [(-30.0, -16.6), (-24.0, -17.2), (-1.0, -16.6), (5.0, -17.0), (11.0, -16.4), (-32.0, 17.0), (2.0, 16.8)]
+for j, ((x, z), (_, m)) in enumerate(zip(NEAR, STREET_SM)):
+    yy = yaw_to(x, z, *HOUSE_H)
     pplace(t, f'st{j}', [x, LY, z], yaw=yy); model(t, f'st{j}', m.replace('_happy', '_neutral'))
-    limb(t, f'st{j}', 'armL', [0, 0, 0], d=0.01); limb(t, f'st{j}', 'head', [0, -90, 0], d=0.01); limb(t, f'st{j}', 'armR', [0, 0, -22], d=0.01)
+    limb(t, f'st{j}', 'armL', [0, 0, 0], d=0.01); limb(t, f'st{j}', 'head', [0, 0, 0], d=0.01); limb(t, f'st{j}', 'armR', [0, 90, 0], d=0.01)
 fx(t, 'riser'); fx(E(37) - 0.4, 'sting')
 shot('S38 by the third night, every snowman on our street was pointing at that house (crane up high: every arm aimed at one dark house)', t,
-     cam([-12.0, 5.0, 16.0], [-14.0, 3.0, -16.0]), cam([-12.0, 26.0, 19.0], [-22.0, 0.0, -16.0]), fov=(62, 70), ease='inout')
+     cam([-12.0, 6.0, 15.0], [-12.0, 3.0, -16.0]), cam([-12.0, 24.0, 22.0], [-12.0, 0.0, -14.0]), fov=(66, 74), ease='inout')
 
 # ---------------------------------------------------------------- 38-41. the weatherman: "Big warm front coming. Melting Day is tomorrow." Two whole months early.
 t = S(38)
@@ -805,11 +806,11 @@ for j in range(len(STREET_SM)):
 model(t, 'police', 'police_melt1_sad'); limb(t, 'police', 'head', [0, 0, 0], d=0.01); limb(t, 'police', 'armR', [0, 0, 0], d=0.01)
 pplace(t, 'police', [POLICE[0], LY, POLICE[1]], yaw=180)
 model(t, 'lumpy', 'lumpy_melt1_sad'); limb(t, 'lumpy', 'head', [0, -90, 0], d=0.01); limb(t, 'lumpy', 'armR', [0, 0, -22], d=0.01)
-pplace(t, 'sun', [-70.0, 10.0, 320.0], scale=40); pmove(t, 'sun', [-70.0, 110.0, 320.0], E(42) - t + 0.6, ease='out')
+pplace(t, 'sun', [-20.0, 38.0, 70.0], scale=9); pmove(t, 'sun', [-20.0, 70.0, 70.0], E(42) - t + 0.6, ease='out')
 light(t, 'dusk'); light(t + 0.1, 'thaw', d=E(42) - t)
 fx(t, 'riser'); fx(t + 0.6, 'drip')
 shot('S43 the next morning, the sun came out (the sun blazing over the roofs, icicles dripping)', t,
-     cam([-8.0, 2.4, -6.0], [-36.0, 14.0, 60.0]), cam([-8.0, 2.8, -6.0], [-40.0, 26.0, 60.0]), fov=(64, 60), ease='inout')
+     cam([-10.0, 2.4, -8.0], [-15.0, 24.0, 60.0]), cam([-10.0, 2.8, -8.0], [-17.0, 40.0, 60.0]), fov=(72, 68), ease='inout')
 t = S(43)
 hide(t, 'sun')
 place(t, 'tess', POLICE[0] + 2.4, POLICE[1] + 2.6, 160, h=LAWN); face(t, 'tess', 'sad'); anim(t, 'tess', 'sob', E(43) - t + 0.6); tears(t, 'tess', E(43) - t + 0.6)
@@ -874,7 +875,7 @@ shot('S50 he didn\'t stop (behind him: up her walkway toward the dark porch)', t
 # ---------------------------------------------------------------- 51-55. the door; there she was; "Well, don't just stand there. Get him inside before he drips on my carpet."
 t = S(51)
 pplace(t, 'lumpy', [-15.0, 0.85, 25.15], yaw=180); limb(t, 'lumpy', 'armL', [0, -90, 0], d=0.4)
-place(t, 'ren', -18.6, 22.6, 160, h=0.8); face(t, 'ren', 'scared')
+place(t, 'ren', -21.4, 21.0, 150, h=0.8); face(t, 'ren', 'scared')
 tk_ = W(51, 'knocked')
 for q in range(3):
     limb(tk_ + q * 0.28, 'lumpy', 'armL', [0, -80, 0], d=0.12); limb(tk_ + q * 0.28 + 0.14, 'lumpy', 'armL', [0, -93, 0], d=0.12)
@@ -893,7 +894,7 @@ limb(t, 'lumpy', 'armL', [0, 0, 0], d=0.5)
 place(t, 'holloway', -15.6, 27.8, 0, h=0.7); face(t, 'holloway', 'neutral')
 tsw = W(53, 'sweaters')
 shot('S53 and there she was (tilt up from her fuzzy boots)', t,
-     cam([-17.0, 1.6, 22.4], [-15.6, 1.4, 27.8]), cam([-17.0, 3.2, 22.2], [-15.6, 4.8, 27.8]), fov=(52, 46), ease='inout')
+     cam([-18.6, 3.0, 22.8], [-15.6, 3.0, 27.8]), cam([-18.4, 3.4, 23.2], [-15.6, 4.8, 27.8]), fov=(54, 48), ease='inout')
 shot('S53b ...wearing four sweaters and a scarf (her face, glasses, red nose)', tsw - 0.3,
      cam([-16.8, 5.0, 22.8], A('holloway', 4.8)), cam([-16.6, 5.0, 23.6], A('holloway', 4.8)), fov=(46, 42), ease='in')
 t = S(54)
@@ -988,15 +989,15 @@ pplace(t, 'barth', [X3 + 28.0, 0.25, -22.0], yaw=yaw_to(X3 + 28.0, -22.0, X3 + 2
 limb(t + 0.1, 'barth', 'armL', [0, 0, 40], d=0.25); limb(t + 0.35, 'barth', 'armL', [0, 0, 10], d=0.25); limb(t + 0.6, 'barth', 'armL', [0, 0, 40], d=0.25)
 model(t, 'barth', 'barth_happy')
 shot('S64 one in the corner waved (across the room: a tiny figure in the corner lamp light waves)', t,
-     cam([X3 + 19.8, 5.6, -12.4], [X3 + 27.0, 1.6, -21.0]), cam([X3 + 20.6, 4.8, -13.4], [X3 + 27.4, 1.4, -21.4]), fov=(56, 48), ease='in')
+     cam([X3 + 18.0, 6.0, -19.6], [X3 + 27.0, 1.4, -21.6]), cam([X3 + 18.8, 5.2, -19.8], [X3 + 27.2, 1.4, -21.6]), fov=(58, 50), ease='in')
 t = S(65)
 shot('S65 a tiny old snowman in a red scarf (low and close: Bartholomew, cane, glasses, cap)', t,
      cam([X3 + 25.6, 1.6, -18.8], [X3 + 28.0, 1.4, -22.0]), cam([X3 + 26.2, 1.7, -19.6], [X3 + 28.0, 1.5, -22.0]), fov=(46, 40), ease='in')
 t = S(66)
 place(t, 'ren', X3 + 20.4, -15.0, 135, h=0.0)
-place(t, 'holloway', X3 + 25.6, -19.4, yaw_to(X3 + 25.6, -19.4, X3 + 28.0, -22.0), h=0.0); face(t, 'holloway', 'happy'); anim(t, 'holloway', 'kneel', E(68) - t + 0.4)
+place(t, 'holloway', X3 + 25.2, -20.4, yaw_to(X3 + 25.2, -20.4, X3 + 27.0, -12.6), h=0.0); face(t, 'holloway', 'happy'); anim(t, 'holloway', 'hand_out', E(66) - t + 0.4)
 shot('S66 "That\'s Bartholomew." (she kneels beside him, proud)', t,
-     cam([X3 + 24.8, 3.4, -14.0], [X3 + 26.8, 2.2, -21.0]), cam([X3 + 25.2, 3.2, -14.8], [X3 + 26.9, 2.2, -21.0]), fov=(58, 52), ease='inout')
+     cam([X3 + 27.0, 4.0, -12.6], [X3 + 26.4, 2.8, -21.0]), cam([X3 + 27.0, 3.8, -13.6], [X3 + 26.4, 2.8, -21.0]), fov=(60, 54), ease='inout')
 t = S(67)
 shot('S67 "I built him when I was seven." (the 1970 snapshot on her hall wall: the little girl and her snowman)', t,
      cam([X1 - W1 / 2 + 3.6 if False else X1 - 13.0 + 3.4, 7.6, -10.0], [X1 - 13.0, 7.6, -10.0]), cam([X1 - 13.0 + 2.8, 7.6, -10.0], [X1 - 13.0, 7.6, -10.0]), fov=(42, 38), ease='in')
@@ -1012,7 +1013,7 @@ t = S(69)
 place(t, 'holloway', X3 + 25.0, -19.4, 90, h=0.0); face(t, 'holloway', 'smile')
 place(t, 'ren', X3 + 21.0, -19.4, 270, h=0.0); face(t, 'ren', 'neutral'); anim(t, 'ren', 'hand_out', E(69) - t + 0.3)
 shot('S69 I asked her why she never told anyone (two-shot, side on)', t,
-     cam([X3 + 23.0, 4.6, -10.6], [X3 + 23.0, 3.8, -19.4]), cam([X3 + 23.0, 4.4, -11.6], [X3 + 23.0, 3.8, -19.4]), fov=(56, 52), ease='inout')
+     cam([X3 + 23.0, 4.8, -7.6], [X3 + 23.0, 3.8, -19.4]), cam([X3 + 23.0, 4.6, -8.6], [X3 + 23.0, 3.8, -19.4]), fov=(58, 54), ease='inout')
 t = S(70)
 anim(t, 'holloway', 'shrug', 1.4); face(t, 'holloway', 'neutral')
 shot('S70 she just shrugged (on her)', t,
@@ -1083,7 +1084,7 @@ pplace(t, 'st4', [-24.6, 0.2, -9.0], yaw=180, scale=0.4); pmove(t + 0.1, 'st4', 
 pplace(t, 'st5', [-6.6, 0.2, -9.6], yaw=180, scale=0.4); pmove(t + 0.1, 'st5', [-9.6, 0.2, -0.6], 2.8, yaw=150, stomp=0.12, freq=2.6)
 fx(t + 0.2, 'laugh')
 shot('S76 now on Melting Day, nobody cries (kids laughing, little snowmen hopping along beside them)', t,
-     cam([-15.0, 5.4, 12.0], [-15.0, 2.0, -4.0]), cam([-15.0, 5.0, 10.6], [-15.0, 2.0, -3.0]), fov=(64, 60), ease='inout')
+     cam([-15.0, 5.6, 15.0], [-15.0, 2.0, -4.0]), cam([-15.0, 5.2, 13.6], [-15.0, 2.0, -3.0]), fov=(70, 66), ease='inout')
 t = S(77)
 for who in ('kid2', 'kid3'):
     place(t, who, *OFF, 0)
