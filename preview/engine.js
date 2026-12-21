@@ -103,12 +103,13 @@ function materialTexture(mat, color) {
       speckle(g, S, 26000, R, 0.12, 1.6); blotches(g, S, 50, R, 0.07, 0.05, 70);
       for (let k = 0; k < 14; k++) { g.strokeStyle = 'rgba(0,0,0,0.05)'; g.lineWidth = 3; g.beginPath(); const y = R() * S; g.moveTo(0, y); g.bezierCurveTo(S / 3, y + 12, S * 2 / 3, y - 12, S, y); g.stroke(); }
     });
-  } else if (mat === 'Snow') {          // packed snow: soft cold-blue hollows, fine grain, tiny glints
+  } else if (mat === 'Snow') {          // packed snow: cold-blue hollows, pressed hand marks, coarse grain, ice crystals
     t = canvasTex(512, (g, S) => {
       g.fillStyle = base; g.fillRect(0, 0, S, S);
-      for (let i = 0; i < 70; i++) { const x = R() * S, y = R() * S, r = 14 + R() * 60; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(150,175,215,${0.05 + R() * 0.07})`); gr.addColorStop(1, 'rgba(150,175,215,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
-      speckle(g, S, 14000, R, 0.05, 1.4);
-      for (let i = 0; i < 500; i++) { g.fillStyle = `rgba(255,255,255,${0.5 + R() * 0.5})`; g.fillRect(R() * S, R() * S, 1.5, 1.5); }
+      for (let i = 0; i < 110; i++) { const x = R() * S, y = R() * S, r = 10 + R() * 70; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(140,168,215,${0.08 + R() * 0.12})`); gr.addColorStop(1, 'rgba(140,168,215,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, 2 * r, 2 * r); }
+      for (let i = 0; i < 26; i++) { const x = R() * S, y = R() * S, w = 18 + R() * 40; g.fillStyle = `rgba(120,150,200,${0.06 + R() * 0.06})`; g.beginPath(); g.ellipse(x, y, w, w * 0.45, R() * 3, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,255,255,0.35)'; g.lineWidth = 1.5; g.beginPath(); g.ellipse(x - 2, y - 2, w, w * 0.45, R() * 3, 3.6, 5.6); g.stroke(); }   // pats and hand marks
+      for (let i = 0; i < 30000; i++) { const v = R(); g.fillStyle = v < 0.5 ? `rgba(110,135,180,${0.08 + R() * 0.1})` : `rgba(255,255,255,${0.2 + R() * 0.3})`; const sz = 1 + R() * 2.2; g.fillRect(R() * S, R() * S, sz, sz); }   // grain
+      for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(${R() < 0.3 ? '200,230,255' : '255,255,255'},1)`; const x = R() * S, y = R() * S; g.fillRect(x, y, 1.6, 1.6); }   // crystals
     });
   } else if (mat === 'Ice') {           // clear blue ice: streaks and frosted cracks
     t = canvasTex(512, (g, S) => {
@@ -269,8 +270,8 @@ function masonry(g, S, R, color, bump) {
 }
 const _bumpCache = new Map();
 function materialBump(mat, color) {
-  if (mat === 'Snow') {   // soft lumpy packed snow
-    if (!_bumpCache.has('Snow')) { const R = rng(77); const t = canvasTex(256, (g, S) => { g.fillStyle = '#808080'; g.fillRect(0, 0, S, S); for (let i = 0; i < 260; i++) { const x = R() * S, y = R() * S, r = 6 + R() * 22, v = Math.round(100 + R() * 60); const h = g.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, `rgba(${v},${v},${v},0.6)`); h.addColorStop(1, `rgba(${v},${v},${v},0)`); g.fillStyle = h; g.fillRect(x - r, y - r, 2 * r, 2 * r); } }); t.colorSpace = THREE.NoColorSpace; _bumpCache.set('Snow', t); }
+  if (mat === 'Snow') {   // lumpy packed snow: big soft lumps + coarse grain
+    if (!_bumpCache.has('Snow')) { const R = rng(77); const t = canvasTex(512, (g, S) => { g.fillStyle = '#808080'; g.fillRect(0, 0, S, S); for (let i = 0; i < 420; i++) { const x = R() * S, y = R() * S, r = 8 + R() * 46, v = Math.round(90 + R() * 80); const h = g.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, `rgba(${v},${v},${v},0.55)`); h.addColorStop(1, `rgba(${v},${v},${v},0)`); g.fillStyle = h; g.fillRect(x - r, y - r, 2 * r, 2 * r); } for (let i = 0; i < 26000; i++) { const v = Math.round(60 + R() * 140); g.fillStyle = `rgba(${v},${v},${v},0.5)`; g.fillRect(R() * S, R() * S, 1.5, 1.5); } }); t.colorSpace = THREE.NoColorSpace; _bumpCache.set('Snow', t); }
     return _bumpCache.get('Snow');
   }
   if (mat !== 'Cobblestone') return null;
@@ -308,10 +309,10 @@ function makeMaterial(color, mat, transp) {
   if (mat === 'Glass') { m.envMapIntensity = 1.0; }
   if (mat === 'Gold') { m.envMap = goldEnv(); m.envMapIntensity = 1.0; m.emissive = rgb(color.map((v) => v * 0.06)); }
   if (mat === 'Shiny') { m.envMap = goldEnv(); m.envMapIntensity = 0.35; }
-  if (mat === 'Snow') { m.emissive = rgb(color.map((v) => v * 0.1)); }   // snow never goes mud-grey in the shade
+  if (mat === 'Snow') { m.emissive = rgb(color.map((v) => v * 0.06)); m.roughness = 0.82; }   // snow never goes mud-grey in the shade, but keeps its form
   if (mat === 'Ice') { m.envMap = goldEnv(); m.envMapIntensity = 0.55; }
   if (mat === 'LeadGlass') { m.emissive = new THREE.Color(1, 1, 1); m.emissiveMap = map; m.emissiveIntensity = 0.45; }   // old glass catching the sky: never a black hole
-  const bump = materialBump(mat, color); if (bump) { m.bumpMap = bump; m.bumpScale = mat === 'Snow' ? 1.2 : 3.0; }   // carved depth on castle stone
+  const bump = materialBump(mat, color); if (bump) { m.bumpMap = bump; m.bumpScale = mat === 'Snow' ? 2.4 : 3.0; }   // carved depth on castle stone
   if (transp) { m.transparent = true; m.opacity = 1 - transp; if (mat === 'Glass' || transp > 0.5) m.depthWrite = false; } // see-through glass must not hide what's inside it
   return m;
 }
@@ -1109,8 +1110,12 @@ export async function init() {
   PRESETS.moon = { ...PRESETS.night, amb: 0.7, sun: 0.9, exp: 1.05 };       // a darker moonlit street than 'night'
   PRESETS.goldstorm = { ...PRESETS.day, gold: 1, sun: 1.7, sunCol: new THREE.Color(1.0, 0.8, 0.42), amb: 1.0, sky: new THREE.Color(0xf4cf6a), gnd: new THREE.Color(0x6a5a2a), fog: new THREE.Color(0.86, 0.72, 0.4), near: 50, far: 380, exp: 1.12 };   // story 09: yellow clouds raining gold
   PRESETS.goldnight = { ...PRESETS.moon, night: 0.68, gold: 1, sky: new THREE.Color(0x8a7650), fog: new THREE.Color(0.2, 0.16, 0.09), amb: 0.85, exp: 1.08 };   // the night under the gold storm: dark golden clouds, not a black sky
+  PRESETS.winter = { ...PRESETS.day, sun: 2.6, sunCol: new THREE.Color(1.0, 0.94, 0.86), amb: 1.05, sky: new THREE.Color(0xdfe9f6), gnd: new THREE.Color(0xc2cad8) };   // a cold bright winter day: snow bounces light up
+  PRESETS.snownight = { ...PRESETS.night, sun: 0.9, amb: 1.0, exp: 1.0, lamps: 0.18, gnd: new THREE.Color(0x3a4468), sky: new THREE.Color(0x5a6aa8) };   // a winter night: the snow glows blue under the moon
+  PRESETS.thaw = { ...PRESETS.day, sun: 3.6, sunCol: new THREE.Color(1.0, 0.82, 0.58), amb: 0.95, sky: new THREE.Color(0xbfdcff), gnd: new THREE.Color(0xa8a890) };   // the warm front: hot yellow sun
+  PRESETS.icein = { ...PRESETS.nightin, amb: 0.75, sun: 0.4, sky: new THREE.Color(0xa8c4e8), gnd: new THREE.Color(0x5a6a88), exp: 1.0 };   // Mrs. Holloway's freezing house: cold blue fill
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
-  PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
+  PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
   const lightKeys = story.actions.filter((a) => a.a === 'light').sort((a, b) => a.t - b.t);
   const lampLights = mapInfo.lamps.filter((p) => Math.abs(p[0]) < 260).map((p) => {
     const l = new THREE.PointLight(0xffd9a0, 0, 36, 1.2); l.position.set(p[0], p[1] - 0.6, p[2]); scene.add(l); return l;
