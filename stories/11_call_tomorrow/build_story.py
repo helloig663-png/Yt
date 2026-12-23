@@ -14,7 +14,6 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, '..', '..')
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
-sys.path.insert(0, HERE)
 from layers import coat, ring, sleeves, vest, zip_edges   # noqa: E402
 
 cast = json.load(open(os.path.join(HERE, 'cast_actors.json')))
@@ -442,6 +441,7 @@ shot('S06 my mom\'s said (Mom at the table with her phone, a tuna sandwich in fr
      cam([-3.2, 6.0, -30.6], [-5.0, 4.0, -38.4]), cam([-3.6, 5.6, -31.8], [-5.0, 4.0, -38.2]), fov=(52, 48), ease='inout')
 tq = W(3, "Don't")
 face(tq, 'mom', 'shock'); fx(tq, 'womp')
+smoke(tq, [-4.2, 3.9, -36.6], d=1.2, n=8, size=0.6, color=[0.45, 0.8, 0.25])
 shot('S07 "Don\'t eat the tuna." (snap down to the sandwich, a green whiff rising, Mom staring at it)', tq - 0.04,
      cam([-3.4, 4.7, -32.6], [-4.8, 3.7, -37.2]), cam([-3.9, 4.4, -33.4], [-4.8, 3.6, -37.2]), fov=(50, 46), ease='snap')
 
@@ -474,7 +474,7 @@ shot('S10 my best friend Milo\'s just said, "Bring an umbrella" (Milo grinning a
      cam([MX + 1.6, 5.0, 2.6], [MX, 4.9, MZ]), cam([MX + 0.8, 5.0, -0.2], [MX, 5.0, MZ]), fov=(58, 54), ease='inout')
 light(ta, 'nightin'); off(ta, 'k1', 'k4'); hide(ta, 'umb')
 place(ta, 'milo', X1 - 11.0, 1.1, 282); face(ta, 'milo', 'smug'); pose(ta + 0.1, 'milo', E(5) - ta + 0.5, 0.3, lSz=-1.45, lSx=0.2, neckX=0.1, rSz=0.5, rSx=-0.2)
-fx(ta + 0.25, 'ding')
+fx(ta + 0.25, 'ding'); sparkle(ta + 0.3, [X1 - 12.6, 6.8, -2.0], n=22, radius=1.3, color=[1, 0.9, 0.5])
 shot('S11 and he still brags about staying dry (his umbrella in a glass case with a gold plaque, Milo showing it off)', ta - 0.04,
      cam([X1 - 1.2, 6.2, -1.6], [X1 - 12.0, 5.4, -0.1]), cam([X1 - 2.2, 5.9, -1.2], [X1 - 12.0, 5.4, -0.1]), fov=(58, 55), ease='inout')
 
@@ -504,6 +504,7 @@ lay(t, PARTY); family_party(t); hide(t, 'ph')
 for w_ in ('ren', 'mom', 'dad', 'bea'):
     face(t, w_, 'happy')
 anim(t, 'ren', 'cheer', 1.3); anim(t + 0.1, 'mom', 'cheer', 1.0); fx(t, 'cheer'); fx(t + 0.1, 'pop')
+sparkle(t + 0.1, [-3.0, 7.0, -38.0], n=30, radius=3.0, color=[1, 0.8, 0.4])
 shot('S14 I turned twelve last Friday (the whole kitchen: banner, balloons, cake, everyone cheering)', t,
      cam([-3.0, 7.4, -28.1], [-3.0, 5.2, -39.0]), cam([-3.0, 6.8, -29.6], [-3.0, 5.0, -39.0]), fov=(80, 74), ease='out')
 t = S(8)
@@ -995,8 +996,6 @@ for k_, s in enumerate(shots):
     s['d'] = round(max(0.3, nxt - s['t']), 3)
 for p_ in props.values():
     p_.pop('_note', None)
-import atmosphere   # noqa: E402  particles for every scene, placed on the finished shots
-atmosphere.add(actions, shots, {'buzz': W(9, 'buzzed'), 'snaps': W(4, 'snaps')}, None)
 
 base = json.load(open(os.path.join(ROOT, 'stories', '03_last_words', 'story.json')))
 look = dict(base['look'])
