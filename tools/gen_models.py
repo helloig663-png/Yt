@@ -1654,6 +1654,9 @@ _add_s09(M, P)         # story 09 Rain Is Gold: the hook, coins, sacks, signs, u
 _s117.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'stories', '10_snowmen'))
 from snow_models import add_models as _add_s10
 _add_s10(M, P)         # story 10 Snowmen: Lumpy, the police / chef / bathrobe snowmen and Bartholomew (one model per face)
+_s117.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'stories', '11_call_tomorrow'))
+from call_models import add_models as _add_s11
+_add_s11(M, P)         # story 11 Call From Tomorrow: phones, tablet, phone cake, party things, the lock door, pancakes, bikes, bus (needs: pip install shapely)
 
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

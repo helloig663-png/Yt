@@ -1,0 +1,1 @@
+{"map": "call_town", "frame": [1024, 640], "props": {"mat": {"model": "doormat", "pos": [-26, 0.24, -25.0], "yaw": 180}}, "actors": {}, "items": [{"label": "empty", "preset": "latenight", "pos": [-22.95, 4.75, -26.45], "look": [-24.6, 3.6, -14], "fov": 84}]}

@@ -368,7 +368,7 @@ function partGeometry(p) {
     g = new THREE.LatheGeometry(pts, 40); g.scale(sx, sy, sz);
   }
   else if (p.shape === 'Cylinder') {
-    g = new THREE.CylinderGeometry(sy / 2, sy / 2, sx, Math.max(20, Math.min(64, Math.round(sy * 2))));
+    g = new THREE.CylinderGeometry(sy / 2, sy / 2, sx, p.seg || Math.max(20, Math.min(64, Math.round(sy * 2))));
     const uv = g.attributes.uv, n = g.attributes.normal;     // textures at the same scale as on blocks (1 tile = 8 studs), not stretched round a tower
     for (let i = 0; i < uv.count; i++) { if (Math.abs(n.getY(i)) < 0.5) uv.setXY(i, uv.getX(i) * Math.PI * sy / 8, uv.getY(i) * sx / 8); else uv.setXY(i, uv.getX(i) * sy / 8, uv.getY(i) * sy / 8); }
     g.rotateZ(-Math.PI / 2);
@@ -462,7 +462,8 @@ function signPlane(p) {
   lines.forEach((ln, i) => g.fillText(ln, c.width / 2, c.height / 2 + (i - (lines.length - 1) / 2) * fs * 1.15, c.width * 0.92));
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
   const back = face === 'Back', top = face === 'Top';
-  const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * 0.96, (top ? sz : sy) * 0.92), new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, transparent: p.text.bg === null, depthWrite: p.text.bg !== null, polygonOffset: true, polygonOffsetFactor: -2,
+  const lit = p.text.screen;   // text.screen: a phone / tablet / monitor that lights itself: true colours day and night, right to the edge
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * (lit ? 1 : 0.96), (top ? sz : sy) * (lit ? 1 : 0.92)), lit ? new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(lit, lit, lit), fog: false, polygonOffset: true, polygonOffsetFactor: -2 }) : new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, transparent: p.text.bg === null, depthWrite: p.text.bg !== null, polygonOffset: true, polygonOffsetFactor: -2,
     emissive: p.text.glow ? 0xffffff : 0x000000, emissiveMap: p.text.glow ? tex : null, emissiveIntensity: p.text.glow || 0 }));   // text.glow: stained glass, glowing marks
   const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rot || [0, 0, 0]).map((d) => d * DEG), 'XYZ'));
   const off = new THREE.Vector3(0, top ? sy / 2 + 0.01 : 0, top ? 0 : (back ? 1 : -1) * (sz / 2 + 0.02)).applyQuaternion(q);
@@ -1144,8 +1145,9 @@ export async function init() {
   PRESETS.snownight = { ...PRESETS.night, sun: 0.9, amb: 1.0, exp: 1.0, lamps: 0.18, gnd: new THREE.Color(0x3a4468), sky: new THREE.Color(0x5a6aa8) };   // a winter night: the snow glows blue under the moon
   PRESETS.thaw = { ...PRESETS.day, sun: 3.6, sunCol: new THREE.Color(1.0, 0.82, 0.58), amb: 0.95, sky: new THREE.Color(0xbfdcff), gnd: new THREE.Color(0xa8a890) };   // the warm front: hot yellow sun
   PRESETS.icein = { ...PRESETS.nightin, amb: 0.75, sun: 0.4, sky: new THREE.Color(0xa8c4e8), gnd: new THREE.Color(0x5a6a88), exp: 1.0 };   // Mrs. Holloway's freezing house: cold blue fill
+  PRESETS.latenight = { ...PRESETS.night, night: 0.94, sun: 0.75, amb: 0.5, exp: 1.0, lamps: 0.3, fog: new THREE.Color(0.05, 0.06, 0.13) };   // a sleeping street: dim lamps, blue moonlight, lit windows stand out
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
-  PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
+  PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.latenight.mist = 0.35; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
   const lightKeys = story.actions.filter((a) => a.a === 'light').sort((a, b) => a.t - b.t);
   const lampLights = mapInfo.lamps.filter((p) => Math.abs(p[0]) < 260).map((p) => {
     const l = new THREE.PointLight(0xffd9a0, 0, 36, 1.2); l.position.set(p[0], p[1] - 0.6, p[2]); scene.add(l); return l;

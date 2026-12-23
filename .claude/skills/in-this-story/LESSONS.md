@@ -613,3 +613,13 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   hollow ledge under the quiff and a bald-looking crown. `tools/qa_hair.py` now checks meshes too, but it only finds chunks that touch
   nothing: it passed that clip, because its ends touched. The eye check is still needed.
 - `ActorBuilder.lua` skips `mesh` hair: in Roblox Studio these characters need a catalog hair (`outfit.hair`) or they are bald.
+- Props and places (story 11): `call_models.py` + `gen_map_call.py` (`--draft` skips the 80 s flicker fix while checking looks; the last
+  build must run without it). Screens = PIL picture + `text.screen` (lights itself, true colours, full bleed). The house is REALLY hollow:
+  the kitchen seen through the window is the kitchen we stand in. Doorbell footage and family photos are rendered from the cast
+  (`places.py` -> `places_sheet.py` -> `photos_from_renders.py` -> `make_assets.py`), never drawn. Several `places_sheet.py` can now run at once.
+- **"Improve snapped chain"**: a chain made of little blocks was not enough. `chain(path)` builds a real roller chain (figure-of-eight
+  plates, pins, rollers) along any path; broken = one end swinging off the cog, the rest pouring down into loops on the ground.
+- `latenight` = the quiet, scary street (dim lamps). `moon` / `night` light the road up like day next to a white house.
+- Look out for: mirrored text and numbers on models (front is -Z, so screen left = +x), hats floating above tall hair, people blocking
+  each other in posed photos, shade on faces, door props with light showing round the edges.
+- The user sent the voice before the props were approved (209.6 s raw = 2:30 at 1.4x, all words correct): save it and carry on.

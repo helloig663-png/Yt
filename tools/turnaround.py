@@ -38,7 +38,7 @@ def main():
         if 'prop' in it:
             pid = f'p{i}'
             pd = dict(it['prop'])
-            pd['pos'] = [x, 0.2 + y0, z]
+            pd['pos'] = [x - it.get('dx', 0), 0.2 + y0, z - it.get('dz', 0)]                # dx: the model's own centre line (a door hangs off its hinge)
             pd['yaw'] = it.get('yaw', 0)
             props[pid] = pd
             for limb, rot in (it.get('limbs') or {}).items():
@@ -58,7 +58,7 @@ def main():
                                        'attach': {'actor': aid, 'bone': at.get('bone', 'rhand'), 'offset': at.get('offset', [0, 0, 0]), 'rot': at.get('rot', [0, 0, 0])}}
         for k, ep in enumerate(it.get('props_extra', [])):
             dp = ep.get('dpos', [0, 0, 0])
-            props[f'ex{i}_{k}'] = {'model': ep['model'], 'scale': ep.get('scale', 1), 'pos': [x + dp[0], 0.2 + dp[1], z + dp[2]], 'yaw': ep.get('yaw', 0)}
+            props[f'ex{i}_{k}'] = {'model': ep['model'], 'scale': ep.get('scale', 1), 'pos': [x + dp[0], 0.2 + y0 + dp[1], z + dp[2]], 'yaw': ep.get('yaw', 0), 'colors': ep.get('colors', {})}
         for k, ex in enumerate(it.get('extra', [])):
             aid = f'x{i}_{k}'
             spec = dict(REN if ex.get('actor') == 'ren' else (ex['actor'] if isinstance(ex.get('actor'), dict) else ex['spec']))
@@ -74,7 +74,7 @@ def main():
             if v in ('back', '3/4 back') and 'prop' in it and not it.get('extra'):
                 # a prop's back, lit: a twin turned 180 deg toward the sun
                 pid = f'pb{i}_{v}'
-                pd = dict(it['prop']); pd['pos'] = [x, 0.2 + y0, z + 90]; pd['yaw'] = it.get('yaw', 0) + 180
+                pd = dict(it['prop']); pd['pos'] = [x + it.get('dx', 0), 0.2 + y0, z + 90]; pd['yaw'] = it.get('yaw', 0) + 180
                 props[pid] = pd
                 for limb, rot in (it.get('limbs') or {}).items():
                     actions.append({'t': 0, 'a': 'limb', 'prop': pid, 'limb': limb, 'rot': rot, 'd': 0.01})

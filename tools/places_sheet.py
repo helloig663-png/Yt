@@ -23,7 +23,7 @@ def main():
     out = args[1]
     cols = int(args[args.index('--cols') + 1]) if '--cols' in args else 4
     title = args[args.index('--title') + 1] if '--title' in args else ''
-    W, H = 540, 960
+    W, H = spec.get('frame', [540, 960])
     shots, actions, times = [], [], []
     for i, it in enumerate(spec['items']):
         t = i * 0.5
@@ -52,7 +52,7 @@ def main():
              'lighting': {'clockTime': 14.5}, 'look': look, 'bgm': 'youtube',
              'actors': actors or {'dummy': dict(REN, start=[2000, 2000, 0], num=None)},
              'props': props, 'shots': shots, 'actions': sorted(actions, key=lambda a: a['t']), 'sfx': [], 'captionChunks': [], 'captions': []}
-    tmp = os.path.join(ROOT, 'preview', '.places')
+    tmp = os.path.join(ROOT, 'preview', '.places', os.path.splitext(os.path.basename(out))[0])   # one folder per sheet: several can render at once
     os.makedirs(tmp, exist_ok=True)
     for f in os.listdir(tmp):
         if f.startswith('still_'):
@@ -73,7 +73,7 @@ def main():
         d.text((sheet.width // 2, 30), title, fill=(25, 25, 30), font=font, anchor='mm')
     for i, (it, t) in enumerate(zip(spec['items'], times)):
         r, c = divmod(i, cols)
-        im = Image.open(os.path.join(tmp, f'still_{t:.2f}.jpg')).resize((tw, th))
+        im = Image.open(os.path.join(tmp, f'still_{t:.2f}.jpg')).resize((tw, th if H > W else tw * H // W))
         x, y = 10 + c * (tw + 10), head + r * (th + 44)
         sheet.paste(im, (x, y))
         d.text((x + tw // 2, y + th + 18), it['label'], fill=(25, 25, 30), font=small, anchor='mm')
