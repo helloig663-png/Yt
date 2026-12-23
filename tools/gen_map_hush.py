@@ -32,6 +32,34 @@ R2 = random.Random(1212)
 GOLD = (214, 172, 76)
 WINDOWS = []
 FOLIAGE = []
+LEAFY = ((92, 152, 70), (76, 134, 64), (112, 168, 80))
+_fr = random.Random(77)
+
+
+def bloom_col(c):
+    """a flower colour close to c, never dead white or flat"""
+    return [max(0, min(255, round(v + _fr.uniform(-9, 7)))) for v in c]
+
+
+def flowers(x, y, z, cols, n=9, s=1.0, name='Flowers', kinds=('rose', 'daisy', 'cosmos'), h=0.95, spread=0.62, leaves=9, size=0.6):
+    """a real bouquet standing in a vase / pot whose mouth is at (x, y, z): curved stems, petal-by-petal flowers, arching leaves"""
+    st, bl, lv = [], [], []
+    for k in range(n):
+        a, u = k * 2.399963 + 0.6, math.sqrt((k + 0.35) / n)
+        q = u * spread * s
+        hy = (h - 0.42 * u * u + _fr.uniform(-0.05, 0.06)) * s
+        hx, hz = x + math.cos(a) * q, z + math.sin(a) * q
+        mx, mz, my = x + math.cos(a) * q * 0.42, z + math.sin(a) * q * 0.42, y + hy * 0.58
+        r0 = 0.024 * s
+        st += [[x + math.cos(a) * 0.05 * s, y - 0.12 * s, z + math.sin(a) * 0.05 * s, mx, my, mz, r0], [mx, my, mz, hx, y + hy, hz, r0]]
+        kd = kinds[k % len(kinds)]
+        bl.append([kd, hx, y + hy, hz, math.cos(a) * u * 0.8, 1.0, math.sin(a) * u * 0.8, size * s * (1.08 if kd == 'rose' else 1.0) * _fr.uniform(0.88, 1.1), bloom_col(cols[(k + k // len(cols)) % len(cols)])])
+    for k in range(leaves):
+        a = k * 2.399963
+        ln = s * _fr.uniform(0.62, 0.95)
+        lv.append([x + math.sin(a) * 0.08 * s, y - 0.06 * s, z + math.cos(a) * 0.08 * s, math.degrees(a), _fr.uniform(12, 38), ln, ln * 0.34, LEAFY[k % 3]])
+    FOLIAGE.append({'kind': 'bouquet', 'stems': [[round(v, 3) for v in q] for q in st], 'blooms': [[b[0], *[round(v, 3) for v in b[1:8]], b[8]] for b in bl], 'leaves': [[*[round(v, 3) for v in q[:7]], q[7]] for q in lv]})
+
 PINK, PINK2 = (250, 184, 206), (255, 212, 226)
 
 # ================================================================ HUSH LANE: pastel houses, cherry trees
@@ -125,9 +153,7 @@ def basket(x, z, side):
     for q in (-0.35, 0.35):
         add('Block', (0.04, 0.9, 0.04), (x + side * 1.3 + q, 6.85, z), (50, 52, 60), 'Metal', name='BasketChain')
     add('Lathe', (1.3, 0.7, 1.3), (x + side * 1.3, 6.2, z), (120, 78, 48), 'Burlap', profile=[[0, -0.5], [0.26, -0.44], [0.44, -0.1], [0.5, 0.5], [0, 0.5]], name='Basket')
-    for j in range(11):
-        a = j * 2.4
-        add('Ball', (0.46, 0.4, 0.46), (x + side * 1.3 + math.cos(a) * 0.17 * (j % 4), 6.65 + 0.07 * (j % 3), z + math.sin(a) * 0.17 * (j % 4)), [(250, 100, 140), (255, 216, 90), (96, 150, 78), (255, 250, 250)][j % 4], name='BasketBloom')
+    flowers(x + side * 1.3, 6.5, z, [(250, 100, 140), (255, 216, 90), (255, 250, 250), (180, 120, 230)], 13, 0.95, 'BasketFl', h=0.6, spread=0.85, leaves=14)
 
 
 LAMPS = sorted({(round(p['pos'][0], 2), round(p['pos'][2], 2)) for p in parts if p.get('name') == 'LampPole'})
@@ -144,9 +170,7 @@ for s_ in (-1, 1):
 add('Block', (3.4, 0.05, 2.2), (-20.5, 0.84, F + 1.9), (226, 74, 84), 'Fabric', name='PorchMat'), add('Block', (2.8, 0.06, 1.6), (-20.5, 0.845, F + 1.9), (250, 236, 206), 'Fabric', name='PorchMat')
 for x in (-23.6, -17.4):
     add('Lathe', (1.3, 1.2, 1.3), (x, 1.4, F + 1.5), (200, 104, 74), 'Concrete', profile=[[0, -0.5], [0.34, -0.5], [0.46, 0.3], [0.5, 0.32], [0.5, 0.5], [0, 0.5]], name='PorchPot')
-    for j in range(9):
-        a = j * 2.4
-        add('Ball', (0.7, 0.62, 0.7), (x + math.cos(a) * 0.2 * (j % 3), 2.3 + 0.16 * (j % 3), F + 1.5 + math.sin(a) * 0.2 * (j % 3)), [(84, 140, 70), (255, 250, 250), (250, 120, 150)][j % 3], name='PorchBloom')
+    flowers(x, 1.95, F + 1.5, [(255, 250, 250), (250, 120, 150), (255, 206, 90)], 15, 1.35, 'PorchFl', leaves=16)
 for cx, n in ((RENC + 3.4 - 12.0, '7'), (-45.5, '5')):
     x = -17.0 if n == '7' else -42.0
     add('Cylinder', (0.12, 1.5, 1.5), (x, 7.4, F + 0.2), GOLD, 'Gold', rot=(0, 90, 0), name='HouseNumber'), add('Block', (0.9, 1.0, 0.04), (x, 7.4, F + 0.29), GOLD, name='HouseNumberText', text={'text': n, 'color': [60, 34, 10], 'bg': list(GOLD), 'face': 'Back', 'size': 300})
@@ -164,14 +188,16 @@ for x in (-55.6, -51.4):
     add('Block', (1.8, 0.14, 1.6), (x, 2.16, z), (60, 110, 170), 'Fabric', name='RockerPad')
 # Mrs. Duffy's garden: a picket fence, rows of tulips, sunflowers, gnomes, a birdbath, a wheelbarrow of flowers
 fence(29.0, 38.0, -14.6), fence(10.6, 13.4, -14.6)
+TUL = {'kind': 'bouquet', 'blooms': [], 'leaves': []}
+FOLIAGE.append(TUL)
 for x0, x1, z, cols in ((23.2, 34.6, -17.6, ((240, 80, 100), (255, 214, 80), (250, 250, 250))), (23.2, 34.6, -19.2, ((180, 110, 230), (255, 150, 60), (250, 120, 170)))):
     add('Block', (x1 - x0 + 0.8, 0.3, 1.2), ((x0 + x1) / 2, 0.12, z), (110, 76, 54), 'Sand', name='Bed')
     for k in range(15):
         x = x0 + 0.4 + k * (x1 - x0 - 0.8) / 14
         zz = z + (0.22 if k % 2 else -0.22)
-        add('Cylinder', (1.0, 0.09, 0.09), (x, 0.74, zz), (84, 150, 70), rot=(0, 0, 90), name='TulipStem'), add('Lathe', (0.42, 0.54, 0.42), (x, 1.44, zz), cols[k % 3], profile=[[0, -0.5], [0.26, -0.47], [0.42, -0.3], [0.5, 0.0], [0.45, 0.28], [0.4, 0.5], [0.33, 0.34], [0, 0.3]], seg=22, name='Tulip')
+        add('Cylinder', (1.0, 0.07, 0.07), (x, 0.74, zz), (84, 150, 70), rot=(0, 0, 90), name='TulipStem'), TUL['blooms'].append(['tulip', round(x, 3), 1.2, round(zz, 3), _fr.uniform(-0.16, 0.16), 1, _fr.uniform(-0.1, 0.2), round(_fr.uniform(0.74, 0.9), 3), bloom_col(cols[k % 3])])
         for s_ in (-1, 1):
-            add('Ball', (0.12, 0.7, 0.2), (x + s_ * 0.14, 0.6, zz), (84, 150, 70), rot=(0, 0, -s_ * 22), name='TulipLeaf')
+            TUL['leaves'].append([round(x + s_ * 0.06, 3), 0.24, round(zz, 3), 90 * s_ + _fr.uniform(-50, 50), 6, round(_fr.uniform(0.85, 1.1), 3), 0.24, LEAFY[k % 3]])
 for k in range(4):
     x, h = 35.6 + (k % 2) * 1.2, 4.4 + (k * 0.7) % 1.3
     z = -24.8 + k * 1.3
@@ -197,6 +223,15 @@ for e in (-1, 1):                                                               
     for k in range(7):
         (tree if k % 2 else cherry)(e * (204.0 + 5 * (k % 2)), -33 + k * 11.0, 1.9)
 # ================================================================ instanced foliage (preview/foliage.js): leaves on every green ball, grass on the front lawns
+_c, _bf = None, []
+for p in parts:                                                                                 # the balls dotted over a bush become daisies facing out of it
+    if p.get('name') == 'Bush':
+        _c = p['pos']
+    elif p.get('name') == 'BushFlower':
+        d = [p['pos'][q] - _c[q] for q in range(3)]
+        _bf.append([('daisy', 'cosmos')[len(_bf) % 2], *[round(_c[q] + d[q] * 1.02, 3) for q in range(3)], *[round(v, 3) for v in d], 0.5, bloom_col(p['color'])])
+parts[:] = [p for p in parts if p.get('name') != 'BushFlower']
+FOLIAGE.append({'kind': 'bouquet', 'blooms': _bf})
 _i, GREEN = 0, ((86, 140, 66), (104, 160, 74), (72, 124, 60), (122, 172, 84))
 while _i < len(parts):                                                                          # neighbouring balls of one bush / tree crown / hedge = one crown
     nm = parts[_i].get('name')
@@ -331,24 +366,20 @@ def turned(x, y0, z, d, h, c, prof, mat='Shiny', name='Turned', **kw):
     return add('Lathe', (d, h, d), (x, y0 + h / 2, z), c, mat, profile=prof, name=name, **kw)
 
 
-VASE = [[0, -0.5], [0.3, -0.5], [0.5, -0.16], [0.36, 0.2], [0.2, 0.36], [0.3, 0.5], [0, 0.4]]
+VASE = [[0, -0.5], [0.27, -0.5], [0.33, -0.47], [0.41, -0.38], [0.475, -0.27], [0.5, -0.15], [0.485, -0.02], [0.43, 0.1], [0.35, 0.2], [0.27, 0.28], [0.215, 0.35], [0.205, 0.4], [0.23, 0.45], [0.29, 0.495], [0.27, 0.5], [0.19, 0.43], [0, 0.4]]
 POT = [[0, -0.5], [0.34, -0.5], [0.46, 0.3], [0.5, 0.32], [0.5, 0.5], [0, 0.4]]
 CAN = [[0, -0.5], [0.48, -0.5], [0.5, -0.46], [0.5, 0.46], [0.48, 0.5], [0, 0.5]]
 
 
-def flowers(x, y, z, cols, n=9, s=1.0, name='Flowers'):
-    for k in range(n):
-        a, q = k * 2.4, 0.13 * s * (k % 4)
-        px, pz, py = x + math.cos(a) * q * 1.6, z + math.sin(a) * q * 1.6, y + (0.75 - 0.05 * (k % 4)) * s
-        add('Cylinder', (py - y + 0.2, 0.05 * s, 0.05 * s), ((px + x) / 2, (py + y) / 2 - 0.05, (pz + z) / 2), (84, 146, 70), rot=(0, -math.degrees(a), 90 - 0), name=name + 'Stem'), add('Ball', (0.34 * s, 0.28 * s, 0.34 * s), (px, py, pz), cols[k % len(cols)], name=name), add('Ball', (0.12 * s, 0.1 * s, 0.12 * s), (px, py + 0.12 * s, pz), (255, 214, 80), name=name + 'Eye')
-
-
 def plant(x, z, h=3.4, pot=(200, 104, 74), name='Plant', y0=0.2, s=1.0):
     turned(x, y0, z, 1.5 * s, 1.4 * s, pot, POT, 'Concrete', name + 'Pot')
-    for k in range(13):
-        a, L = k * 2.4, (h - 1.2 * s) * (0.7 + 0.3 * ((k * 5) % 7) / 7)
-        t = 14 + 30 * ((k * 3) % 5) / 5
-        add('Ball', (0.44 * s, L, 0.14 * s), (x + math.cos(a) * math.sin(math.radians(t)) * L * 0.5, y0 + 1.2 * s + math.cos(math.radians(t)) * L * 0.5, z + math.sin(a) * math.sin(math.radians(t)) * L * 0.5), ((70, 134, 74), (96, 160, 84))[k % 2], rot=(math.degrees(math.sin(a)) * t / 57, 0, -math.degrees(math.cos(a)) * t / 57), name=name + 'Leaf')
+    lv = []
+    for k in range(17):                                                                         # long arching leaves, the young ones upright in the middle
+        a, u = k * 2.399963, k / 16
+        L = (h - 1.1 * s) * (1.12 - 0.42 * u) * _fr.uniform(0.92, 1.08)
+        lv.append([round(x + math.sin(a) * 0.12 * s, 3), round(y0 + 1.22 * s, 3), round(z + math.cos(a) * 0.12 * s, 3), round(math.degrees(a), 1), round(2 + 44 * u, 1), round(L, 3), round(L * 0.24 + 0.1 * s, 3), ((70, 138, 72), (92, 160, 82), (58, 120, 66))[k % 3]])
+    FOLIAGE.append({'kind': 'bouquet', 'leaves': lv})
+    add('Cylinder', (0.1 * s, 1.28 * s, 1.28 * s), (x, y0 + 1.27 * s, z), (92, 64, 46), 'Sand', rot=(0, 0, 90), name=name + 'Soil')
 
 
 def lamp2(x, y0, z, h=2.0, shade=(250, 236, 206), base=(80, 150, 160), i=9, r=15, name='Lamp', s=1.0):
@@ -418,7 +449,7 @@ add('Block', (0.2, 0.2, 0.2), L.P(0, 2.0, 3.0), (255, 170, 90), transp=1, name='
 L.clock(0, 8.6, 1.1, (150, 98, 56), 3, 0)
 for u, c in ((-2.9, (90, 140, 136)), (2.9, (226, 74, 84))):
     q = L.P(u, 5.7, 0.95)
-    turned(q[0], 5.7, q[2], 0.8, 1.2, c, VASE, name='ParVase'), flowers(q[0], 6.7, q[2], [(255, 250, 250), PINK, (255, 214, 90)], 8, 0.9, 'ParVaseFl')
+    turned(q[0], 5.7, q[2], 0.8, 1.2, c, VASE, name='ParVase'), flowers(q[0], 6.7, q[2], [(255, 250, 250), PINK, (250, 130, 160), (255, 214, 90)], 12, 0.95, 'ParVaseFl')
 for u, w, h, im in ((-4.9, 1.7, 2.1, 'room2.png'), (4.9, 1.7, 2.1, 'calendar_pic.png')):
     L.pic(w, h, u, 7.2, im, GOLD, name='ParPic')
 sofa(X1 + 9.6, -1.0, 8.0, (90, 140, 136), 90, 'ParSofa'), sofa(X1 - 9.4, -7.4, 3.6, (226, 150, 90), 225, 'ParChair', None)
@@ -440,7 +471,7 @@ for y in (0.5, 2.4, 4.3, 6.2):
 turned(bx + 1.4, 4.3, D1 / 2 - 0.8, 1.0, 1.3, (226, 74, 84), VASE, name='ParShelfVase'), turned(bx - 1.0, 8.1, D1 / 2 - 0.8, 1.2, 1.3, (240, 200, 90), VASE, name='ParShelfVase'), plant(bx + 1.4, D1 / 2 - 0.8, 1.9, name='ParShelfPlant', y0=8.1, s=0.6)
 Fr.door(8.0, (250, 246, 236), name='ParDoor'), Fr.window(5.0, 5.0, -4.4, 6.6, (226, 74, 84), name='ParWinF', pattern=(240, 110, 112))
 add('Block', (3.6, 1.9, 1.5), (X1 + 2.6, 1.35, -D1 / 2 + 1.0), OAK, 'Wood', name='ParConsole'), add('Block', (3.9, 0.2, 1.7), (X1 + 2.6, 2.4, -D1 / 2 + 1.0), OAKD, 'Wood', name='ParConsole')
-turned(X1 + 1.6, 2.5, -D1 / 2 + 1.0, 0.8, 1.0, (120, 176, 190), VASE, name='ParConVase'), flowers(X1 + 1.6, 3.3, -D1 / 2 + 1.0, [(255, 214, 90), (250, 120, 150)], 8, 0.9, 'ParConFl')
+turned(X1 + 1.6, 2.5, -D1 / 2 + 1.0, 0.8, 1.0, (120, 176, 190), VASE, name='ParConVase'), flowers(X1 + 1.6, 3.3, -D1 / 2 + 1.0, [(255, 214, 90), (250, 120, 150), (255, 250, 250)], 12, 0.95, 'ParConFl')
 add('Block', (1.5, 0.5, 1.0), (X1 + 3.4, 2.75, -D1 / 2 + 1.0), (30, 30, 36), 'Shiny', name='ParPhone'), add('Cylinder', (1.7, 0.34, 0.34), (X1 + 3.4, 3.2, -D1 / 2 + 1.0), (30, 30, 36), 'Shiny', name='ParPhone'), add('Cylinder', (0.1, 0.7, 0.7), (X1 + 3.4, 2.86, -D1 / 2 + 1.5), CREAMY, 'Shiny', rot=(0, 90, 0), name='ParPhoneDial')
 for k in range(6):                                                                                   # the chandelier
     a = k * math.pi / 3
@@ -596,9 +627,7 @@ for k, (x, c) in enumerate(((-6.2, (226, 74, 84)), (-5.2, (250, 206, 90)), (-4.3
     turned(X4 + x, 3.36, zb + 0.2, 0.96 - k * 0.12, 1.3 - k * 0.2, c, CAN, name='DufCanister'), turned(X4 + x, 4.66 - k * 0.2, zb + 0.2, 0.9 - k * 0.12, 0.26, OAK, CAN, 'Wood', 'DufCanLid')
 for k in range(3):
     turned(X4 + 1.6 + k * 1.0, 3.36, zb + 0.3, 0.8, 0.7, (200, 104, 74), POT, 'Concrete', 'DufSeedPot')
-    for j in range(4):
-        add('Ball', (0.5, 0.14, 0.26), (X4 + 1.6 + k * 1.0 + math.cos(j * 1.6) * 0.18, 4.24 + 0.12 * j, zb + 0.3 + math.sin(j * 1.6) * 0.18), (96, 170, 84), rot=(0, j * 90, 24), name='DufSeedling')
-    add('Cylinder', (0.7, 0.07, 0.07), (X4 + 1.6 + k * 1.0, 4.3, zb + 0.3), (96, 170, 84), rot=(0, 0, 90), name='DufSeedling')
+    FOLIAGE.append({'kind': 'bouquet', 'leaves': [[round(X4 + 1.6 + k * 1.0, 3), 3.98, round(zb + 0.3, 3), j * 97 + k * 40, 10 + 14 * (j % 3), 0.62 - 0.05 * j, 0.24, LEAFY[j % 3]] for j in range(6)]})
 ST = X4 - 9.0                                                                                        # the enamel range with a hood
 add('Block', (3.8, 3.1, 2.3), (ST, 1.75, zb), (252, 252, 250), 'Shiny', name='DufStove'), add('Block', (3.8, 1.3, 0.3), (ST, 3.9, zb + 1.0), (252, 252, 250), 'Shiny', name='DufStoveBack'), add('Block', (3.0, 1.6, 0.1), (ST, 1.7, zb - 1.17), (70, 74, 84), 'Shiny', name='DufOven'), add('Cylinder', (2.8, 0.14, 0.14), (ST, 2.75, zb - 1.32), (206, 210, 218), 'Metal', name='DufOvenBar')
 for i in (-1, 1):
@@ -616,18 +645,18 @@ for k in range(5):                                                              
 B.box(5.6, 3.0, 1.2, 6.8, 8.0, 0.0, MINT, 'Wood', 'DufWallCab') if False else None
 add('Block', (3.3, 2.6, 1.3), (X4 + 10.0, 8.2, D4 / 2 - 0.7), MINT, 'Wood', name='DufWallCab'), counter(X4 + 8.2, X4 + 11.8, zb)
 add('Block', (3.1, 2.4, 0.08), (X4 + 10.0, 8.2, D4 / 2 - 1.39), MINTD, 'Wood', name='DufWallCabDoor')
-turned(X4 + 9.4, 3.36, zb, 1.2, 1.0, (250, 246, 238), [[0, -0.5], [0.3, -0.5], [0.5, 0.0], [0.36, 0.4], [0.2, 0.5], [0, 0.5]], name='DufCookie'), turned(X4 + 10.9, 3.36, zb + 0.1, 0.9, 1.4, (90, 150, 200), VASE, name='DufVase'), flowers(X4 + 10.9, 4.5, zb + 0.1, [(250, 206, 90), (255, 250, 250)], 9, 1.0, 'DufVaseFl')
+turned(X4 + 9.4, 3.36, zb, 1.2, 1.0, (250, 246, 238), [[0, -0.5], [0.3, -0.5], [0.5, 0.0], [0.36, 0.4], [0.2, 0.5], [0, 0.5]], name='DufCookie'), turned(X4 + 10.9, 3.36, zb + 0.1, 0.9, 1.4, (90, 150, 200), VASE, name='DufVase'), flowers(X4 + 10.9, 4.5, zb + 0.1, [(250, 206, 90), (255, 250, 250)], 12, 1.0, 'DufVaseFl')
 turned(X4 + 1.0, 0.2, -2.0, 6.0, 2.9, TOPC, [[0, -0.5], [0.26, -0.5], [0.22, -0.42], [0.06, -0.34], [0.06, 0.4], [0.5, 0.42], [0.5, 0.5], [0, 0.5]], 'Shiny', 'DufTable'), add('Torus', (6.0, 6.0, 6.0), (X4 + 1.0, 2.98, -2.0), (206, 210, 218), 'Metal', rot=(90, 0, 0), tube=0.016, name='DufTableRim')
 nice_chair(X4 + 1.0, 2.2, 0, (250, 120, 130), 'DufChair'), nice_chair(X4 + 1.0, -6.2, 180, (250, 120, 130), 'DufChair')
 turned(X4 + 1.8, 3.1, -1.4, 1.3, 1.0, (250, 250, 246), [[0, -0.5], [0.4, -0.5], [0.5, -0.1], [0.4, 0.34], [0.14, 0.44], [0.08, 0.5], [0, 0.5]], name='DufTeapot'), add('Cone', (0.8, 0.3, 0.3), (X4 + 2.6, 3.7, -1.4), (250, 250, 246), 'Shiny', rot=(0, 0, 40), sides=12, top=0.5, name='DufTeapot'), add('Torus', (0.6, 0.7, 0.6), (X4 + 1.14, 3.6, -1.4), (250, 250, 246), 'Shiny', tube=0.12, name='DufTeapot')
 for x, z in ((0.0, -3.2), (0.6, -0.4)):
     turned(X4 + x, 3.1, z, 1.1, 0.12, (250, 206, 90), CAN, name='DufSaucer'), turned(X4 + x, 3.2, z, 0.64, 0.5, (250, 250, 246), [[0, -0.5], [0.3, -0.5], [0.5, 0.5], [0.44, 0.5], [0.4, 0.3], [0, 0.3]], name='DufCup')
-turned(X4 + 1.4, 3.1, -3.0, 0.7, 1.0, (120, 190, 220), VASE, name='DufTblVase'), flowers(X4 + 1.4, 3.9, -3.0, [(250, 120, 150), (255, 214, 90), (180, 120, 230)], 9, 0.9, 'DufTblFl')
+turned(X4 + 1.4, 3.1, -3.0, 0.7, 1.0, (120, 190, 220), VASE, name='DufTblVase'), flowers(X4 + 1.4, 3.9, -3.0, [(250, 120, 150), (255, 214, 90), (180, 120, 230)], 13, 0.95, 'DufTblFl')
 # the left wall: the calendar's nail at (668.15, 8.3, -2.5); a shelf of pots, her garden tools on pegs
 L.box(6.6, 0.24, 1.2, -5.0, 8.0, 0.0, OAK, 'Wood', 'DufShelf'), L.box(5.6, 0.3, 0.16, 7.0, 7.6, 0.0, OAK, 'Wood', 'DufPegRail')
 for k in range(4):
     q = L.P(-7.4 + k * 1.6, 8.12, 0.6)
-    turned(q[0], 8.12, q[2], 1.0, 0.9, [(200, 104, 74), (90, 150, 200), (250, 206, 90), (226, 74, 84)][k], POT, 'Concrete', 'DufShelfPot'), flowers(q[0], 8.7, q[2], [QC[k], (255, 250, 250)], 7, 0.9, 'DufShelfFl')
+    turned(q[0], 8.12, q[2], 1.0, 0.9, [(200, 104, 74), (90, 150, 200), (250, 206, 90), (226, 74, 84)][k], POT, 'Concrete', 'DufShelfPot'), flowers(q[0], 8.7, q[2], [[(250, 120, 150), (196, 140, 240), (255, 206, 90), (240, 90, 100)][k], (255, 250, 250)], 10, 0.9, 'DufShelfFl')
 for k in range(4):
     u = 5.0 + k * 1.35
     q = L.P(u, 7.5, 0.3)

@@ -30,3 +30,5 @@ Background people (the street, the bus station) aren't listed but keep the same 
   Otis's name is first on the promise; his porch has two rocking chairs.
 - **Instanced foliage** (user): `preview/foliage.js` draws `map.foliage` (written by gen_map_hush.py): blossom / leaf sprigs on shrunken dark cores, 3D grass tufts on the
   front lawns (clear of paths, porches, beds), petals on the ground; all sway a little. Costs about +40% render time on wide street shots, nothing indoors.
+- **Real flowers** (user): every vase, pot, basket, bush flower and tulip is petal-by-petal (`bouquet` in `preview/foliage.js`: daisy, rose, cosmos, tulip, arching leaves, curved
+  stems); `flowers()` and `plant()` in gen_map_hush.py place them, indoors and out.

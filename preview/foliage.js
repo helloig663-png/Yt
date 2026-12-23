@@ -3,9 +3,12 @@
 //   crown  {look: 'blossom' | 'leaf', lumps: [[x,y,z, rx,ry,rz], ...], n, size, colors: [[r,g,b], ...], seed}
 //          n little cards of blossom / leaves lying on the surface of the lumps (never inside another lump), tips swaying a little
 //   grass  {area: [x0,x1,z0,z1], holes: [[x0,x1,z0,z1], ...], density (tufts per square stud), h, y, color, seed}
+//   bouquet {stems: [[x0,y0,z0, x1,y1,z1, radius], ...], blooms: [[type, x,y,z, nx,ny,nz, size, [r,g,b]], ...], leaves: [[x,y,z, yaw, tilt, length, width, [r,g,b]], ...]}
+//          real flowers: type 'daisy' | 'rose' | 'cosmos' | 'tulip' (petal by petal, facing n), arching leaves, round stems
 //   fallen {at: [x,z], r, n, colors, y, seed}   petals lying on the ground under a tree
 // Everything of one look within a 40-stud square is one InstancedMesh, so what is out of view costs nothing.
 import * as THREE from 'three';
+import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const CHUNK = 40;
 const rand = (seed) => { let s = (seed * 2654435761) >>> 0 || 1; return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296); };
@@ -73,6 +76,50 @@ function tuft() {   // seven tapered, bent blades fanning out of one root; darke
   return g;
 }
 
+// a ring of petals round +Y. Each petal is a curved strip: it leaves the middle at angle e0 and ends at e1 (degrees above the horizon)
+function petals(out, { n, r0 = 0.04, len, w, e0, e1, turn = 0, y0 = 0, dark = 0.72, tip = 1, cup = 0.25, notch = 0 }) {
+  const NU = 5, NV = 3, rad = Math.PI / 180;
+  for (let k = 0; k < n; k++) {
+    const a = (k / n + turn) * Math.PI * 2, ca = Math.cos(a), sa = Math.sin(a), wob = ((k * 7) % 5 - 2) * 0.03, grid = [];
+    let rr = r0, y = y0;
+    for (let i = 0; i <= NU; i++) {
+      const u = i / NU, th = (e0 + (e1 - e0) * u) * rad, hw = w * Math.pow(Math.sin(Math.PI * Math.min(1, 0.1 + u * 0.8)), 0.75) * (u > 0.98 ? 0.62 : 1);
+      if (i) { rr += Math.cos(th) * len / NU; y += Math.sin(th) * len / NU + wob * len / NU; }
+      for (let j = 0; j <= NV; j++) {
+        const v = j / NV * 2 - 1, lift = cup * hw * v * v, back = notch && i === NU && Math.abs(v) < 0.5 ? notch * len : 0, R = rr - back - Math.sin(th) * lift, Y = y + Math.cos(th) * lift;
+        const c = (dark + (tip - dark) * Math.min(1, u * 1.5)) * (1 - 0.07 * (1 - Math.abs(v)));
+        grid.push([ca * R - sa * hw * v, Y, sa * R + ca * hw * v, c]);
+      }
+    }
+    for (let i = 0; i < NU; i++) for (let j = 0; j < NV; j++) { const q = i * (NV + 1) + j; for (const t of [q, q + 1, q + NV + 1, q + 1, q + NV + 2, q + NV + 1]) out.push(grid[t]); }
+  }
+  return out;
+}
+function solid(tris) {
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(tris.flatMap((v) => v.slice(0, 3)), 3));
+  g.setAttribute('color', new THREE.Float32BufferAttribute(tris.flatMap((v) => [v[3], v[3], v[3]]), 3));
+  const m = mergeVertices(g, 1e-4); m.computeVertexNormals();
+  return m;
+}
+const FLOWERS = {   // about 1 stud across, facing +Y
+  daisy: () => solid([...petals([], { n: 13, r0: 0.08, len: 0.42, w: 0.066, e0: 16, e1: -8, dark: 0.86 }), ...petals([], { n: 13, r0: 0.08, len: 0.37, w: 0.06, e0: 30, e1: 8, turn: 0.04, y0: 0.012, dark: 0.86 })]),
+  cosmos: () => solid(petals([], { n: 8, r0: 0.05, len: 0.45, w: 0.17, e0: 28, e1: -4, dark: 0.6, notch: 0.1 })),
+  rose: () => solid([[6, 0.46, 0.27, 8, 58, 0], [6, 0.44, 0.25, 30, 84, 0.08], [5, 0.41, 0.23, 48, 104, 0.03], [5, 0.36, 0.19, 62, 118, 0.12], [4, 0.31, 0.15, 74, 132, 0.05], [3, 0.27, 0.11, 84, 140, 0.15]].flatMap(([n, len, w, e0, e1, turn], i) => petals([], { n, r0: 0.09 - i * 0.016, len, w, e0, e1, turn, y0: i * 0.012, dark: 0.8 - i * 0.03, tip: 1.06 - i * 0.035, cup: 0.5 }))),
+  tulip: () => solid([...petals([], { n: 3, r0: 0.03, len: 0.72, w: 0.24, e0: 18, e1: 122, dark: 0.7, cup: 0.6 }), ...petals([], { n: 3, r0: 0.03, len: 0.7, w: 0.23, e0: 24, e1: 120, turn: 1 / 6, dark: 0.66, cup: 0.6 })]),
+};
+function longLeaf() {   // one arching leaf: 1 long, folded along its midrib, pale vein, darker edges; grows up +Y and bows over to +Z
+  const N = 9, rows = [], out = [];
+  let y = 0, z = 0;
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, th = (86 - 96 * u * u) * Math.PI / 180, w = 0.5 * Math.pow(Math.sin(Math.PI * Math.pow(Math.max(0.015, Math.min(0.995, u)), 0.8)), 0.8) + 0.02;
+    if (i) { y += Math.sin(th) / N; z += Math.cos(th) / N; }
+    rows.push([-1, -0.12, 0, 0.12, 1].map((v) => [v * w, y + Math.abs(v) * w * 0.16 * Math.cos(th), z - Math.abs(v) * w * 0.3 * Math.sin(th), (Math.abs(v) < 0.05 ? 1.28 : Math.abs(v) < 0.5 ? 1.0 : 0.84) * (0.72 + 0.32 * u)]));
+  }
+  for (let i = 0; i < N; i++) for (let j = 0; j < 4; j++) out.push(rows[i][j], rows[i][j + 1], rows[i + 1][j], rows[i][j + 1], rows[i + 1][j + 1], rows[i + 1][j]);
+  return solid(out);
+}
+
 export function buildFoliage(scene, list) {
   if (!list || !list.length) return;
   const bins = new Map();
@@ -108,6 +155,21 @@ export function buildFoliage(scene, list) {
         const M = new THREE.Matrix4().compose(new THREE.Vector3(px, f.y || 0, pz), new THREE.Quaternion().setFromAxisAngle(UP, r2 * 6.283), new THREE.Vector3(1.15, h, 1.15));
         put('grass', px, pz, { M, nrm: UP, c: srgb([f.color[0] * (0.92 + 0.2 * patch), f.color[1] * (0.95 + 0.08 * r3), f.color[2] * (0.9 + 0.2 * r3)]) });
       }
+    } else if (f.kind === 'bouquet') {
+      const Q = (n) => new THREE.Quaternion().setFromUnitVectors(UP, n);
+      for (const [x0, y0, z0, x1, y1, z1, rad] of f.stems || []) {
+        const a = new THREE.Vector3(x0, y0, z0), b = new THREE.Vector3(x1, y1, z1), d = b.clone().sub(a), l = d.length();
+        put('stem', x0, z0, { M: new THREE.Matrix4().compose(a.add(b).multiplyScalar(0.5), Q(d.normalize()), new THREE.Vector3(rad, l, rad)), c: srgb([86, 142, 66]) });
+      }
+      for (const [type, x, y, z, nx, ny, nz, size, col] of f.blooms || []) {
+        const q = Q(new THREE.Vector3(nx, ny, nz).normalize()).multiply(new THREE.Quaternion().setFromAxisAngle(UP, R() * 6.283)), M = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(size, size, size));
+        put(type, x, z, { M, c: srgb(col) });
+        if (type === 'daisy' || type === 'cosmos') put('eye', x, z, { M, c: srgb(type === 'daisy' ? [250, 190, 40] : [244, 206, 70]) });
+      }
+      for (const [x, y, z, yaw, tilt, len, wid, col] of f.leaves || []) {
+        const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(tilt * Math.PI / 180, yaw * Math.PI / 180, 0, 'YXZ'));
+        put('long', x, z, { M: new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(wid, len, len)), c: srgb(col, 0.92 + R() * 0.16) });
+      }
     } else if (f.kind === 'fallen') {
       for (let i = 0; i < f.n; i++) {
         const a = R() * 6.283, q = Math.sqrt(R()) * f.r, x = f.at[0] + Math.cos(a) * q, z = f.at[1] + Math.sin(a) * q;
@@ -120,19 +182,21 @@ export function buildFoliage(scene, list) {
   const sprig = new THREE.PlaneGeometry(1, 1, 2, 2);                       // a bowed card, cupped round the crown
   { const p = sprig.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, -0.55 * (p.getX(i) ** 2 + p.getY(i) ** 2)); }
   const shape = new THREE.Shape(); shape.moveTo(0, -0.5); shape.bezierCurveTo(-0.6, -0.1, -0.5, 0.5, -0.1, 0.5); shape.lineTo(0, 0.38); shape.lineTo(0.1, 0.5); shape.bezierCurveTo(0.5, 0.5, 0.6, -0.1, 0, -0.5);
-  const geo = { grass: tuft(), petal: new THREE.ShapeGeometry(shape, 3), blossom: sprig, leaf: sprig };
+  const geo = { grass: tuft(), petal: new THREE.ShapeGeometry(shape, 3), blossom: sprig, leaf: sprig, stem: new THREE.CylinderGeometry(1, 1.15, 1, 7), eye: new THREE.SphereGeometry(0.13, 12, 7).scale(1, 0.55, 1).translate(0, 0.03, 0), long: longLeaf(),
+    daisy: FLOWERS.daisy(), cosmos: FLOWERS.cosmos(), rose: FLOWERS.rose(), tulip: FLOWERS.tulip() };
+  const REAL = new Set(['stem', 'eye', 'long', 'daisy', 'cosmos', 'rose', 'tulip']);     // real shapes: they keep their own normals
   const mats = {};
-  const matFor = (look) => (mats[look] ||= look === 'grass' ? soften(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide }), 'float bend = position.y * position.y; transformed.x += sin(uT * 1.7 + ph) * 0.07 * bend; transformed.z += cos(uT * 1.3 + ph * 1.4) * 0.05 * bend;')
+  const matFor = (look) => (mats[look] ||= REAL.has(look) ? new THREE.MeshStandardMaterial({ vertexColors: look !== 'stem' && look !== 'eye', roughness: look === 'long' ? 0.5 : 0.75, side: THREE.DoubleSide }) : look === 'grass' ? soften(new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9, side: THREE.DoubleSide }), 'float bend = position.y * position.y; transformed.x += sin(uT * 1.7 + ph) * 0.07 * bend; transformed.z += cos(uT * 1.3 + ph * 1.4) * 0.05 * bend;')
     : look === 'petal' ? soften(new THREE.MeshStandardMaterial({ roughness: 0.8, side: THREE.DoubleSide }), '')
       : soften(new THREE.MeshStandardMaterial({ map: card(look), alphaTest: 0.42, roughness: 0.85, side: THREE.DoubleSide }), 'transformed.x += sin(uT * 1.5 + ph) * 0.035; transformed.y += cos(uT * 1.15 + ph * 1.7) * 0.03;'));
   let total = 0;
   for (const [key, items] of bins) {
     const look = key.split('|')[0], g = geo[look].clone(), nr = new Float32Array(items.length * 3);
     const im = new THREE.InstancedMesh(g, matFor(look), items.length);
-    items.forEach((it, i) => { im.setMatrixAt(i, it.M); im.setColorAt(i, it.c); nr.set([it.nrm.x, it.nrm.y, it.nrm.z], i * 3); });
-    g.setAttribute('aN', new THREE.InstancedBufferAttribute(nr, 3));
+    items.forEach((it, i) => { im.setMatrixAt(i, it.M); im.setColorAt(i, it.c); if (it.nrm) nr.set([it.nrm.x, it.nrm.y, it.nrm.z], i * 3); });
+    if (!REAL.has(look)) g.setAttribute('aN', new THREE.InstancedBufferAttribute(nr, 3));
     im.computeBoundingSphere();
-    im.castShadow = look === 'blossom' || look === 'leaf'; im.receiveShadow = true;
+    im.castShadow = look === 'blossom' || look === 'leaf' || REAL.has(look); im.receiveShadow = true;
     im.userData.label = 'foliage:' + look;
     scene.add(im); total += items.length;
   }

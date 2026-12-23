@@ -659,3 +659,5 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Engine: a `limb` action takes `scale` too (curtains drawn along a rod); layered skirts: `layers.round_skirt`; hair pieces honour `noShadow` (curls no longer shade the face).
 - Flush faces that always come back: folds / curtains side by side at one height, belts ending at the torso's bottom edge, trouser tops, left and right leg pieces. Offset them in the generator.
 - Interior sets on the horizon show at the end of a long street: close the street with a hedge and trees.
+- **"What about the flower in house"**: when one kind of thing is upgraded (foliage), upgrade EVERY instance of it in the same pass, indoors too: vases, shelf pots, house plants,
+  seedlings, porch pots, baskets. Balls on sticks are never flowers: use `flowers()` / `plant()` (kind `bouquet`). Vases need a smooth profile (15+ points). No blue daisies.
