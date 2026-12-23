@@ -1025,7 +1025,7 @@ function buildTracks(story) {
     } else if (a.a === 'turn') {
       const { p, y, h } = lastPos(tr);
       tr.segs.push({ t0: a.t, t1: a.t + (a.d || 0.3), p0: p, p1: p, y0: y, y1: a.yaw, h0: h, h1: h, walk: false });
-    } else if (a.a === 'anim') tr.anims.push({ t0: a.t, t1: a.t + a.d, name: a.name, arms: !!a.arms, pose: a.pose || null, ramp: a.ramp || 0.15 });   // pose: {rSx: 1.2, neckY: 0.8, ...}: only these joints, eased in over ramp seconds
+    } else if (a.a === 'anim') tr.anims.push({ t0: a.t, t1: a.t + a.d, name: a.name, arms: !!a.arms, pose: a.pose || null, ramp: a.ramp || 0.15, snap: !!a.snap });   // snap: already in the pose on its first frame (a cut), no easing in   // pose: {rSx: 1.2, neckY: 0.8, ...}: only these joints, eased in over ramp seconds
    // arms: only the arms/neck (layer on a sit)
     else if (a.a === 'face') tr.faces.push({ t: a.t, face: a.face });
     else if (a.a === 'talk') tr.talks.push({ t: a.t, d: a.d || 1 });
@@ -1906,9 +1906,9 @@ export async function init() {
       for (const an of tr.anims) {
         if (t >= an.t0 && t < an.t1 + 0.2) {
           const lt = t - an.t0;
-          const ww = t < an.t1 ? clamp01(lt / 0.15) : clamp01(1 - (t - an.t1) / 0.2);
+          const ww = t < an.t1 ? (an.snap ? 1 : clamp01(lt / 0.15)) : clamp01(1 - (t - an.t1) / 0.2);
           if (an.pose) {   // a hand-made pose layered on top of whatever plays (a slow head turn, a phone at the ear)
-            const w = t < an.t1 ? smooth(clamp01(lt / an.ramp)) : clamp01(1 - (t - an.t1) / 0.2);
+            const w = t < an.t1 ? (an.snap ? 1 : smooth(clamp01(lt / an.ramp))) : clamp01(1 - (t - an.t1) / 0.2);
             for (const k in an.pose) pose[k] = lerp(pose[k], an.pose[k], w);
             continue;
           }

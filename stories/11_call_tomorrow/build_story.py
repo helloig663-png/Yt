@@ -271,10 +271,10 @@ def flat_insert(name, t, x, z, d0=2.7, d1=2.2, y=3.08, **kw):
     shot(name, t, cam([x, y + d0 * 0.94, z + d0 * 0.42], [x, y, z + 0.03]), cam([x, y + d1 * 0.95, z + d1 * 0.38], [x, y, z + 0.03]), fov=(42, 40), **kw)
 
 
-def hand_insert(name, t, ph, x, y, z, yaw, d0=2.55, d1=2.2, side=0.12, **kw):
+def hand_insert(name, t, ph, x, y, z, yaw, d0=2.55, d1=2.2, side=0.12, low=0.0, **kw):
     """a phone upright and close, filling the frame; yaw = the way its screen faces"""
     pplace(t, ph, [x, y, z], yaw=yaw)
-    shot(name, t, cam(front_cam(x, z, yaw, d0, y + 0.12, side=side), [x, y, z]), cam(front_cam(x, z, yaw, d1, y + 0.05, side=side * 0.4), [x, y, z]), fov=(42, 40), **kw)
+    shot(name, t, cam(front_cam(x, z, yaw, d0, y + 0.12 - low, side=side), [x, y - low, z]), cam(front_cam(x, z, yaw, d1, y + 0.05 - low, side=side * 0.4), [x, y - low, z]), fov=(42, 40), **kw)
 
 
 def cu(name, t, who, x, z, yaw, d0=5.4, d1=4.5, y=4.6, side=0.4, dy=0.2, fov=(42, 38), root=0.2, **kw):
@@ -469,7 +469,7 @@ act(t, 'fx', kind='rain', at=[MX, 0.2, -9.6], d=round(ta - t, 3), size=[34, 19],
 place(t, 'milo', MX, MZ, 180); face(t, 'milo', 'happy'); pose(t, 'milo', ta - t, 0.05, rSx=1.0, rSz=-0.2)
 attach(t, 'umb', 'milo', 'rhand', (0, 0, 0)); actions[-2]['upright'] = True
 place(t, 'k1', MX + 12.0, -14.6, 90); walk(t + 0.05, 'k1', MX - 14.0, -14.6, 11.0); face(t, 'k1', 'sad'); pose(t, 'k1', 3.0, 0.05, rSx=2.9, lSx=2.9, rSz=-0.3, lSz=0.3)
-place(t, 'k4', MX - 13.0, -5.6, 270); walk(t + 0.1, 'k4', MX + 13.0, -5.6, 10.0); face(t, 'k4', 'shock'); pose(t, 'k4', 3.0, 0.05, rSx=2.9, lSx=2.9, rSz=-0.3, lSz=0.3)
+place(t, 'k4', MX - 13.0, -18.0, 270); walk(t + 0.1, 'k4', MX + 13.0, -18.0, 10.0); face(t, 'k4', 'shock'); pose(t, 'k4', 3.0, 0.05, rSx=2.9, lSx=2.9, rSz=-0.3, lSz=0.3)
 shot('S10 my best friend Milo\'s just said, "Bring an umbrella" (Milo grinning and dry in a downpour while soaked kids run past)', t,
      cam([MX + 1.6, 5.0, 2.6], [MX, 4.9, MZ]), cam([MX + 0.8, 5.0, -0.2], [MX, 5.0, MZ]), fov=(58, 54), ease='inout')
 light(ta, 'nightin'); off(ta, 'k1', 'k4'); hide(ta, 'umb')
@@ -698,7 +698,7 @@ shot('S49 then my phone buzzed (Ren jumps and lifts his phone)', t,
      cam([X1 - 4.6, 5.2, 4.4], [X1 - 1.9, 3.0, -2.2]), cam([X1 - 4.4, 5.0, 3.6], [X1 - 1.9, 3.0, -2.2]), fov=(48, 46), ease='inout')
 t = S(34)
 model(t, 'ins', 'phone_text')
-hand_insert('S50 a text from Mom. "So glad you changed your mind, sweetie!" (her message, slow push in)', t, 'ins', X1 - 2.4, 3.6, -3.4, 0, d0=2.7, d1=1.95, ease='inout')
+hand_insert('S50 a text from Mom. "So glad you changed your mind, sweetie!" (her message, slow push in)', t, 'ins', X1 - 2.4, 3.6, -3.4, 0, d0=2.7, d1=2.2, low=0.24, ease='inout')
 t = S(36)
 hide(t - 0.05, 'ins'); fx(t + 0.1, 'sting'); face(t, 'ren', 'shock')
 cu('S51 "Pancakes for dinner!" (Ren\'s face over the phone)', t - 0.04, 'ren', *RUG_R, 180, d0=5.6, d1=4.5, y=3.3, side=1.9, dy=0.7, fov=(46, 40), root=-1.22, ease='snap')
@@ -706,7 +706,7 @@ cu('S51 "Pancakes for dinner!" (Ren\'s face over the phone)', t - 0.04, 'ren', *
 # ---------------------------------------------------------------- 37-43. I called her right away
 t = S(37)
 place(t, 'ren', X1 - 1.6, -3.4, 180); place(t, 'milo', X1 + 1.5, -7.6, 172); face(t, 'ren', 'scared'); face(t, 'milo', 'scared')
-model(t, 'ph', 'phone_mom'); ear(t, 'ren', 'ph', E(39) - t + 0.3, ramp=0.2)
+model(t, 'ph', 'phone_mom'); ear(t, 'ren', 'ph', E(39) - t + 0.3, ramp=0.05)
 shot('S52 I called her right away (on his feet, phone to his ear, Milo behind him)', t,
      cam([X1 - 0.4, 5.6, 5.4], [X1 - 0.6, 4.4, -3.6]), cam([X1 - 0.5, 5.4, 4.4], [X1 - 0.6, 4.4, -3.6]), fov=(54, 50), ease='inout')
 t = S(38)
@@ -725,7 +725,7 @@ shot('S55 "You\'re sitting right next to me." (the camera swings wide: he is rig
 t = S(43)
 fx(t + 0.2, 'drone')
 shot('S56 and behind her, I heard my own voice say (over Mom\'s shoulder: him, watching her phone)', t,
-     cam([-10.6, 6.6, -29.8], [-6.3, 4.2, -38.0]), cam([-10.2, 6.2, -30.6], [-6.0, 4.2, -38.4]), fov=(50, 46), ease='inout')
+     cam([-13.4, 6.4, -34.8], [-6.7, 4.3, -37.7]), cam([-12.8, 6.1, -35.0], [-6.2, 4.3, -38.1]), fov=(56, 52), ease='inout')
 tw = W(43, 'Who')
 pose(tw - 0.1, 'double', 2.0, 0.3, neckY=-0.45, neckX=0.04)
 cu('S57 "Who is it, Mom?" (his face, that smile)', tw - 0.04, 'double', *SEAT_R, 180, d0=5.6, d1=4.2, y=4.4, side=0.9, fov=(42, 36), root=-0.19, ease='in')
@@ -823,7 +823,7 @@ tr = W(57, 'ringing')
 fx(t + 0.3, 'buzz'); fx(tr - 0.3, 'ring'); rumble(t + 0.3, 0.7, 0.03); rumble(tr, 0.4, 0.03)
 place(t, 'ren', *WIN_OUT, 0)
 shot('S73 and in my pocket, my phone (low: a purple glow in his pocket)', t,
-     cam([-1.6, 3.4, -25.2], [-2.8, 2.3, -21.2]), cam([-1.8, 3.2, -24.6], [-2.8, 2.3, -21.2]), fov=(42, 38), ease='in')
+     cam([-1.6, 2.9, -25.2], [-2.8, 1.5, -21.2]), cam([-1.8, 2.7, -24.6], [-2.8, 1.5, -21.2]), fov=(42, 38), ease='in')
 ts_ = W(57, 'started')
 pose(ts_, 'ren', 3.0, 0.3, rSx=1.3, rSz=-0.36, neckX=-0.3); attach(ts_ + 0.1, 'ph', 'ren', 'rhand', (-0.12, -0.42, -0.5), (62, 0, 180))
 cu('S74 ...started ringing (he pulls it out, the light on his face)', ts_ - 0.02, 'ren', *WIN_OUT, 0, d0=5.8, d1=5.0, y=4.6, side=0.8, fov=(44, 42), ease='inout')
@@ -981,10 +981,16 @@ for a_ in actions:
 
 # ---------------------------------------------------------------- assemble
 shots.sort(key=lambda s: s['t'])
-for s in shots:                                                          # a cut that comes a hair before its scene change would flash the old scene for a frame
-    late = [a_['t'] for a_ in actions if s['t'] < a_['t'] <= s['t'] + 0.05 and a_['a'] in ('light', 'place', 'hide', 'show', 'attach')]
-    if late:
-        s['t'] = max(late)
+SCENE = ('light', 'place', 'hide', 'show', 'attach', 'model', 'face', 'anim', 'limb', 'walk')
+actions.sort(key=lambda a_: a_['t'])
+for s in shots:                                                          # everything that belongs to a cut happens ON the cut (else: a frame with nobody there, or people popping into their pose)
+    T = s['t']
+    near = [a_ for a_ in actions if T - 0.045 <= a_['t'] <= T + 0.06 and a_['a'] in SCENE]
+    moved = {a_.get('actor') for a_ in near if a_['a'] == 'place' and 'actor' in a_}
+    for a_ in near:
+        a_['t'] = T
+        if a_['a'] == 'anim' and a_['actor'] in moved:
+            a_['snap'] = True
 for k_, s in enumerate(shots):
     nxt = shots[k_ + 1]['t'] if k_ + 1 < len(shots) else END
     s['d'] = round(max(0.3, nxt - s['t']), 3)

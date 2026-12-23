@@ -59,14 +59,21 @@ if (args.assets) {
   // --range a:b renders only frames [a,b) into the frame dir (no wipe, no mux) so several processes can share a render;
   // --muxOnly 1 then muxes the finished frame dir.
   const fps = story.fps, n = Math.round(story.duration * fps);
-  const [r0, r1] = args.range ? args.range.split(':').map(Number) : [0, n];
-  if (!args.range && !args.muxOnly) fs.rmSync(frameDir, { recursive: true, force: true });
+  const [r0, r1] = args.list ? [0, 0] : args.range ? args.range.split(':').map(Number) : [0, n];
+  if (!args.range && !args.muxOnly && !args.list) fs.rmSync(frameDir, { recursive: true, force: true });
   fs.mkdirSync(frameDir, { recursive: true });
   const t0 = Date.now();
   for (let i = r0; i < Math.min(r1, n) && !args.muxOnly; i++) {
     const d = await page.evaluate((tt) => window.renderFrame(tt), i / fps);
     save(d, path.join(frameDir, `f_${String(i).padStart(5, '0')}.jpg`));
     if (i % 30 === 0) console.log(`frame ${i}/${n}  ${((Date.now() - t0) / 1000).toFixed(0)}s`);
+  }
+  // --list frames.json --part i/n: only the listed frame numbers (a fix list), split between n processes
+  if (args.list) {
+    const [pi, pn] = (args.part || '0/1').split('/').map(Number), L = JSON.parse(fs.readFileSync(args.list, 'utf8'));
+    const mine = L.slice(Math.floor(L.length * pi / pn), Math.floor(L.length * (pi + 1) / pn));
+    for (const i of mine) save(await page.evaluate((tt) => window.renderFrame(tt), i / fps), path.join(frameDir, `f_${String(i).padStart(5, '0')}.jpg`));
+    console.log(`${mine.length} listed frames done`); await browser.close(); server.close(); process.exit(0);
   }
   if (args.range) { console.log(`frames ${r0}-${Math.min(r1, n)} done`); await browser.close(); server.close(); process.exit(0); }
   const audio = path.join(ROOT, 'renders', `${story.id}_audio.wav`);

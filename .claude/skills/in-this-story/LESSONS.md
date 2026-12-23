@@ -637,3 +637,10 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - A tablet or cake between the camera and seated people hides them: shoot from above it or from the side.
 - Cuts placed 0.04 s before a scene change flash the old scene: the builder now snaps such cuts onto the change.
 - Matching shots pay off: Dad checking the locks and the other Ren checking them use the same camera.
+- **Everything that belongs to a cut happens ON the cut** (the builder snaps place / light / show / attach within 0.06 s onto it, and poses
+  start already formed with `snap`). Before that, people vanished or popped into their pose for 1-3 frames. Check the frame before
+  and the two after every cut (`render.mjs --list frames.json --part i/n --frames dir`), contact sheets miss it.
+- `--list` also redoes only the frames a fix touched (1,428 of 4,499 here) instead of the whole video.
+- Captions sit at 0.68 of the height: aim inserts lower (`low=`) so a message or phone text is never under the word.
+- Finish: 0.65 music = 14.4 dB under the voice; the mix peaked at +0.7 dBFS, so -1.8 dB on the final audio (video stream copied).
+- Render: 4 workers ~2 fps = 38 min for 2:30; joining + finishing ~8 min. Thumbnail staged on its own (`thumb.py`).

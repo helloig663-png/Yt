@@ -3413,11 +3413,11 @@
     }
    },
    "orbit": 6,
-   "d": 1.158
+   "d": 1.128
   },
   {
    "id": "S04 ...is you, one day older (match cut: the same Ren, the same phone, in tomorrow's sunshine)",
-   "t": 6.351,
+   "t": 6.321,
    "ease": "out",
    "fov": [
     42,
@@ -3450,7 +3450,7 @@
   },
   {
    "id": "S05 the calls are always boring (three kids outside the school, phones at their ears, falling asleep)",
-   "t": 8.27,
+   "t": 8.24,
    "ease": "inout",
    "fov": [
     56,
@@ -3485,7 +3485,7 @@
   },
   {
    "id": "S06 my mom's said (Mom at the table with her phone, a tuna sandwich in front of her)",
-   "t": 9.637,
+   "t": 9.607,
    "ease": "inout",
    "fov": [
     52,
@@ -3516,7 +3516,7 @@
     ]
    },
    "hand": 0.025,
-   "d": 0.723
+   "d": 0.753
   },
   {
    "id": "S07 \"Don't eat the tuna.\" (snap down to the sandwich, a green whiff rising, Mom staring at it)",
@@ -3551,11 +3551,11 @@
     ]
    },
    "hand": 0.025,
-   "d": 1.141
+   "d": 1.111
   },
   {
    "id": "S08 my dad's said, \"Take the bus\" (Dad at the stop, phone at his ear, the bus pulling in)",
-   "t": 11.501,
+   "t": 11.471,
    "ease": "inout",
    "fov": [
     60,
@@ -3586,11 +3586,11 @@
     ]
    },
    "hand": 0.025,
-   "d": 1.378
+   "d": 1.368
   },
   {
    "id": "S09 \"...your bike chain snaps.\" (low beside the driveway: the chain lets go and pours onto the ground)",
-   "t": 12.879,
+   "t": 12.839,
    "ease": "inout",
    "fov": [
     54,
@@ -3621,7 +3621,7 @@
     ]
    },
    "hand": 0.025,
-   "d": 1.378
+   "d": 1.418
   },
   {
    "id": "S10 my best friend Milo's just said, \"Bring an umbrella\" (Milo grinning and dry in a downpour while soaked kids run past)",
@@ -3656,11 +3656,11 @@
     ]
    },
    "hand": 0.025,
-   "d": 1.929
+   "d": 1.889
   },
   {
    "id": "S11 and he still brags about staying dry (his umbrella in a glass case with a gold plaque, Milo showing it off)",
-   "t": 16.186,
+   "t": 16.146,
    "ease": "inout",
    "fov": [
     58,
@@ -3691,11 +3691,11 @@
     ]
    },
    "hand": 0.025,
-   "d": 2.151
+   "d": 2.161
   },
   {
    "id": "S12 everybody listens to their call (a crowd on the school path, all on their phones, all nodding together)",
-   "t": 18.337,
+   "t": 18.307,
    "ease": "inout",
    "fov": [
     62,
@@ -3726,7 +3726,7 @@
     ]
    },
    "hand": 0.025,
-   "d": 1.077
+   "d": 1.107
   },
   {
    "id": "S13 because the call is never wrong (push in on Ren in the middle)",
@@ -4240,11 +4240,11 @@
     ]
    },
    "hand": 0.025,
-   "d": 1.863
+   "d": 1.843
   },
   {
    "id": "S28 I said no (a quick, bad lie)",
-   "t": 43.963,
+   "t": 43.943,
    "ease": "snap",
    "fov": [
     42,
@@ -4273,7 +4273,7 @@
     }
    },
    "orbit": -6,
-   "d": 0.908
+   "d": 0.928
   },
   {
    "id": "S29 Mom laughed way too loud and said future me was just being dramatic (her smile drops at the end)",
@@ -4411,11 +4411,11 @@
     ]
    },
    "hand": 0.025,
-   "d": 1.039
+   "d": 0.999
   },
   {
    "id": "S33 I went straight to Milo's (up the path to the green house, Milo waving on the step)",
-   "t": 52.043,
+   "t": 52.003,
    "ease": "inout",
    "fov": [
     60,
@@ -4446,7 +4446,7 @@
     ]
    },
    "hand": 0.025,
-   "d": 1.304
+   "d": 1.344
   },
   {
    "id": "S34 I texted Mom that I was sleeping over (the message on his screen: Delivered)",
@@ -4655,11 +4655,11 @@
    },
    "feed": "/stories/11_call_tomorrow/assets/feed_live.png",
    "hand": 0.025,
-   "d": 2.37
+   "d": 2.35
   },
   {
    "id": "S40 ...pulled out a key (closer: the key swinging from his hand)",
-   "t": 63.251,
+   "t": 63.231,
    "ease": "inout",
    "fov": [
     76,
@@ -4691,11 +4691,11 @@
    },
    "feed": "/stories/11_call_tomorrow/assets/feed_live2.png",
    "hand": 0.025,
-   "d": 0.835
+   "d": 0.815
   },
   {
    "id": "S41 ...and went inside (from the lawn: the green door swings open, he walks into the light)",
-   "t": 64.086,
+   "t": 64.046,
    "ease": "inout",
    "fov": [
     48,
@@ -4726,7 +4726,7 @@
     ]
    },
    "hand": 0.025,
-   "d": 0.714
+   "d": 0.754
   },
   {
    "id": "S42 Milo whispered, \"Dude...\" (both faces in the blue light, Milo slowly turning to look at Ren)",
@@ -5022,24 +5022,24 @@
    "from": {
     "pos": [
      597.72,
-     3.72,
+     3.48,
      -6.1
     ],
     "look": [
      597.6,
-     3.6,
+     3.36,
      -3.4
     ]
    },
    "to": {
     "pos": [
      597.648,
-     3.65,
-     -5.35
+     3.41,
+     -5.6
     ],
     "look": [
      597.6,
-     3.6,
+     3.36,
      -3.4
     ]
    },
@@ -5145,11 +5145,11 @@
     }
    },
    "orbit": 6,
-   "d": 2.101
+   "d": 2.071
   },
   {
    "id": "S54 she laughed. \"Very funny.\" (Mom at the dinner table, phone at her ear)",
-   "t": 81.844,
+   "t": 81.814,
    "ease": "inout",
    "fov": [
     44,
@@ -5178,7 +5178,7 @@
     }
    },
    "orbit": -6,
-   "d": 1.195
+   "d": 1.225
   },
   {
    "id": "S55 \"You're sitting right next to me.\" (the camera swings wide: he is right there beside her)",
@@ -5220,31 +5220,31 @@
    "t": 84.693,
    "ease": "inout",
    "fov": [
-    50,
-    46
+    56,
+    52
    ],
    "from": {
     "pos": [
-     -10.6,
-     6.6,
-     -29.8
+     -13.4,
+     6.4,
+     -34.8
     ],
     "look": [
-     -6.3,
-     4.2,
-     -38.0
+     -6.7,
+     4.3,
+     -37.7
     ]
    },
    "to": {
     "pos": [
-     -10.2,
-     6.2,
-     -30.6
+     -12.8,
+     6.1,
+     -35.0
     ],
     "look": [
-     -6.0,
-     4.2,
-     -38.4
+     -6.2,
+     4.3,
+     -38.1
     ]
    },
    "hand": 0.025,
@@ -5468,11 +5468,11 @@
     ]
    },
    "hand": 0.025,
-   "d": 2.201
+   "d": 2.181
   },
   {
    "id": "S63 ...at the table, eating pancakes, laughing with their son (through the glass: all of them round the table)",
-   "t": 95.88,
+   "t": 95.86,
    "ease": "inout",
    "fov": [
     84,
@@ -5503,7 +5503,7 @@
     ]
    },
    "hand": 0.025,
-   "d": 2.234
+   "d": 2.254
   },
   {
    "id": "S64 Mom was smiling at him the exact way she smiles at me (Mom, all warmth)",
@@ -5819,24 +5819,24 @@
    "from": {
     "pos": [
      -1.6,
-     3.4,
+     2.9,
      -25.2
     ],
     "look": [
      -2.8,
-     2.3,
+     1.5,
      -21.2
     ]
    },
    "to": {
     "pos": [
      -1.8,
-     3.2,
+     2.7,
      -24.6
     ],
     "look": [
      -2.8,
-     2.3,
+     1.5,
      -21.2
     ]
    },
@@ -5942,11 +5942,11 @@
     }
    },
    "orbit": -6,
-   "d": 0.812
+   "d": 0.8
   },
   {
    "id": "S77 it was my voice again, but this time it wasn't screaming (both on the phone, only the glass between them)",
-   "t": 118.191,
+   "t": 118.179,
    "ease": "inout",
    "fov": [
     46,
@@ -5977,7 +5977,7 @@
     ]
    },
    "hand": 0.025,
-   "d": 2.53
+   "d": 2.542
   },
   {
    "id": "S78 it was whispering (his face right behind the window)",
@@ -6186,11 +6186,11 @@
     ]
    },
    "hand": 0.025,
-   "d": 1.207
+   "d": 1.167
   },
   {
    "id": "S84 ...so it could take my place (he steps in front of the family photo, right where Ren stands in it)",
-   "t": 129.614,
+   "t": 129.574,
    "ease": "inout",
    "fov": [
     46,
@@ -6221,7 +6221,7 @@
     ]
    },
    "hand": 0.025,
-   "d": 1.393
+   "d": 1.433
   },
   {
    "id": "S85 and the call was never wrong (Ren looks down at the dead phone)",
@@ -6394,11 +6394,11 @@
     ]
    },
    "hand": 0.025,
-   "d": 1.992
+   "d": 1.972
   },
   {
    "id": "S90 ...the way Dad checks them every night (the same shot as Dad's: but it is him at the door)",
-   "t": 140.056,
+   "t": 140.036,
    "ease": "inout",
    "fov": [
     64,
@@ -6429,7 +6429,7 @@
     ]
    },
    "hand": 0.025,
-   "d": 1.673
+   "d": 1.693
   },
   {
    "id": "S91 and through the window, the boy with my face waved goodbye (over Ren's shoulder, him at the glass, the family behind)",
@@ -6497,11 +6497,11 @@
     }
    },
    "orbit": -6,
-   "d": 2.807
+   "d": 2.777
   },
   {
    "id": "S93 don't listen. Go home.",
-   "t": 147.714,
+   "t": 147.684,
    "ease": "in",
    "fov": [
     42,
@@ -6530,11 +6530,11 @@
     }
    },
    "orbit": 6,
-   "d": 1.216
+   "d": 1.236
   },
   {
    "id": "S94 Run. (snap: he is standing right behind Ren)",
-   "t": 148.93,
+   "t": 148.92,
    "ease": "snap",
    "fov": [
     50,
@@ -6565,7 +6565,7 @@
     ]
    },
    "hand": 0.025,
-   "d": 1.037
+   "d": 1.047
   }
  ],
  "actions": [
@@ -6603,28 +6603,28 @@
    "yaw": 180
   },
   {
-   "t": 0.0,
+   "t": 0.029,
    "a": "light",
    "preset": "nightin",
    "d": 0.01
   },
   {
-   "t": 0.0,
+   "t": 0.029,
    "a": "show",
    "prop": "ldoor"
   },
   {
-   "t": 0.0,
+   "t": 0.029,
    "a": "show",
    "prop": "bell"
   },
   {
-   "t": 0.0,
+   "t": 0.029,
    "a": "show",
    "prop": "mat"
   },
   {
-   "t": 0.009,
+   "t": 0.029,
    "a": "place",
    "prop": "cake",
    "pos": [
@@ -6635,7 +6635,7 @@
    "yaw": 0
   },
   {
-   "t": 0.009,
+   "t": 0.029,
    "a": "place",
    "prop": "banner",
    "pos": [
@@ -6646,7 +6646,7 @@
    "yaw": 180
   },
   {
-   "t": 0.009,
+   "t": 0.029,
    "a": "place",
    "prop": "num",
    "pos": [
@@ -6657,7 +6657,7 @@
    "yaw": 180
   },
   {
-   "t": 0.009,
+   "t": 0.029,
    "a": "place",
    "prop": "bal",
    "pos": [
@@ -6668,7 +6668,7 @@
    "yaw": 0
   },
   {
-   "t": 0.009,
+   "t": 0.029,
    "a": "place",
    "prop": "gifts",
    "pos": [
@@ -6679,7 +6679,7 @@
    "yaw": 200
   },
   {
-   "t": 0.009,
+   "t": 0.029,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -6690,7 +6690,7 @@
    "h": 0.0
   },
   {
-   "t": 0.009,
+   "t": 0.029,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -6701,7 +6701,7 @@
    "h": 0.0
   },
   {
-   "t": 0.009,
+   "t": 0.029,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -6712,7 +6712,7 @@
    "h": 0.0
   },
   {
-   "t": 0.009,
+   "t": 0.029,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -6723,7 +6723,7 @@
    "h": 0.17
   },
   {
-   "t": 0.009,
+   "t": 0.029,
    "a": "place",
    "prop": "ph",
    "pos": [
@@ -6735,7 +6735,7 @@
    "pitch": 90
   },
   {
-   "t": 0.025,
+   "t": 0.029,
    "a": "place",
    "prop": "hat",
    "pos": [
@@ -6806,7 +6806,8 @@
    "a": "anim",
    "actor": "bea",
    "name": "sit",
-   "d": 7.971
+   "d": 7.971,
+   "snap": true
   },
   {
    "t": 0.029,
@@ -6908,7 +6909,7 @@
    "ramp": 0.05
   },
   {
-   "t": 5.169,
+   "t": 5.193,
    "a": "place",
    "prop": "ph",
    "pos": [
@@ -6920,7 +6921,7 @@
    "pitch": 0
   },
   {
-   "t": 5.173,
+   "t": 5.193,
    "a": "attach",
    "prop": "ph",
    "actor": "ren",
@@ -6937,12 +6938,12 @@
    ]
   },
   {
-   "t": 5.173,
+   "t": 5.193,
    "a": "show",
    "prop": "ph"
   },
   {
-   "t": 5.173,
+   "t": 5.193,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -6953,7 +6954,7 @@
    "h": 0.0
   },
   {
-   "t": 5.173,
+   "t": 5.193,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -6976,7 +6977,7 @@
    "face": "neutral"
   },
   {
-   "t": 6.301,
+   "t": 6.321,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -7014,10 +7015,11 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
-   "t": 6.347,
+   "t": 6.321,
    "a": "place",
    "prop": "ph",
    "pos": [
@@ -7029,7 +7031,7 @@
    "pitch": 0
   },
   {
-   "t": 6.351,
+   "t": 6.321,
    "a": "attach",
    "prop": "ph",
    "actor": "ren",
@@ -7046,7 +7048,7 @@
    ]
   },
   {
-   "t": 6.351,
+   "t": 6.321,
    "a": "show",
    "prop": "ph"
   },
@@ -7062,7 +7064,7 @@
    "ramp": 0.2
   },
   {
-   "t": 8.22,
+   "t": 8.24,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -7073,7 +7075,7 @@
    "h": 0.0
   },
   {
-   "t": 8.22,
+   "t": 8.24,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -7084,7 +7086,7 @@
    "h": 0.0
   },
   {
-   "t": 8.22,
+   "t": 8.24,
    "a": "place",
    "actor": "k1",
    "pos": [
@@ -7095,7 +7097,7 @@
    "h": 0.0
   },
   {
-   "t": 8.22,
+   "t": 8.24,
    "a": "place",
    "actor": "k2",
    "pos": [
@@ -7106,7 +7108,7 @@
    "h": 0.0
   },
   {
-   "t": 8.22,
+   "t": 8.24,
    "a": "place",
    "actor": "k3",
    "pos": [
@@ -7142,7 +7144,8 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 8.24,
@@ -7160,7 +7163,8 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 8.24,
@@ -7178,10 +7182,11 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
-   "t": 8.266,
+   "t": 8.24,
    "a": "place",
    "prop": "kph1",
    "pos": [
@@ -7193,7 +7198,7 @@
    "pitch": 0
   },
   {
-   "t": 8.266,
+   "t": 8.24,
    "a": "place",
    "prop": "kph2",
    "pos": [
@@ -7205,7 +7210,7 @@
    "pitch": 0
   },
   {
-   "t": 8.266,
+   "t": 8.24,
    "a": "place",
    "prop": "kph3",
    "pos": [
@@ -7217,7 +7222,7 @@
    "pitch": 0
   },
   {
-   "t": 8.27,
+   "t": 8.24,
    "a": "attach",
    "prop": "kph1",
    "actor": "k1",
@@ -7234,12 +7239,12 @@
    ]
   },
   {
-   "t": 8.27,
+   "t": 8.24,
    "a": "show",
    "prop": "kph1"
   },
   {
-   "t": 8.27,
+   "t": 8.24,
    "a": "attach",
    "prop": "kph2",
    "actor": "k2",
@@ -7256,12 +7261,12 @@
    ]
   },
   {
-   "t": 8.27,
+   "t": 8.24,
    "a": "show",
    "prop": "kph2"
   },
   {
-   "t": 8.27,
+   "t": 8.24,
    "a": "attach",
    "prop": "kph3",
    "actor": "k3",
@@ -7278,12 +7283,12 @@
    ]
   },
   {
-   "t": 8.27,
+   "t": 8.24,
    "a": "show",
    "prop": "kph3"
   },
   {
-   "t": 9.587,
+   "t": 9.607,
    "a": "place",
    "actor": "k1",
    "pos": [
@@ -7294,7 +7299,7 @@
    "h": 0.0
   },
   {
-   "t": 9.587,
+   "t": 9.607,
    "a": "place",
    "actor": "k2",
    "pos": [
@@ -7305,7 +7310,7 @@
    "h": 0.0
   },
   {
-   "t": 9.587,
+   "t": 9.607,
    "a": "place",
    "actor": "k3",
    "pos": [
@@ -7316,7 +7321,7 @@
    "h": 0.0
   },
   {
-   "t": 9.587,
+   "t": 9.607,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -7327,7 +7332,7 @@
    "h": -0.39
   },
   {
-   "t": 9.587,
+   "t": 9.607,
    "a": "place",
    "prop": "tuna",
    "pos": [
@@ -7418,7 +7423,8 @@
    "a": "anim",
    "actor": "mom",
    "name": "sit",
-   "d": 1.624
+   "d": 1.624,
+   "snap": true
   },
   {
    "t": 9.607,
@@ -7436,7 +7442,8 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 9.607,
@@ -7444,7 +7451,7 @@
    "prop": "tuna"
   },
   {
-   "t": 9.633,
+   "t": 9.607,
    "a": "place",
    "prop": "mph",
    "pos": [
@@ -7456,7 +7463,7 @@
    "pitch": 0
   },
   {
-   "t": 9.637,
+   "t": 9.607,
    "a": "attach",
    "prop": "mph",
    "actor": "mom",
@@ -7473,12 +7480,12 @@
    ]
   },
   {
-   "t": 9.637,
+   "t": 9.607,
    "a": "show",
    "prop": "mph"
   },
   {
-   "t": 10.4,
+   "t": 10.36,
    "a": "face",
    "actor": "mom",
    "face": "shock"
@@ -7502,7 +7509,7 @@
    ]
   },
   {
-   "t": 11.451,
+   "t": 11.471,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -7513,7 +7520,7 @@
    "h": 0.0
   },
   {
-   "t": 11.451,
+   "t": 11.471,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -7524,7 +7531,7 @@
    "h": 0.0
   },
   {
-   "t": 11.451,
+   "t": 11.471,
    "a": "place",
    "prop": "bus",
    "pos": [
@@ -7566,7 +7573,8 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 11.471,
@@ -7586,7 +7594,7 @@
    "ease": "out"
   },
   {
-   "t": 11.497,
+   "t": 11.471,
    "a": "place",
    "prop": "daph",
    "pos": [
@@ -7598,7 +7606,7 @@
    "pitch": 0
   },
   {
-   "t": 11.501,
+   "t": 11.471,
    "a": "attach",
    "prop": "daph",
    "actor": "dad",
@@ -7615,12 +7623,12 @@
    ]
   },
   {
-   "t": 11.501,
+   "t": 11.471,
    "a": "show",
    "prop": "daph"
   },
   {
-   "t": 12.859,
+   "t": 12.839,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -7631,7 +7639,7 @@
    "h": 0.0
   },
   {
-   "t": 12.859,
+   "t": 12.839,
    "a": "place",
    "prop": "dbike",
    "pos": [
@@ -7642,7 +7650,7 @@
    "yaw": 180
   },
   {
-   "t": 12.879,
+   "t": 12.839,
    "a": "anim",
    "actor": "dad",
    "name": "pose",
@@ -7652,31 +7660,32 @@
     "rSx": 0.7,
     "lSx": 0.7
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
-   "t": 12.879,
+   "t": 12.839,
    "a": "face",
    "actor": "dad",
    "face": "neutral"
   },
   {
-   "t": 12.879,
+   "t": 12.839,
    "a": "hide",
    "prop": "daph"
   },
   {
-   "t": 12.879,
+   "t": 12.839,
    "a": "hide",
    "prop": "bus"
   },
   {
-   "t": 12.879,
+   "t": 12.839,
    "a": "show",
    "prop": "dbike"
   },
   {
-   "t": 12.879,
+   "t": 12.839,
    "a": "limb",
    "prop": "dbike",
    "limb": "crank",
@@ -7689,7 +7698,7 @@
    "ease": "linear"
   },
   {
-   "t": 12.879,
+   "t": 12.839,
    "a": "limb",
    "prop": "dbike",
    "limb": "wheelB",
@@ -7720,7 +7729,7 @@
    "face": "shock"
   },
   {
-   "t": 14.237,
+   "t": 14.257,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -7731,7 +7740,7 @@
    "h": 0.0
   },
   {
-   "t": 14.237,
+   "t": 14.257,
    "a": "place",
    "actor": "milo",
    "pos": [
@@ -7742,7 +7751,7 @@
    "h": 0.0
   },
   {
-   "t": 14.237,
+   "t": 14.257,
    "a": "place",
    "actor": "k1",
    "pos": [
@@ -7753,18 +7762,18 @@
    "h": 0.0
   },
   {
-   "t": 14.237,
+   "t": 14.257,
    "a": "place",
    "actor": "k4",
    "pos": [
     107.0,
-    -5.6
+    -18.0
    ],
    "yaw": 270,
    "h": 0.0
   },
   {
-   "t": 14.253,
+   "t": 14.257,
    "a": "place",
    "prop": "umb",
    "pos": [
@@ -7819,7 +7828,8 @@
     "rSx": 1.0,
     "rSz": -0.2
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 14.257,
@@ -7862,7 +7872,8 @@
     "rSz": -0.3,
     "lSz": 0.3
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 14.257,
@@ -7882,10 +7893,11 @@
     "rSz": -0.3,
     "lSz": 0.3
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
-   "t": 14.307,
+   "t": 14.257,
    "a": "walk",
    "actor": "k1",
    "to": [
@@ -7900,12 +7912,12 @@
    "actor": "k4",
    "to": [
     133.0,
-    -5.6
+    -18.0
    ],
    "speed": 10.0
   },
   {
-   "t": 16.166,
+   "t": 16.146,
    "a": "place",
    "actor": "k1",
    "pos": [
@@ -7916,7 +7928,7 @@
    "h": 0.0
   },
   {
-   "t": 16.166,
+   "t": 16.146,
    "a": "place",
    "actor": "k4",
    "pos": [
@@ -7927,7 +7939,7 @@
    "h": 0.0
   },
   {
-   "t": 16.166,
+   "t": 16.146,
    "a": "place",
    "actor": "milo",
    "pos": [
@@ -7938,18 +7950,18 @@
    "h": 0.0
   },
   {
-   "t": 16.186,
+   "t": 16.146,
    "a": "light",
    "preset": "nightin",
    "d": 0.01
   },
   {
-   "t": 16.186,
+   "t": 16.146,
    "a": "hide",
    "prop": "umb"
   },
   {
-   "t": 16.186,
+   "t": 16.146,
    "a": "face",
    "actor": "milo",
    "face": "smug"
@@ -7988,7 +8000,7 @@
    ]
   },
   {
-   "t": 18.287,
+   "t": 18.307,
    "a": "place",
    "actor": "milo",
    "pos": [
@@ -7999,7 +8011,7 @@
    "h": 0.0
   },
   {
-   "t": 18.287,
+   "t": 18.307,
    "a": "place",
    "actor": "k1",
    "pos": [
@@ -8010,7 +8022,7 @@
    "h": 0.0
   },
   {
-   "t": 18.287,
+   "t": 18.307,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -8021,7 +8033,7 @@
    "h": 0.0
   },
   {
-   "t": 18.287,
+   "t": 18.307,
    "a": "place",
    "actor": "k2",
    "pos": [
@@ -8032,7 +8044,7 @@
    "h": 0.0
   },
   {
-   "t": 18.287,
+   "t": 18.307,
    "a": "place",
    "actor": "k3",
    "pos": [
@@ -8043,7 +8055,7 @@
    "h": 0.0
   },
   {
-   "t": 18.287,
+   "t": 18.307,
    "a": "place",
    "actor": "k4",
    "pos": [
@@ -8075,7 +8087,8 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 18.307,
@@ -8093,7 +8106,8 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 18.307,
@@ -8111,7 +8125,8 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 18.307,
@@ -8129,7 +8144,8 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 18.307,
@@ -8147,10 +8163,11 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
-   "t": 18.333,
+   "t": 18.307,
    "a": "place",
    "prop": "kph1",
    "pos": [
@@ -8162,7 +8179,7 @@
    "pitch": 0
   },
   {
-   "t": 18.333,
+   "t": 18.307,
    "a": "place",
    "prop": "ph2",
    "pos": [
@@ -8174,7 +8191,7 @@
    "pitch": 0
   },
   {
-   "t": 18.333,
+   "t": 18.307,
    "a": "place",
    "prop": "kph2",
    "pos": [
@@ -8186,7 +8203,7 @@
    "pitch": 0
   },
   {
-   "t": 18.333,
+   "t": 18.307,
    "a": "place",
    "prop": "kph3",
    "pos": [
@@ -8198,7 +8215,7 @@
    "pitch": 0
   },
   {
-   "t": 18.333,
+   "t": 18.307,
    "a": "place",
    "prop": "kph4",
    "pos": [
@@ -8210,7 +8227,7 @@
    "pitch": 0
   },
   {
-   "t": 18.337,
+   "t": 18.307,
    "a": "attach",
    "prop": "kph1",
    "actor": "k1",
@@ -8227,12 +8244,12 @@
    ]
   },
   {
-   "t": 18.337,
+   "t": 18.307,
    "a": "show",
    "prop": "kph1"
   },
   {
-   "t": 18.337,
+   "t": 18.307,
    "a": "attach",
    "prop": "ph2",
    "actor": "ren",
@@ -8249,12 +8266,12 @@
    ]
   },
   {
-   "t": 18.337,
+   "t": 18.307,
    "a": "show",
    "prop": "ph2"
   },
   {
-   "t": 18.337,
+   "t": 18.307,
    "a": "attach",
    "prop": "kph2",
    "actor": "k2",
@@ -8271,12 +8288,12 @@
    ]
   },
   {
-   "t": 18.337,
+   "t": 18.307,
    "a": "show",
    "prop": "kph2"
   },
   {
-   "t": 18.337,
+   "t": 18.307,
    "a": "attach",
    "prop": "kph3",
    "actor": "k3",
@@ -8293,12 +8310,12 @@
    ]
   },
   {
-   "t": 18.337,
+   "t": 18.307,
    "a": "show",
    "prop": "kph3"
   },
   {
-   "t": 18.337,
+   "t": 18.307,
    "a": "attach",
    "prop": "kph4",
    "actor": "k4",
@@ -8315,7 +8332,7 @@
    ]
   },
   {
-   "t": 18.337,
+   "t": 18.307,
    "a": "show",
    "prop": "kph4"
   },
@@ -8491,7 +8508,7 @@
    "ramp": 0.14
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "actor": "k1",
    "pos": [
@@ -8502,7 +8519,7 @@
    "h": 0.0
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "actor": "k2",
    "pos": [
@@ -8513,7 +8530,7 @@
    "h": 0.0
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "actor": "k3",
    "pos": [
@@ -8524,7 +8541,7 @@
    "h": 0.0
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "actor": "k4",
    "pos": [
@@ -8535,7 +8552,7 @@
    "h": 0.0
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -8546,7 +8563,7 @@
    "h": 0.0
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "prop": "cake",
    "pos": [
@@ -8557,7 +8574,7 @@
    "yaw": 0
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "prop": "banner",
    "pos": [
@@ -8568,7 +8585,7 @@
    "yaw": 180
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "prop": "num",
    "pos": [
@@ -8579,7 +8596,7 @@
    "yaw": 180
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "prop": "bal",
    "pos": [
@@ -8590,7 +8607,7 @@
    "yaw": 0
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "prop": "gifts",
    "pos": [
@@ -8601,7 +8618,7 @@
    "yaw": 200
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -8612,7 +8629,7 @@
    "h": 0.0
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -8623,7 +8640,7 @@
    "h": 0.0
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -8634,7 +8651,7 @@
    "h": 0.0
   },
   {
-   "t": 21.487,
+   "t": 21.507,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -8645,7 +8662,7 @@
    "h": 0.17
   },
   {
-   "t": 21.503,
+   "t": 21.507,
    "a": "place",
    "prop": "hat",
    "pos": [
@@ -8747,7 +8764,8 @@
    "a": "anim",
    "actor": "bea",
    "name": "sit",
-   "d": 20.353
+   "d": 20.353,
+   "snap": true
   },
   {
    "t": 21.507,
@@ -8805,7 +8823,8 @@
    "a": "anim",
    "actor": "ren",
    "name": "cheer",
-   "d": 1.3
+   "d": 1.3,
+   "snap": true
   },
   {
    "t": 21.607,
@@ -8865,7 +8884,7 @@
    "arms": true
   },
   {
-   "t": 28.216,
+   "t": 28.236,
    "a": "place",
    "prop": "ph",
    "pos": [
@@ -9316,7 +9335,7 @@
    "arms": true
   },
   {
-   "t": 42.08,
+   "t": 42.1,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -9327,7 +9346,7 @@
    "h": 1.62
   },
   {
-   "t": 42.08,
+   "t": 42.1,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -9374,7 +9393,7 @@
    "ramp": 0.3
   },
   {
-   "t": 43.963,
+   "t": 43.943,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -9385,13 +9404,13 @@
    "h": 0.0
   },
   {
-   "t": 43.983,
+   "t": 43.943,
    "a": "face",
    "actor": "ren",
    "face": "smile"
   },
   {
-   "t": 43.983,
+   "t": 43.943,
    "a": "anim",
    "actor": "ren",
    "name": "headshake",
@@ -9399,7 +9418,7 @@
    "arms": true
   },
   {
-   "t": 44.851,
+   "t": 44.871,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -9442,7 +9461,7 @@
    "face": "scared"
   },
   {
-   "t": 48.13,
+   "t": 48.15,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -9453,7 +9472,7 @@
    "h": 0.0
   },
   {
-   "t": 48.13,
+   "t": 48.15,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -9464,7 +9483,7 @@
    "h": 0.0
   },
   {
-   "t": 48.13,
+   "t": 48.15,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -9552,7 +9571,8 @@
     "neckX": 0.02,
     "neckY": -0.45
    },
-   "ramp": 0.2
+   "ramp": 0.2,
+   "snap": true
   },
   {
    "t": 48.65,
@@ -9594,7 +9614,7 @@
    "ease": "inout"
   },
   {
-   "t": 49.457,
+   "t": 49.417,
    "a": "limb",
    "prop": "ldoor",
    "limb": "lock4",
@@ -9607,7 +9627,7 @@
    "ease": "inout"
   },
   {
-   "t": 49.457,
+   "t": 49.417,
    "a": "anim",
    "actor": "dad",
    "name": "pose",
@@ -9709,7 +9729,7 @@
    "ease": "inout"
   },
   {
-   "t": 50.984,
+   "t": 51.004,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -9720,7 +9740,7 @@
    "h": 0.0
   },
   {
-   "t": 50.984,
+   "t": 51.004,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -9731,7 +9751,7 @@
    "h": 0.0
   },
   {
-   "t": 50.984,
+   "t": 51.004,
    "a": "place",
    "actor": "k1",
    "pos": [
@@ -9742,7 +9762,7 @@
    "h": 0.0
   },
   {
-   "t": 50.984,
+   "t": 51.004,
    "a": "place",
    "actor": "k4",
    "pos": [
@@ -9753,7 +9773,7 @@
    "h": 0.0
   },
   {
-   "t": 51.0,
+   "t": 51.004,
    "a": "place",
    "prop": "bag",
    "pos": [
@@ -9841,7 +9861,7 @@
    "face": "happy"
   },
   {
-   "t": 52.023,
+   "t": 52.003,
    "a": "place",
    "actor": "k1",
    "pos": [
@@ -9852,7 +9872,7 @@
    "h": 0.0
   },
   {
-   "t": 52.023,
+   "t": 52.003,
    "a": "place",
    "actor": "k4",
    "pos": [
@@ -9863,7 +9883,7 @@
    "h": 0.0
   },
   {
-   "t": 52.023,
+   "t": 52.003,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -9874,7 +9894,7 @@
    "h": 0.0
   },
   {
-   "t": 52.023,
+   "t": 52.003,
    "a": "place",
    "actor": "milo",
    "pos": [
@@ -9885,7 +9905,7 @@
    "h": 0.62
   },
   {
-   "t": 52.039,
+   "t": 52.003,
    "a": "place",
    "prop": "bag",
    "pos": [
@@ -9897,7 +9917,7 @@
    "pitch": 0
   },
   {
-   "t": 52.043,
+   "t": 52.003,
    "a": "walk",
    "actor": "ren",
    "to": [
@@ -9907,7 +9927,7 @@
    "speed": 5.4
   },
   {
-   "t": 52.043,
+   "t": 52.003,
    "a": "attach",
    "prop": "bag",
    "actor": "ren",
@@ -9924,25 +9944,26 @@
    ]
   },
   {
-   "t": 52.043,
+   "t": 52.003,
    "a": "show",
    "prop": "bag"
   },
   {
-   "t": 52.043,
+   "t": 52.003,
    "a": "face",
    "actor": "milo",
    "face": "happy"
   },
   {
-   "t": 52.043,
+   "t": 52.003,
    "a": "anim",
    "actor": "milo",
    "name": "wave",
-   "d": 1.064
+   "d": 1.064,
+   "snap": true
   },
   {
-   "t": 53.327,
+   "t": 53.347,
    "a": "place",
    "prop": "tab",
    "pos": [
@@ -9953,7 +9974,7 @@
    "yaw": 0
   },
   {
-   "t": 53.327,
+   "t": 53.347,
    "a": "place",
    "prop": "pop",
    "pos": [
@@ -9964,7 +9985,7 @@
    "yaw": 0
   },
   {
-   "t": 53.327,
+   "t": 53.347,
    "a": "place",
    "prop": "can",
    "pos": [
@@ -9975,7 +9996,7 @@
    "yaw": 0
   },
   {
-   "t": 53.327,
+   "t": 53.347,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -9986,7 +10007,7 @@
    "h": -1.42
   },
   {
-   "t": 53.327,
+   "t": 53.347,
    "a": "place",
    "actor": "milo",
    "pos": [
@@ -9997,7 +10018,7 @@
    "h": -1.28
   },
   {
-   "t": 53.327,
+   "t": 53.347,
    "a": "place",
    "prop": "ins",
    "pos": [
@@ -10038,14 +10059,16 @@
    "a": "anim",
    "actor": "ren",
    "name": "sit",
-   "d": 19.942
+   "d": 19.942,
+   "snap": true
   },
   {
    "t": 53.347,
    "a": "anim",
    "actor": "milo",
    "name": "sit",
-   "d": 19.942
+   "d": 19.942,
+   "snap": true
   },
   {
    "t": 53.347,
@@ -10071,7 +10094,7 @@
    "prop": "ins"
   },
   {
-   "t": 55.01,
+   "t": 55.014,
    "a": "place",
    "prop": "ph",
    "pos": [
@@ -10196,7 +10219,7 @@
    "ramp": 0.4
   },
   {
-   "t": 60.861,
+   "t": 60.881,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -10219,7 +10242,7 @@
    "face": "neutral"
   },
   {
-   "t": 60.931,
+   "t": 60.881,
    "a": "walk",
    "actor": "double",
    "to": [
@@ -10229,7 +10252,7 @@
    "speed": 8.2
   },
   {
-   "t": 63.251,
+   "t": 63.231,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -10240,7 +10263,7 @@
    "h": 0.0
   },
   {
-   "t": 63.271,
+   "t": 63.231,
    "a": "anim",
    "actor": "double",
    "name": "pose",
@@ -10250,7 +10273,8 @@
     "rSz": -0.1,
     "neckX": -0.2
    },
-   "ramp": 0.25
+   "ramp": 0.25,
+   "snap": true
   },
   {
    "t": 63.317,
@@ -10288,7 +10312,7 @@
    "prop": "key"
   },
   {
-   "t": 64.066,
+   "t": 64.046,
    "a": "place",
    "prop": "hdoor",
    "pos": [
@@ -10299,7 +10323,7 @@
    "yaw": 180
   },
   {
-   "t": 64.066,
+   "t": 64.046,
    "a": "limb",
    "prop": "hdoor",
    "limb": "door",
@@ -10312,7 +10336,7 @@
    "ease": "inout"
   },
   {
-   "t": 64.066,
+   "t": 64.046,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -10323,7 +10347,7 @@
    "h": 0.0
   },
   {
-   "t": 64.066,
+   "t": 64.046,
    "a": "place",
    "prop": "bell",
    "pos": [
@@ -10334,27 +10358,27 @@
    "yaw": 180
   },
   {
-   "t": 64.086,
+   "t": 64.046,
    "a": "hide",
    "prop": "key"
   },
   {
-   "t": 64.086,
+   "t": 64.046,
    "a": "hide",
    "prop": "ldoor"
   },
   {
-   "t": 64.086,
+   "t": 64.046,
    "a": "hide",
    "prop": "bell"
   },
   {
-   "t": 64.086,
+   "t": 64.046,
    "a": "show",
    "prop": "hdoor"
   },
   {
-   "t": 64.086,
+   "t": 64.046,
    "a": "limb",
    "prop": "hdoor",
    "limb": "door",
@@ -10367,7 +10391,7 @@
    "ease": "out"
   },
   {
-   "t": 64.086,
+   "t": 64.046,
    "a": "show",
    "prop": "bell"
   },
@@ -10382,7 +10406,7 @@
    "speed": 8.0
   },
   {
-   "t": 64.78,
+   "t": 64.8,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -10393,7 +10417,7 @@
    "h": 0.0
   },
   {
-   "t": 64.78,
+   "t": 64.8,
    "a": "place",
    "prop": "ldoor",
    "pos": [
@@ -10455,7 +10479,7 @@
    "d": 1.8
   },
   {
-   "t": 66.85,
+   "t": 66.81,
    "a": "face",
    "actor": "ren",
    "face": "scared"
@@ -10467,7 +10491,7 @@
    "d": 0.35
   },
   {
-   "t": 67.944,
+   "t": 67.964,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -10523,7 +10547,7 @@
    "amp": 0.7
   },
   {
-   "t": 73.509,
+   "t": 73.529,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -10534,7 +10558,7 @@
    "h": 0.0
   },
   {
-   "t": 73.509,
+   "t": 73.529,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -10545,7 +10569,7 @@
    "h": -1.42
   },
   {
-   "t": 73.509,
+   "t": 73.529,
    "a": "place",
    "actor": "milo",
    "pos": [
@@ -10556,7 +10580,7 @@
    "h": -1.28
   },
   {
-   "t": 73.525,
+   "t": 73.529,
    "a": "place",
    "prop": "ph",
    "pos": [
@@ -10584,14 +10608,16 @@
    "a": "anim",
    "actor": "ren",
    "name": "sit",
-   "d": 4.921
+   "d": 4.921,
+   "snap": true
   },
   {
    "t": 73.529,
    "a": "anim",
    "actor": "milo",
    "name": "sit",
-   "d": 4.921
+   "d": 4.921,
+   "snap": true
   },
   {
    "t": 73.529,
@@ -10624,7 +10650,8 @@
     "neckX": -0.3,
     "neckY": -0.12
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 73.529,
@@ -10667,7 +10694,7 @@
    "d": 0.15
   },
   {
-   "t": 74.344,
+   "t": 74.364,
    "a": "place",
    "prop": "ins",
    "pos": [
@@ -10689,12 +10716,12 @@
    "prop": "ins"
   },
   {
-   "t": 77.314,
+   "t": 77.324,
    "a": "hide",
    "prop": "ins"
   },
   {
-   "t": 77.364,
+   "t": 77.324,
    "a": "face",
    "actor": "ren",
    "face": "shock"
@@ -10706,7 +10733,7 @@
    "d": 0.35
   },
   {
-   "t": 78.67,
+   "t": 78.69,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -10717,7 +10744,7 @@
    "h": 0.0
   },
   {
-   "t": 78.67,
+   "t": 78.69,
    "a": "place",
    "actor": "milo",
    "pos": [
@@ -10755,10 +10782,11 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.2
+   "ramp": 0.05,
+   "snap": true
   },
   {
-   "t": 78.806,
+   "t": 78.69,
    "a": "place",
    "prop": "ph",
    "pos": [
@@ -10770,7 +10798,7 @@
    "pitch": 0
   },
   {
-   "t": 78.81,
+   "t": 78.69,
    "a": "attach",
    "prop": "ph",
    "actor": "ren",
@@ -10787,7 +10815,7 @@
    ]
   },
   {
-   "t": 78.81,
+   "t": 78.69,
    "a": "show",
    "prop": "ph"
   },
@@ -10816,7 +10844,7 @@
    "ramp": 0.2
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -10827,7 +10855,7 @@
    "h": 0.0
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "actor": "milo",
    "pos": [
@@ -10838,7 +10866,7 @@
    "h": 0.0
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "prop": "stack",
    "pos": [
@@ -10849,7 +10877,7 @@
    "yaw": 0
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "prop": "syrup",
    "pos": [
@@ -10860,7 +10888,7 @@
    "yaw": 0
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "prop": "pl1",
    "pos": [
@@ -10871,7 +10899,7 @@
    "yaw": 180
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "prop": "pl3",
    "pos": [
@@ -10882,7 +10910,7 @@
    "yaw": 270
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "prop": "pl4",
    "pos": [
@@ -10893,7 +10921,7 @@
    "yaw": 90
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "prop": "j1",
    "pos": [
@@ -10904,7 +10932,7 @@
    "yaw": 0
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -10915,7 +10943,7 @@
    "h": -0.39
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -10926,7 +10954,7 @@
    "h": -0.51
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -10937,7 +10965,7 @@
    "h": 0.62
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -10948,7 +10976,7 @@
    "h": -0.39
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -10959,7 +10987,7 @@
    "h": 0.0
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -10970,7 +10998,7 @@
    "h": 0.0
   },
   {
-   "t": 81.794,
+   "t": 81.814,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -11045,28 +11073,32 @@
    "a": "anim",
    "actor": "mom",
    "name": "sit",
-   "d": 5.91
+   "d": 5.91,
+   "snap": true
   },
   {
    "t": 81.814,
    "a": "anim",
    "actor": "dad",
    "name": "sit",
-   "d": 11.625
+   "d": 11.625,
+   "snap": true
   },
   {
    "t": 81.814,
    "a": "anim",
    "actor": "bea",
    "name": "sit",
-   "d": 11.625
+   "d": 11.625,
+   "snap": true
   },
   {
    "t": 81.814,
    "a": "anim",
    "actor": "double",
    "name": "sit",
-   "d": 5.91
+   "d": 5.91,
+   "snap": true
   },
   {
    "t": 81.814,
@@ -11084,7 +11116,8 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 81.814,
@@ -11101,10 +11134,11 @@
    "pose": {
     "neckY": -0.95
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
-   "t": 81.84,
+   "t": 81.814,
    "a": "place",
    "prop": "mph",
    "pos": [
@@ -11116,7 +11150,7 @@
    "pitch": 0
   },
   {
-   "t": 81.844,
+   "t": 81.814,
    "a": "attach",
    "prop": "mph",
    "actor": "mom",
@@ -11133,7 +11167,7 @@
    ]
   },
   {
-   "t": 81.844,
+   "t": 81.814,
    "a": "show",
    "prop": "mph"
   },
@@ -11187,7 +11221,7 @@
    "d": 1.122
   },
   {
-   "t": 87.944,
+   "t": 87.964,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -11198,7 +11232,7 @@
    "h": 0.0
   },
   {
-   "t": 87.944,
+   "t": 87.964,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -11209,7 +11243,7 @@
    "h": 0.0
   },
   {
-   "t": 87.944,
+   "t": 87.964,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -11220,7 +11254,7 @@
    "h": 1.15
   },
   {
-   "t": 87.944,
+   "t": 87.964,
    "a": "place",
    "prop": "rbike",
    "pos": [
@@ -11231,7 +11265,7 @@
    "yaw": 90
   },
   {
-   "t": 87.944,
+   "t": 87.964,
    "a": "place",
    "actor": "milo",
    "pos": [
@@ -11242,7 +11276,7 @@
    "h": 1.3099999999999998
   },
   {
-   "t": 87.944,
+   "t": 87.964,
    "a": "place",
    "prop": "mbike",
    "pos": [
@@ -11335,7 +11369,8 @@
    "a": "anim",
    "actor": "ren",
    "name": "bike",
-   "d": 3.703
+   "d": 3.703,
+   "snap": true
   },
   {
    "t": 87.964,
@@ -11416,7 +11451,8 @@
    "a": "anim",
    "actor": "milo",
    "name": "bike",
-   "d": 3.703
+   "d": 3.703,
+   "snap": true
   },
   {
    "t": 87.964,
@@ -11481,7 +11517,7 @@
    "face": "scared"
   },
   {
-   "t": 91.887,
+   "t": 91.907,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -11492,7 +11528,7 @@
    "h": 0.0
   },
   {
-   "t": 91.887,
+   "t": 91.907,
    "a": "place",
    "actor": "milo",
    "pos": [
@@ -11503,7 +11539,7 @@
    "h": 0.0
   },
   {
-   "t": 91.887,
+   "t": 91.907,
    "a": "place",
    "prop": "rbike",
    "pos": [
@@ -11514,7 +11550,7 @@
    "yaw": 70
   },
   {
-   "t": 91.887,
+   "t": 91.907,
    "a": "place",
    "prop": "mbike",
    "pos": [
@@ -11625,7 +11661,7 @@
    "d": 0.35
   },
   {
-   "t": 93.659,
+   "t": 93.679,
    "a": "place",
    "actor": "milo",
    "pos": [
@@ -11636,7 +11672,7 @@
    "h": 0.0
   },
   {
-   "t": 93.659,
+   "t": 93.679,
    "a": "place",
    "prop": "stack",
    "pos": [
@@ -11647,7 +11683,7 @@
    "yaw": 0
   },
   {
-   "t": 93.659,
+   "t": 93.679,
    "a": "place",
    "prop": "syrup",
    "pos": [
@@ -11658,7 +11694,7 @@
    "yaw": 0
   },
   {
-   "t": 93.659,
+   "t": 93.679,
    "a": "place",
    "prop": "pl1",
    "pos": [
@@ -11669,7 +11705,7 @@
    "yaw": 180
   },
   {
-   "t": 93.659,
+   "t": 93.679,
    "a": "place",
    "prop": "pl3",
    "pos": [
@@ -11680,7 +11716,7 @@
    "yaw": 270
   },
   {
-   "t": 93.659,
+   "t": 93.679,
    "a": "place",
    "prop": "pl4",
    "pos": [
@@ -11691,7 +11727,7 @@
    "yaw": 90
   },
   {
-   "t": 93.659,
+   "t": 93.679,
    "a": "place",
    "prop": "j1",
    "pos": [
@@ -11702,7 +11738,7 @@
    "yaw": 0
   },
   {
-   "t": 93.659,
+   "t": 93.679,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -11713,7 +11749,7 @@
    "h": -0.39
   },
   {
-   "t": 93.659,
+   "t": 93.679,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -11724,7 +11760,7 @@
    "h": -0.51
   },
   {
-   "t": 93.659,
+   "t": 93.679,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -11735,7 +11771,7 @@
    "h": 0.62
   },
   {
-   "t": 93.659,
+   "t": 93.679,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -11746,7 +11782,7 @@
    "h": -0.39
   },
   {
-   "t": 93.659,
+   "t": 93.679,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -11826,28 +11862,32 @@
    "a": "anim",
    "actor": "mom",
    "name": "sit",
-   "d": 30.852
+   "d": 30.852,
+   "snap": true
   },
   {
    "t": 93.679,
    "a": "anim",
    "actor": "dad",
    "name": "sit",
-   "d": 30.852
+   "d": 30.852,
+   "snap": true
   },
   {
    "t": 93.679,
    "a": "anim",
    "actor": "bea",
    "name": "sit",
-   "d": 10.595
+   "d": 10.595,
+   "snap": true
   },
   {
    "t": 93.679,
    "a": "anim",
    "actor": "double",
    "name": "sit",
-   "d": 24.26
+   "d": 24.26,
+   "snap": true
   },
   {
    "t": 93.679,
@@ -11888,7 +11928,8 @@
    "pose": {
     "neckY": -0.8
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 93.879,
@@ -11907,7 +11948,7 @@
    "arms": true
   },
   {
-   "t": 95.88,
+   "t": 95.86,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -11953,13 +11994,13 @@
    "face": "happy"
   },
   {
-   "t": 102.143,
+   "t": 102.113,
    "a": "face",
    "actor": "double",
    "face": "happy"
   },
   {
-   "t": 102.98,
+   "t": 103.0,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -11976,7 +12017,7 @@
    "face": "sad"
   },
   {
-   "t": 104.494,
+   "t": 104.514,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -12111,7 +12152,7 @@
    "prop": "dph"
   },
   {
-   "t": 112.43,
+   "t": 112.45,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -12122,7 +12163,7 @@
    "h": 0.0
   },
   {
-   "t": 112.446,
+   "t": 112.45,
    "a": "place",
    "prop": "ph",
    "pos": [
@@ -12186,7 +12227,7 @@
    "d": 0.15
   },
   {
-   "t": 113.707,
+   "t": 113.687,
    "a": "anim",
    "actor": "ren",
    "name": "pose",
@@ -12245,7 +12286,7 @@
    "d": 0.15
   },
   {
-   "t": 114.623,
+   "t": 114.643,
    "a": "place",
    "prop": "ins",
    "pos": [
@@ -12348,7 +12389,7 @@
    "prop": "ph"
   },
   {
-   "t": 118.159,
+   "t": 118.179,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -12359,7 +12400,7 @@
    "h": 0.0
   },
   {
-   "t": 118.159,
+   "t": 118.179,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -12385,7 +12426,8 @@
     "rSx": 2.82,
     "rSz": -0.2
    },
-   "ramp": 0.02
+   "ramp": 0.02,
+   "snap": true
   },
   {
    "t": 118.179,
@@ -12397,10 +12439,11 @@
     "neckY": 0,
     "neckX": 0
    },
-   "ramp": 0.02
+   "ramp": 0.02,
+   "snap": true
   },
   {
-   "t": 118.187,
+   "t": 118.179,
    "a": "place",
    "prop": "dph",
    "pos": [
@@ -12412,7 +12455,7 @@
    "pitch": 0
   },
   {
-   "t": 118.191,
+   "t": 118.179,
    "a": "attach",
    "prop": "dph",
    "actor": "double",
@@ -12429,7 +12472,7 @@
    ]
   },
   {
-   "t": 118.191,
+   "t": 118.179,
    "a": "show",
    "prop": "dph"
   },
@@ -12462,7 +12505,7 @@
    "d": 1.507
   },
   {
-   "t": 123.694,
+   "t": 123.714,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -12473,7 +12516,7 @@
    "h": 0.0
   },
   {
-   "t": 123.71,
+   "t": 123.714,
    "a": "place",
    "prop": "ph",
    "pos": [
@@ -12509,7 +12552,8 @@
     "neckX": -0.0,
     "neckY": -0.12
    },
-   "ramp": 0.25
+   "ramp": 0.25,
+   "snap": true
   },
   {
    "t": 123.714,
@@ -12540,7 +12584,7 @@
    "d": 0.35
   },
   {
-   "t": 124.751,
+   "t": 124.771,
    "a": "place",
    "prop": "cake",
    "pos": [
@@ -12551,7 +12595,7 @@
    "yaw": 0
   },
   {
-   "t": 124.751,
+   "t": 124.771,
    "a": "place",
    "prop": "banner",
    "pos": [
@@ -12562,7 +12606,7 @@
    "yaw": 180
   },
   {
-   "t": 124.751,
+   "t": 124.771,
    "a": "place",
    "prop": "num",
    "pos": [
@@ -12573,7 +12617,7 @@
    "yaw": 180
   },
   {
-   "t": 124.751,
+   "t": 124.771,
    "a": "place",
    "prop": "bal",
    "pos": [
@@ -12584,7 +12628,7 @@
    "yaw": 0
   },
   {
-   "t": 124.751,
+   "t": 124.771,
    "a": "place",
    "prop": "gifts",
    "pos": [
@@ -12595,7 +12639,7 @@
    "yaw": 200
   },
   {
-   "t": 124.751,
+   "t": 124.771,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -12606,7 +12650,7 @@
    "h": 0.0
   },
   {
-   "t": 124.751,
+   "t": 124.771,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -12617,7 +12661,7 @@
    "h": 0.0
   },
   {
-   "t": 124.751,
+   "t": 124.771,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -12628,7 +12672,7 @@
    "h": 0.0
   },
   {
-   "t": 124.751,
+   "t": 124.771,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -12639,7 +12683,7 @@
    "h": 0.17
   },
   {
-   "t": 124.751,
+   "t": 124.771,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -12650,7 +12694,7 @@
    "h": 0.0
   },
   {
-   "t": 124.751,
+   "t": 124.771,
    "a": "place",
    "prop": "ph",
    "pos": [
@@ -12662,7 +12706,7 @@
    "pitch": 90
   },
   {
-   "t": 124.767,
+   "t": 124.771,
    "a": "place",
    "prop": "hat",
    "pos": [
@@ -12744,7 +12788,8 @@
    "a": "anim",
    "actor": "bea",
    "name": "sit",
-   "d": 1.458
+   "d": 1.458,
+   "snap": true
   },
   {
    "t": 124.771,
@@ -12818,10 +12863,11 @@
     "neckX": -0.35,
     "neckY": -0.3
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
-   "t": 126.449,
+   "t": 126.469,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -12832,7 +12878,7 @@
    "h": 0.0
   },
   {
-   "t": 126.449,
+   "t": 126.469,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -12843,7 +12889,7 @@
    "h": 0.0
   },
   {
-   "t": 126.449,
+   "t": 126.469,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -12854,7 +12900,7 @@
    "h": 0.0
   },
   {
-   "t": 126.449,
+   "t": 126.469,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -12865,7 +12911,7 @@
    "h": 0.0
   },
   {
-   "t": 126.449,
+   "t": 126.469,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -12969,7 +13015,7 @@
    "amp": 1.0
   },
   {
-   "t": 126.519,
+   "t": 126.469,
    "a": "walk",
    "actor": "double",
    "to": [
@@ -12991,7 +13037,7 @@
    "d": 0.25
   },
   {
-   "t": 128.387,
+   "t": 128.407,
    "a": "place",
    "prop": "hdoor",
    "pos": [
@@ -13002,7 +13048,7 @@
    "yaw": 180
   },
   {
-   "t": 128.387,
+   "t": 128.407,
    "a": "limb",
    "prop": "hdoor",
    "limb": "door",
@@ -13015,7 +13061,7 @@
    "ease": "inout"
   },
   {
-   "t": 128.387,
+   "t": 128.407,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -13042,7 +13088,7 @@
    "face": "neutral"
   },
   {
-   "t": 128.457,
+   "t": 128.407,
    "a": "limb",
    "prop": "hdoor",
    "limb": "door",
@@ -13065,7 +13111,7 @@
    "speed": 6.4
   },
   {
-   "t": 129.594,
+   "t": 129.574,
    "a": "place",
    "prop": "ldoor",
    "pos": [
@@ -13076,7 +13122,7 @@
    "yaw": 180
   },
   {
-   "t": 129.594,
+   "t": 129.574,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -13087,18 +13133,18 @@
    "h": 0.0
   },
   {
-   "t": 129.614,
+   "t": 129.574,
    "a": "light",
    "preset": "nightin",
    "d": 0.01
   },
   {
-   "t": 129.614,
+   "t": 129.574,
    "a": "hide",
    "prop": "hdoor"
   },
   {
-   "t": 129.614,
+   "t": 129.574,
    "a": "show",
    "prop": "ldoor"
   },
@@ -13120,7 +13166,7 @@
    "face": "smile"
   },
   {
-   "t": 130.987,
+   "t": 131.007,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -13131,7 +13177,7 @@
    "h": 0.0
   },
   {
-   "t": 130.987,
+   "t": 131.007,
    "a": "place",
    "prop": "stack",
    "pos": [
@@ -13142,7 +13188,7 @@
    "yaw": 0
   },
   {
-   "t": 130.987,
+   "t": 131.007,
    "a": "place",
    "prop": "syrup",
    "pos": [
@@ -13153,7 +13199,7 @@
    "yaw": 0
   },
   {
-   "t": 130.987,
+   "t": 131.007,
    "a": "place",
    "prop": "pl1",
    "pos": [
@@ -13164,7 +13210,7 @@
    "yaw": 180
   },
   {
-   "t": 130.987,
+   "t": 131.007,
    "a": "place",
    "prop": "pl3",
    "pos": [
@@ -13175,7 +13221,7 @@
    "yaw": 270
   },
   {
-   "t": 130.987,
+   "t": 131.007,
    "a": "place",
    "prop": "pl4",
    "pos": [
@@ -13186,7 +13232,7 @@
    "yaw": 90
   },
   {
-   "t": 130.987,
+   "t": 131.007,
    "a": "place",
    "prop": "j1",
    "pos": [
@@ -13197,7 +13243,7 @@
    "yaw": 0
   },
   {
-   "t": 130.987,
+   "t": 131.007,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -13208,7 +13254,7 @@
    "h": -0.39
   },
   {
-   "t": 130.987,
+   "t": 131.007,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -13219,7 +13265,7 @@
    "h": -0.51
   },
   {
-   "t": 130.987,
+   "t": 131.007,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -13230,7 +13276,7 @@
    "h": 0.62
   },
   {
-   "t": 130.987,
+   "t": 131.007,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -13241,7 +13287,7 @@
    "h": -0.39
   },
   {
-   "t": 130.987,
+   "t": 131.007,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -13252,7 +13298,7 @@
    "h": 0.0
   },
   {
-   "t": 131.003,
+   "t": 131.007,
    "a": "place",
    "prop": "ph",
    "pos": [
@@ -13329,28 +13375,32 @@
    "a": "anim",
    "actor": "mom",
    "name": "sit",
-   "d": 6.817
+   "d": 6.817,
+   "snap": true
   },
   {
    "t": 131.007,
    "a": "anim",
    "actor": "dad",
    "name": "sit",
-   "d": 6.817
+   "d": 6.817,
+   "snap": true
   },
   {
    "t": 131.007,
    "a": "anim",
    "actor": "bea",
    "name": "sit",
-   "d": 1.332
+   "d": 1.332,
+   "snap": true
   },
   {
    "t": 131.007,
    "a": "anim",
    "actor": "double",
    "name": "sit",
-   "d": 6.817
+   "d": 6.817,
+   "snap": true
   },
   {
    "t": 131.007,
@@ -13385,7 +13435,8 @@
    "pose": {
     "neckY": 0.0
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 131.007,
@@ -13412,7 +13463,8 @@
     "neckX": -0.35,
     "neckY": -0.12
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 131.007,
@@ -13437,7 +13489,7 @@
    "prop": "ph"
   },
   {
-   "t": 132.559,
+   "t": 132.579,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -13448,7 +13500,7 @@
    "h": 0.0
   },
   {
-   "t": 132.559,
+   "t": 132.579,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -13459,7 +13511,7 @@
    "h": 0.0
   },
   {
-   "t": 132.575,
+   "t": 132.579,
    "a": "place",
    "prop": "hat",
    "pos": [
@@ -13512,7 +13564,7 @@
    "arms": true
   },
   {
-   "t": 134.544,
+   "t": 134.564,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -13523,7 +13575,7 @@
    "h": 0.0
   },
   {
-   "t": 134.544,
+   "t": 134.564,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -13551,7 +13603,7 @@
    "prop": "hat"
   },
   {
-   "t": 136.944,
+   "t": 136.964,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -13597,7 +13649,7 @@
    "d": 0.2
   },
   {
-   "t": 138.044,
+   "t": 138.064,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -13608,7 +13660,7 @@
    "h": 0.0
   },
   {
-   "t": 138.044,
+   "t": 138.064,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -13619,7 +13671,7 @@
    "h": 0.0
   },
   {
-   "t": 138.044,
+   "t": 138.064,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -13630,7 +13682,7 @@
    "h": 0.0
   },
   {
-   "t": 138.044,
+   "t": 138.064,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -13641,7 +13693,7 @@
    "h": 0.0
   },
   {
-   "t": 138.044,
+   "t": 138.064,
    "a": "limb",
    "prop": "ldoor",
    "limb": "lock1",
@@ -13654,7 +13706,7 @@
    "ease": "inout"
   },
   {
-   "t": 138.044,
+   "t": 138.064,
    "a": "limb",
    "prop": "ldoor",
    "limb": "lock2",
@@ -13667,7 +13719,7 @@
    "ease": "inout"
   },
   {
-   "t": 138.044,
+   "t": 138.064,
    "a": "limb",
    "prop": "ldoor",
    "limb": "lock3",
@@ -13680,7 +13732,7 @@
    "ease": "inout"
   },
   {
-   "t": 138.044,
+   "t": 138.064,
    "a": "limb",
    "prop": "ldoor",
    "limb": "lock4",
@@ -13830,7 +13882,7 @@
    "d": 0.18
   },
   {
-   "t": 140.056,
+   "t": 140.036,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -13841,13 +13893,13 @@
    "h": 0.0
   },
   {
-   "t": 140.076,
+   "t": 140.036,
    "a": "face",
    "actor": "double",
    "face": "neutral"
   },
   {
-   "t": 140.076,
+   "t": 140.036,
    "a": "anim",
    "actor": "double",
    "name": "pose",
@@ -13857,7 +13909,8 @@
     "rSz": 0.02,
     "neckY": -0.45
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 140.893,
@@ -13877,7 +13930,7 @@
    "face": "smile"
   },
   {
-   "t": 141.709,
+   "t": 141.729,
    "a": "place",
    "prop": "stack",
    "pos": [
@@ -13888,7 +13941,7 @@
    "yaw": 0
   },
   {
-   "t": 141.709,
+   "t": 141.729,
    "a": "place",
    "prop": "syrup",
    "pos": [
@@ -13899,7 +13952,7 @@
    "yaw": 0
   },
   {
-   "t": 141.709,
+   "t": 141.729,
    "a": "place",
    "prop": "pl1",
    "pos": [
@@ -13910,7 +13963,7 @@
    "yaw": 180
   },
   {
-   "t": 141.709,
+   "t": 141.729,
    "a": "place",
    "prop": "pl3",
    "pos": [
@@ -13921,7 +13974,7 @@
    "yaw": 270
   },
   {
-   "t": 141.709,
+   "t": 141.729,
    "a": "place",
    "prop": "pl4",
    "pos": [
@@ -13932,7 +13985,7 @@
    "yaw": 90
   },
   {
-   "t": 141.709,
+   "t": 141.729,
    "a": "place",
    "prop": "j1",
    "pos": [
@@ -13943,7 +13996,7 @@
    "yaw": 0
   },
   {
-   "t": 141.709,
+   "t": 141.729,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -13954,7 +14007,7 @@
    "h": -0.39
   },
   {
-   "t": 141.709,
+   "t": 141.729,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -13965,7 +14018,7 @@
    "h": -0.51
   },
   {
-   "t": 141.709,
+   "t": 141.729,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -13976,7 +14029,7 @@
    "h": 0.62
   },
   {
-   "t": 141.709,
+   "t": 141.729,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -13987,7 +14040,7 @@
    "h": 0.0
   },
   {
-   "t": 141.709,
+   "t": 141.729,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -13998,7 +14051,7 @@
    "h": 0.17
   },
   {
-   "t": 141.709,
+   "t": 141.729,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -14074,21 +14127,24 @@
    "a": "anim",
    "actor": "mom",
    "name": "sit",
-   "d": 2.938
+   "d": 2.938,
+   "snap": true
   },
   {
    "t": 141.729,
    "a": "anim",
    "actor": "dad",
    "name": "sit",
-   "d": 2.938
+   "d": 2.938,
+   "snap": true
   },
   {
    "t": 141.729,
    "a": "anim",
    "actor": "bea",
    "name": "sit",
-   "d": 2.938
+   "d": 2.938,
+   "snap": true
   },
   {
    "t": 141.729,
@@ -14134,7 +14190,7 @@
    "d": 0.35
   },
   {
-   "t": 144.887,
+   "t": 144.907,
    "a": "place",
    "actor": "ren",
    "pos": [
@@ -14145,7 +14201,7 @@
    "h": 0.0
   },
   {
-   "t": 144.887,
+   "t": 144.907,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -14156,7 +14212,7 @@
    "h": 0.0
   },
   {
-   "t": 144.887,
+   "t": 144.907,
    "a": "place",
    "actor": "mom",
    "pos": [
@@ -14167,7 +14223,7 @@
    "h": 0.0
   },
   {
-   "t": 144.887,
+   "t": 144.907,
    "a": "place",
    "actor": "dad",
    "pos": [
@@ -14178,7 +14234,7 @@
    "h": 0.0
   },
   {
-   "t": 144.887,
+   "t": 144.907,
    "a": "place",
    "actor": "bea",
    "pos": [
@@ -14189,7 +14245,7 @@
    "h": 0.0
   },
   {
-   "t": 144.903,
+   "t": 144.907,
    "a": "place",
    "prop": "ph",
    "pos": [
@@ -14222,7 +14278,8 @@
     "rSx": 1.72,
     "rSz": -0.3
    },
-   "ramp": 0.05
+   "ramp": 0.05,
+   "snap": true
   },
   {
    "t": 144.907,
@@ -14253,12 +14310,12 @@
    "model": "phone_call_night"
   },
   {
-   "t": 147.714,
+   "t": 147.684,
    "a": "hide",
    "prop": "ph"
   },
   {
-   "t": 147.714,
+   "t": 147.684,
    "a": "anim",
    "actor": "ren",
    "name": "pose",
@@ -14271,7 +14328,7 @@
    "ramp": 0.2
   },
   {
-   "t": 148.93,
+   "t": 148.92,
    "a": "place",
    "actor": "double",
    "pos": [
@@ -14282,13 +14339,13 @@
    "h": 0.0
   },
   {
-   "t": 148.95,
+   "t": 148.92,
    "a": "face",
    "actor": "double",
    "face": "smile"
   },
   {
-   "t": 148.95,
+   "t": 148.92,
    "a": "face",
    "actor": "ren",
    "face": "shock"
