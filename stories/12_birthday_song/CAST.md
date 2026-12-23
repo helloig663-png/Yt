@@ -28,3 +28,5 @@ Background people (the street, the bus station) aren't listed but keep the same 
 - The windows that "go quiet" are props listed in `windows.json`: draw the curtains with a limb action, scale [0.3,1,1] = open, [1,1,1] = shut.
 - Hidden jokes / plants: the height chart ends in seventy years of "11"; the calendar has June 10 circled with "SHHH!"; the blackboard says "Happy 29th Miss Bell! (again)";
   Otis's name is first on the promise; his porch has two rocking chairs.
+- **Instanced foliage** (user): `preview/foliage.js` draws `map.foliage` (written by gen_map_hush.py): blossom / leaf sprigs on shrunken dark cores, 3D grass tufts on the
+  front lawns (clear of paths, porches, beds), petals on the ground; all sway a little. Costs about +40% render time on wide street shots, nothing indoors.

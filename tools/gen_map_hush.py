@@ -31,6 +31,7 @@ _s09 = open(os.path.join(here, 'gen_map_gold.py')).read()
 R2 = random.Random(1212)
 GOLD = (214, 172, 76)
 WINDOWS = []
+FOLIAGE = []
 PINK, PINK2 = (250, 184, 206), (255, 212, 226)
 
 # ================================================================ HUSH LANE: pastel houses, cherry trees
@@ -99,14 +100,17 @@ def cherry(x, z, k=1.0, seed=0):
         a, u = j * 2.4, j / 8
         q = 2.6 * math.sqrt(max(0, 1 - (2 * u - 1) ** 2)) * k
         add('Ball', (3.6 * k, 2.8 * k, 3.6 * k), (x + math.cos(a) * q, (8.2 + u * 4.2) * k, z + math.sin(a) * q), (244, 164, 192), 'Grass', name='CBloom')
-    for j in range(64):
-        a, y = j * 2.399963, 1 - 1.72 * (j + 0.5) / 64
+    lumps = [[*p['pos'], *[v / 2 for v in p['size']]] for p in parts[-9:]]
+    for j in range(15):
+        a, y = j * 2.399963, 1 - 1.62 * (j + 0.5) / 15
         q = math.sqrt(max(0, 1 - y * y))
-        s = r.uniform(2.0, 3.1) * k
-        add('Ball', (s, s * 0.8, s), (x + math.cos(a) * q * (4.3 + r.uniform(-0.5, 0.6)) * k, (10.2 + y * 3.3 + r.uniform(-0.4, 0.4)) * k, z + math.sin(a) * q * (4.3 + r.uniform(-0.5, 0.6)) * k), (PINK, PINK2, (255, 232, 240), (244, 164, 192))[(j * 5) % 4], 'Grass', name='CBloom')
-    for j in range(16):
-        a, q = r.uniform(0, 6.28), r.uniform(1.2, 5.6) * k
-        add('Cylinder', (0.03, 0.34, 0.28), (x + math.cos(a) * q, 0.03 + 0.0045 * j, z + math.sin(a) * q), (PINK, PINK2)[j % 2], rot=(0, r.uniform(0, 90), 90), name='CPetal')
+        s = r.uniform(2.9, 4.2) * k
+        add('Ball', (s, s * 0.8, s), (x + math.cos(a) * q * (3.9 + r.uniform(-0.5, 0.6)) * k, (10.2 + y * 3.1 + r.uniform(-0.4, 0.4)) * k, z + math.sin(a) * q * (3.9 + r.uniform(-0.5, 0.6)) * k), (232, 146, 178), 'Grass', name='CBloom')
+        lumps.append([*parts[-1]['pos'], *[v / 2 for v in parts[-1]['size']]])
+    FOLIAGE.append({'kind': 'crown', 'look': 'blossom', 'lumps': lumps, 'n': 1500 if k < 1.5 else 700, 'size': round((1.3 if k < 1.5 else 1.9) * min(k, 1.5), 2), 'colors': [PINK, PINK2, (255, 236, 243), (246, 170, 198)], 'seed': seed + 3})
+    for p in parts[-24:]:                                                              # the balls shrink to the shaded inside of the crown
+        p['size'], p['color'] = [round(v * 0.8, 3) for v in p['size']], [196, 104, 140]
+    FOLIAGE.append({'kind': 'fallen', 'at': [x, z], 'r': round(6.4 * k, 2), 'n': 150, 'colors': [PINK, PINK2, (255, 236, 243)], 'y': 0.05, 'seed': seed + 5, 'auto': True})
 
 
 for k, (x, z, s) in enumerate(((4.4, -19.0, 0.92), (-34.0, -20.5, 1.0), (44.0, -20.5, 1.0), (82.0, -20.0, 1.05), (-76.0, -20.0, 1.0), (-114.0, -20.0, 1.0), (121.0, -20.0, 1.0), (-92.0, 20.5, 1.0), (-50.0, 20.5, 1.0), (-9.0, 20.5, 1.0), (31.0, 20.5, 0.95), (73.0, 20.5, 1.0), (110.0, 20.5, 1.0), (-140.0, 20.5, 1.1), (160.0, -19.0, 1.1), (152.0, 20.5, 1.0), (-160.0, -20.0, 1.1))):
@@ -165,7 +169,7 @@ for x0, x1, z, cols in ((23.2, 34.6, -17.6, ((240, 80, 100), (255, 214, 80), (25
     for k in range(15):
         x = x0 + 0.4 + k * (x1 - x0 - 0.8) / 14
         zz = z + (0.22 if k % 2 else -0.22)
-        add('Cylinder', (1.0, 0.09, 0.09), (x, 0.74, zz), (84, 150, 70), rot=(0, 0, 90), name='TulipStem'), add('Lathe', (0.42, 0.54, 0.42), (x, 1.44, zz), cols[k % 3], profile=[[0, -0.5], [0.4, -0.3], [0.5, 0.0], [0.4, 0.5], [0.3, 0.34], [0, 0.3]], seg=10, name='Tulip')
+        add('Cylinder', (1.0, 0.09, 0.09), (x, 0.74, zz), (84, 150, 70), rot=(0, 0, 90), name='TulipStem'), add('Lathe', (0.42, 0.54, 0.42), (x, 1.44, zz), cols[k % 3], profile=[[0, -0.5], [0.26, -0.47], [0.42, -0.3], [0.5, 0.0], [0.45, 0.28], [0.4, 0.5], [0.33, 0.34], [0, 0.3]], seg=22, name='Tulip')
         for s_ in (-1, 1):
             add('Ball', (0.12, 0.7, 0.2), (x + s_ * 0.14, 0.6, zz), (84, 150, 70), rot=(0, 0, -s_ * 22), name='TulipLeaf')
 for k in range(4):
@@ -192,6 +196,47 @@ for e in (-1, 1):                                                               
         add('Ball', (4.6, 4.2, 5.0), (e * 196.0, 6.9 + 0.5 * (k % 2), -36 + k * 4.0), ((74, 122, 62), (88, 138, 72))[k % 2], 'Grass', name='EndHedgeTop')
     for k in range(7):
         (tree if k % 2 else cherry)(e * (204.0 + 5 * (k % 2)), -33 + k * 11.0, 1.9)
+# ================================================================ instanced foliage (preview/foliage.js): leaves on every green ball, grass on the front lawns
+_i, GREEN = 0, ((86, 140, 66), (104, 160, 74), (72, 124, 60), (122, 172, 84))
+while _i < len(parts):                                                                          # neighbouring balls of one bush / tree crown / hedge = one crown
+    nm = parts[_i].get('name')
+    if nm not in ('Bush', 'Leaf', 'EndHedgeTop'):
+        _i += 1
+        continue
+    _j = _i
+    while _j < len(parts) and parts[_j].get('name') == nm and _j - _i < {'Bush': 6, 'Leaf': 15, 'EndHedgeTop': 19}[nm]:
+        _j += 1
+    grp = parts[_i:_j]
+    far = abs(grp[0]['pos'][0]) > 185
+    size = {'Bush': 0.62, 'Leaf': 1.35, 'EndHedgeTop': 2.2}[nm] * (1.5 if far and nm == 'Leaf' else 1)
+    FOLIAGE.append({'kind': 'crown', 'look': 'leaf', 'lumps': [[*p['pos'], *[v / 2 for v in p['size']]] for p in grp], 'n': {'Bush': 230, 'Leaf': 560 if far else 1000, 'EndHedgeTop': 420}[nm], 'size': size, 'colors': GREEN, 'seed': _i + 7, 'floor': 0.1})
+    for p in grp:                                                                               # the ball becomes the dark inside
+        p['size'], p['color'] = [round(v * (0.88 if nm == 'Bush' else 0.82), 3) for v in p['size']], [58, 98, 48]
+    _i = _j
+
+
+def footprint(p):
+    """the ground a part covers, if it sits on the ground: [x0, x1, z0, z1]"""
+    s, (rx, ry, rz) = p['size'], p.get('rot') or (0, 0, 0)
+    if p['shape'] == 'Cylinder' and abs(abs(rz) - 90) < 1:
+        ex, ey, ez = s[1] / 2, s[0] / 2, s[2] / 2
+    else:
+        c, q = abs(math.cos(math.radians(ry))), abs(math.sin(math.radians(ry)))
+        ex, ey, ez = s[0] / 2 * c + s[2] / 2 * q, s[1] / 2, s[0] / 2 * q + s[2] / 2 * c
+    if p['pos'][1] - ey > 0.5 or p['pos'][1] + ey < 0.04 or p.get('name', '').startswith(('Bush', 'Baseplate', 'CBloom', 'Leaf', 'Tulip', 'Picket', 'CTrunk')):
+        return None
+    return [round(p['pos'][0] - ex - 0.12, 2), round(p['pos'][0] + ex + 0.12, 2), round(p['pos'][2] - ez - 0.12, 2), round(p['pos'][2] + ez + 0.12, 2)]
+
+
+_solid = [q for q in (footprint(p) for p in parts) if q]
+for s_ in (-1, 1):                                                                              # the front lawns in 40-stud squares, clear of paths, porches, beds, drives
+    for x0 in range(-180, 180, 40):
+        a = [x0, x0 + 40, *sorted((s_ * 13.06, s_ * 34.0))]
+        FOLIAGE.append({'kind': 'grass', 'area': a, 'holes': [h for h in _solid if h[0] < a[1] and h[1] > a[0] and h[2] < a[3] and h[3] > a[2]], 'density': 3.2, 'h': 0.5, 'y': 0.0, 'color': [112, 166, 58], 'seed': x0 + 400 + s_})
+for f in FOLIAGE:
+    if f.pop('auto', None):                                                                     # fallen petals also lie on the pavement, not inside walls
+        (x, z), r = f['at'], f['r']
+        f['holes'] = [h for h in _solid if h[0] < x + r and h[1] > x - r and h[2] < z + r and h[3] > z - r]
 for k, p in enumerate(parts):
     if p.get('name') == 'Bush':                                                                 # no two leaves of a bush share a facet
         p['size'] = [round(v * (1 + 0.006 * (k % 9)), 3) for v in p['size']]
@@ -731,6 +776,6 @@ if '--draft' not in _sys.argv:                                                  
     with ProcessPoolExecutor(4) as ex:
         res = list(ex.map(_fix, groups))
     _n, parts = sum(r[0] for r in res), [p for r in res for p in r[1]]
-json.dump({'name': 'hush_town', 'parts': parts}, open(out, 'w'))
+json.dump({'name': 'hush_town', 'parts': parts, 'foliage': FOLIAGE}, open(out, 'w'))
 json.dump(WINDOWS, open(os.path.join(here, '..', 'stories', '12_birthday_song', 'windows.json'), 'w'), indent=1)
-print(f'hush_town: {len(parts)} parts, z-fight fix pushed {_n}, lights {sum(1 for p in parts if p.get("light"))}, quiet windows {len(WINDOWS)}, colours+textures {len({(tuple(p["color"]), p["mat"]) for p in parts})}')
+print(f'hush_town: {len(parts)} parts, {len(FOLIAGE)} foliage groups, z-fight fix pushed {_n}, lights {sum(1 for p in parts if p.get("light"))}, quiet windows {len(WINDOWS)}, colours+textures {len({(tuple(p["color"]), p["mat"]) for p in parts})}')

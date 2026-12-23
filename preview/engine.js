@@ -8,6 +8,7 @@ import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.j
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { drawShirt, drawPants, fabricSwatch, REG, TW, TH } from './clothing.js';
 import { drawFace, FACE_STYLES } from './faces.js';
+import { buildFoliage, setFoliageTime } from './foliage.js';
 export { drawFace };
 
 let W = 1080, H = 1920;   // story.frame = [w, h] overrides (e.g. a 2560x1440 channel banner)
@@ -494,6 +495,7 @@ function buildMap(scene, map) {
     if (p.mat === 'Glass' && !p.transp) out.glass.push(mesh);
     if (p.mat === 'Neon') out.neon = (out.neon || []).concat(mesh);
   }
+  buildFoliage(scene, map.foliage);   // instanced leaves, blossoms and grass
   // signs: parts with {text} get a text panel on one face (Studio: SurfaceGui + TextLabel)
   for (const p of map.parts) if (p.text) scene.add(signPlane(p));
   // spinning groups (map.spin: [{center, axis, rpm, parts}]): magic circles, orbiting runes. Parts are relative to the centre.
@@ -1837,6 +1839,7 @@ export async function init() {
 
   let lastT = 0;
   function renderFrame(t) {
+    setFoliageTime(t);
     lastT = t;
     lt = lightingAt(t);
     skyMat.uniforms.night.value = lt.night; skyMat.uniforms.gold.value = lt.gold || 0;

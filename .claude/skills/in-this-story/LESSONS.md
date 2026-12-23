@@ -647,3 +647,15 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - After delivery the user said "Particle system", then "Never mind, remove it": v1 stayed final. A full particle engine + per-scene
   placement is in git history (commit 37e4759) if it is ever wanted again; do not add it unasked.
 - Keep the finished file until the new one is approved (rename to `_v1`, never overwrite): undoing cost nothing.
+
+## Session: story 12 "Birthday Song" (script, cast, props, places)
+- Topics, script (544 words) and cast were approved first time: each character = one silhouette hair + a prop + an outfit in its own colours; the same person at
+  three ages is tied together by skin, hair shape, tooth gap and two signature colours.
+- **"Instanced foliage"** (after seeing the ball trees and flat lawns): from now on outdoor maps use `preview/foliage.js` (`map.foliage`: crown / grass / fallen).
+  The leaves must hide the core: shrink the core balls to about 0.8 and use ~1500 sprigs per near tree (560 left bald balls showing). Look at a close-up, not only the wide shot.
+  Studio does not draw `map.foliage`: there the green / pink core balls are what you see.
+- Speed: `turnaround.py` / `places_sheet.py` render several sheets at once (one folder per sheet); `zfight_fix.py` tests bounding boxes first (95 s -> 3 s, same output);
+  flicker scan of a still set: `ZF_TIMES=0.25 node tools/qa_zfight.mjs <story> 50`.
+- Engine: a `limb` action takes `scale` too (curtains drawn along a rod); layered skirts: `layers.round_skirt`; hair pieces honour `noShadow` (curls no longer shade the face).
+- Flush faces that always come back: folds / curtains side by side at one height, belts ending at the torso's bottom edge, trouser tops, left and right leg pieces. Offset them in the generator.
+- Interior sets on the horizon show at the end of a long street: close the street with a hedge and trees.
