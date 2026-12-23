@@ -1218,7 +1218,7 @@ export async function init() {
     rhand: (a) => [a.rS, [0, -1.6, 0]], lhand: (a) => [a.lS, [0, -1.6, 0]], head: (a) => [a.head, [0, 0, 0]], root: (a) => [a.root, [0, 0, 0]] };
   function propState(P, t) {
     const d = P.def;
-    const st = { pos: [...(d.pos || [0, 0, 0])], yaw: d.yaw || 0, scale: d.scale || 1, visible: d.visible !== false, attach: d.attach || null, pitch: 0, roll: 0, model: d.model, limbs: {}, stomp: null, opacity: d.opacity ?? 1, parts: {} };
+    const st = { pos: [...(d.pos || [0, 0, 0])], yaw: d.yaw || 0, scale: d.scale || 1, visible: d.visible !== false, attach: d.attach || null, pitch: 0, roll: 0, model: d.model, limbs: {}, limbScale: {}, stomp: null, opacity: d.opacity ?? 1, parts: {} };
     for (const e of P.evs) {
       if (e.t > t) break;
       if (e.a === 'model') { st.model = e.model; continue; }
@@ -1227,7 +1227,9 @@ export async function init() {
       if (e.a === 'fade') { st.opacity = lerp(st.opacity, e.to, clamp01((t - e.t) / (e.d || 0.5))); continue; }
       if (e.a === 'limb') {   // ease a limb pivot to rot (degrees, XYZ) over d
         const prev = st.limbs[e.limb] || [0, 0, 0], u = (EASE[e.ease] || EASE.inout)(clamp01((t - e.t) / (e.d || 0.4)));
-        st.limbs[e.limb] = prev.map((v, i) => lerp(v, e.rot[i], u)); continue;
+        if (e.rot) st.limbs[e.limb] = prev.map((v, i) => lerp(v, e.rot[i], u));
+        if (e.scale) { const ps = st.limbScale[e.limb] || [1, 1, 1]; st.limbScale[e.limb] = ps.map((v, i) => lerp(v, e.scale[i], u)); }   // stretch a limb from its pivot (curtains drawn along a rod, a water jet)
+        continue;
       }
       if (e.a === 'move' && e.stomp && t < e.t + (e.d || 1)) st.stomp = { ph: (t - e.t) * (e.freq || 4.5) * Math.PI, amp: e.stomp, sway: e.sway };
       if (e.a === 'wobble') { const lt2 = t - e.t; if (lt2 < (e.d || 0.5)) { const k = 1 - lt2 / (e.d || 0.5); st.roll = (e.amp || 10) * Math.sin(lt2 * 34) * k; st.pitch = (e.amp || 10) * 0.5 * Math.sin(lt2 * 27 + 1) * k; } }
@@ -1264,6 +1266,7 @@ export async function init() {
         let sx = 0;
         if (st.stomp) { const sn = Math.sin(st.stomp.ph), A = st.stomp.amp * DEG; sx = tag === 'legL' ? A * sn : tag === 'legR' ? -A * sn : tag === 'armL' ? -0.6 * A * sn : tag === 'armR' ? 0.6 * A * sn : 0; }
         piv.rotation.set(r[0] * DEG + sx, r[1] * DEG, r[2] * DEG);
+        const ls = st.limbScale[tag]; if (ls) piv.scale.set(...ls);
       }
       const pkey = JSON.stringify(st.parts);
       if (P.m.lastParts !== pkey) {   // named parts being erased: grey first (first 45%), then fade out

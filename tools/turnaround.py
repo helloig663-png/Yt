@@ -42,7 +42,7 @@ def main():
             pd['yaw'] = it.get('yaw', 0)
             props[pid] = pd
             for limb, rot in (it.get('limbs') or {}).items():
-                actions.append({'t': 0, 'a': 'limb', 'prop': pid, 'limb': limb, 'rot': rot, 'd': 0.01})
+                actions.append({'t': 0, 'a': 'limb', 'prop': pid, 'limb': limb, **(rot if isinstance(rot, dict) else {'rot': rot}), 'd': 0.01})
         if 'actor' in it:
             aid = f'a{i}'
             spec = dict(it['actor'])
@@ -77,7 +77,7 @@ def main():
                 pd = dict(it['prop']); pd['pos'] = [x + it.get('dx', 0), 0.2 + y0, z + 90]; pd['yaw'] = it.get('yaw', 0) + 180
                 props[pid] = pd
                 for limb, rot in (it.get('limbs') or {}).items():
-                    actions.append({'t': 0, 'a': 'limb', 'prop': pid, 'limb': limb, 'rot': rot, 'd': 0.01})
+                    actions.append({'t': 0, 'a': 'limb', 'prop': pid, 'limb': limb, **(rot if isinstance(rot, dict) else {'rot': rot}), 'd': 0.01})
                 a = math.radians(VIEW[v] - 180)
                 pos = [round(x + math.sin(a) * dist, 3), round(cy + h * 0.08, 3), round(z + 90 - math.cos(a) * dist, 3)]
                 shots.append({'id': f'{i} {v}', 't': round(t, 3), 'd': 0.1, 'ease': 'linear', 'fov': [40, 40],

@@ -36,7 +36,7 @@ def main():
         props[pid] = {k: v for k, v in p.items() if k != 'limbs'}
         props[pid].setdefault('scale', 1)
         for limb, rot in (p.get('limbs') or {}).items():
-            actions.append({'t': 0, 'a': 'limb', 'prop': pid, 'limb': limb, 'rot': rot, 'd': 0.01})
+            actions.append({'t': 0, 'a': 'limb', 'prop': pid, 'limb': limb, **(rot if isinstance(rot, dict) else {'rot': rot}), 'd': 0.01})
     actors = {}
     for aid, a in spec.get('actors', {}).items():
         actors[aid] = dict(a, num=None)

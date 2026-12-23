@@ -21,3 +21,10 @@ Sheets (`sh sheets.sh` renders them all at once): `cast.jpg`, `sheets/heads1.jpg
 What ties the three Otises together: skin, coils, tooth gap, mustard + red.
 
 Background people (the street, the bus station) aren't listed but keep the same look in every shot.
+
+## Props and places
+- Props: `bday_models.py` (docstring lists every model, its origin and limbs), artwork `make_assets.py` -> `assets/`, sheets `python3 props.py` -> `sheets/props1..5.jpg`.
+- Map `hush_town` (`tools/gen_map_hush.py`, coordinates in its docstring), sheets `python3 places.py` -> `sheets/places_*.jpg`, flicker scan `sh qa_places.sh <dir>`.
+- The windows that "go quiet" are props listed in `windows.json`: draw the curtains with a limb action, scale [0.3,1,1] = open, [1,1,1] = shut.
+- Hidden jokes / plants: the height chart ends in seventy years of "11"; the calendar has June 10 circled with "SHHH!"; the blackboard says "Happy 29th Miss Bell! (again)";
+  Otis's name is first on the promise; his porch has two rocking chairs.

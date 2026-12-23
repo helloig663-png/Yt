@@ -87,6 +87,8 @@ def fix_zfighting(parts, step=0.012, tol=0.004, min_area=0.002, passes=4, verbos
             if p.get('shape', 'Block') not in ('Block', 'Cylinder') or p.get('name') == 'Baseplate':
                 continue
             for f in _faces(i, p):
+                xs, ys, zs = zip(*[q.tolist() for q in f['quad']])
+                f['bb'] = (min(xs), max(xs), min(ys), max(ys), min(zs), max(zs))
                 if floor and f['n'][1] < -0.9 and max(q[1] for q in f['quad']) < 0.85:
                     continue                      # undersides at floor level: never seen
                 key = tuple(np.round(f['n'] * 40).astype(int))
@@ -95,8 +97,12 @@ def fix_zfighting(parts, step=0.012, tol=0.004, min_area=0.002, passes=4, verbos
         for (key, db), lst in buckets.items():
             cand = lst + buckets.get((key, db + 1), [])
             for f in lst:
-                for g in cand:
-                    if g['i'] <= f['i'] and g in lst:
+                fb = f['bb']
+                for k, g in enumerate(cand):
+                    if g['i'] <= f['i'] and k < len(lst):
+                        continue
+                    gb = g['bb']                      # boxes apart: they cannot overlap (cheap test first)
+                    if fb[0] > gb[1] + 0.02 or gb[0] > fb[1] + 0.02 or fb[2] > gb[3] + 0.02 or gb[2] > fb[3] + 0.02 or fb[4] > gb[5] + 0.02 or gb[4] > fb[5] + 0.02:
                         continue
                     if g['i'] == f['i'] or abs(f['d'] - g['d']) > tol or f['n'] @ g['n'] < 0.9995:
                         continue

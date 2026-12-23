@@ -18,7 +18,7 @@ def suspenders(c, clip=(212, 180, 80), z=0.5 + 0.03, x=0.52):
     out = []
     for s in (-1, 1):
         out += [_p('torso', [0.17, 1.98, 0.05], [s * x, 0.02, -z], c=c), _p('torso', [0.17, 1.98, 0.05], [s * x, 0.02, z], c=c),
-                _p('torso', [0.17, 0.05, 1.12], [s * x, 1.026, 0], c=c),
+                _p('torso', [0.17, 0.05, 1.12], [s * x, 1.036, 0], c=c),
                 _p('torso', [0.2, 0.14, 0.06], [s * x, -0.86, -z - 0.012], c=list(clip), shiny=True)]
     return out
 
@@ -45,7 +45,7 @@ mom = {"name": "Mom", "role": "Ren's mom; never gets a song either; 'Maybe next 
        "skin": [222, 172, 132], "faceStyle": "mom12", "face": "smile",
        "hair": "victory_rolls", "hairColor": [92, 44, 26], "hatColor": [208, 30, 44],
        "shirt": {"style": "dress", **TEAL}, "pants": {"style": "none"}, "num": None,
-       "layers": round_skirt(TEAL, length=1.3, top=0.02, petticoat=WHITE) + [ring('torso', [208, 30, 44], -0.9, h=0.2, grow=0.04, w=2.0, d=1.0)]          # white petticoat under the hem, red sash
+       "layers": round_skirt(TEAL, length=1.3, top=0.02, petticoat=WHITE) + [ring('torso', [208, 30, 44], -0.88, h=0.2, grow=0.04, w=2.0, d=1.0)]          # white petticoat under the hem, red sash
        + flat_collar(WHITE) + necklace([252, 248, 236], n=13, r=0.42, z=-0.64, bead=0.1)
        + [ring(a, WHITE, 0.2, h=0.14, grow=0.05) for a in ('rarm', 'larm')]
        + [_p('torso', [0.34, 0.28, 0.12], [0, -0.9, 0.66], c=[208, 30, 44], shape='ball')]
@@ -151,7 +151,7 @@ DEN = {'color': [70, 116, 178], 'pattern': 'denim'}
 def dungarees(patch):
     o = [_p('torso', [1.3, 1.1, 0.07], [0, -0.42, -0.545], fabric=DEN), _p('torso', [2.0, 0.7, 0.07], [0, -0.63, 0.545], fabric=DEN), _p('torso', [0.62, 0.42, 0.05], [0, -0.3, -0.6], c=[90, 138, 200])]
     for s in (-1, 1):
-        o += [_p('torso', [0.2, 0.94, 0.06], [s * 0.5, 0.55, -0.535], c=[58, 98, 156]), _p('torso', [0.2, 1.34, 0.06], [s * 0.5, 0.36, 0.535], c=[58, 98, 156]), _p('torso', [0.2, 0.05, 1.12], [s * 0.5, 1.026, 0], c=[58, 98, 156]),
+        o += [_p('torso', [0.2, 0.94, 0.06], [s * 0.5, 0.55, -0.525], c=[58, 98, 156]), _p('torso', [0.2, 1.34, 0.06], [s * 0.5, 0.36, 0.525], c=[58, 98, 156]), _p('torso', [0.2, 0.05, 1.12], [s * 0.5, 1.026, 0], c=[58, 98, 156]),
               _p('torso', [0.16, 0.16, 0.07], [s * 0.5, 0.04, -0.6], c=[240, 200, 80], shape='ball', shiny=True)]
     for leg in ('rleg', 'lleg'):
         o += [_p(leg, [1.1, 1.52, 1.1], [0, 0.25, 0], fabric=DEN), ring(leg, [150, 186, 226], -0.5, h=0.16, grow=0.02)]
@@ -168,11 +168,11 @@ twinb = {"name": "Miller twin (eight)", "role": "the twin nobody sang to; still 
 VIO = [122, 84, 168]
 lady = {"name": "The lady at the bus station", "role": "a kind stranger; starts to sing for Ren", "skin": [172, 118, 80], "faceStyle": "lady12", "face": "smile", "hair": "beret_plait", "hairColor": [34, 24, 26], "hatColor": [96, 58, 140],
         "shirt": {"style": "long", "color": VIO}, "pants": {"style": "pants", "color": [52, 48, 66]}, "num": None,
-        "layers": coat(VIO, length=2.0, open_w=0.06) + sleeves(VIO, 1.84, cuff=[96, 62, 138], cuff_h=0.24) + round_skirt(VIO, length=1.2, top=0.04, hem=(2.96, 1.94), hem_c=[96, 62, 138]) + [ring('torso', [96, 62, 138], -0.9, h=0.2, grow=0.04, w=2.0, d=1.0)]
+        "layers": coat(VIO, length=2.0, open_w=0.06) + sleeves(VIO, 1.84, cuff=[96, 62, 138], cuff_h=0.24) + round_skirt(VIO, length=1.2, top=0.04, hem=(2.96, 1.94), hem_c=[96, 62, 138]) + [ring('torso', [96, 62, 138], -0.85, h=0.2, grow=0.04, w=2.0, d=1.0)]
         + buttons([250, 224, 150], -0.24, [0.3, -0.1, -0.5], z=-0.62, size=0.17) + buttons([250, 224, 150], 0.24, [0.3, -0.1, -0.5], z=-0.62, size=0.17)
         + [_p('torso', [1.56, 0.3, 1.36], [0, 1.02, 0], c=[250, 204, 70], shape='ball'), _p('torso', [1.36, 0.24, 1.3], [0, 1.16, 0], c=[240, 188, 50], shape='ball'),
            _p('torso', [0.34, 0.3, 0.26], [-0.44, 0.98, -0.62], c=[240, 188, 50], shape='ball'),
-           _p('torso', [0.3, 0.9, 0.07], [-0.5, 0.52, -0.67], rot=[0, 0, -4], c=[250, 204, 70]), _p('torso', [0.3, 0.1, 0.08], [-0.53, 0.1, -0.68], rot=[0, 0, -4], c=[226, 120, 60]),
+           _p('torso', [0.3, 0.9, 0.07], [-0.5, 0.52, -0.67], rot=[0, 0, -4], c=[250, 204, 70]), _p('torso', [0.34, 0.1, 0.11], [-0.53, 0.1, -0.68], rot=[0, 0, -4], c=[226, 120, 60]),
            _p('torso', [0.28, 0.7, 0.07], [-0.36, 0.62, -0.63], rot=[0, 0, 7], c=[240, 188, 50])]
         + shoes([88, 40, 44], [48, 24, 26], h=0.36),
         "scale": 1.0}
@@ -183,6 +183,15 @@ CAST = [("ren", ren, "REN", 0), ("mom", mom, "MOM", 0.2), ("otis", otis, "OTIS (
 for k, spec, _, spread in CAST:
     if spread:
         spec['armSpread'] = spread
+for _, spec, _, _ in CAST:                                      # trouser legs, socks and boots: never flush with the leg's top or with the other leg's
+    for q in spec.get('layers', []):
+        if q['on'] in ('rleg', 'lleg') and q.get('shape') == 'block':
+            if abs(q['pos'][1] + q['size'][1] / 2 - 1) < 0.02:
+                q['size'][1] -= 0.03
+                q['pos'][1] -= 0.015
+            if q['on'] == 'lleg':
+                q['pos'] = [q['pos'][0], q['pos'][1] + 0.012, q['pos'][2] - 0.008]
+            q['size'], q['pos'] = [round(v, 4) for v in q['size']], [round(v, 4) for v in q['pos']]
 A = {k: v for k, v, _, _ in CAST}
 json.dump(A, open(f'{D}/cast_actors.json', 'w'), indent=1)
 os.makedirs(f'{D}/sheets', exist_ok=True)

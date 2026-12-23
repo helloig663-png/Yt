@@ -1658,6 +1658,10 @@ _s117.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '.
 from call_models import add_models as _add_s11
 _add_s11(M, P)         # story 11 Call From Tomorrow: phones, tablet, phone cake, party things, the lock door, pancakes, bikes, bus (needs: pip install shapely)
 
+_s117.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'stories', '12_birthday_song'))
+from bday_models import add_models as _add_s12
+_add_s12(M, P)         # story 12 Birthday Song: curtain windows, radio, ice cream truck, cakes, syrup, hose, parrot, calendar + promise, doctor's bag, the cure
+
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from zfight_fix import fix_zfighting
