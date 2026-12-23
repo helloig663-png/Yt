@@ -644,3 +644,6 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Captions sit at 0.68 of the height: aim inserts lower (`low=`) so a message or phone text is never under the word.
 - Finish: 0.65 music = 14.4 dB under the voice; the mix peaked at +0.7 dBFS, so -1.8 dB on the final audio (video stream copied).
 - Render: 4 workers ~2 fps = 38 min for 2:30; joining + finishing ~8 min. Thumbnail staged on its own (`thumb.py`).
+- After delivery the user said "Particle system", then "Never mind, remove it": v1 stayed final. A full particle engine + per-scene
+  placement is in git history (commit 37e4759) if it is ever wanted again; do not add it unasked.
+- Keep the finished file until the new one is approved (rename to `_v1`, never overwrite): undoing cost nothing.
