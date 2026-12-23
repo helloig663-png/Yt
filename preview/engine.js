@@ -3,6 +3,7 @@
 // stories/<id>/story.json) and draws it with R6 rigs wearing classic 2D clothing templates,
 // so the timing, shots, blocking and captions match what the Studio Director plays back.
 import * as THREE from 'three';
+import { createParticles } from './particles.js';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -1573,7 +1574,7 @@ export async function init() {
     for (const e of fxKeys) {
       const life = e.d || 1, lt0 = t - e.t;
       if (lt0 < 0 || lt0 > life + 1.2) continue;
-      if (e.kind === 'coinrain' || e.kind === 'candyrain' || e.kind === 'debris' || e.kind === 'rain') continue;   // 3D pieces: updateRain / updateDebris
+      if (e.kind === 'coinrain' || e.kind === 'candyrain' || e.kind === 'debris' || e.kind === 'rain' || e.kind === 'ps') continue;   // 3D pieces: updateRain / updateDebris
       if (e.kind === 'drips') {   // water dripping off a prop for the whole span: drops fall from local points to its floor
         const P = props[e.at.prop]; if (!P || !P.holder.visible) continue;
         const pts = e.points || [[0, 1, 0]], n = e.n || 24, base = propWorld(e.at.prop, [0, 0, 0]).y, G = 38;
@@ -1832,6 +1833,8 @@ export async function init() {
     idle.forEach((l, i) => { l.visible = on.length + i < want; });
   }
 
+  const particles = createParticles(scene, story, { propWorld, actorState: (id, tt) => actorState(tracks[id], tt), scale: (id) => actors[id].scale || 1,
+    head: (id) => { actors[id].head.updateWorldMatrix(true, false); return actors[id].head.matrixWorld; } });
   let lastT = 0;
   function renderFrame(t) {
     lastT = t;
@@ -2029,6 +2032,7 @@ export async function init() {
 
     updateStatueCams();
     cullLights();
+    particles.update(t, camera);
     renderer.render(scene, camera);
 
     // grade: warm, punchy, a little bloom (like the reference frames)

@@ -644,3 +644,12 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Captions sit at 0.68 of the height: aim inserts lower (`low=`) so a message or phone text is never under the word.
 - Finish: 0.65 music = 14.4 dB under the voice; the mix peaked at +0.7 dBFS, so -1.8 dB on the final audio (video stream copied).
 - Render: 4 workers ~2 fps = 38 min for 2:30; joining + finishing ~8 min. Thumbnail staged on its own (`thumb.py`).
+
+### Particle system (user asked for it after story 11 v1; use it in every video from now on)
+- `preview/particles.js`: `{a:'fx', kind:'ps', type, t, d, at, ...}`; thousands of soft particles in one draw call, every frame a pure function
+  of time. Types: dust, steam, fog, breath, embers, confetti (burst), confall (falling), aura, sparks, puff, crowns + umbrella (rain), leaves,
+  moths, stink, twinkle, exhaust, wisps, glitch, glow, glassfog. Any field can be overridden (`n`, `op`, `size`, `cols`, `box`, `vel`).
+- Direct it per story in `stories/<id>/atmosphere.py` (called at the end of build_story.py with the finished shots; `ps('S14', 'confetti', at)`).
+  Give the monster its own signature effect and let it grow (the other Ren: dark pixels flaking off, 8 -> 320).
+- Traps: a cloud that follows a walker needs `now=True` (else old particles sit where he was seconds ago, even off the map); dark smoke goes
+  BEHIND the body (`f: -1.25`), in front it is cut into hard edges by the face; breath drifts to the side or it looks like a bulb on the mouth.
