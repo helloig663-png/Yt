@@ -800,7 +800,7 @@ function texFromCanvas(c) {
 
 const _layerMats = new Map();
 function layerMaterial(L) {
-  const key = JSON.stringify([L.c, L.fabric, L.fabric ? L.size : 0, L.glow || 0, L.img || '']);
+  const key = JSON.stringify([L.c, L.fabric, L.fabric ? L.size : 0, L.rep || 0, L.glow || 0, L.img || '']);
   if (_layerMats.has(key)) return _layerMats.get(key);
   let mat;
   if (L.img) {   // a picture on a flat decal (transparent PNG): Path marks on skin, enamel badges. glow lights it from inside.
@@ -814,7 +814,7 @@ function layerMaterial(L) {
     const cv = document.createElement('canvas'); cv.width = cv.height = 128;
     fabricSwatch(cv, L.fabric, 7);
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
-    t.repeat.set(Math.max(0.5, Math.max(L.size[0], L.size[2]) / 2), Math.max(0.5, L.size[1] / 2));
+    if (L.rep) t.repeat.set(...L.rep); else t.repeat.set(Math.max(0.5, Math.max(L.size[0], L.size[2]) / 2), Math.max(0.5, L.size[1] / 2));   // rep: how often the print repeats (round skirts)
     mat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
   } else mat = new THREE.MeshStandardMaterial({ color: rgb(L.c || [200, 200, 200]), roughness: L.shiny ? 0.3 : 0.8, metalness: L.shiny ? 0.6 : 0,
     emissive: L.glow ? rgb(L.c || [200, 200, 200]) : 0x000000, emissiveIntensity: L.glow || 0 });   // glow: emblems / marks that light up (Studio: Neon)
@@ -842,7 +842,7 @@ function buildActor(spec, hairStyles, seed) {
   head.add(new THREE.Mesh(decal, faceMat));
   for (const h of hairStyles[spec.hair] || []) {
     const col = h.c === 'hair' ? spec.hairColor : h.c === 'hair2' ? (spec.hairColor2 || spec.hairColor) : h.c === 'hat' ? (spec.hatColor || spec.hairColor) : h.c;
-    if (h.shape === 'mesh') { head.add(mesh(hairMeshGeometry(h), sculptMaterial(col, h.c !== 'hat' && !h.plain))); continue; }
+    if (h.shape === 'mesh') { const m = mesh(hairMeshGeometry(h), sculptMaterial(col, h.c !== 'hat' && !h.plain)); if (h.noShadow) m.castShadow = false; head.add(m); continue; }
     const geo = h.shape === 'ball' ? new THREE.SphereGeometry(0.5, 28, 18) : h.shape === 'cyl' ? new THREE.CylinderGeometry(0.5 * (h.taper ?? 1), 0.5, 1, 28)
       : h.shape === 'lock' ? lockGeometry(h.bend ?? 0.25) : h.shape === 'wedge' ? wedgeGeometry(1, 1, 1) : new THREE.BoxGeometry(1, 1, 1);
     const isHair = h.c === 'hair' || h.c === 'hair2';

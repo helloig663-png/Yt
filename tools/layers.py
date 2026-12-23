@@ -83,6 +83,18 @@ def skirt(m, length=0.95, flare=11, top=0.18, waist=None):
     return out
 
 
+def round_skirt(m, length=1.3, top=0.0, waist=(2.62, 1.56), hem=(3.2, 2.2), hem_c=None, petticoat=None):
+    """a full swing skirt: one smooth cone from the waist to the hem (starts at the hips' centre so it stays clear of the arms)"""
+    tp = waist[0] / hem[0]
+    f = {'rep': [4, length / 1.6], **_mat(m)} if isinstance(m, dict) else _mat(m)
+    out = [_p('hips', [hem[0], length, hem[1]], [0, top - length / 2, 0], shape='cyl', taper=tp, **f)]
+    if hem_c:
+        out.append(_p('hips', [hem[0] + 0.05, 0.09, hem[1] + 0.05], [0, top - length + 0.06, 0], shape='cyl', c=hem_c))
+    if petticoat:
+        out.append(_p('hips', [hem[0] - 0.1, length, hem[1] - 0.1], [0, top - length / 2 - 0.12, 0], shape='cyl', taper=tp, c=petticoat))
+    return out
+
+
 def buttons(c, x, ys, z=-0.5 - T - 0.02, size=0.11):
     return [_p('torso', [size, size, 0.06], [x, y, z], c=c, shape='ball') for y in ys]
 

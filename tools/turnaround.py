@@ -119,7 +119,7 @@ def main():
     story = {'id': 'turnaround', 'title': 'turnaround', 'duration': round(t + 0.2, 2), 'fps': 30, 'map': 'suburb', 'frame': [W, H],
              'lighting': {'clockTime': 14.5}, 'look': look, 'actors': actors or {'dummy': dict(REN, start=[900, 900, 0], num=None)},
              'props': props, 'shots': shots, 'actions': actions, 'sfx': [], 'captionChunks': [], 'captions': []}
-    tmp = os.path.join(ROOT, 'preview', '.turnaround')
+    tmp = os.path.join(ROOT, 'preview', '.turnaround', os.path.splitext(os.path.basename(out))[0])   # one folder per sheet: several can render at once
     os.makedirs(tmp, exist_ok=True)
     sp = os.path.join(tmp, 'story.json')
     json.dump(story, open(sp, 'w'))

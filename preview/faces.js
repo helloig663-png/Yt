@@ -40,6 +40,16 @@ export const FACE_STYLES = {
   bea11: { eyes: 'sparkle', lashes: true, blush: true, gap: true, brows: 'thin', iris: '#2f6b3a' },                                 // story 11 Bea: little sister, green eyes, tooth gap
   milo11: { eyes: 'oval', brows: 'thick', toothy: true, freckles: true, raisedOne: true, nose: true },                             // story 11 Milo: cheeky grin
   double11: { eyes: 'oval', grin: true },                                                                                            // story 11 the other Ren: Ren's face, but the smile is too wide
+  mom12: { eyes: 'oval', lashes: true, brows: 'arch', lip: '#c8202e', lipFill: true, mole: true, blush: true },                        // story 12 Mom: 1950s red lips
+  otis12: { eyes: 'kind', brows: 'bushy', browColor: '#f0f0f2', glasses: 'round', glassColor: '#d8a93a', gap: true, wrinkles: true, nose: true }, // story 12 Otis at 82: gold glasses, the gap in his teeth
+  otisboy12: { eyes: 'sparkle', brows: 'thick', gap: true, dimples: true, iris: '#5a3418' },                                     // story 12 Otis at 11 / 12: the same gap
+  otisman12: { eyes: 'oval', brows: 'thick', gap: true, nose: true },                                                            // story 12 Otis at 20
+  duffy12: { eyes: 'small', lashes: true, brows: 'stern', browColor: '#a8481c', lip: '#e0557a', lipFill: true, freckles: true, blush: true }, // story 12 Mrs. Duffy: guards the street
+  mail12: { eyes: 'lidded', brows: 'thick', browColor: '#a87c34', stubble: true, smirk: true, nose: true },                      // story 12 the mailman
+  bell12: { eyes: 'oval', lashes: true, brows: 'arch', shadow: 'rgba(60,150,235,0.6)', lip: '#f0389a', lipFill: true, blush: true }, // story 12 Miss Bell: 1985 make-up
+  twing12: { eyes: 'anime', lashes: true, blush: true, brows: 'thin', iris: '#3a2414', smirk: true },                            // story 12 Miller girl (nine)
+  twinb12: { eyes: 'anime', blush: true, brows: 'thick', iris: '#3a2414', toothy: true },                                        // story 12 Miller boy (still eight)
+  lady12: { eyes: 'kind', lashes: true, brows: 'arch', lip: '#a23a5e', lipFill: true, dimples: true },                           // story 12 the lady at the bus station
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
 // talk: 0 = the emotion's own mouth; 1..3 = talking mouth shapes (slightly open .. wide), eyes and brows keep the emotion
