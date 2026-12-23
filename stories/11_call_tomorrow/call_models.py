@@ -62,7 +62,7 @@ def add_models(M, P):
     def phone(screen):
         w, h = 0.78, 1.6
         d = [slab(w, h, 0.13, 0.13, [0, 0, 0.012], 'main', 'Shiny', 0.04), slab(w - 0.035, h - 0.035, 0.05, 0.12, [0, 0, -0.05], [10, 10, 12], 'Shiny', 0.018)]
-        d.append(P('Block', [w - 0.12, h - 0.11, 0.012], [0, 0, -0.072], [8, 8, 10],
+        d.append(P('Block', [w - 0.12, h - 0.11, 0.012], [0, 0, -0.084], [8, 8, 10],
                    **({'text': {'text': '', 'bg': [8, 8, 10], 'image': A + f'ph_{screen}.png', 'screen': 0.8}} if screen != 'off' else {})))
         d += [P('Block', [0.03, 0.2, 0.05], [w / 2 + 0.003, 0.3, 0.01], CH, 'Metal'), P('Block', [0.03, 0.12, 0.05], [-w / 2 - 0.003, 0.42, 0.01], CH, 'Metal'), P('Block', [0.03, 0.12, 0.05], [-w / 2 - 0.003, 0.24, 0.01], CH, 'Metal')]
         d.append(slab(0.34, 0.36, 0.05, 0.08, [0.16, 0.56, 0.085], [40, 40, 46], 'Shiny', 0.018))                  # camera island on the back

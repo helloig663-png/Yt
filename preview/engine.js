@@ -557,10 +557,20 @@ function buildMap(scene, map) {
 function buildModel(parts, colors = {}) {
   const group = new THREE.Group(), wings = [], lights = [], limbs = {};
   const col = (p) => (p.c ? (colors[p.c] || [200, 200, 200]) : p.color);
+  const merged = new Map();   // untagged, unnamed parts with the same look become ONE mesh (a cake has 600 pieces: drawing them one by one is what made frames slow)
+  const plain = (p) => !p.name && !p.text && !p.transp && p.tag !== 'light' && p.tag !== 'wingL' && p.tag !== 'wingR' && !(p.tag && !p.pivot);
+  for (const p of parts) if (plain(p)) {
+    const pv = p.pivot || [0, 0, 0], key = [col(p).join(), p.mat, p.double ? 1 : 0, p.noShadow ? 1 : 0, p.tag || '', p.tag ? pv.join() : ''].join('|');
+    if (!merged.has(key)) merged.set(key, []);
+    merged.get(key).push(partGeometry({ ...p, pos: p.tag && p.pivot ? [p.pos[0] - pv[0], p.pos[1] - pv[1], p.pos[2] - pv[2]] : p.pos }));
+    p._mk = key;
+  }
+  const done = new Set();
   for (const p of parts) {
+    if (plain(p)) { if (done.has(p._mk)) continue; done.add(p._mk); }
     const pv = p.pivot || [0, 0, 0];
     const q = { ...p, pos: p.tag && p.pivot ? [p.pos[0] - pv[0], p.pos[1] - pv[1], p.pos[2] - pv[2]] : p.pos };
-    const m = new THREE.Mesh(partGeometry(q), makeMaterial(col(p), p.mat, p.transp));
+    const m = new THREE.Mesh(plain(p) ? mergeGeometries(merged.get(p._mk).map((g) => { for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); return g; })) : partGeometry(q), makeMaterial(col(p), p.mat, p.transp));
     m.castShadow = !p.noShadow; m.receiveShadow = true;
     if (p.double) m.material.side = THREE.DoubleSide;   // open shells (an umbrella canopy, a net bag) are seen from both sides
     let parent = group;
@@ -987,6 +997,8 @@ Object.assign(ANIMS, {
   show_mark: () => ({ rSx: 1.9, rSz: -0.55, neckX: 0.25, neckY: -0.25 }),          // raises a hand, back of it to the face, looking at it
   shield_up: () => ({ rSx: 1.62, lSx: 1.62, rSz: -0.14, lSz: 0.14, leanX: 0.14, rHx: -0.3, lHx: 0.4, bob: -0.15, neckX: -0.05 }),   // both arms thrust forward holding a barrier, braced in a lunge
   knocked: (t) => { const u = Math.min(1, t / 0.4); return { rSx: 2.5, lSx: 2.2, rSz: 0.6, lSz: -0.6, leanX: -0.3 * u, rHx: 0.6, lHx: 0.25, neckX: 0.25, rootX: 0.75 * u }; },   // blown backwards off the feet
+  // story 11
+  bike: (t) => { const k = Math.sin(t * 9); return { rHx: 0.85 + 0.5 * k, lHx: 0.85 - 0.5 * k, rSx: 1.2, lSx: 1.2, rSz: -0.12, lSz: 0.12, leanX: -0.24, neckX: 0.2, bob: 0.03 * k, twist: 0.03 * k }; },   // pedalling hard, hands on the bars
   downed: () => ({ rootX: 1.5, bob: 0.52, rSx: 0.35, lSx: 0.15, rSz: 0.5, lSz: -0.6, rHx: 0.15, lHx: -0.1, neckX: -0.25 }),          // flat on the back on the ground       // slaps cash down on the counter
 });
 
@@ -1013,7 +1025,8 @@ function buildTracks(story) {
     } else if (a.a === 'turn') {
       const { p, y, h } = lastPos(tr);
       tr.segs.push({ t0: a.t, t1: a.t + (a.d || 0.3), p0: p, p1: p, y0: y, y1: a.yaw, h0: h, h1: h, walk: false });
-    } else if (a.a === 'anim') tr.anims.push({ t0: a.t, t1: a.t + a.d, name: a.name, arms: !!a.arms });   // arms: only the arms/neck (layer on a sit)
+    } else if (a.a === 'anim') tr.anims.push({ t0: a.t, t1: a.t + a.d, name: a.name, arms: !!a.arms, pose: a.pose || null, ramp: a.ramp || 0.15 });   // pose: {rSx: 1.2, neckY: 0.8, ...}: only these joints, eased in over ramp seconds
+   // arms: only the arms/neck (layer on a sit)
     else if (a.a === 'face') tr.faces.push({ t: a.t, face: a.face });
     else if (a.a === 'talk') tr.talks.push({ t: a.t, d: a.d || 1 });
     else if (a.a === 'num') tr.nums.push({ t: a.t, value: a.value, fx: a.fx, color: a.color || 'white' });
@@ -1112,6 +1125,7 @@ export async function init() {
     const scan = (parts) => { for (const q of parts || []) if (q.text && q.text.image) urls.add(q.text.image); };
     for (const k in models) scan(models[k]);
     scan(map.parts);
+    for (const s of story.shots || []) if (s.feed) urls.add(s.feed);
     for (const k in story.actors || {}) for (const L of story.actors[k].layers || []) if (L.img) urls.add(L.img);   // layer pictures (Path marks, badges)
     await Promise.all([...urls].map((u) => new Promise((res) => { const im = new Image(); im.onload = () => { IMAGES[u] = im; res(); }; im.onerror = res; im.src = u; })));
   }
@@ -1145,6 +1159,8 @@ export async function init() {
   PRESETS.snownight = { ...PRESETS.night, sun: 0.9, amb: 1.0, exp: 1.0, lamps: 0.18, gnd: new THREE.Color(0x3a4468), sky: new THREE.Color(0x5a6aa8) };   // a winter night: the snow glows blue under the moon
   PRESETS.thaw = { ...PRESETS.day, sun: 3.6, sunCol: new THREE.Color(1.0, 0.82, 0.58), amb: 0.95, sky: new THREE.Color(0xbfdcff), gnd: new THREE.Color(0xa8a890) };   // the warm front: hot yellow sun
   PRESETS.icein = { ...PRESETS.nightin, amb: 0.75, sun: 0.4, sky: new THREE.Color(0xa8c4e8), gnd: new THREE.Color(0x5a6a88), exp: 1.0 };   // Mrs. Holloway's freezing house: cold blue fill
+  PRESETS.softday = { ...PRESETS.day, amb: 1.75, sun: 2.7 };   // daytime with more sky light: faces under big hair stay readable
+  PRESETS.rainy = { ...PRESETS.day, night: 0.42, sun: 0.7, sunCol: new THREE.Color(0.8, 0.88, 1.0), amb: 1.7, sky: new THREE.Color(0x9fb0c8), gnd: new THREE.Color(0x505a68), fog: new THREE.Color(0.42, 0.48, 0.56), near: 20, far: 170, exp: 1.0 };   // a grey downpour
   PRESETS.latenight = { ...PRESETS.night, night: 0.94, sun: 0.75, amb: 0.5, exp: 1.0, lamps: 0.3, fog: new THREE.Color(0.05, 0.06, 0.13) };   // a sleeping street: dim lamps, blue moonlight, lit windows stand out
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
   PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.latenight.mist = 0.35; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
@@ -1384,6 +1400,32 @@ export async function init() {
   // story 09: real 3D coins (or candy) raining down: {a:'fx', kind:'coinrain'|'candyrain', t, d (how long it rains), at:[x,y,z] (the ground
   // centre), size:[w,d] (area), n, h (fall height, 34), stay (how long landed pieces stay after it stops, 999 = for good), until (hide at),
   // from (show only from), landed (true: every piece already lies on the ground: a street left covered after the storm)}
+  // falling rain: {kind:'rain', at:[x, groundY, z], size:[w, d], h, n}: thin streaks, slightly slanted, with little splash rings on the ground
+  const showers = fxKeys.filter((e) => e.kind === 'rain').map((e) => {
+    const n = e.n || 1400;
+    const drops = new THREE.InstancedMesh(new THREE.BoxGeometry(0.035, 1.3, 0.035), new THREE.MeshBasicMaterial({ color: 0xcfe2f6, transparent: true, opacity: 0.5, depthWrite: false }), n);
+    const rings = new THREE.InstancedMesh(new THREE.TorusGeometry(0.22, 0.02, 4, 14).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xe4eefa, transparent: true, opacity: 0.5, depthWrite: false }), 260);
+    for (const m of [drops, rings]) { m.frustumCulled = false; m.visible = false; scene.add(m); }
+    return { e, n, drops, rings };
+  });
+  const _wm = new THREE.Matrix4(), _wq = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, 0, 0.09)), _wq0 = new THREE.Quaternion(), _wv = new THREE.Vector3(), _ws = new THREE.Vector3();
+  const frac = (v) => v - Math.floor(v), hsh = (i, k) => frac(Math.sin(i * 127.1 + k * 311.7) * 43758.5453);
+  function updateShowers(t) {
+    for (const { e, n, drops, rings } of showers) {
+      const on = t >= e.t && t < e.t + e.d; drops.visible = rings.visible = on; if (!on) continue;
+      const [w, d] = e.size || [30, 30], H0 = e.h || 16;
+      for (let i = 0; i < n; i++) {
+        const k = frac(t * (2.0 + hsh(i, 1) * 0.6) + hsh(i, 2)), c = Math.floor(t * (2.0 + hsh(i, 1) * 0.6) + hsh(i, 2));
+        const y = e.at[1] + H0 * (1 - k);
+        _wm.compose(_wv.set(e.at[0] + (hsh(i, c + 3) - 0.5) * w + (1 - k) * 1.4, y, e.at[2] + (hsh(i, c + 7) - 0.5) * d), _wq, _ws.set(1, 0.7 + hsh(i, 5) * 0.6, 1)); drops.setMatrixAt(i, _wm);
+      }
+      for (let i = 0; i < 260; i++) {
+        const q = t * 3.2 + hsh(i, 11), k = frac(q), c = Math.floor(q), s = 0.3 + k * 1.3;
+        _wm.compose(_wv.set(e.at[0] + (hsh(i, c + 13) - 0.5) * w, e.at[1] + 0.03, e.at[2] + (hsh(i, c + 17) - 0.5) * d), _wq0, _ws.set(s, 1 - k, s)); rings.setMatrixAt(i, _wm);
+      }
+      drops.instanceMatrix.needsUpdate = rings.instanceMatrix.needsUpdate = true;
+    }
+  }
   const rains = fxKeys.filter((e) => e.kind === 'coinrain' || e.kind === 'candyrain').map((e) => {
     const n = e.n || 500, candy = e.kind === 'candyrain';
     const meshes = [];
@@ -1531,7 +1573,7 @@ export async function init() {
     for (const e of fxKeys) {
       const life = e.d || 1, lt0 = t - e.t;
       if (lt0 < 0 || lt0 > life + 1.2) continue;
-      if (e.kind === 'coinrain' || e.kind === 'candyrain' || e.kind === 'debris') continue;   // 3D pieces: updateRain / updateDebris
+      if (e.kind === 'coinrain' || e.kind === 'candyrain' || e.kind === 'debris' || e.kind === 'rain') continue;   // 3D pieces: updateRain / updateDebris
       if (e.kind === 'drips') {   // water dripping off a prop for the whole span: drops fall from local points to its floor
         const P = props[e.at.prop]; if (!P || !P.holder.visible) continue;
         const pts = e.points || [[0, 1, 0]], n = e.n || 24, base = propWorld(e.at.prop, [0, 0, 0]).y, G = 38;
@@ -1776,6 +1818,20 @@ export async function init() {
   }   // {a:'flash', color:[r,g,b], amp 0..1, d}: the whole frame lights up and fades (a blast of magic)
   const noise = (t, s) => Math.sin(t * 13.1 + s) * 0.5 + Math.sin(t * 7.3 + s * 2.1) * 0.35 + Math.sin(t * 23.7 + s * 0.7) * 0.15;
 
+  // every pixel pays for every point light, so lights whose reach does not touch the view are switched off for the frame (the picture
+  // stays the same). The count is rounded up to a few fixed sizes: each new count makes three.js compile every shader again.
+  const pointLights = []; scene.traverse((o) => { if (o.isPointLight && o !== camFill) pointLights.push(o); });
+  const LIGHT_STEPS = [2, 5, 9, 14, 20, 999], _fr = new THREE.Frustum(), _lsp = new THREE.Sphere(), _pm = new THREE.Matrix4();
+  function cullLights() {
+    if (window.NO_LIGHT_CULL) { for (const l of pointLights) l.visible = true; return; }
+    camera.updateMatrixWorld(true); _fr.setFromProjectionMatrix(_pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
+    const on = [], idle = [];
+    for (const l of pointLights) { l.updateWorldMatrix(true, false); _lsp.center.setFromMatrixPosition(l.matrixWorld); _lsp.radius = l.distance || 1e6; (l.intensity > 0 && _fr.intersectsSphere(_lsp) ? on : idle).push(l); }
+    const want = LIGHT_STEPS.find((n) => n >= on.length);
+    for (const l of on) l.visible = true;
+    idle.forEach((l, i) => { l.visible = on.length + i < want; });
+  }
+
   let lastT = 0;
   function renderFrame(t) {
     lastT = t;
@@ -1851,6 +1907,11 @@ export async function init() {
         if (t >= an.t0 && t < an.t1 + 0.2) {
           const lt = t - an.t0;
           const ww = t < an.t1 ? clamp01(lt / 0.15) : clamp01(1 - (t - an.t1) / 0.2);
+          if (an.pose) {   // a hand-made pose layered on top of whatever plays (a slow head turn, a phone at the ear)
+            const w = t < an.t1 ? smooth(clamp01(lt / an.ramp)) : clamp01(1 - (t - an.t1) / 0.2);
+            for (const k in an.pose) pose[k] = lerp(pose[k], an.pose[k], w);
+            continue;
+          }
           const target = { ...zeroPose(), ...ANIMS[an.name](lt) };
           for (const k in pose) {
             if (an.arms && !/^(rS|lS|neck)/.test(k)) continue;
@@ -1934,7 +1995,7 @@ export async function init() {
     }
     for (const a of Object.values(actors)) a.root.updateMatrixWorld(true);
     updateProps(t);
-    updateFx(t);
+    updateFx(t); updateShowers(t);
 
     let shot = story.shots[0];
     for (const s of story.shots) if (s.t <= t) shot = s;
@@ -1967,10 +2028,12 @@ export async function init() {
     sun.position.copy(lk).addScaledVector(sunDir, 150);
 
     updateStatueCams();
+    cullLights();
     renderer.render(scene, camera);
 
     // grade: warm, punchy, a little bloom (like the reference frames)
     og.filter = (look.grade || 'saturate(1.18) contrast(1.08) sepia(0.12)') + (lt.spook > 0.01 ? ` saturate(${1 - 0.38 * lt.spook}) hue-rotate(${-10 * lt.spook}deg) contrast(${1 + 0.1 * lt.spook})` : '') + (lt.memory > 0.01 ? ` sepia(${0.55 * lt.memory}) brightness(${1 + 0.06 * lt.memory})` : '');
+    if (shot.feed) og.filter = 'saturate(0.62) contrast(1.12) brightness(1.18)';   // feed: seen through a cheap night camera
     og.drawImage(renderer.domElement, 0, 0);
     og.filter = 'none';
     gg.filter = 'blur(10px) brightness(1.15)'; gg.clearRect(0, 0, glow.width, glow.height); gg.drawImage(out, 0, 0, glow.width, glow.height);
@@ -1985,6 +2048,13 @@ export async function init() {
       if (dt < 0 || dt >= d) continue;
       const k = (f.amp ?? 0.9) * (dt < 0.06 ? dt / 0.06 : Math.pow(1 - (dt - 0.06) / (d - 0.06), 2));
       og.fillStyle = `rgba(${(f.color || [255, 255, 255]).join(',')},${k.toFixed(3)})`; og.fillRect(0, 0, W, H);
+    }
+    if (shot.feed) {   // scan lines, grain, a cold tint, then the app's frame on top (shot.feed = the overlay picture)
+      og.fillStyle = 'rgba(40,90,140,0.13)'; og.fillRect(0, 0, W, H);
+      og.fillStyle = 'rgba(0,0,0,0.10)'; for (let y = 0; y < H; y += 6) og.fillRect(0, y, W, 2);
+      const gR = rng(Math.floor(t * 15) + 1); for (let i = 0; i < 2600; i++) { const v = gR(); og.fillStyle = v < 0.5 ? 'rgba(0,0,0,0.13)' : 'rgba(255,255,255,0.10)'; og.fillRect(gR() * W, gR() * H, 3, 3); }
+      const roll = ((t * 0.23) % 1) * H; og.fillStyle = 'rgba(255,255,255,0.035)'; og.fillRect(0, roll, W, 90);
+      if (IMAGES[shot.feed]) og.drawImage(IMAGES[shot.feed], 0, 0, W, H);
     }
     let cap = null;
     for (const c of story.captions) if (c.t <= t) cap = c;

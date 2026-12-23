@@ -354,6 +354,58 @@ def sfx(name):
     if name == 'sting':  # twist sting: low hit + high shimmer
         n, t = T(1.8)
         return (np.sin(2 * np.pi * 73 * t) * np.exp(-t * 2.5) * 0.7 + np.sin(2 * np.pi * 1318 * t) * np.exp(-t * 3) * 0.15 + bandnoise(n, 60, 400) * np.exp(-t * 6) * 0.4) * 0.8
+    # story 11: phones, locks, rain
+    if name == 'buzz':  # a phone vibrating on a table: two burrs
+        n, t = T(0.95)
+        g = np.convolve(((t % 0.5) < 0.36).astype(float), np.ones(600) / 600, 'same')
+        return (np.sign(np.sin(2 * np.pi * 148 * t)) * 0.35 + np.sin(2 * np.pi * 296 * t) * 0.3 + bandnoise(n, 200, 1400) * 0.25) * g * 0.42
+    if name == 'ring':  # an eerie little ringtone: a music-box phrase in a minor key
+        n, t = T(1.7); out = np.zeros(n)
+        for k, f in enumerate((1318.5, 1046.5, 1244.5, 987.8, 1318.5, 1046.5)):
+            st = int(k * 0.17 * SR); tt = np.arange(n - st) / SR
+            out[st:] += (np.sin(2 * np.pi * f * tt) + 0.35 * np.sin(2 * np.pi * f * 2.01 * tt)) * np.exp(-tt * 7) * 0.32
+        return out
+    if name == 'beep':  # a tablet notification: two clean notes
+        n, t = T(0.6); out = np.sin(2 * np.pi * 880 * t) * np.exp(-t * 14) * 0.5
+        st = int(0.13 * SR); tt = np.arange(n - st) / SR; out[st:] += np.sin(2 * np.pi * 1318.5 * tt) * np.exp(-tt * 9) * 0.5
+        return out
+    if name == 'text':  # a message arriving
+        n, t = T(0.4); out = np.sin(2 * np.pi * 1174.7 * t) * np.exp(-t * 22) * 0.45
+        st = int(0.09 * SR); tt = np.arange(n - st) / SR; out[st:] += np.sin(2 * np.pi * 1568 * tt) * np.exp(-tt * 16) * 0.45
+        return out
+    if name == 'hangup':  # the line goes dead: three flat tones
+        n, t = T(1.15)
+        return np.sin(2 * np.pi * 480 * t) * (((t % 0.4) < 0.24) & (t < 1.1)) * 0.28
+    if name == 'static':  # a bad line crackling
+        n, t = T(1.2)
+        return bandnoise(n, 900, 5200) * (0.35 + 0.65 * (np.random.rand(n // 800 + 1) > 0.5).repeat(800)[:n]) * np.sin(np.pi * t / 1.2) ** 0.5 * 0.22
+    if name == 'rain':
+        n, t = T(3.6)
+        return (bandnoise(n, 900, 9000) * 0.5 + bandnoise(n, 200, 900) * 0.25) * np.clip(t / 0.25, 0, 1) * np.clip((3.6 - t) / 0.5, 0, 1) * 0.3
+    if name == 'deadbolt':  # a heavy lock turning home: a ratchet, then a deep clack
+        n, t = T(0.42); out = np.zeros(n)
+        for st0, f, a in ((0.0, 1900, 0.2), (0.06, 1700, 0.2), (0.15, 520, 0.75)):
+            st = int(st0 * SR); tt = np.arange(n - st) / SR
+            out[st:] += (np.sin(2 * np.pi * f * tt) * np.exp(-tt * 48) + bandnoise(n - st, 300, 4200) * np.exp(-tt * 62) * 0.8 + np.sin(2 * np.pi * 95 * tt) * np.exp(-tt * 26) * (0.8 if a > 0.5 else 0)) * a
+        return out
+    if name == 'chainsnap':  # a bike chain letting go: a crack, then links rattling down
+        n, t = T(0.9); out = bandnoise(n, 1200, 7000) * np.exp(-t * 45) * 0.8
+        for k in range(16):
+            st = int((0.08 + k * 0.04 + 0.02 * np.random.rand()) * SR); tt = np.arange(n - st) / SR
+            out[st:] += np.sin(2 * np.pi * (2300 + 1500 * np.random.rand()) * tt) * np.exp(-tt * 55) * 0.2
+        return out * 0.7
+    if name == 'bus':  # a bus pulling in: a diesel hum and an air-brake hiss
+        n, t = T(1.7)
+        return (np.sign(np.sin(2 * np.pi * 58 * t)) * 0.14 + bandnoise(n, 60, 420) * 0.4) * np.sin(np.pi * t / 1.7) * 0.6 + bandnoise(n, 2600, 8000) * np.exp(-((t - 1.15) / 0.16) ** 2) * 0.22
+    if name == 'drone':  # a low, wrong hum under a stare
+        n, t = T(3.2)
+        return (np.sin(2 * np.pi * 55 * t) + 0.7 * np.sin(2 * np.pi * 58.3 * t) + 0.25 * np.sin(2 * np.pi * 311 * t + 3 * np.sin(2 * np.pi * 0.7 * t))) * np.sin(np.pi * t / 3.2) ** 1.2 * 0.3
+    if name == 'pound':  # fists on the front door
+        n, t = T(0.7); out = np.zeros(n)
+        for st0 in (0.0, 0.17, 0.36):
+            st = int(st0 * SR); tt = np.arange(n - st) / SR
+            out[st:] += np.sin(2 * np.pi * 88 * np.exp(-tt * 4) * tt) * np.exp(-tt * 20) * 0.9 + bandnoise(n - st, 200, 1800) * np.exp(-tt * 45) * 0.4
+        return out * 0.8
     raise ValueError(name)
 
 

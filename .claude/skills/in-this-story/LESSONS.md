@@ -623,3 +623,17 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Look out for: mirrored text and numbers on models (front is -Z, so screen left = +x), hats floating above tall hair, people blocking
   each other in posed photos, shade on faces, door props with light showing round the edges.
 - The user sent the voice before the props were approved (209.6 s raw = 2:30 at 1.4x, all words correct): save it and carry on.
+
+### Story 11: building the video
+- **Memory:** a random tint per leaf / bush made 838 Grass textures and 9 GB per renderer (4 workers = out of memory). Every colour +
+  textured material costs a texture: pick tints from 3 fixed shades (`tint()` in gen_map_call.py). Now ~2.5 GB per worker.
+- **Speed:** the engine switches off lights whose reach does not touch the view (`cullLights()`, pixel-identical, ~40% faster).
+- **Quick checking:** `qa_story.py` writes a half-size, caption-free copy; `contact_sheets.py` on it does 95 shots x 3 frames in < 2 min.
+- Generic poses: `pose(t, who, d, ramp, rSx=..., neckY=...)` (engine `anim` with a `pose` dict) for a phone at the ear, a slow head turn,
+  a hand on a lock. Turning the head to the character's own right is NEGATIVE neckY.
+- `attach()` keeps the prop's old yaw / pitch (a phone that lay on the table sticks out sideways at the ear): the helper resets it first.
+- `shot(..., feed=<overlay png>)` = live security-camera look (tint, scan lines, grain, app frame); fx kind `rain`; presets `rainy`, `softday`.
+- front_cam() goes toward where the character FACES: a "front" of yaw 52 pointed into the next character. Check yaw against the seat.
+- A tablet or cake between the camera and seated people hides them: shoot from above it or from the side.
+- Cuts placed 0.04 s before a scene change flash the old scene: the builder now snaps such cuts onto the change.
+- Matching shots pay off: Dad checking the locks and the other Ren checking them use the same camera.

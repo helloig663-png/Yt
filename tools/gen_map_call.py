@@ -44,10 +44,16 @@ exec(_s[_s.index('def turn_south('):_s.index('# ---- the street: five designs')]
 
 
 # ---- summer instead of snow: flower beds, green bushes, leafy trees
+def tint(c):
+    """one of three shades of a colour (every colour + textured material costs a texture: random tints ate gigabytes of memory)"""
+    d = R.choice((-9, 0, 10))
+    return [max(0, min(255, q + d)) for q in c]
+
+
 def bush(x, z, s=2.4, c=(70, 122, 58), flowers=None):
     for k in range(5):
         a = k * 1.257
-        add('Ball', (s * 0.72, s * 0.7, s * 0.72), (x + math.cos(a) * s * 0.26, s * 0.32, z + math.sin(a) * s * 0.26), [max(0, q + R.randint(-8, 8)) for q in c], 'Grass', name='Bush')
+        add('Ball', (s * 0.72, s * 0.7, s * 0.72), (x + math.cos(a) * s * 0.26, s * 0.32, z + math.sin(a) * s * 0.26), tint(c), 'Grass', name='Bush')
     add('Ball', (s * 0.8, s * 0.7, s * 0.8), (x, s * 0.5, z), c, 'Grass', name='Bush')
     if flowers:
         for k in range(9):
@@ -60,7 +66,7 @@ def drifts(cx, W, D, front=F, skip=()):
     cols = [(240, 90, 120), (255, 220, 90), (250, 250, 250), (170, 110, 220)]
     while x < cx + W / 2 - 1.0:
         if not any(a - 1 <= x <= b + 1 for a, b in skip):
-            bush(x, front + 1.7, R.uniform(1.7, 2.3), (64 + R.randint(-8, 10), 116, 56), cols[(k + int(abs(cx))) % 4] if k % 2 else None)
+            bush(x, front + 1.7, R.uniform(1.7, 2.3), (66, 118, 56), cols[(k + int(abs(cx))) % 4] if k % 2 else None)
         x += R.uniform(2.3, 3.0)
         k += 1
 
@@ -73,7 +79,7 @@ def tree(x, z, k=1.0, c=(84, 134, 62)):
         a, u = j * 2.4, j / 14
         q = (3.8 * math.sqrt(1 - (2 * u - 1) ** 2) + 0.4) * k
         s = R.uniform(4.2, 5.8) * k
-        add('Ball', (s, s * 0.86, s), (x + math.cos(a) * q, (8.2 + u * 6.2) * k, z + math.sin(a) * q), [max(0, v + R.randint(-10, 12)) for v in c], 'Grass', name='Leaf')
+        add('Ball', (s, s * 0.86, s), (x + math.cos(a) * q, (8.2 + u * 6.2) * k, z + math.sin(a) * q), tint(c), 'Grass', name='Leaf')
 
 
 def fence(x0, x1, z, col=WHITE):
@@ -125,8 +131,8 @@ for x in (-150, -104, -62, 34, 80, 126):
     mailbox(x + 9.0, -13.9, [(200, 50, 50), (60, 60, 70), (50, 90, 170)][int(abs(x)) % 3])
 for x in (-127, -45, -12, 24, 62, 103, 149):
     mailbox(x - 7.5, 13.9, [(200, 50, 50), (60, 60, 70), (50, 90, 170)][int(abs(x)) % 3])
-for x, z, k, c in ((-127, -20, 1.0, (84, 134, 62)), (-44, -40, 0.95, (110, 140, 60)), (14, -20.5, 0.9, (84, 134, 62)), (57, -19, 1.05, (96, 140, 58)), (103, -20, 1.0, (76, 126, 64)), (-104, 21, 1.05, (90, 136, 60)), (-73, 20, 0.95, (110, 140, 60)),
-                   (43.5, 20, 0.9, (84, 134, 62)), (84, 20, 1.0, (76, 126, 64)), (126, 20, 1.0, (96, 140, 58)), (-172, -19, 1.1, (84, 134, 62)), (-160, 21, 1.1, (96, 140, 58)), (172, -20, 1.1, (90, 136, 60)), (176, 21, 1.0, (84, 134, 62))):
+for x, z, k, c in ((-127, -20, 1.0, (84, 134, 62)), (-44, -40, 0.95, (110, 140, 60)), (14, -20.5, 0.9, (84, 134, 62)), (57, -19, 1.05, (96, 140, 58)), (103, -20, 1.0, (84, 134, 62)), (-104, 21, 1.05, (96, 140, 58)), (-73, 20, 0.95, (110, 140, 60)),
+                   (43.5, 20, 0.9, (84, 134, 62)), (84, 20, 1.0, (84, 134, 62)), (126, 20, 1.0, (96, 140, 58)), (-172, -19, 1.1, (84, 134, 62)), (-160, 21, 1.1, (96, 140, 58)), (172, -20, 1.1, (96, 140, 58)), (176, 21, 1.0, (84, 134, 62))):
     tree(x, z, k, c)
 fence(-119, -110, -14.6), fence(66, 74, -14.6), fence(-24, -14, 14.6), fence(94, 101, 14.6, (214, 200, 176))
 
@@ -341,7 +347,7 @@ add('Cylinder', (1.9, 0.12, 0.12), (-0.2, 4.7, -45.4), (150, 104, 66), 'Wood', r
 add('Lathe', (1.8, 0.6, 1.8), (-5.2, 4.0, -45.6), (250, 250, 246), 'Shiny', profile=[[0, -0.5], [0.28, -0.5], [0.5, 0.5], [0.46, 0.5], [0.24, -0.34], [0, -0.34]], name='KFruitBowl')
 for k, c in enumerate(((220, 50, 50), (250, 160, 40), (120, 190, 70), (220, 50, 50), (250, 160, 40))):
     add('Ball', (0.62, 0.6, 0.62), (-5.2 + math.cos(k * 1.4) * 0.36 * (k > 0), 4.35 + (0.3 if k == 0 else 0), -45.6 + math.sin(k * 1.4) * 0.36 * (k > 0)), c, 'Shiny', name='KFruit')
-add('Block', (1.3, 1.6, 0.9), (-2.9, 4.5, -46.2), (240, 200, 90), 'Cardboard', name='KMixBox', text={'text': 'PANCAKE\nMIX', 'color': [160, 40, 30], 'bg': [240, 200, 90], 'face': 'Back', 'size': 120})
+add('Block', (1.3, 1.6, 0.9), (0.98, 4.5, -46.0), (240, 200, 90), 'Cardboard', name='KMixBox', text={'text': 'PANCAKE\nMIX', 'color': [160, 40, 30], 'bg': [240, 200, 90], 'face': 'Back', 'size': 120})
 for x in (-5.4, -3.0, -0.6):
     add('Cylinder', (0.3, 1.5, 1.5), (x, 2.4, -43.0), (206, 74, 66), 'Fabric', rot=(0, 0, 90), name='KStool')
     for k in range(4):
@@ -365,7 +371,7 @@ for i, y in enumerate((3.4, 4.98, 6.58)):
             add('Lathe', (0.6, 0.66, 0.6), (6.6, y + 0.35, z), [(206, 74, 66), (250, 200, 80), (92, 134, 142)][k % 3], 'Shiny', profile=[[0, -0.5], [0.42, -0.5], [0.5, 0.5], [0.42, 0.5], [0.36, -0.4], [0, -0.4]], name='KMug')
 for k in range(3):
     add('Block', (0.1, 2.4, 1.7), (5.36, 1.8, -43.9 + k * 1.9), (120, 80, 50), 'Wood', name='KHutchDoor'), add('Ball', (0.18, 0.18, 0.18), (5.26, 2.2, -43.3 + k * 1.9), (214, 172, 76), 'Gold', name='KPull')
-add('Cylinder', (0.3, 2.4, 2.4), (7.2, 8.4, -34.0), (36, 92, 82), 'Shiny', name='KClockRim'), add('Cylinder', (0.34, 2.0, 2.0), (7.18, 8.4, -34.0), (255, 252, 244), name='KClockFace')
+add('Cylinder', (0.3, 2.4, 2.4), (7.2, 8.4, -34.0), (36, 92, 82), 'Shiny', seg=64, name='KClockRim'), add('Cylinder', (0.34, 2.0, 2.0), (7.18, 8.4, -34.0), (255, 252, 244), seg=64, name='KClockFace')
 for k in range(12):
     a = math.radians(k * 30)
     add('Block', (0.04, 0.22 if k % 3 else 0.32, 0.07), (6.99, 8.4 + math.cos(a) * 0.82, -34.0 + math.sin(a) * 0.82), (40, 40, 46), rot=(math.degrees(a), 0, 0), name='KClockTick')

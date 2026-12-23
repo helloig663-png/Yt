@@ -167,6 +167,19 @@ def doorbell(frame, clock, name, note=None):
     finish(im, name, 34)
 
 
+def feed(clock, name, tag='LIVE', col=(226, 44, 52)):
+    """the doorbell app's frame over the live 3D picture (transparent, 1080 x 1920): header, LIVE badge, clock, corner marks"""
+    im = Image.new('RGBA', (1080, 1920), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
+    for y in range(300):
+        d.line([(0, y), (1080, y)], fill=(8, 10, 16, int(210 * (1 - y / 300) ** 1.2)))
+    d.text((64, 150), 'Front Door', font=f(62, 'Bold'), fill=WHITE, anchor='lm'); d.text((66, 212), clock, font=f(44, 'SemiBold'), fill=(214, 224, 240), anchor='lm')
+    w = d.textlength(tag, font=f(42, 'Bold')) + 92
+    d.rounded_rectangle([1016 - w, 116, 1016, 184], 18, fill=col); d.ellipse([1016 - w + 24, 138, 1016 - w + 48, 162], fill=WHITE); d.text((1016 - w + 62, 150), tag, font=f(42, 'Bold'), fill=WHITE, anchor='lm')
+    for x, y, sx, sy in ((50, 300, 1, 1), (1030, 300, -1, 1), (50, 1860, 1, -1), (1030, 1860, -1, -1)):
+        d.line([(x, y), (x + 80 * sx, y)], fill=(255, 255, 255, 200), width=7); d.line([(x, y), (x, y + 80 * sy)], fill=(255, 255, 255, 200), width=7)
+    im.save(f'{D}/{name}.png')
+
+
 def can_label():
     im = grad(1024, 256, (28, 90, 180), (16, 56, 130)); d = ImageDraw.Draw(im)
     d.rectangle([0, 0, 1024, 26], fill=(250, 210, 70)); d.rectangle([0, 230, 1024, 256], fill=(250, 210, 70))
@@ -233,6 +246,7 @@ if __name__ == '__main__':
     chat('3:42', [('me', "Sleeping over at Milo's tonight!", 'Today 3:42 PM')], 'ph_sent', foot='Delivered')
     chat('9:02', [('me', "Sleeping over at Milo's tonight!", 'Today 3:42 PM'), ('mom', 'So glad you changed your mind, sweetie! Pancakes for dinner!', '9:02 PM')], 'ph_text')
     doorbell('empty', '9:00 PM', 'tab_beep', 'Someone is at your front door'); doorbell('walk', '9:00 PM', 'tab_walk'); doorbell('key', '9:01 PM', 'tab_key'); doorbell('smile', '9:01 PM', 'tab_smile')
+    feed('9:00 PM', 'feed_live'); feed('9:01 PM', 'feed_live2'); feed('9:01 PM', 'feed_replay', 'REPLAY', (60, 110, 200))
     can_label(); monitor(); pancake_top()
     poster('poster_space', ((20, 14, 60), (90, 30, 120)), 'STAR RUN', 'THE LAST PLANET', art_space); poster('poster_race', ((250, 140, 50), (180, 40, 60)), 'TURBO', 'GRAND PRIX', art_race)
     poster('poster_game', ((24, 26, 50), (50, 40, 110)), 'BLOCKS', 'HIGH SCORE CLUB', art_game)

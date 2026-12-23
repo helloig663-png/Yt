@@ -146,10 +146,17 @@ def milo():
     return [S.piece('hair'), Q.piece('hat')] + pads
 
 
-STYLES = {'curtain_waves': mom, 'quiff_beard': dad, 'bow_bunches': bea, 'twists_phones': milo}
+STYLES = {'curtain_waves': mom, 'quiff_beard': dad, 'bow_bunches': bea, 'twists_phones': milo,
+          'quiff': lambda: dad()[:1], 'twists': lambda: milo()[:1]}                    # the extras: Dad's quiff without the beard, Milo's twists without the headphones
+
+
+def _make(n):
+    return STYLES[n]()
+
+
 if __name__ == '__main__':
     from concurrent.futures import ProcessPoolExecutor
     names = want or list(STYLES)
     with ProcessPoolExecutor(4) as ex:                                               # one style per core
-        jobs = {n: ex.submit(STYLES[n]) for n in names}
+        jobs = {n: ex.submit(_make, n) for n in names}
         save({n: j.result() for n, j in jobs.items()})
