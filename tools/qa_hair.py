@@ -62,6 +62,32 @@ def check(style, pieces, tol):
     return bad
 
 
+def check_mesh(pieces, tol):
+    """sculpted hair (tools/hair_sculpt.py): every separate chunk of mesh must touch the head or another chunk"""
+    import base64
+    import numpy as np
+    from scipy.sparse import coo_matrix
+    from scipy.sparse.csgraph import connected_components
+    from scipy.spatial import cKDTree
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from hair_sculpt import head_sdf
+    parts = []
+    for k, p in enumerate(pieces):
+        if p.get('shape') != 'mesh':
+            continue
+        v = np.frombuffer(base64.b64decode(p['v']), '<i2').reshape(-1, 3) / 8000
+        f = np.frombuffer(base64.b64decode(p['i']), '<u4').reshape(-1, 3).astype(int)
+        g = connected_components(coo_matrix((np.ones(len(f) * 2), (np.r_[f[:, 0], f[:, 1]], np.r_[f[:, 1], f[:, 2]])), shape=(len(v),) * 2), directed=False)[1]
+        parts += [(k, v[g == j]) for j in range(g.max() + 1) if (g == j).sum() > 3]
+    gap = [max(0.0, float(head_sdf(v).min())) for _, v in parts]
+    ok = [d <= tol for d in gap]
+    trees = [cKDTree(v) for _, v in parts]
+    near = [[float(trees[j].query(v)[0].min()) if i != j else 9.0 for j in range(len(parts))] for i, (_, v) in enumerate(parts)]
+    for _ in parts:                                                             # supported = reaches the head through touching chunks
+        ok = [o or any(ok[j] and near[i][j] <= tol for j in range(len(parts))) for i, o in enumerate(ok)]
+    return len(parts), [(parts[i][0], len(parts[i][1]), round(min([gap[i]] + near[i]), 3)) for i in range(len(parts)) if not ok[i]]
+
+
 def main():
     args = sys.argv[1:]
     tol = float(args[args.index('--tol') + 1]) if '--tol' in args else 0.08
@@ -73,6 +99,10 @@ def main():
         total += len(bad)
         locks = sum(1 for p in H[n] if p.get('shape') == 'lock')
         print(f'{n}: {len(bad)} floating of {locks} locks')
+        if any(p.get('shape') == 'mesh' for p in H[n]):
+            cnt, loose = check_mesh(H[n], 0.03)
+            total += len(loose)
+            print(f'   mesh: {len(loose)} floating of {cnt} chunks', loose or '')
         for i, ds, r, t in bad[:12]:
             print(f'   #{i} gap root/mid/tip {ds}  root {r}  tip {t}')
     sys.exit(1 if total else 0)

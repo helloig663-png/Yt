@@ -88,8 +88,11 @@ def main():
             if v in ('back', '3/4 back') and 'actor' in it and 'prop' not in it:
                 # backs lit: a twin turned 180 deg toward the sun, seen from the sunny side (a back in shadow renders black); twins stand 90 studs behind, clear of every other item's cameras
                 aid = f'b{i}_{v}'
-                spec = dict(it['actor']); spec['start'] = [x, z + 90, 180]; spec['num'] = None
+                spec = dict(it['actor']); spec['start'] = [900, 900, 180]; spec['num'] = None
                 actors[aid] = spec
+                # on stage only for its own shot, or it peeks out from behind the heads in the front views
+                actions.append({'t': round(t, 3), 'a': 'place', 'actor': aid, 'pos': [x, z + 90], 'yaw': 180})
+                actions.append({'t': round(t + 0.1, 3), 'a': 'place', 'actor': aid, 'pos': [900, 900], 'yaw': 180})
                 if it.get('face'):
                     actions.append({'t': 0, 'a': 'face', 'actor': aid, 'face': it['face']})
                 a = math.radians(VIEW[v] - 180)

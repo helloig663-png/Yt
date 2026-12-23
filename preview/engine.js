@@ -706,6 +706,27 @@ function lockGeometry(bend) {
   return (GEO_CACHE[key] = g);
 }
 const GEO_CACHE = {};
+// sculpted hair (tools/hair_sculpt.py): one continuous mesh, packed as base64 (positions, normals, uvs, baked shade, indices)
+const _hairMesh = new Map();
+function hairMeshGeometry(h) {
+  if (_hairMesh.has(h)) return _hairMesh.get(h);
+  const raw = (s, T) => { const b = atob(s), u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return new T(u.buffer); };
+  const g = new THREE.BufferGeometry(), sh = raw(h.s, Uint8Array), col = new Float32Array(sh.length * 3);
+  for (let i = 0; i < sh.length; i++) col[i * 3] = col[i * 3 + 1] = col[i * 3 + 2] = sh[i] / 200;
+  g.setAttribute('position', new THREE.BufferAttribute(Float32Array.from(raw(h.v, Int16Array), (x) => x / 8000), 3));
+  g.setAttribute('normal', new THREE.BufferAttribute(Float32Array.from(raw(h.n, Int8Array), (x) => x / 127), 3));
+  g.setAttribute('uv', new THREE.BufferAttribute(Float32Array.from(raw(h.uv, Uint16Array), (x) => x / 4000), 2));
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.setIndex(new THREE.BufferAttribute(raw(h.i, Uint32Array), 1));
+  _hairMesh.set(h, g);
+  return g;
+}
+function sculptMaterial(col, isHair) {   // satin, painted look of catalog hair: the shape does the work, the strands are only a hint
+  const lum = 0.3 * col[0] + 0.59 * col[1] + 0.11 * col[2], lift = isHair && lum < 60 ? (60 - lum) * 0.6 : 0;
+  const m = new THREE.MeshPhysicalMaterial({ color: rgb(col.map((v) => Math.min(255, v + lift))).multiplyScalar(isHair ? 1.2 : 1.05), vertexColors: true, roughness: isHair ? 0.55 : 0.6, metalness: 0 });
+  if (isHair) { hairMaterial(col); m.bumpMap = HAIR_TEX; m.bumpScale = 0.5; m.sheen = 0.5; m.sheenRoughness = 0.4; m.sheenColor = rgb(col.map((v) => Math.min(255, v * 1.4 + 40))); }
+  return m;
+}
 // hair: a fine combed-strand texture (light and dark streaks) used as colour + bump, with a soft sheen - reads as hair, not plastic
 let HAIR_TEX = null;
 function hairMaterial(col, tone = 1) {
@@ -810,6 +831,7 @@ function buildActor(spec, hairStyles, seed) {
   head.add(new THREE.Mesh(decal, faceMat));
   for (const h of hairStyles[spec.hair] || []) {
     const col = h.c === 'hair' ? spec.hairColor : h.c === 'hair2' ? (spec.hairColor2 || spec.hairColor) : h.c === 'hat' ? (spec.hatColor || spec.hairColor) : h.c;
+    if (h.shape === 'mesh') { head.add(mesh(hairMeshGeometry(h), sculptMaterial(col, h.c !== 'hat' && !h.plain))); continue; }
     const geo = h.shape === 'ball' ? new THREE.SphereGeometry(0.5, 28, 18) : h.shape === 'cyl' ? new THREE.CylinderGeometry(0.5 * (h.taper ?? 1), 0.5, 1, 28)
       : h.shape === 'lock' ? lockGeometry(h.bend ?? 0.25) : h.shape === 'wedge' ? wedgeGeometry(1, 1, 1) : new THREE.BoxGeometry(1, 1, 1);
     const isHair = h.c === 'hair' || h.c === 'hair2';

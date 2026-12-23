@@ -601,3 +601,15 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
     check the frame width: half-width = dist * tan(fov/2) * 9/16.
   - A count in the narration ("three more freezers") must be countable on screen: all three in frame at the payoff. For 9:16,
     stack (two on the pallet, one on top) instead of a wide row.
+
+## Story 11 - "Gosh those hair are disgusting, make it better" (Dec 2026)
+- The building blocks were the problem, not the tuning: balls + `lock` spikes always read as stuck-on clumps, whatever the layout.
+  **New hair is sculpted with `tools/hair_sculpt.py`**: broad tapered chunks that follow the scalp, melted into ONE mesh per colour
+  (shape `mesh`), with soft combed grooves and baked shading. Examples: `stories/11_call_tomorrow/new_hair.py`. Do not build new
+  styles from `lock` / `ball` pieces any more.
+- Recipe: `cap(hairline)` for coverage (scalp and nape never bare) -> 5-10 WIDE chunks per area (w 0.13-0.2) that overlap -> a few loose
+  accents. A `blob` is a hidden body only: where it shows, it reads as a bald spot. Keep fringe tips at y >= 0.36, off the eyes.
+- Look at every head at full size from front, 3/4, side and back BEFORE sending: the small sheet hid a clip floating off the hair, a
+  hollow ledge under the quiff and a bald-looking crown. `tools/qa_hair.py` now checks meshes too, but it only finds chunks that touch
+  nothing: it passed that clip, because its ends touched. The eye check is still needed.
+- `ActorBuilder.lua` skips `mesh` hair: in Roblox Studio these characters need a catalog hair (`outfit.hair`) or they are bald.

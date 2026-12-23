@@ -203,6 +203,9 @@ function ActorBuilder.build(id, spec, hairStyles, cfg)
 	local head = model:FindFirstChild("Head")
 	if head and not useAvatar and not nonEmpty(outfit.hair) then
 		for i, h in ipairs(hairStyles[spec.hair] or {}) do
+			if h.shape == "mesh" then -- sculpted hair (tools/hair_sculpt.py) is preview-only: set outfit.hair to a catalog hair in Studio
+				continue
+			end
 			local p = Instance.new("Part")
 			p.Name = "Hair" .. i
 			p.Size = Vector3.new(h.size[1], h.size[2], h.size[3])
