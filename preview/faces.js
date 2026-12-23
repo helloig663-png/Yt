@@ -35,6 +35,11 @@ export const FACE_STYLES = {
   patel10: { eyes: 'lidded', brows: 'bushy', browColor: '#2a2422', nose: true, bags: true, mSpace: 16 },                            // story 10 Mr. Patel: sleepy (3D chevron mustache)
   holl10: { eyes: 'kind', brows: 'thin', browColor: '#e4e4e8', glasses: 'half', rednose: true, wrinkles: true, lip: '#a8485a', blush: true }, // story 10 Mrs. Holloway: cold red nose
   wx10: { eyes: 'oval', brows: 'raised', toothy: true, cheeks: true, nose: true },                                                   // story 10 the weatherman: TV grin
+  mom11: { eyes: 'oval', lashes: true, brows: 'arch', lip: '#b84a62', lipFill: true, freckles: true, blush: true, mole: true },     // story 11 Mom: freckles + beauty mark
+  dad11: { eyes: 'small', brows: 'thick', glasses: 'square', glassColor: '#22201e', nose: true, bags: true },                        // story 11 Dad: black square glasses (3D beard)
+  bea11: { eyes: 'sparkle', lashes: true, blush: true, gap: true, brows: 'thin', iris: '#2f6b3a' },                                 // story 11 Bea: little sister, green eyes, tooth gap
+  milo11: { eyes: 'oval', brows: 'thick', toothy: true, freckles: true, raisedOne: true, nose: true },                             // story 11 Milo: cheeky grin
+  double11: { eyes: 'oval', grin: true },                                                                                            // story 11 the other Ren: Ren's face, but the smile is too wide
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
 // talk: 0 = the emotion's own mouth; 1..3 = talking mouth shapes (slightly open .. wide), eyes and brows keep the emotion
