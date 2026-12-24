@@ -141,6 +141,15 @@ Look of the school: **magic academy** (user's call): capes lined in Path colours
   (Thanos-snap style) when the claw came down on Ren, who stood arms spread in front of Milo; the breached arena wall is whole
   again, no dust; Milo and everyone else remember NO monster; Mr Sable went pale in the teachers' box and watched Ren.
 
+- **Part 2** (`stories/13_series117_part2/script.txt`, user's own script + a short recap for new viewers; STATUS: waiting for the user's OK on the
+  final wording). Agreed with the user (Dec 2026):
+  - Opens with a small recap of Part 1 so new viewers can follow (still starts "In this world"); third person, like Part 1.
+  - Kai is an ERUDITION student: he notices things, and finds the torn-out page ("Enigmata" burned into the edge) in the oldest Book of Paths.
+  - Kai is the FIRST real memory erased. Draven only PRETENDS to forget (he saw the mark blaze violet).
+  - Ren's mark stays on his right forearm, hidden under a bandage until Draven rips it off.
+  - Characters speak only a few short lines, always with moving mouths.
+  - Cliffhanger into Part 3: Draven kneels under the stars and reports Ren to the Destruction Sovereign ("I found him"), who then wants Ren captured.
+
 ## Reusable kit (built for Part 1 - use it again in every later part)
 Rebuild everything with `sh stories/08_series117_part1/make.sh` (map, models, hair, cast, story, re-time). A new part: copy
 `stories/08_series117_part1/build_story.py` (helpers, coordinates, crowd, physics, effects are all in it) and `make.sh`.
