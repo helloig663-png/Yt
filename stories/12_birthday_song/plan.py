@@ -217,7 +217,7 @@ rumble(tw, E(21) - tw, 0.14, 0.12); fx(tw, 'rumble')
 shot('S35 the windows shook (the whole room rattles)', tw - 0.04, cam([500.0, 6.8, -0.6], [500.0, 7.0, 10]), cam([500.0, 6.9, 0.8], [500.0, 7.1, 10]), fov=(62, 58), ease='inout', roll=[-2.5, 2.5])
 t = S(22)
 clear(t); light(t, 'memory'); pplace(t, 'plight', [-53.5, 7.2, -15.0])
-for w_, (x, z) in (('otisboy', ROCK1), ('ren', ROCK2)):
+for w_, (x, z) in (('otisboy', (ROCK1[0] - 0.02, ROCK1[1])), ('ren', ROCK2)):
     sit_at(t, w_, x, z, 180, ROCK_TOP, 4.0); face(t, w_, 'happy')
 hat_on(t); hat_on(t, 'otisboy', 'hat2')
 turn(t + 0.3, 'otisboy', 196, 0.3); turn(t + 0.5, 'ren', 164, 0.3)
