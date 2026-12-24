@@ -9,6 +9,7 @@ const page = await browser.newPage({ viewport: { width: 200, height: 350 } });
 page.on('console', (m) => { if (m.type() === 'error') console.error('[page]', m.text()); });
 await page.goto(`http://127.0.0.1:${server.address().port}/preview/index.html?story=${encodeURIComponent(process.argv[2])}`);
 await page.waitForFunction(() => window.ready || window.initError, null, { timeout: 120000 });
+await page.evaluate(() => { window.noDraw = true; });
 const [t0, t1, step] = process.argv.slice(3).map(Number);
 for (let t = t0; t < t1; t += step) {
   await page.evaluate((tt) => window.renderFrame(tt), t);

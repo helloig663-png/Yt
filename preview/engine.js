@@ -1064,7 +1064,8 @@ function drawCaption(g, cap, t) {
   const word = cap.text.replace(/\{[yrg]\}/g, '');
   const age = t - cap.t;
   const pop = age < 0.08 ? 1.1 - 0.1 * EASE.out(age / 0.08) : 1;
-  let size = CAPTION.size;
+  const kS = W / 1080;   // smaller test renders get smaller words
+  let size = CAPTION.size * kS;
   g.font = `${CAPTION.weight} ${size}px ${CAPTION.font}`;
   const w = g.measureText(word).width;
   if (w > W * 0.86) { size *= (W * 0.86) / w; g.font = `${CAPTION.weight} ${size}px ${CAPTION.font}`; }
@@ -1073,10 +1074,10 @@ function drawCaption(g, cap, t) {
   g.translate(cx, cy); g.scale(pop, pop); g.translate(-cx, -cy);
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
   g.save(); g.filter = 'blur(3px)'; g.fillStyle = 'rgba(0,0,0,0.75)';
-  g.lineWidth = CAPTION.stroke; g.strokeStyle = 'rgba(0,0,0,0.75)';
-  g.strokeText(word, cx + CAPTION.shadow[0], cy + CAPTION.shadow[1]); g.fillText(word, cx + CAPTION.shadow[0], cy + CAPTION.shadow[1]);
+  g.lineWidth = CAPTION.stroke * kS; g.strokeStyle = 'rgba(0,0,0,0.75)';
+  g.strokeText(word, cx + CAPTION.shadow[0] * kS, cy + CAPTION.shadow[1] * kS); g.fillText(word, cx + CAPTION.shadow[0] * kS, cy + CAPTION.shadow[1] * kS);
   g.restore();
-  g.lineWidth = CAPTION.stroke; g.strokeStyle = '#000'; g.strokeText(word, cx, cy);
+  g.lineWidth = CAPTION.stroke * kS; g.strokeStyle = '#000'; g.strokeText(word, cx, cy);
   g.fillStyle = cap.text.startsWith('{y}') ? '#ffe14d' : cap.text.startsWith('{r}') ? '#ff5a4a' : cap.text.startsWith('{g}') ? '#7dff6a' : '#fff';   // keyword colours
   g.fillText(word, cx, cy);
   g.restore();
@@ -1139,7 +1140,7 @@ export async function init() {
   scene.add(hemi);
   const sun = new THREE.DirectionalLight(new THREE.Color(...(look.sunColor || [1.0, 0.86, 0.68])), look.sun || 3.2);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(4096, 4096);
+  sun.shadow.mapSize.setScalar(look.shadow || 4096);   // quick checks use a small one (qa_story.py)
   sun.shadow.camera.left = -45; sun.shadow.camera.right = 45; sun.shadow.camera.top = 45; sun.shadow.camera.bottom = -45;
   sun.shadow.camera.near = 1; sun.shadow.camera.far = 300;
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 2.5;
@@ -1168,7 +1169,7 @@ export async function init() {
   PRESETS.latenight = { ...PRESETS.night, night: 0.94, sun: 0.75, amb: 0.5, exp: 1.0, lamps: 0.3, fog: new THREE.Color(0.05, 0.06, 0.13) };   // a sleeping street: dim lamps, blue moonlight, lit windows stand out
   // story 12: a warm low sun on the houses; a dim street lit by its party lights; sepia rooms that don't blow out
   PRESETS.sunset = { ...PRESETS.dusk, night: 0.16, sun: 2.5, sunCol: new THREE.Color(1.0, 0.6, 0.34), amb: 0.95, sky: new THREE.Color(0xffc9a0), gnd: new THREE.Color(0x5a4038), fog: new THREE.Color(0.9, 0.62, 0.46), near: 90, far: 480, exp: 1.02, lamps: 0, fill: 0.3 };
-  PRESETS.hushnight = { ...PRESETS.latenight, sun: 0.85, amb: 0.7, exp: 0.98, lamps: 0.07, fill: 0.34 };
+  PRESETS.hushnight = { ...PRESETS.latenight, sun: 0.8, amb: 0.56, exp: 0.98, lamps: 0.05, fill: 0.26 };
   PRESETS.memoryin = { ...PRESETS.memory, amb: 0.55, exp: 0.72 };
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
   PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.latenight.mist = 0.35; PRESETS.sunset.mist = 0.2; PRESETS.hushnight.mist = 0.2; PRESETS.memoryin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
@@ -2042,6 +2043,7 @@ export async function init() {
 
     updateStatueCams();
     cullLights();
+    if (window.noDraw) { scene.updateMatrixWorld(true); return null; }   // overlap / state checks only need positions, not pictures
     renderer.render(scene, camera);
 
     // grade: warm, punchy, a little bloom (like the reference frames)

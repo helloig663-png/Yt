@@ -16,6 +16,7 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 const page = await browser.newPage({ viewport: { width: 200, height: 350 } });
 await page.goto(`http://127.0.0.1:${server.address().port}/preview/index.html?story=${encodeURIComponent(storyPath)}`);
 await page.waitForFunction(() => window.ready || window.initError, null, { timeout: 120000 });
+await page.evaluate(() => { window.noDraw = true; });
 const times = new Set();
 for (const s of story.shots) for (const f of [0.05, 0.5, 0.95]) times.add(+(s.t + s.d * f).toFixed(2));
 for (let t = 0; t < story.duration; t += step) times.add(+t.toFixed(2));

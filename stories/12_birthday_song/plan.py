@@ -13,12 +13,12 @@ def choir(t, d, who, f='happy'):
 
 
 # ================================================================ 0-3 THE RULE: the twins' birthday on the Millers' lawn
-GX0, GZ0 = 60.9, -19.6                                          # the girl, beside her cake table
+GX0, GZ0 = 61.45, -19.6                                          # the girl, beside her cake table
 t = S(0)
 light(t, 'softday'); twins_table(t)
 grow(t, 'twing', 0.68)
 place(t, 'twing', GX0, GZ0, 172); face(t, 'twing', 'smile')
-SING4 = {'n1': (64.9, -20.6, 128), 'n3': (54.4, -23.2, 214), 'n2': (58.6, -24.4, 190), 'n4': (62.8, -24.2, 172)}
+SING4 = {'n1': (65.5, -21.0, 128), 'n3': (54.4, -23.2, 214), 'n2': (58.6, -24.4, 190), 'n4': (62.8, -24.2, 172)}
 for w_, (x, z, y) in SING4.items():
     place(t, w_, x, z, y); face(t, w_, 'smile')
 shot('S01 in this world (the lit 9 on the cake, a little girl beside it waiting for her song)', t, cam([57.6, 6.0, -9.4], [59.0, 4.0, -20.4]), cam([58.2, 5.4, -10.8], [59.4, 3.9, -20.4]), fov=(54, 50), ease='in')
@@ -51,24 +51,24 @@ for q in range(7):
     pmove(t + q * 0.2, 'cup', [TX0 + o, 2.15, TZ0], 0.18)
     act(t + q * 0.2, 'walk', actor='twing', to=[TX0 - 1.62 + o, TZ0], speed=3.0, yaw=270); act(t + q * 0.2, 'walk', actor='twinb', to=[TX0 + 1.62 + o, TZ0], speed=3.0, yaw=90)
 fx(t, 'rustle'); fx(t + 0.5, 'squeak')
-shot('S05 the Miller twins had a fight (tug of war over one cupcake)', t, cam([TX0 + 0.3, 4.0, -8.4], [TX0, 2.7, TZ0]), cam([TX0 - 0.2, 3.6, -9.8], [TX0, 2.6, TZ0]), fov=(50, 48), ease='inout', hand=0.05)
+shot('S05 the Miller twins had a fight (tug of war over one cupcake)', t, cam([TX0 + 0.3, 4.2, -7.2], [TX0, 2.6, TZ0]), cam([TX0 - 0.2, 3.8, -8.2], [TX0, 2.6, TZ0]), fov=(54, 52), ease='inout', hand=0.05)
 t1 = W(2, 'so')
 clear(t1); twins_table(t1)
-place(t1, 'twing', GX0 - 0.3, GZ0, 176); place(t1, 'twinb', 63.6, -15.6, 200); face(t1, 'twinb', 'angry'); face(t1, 'twing', 'laugh'); anim(t1, 'twing', 'cheer', 2.5)
-for w_, (x, z, y) in {'n1': (64.7, -21.0, 130), 'n3': (55.0, -23.6, 210), 'n2': (59.0, -24.4, 190)}.items():
+place(t1, 'twing', GX0, GZ0, 176); place(t1, 'twinb', 62.7, -15.4, 196); face(t1, 'twinb', 'angry'); face(t1, 'twing', 'laugh'); anim(t1, 'twing', 'cheer', 2.5)
+for w_, (x, z, y) in {'n1': (65.5, -21.2, 130), 'n3': (55.0, -23.6, 210), 'n2': (59.0, -24.4, 190)}.items():
     place(t1, w_, x, z, y)
 choir(t1, E(2) - t1, ('n1', 'n2', 'n3')); fx(t1 + 0.1, 'hb1'); notes(t1, E(2) - t1 + 0.3, [59.6, 5.4, -20.6], n=7, spread=2.4, rise=3.0, s=0.8)
 grow(t1 + 0.5, 'twing', 0.8, 0.7); pose(t1, 'twinb', 2.6, 0.05, rSx=1.0, rSz=-0.75, lSx=1.0, lSz=0.75)
-shot('S06 so only one of them got a song (they sing to her; he stands in front with his arms crossed)', t1 - 0.04, cam([60.6, 5.0, -5.6], [60.6, 3.8, -18.6]), cam([60.8, 4.6, -7.0], [60.8, 3.6, -18.6]), fov=(56, 54), ease='inout')
+shot('S06 so only one of them got a song (they sing to her; he stands in front with his arms crossed)', t1 - 0.04, cam([60.2, 5.0, -4.8], [60.6, 3.8, -18.6]), cam([60.2, 4.7, -5.8], [60.8, 3.6, -18.6]), fov=(56, 54), ease='inout')
 
 t = S(3)
 clear(t)
-place(t, 'twing', 57.0, -17.4, 176); place(t, 'twinb', 60.2, -17.4, 184); face(t, 'twing', 'smug'); face(t, 'twinb', 'neutral')
-pose(t, 'twing', 3.0, 0.05, rSx=1.05, lSx=1.05, rSz=-0.2, lSz=0.2); pplace(t, 'twcake', [57.0, 1.75, -15.55], yaw=180, scale=0.52)
-cu("S07 now she's nine (smug, a cake with a 9)", t, 'twing', 57.0, -17.4, 176, d0=8.0, d1=7.2, y=3.9, side=0.2, dy=0.6, fov=(44, 40), root=0.7)
+place(t, 'twing', 56.6, -17.4, 176); place(t, 'twinb', 60.6, -17.4, 184); face(t, 'twing', 'smug'); face(t, 'twinb', 'neutral')
+pose(t, 'twing', 3.0, 0.05, rSx=1.05, lSx=1.05, rSz=-0.2, lSz=0.2); pplace(t, 'twcake', [56.6, 1.75, -15.55], yaw=180, scale=0.52)
+cu("S07 now she's nine (smug, a cake with a 9)", t, 'twing', 56.6, -17.4, 176, d0=8.0, d1=7.2, y=3.9, side=0.2, dy=0.6, fov=(44, 40), root=0.7)
 te = W(3, 'and')
-face(te, 'twinb', 'angry'); pose(te, 'twinb', 2.4, 0.05, rSx=1.05, lSx=1.05, rSz=-0.2, lSz=0.2); pplace(te, 'cup', [60.2, 1.7, -15.75], yaw=180, scale=0.9); fx(te + 0.45, 'womp')
-shot("S08 and he's still eight (side by side: one head shorter, one plain cupcake)", te - 0.04, cam([58.6, 3.9, -7.4], [58.6, 2.7, -17.2]), cam([58.8, 3.6, -8.6], [58.8, 2.6, -17.2]), fov=(50, 48), ease='inout')
+face(te, 'twinb', 'angry'); pose(te, 'twinb', 2.4, 0.05, rSx=1.05, lSx=1.05, rSz=-0.2, lSz=0.2); pplace(te, 'cup', [60.6, 1.7, -15.75], yaw=180, scale=0.9); fx(te + 0.45, 'womp')
+shot("S08 and he's still eight (side by side: one head shorter, one plain cupcake)", te - 0.04, cam([58.6, 4.0, -6.6], [58.6, 2.7, -17.2]), cam([58.6, 3.8, -7.2], [58.6, 2.6, -17.2]), fov=(56, 55), ease='inout')
 
 # ================================================================ 4-5 MISS BELL
 t = S(4)
@@ -177,7 +177,7 @@ say(17, 'mom', None, 'sweetie'); place(t, 'ren', *STEP, 180, h=STEP_H); anim(t, 
 shot('S28 "Maybe next year, sweetie" (Mom bends down to him, a brave smile)', t, cam([-20.2, 5.3, -12.6], [-22.4, 4.6, -21.8]), cam([-20.6, 5.3, -13.8], [-22.6, 4.8, -21.8]), fov=(50, 46), ease='inout')
 th = W(17, 'and')
 pose(th, 'ren', 2.4, 0.05, rSx=0.35, rSz=-0.15, lSx=0.35, lSz=0.15, neckY=-0.55, neckX=0.1, rHx=1.5, lHx=1.5); face(th, 'ren', 'neutral')
-pplace(th, 'spoon', [-22.5, 3.95, -20.3], yaw=282, pitch=0); pmove(th, 'spoon', [-21.7, 3.86, -20.25], 0.7, yaw=276, ease='out'); fx(th, 'drip')
+pplace(th, 'spoon', [-22.5, 3.95, -20.3], yaw=282, pitch=0); pmove(th, 'spoon', [-22.0, 3.86, -20.05], 0.7, yaw=276, ease='out'); fx(th, 'drip')
 pose(th, 'mom', 3.0, 0.05, leanX=-0.2, rSx=1.35, rSz=0.0, lSx=0.6, lSz=0.2, neckX=-0.2)
 pplace(th, 'syr', [-22.4, 0.8, -20.35], yaw=186)
 shot('S29 and hands me my cough syrup (a red spoonful, the bottle on the step)', th - 0.04, cam([-20.4, 4.6, -12.6], [-21.7, 3.1, -20.8]), cam([-20.6, 4.3, -13.6], [-21.7, 3.0, -20.8]), fov=(48, 44), ease='inout')
@@ -198,7 +198,7 @@ t = S(20)
 clear(t); light(t, 'memoryin')
 pplace(t, 'table', [500, 0.2, 0]); pplace(t, 'cake', [500, 3.1, 0], yaw=0); model(t, 'cake', 'cake_11_lit'); pplace(t, 'bunt', [500, 10.8, 8.6]); pplace(t, 'radio', [490.2, 3.43, 9.6]); model(t, 'radio', 'radio_on')
 grow(t, 'ren', 0.8)
-place(t, 'ren', 497.7, 4.4, 356); place(t, 'otisboy', 502.3, 4.4, 4); place(t, 'mom', 506.0, 3.0, 40); place(t, 'n5', 494.0, 3.0, 320)
+place(t, 'ren', 497.7, 4.4, 356); place(t, 'otisboy', 502.3, 4.4, 4); place(t, 'mom', 506.7, 2.6, 40); place(t, 'n5', 493.3, 2.6, 320)
 hat_on(t); hat_on(t, 'otisboy', 'hat2')
 for w_ in ('ren', 'otisboy', 'mom', 'n5'):
     face(t, w_, 'happy')
@@ -221,19 +221,19 @@ for w_, (x, z) in (('otisboy', ROCK1), ('ren', ROCK2)):
     sit_at(t, w_, x, z, 180, ROCK_TOP, 4.0); face(t, w_, 'happy')
 hat_on(t); hat_on(t, 'otisboy', 'hat2')
 turn(t + 0.3, 'otisboy', 196, 0.3); turn(t + 0.5, 'ren', 164, 0.3)
-ROCKCAM = (cam([-53.6, 6.1, -11.6], [-53.5, 4.5, -23]), cam([-53.6, 5.8, -13.2], [-53.5, 4.6, -23]))
-shot("S36 we were going to turn twelve together (two rocking chairs on Otis's porch, two hats)", t, *ROCKCAM, fov=(50, 48), ease='inout')
+ROCKCAM = (cam([-53.6, 6.2, -10.8], [-53.5, 4.4, -23]), cam([-53.6, 5.9, -11.8], [-53.5, 4.5, -23]))
+shot("S36 we were going to turn twelve together (two rocking chairs on Otis's porch, two hats)", t, *ROCKCAM, fov=(56, 54), ease='inout')
 t = S(23)
 sit_at(t, 'otisboy', *ROCK1, 180, ROCK_TOP, 4.0); sit_at(t, 'ren', *ROCK2, 180, ROCK_TOP, 4.0); hide(t, 'hat')
 face(t, 'otisboy', 'shock'); face(t, 'ren', 'neutral')
 to = W(23, 'turned')
 grow(to, 'otisboy', 0.92, 0.6); fx(to, 'grow'); sparkle(to, [ROCK1[0], 4.6, ROCK1[1]], n=22, radius=1.4, d=1.0); fx(t, 'hb3'); notes(t, 1.3, [ROCK1[0], 5.6, -22.4], n=5, spread=1.6, rise=2.2, s=0.6)
 tw = W(23, 'without'); face(tw, 'ren', 'sad'); pose(tw, 'ren', 2.0, 0.2, neckY=0.55, neckX=0.12, rHx=1.5, lHx=1.5, rSx=0.35, lSx=0.35)
-shot('S37 then Otis turned twelve without me (he shoots up in his chair; Ren looks up at him)', t, *ROCKCAM[::-1], fov=(48, 46), ease='inout')
+shot('S37 then Otis turned twelve without me (he shoots up in his chair; Ren looks up at him)', t, *ROCKCAM[::-1], fov=(54, 54), ease='inout')
 t = S(24)
 off(t, 'otisboy'); hide(t, 'hat2'); sit_at(t, 'otisman', *ROCK1, 180, ROCK_TOP, 2.0); face(t, 'otisman', 'smile'); fx(t, 'whoosh'); face(t, 'ren', 'sad')
 sit_at(t, 'ren', *ROCK2, 180, ROCK_TOP, 4.0); pose(t, 'ren', 2.0, 0.05, neckY=0.6, neckX=0.2, rHx=1.5, lHx=1.5, rSx=0.35, lSx=0.35)
-shot('S38 then twenty (the same chairs: a grown man, and the same boy)', t, *ROCKCAM[::-1], fov=(44, 44), ease='inout')
+shot('S38 then twenty (the same chairs: a grown man, and the same boy)', t, *ROCKCAM[::-1], fov=(54, 54), ease='inout')
 t = S(25)
 clear(t); pplace(t, 'plight', [-46, 7.6, -7.0])
 place(t, 'otisman', -45.5, -15.6, 200); face(t, 'otisman', 'sad'); place(t, 'ren', -49.4, -16.2, 192); face(t, 'ren', 'sad'); upright(t, 'case', 'otisman', (0.1, -1.9, -0.1)); pose(t, 'otisman', 6.0, 0.05, rSx=0.12, rSz=0.12)
@@ -262,7 +262,7 @@ face(tb, 'mailman', 'shock'); pplace(tb, 'jet', [5.0, 3.72, -10.75], yaw=90, sca
 fx(tb, 'spray'); fx(tb + 0.15, 'splash'); act(tb + 0.14, 'fx', kind='splash', at=[-8.8, 2.6, -10.7], d=1.2, n=110, size=0.75)
 walk(tb + 0.16, 'mailman', -15.6, -10.9, 9.0, yaw=172); actions[-1]['arc'] = 1.1; pose(tb + 0.14, 'mailman', 2.4, 0.1, rSz=2.3, lSz=-2.3, rHx=0.5, lHx=-0.3, leanX=0.35, neckX=0.3)
 kick(tb + 0.15, 0.3, 0.5); place(tb, 'ren', -13.0, -14.6, 230); face(tb, 'ren', 'shock'); turn(tb, 'mailman', 250, 0.05)
-shot('S44 blasted him with a garden hose (the jet takes him clean off his feet)', tb - 0.04, cam([13.2, 6.6, -5.4], [-3.0, 3.3, -10.9]), cam([12.0, 6.2, -5.2], [-6.0, 3.2, -10.9]), fov=(54, 48), ease='out')
+shot('S44 blasted him with a garden hose (the jet takes him clean off his feet)', tb - 0.04, cam([14.4, 6.8, -4.6], [-1.0, 3.2, -11.0]), cam([13.4, 6.4, -4.6], [-3.0, 3.1, -11.0]), fov=(58, 54), ease='out')
 
 # ================================================================ 28-29 THE PARROT
 t = S(28)
@@ -316,7 +316,7 @@ off(ts_, 'ren'); hide(ts_, 'cal')
 shot('S54 signed by every family on the street (down the names)', ts_ - 0.04, cam([672.9, 5.7, -2.5], [668.2, 5.7, -2.5]), cam([672.4, 5.2, -2.5], [668.2, 5.2, -2.5]), fov=(48, 46), ease='linear')
 t = S(35)
 fx(t, 'sting')
-shot('S55 "We promise to never sing to Ren." (the words, big)', t, cam([673.0, 6.7, -2.4], [668.2, 6.4, -2.5]), cam([672.4, 6.75, -2.5], [668.2, 6.55, -2.5]), fov=(50, 46), ease='in')
+shot('S55 "We promise to never sing to Ren." (the words, big)', t, cam([673.0, 6.7, -2.4], [668.2, 6.4, -2.5]), cam([672.2, 6.85, -2.5], [668.2, 6.75, -2.5]), fov=(50, 45), ease='in')
 t = S(36)
 shot('S56 and the very first name, in messy kid handwriting (sliding to the first name)', t, cam([672.4, 6.3, -2.4], [668.2, 6.2, -2.5]), cam([671.2, 6.05, -2.12], [668.2, 5.98, -2.14]), fov=(46, 40), ease='inout')
 to = W(36, 'was')
@@ -325,8 +325,8 @@ shot('S57 was Otis (OTIS fills the frame)', to - 0.02, cam([671.0, 6.03, -2.1], 
 t = S(37)
 hide(t, 'cal'); hide(t, 'prom')
 place(t, 'ren', 672.4, -2.6, 90); face(t, 'ren', 'cry'); attach(t, 'prom', 'ren', 'rhand', (-0.95, -0.35, -0.2), (-90, 180, 0), scale=0.5); pose(t, 'ren', 2.0, 0.05, rSx=1.15, rSz=-0.2, lSx=1.15, lSz=0.2, neckX=-0.2); tears(t + 0.1, 'ren', max(0.4, E(37) - t - 0.2))
-place(t, 'ren', 674.6, -5.0, 250)
-cu('S58 my own best friend (the paper in his hands, tears)', t, 'ren', 674.6, -5.0, 250, d0=6.6, d1=5.6, y=HY['ren'], side=-0.4, dy=0.4, fov=(44, 40), root=0.2, ease='in')
+place(t, 'ren', 673.8, -5.2, 200)
+cu('S58 my own best friend (the paper in his hands, tears)', t, 'ren', 673.8, -5.2, 200, d0=6.8, d1=5.6, y=HY['ren'], side=-0.4, dy=0.4, fov=(44, 40), root=0.2, ease='in')
 
 # ================================================================ 38-46 THE BUS STATION
 t = S(38)
@@ -353,8 +353,8 @@ for w_ in CROWD:
 BACK = {'s1': (770.6, 5.0, 300), 's2': (789.0, 6.4, 60), 's3': (775.4, 10.6, 200), 's5': (785.0, 11.2, 150)}
 for w_, (x, z, y) in BACK.items():
     place(t, w_, x, z, y); face(t, w_, 'neutral')
-R2X, R2Z, L2X, L2Z = 781.7, -4.4, 778.0, -4.0
-place(t, 'ren', R2X, R2Z, 72); place(t, 'lady', L2X, L2Z, 284); face(t, 'ren', 'smile'); face(t, 'lady', 'smile'); talk(t, 'ren', E(39) - t)
+R2X, R2Z, L2X, L2Z = 781.8, -4.4, 777.8, -4.0
+place(t, 'ren', R2X, R2Z, 52); place(t, 'lady', L2X, L2Z, 308); face(t, 'ren', 'smile'); face(t, 'lady', 'smile'); talk(t, 'ren', E(39) - t)
 pose(t, 'ren', 2.0, 0.1, rSx=0.9, rSz=-0.2, neckX=0.12); pose(t, 'lady', 6.0, 0.05, neckX=-0.12, rSx=0.3, lSx=0.3)
 TWO = (cam([779.6, 5.3, -14.4], [779.8, 4.2, -4]), cam([779.7, 5.1, -13.6], [779.8, 4.3, -4]))
 shot('S62 I told a lady it was my birthday', t, *TWO, fov=(58, 56), ease='inout')
@@ -362,7 +362,7 @@ t = S(40)
 face(t, 'lady', 'happy'); turn(t, 'lady', 330, 0.3)
 cu('S63 she smiled (the kindest face in the room)', t, 'lady', L2X, L2Z, 330, d0=7.4, d1=6.2, y=4.8, side=0.3, dy=0.2, fov=(44, 40), root=0.2, ease='in')
 t = S(41)
-sing(t, 'lady', W(41, 'It') - t + 0.2); pose(t, 'lady', 3.0, 0.2, rSx=0.8, rSz=0.5, lSx=0.8, lSz=-0.5, neckX=0.12); turn(t, 'lady', 290, 0.2); fx(t, 'hb1')
+sing(t, 'lady', W(41, 'It') - t + 0.2); pose(t, 'lady', 3.0, 0.2, rSx=0.8, rSz=0.5, lSx=0.8, lSz=-0.5, neckX=0.12); turn(t, 'lady', 312, 0.2); fx(t, 'hb1')
 notes(t, 1.7, [779.4, 5.6, -4.4], n=9, spread=2.4, rise=3.0, s=0.75, yaw=0); face(t, 'ren', 'happy')
 shot('S64 "Happy birthday to you..." (the first notes he has heard in seventy years)', t, *TWO, fov=(58, 54), ease='inout')
 ti = W(41, 'It')
@@ -385,7 +385,7 @@ cough(tc, 'ren', 1.2, hard=True)
 cu('S69 I coughed harder', tc - 0.04, 'ren', R2X, R2Z, 60, d0=6.6, d1=5.4, y=4.0, side=0.6, dy=0.2, fov=(44, 40), root=0.2, ease='in', hand=0.09)
 t = S(45)
 place(t, 'ren', R2X, R2Z, 10); pose(t, 'ren', 3.4, 0.2, rHx=1.45, lHx=-0.25, bob=-1.35, leanX=-0.35, neckX=-0.35, rSx=0.9, lSx=1.0, rSz=-0.3, lSz=0.3); face(t, 'ren', 'brace'); fx(t + 0.1, 'thud'); kick(t + 0.12, 0.2, 0.3)
-hp = [R2X + 1.4, 0.72, R2Z - 1.8]
+hp = [R2X + 0.9, 0.72, R2Z - 2.2]
 pplace(t + 0.1, 'hat', [R2X, 3.9, R2Z - 0.4], yaw=20); pmove(t + 0.1, 'hat', hp, 0.4, yaw=140, pitch=78, ease='in')
 shot('S70 my legs gave out (he drops, the hat rolls away)', t, cam([R2X - 2.4, 4.4, R2Z - 9.2], [R2X + 0.3, 2.6, R2Z]), cam([R2X - 1.6, 3.4, R2Z - 8.6], [R2X + 0.4, 1.8, R2Z]), fov=(52, 48), ease='out')
 t = S(46)
@@ -410,7 +410,7 @@ fx(tst, 'sting'); kick(tst, 0.35, 0.5)
 OCAM = lambda d0, d1, y0, y1: (cam([OTP[0] + 0.06 * d0, y0, OTP[1] - d0], [OTP[0], 4.4, OTP[1]]), cam([OTP[0] + 0.06 * d1, y1, OTP[1] - d1], [OTP[0], 4.6, OTP[1]]))
 shot('S73 "STOP!" (snap: an old man, his hand flung out)', tst - 0.04, *OCAM(14.0, 8.4, 4.6, 4.8), fov=(54, 44), ease='snap')
 t = S(48)
-for w_, x, z, y in (('s1', 781.8, 4.4, 186), ('s2', 777.9, 3.6, 172), ('s4', 784.4, 8.4, 200), ('s3', 775.4, 8.0, 160)):
+for w_, x, z, y in (('s1', 781.8, 4.4, 186), ('s2', 777.5, 3.6, 172), ('s4', 784.4, 8.4, 200), ('s3', 775.4, 8.0, 160)):
     place(t, w_, x, z, y)
 place(t, 'otis', 779.9, 10.0, 0); walk(t + 0.05, 'otis', 780.0, -1.0, 6.8); face(t, 'otis', 'scared'); upright(t, 'bagc', 'otis', (0, -1.55, 0), 'lhand'); upright(t, 'cane', 'otis', (0, 0.15, 0)); pose(t, 'otis', 3.0, 0.05, rSx=0.75, lSx=0.15, leanX=-0.12)
 walk(t + 0.25, 's1', 784.6, 3.0, 7.0, yaw=150); walk(t + 0.32, 's2', 775.2, 2.6, 7.0, yaw=210); fx(t, 'cane'); fx(t + 0.3, 'gasp')
@@ -454,8 +454,8 @@ shot('S81 his hands were shaking (two old hands, trembling)', t, cam(at_o(1.0, 5
 # ================================================================ 53-56 THE TRUTH
 def reunion(t, fr='shock', fo='sad'):
     """Otis down on one knee in front of Ren, the bag between them"""
-    place(t, 'ren', 780.8, -4.6, 276); pose(t, 'ren', 12.0, 0.05, **KN, neckX=0.12, rSx=0.45, lSx=0.45, rSz=-0.15, lSz=0.15); face(t, 'ren', fr)
-    place(t, 'otis', 784.5, -4.4, 92); pose(t, 'otis', 12.0, 0.05, rHx=1.5, lHx=-0.22, bob=-1.15, leanX=-0.12, neckX=-0.12, rSx=0.7, lSx=0.6, rSz=-0.1, lSz=0.1); face(t, 'otis', fo)
+    place(t, 'ren', 780.6, -4.6, 304); pose(t, 'ren', 12.0, 0.05, **KN, neckX=0.12, rSx=0.45, lSx=0.45, rSz=-0.15, lSz=0.15); face(t, 'ren', fr)
+    place(t, 'otis', 784.5, -4.6, 60); pose(t, 'otis', 12.0, 0.05, rHx=1.5, lHx=-0.22, bob=-1.15, leanX=-0.12, neckX=-0.12, rSx=0.7, lSx=0.6, rSz=-0.1, lSz=0.1); face(t, 'otis', fo)
     pplace(t, 'cane', [787.0, 0.36, -7.2], yaw=60, pitch=88)
 
 
@@ -465,12 +465,12 @@ reunion(t); say(53, 'otis'); pplace(t, 'bagc', [782.7, 0.2, -7.2], yaw=20)
 shot('S82 "You were sick, Ren." (Otis on one knee in front of him)', t, *REU, fov=(56, 53), ease='inout')
 t = S(54)
 clear(t); light(t, 'memoryin')
-BX, BZ = 554.0, 5.4
+BX, BZ = 554.14, 5.4
 sit_at(t, 'ren', BX, BZ + 0.9, 0, 2.55, 6.0, sink=0.3); face(t, 'ren', 'sad'); pose(t, 'ren', 5.0, 0.02, rHx=1.5, lHx=1.5, leanX=0.35, neckX=-0.2, rSx=0.3, lSx=0.3)
-place(t, 'doc', 560.0, 0.6, 74); face(t, 'doc', 'sad'); attach(t, 'clip', 'doc', 'rhand', (-0.45, -0.1, -0.5), (-60, 180, 0)); pose(t, 'doc', 6.0, 0.05, rSx=1.05, rSz=-0.3, neckX=-0.15)
+place(t, 'doc', 559.4, 0.4, 66); face(t, 'doc', 'sad'); attach(t, 'clip', 'doc', 'rhand', (-0.45, -0.1, -0.5), (-60, 180, 0)); pose(t, 'doc', 6.0, 0.05, rSx=1.05, rSz=-0.3, neckX=-0.15)
 place(t, 'mom', 558.9, 5.4, 88); face(t, 'mom', 'cry'); pose(t, 'mom', 6.0, 0.05, rSx=2.05, rSz=-0.6, lSx=0.9, lSz=0.6, neckX=-0.2); anim(t, 'doc', 'headshake', 2.2, arms=True)
 pplace(t, 'syr', [558.7, 2.64, 7.9], yaw=0)
-shot("S83 the doctors said (Ren in bed, the doctor shaking his head, Mom's hand over her mouth)", t, cam([555.6, 7.0, -8.8], [557.0, 3.8, 4.6]), cam([555.8, 6.6, -7.6], [556.9, 3.9, 4.6]), fov=(60, 56), ease='inout')
+shot("S83 the doctors said (Ren in bed, the doctor shaking his head, Mom's hand over her mouth)", t, cam([556.4, 7.0, -9.2], [557.3, 3.8, 4.6]), cam([556.6, 6.6, -8.2], [557.2, 3.9, 4.6]), fov=(62, 60), ease='inout')
 tl = W(54, 'never')
 place(tl, 'otisboy', 565.6, -8.2, 215); face(tl, 'otisboy', 'scared'); tears(tl + 0.2, 'otisboy', 1.4); fx(tl, 'heartbeat')
 pose(tl, 'otisboy', 3.0, 0.05, rSx=1.0, lSx=1.0, rSz=-0.5, lSz=0.5)
@@ -495,7 +495,7 @@ pose(tp, 'duffy', 4.0, 0.05, rSx=1.3, rSz=-0.1, lSx=0.5, neckX=-0.3); fx(tp, 'sc
 shot('S87 and I made them promise (Mrs. Duffy signs, the neighbours wait their turn)', tp - 0.04, cam([21.2, 5.6, -1.8], [22.8, 3.8, -13.6]), cam([21.8, 5.3, -3.0], [22.9, 3.8, -13.6]), fov=(54, 52), ease='inout')
 t = S(56)
 clear(t); light(t, 'softday'); reunion(t, 'shock', 'sad'); say(56, 'otis'); tears(t + 0.4, 'otis', 2.4)
-cu('S88 "If nobody sang, you\'d never have to turn twelve." (Otis, tears on his cheeks)', t, 'otis', 784.5, -4.4, 92, d0=7.4, d1=6.4, y=3.75, side=-1.6, dy=0.5, fov=(44, 38), root=0.1, ease='in')
+cu('S88 "If nobody sang, you\'d never have to turn twelve." (Otis, tears on his cheeks)', t, 'otis', 784.5, -4.6, 60, d0=7.6, d1=6.2, y=3.75, side=0.6, dy=0.5, fov=(44, 38), root=0.1, ease='in')
 
 # ================================================================ 57-60 WHAT IT REALLY WAS
 t = S(57)
@@ -515,7 +515,7 @@ shot("S91 they weren't being mean (the same line in front of the house, hands on
 t = S(60)
 clear(t); light(t, 'softday')
 reunion(t, 'cry', 'smile'); tears(t, 'ren', 1.8); off(t, 'otis')
-cu('S92 they were keeping me alive (it lands on Ren)', t, 'ren', 780.8, -4.6, 276, d0=7.4, d1=5.6, y=3.05, side=0.4, dy=0.9, fov=(44, 38), root=0.1, ease='in')
+cu('S92 they were keeping me alive (it lands on Ren)', t, 'ren', 780.6, -4.6, 304, d0=7.4, d1=5.6, y=3.05, side=0.4, dy=0.9, fov=(44, 38), root=0.1, ease='in')
 
 # ================================================================ 61-64 THE CURE
 t = S(61)
@@ -526,9 +526,9 @@ hide(t, 'bagc'); pplace(t, 'bago', [782.7, 0.2, -7.2], yaw=20); fx(t, 'lock')
 pose(t, 'otis', 3.0, 0.05, rHx=1.5, lHx=-0.22, bob=-1.15, leanX=-0.3, neckX=-0.3, rSx=0.8, lSx=0.9, rSz=-0.2, lSz=0.55)
 shot('S94 Otis opened his bag (brass jaws, red lining)', t, cam([781.4, 6.2, -10.8], [782.8, 1.4, -6.2]), cam([781.8, 5.6, -10.2], [782.8, 1.5, -6.2]), fov=(46, 42), ease='inout')
 tb = W(63, 'and')
-pplace(tb, 'cure', [782.8, 1.4, -6.3], yaw=0); pmove(tb, 'cure', [783.0, 3.4, -5.6], 1.1, ease='out'); fx(tb + 0.1, 'magic'); fx(W(63, 'blue'), 'sparkle'); 
+pplace(tb, 'cure', [782.8, 1.4, -6.3], yaw=0); pmove(tb, 'cure', [782.9, 3.45, -5.7], 1.1, ease='out'); fx(tb + 0.1, 'magic'); fx(W(63, 'blue'), 'sparkle'); 
 pose(tb, 'otis', 8.0, 0.4, rHx=1.5, lHx=-0.22, bob=-1.15, leanX=-0.12, neckX=-0.25, rSx=1.35, rSz=-0.32, lSx=1.2, lSz=0.45); face(tb, 'ren', 'shock')
-shot('S95 and took out a tiny blue bottle (it glows in his hands)', tb - 0.04, cam([782.4, 4.6, -13.4], [782.8, 2.8, -5.6]), cam([782.6, 4.4, -12.0], [782.8, 3.5, -5.6]), fov=(50, 44), ease='inout')
+shot('S95 and took out a tiny blue bottle (it glows in his hands)', tb - 0.04, cam([782.4, 4.6, -13.4], [782.8, 2.8, -5.6]), cam([782.4, 4.2, -10.8], [783.0, 3.5, -5.6]), fov=(50, 42), ease='inout')
 t = S(64)
 face(t, 'otis', 'smile'); say(64, 'otis'); tears(t + 1.0, 'otis', 1.6)
 shot('S96 "Because it took me seventy years to make this." (the bottle between their faces)', t, cam([782.5, 4.5, -14.4], [782.7, 3.2, -4.6]), cam([782.6, 4.2, -13.4], [782.7, 3.3, -4.6]), fov=(54, 51), ease='in')
@@ -537,7 +537,7 @@ shot('S96 "Because it took me seventy years to make this." (the bottle between t
 def party(t, wide=True):
     """the cake table in the middle of Hush Lane, lights across the street"""
     pplace(t, 'table', [PARTY[0], 0.2, PARTY[1]]); pplace(t, 'cake', [PARTY[0], 3.1, PARTY[1]], yaw=180, scale=0.56)
-    for k_, x in enumerate((-30, -21, -12, -3, 6)):
+    for k_, x in enumerate((-34, -25.5, -17, -7, 2)):
         pplace(t, f'pl{k_}', [x, 11.5, 0], yaw=90)
     pplace(t, 'nglow', [PARTY[0], 9.0, 5.0])
 
@@ -565,7 +565,7 @@ shot('S100 Mrs. Duffy came out', t, cam([15.6, 5.2, -5.8], [18.8, 4.2, -20]), ca
 t = S(68)
 off(t, 'duffy')
 place(t, 'mailman', 1.4, 1.2, 90); walk(t, 'mailman', -4.6, 0.6, 4.4); face(t, 'mailman', 'happy'); pplace(t, 'nglow', [-6.0, 8.0, 6.0])
-for k_, x in enumerate((-30, -21, -12, -3, 6)):
+for k_, x in enumerate((-34, -25.5, -17, -7, 2)):
     pplace(t, f'pl{k_}', [x, 11.5, 0], yaw=90)
 attach(t, 'par', 'mailman', 'rhand', (0, 0, 0)); Pp(t, 'attach', 'par', actor='mailman', bone='torso', offset=[1.35, 1.12, 0.0], rot=[0, 0, 0]); Pp(t, 'scale', 'par', to=0.62, d=0.01); model(t, 'par', 'parrot')
 shot('S101 then the mailman (walking up the lit street, somebody on his shoulder)', t, cam([-12.4, 5.2, 7.2], [-1.4, 4.4, 0.8]), cam([-13.0, 5.2, 6.4], [-3.6, 4.6, 0.6]), fov=(48, 46), ease='inout')
@@ -579,7 +579,7 @@ place(t, 'mom', -12.0, -4.6, 180); face(t, 'mom', 'smile'); pose(t, 'mom', 3.0, 
 tl = W(70, 'lit'); fx(tl - 0.1, 'match'); model(tl + 0.35, 'cake', 'cake_12_lit'); sparkle(tl + 0.35, [-12, 5.4, 0], n=14, radius=0.8, d=0.7); face(tl + 0.3, 'mom', 'happy')
 shot('S103 Mom lit twelve candles (they flare up, her face behind them)', t, cam([-10.6, 8.6, 9.4], [-12, 4.6, -2.4]), cam([-11.2, 8.0, 7.8], [-12, 4.8, -2.8]), fov=(50, 44), ease='in')
 t = S(71)
-RNG = {'ren': (-12.0, -4.7, 180), 'mom': (-7.3, -4.4, 200), 'otis': (-16.7, -4.4, 160), 'duffy': (-3.6, -2.0, 232), 'mailman': (-20.6, -2.0, 128), 'n1': (-9.6, -9.0, 188), 'n2': (-14.4, -9.0, 172), 'twing': (-6.2, -8.6, 200), 'twinb': (-18.2, -8.6, 160),
+RNG = {'ren': (-12.0, -4.7, 180), 'mom': (-7.3, -4.4, 200), 'otis': (-16.7, -4.4, 160), 'duffy': (-3.6, -2.0, 232), 'mailman': (-20.6, -2.0, 128), 'n1': (-9.7, -9.0, 188), 'n2': (-14.4, -9.0, 172), 'twing': (-5.7, -8.9, 200), 'twinb': (-18.2, -8.6, 160),
        'n4': (-1.8, -7.2, 215), 'n3': (-22.6, -7.2, 145), 'bell': (-1.4, 3.0, 262), 'n5': (-22.6, 3.0, 98)}
 for w_, (x, z, y) in RNG.items():
     place(t, w_, x, z, y); face(t, w_, 'smile')
@@ -615,7 +615,7 @@ t = S(75)
 sit_at(t, 'ren', *ROCK2, 180, ROCK_TOP, 30); face(t, 'ren', 'smile'); hide(t, 'hat')
 tn = W(75, 'next')
 face(tn, 'ren', 'scared'); pose(tn, 'ren', 2.0, 0.15, neckY=0.5, rHx=1.5, lHx=1.5, rSx=0.35, lSx=0.35)
-shot('S109 his birthday is next week (Ren in the other chair stops smiling)', t, *ROCKCAM, fov=(50, 46), ease='inout')
+shot('S109 his birthday is next week (Ren in the other chair stops smiling)', t, *ROCKCAM, fov=(56, 54), ease='inout')
 t = S(76)
 clear(t); light(t, 'hushnight'); windows(t, False)
 place(t, 'ren', DD[0] - 0.1, DD[1], 0, h=0.35); face(t, 'ren', 'neutral'); attach(t, 'clip', 'ren', 'lhand', (0.35, -0.2, -0.55), (-60, 180, 0)); pose(t, 'ren', 3.0, 0.05, rSx=1.6, lSx=1.05, lSz=0.25); pplace(t, 'nglow', [23.0, 8.0, -14.0])

@@ -187,11 +187,11 @@ for pid, m, sc in (('table', 'birthday_table', 1.0), ('twcake', 'twin_cake', 0.9
                    ('case', 'suitcase', 0.72), ('hat', 'party_hat', 0.82), ('hat2', 'party_hat', 0.82), ('bus1', 'city_bus', 1.0), ('bus2', 'city_bus', 1.0), ('minic', 'cake_12_lit', 0.42)):
     prop(pid, m, sc)
 props['cake']['glow'] = CANDLE
-prop('plight', 'cork12', 0.05, glow={'color': [255, 236, 210], 'i': 16, 'r': 20, 'y': 0, 'halo': 0})     # daylight bounced under a porch roof
+prop('plight', 'cork12', 0.05, glow={'color': [255, 236, 210], 'i': 28, 'r': 22, 'y': 0, 'halo': 0})     # daylight bounced under a porch roof
 prop('cure', 'blue_bottle', 0.5, glow={'color': [80, 160, 255], 'i': 4, 'r': 6, 'y': 0.4, 'halo': 2.2, 'haloOpacity': 0.45})
 for k_ in range(5):
     prop(f'pl{k_}', 'party_lights')
-prop('nglow', 'cork12', 0.05, glow={'color': [255, 200, 130], 'i': 16, 'r': 30, 'y': 0, 'halo': 0})   # the warm light of the street party
+prop('nglow', 'cork12', 0.05, glow={'color': [255, 200, 130], 'i': 11, 'r': 30, 'y': 0, 'halo': 0})   # the warm light of the street party
 
 # ================================================================ places
 MILT = (57.4, -19.4)                                          # the twins' table on the Millers' path

@@ -491,7 +491,7 @@ def add_models(M, P):
         fz, bz = -7.4, 7.2
         low = [[-L / 2, 1.1], [-L / 2 - 0.15, 3.9], [L / 2, 3.9], [L / 2, 1.1]] + arch(bz) + arch(fz)
         up = [[-L / 2 - 0.13, 3.9], [-L / 2 + 0.25, TOP - 0.5], [-L / 2 + 0.7, TOP], [L / 2 - 0.4, TOP], [L / 2, TOP - 0.4], [L / 2, 3.9]]
-        d = [P('Extrude', [W, 1, 1], [0, 0, 0], C, 'Shiny', profile=low, bevel=0.16), P('Extrude', [W, 1, 1], [0, 0, 0], C2, 'Shiny', profile=up, bevel=0.2),
+        d = [P('Extrude', [W, 1, 1], [0, 0, 0], C, 'Shiny', profile=low, bevel=0.16), P('Extrude', [W + 0.03, 1, 1], [0, 0, 0.012], C2, 'Shiny', profile=up, bevel=0.2),
              P('Block', [W + 0.36, 0.4, L - 0.6], [0, 4.0, 0.1], [255, 200, 50], 'Shiny'), P('Block', [4.6, 0.9, 6.0], [0, TOP + 0.6, 4.0], [226, 230, 234])]
         for s in (-1, 1):
             x = s * (W / 2 + 0.17)

@@ -371,7 +371,7 @@ def add_models(M, P):
         for x in (-1.0, 1.0):
             d.append(P('Extrude', [0.24, 1, 1], [x, 0.1, 0], DKL, 'Shiny', profile=[[z * 1.03, min(y, 1.62 if not open_ else 1.34) * 1.015] for z, y in body], bevel=0.05))
         if open_:
-            d += [P('Block', [2.5, 0.08, 1.15], [0, 1.52, 0], [150, 40, 46], 'Fabric')]
+            d += [P('Block', [2.5, 0.08, 1.15], [0, 1.55, 0], [150, 40, 46], 'Fabric')]
             for s in (-1, 1):                                                                                                  # the brass-framed jaws, swung wide
                 d += [P('Block', [2.8, 0.7, 0.12], [0, 1.72, s * 0.78], LE, 'Shiny', rot=[s * 34, 0, 0]), P('Block', [2.9, 0.13, 0.16], [0, 2.02, s * 0.98], BRASS, 'Gold')]
             for k, (x, c, h) in enumerate(((-0.8, [122, 48, 14], 0.7), (-0.4, [90, 150, 110], 0.6), (0.9, WHITE, 0.6))):          # what a doctor carries: bottles, a roll of bandage

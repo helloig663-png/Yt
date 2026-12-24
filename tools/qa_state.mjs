@@ -8,6 +8,7 @@ const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=sw
 const page = await browser.newPage({ viewport: { width: 400, height: 700 } });
 await page.goto(`http://127.0.0.1:${server.address().port}/preview/index.html?story=${encodeURIComponent(process.argv[2])}`);
 await page.waitForFunction(() => window.ready || window.initError, null, { timeout: 120000 });
+await page.evaluate(() => { window.noDraw = true; });
 for (const t of process.argv[3].split(',').map(Number)) {
   await page.evaluate((tt) => window.renderFrame(tt), t);
   const st = await page.evaluate(() => window.sceneState());
