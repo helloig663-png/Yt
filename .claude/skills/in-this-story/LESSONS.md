@@ -679,3 +679,13 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Fix single shots after a full render with `stories/12_birthday_song/finish.sh S01 S89` (redo only those frames, then mux + mix + thumbnail).
 - After stopping or timing out a script, check that its renderers/encoders are gone (they keep running and slow everything, or write the same file).
 - `alimiter` raises everything back to full level unless `level=disabled`: lowering its limit made the mix louder (+0.9 dBFS). Fixed in `mix_vo.sh`; the final peak must read below -1 dBFS.
+
+### Story 12, v2 (user's corrections)
+- **"The boy standing behind pillar. Make all of them standing between the two pillars, camera in the middle":** nobody may be half hidden by a column, and a group in front of a
+  building is framed symmetrically: everyone between two columns, camera on the centre line, no sideways drift. If they do not fit, widen the building (Miller porch is now +-5.7).
+- **"Actually make the window shake":** when the narrator says a THING moves, that thing itself must visibly move. A camera rumble does not count. Make it a prop with limbs (`par_window`, `rattle()`),
+  one knock = 2 frames (0.067 s), big angles (18-32 deg), strong contrast (oak on white), everything round it still, and show the cause in the same shot.
+- **"Make the cake more realistic":** no shiny plastic food. Pastry shapes in the engine: `Swirl` (piped cream), `Frost` (combed buttercream), `Glaze` (one sheet of running ganache), `Berry` + `Seeds`,
+  `Helix` (candle stripes); materials `Cream`, `Ganache`, `Berry`, `Wax`. Food is matte cream + glossy glaze + real fruit.
+- A prop's `scale` stays until it is set again: give `scale=1.0` when it returns at full size (a small table left the next cake floating).
+- To re-render only what changed: keep the old stills, make new contact sheets, diff them per shot, then `finish.sh S01 S02 ...`.

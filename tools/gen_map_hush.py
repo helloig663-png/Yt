@@ -94,6 +94,12 @@ strip_win('Duffy')
 quiet('w_duf1', 25.6, 4.9, F + 0.12, 0.66, 'hush_window2', (250, 206, 80), WHITE, (226, 120, 60)), quiet('w_duf2', 31.6, 4.9, F + 0.12, 0.54, 'hush_window3', (250, 206, 80), WHITE, (226, 120, 60))
 colonial(MILC, MILC, (170, 208, 232), 'WoodPlanks', WHITE, (66, 76, 104), (60, 90, 140), (236, 74, 66), name='Miller', W=30.0)
 strip_win('Miller')
+POR = 5.7                                                                                            # a porch wide enough for a whole family between its two columns (user: "all of them standing between the two pillars")
+parts[:] = [p for p in parts if p.get('name') not in ('MillerColumn', 'MillerPorchRoof', 'MillerPediment', 'MillerStoop', 'MillerStep')]
+for s_ in (-1, 1):
+    add('Block', (0.7, 8.1, 0.7), (MILC + s_ * POR, 4.95, F + 3.2), WHITE, name='MillerColumn'), add('Block', (1.1, 0.5, 1.1), (MILC + s_ * POR, 1.06, F + 3.2), WHITE, name='MillerColBase'), add('Block', (1.1, 0.4, 1.1), (MILC + s_ * POR, 8.78, F + 3.2), WHITE, name='MillerColCap')
+    add('Wedge', (0.4, 2.2, 6.7), (MILC + s_ * 3.35, 10.55, F + 3.6), WHITE, rot=(0, 90 if s_ < 0 else -90, 0), name='MillerPediment')
+add('Block', (13.4, 0.5, 3.8), (MILC, 9.2, F + 1.8), WHITE, name='MillerPorchRoof'), add('Block', (13.0, 0.81, 3.6), (MILC, 0.406, F + 1.8), (206, 204, 198), 'Concrete', name='MillerStoop')
 quiet('w_mil1', MILC - 8.6, 5.5, F + 0.12, 0.72, 'hush_window', (110, 190, 130), WHITE, (60, 90, 140)), quiet('w_mil2', MILC + 8.6, 5.5, F + 0.12, 0.72, 'hush_window3', (110, 190, 130), WHITE, (60, 90, 140))
 bungalow(101.0, 97.0, (234, 212, 246), WHITE, (96, 74, 120), (120, 70, 150), name='NBun', garage=1)
 cottage(-94.0, -94.0, (252, 236, 206), (120, 78, 52), (150, 82, 66), (60, 120, 150), name='NCot')
@@ -157,6 +163,9 @@ def basket(x, z, side):
     flowers(x + side * 1.3, 6.5, z, [(250, 100, 140), (255, 216, 90), (255, 250, 250), (180, 120, 230)], 13, 0.95, 'BasketFl', h=0.6, spread=0.85, leaves=14)
 
 
+for p in parts:                                                                                  # the lamp post in front of the Millers' door steps aside (it stood in the middle of their view)
+    if abs(p['pos'][2]) < 15 and p['pos'][2] < -11 and abs(p['pos'][0] - 63.0) < 1.6 and p.get('name', '').startswith('Lamp'):
+        p['pos'][0] += 10.0
 LAMPS = sorted({(round(p['pos'][0], 2), round(p['pos'][2], 2)) for p in parts if p.get('name') == 'LampPole'})
 for x, z in LAMPS:
     basket(x, z, 1)
@@ -436,7 +445,8 @@ def sofa(x, z, w, c, yaw=0, name='Sofa', pillows=((226, 74, 84), (250, 206, 90))
 X1, W1, D1, H1 = 500.0, 28.0, 22.0, 12.0
 shell(X1, W1, D1, H1, (206, 226, 206), (150, 98, 60), 'Par', wmat='Wallpaper', low=(250, 246, 236))
 B, Fr, L, Rr = (On(X1, W1, D1, q) for q in 'BFLR')
-B.window(8.4, 5.6, 0, 7.0, (226, 74, 84), pattern=(240, 110, 112))
+B.window(8.4, 5.6, 0, 7.0, None, name='ParWin')                                                       # only the view and the sill: the frame, glass and curtains are the prop 'par_window' (it rattles)
+parts[:] = [p for p in parts if p.get('name') not in ('ParWinFrame', 'ParWinBar', 'ParWinGlass')]
 soft_rug(X1, -0.5, 13.0, 11.0, ((190, 62, 66), (250, 236, 206), (90, 140, 136), (250, 236, 206)))
 fx = -W1 / 2                                                                                        # the fireplace, left wall
 L.box(6.4, 5.2, 1.3, 0, 2.8, 0.0, (178, 92, 76), 'Brick', 'ParFire'), L.box(3.4, 3.0, 0.2, 0, 1.9, 1.24, (34, 28, 28), 'SmoothPlastic', 'ParHearthDark'), L.box(7.4, 0.4, 1.9, 0, 5.5, 0.0, WHITE, 'Wood', 'ParMantel'), L.box(7.0, 0.3, 2.6, 0, 0.34, 0.0, (150, 150, 146), 'Concrete', 'ParHearth')

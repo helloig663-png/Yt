@@ -208,6 +208,7 @@ const MAT_PROPS = {
   Glass: { roughness: 0.05, metalness: 0.3 }, Neon: { roughness: 1 }, Cardboard: { roughness: 0.9 },
   Gold: { roughness: 0.26, metalness: 0.9 }, Burlap: { roughness: 1 }, Wallpaper: { roughness: 0.9 }, Fabric: { roughness: 0.95 }, Shiny: { roughness: 0.18, metalness: 0.05 },
   Snow: { roughness: 0.92 }, WetSnow: { roughness: 0.28 }, Ice: { roughness: 0.12, metalness: 0.08 },
+  Cream: { roughness: 0.58 }, Ganache: { roughness: 0.2 }, Berry: { roughness: 0.3 }, Wax: { roughness: 0.42 },   // pastry
   Wet: { roughness: 0.38, metalness: 0 },   // soaked cloth: dark and glossy
   WetGloss: { roughness: 0.08, metalness: 0.1 },   // standing water / running wet tracks: near-mirror
   MeltWater: { roughness: 0.04, metalness: 0.2 },   // melt water on snow: clear, glassy, reflects the sky, small ripples
@@ -317,6 +318,9 @@ function makeMaterial(color, mat, transp) {
   if (mat === 'Gold') { m.envMap = goldEnv(); m.envMapIntensity = 1.0; m.emissive = rgb(color.map((v) => v * 0.06)); }
   if (mat === 'Shiny') { m.envMap = goldEnv(); m.envMapIntensity = 0.35; }
   if (mat === 'Snow') { m.emissive = rgb(color.map((v) => v * 0.06)); m.roughness = 0.82; }   // snow never goes mud-grey in the shade, but keeps its form
+  if (mat === 'Cream' || mat === 'Wax') m.emissive = rgb(color.map((v) => v * 0.07));                   // light goes a little way into cream and wax
+  if (mat === 'Ganache') { m.envMap = goldEnv(); m.envMapIntensity = 0.45; }
+  if (mat === 'Berry') { m.envMap = goldEnv(); m.envMapIntensity = 0.3; m.emissive = rgb(color.map((v) => v * 0.05)); }
   if (mat === 'Ice') { m.envMap = goldEnv(); m.envMapIntensity = 0.55; }
   if (mat === 'MeltWater') { m.envMap = goldEnv(); m.envMapIntensity = 1.0; }
   if (mat === 'WetSnow') { m.envMap = goldEnv(); m.envMapIntensity = 0.45; m.emissive = rgb(color.map((v) => v * 0.05)); const b = materialBump('Snow', color); if (b) { m.bumpMap = b; m.bumpScale = 1.4; } }
@@ -359,6 +363,61 @@ function wedgeGeometry(sx, sy, sz) {
 
 // egg radius (0..0.5) at height u (0 = bottom, 1 = top); shared with tools/gen_models.py
 const EGG_R = (u) => { const v = Math.min(1, Math.max(0, u)); return Math.sqrt(v * (1 - v)) * (1.07 - 0.14 * v); };
+// ---- pastry: shapes a real cake is made of. Each is one smooth surface f(angle, v) -> [x, y, z] (v runs from the bottom to the top / tip)
+function wrapSurface(nu, nv, f) {
+  const pos = [], uv = [], idx = [];
+  for (let j = 0; j <= nv; j++) for (let i = 0; i < nu; i++) { pos.push(...f(i / nu * Math.PI * 2, j / nv)); uv.push(i / nu, j / nv); }
+  for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { const a = j * nu + i, b = j * nu + (i + 1) % nu, c = a + nu, d = b + nu; idx.push(a, c, b, b, c, d); }
+  let vol = 0; const P = (i) => [pos[i * 3], pos[i * 3 + 1], pos[i * 3 + 2]];      // make the faces point outward
+  for (let k = 0; k < idx.length; k += 3) { const [A, B, C] = [P(idx[k]), P(idx[k + 1]), P(idx[k + 2])]; vol += A[0] * (B[1] * C[2] - B[2] * C[1]) + A[1] * (B[2] * C[0] - B[0] * C[2]) + A[2] * (B[0] * C[1] - B[1] * C[0]); }
+  if (vol < 0) for (let k = 0; k < idx.length; k += 3) { const q = idx[k + 1]; idx[k + 1] = idx[k + 2]; idx[k + 2] = q; }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  return g;
+}
+const BERRY_R = (h) => 0.5 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.04 + 0.62 * Math.pow(1 - h, 0.8) + 0.3 * (1 - h) * (1 - h))), 0.8) * (h > 0.97 ? 0.9 : 1);   // h 0 = the wide end, 1 = the tip
+const PASTRY = {
+  // cream piped through a star tip. p.ribs ridges, p.twist turns, p.coils > 0 = a tall swirl wound round and round, 0 = one squeezed star
+  Swirl: (p, sx, sy, sz) => { const ribs = p.ribs || 8, tw = p.twist ?? 0.35, coils = p.coils || 0, dep = p.depth ?? 0.13;
+    return wrapSurface(ribs * 6, coils ? 30 : 16, (a, v) => {
+      let r = coils ? 0.5 * Math.pow(1 - v, 0.6) : 0.5 * (v < 0.25 ? 0.84 + 0.16 * Math.sin(v / 0.25 * Math.PI / 2) : Math.pow(1 - (v - 0.25) / 0.75, 0.85) * (1 - 0.18 * Math.sin((v - 0.25) / 0.75 * Math.PI)));
+      if (coils) { const c = v * coils - a / (2 * Math.PI), ph = c - Math.floor(c); r *= 0.7 + 0.3 * Math.pow(Math.abs(Math.sin(Math.PI * ph)), 0.5); }
+      r *= 1 + dep * (1 - v * 0.5) * Math.cos(ribs * (a + tw * v * 2 * Math.PI));
+      const lean = 0.06 * v ** 4;                                                   // the tip bends over where the bag was pulled away
+      return [(r * Math.cos(a) + lean) * sx, (v - 0.5) * sy, r * Math.sin(a) * sz]; }); },
+  // a cake tier spread with buttercream: soft comb lines round the side, a spiral on top, slightly uneven like a hand-made one
+  Frost: (p, sx, sy) => { const R = sx / 2, H = sy, b = Math.min(0.12, H * 0.2), sd = p.seed || 1, comb = p.comb ?? 0.016, side = H - b, arc = b * Math.PI / 2, tot = side + arc + R - b;
+    return wrapSurface(120, 64, (a, v) => {
+      const s = v * tot, wob = 0.008 * Math.sin(a * 3 + sd) + 0.006 * Math.sin(a * 7 + sd * 2.3); let r, y;
+      if (s < side) { y = s; r = R + wob + comb * Math.sin(y * 34 + 0.5 * Math.sin(a * 2 + sd)) * Math.min(1, s / 0.05); }
+      else if (s < side + arc) { const q = (s - side) / b; r = R - b + b * Math.cos(q) + wob; y = side + b * Math.sin(q); }
+      else { r = Math.max(0, R - b - (s - side - arc)); y = H + 0.012 * Math.sin(r * 26 + a) * Math.min(1, r * 4); }
+      return [r * Math.cos(a), y - H / 2, r * Math.sin(a)]; }); },
+  // ganache poured over a tier (origin = the middle of the tier's top): flat on top, over the edge, running down in fat drips. size = [diameter, longest drip, -]
+  Glaze: (p, sx, sy) => { const R = sx / 2, n = p.drips || 14, R01 = rng((p.seed || 1) * 97 + 5), th = p.thick ?? 0.05, D = [];
+    for (let k = 0; k < n; k++) D.push([(k + 0.25 * (R01() - 0.5)) / n * 2 * Math.PI, sy * (0.35 + 0.65 * R01()), (0.62 + 0.3 * R01()) * Math.PI / n * 0.62]);
+    return wrapSurface(n * 18, 34, (a, v) => {
+      let L = 0.1 + 0.02 * Math.sin(a * 5), F = 0;
+      for (const [c, len, w] of D) { let d = Math.abs(a - c); d = Math.min(d, 2 * Math.PI - d); const q = Math.exp(-((d / w) ** 4)); if (q > F) F = q; L = Math.max(L, 0.1 + (len - 0.1) * q); }
+      let r, y;
+      if (v < 0.22) { r = (R - 0.03) * v / 0.22; y = th; }
+      else if (v < 0.4) { const q = (v - 0.22) / 0.18 * Math.PI / 2; r = R - 0.03 + (th + 0.03) * Math.sin(q); y = th - (th + 0.03) * (1 - Math.cos(q)); }
+      else if (v < 0.86) { const u = (v - 0.4) / 0.46; r = R + th * (0.75 + F * 0.9 * u ** 3 + 0.25 * (1 - u)); y = -0.03 - (L - 0.03) * u; }
+      else { const q = (v - 0.86) / 0.14 * Math.PI / 2, t0 = th * (0.75 + F * 0.9); r = R + t0 * Math.cos(q) - 0.02 * Math.sin(q); y = -L - t0 * 0.9 * Math.sin(q); }
+      return [r * Math.cos(a), y, r * Math.sin(a)]; }); },
+  // a strawberry, tip up: a plump heart with a dimple for every seed ('Seeds' = the seeds themselves, same size and place)
+  Berry: (p, sx, sy, sz) => wrapSurface(48, 40, (a, v) => { let r = BERRY_R(v) * (1 + 0.03 * Math.sin(a * 3 + (p.seed || 0)));
+    const row = v * 9, k = Math.round(row), n = Math.max(3, Math.round(BERRY_R(k / 9) * 22)), da = ((a / (2 * Math.PI) * n + (k % 2) * 0.5) % 1 + 1) % 1, dx = Math.min(da, 1 - da) * 2 * Math.PI / n * r, dy = (row - k) / 9;
+    if (k > 0 && k < 9) r -= 0.03 * Math.exp(-(dx * dx + dy * dy) / 0.0011);
+    return [r * Math.cos(a) * sx, (v - 0.5) * sy, r * Math.sin(a) * sz]; }),
+  Seeds: (p, sx, sy, sz) => { const gs = [];
+    for (let k = 1; k < 9; k++) { const v = k / 9, n = Math.max(3, Math.round(BERRY_R(v) * 22)); for (let i = 0; i < n; i++) { const a = (i - (k % 2) * 0.5) / n * 2 * Math.PI, r = BERRY_R(v) * (1 + 0.03 * Math.sin(a * 3 + (p.seed || 0))) - 0.018;
+      const g = new THREE.SphereGeometry(0.5, 6, 5); g.scale(0.02, 0.055 * sx / sy, 0.035); g.rotateY(-a); g.translate(r * Math.cos(a), v - 0.5, r * Math.sin(a)); g.scale(sx, sy, sz); gs.push(g); } }
+    return mergeGeometries(gs); },
+  // a stripe wound round a candle: size = [diameter, height, -], p.turns, p.tube = its radius in studs
+  Helix: (p, sx, sy) => { const T = p.turns || 4; class H extends THREE.Curve { getPoint(u, o = new THREE.Vector3()) { const a = u * T * 2 * Math.PI + (p.phase || 0); return o.set(Math.cos(a) * sx / 2, (u - 0.5) * sy, Math.sin(a) * sx / 2); } }
+    return new THREE.TubeGeometry(new H(), T * 16, p.tube || 0.014, 6); },
+};
 function partGeometry(p) {
   let g;
   const [sx, sy, sz] = p.size;
@@ -427,6 +486,7 @@ function partGeometry(p) {
     { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 8, uv.getY(i) / 8); }
     g = toCreasedNormals(g.index ? g.toNonIndexed() : g, 40 * DEG);
   }
+  else if (PASTRY[p.shape]) g = PASTRY[p.shape](p, sx, sy, sz);
   else if (p.shape === 'Torus') {  // a ring in the XY plane (axis Z): p.tube = tube radius (unit), p.arc = degrees (default a full ring)
     g = new THREE.TorusGeometry(0.5, p.tube ?? 0.1, 12, p.seg || 40, (p.arc ?? 360) * DEG); g.scale(sx, sy, sz);
   }

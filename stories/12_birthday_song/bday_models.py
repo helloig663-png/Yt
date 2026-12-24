@@ -91,6 +91,28 @@ def add_models(M, P):
     for k in (1, 2, 3):
         M['hush_window' + ('' if k == 1 else str(k))] = window(f'room{k}.png')
 
+    # ------------------------------------------------------------------ the parlour's big window (origin = the middle of the glass; faces -Z)
+    def par_window():
+        """limbs: sashL / sashR = two casements on their hinges, cuL / cuR = the curtains hanging from the rod. The view outside stays in the map."""
+        w, h, WT = 8.4, 5.6, [252, 250, 244]
+        d = [P('Block', [ww, hh, 0.3], [x, y, 0], WT) for x, y, ww, hh in ((0, h / 2 + 0.18, w + 0.72, 0.36), (0, -h / 2 - 0.18, w + 0.72, 0.36), (-w / 2 - 0.18, 0, 0.36, h), (w / 2 + 0.18, 0, 0.36, h))]
+        for s in (-1, 1):
+            q = dict(tag='sashL' if s < 0 else 'sashR', pivot=[s * (w / 2 - 0.02), 0, -0.05])
+            c, sw = s * w / 4, w / 2 - 0.05
+            for x, y, ww, hh in ((c, h / 2 - 0.13, sw, 0.22), (c, -h / 2 + 0.13, sw, 0.22), (c - sw / 2 + 0.11, 0, 0.22, h - 0.48), (c + sw / 2 - 0.11, 0, 0.22, h - 0.48), (c, 0.45, sw - 0.44, 0.13), (c, -1.1, sw - 0.44, 0.13), (c, 0, 0.12, h - 0.5)):
+                d.append(P('Block', [ww, hh, 0.16 if ww != 0.12 and hh != 0.13 else 0.12], [x, y, -0.05], [168, 112, 66], 'Wood', **q))
+            d.append(P('Block', [sw - 0.4, h - 0.4, 0.03], [c, 0, -0.04], [200, 226, 244], 'Glass', transp=0.86, noShadow=True, **q))
+            d.append(P('Block', [0.1, 0.5, 0.16], [s * 0.14, -0.3, -0.18], GOLD_, 'Gold', **q))
+            for k in range(5):
+                x = s * (w / 2 + 1.317 - k * 0.3)
+                d.append(P('Lathe', [0.44, h + 2.0, 0.44], [x, -0.187 + 0.013 * k + (0.0065 if s > 0 else 0), -0.55], [226, 74, 84] if k % 2 else [240, 110, 112], 'Fabric', profile=[[0, -0.5], [0.5, -0.5], [0.4, -0.05], [0.3, 0.0], [0.4, 0.06], [0.46, 0.5], [0, 0.5]], seg=10,
+                           tag='cuL' if s < 0 else 'cuR', pivot=[s * (w / 2 + 0.7), h / 2 + 0.8, -0.55]))
+            d.append(P('Ball', [0.34] * 3, [s * (w / 2 + 1.75), h / 2 + 0.8, -0.57], GOLD_, 'Gold'))
+        d.append(P('Cylinder', [w + 3.4, 0.14, 0.14], [0, h / 2 + 0.8, -0.57], GOLD_, 'Gold'))
+        return d
+    GOLD_ = [214, 172, 76]
+    M['par_window'] = par_window()
+
     # ------------------------------------------------------------------ the radio
     def radio(on):
         W, H, D = 3.0, 2.0, 1.2
@@ -166,13 +188,33 @@ def add_models(M, P):
 
     # ------------------------------------------------------------------ cakes
     def candle(x, z, y, k, h=0.55, lit=False, s=1.0):
-        c = [[250, 90, 130], [90, 170, 250], [255, 206, 60], [120, 210, 120]][k % 4]
-        d = [P('Cylinder', [h, 0.1 * s, 0.1 * s], [x, y + h / 2, z], [255, 252, 244], 'Shiny', rot=[0, 0, 90])]
-        d += [P('Torus', [0.115 * s, 0.115 * s, 0.13 * s], [x, y + 0.08 + j * 0.12, z], c, 'Shiny', rot=[78, 0, 0], tube=0.13, seg=14) for j in range(int(h / 0.12) - 1)]
-        d.append(seg([x, y + h, z], [x, y + h + 0.08, z], 0.014, [40, 34, 30]))
+        """a slim wax candle: a coloured stripe wound round it, a softened top, a run of melted wax, a bent black wick, a flame"""
+        c = [[238, 128, 150], [126, 178, 226], [244, 204, 110], [150, 204, 150]][k % 4]
+        a = k * 2.3
+        d = [P('Cylinder', [h, 0.09 * s, 0.09 * s], [x, y + h / 2, z], [252, 246, 234], 'Wax', rot=[0, 0, 90]), P('Ball', [0.094 * s, 0.05, 0.094 * s], [x, y + h, z], [252, 246, 234], 'Wax'),
+             P('Helix', [0.088 * s, h - 0.05, 0.1], [x, y + h / 2 - 0.01, z], c, 'Wax', turns=4, tube=0.015 * s, phase=a)]
+        d += [seg([x, y + h, z], [x + 0.008, y + h + 0.05, z], 0.011, [46, 38, 34]), seg([x + 0.008, y + h + 0.05, z], [x + 0.026, y + h + 0.085, z], 0.01, [30, 26, 24])]
         if lit:
-            d += [P('Flame', [0.16 * s, 0.32 * s, 0.16 * s], [x, y + h + 0.2, z], [255, 176, 50], 'Neon', noShadow=True), P('Flame', [0.08 * s, 0.17 * s, 0.08 * s], [x, y + h + 0.16, z - 0.05], [255, 246, 200], 'Neon', noShadow=True)]
+            d += [P('Ball', [0.042, 0.12, 0.042], [x + math.cos(a) * 0.046, y + h - 0.05, z + math.sin(a) * 0.046], [252, 246, 234], 'Wax'),
+                  P('Flame', [0.13 * s, 0.32 * s, 0.13 * s], [x + 0.01, y + h + 0.2, z], [255, 168, 46], 'Neon', noShadow=True), P('Flame', [0.075 * s, 0.19 * s, 0.075 * s], [x + 0.01, y + h + 0.165, z - 0.035], [255, 244, 196], 'Neon', noShadow=True)]
         return d
+
+    # ---- pastry pieces (engine shapes Swirl, Frost, Glaze, Berry, Seeds): y = where the piece sits
+    IVORY, CHOC, STRAW = [252, 242, 224], [70, 36, 22], [206, 28, 36]
+
+    def kiss(x, y, z, w=0.34, h=0.3, c=IVORY, k=0):
+        return P('Swirl', [w, h, w], [x, y + h / 2 - 0.01, z], c, 'Cream', ribs=8, twist=0.22, rot=[0, k * 37, 0])
+
+    def swirl(x, y, z, w=0.42, h=0.42, c=IVORY, k=0):
+        return P('Swirl', [w, h, w], [x, y + h / 2 - 0.01, z], c, 'Cream', ribs=9, twist=0.5, coils=2.6, depth=0.09, rot=[0, k * 53, 0])
+
+    def berry(x, y, z, w=0.36, h=0.42, k=0, tilt=(0, 0)):
+        q = dict(rot=[tilt[0], k * 71, tilt[1]], seed=k)
+        return [P('Berry', [w, h, w], [x, y + h / 2 - 0.02, z], STRAW, 'Berry', **q), P('Seeds', [w, h, w], [x, y + h / 2 - 0.02, z], [240, 196, 104], 'SmoothPlastic', noShadow=True, **q)]
+
+    def blueberry(x, y, z, w=0.2, k=0):
+        return [P('Ball', [w, w * 0.9, w], [x, y + w * 0.43, z], [58, 72, 128], 'Cream'), P('Torus', [w * 0.42, w * 0.42, w * 0.5], [x, y + w * 0.86, z], [38, 46, 88], 'Cream', rot=[90, 0, 0], tube=0.16, seg=12)]
+
     DOLLOP = [[0, -0.5], [0.5, -0.5], [0.47, -0.25], [0.36, -0.12], [0.4, 0.0], [0.26, 0.12], [0.28, 0.2], [0.12, 0.34], [0, 0.5]]
     PLATE = [[0, -0.5], [0.3, -0.5], [0.34, -0.2], [0.48, 0.4], [0.5, 0.5], [0.47, 0.5], [0.32, 0.0], [0, -0.05]]
     TIER = [[0, -0.5], [0.49, -0.5], [0.5, -0.46], [0.5, 0.4], [0.48, 0.47], [0.44, 0.5], [0, 0.5]]
@@ -188,43 +230,66 @@ def add_models(M, P):
         return out
 
     def cake(n, lit):
-        BL, PKK, CRM = [120, 196, 240], [250, 110, 150], [255, 250, 240]
-        d = [lathe(1.5, 0.9, [0, 0.45, 0], WHITE, 'Shiny', [[0, -0.5], [0.5, -0.5], [0.44, -0.36], [0.12, -0.2], [0.1, 0.2], [0.3, 0.5], [0, 0.5]]), lathe(4.3, 0.24, [0, 0.98, 0], WHITE, 'Shiny', PLATE)]     # a glass-white cake stand
-        d += [lathe(3.3, 1.15, [0, 1.6, 0], CRM, 'Shiny', TIER), lathe(2.2, 0.95, [0, 2.62, 0], BL, 'Shiny', TIER)]
-        d += [P('Torus', [3.3, 3.3, 3.0], [0, 1.6, 0], BL, 'Shiny', rot=[90, 0, 0], tube=0.02, seg=60)]
-        d += drips(1.62, 2.14, 22, PKK, 3) + [P('Torus', [3.16, 3.16, 3.0], [0, 2.14, 0], PKK, 'Shiny', rot=[90, 0, 0], tube=0.035, seg=60)]
-        for k in range(24):
-            a = k * math.pi / 12
-            d += [lathe(0.36, 0.28, [math.cos(a) * 1.72, 1.185 + 0.03 * (k % 2), math.sin(a) * 1.72], CRM if k % 2 else PKK, 'Shiny', DOLLOP, seg=12)]
-        for k in range(18):
-            a = k * math.pi / 9
-            d += [lathe(0.28, 0.24, [math.cos(a) * 1.16, 2.24, math.sin(a) * 1.16], CRM, 'Shiny', DOLLOP, seg=12), lathe(0.24, 0.22, [math.cos(a) * 0.94, 3.18, math.sin(a) * 0.94], CRM, 'Shiny', DOLLOP, seg=12)]
-        for k in range(34):                                                                                                    # sprinkles pressed into the cream
-            a, y = k * 2.4, 1.3 + (k * 0.37) % 0.5
-            d.append(P('Block', [0.15, 0.05, 0.05], [math.cos(a) * 1.645, y, math.sin(a) * 1.645], [[255, 206, 60], [120, 210, 130], [250, 90, 130], [170, 120, 240]][k % 4], 'Shiny', rot=[0, -math.degrees(a) + 90, k * 50]))
-        x0 = 0.62                                                                                                              # "REN" in icing, on the front of the top tier
-        zf = lambda x: -math.sqrt(1.125 ** 2 - x * x)
-        for ch, st in (('R', [[(0, 0), (0, .5), (.2, .5), (.27, .38), (.2, .26), (0, .26)], [(.1, .26), (.27, 0)]]), ('E', [[(.24, .5), (0, .5), (0, 0), (.24, 0)], [(0, .26), (.2, .26)]]), ('N', [[(0, 0), (0, .5), (.27, 0), (.27, .5)]])):
+        """a hand-made two-tier cake: combed ivory buttercream under running chocolate, strawberries and cream on the ledge, a blue tier with REN piped on it"""
+        BL = [150, 200, 232]
+        d = [lathe(1.5, 0.9, [0, 0.45, 0], WHITE, 'Shiny', [[0, -0.5], [0.5, -0.5], [0.44, -0.36], [0.12, -0.2], [0.1, 0.2], [0.3, 0.5], [0, 0.5]]), lathe(4.3, 0.24, [0, 0.98, 0], WHITE, 'Shiny', PLATE)]     # a porcelain stand
+        d += [P('Frost', [3.3, 1.15, 3.3], [0, 1.6, 0], IVORY, 'Cream', seed=2, comb=0.011), P('Frost', [2.2, 0.93, 2.2], [0, 2.62, 0], BL, 'Cream', seed=5, comb=0.007)]
+        d.append(P('Glaze', [3.32, 0.62, 3.32], [0, 2.17, 0], CHOC, 'Ganache', drips=17, seed=4))
+        for k in range(28):                                                                                                    # a piped border round the foot
+            a = k * math.pi / 14
+            d.append(kiss(math.cos(a) * 1.74, 1.05, math.sin(a) * 1.74, 0.38, 0.3, k=k))
+        for k in range(16):                                                                                                    # the ledge: strawberries, cream, blueberries (low ones in front, under the name)
+            a = k * math.pi / 8 + math.pi / 16
+            x, z = math.cos(a) * 1.38, math.sin(a) * 1.38
+            front = math.sin(a) < -0.62
+            d += blueberry(x, 2.21, z, 0.2, k) if front and k % 2 else [kiss(x, 2.21, z, 0.26, 0.17, k=k)] if front else berry(x, 2.21, z, 0.38, 0.42, k, (6 * math.sin(k), 6 * math.cos(k))) if k % 2 else [swirl(x, 2.21, z, 0.44, 0.38, k=k)]
+        for k in range(20):                                                                                                    # the foot and the rim of the blue tier
+            a = k * math.pi / 10
+            d.append(P('Ball', [0.13, 0.12, 0.13], [math.cos(a) * 1.12, 2.26, math.sin(a) * 1.12], IVORY, 'Cream'))
+        for k in range(14):
+            a = k * math.pi / 7
+            d.append(swirl(math.cos(a) * 0.9, 3.07, math.sin(a) * 0.9, 0.36, 0.3, k=k))
+        for k in range(3):
+            a = k * 2 * math.pi / 3 + 0.5
+            d += berry(math.cos(a) * 0.2, 3.08, math.sin(a) * 0.2, 0.34, 0.4, k + 20, (10 * math.sin(a), -10 * math.cos(a)))
+        for k in range(5):
+            a = k * 2 * math.pi / 5
+            d += blueberry(math.cos(a) * 0.38, 3.08, math.sin(a) * 0.38, 0.17, k)
+        for k in range(44):                                                                                                    # sugar pearls pressed into the buttercream
+            a, y = k * 2.4, 1.36 + (k * 0.37) % 0.34
+            w = 0.045 + 0.02 * (k % 3)
+            d.append(P('Ball', [w, w, w], [math.cos(a) * 1.655, y, math.sin(a) * 1.655], [[255, 252, 244], [232, 196, 120], [240, 170, 186]][k % 3], 'Shiny'))
+        x0 = 0.62                                                                                                              # "REN" piped in raspberry icing on the front of the top tier
+        zf = lambda x: -math.sqrt(1.135 ** 2 - x * x)
+        for ch, st in (('R', [[(0, 0), (0, .5), (.14, .5), (.23, .46), (.27, .38), (.23, .3), (.14, .26), (0, .26)], [(.1, .26), (.27, 0)]]), ('E', [[(.24, .5), (0, .5), (0, 0), (.24, 0)], [(0, .26), (.2, .26)]]), ('N', [[(0, 0), (0, .5), (.27, 0), (.27, .5)]])):
             for s in st:
-                d += tube([[x0 - x, 2.4 + y, zf(x0 - x)] for x, y in s], 0.045, [226, 40, 90], 'Shiny')
+                pts = [[x0 - x, 2.45 + y, zf(x0 - x)] for x, y in s]
+                d += tube(pts, 0.046, [186, 24, 62], 'Cream') + [P('Ball', [0.092] * 3, q, [186, 24, 62], 'Cream') for q in (pts[0], pts[-1])]
             x0 -= 0.46
         for k in range(n):
             a = -math.pi / 2 + (k + 0.5) * 2 * math.pi / n
-            d += candle(math.cos(a) * 0.66, math.sin(a) * 0.66, 3.09, k, lit=lit)
+            d += candle(math.cos(a) * 0.62, math.sin(a) * 0.62, 3.09, k, lit=lit)
         return d
     for n in (11, 12):
         M[f'cake_{n}'], M[f'cake_{n}_lit'] = cake(n, False), cake(n, True)
 
     def twin_cake():
-        RD, YL = [236, 74, 66], [252, 214, 70]
-        d = [lathe(3.0, 0.2, [0, 0.1, 0], WHITE, 'Shiny', PLATE), lathe(2.3, 1.1, [0, 0.72, 0], YL, 'Shiny', TIER)] + drips(1.13, 1.24, 16, RD, 5) + [lathe(2.26, 0.08, [0, 1.27, 0], RD, 'Shiny', TIER)]
-        d += [lathe(0.34, 0.3, [math.cos(k * math.pi / 6) * 0.92, 1.42, math.sin(k * math.pi / 6) * 0.92], WHITE, 'Shiny', DOLLOP, seg=12) for k in range(12)]
+        PK, YL = [236, 112, 134], [252, 230, 158]                                                                          # lemon buttercream under strawberry glaze
+        d = [lathe(3.0, 0.2, [0, 0.1, 0], WHITE, 'Shiny', PLATE), P('Frost', [2.3, 1.1, 2.3], [0, 0.72, 0], YL, 'Cream', seed=3, comb=0.008), P('Glaze', [2.31, 0.6, 2.31], [0, 1.265, 0], PK, 'Ganache', drips=13, seed=9)]
+        d += [kiss(math.cos(k * math.pi / 11) * 1.22, 0.16, math.sin(k * math.pi / 11) * 1.22, 0.33, 0.27, k=k) for k in range(22)]
+        for k in range(12):
+            a = k * math.pi / 6
+            d += berry(math.cos(a) * 0.88, 1.31, math.sin(a) * 0.88, 0.33, 0.38, k, (5 * math.sin(k), 5 * math.cos(k))) if k % 2 else [swirl(math.cos(a) * 0.88, 1.31, math.sin(a) * 0.88, 0.42, 0.38, k=k)]
+        for k in range(26):                                                                                                    # sprinkles on the glaze
+            a, r = k * 2.4, 0.18 + 0.09 * (k % 6)
+            d.append(P('Cylinder', [0.1, 0.03, 0.03], [math.cos(a) * r, 1.33, math.sin(a) * r], [[255, 250, 240], [250, 206, 90], [130, 190, 235], [150, 210, 150]][k % 4], 'Shiny', rot=[0, k * 50, 0]))
         nine = [(math.cos(math.radians(t)) * 0.3, 0.72 + math.sin(math.radians(t)) * 0.28) for t in range(0, 361, 24)] + [(0.31, 0.55), (0.27, 0.35), (0.18, 0.17), (0.04, 0.02)]      # a big "9" candle
-        d += tube([[-x, 1.42 + y, 0] for x, y in nine], 0.1, [90, 170, 250], 'Shiny') + [seg([0, 2.4, 0], [0, 2.56, 0], 0.02, [40, 34, 30]), P('Flame', [0.24, 0.46, 0.24], [0, 2.76, 0], [255, 176, 50], 'Neon', noShadow=True), P('Flame', [0.12, 0.24, 0.12], [0, 2.7, -0.08], [255, 246, 200], 'Neon', noShadow=True)]
+        d += tube([[-x, 1.42 + y, 0] for x, y in nine], 0.1, [112, 172, 226], 'Wax') + [seg([0, 2.4, 0], [0, 2.56, 0], 0.02, [40, 34, 30]), P('Flame', [0.24, 0.46, 0.24], [0, 2.76, 0], [255, 176, 50], 'Neon', noShadow=True), P('Flame', [0.12, 0.24, 0.12], [0, 2.7, -0.08], [255, 246, 200], 'Neon', noShadow=True)]
         return d
     M['twin_cake'] = twin_cake()
     M['cupcake'] = [P('Lathe', [0.9, 0.5, 0.9], [0, 0.25, 0], [90, 170, 230] if k % 2 else [240, 246, 250], 'Shiny', profile=[[0.0, -0.5], [0.34, -0.5], [0.5, 0.5], [0, 0.5]], phi=[k * 20, 20], seg=2, double=True) for k in range(18)] + \
-        [P('Torus', [r * 2, r * 2, r * 2.4], [0, y, 0], [255, 236, 214], 'Shiny', rot=[90, 0, 0], tube=0.3) for r, y in ((0.34, 0.56), (0.25, 0.72), (0.15, 0.86))] + [P('Cone', [0.24, 0.24, 0.24], [0, 1.0, 0], [255, 236, 214], 'Shiny', rot=[0, 0, 90], sides=14, top=0.05), P('Ball', [0.6, 0.5, 0.6], [0, 0.62, 0], [255, 236, 214], 'Shiny')]
+        [P('Swirl', [1.06, 0.86, 1.06], [0, 0.93, 0], IVORY, 'Cream', ribs=9, twist=0.6, coils=3.2, depth=0.08)] + \
+        [P('Cylinder', [0.09, 0.028, 0.028], [math.cos(k * 2.4) * (0.5 - 0.026 * k), 0.66 + 0.036 * k, math.sin(k * 2.4) * (0.5 - 0.026 * k)], [[236, 112, 134], [250, 206, 90], [130, 190, 235]][k % 3], 'Shiny', rot=[k * 40, k * 70, 30]) for k in range(14)]
 
     # ------------------------------------------------------------------ medicine
     def syrup():

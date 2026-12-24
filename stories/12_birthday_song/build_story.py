@@ -6,6 +6,7 @@ usage: python3 stories/12_birthday_song/build_story.py
 """
 import copy
 import json
+import random
 import math
 import os
 import re
@@ -65,6 +66,27 @@ def say(si, who, w0=None, w1=None):
 def curtains(t, wid, shut, d=0.45):
     for side in ('curtL', 'curtR'):
         actions.append({'t': round(t, 3), 'a': 'limb', 'prop': wid, 'limb': side, 'scale': [1.0 if shut else 0.3, 1, 1], 'd': round(d, 3), 'ease': 'out'})
+
+
+def rattle(t, d, amp=1.0):
+    """the parlour window really shakes: the frame jolts in the wall, both casements bang on their hinges, the curtains whip"""
+    ST = 0.0667                                               # one knock = two frames, so the eye sees each one
+    r, n, P0 = random.Random(int(t * 100)), int(d / ST), [500, 7.0, 10.85]
+    for q in range(n):
+        s, e = (1 if q % 2 else -1), amp * min(1, 0.55 + q * 0.08) * min(1, (n - q) / 3)
+        tq = t + q * ST
+        pmove(tq, 'w_par', [P0[0] + s * 0.2 * e * r.uniform(0.7, 1.2), P0[1] + r.uniform(-1, 1) * 0.17 * e, P0[2] - 0.1 * e * (q % 2)], 0.05)
+        actions[-1]['roll'] = round(s * r.uniform(1.2, 2.4) * e, 2)
+        pmove(tq, 'bunt', [500 - s * 0.14 * e, 10.8 + r.uniform(-1, 1) * 0.16 * e, 8.6], 0.045)
+        for w_, k in (('sashL', 1), ('sashR', -1)):
+            limb(tq, 'w_par', w_, [0, k * e * (r.uniform(18.0, 32.0) if (q + (k > 0)) % 2 else 2.0), 0], d=0.05)
+        if q % 2 == 0:
+            for w_, k in (('cuL', 1), ('cuR', -1)):
+                limb(tq, 'w_par', w_, [r.uniform(5, 16) * e, 0, k * s * r.uniform(3, 8) * e], d=0.095)
+    te = t + n * ST
+    pmove(te, 'w_par', P0, 0.06); actions[-1]['roll'] = 0; pmove(te, 'bunt', [500, 10.8, 8.6], 0.06)
+    for w_ in ('sashL', 'sashR', 'cuL', 'cuR'):
+        limb(te, 'w_par', w_, [0, 0, 0], d=0.1)
 
 
 NOTE_COL = [(255, 206, 70), (255, 120, 170), (110, 200, 255), (150, 230, 130), (200, 150, 255), (255, 160, 80)]
@@ -180,6 +202,7 @@ for k_ in range(28):
 WINS = {w_['id']: w_ for w_ in json.load(open(os.path.join(HERE, 'windows.json')))}
 for wid, w_ in WINS.items():
     props[wid] = {k_: v for k_, v in w_.items() if k_ != 'id'}
+props['w_par'] = {'model': 'par_window', 'pos': [500, 7.0, 10.85], 'yaw': 0}     # the parlour's big window: always there, rattles on cue
 CANDLE = {'color': [255, 190, 100], 'i': 7, 'r': 11, 'y': 4.4, 'halo': 0}
 for pid, m, sc in (('table', 'birthday_table', 1.0), ('twcake', 'twin_cake', 0.9), ('cup', 'cupcake', 1.0), ('cake', 'cake_11_lit', 0.8), ('radio', 'radio_on', 0.8), ('bunt', 'bunting12', 1.0), ('truck', 'drippy_truck', 1.0),
                    ('syr', 'syrup_bottle', 0.62), ('spoon', 'syrup_spoon', 0.8), ('bill', 'bill5', 1.0), ('gun', 'hose_gun', 0.9), ('jet', 'water_jet', 1.0), ('reel', 'hose_reel', 1.0), ('perch', 'perch', 1.0), ('par', 'parrot', 1.0),
@@ -194,7 +217,7 @@ for k_ in range(5):
 prop('nglow', 'cork12', 0.05, glow={'color': [255, 200, 130], 'i': 11, 'r': 30, 'y': 0, 'halo': 0})   # the warm light of the street party
 
 # ================================================================ places
-MILT = (57.4, -19.4)                                          # the twins' table on the Millers' path
+MILT = (60.2, -18.4)                                          # the twins' table on the Millers' path
 PERCH = (567.4, -5.4)
 STEP = (-20.5, -20.55)                                         # sitting on the edge of Ren's porch
 STEP_H = round(0.8 + 0.5 * RS - 0.2 - 2 * RS, 3)

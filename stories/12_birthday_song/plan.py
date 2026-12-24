@@ -4,7 +4,7 @@ CLS = 620.0
 
 
 def twins_table(t, both=True):
-    pplace(t, 'table', [MILT[0], 0.2, MILT[1]]); pplace(t, 'twcake', [MILT[0], 3.2, MILT[1]], yaw=180)
+    pplace(t, 'table', [MILT[0], 0.2, MILT[1]], scale=0.68); pplace(t, 'twcake', [MILT[0], 2.24, MILT[1]], yaw=180, scale=0.72)
 
 
 def choir(t, d, who, f='happy'):
@@ -13,35 +13,35 @@ def choir(t, d, who, f='happy'):
 
 
 # ================================================================ 0-3 THE RULE: the twins' birthday on the Millers' lawn
-GX0, GZ0 = 61.45, -19.6                                          # the girl, beside her cake table
+GX0, GZ0 = 63.75, -18.5                                          # everyone stands between the Millers' two porch columns (x 62 +- 5.7) and the camera looks straight down the middle (x 62)
 t = S(0)
 light(t, 'softday'); twins_table(t)
 grow(t, 'twing', 0.68)
 place(t, 'twing', GX0, GZ0, 172); face(t, 'twing', 'smile')
-SING4 = {'n1': (65.5, -21.0, 128), 'n3': (54.4, -23.2, 214), 'n2': (58.6, -24.4, 190), 'n4': (62.8, -24.2, 172)}
+SING4 = {'n1': (64.98, -21.7, 172), 'n3': (59.05, -21.7, 188), 'n2': (59.65, -25.0, 184), 'n4': (63.8, -25.0, 176)}
 for w_, (x, z, y) in SING4.items():
-    place(t, w_, x, z, y); face(t, w_, 'smile')
-shot('S01 in this world (the lit 9 on the cake, a little girl beside it waiting for her song)', t, cam([58.4, 6.0, -8.4], [59.5, 4.0, -20.4]), cam([58.9, 5.4, -9.6], [59.8, 3.9, -20.4]), fov=(56, 54), ease='in')
+    place(t, w_, x, z, y, h=0.61 if z < -24 else 0); face(t, w_, 'smile')          # the back row stands on the porch
+shot('S01 in this world (the lit 9 on the cake, a little girl beside it waiting for her song)', t, cam([62, 5.9, -3.0], [62, 4.1, -20.4]), cam([62, 5.6, -4.0], [62, 4.0, -20.4]), fov=(58, 58), ease='in', hand=0.0)
 to = W(0, 'older')
 choir(to - 0.4, E(1) - to, ('n1', 'n2', 'n3', 'n4')); fx(to - 0.35, 'hb1')
-notes(to - 0.4, E(0) - to + 1.0, [60.4, 5.6, -20.6], n=11, spread=3.0, rise=3.6, s=0.9)
+notes(to - 0.4, E(0) - to + 1.0, [62, 6.6, -20.6], n=11, spread=3.4, rise=3.6, s=0.9)
 grow(to + 0.45, 'twing', 0.8, 0.9); fx(to + 0.4, 'grow'); sparkle(to + 0.5, [GX0, 2.6, GZ0], n=30, radius=1.5, d=1.3)
 face(to + 0.4, 'twing', 'shock'); face(to + 1.2, 'twing', 'laugh'); anim(to + 1.1, 'twing', 'cheer', 1.6)
-shot('S02 you only get older when someone sings (the neighbours sing, notes fly, she grows before our eyes)', to - 0.45, cam([61.0, 4.4, -9.6], [60.8, 3.9, -20.4]), cam([60.7, 4.6, -10.6], [61.1, 4.1, -20.4]), fov=(56, 52), ease='inout', orbit=8)
+shot('S02 you only get older when someone sings (the neighbours sing, notes fly, she grows before our eyes)', to - 0.45, cam([62, 5.4, -4.4], [62, 4.0, -20.4]), cam([62, 5.1, -5.6], [62, 4.0, -20.4]), fov=(58, 58), ease='inout', hand=0.0)
 t = S(1)
 for w_ in SING4:
     face(t, w_, 'neutral'); talk(t, w_, 0.01)
 for w_, y in (('n1', 20), ('n2', 340), ('n3', 330), ('n4', 30)):
     turn(t + 0.1, w_, y, 0.45)
 grow(t, 'twing', 0.68, 0.35); face(t, 'twing', 'sad'); fx(t, 'womp')
-shot('S03 no song, no birthday (everyone turns their back, she shrinks right down again)', t, cam([61.0, 4.4, -10.4], [61.0, 3.8, -20.4]), cam([61.2, 4.0, -12.0], [61.4, 3.4, -20.2]), fov=(54, 46), ease='inout')
+shot('S03 no song, no birthday (everyone turns their back, she shrinks right down again)', t, cam([62, 5.1, -5.2], [62, 3.9, -20.4]), cam([62, 4.6, -7.4], [62, 3.6, -20.2]), fov=(58, 56), ease='inout', hand=0.0)
 ty = W(1, 'stay')
 pose(ty, 'twing', 3.0, 0.15, neckX=-0.3, rSx=0.15, lSx=0.15)
-shot('S04 and you stay exactly the same age (small and alone next to a cake as big as she is)', ty - 0.04, cam([59.4, 4.7, -10.6], [60.6, 3.3, -19.8]), cam([59.8, 4.4, -11.4], [60.8, 3.2, -19.8]), fov=(52, 50), ease='inout')
+shot('S04 and you stay exactly the same age (small and alone next to a cake as big as she is)', ty - 0.04, cam([62, 4.6, -7.4], [62, 3.3, -19.0]), cam([62, 4.3, -8.2], [62, 3.1, -19.0]), fov=(54, 54), ease='inout', hand=0.0)
 
 t = S(2)
 clear(t)
-TX0, TZ0 = 58.6, -17.6
+TX0, TZ0 = 62.0, -17.6
 place(t, 'twing', TX0 - 1.62, TZ0, 270); place(t, 'twinb', TX0 + 1.62, TZ0, 90); face(t, 'twing', 'angry'); face(t, 'twinb', 'angry'); grow(t, 'twing', 0.68)
 for w_ in ('twing', 'twinb'):
     pose(t, w_, 1.5, 0.05, rSx=1.5, lSx=1.5, rSz=-0.15, lSz=0.15, leanX=0.12)
@@ -51,24 +51,25 @@ for q in range(7):
     pmove(t + q * 0.2, 'cup', [TX0 + o, 2.15, TZ0], 0.18)
     act(t + q * 0.2, 'walk', actor='twing', to=[TX0 - 1.62 + o, TZ0], speed=3.0, yaw=270); act(t + q * 0.2, 'walk', actor='twinb', to=[TX0 + 1.62 + o, TZ0], speed=3.0, yaw=90)
 fx(t, 'rustle'); fx(t + 0.5, 'squeak')
-shot('S05 the Miller twins had a fight (tug of war over one cupcake)', t, cam([TX0 + 0.3, 4.2, -7.2], [TX0, 2.6, TZ0]), cam([TX0 - 0.2, 3.8, -8.2], [TX0, 2.6, TZ0]), fov=(54, 52), ease='inout', hand=0.05)
+shot('S05 the Miller twins had a fight (tug of war over one cupcake)', t, cam([TX0, 4.2, -7.2], [TX0, 2.6, TZ0]), cam([TX0, 3.8, -8.2], [TX0, 2.6, TZ0]), fov=(54, 52), ease='inout', hand=0.05)
 t1 = W(2, 'so')
 clear(t1); twins_table(t1)
-place(t1, 'twing', GX0, GZ0, 176); place(t1, 'twinb', 62.4, -15.2, 196); face(t1, 'twinb', 'angry'); face(t1, 'twing', 'laugh'); anim(t1, 'twing', 'cheer', 2.5)
-for w_, (x, z, y) in {'n1': (65.5, -21.2, 130), 'n3': (55.0, -23.6, 210), 'n2': (59.0, -24.4, 190)}.items():
-    place(t1, w_, x, z, y)
-choir(t1, E(2) - t1, ('n1', 'n2', 'n3')); fx(t1 + 0.1, 'hb1'); notes(t1, E(2) - t1 + 0.3, [59.6, 5.4, -20.6], n=7, spread=2.4, rise=3.0, s=0.8)
+place(t1, 'twing', GX0 - 0.6, GZ0 - 0.4, 180); place(t1, 'twinb', 64.0, -14.6, 186); face(t1, 'twinb', 'angry'); face(t1, 'twing', 'laugh'); anim(t1, 'twing', 'cheer', 2.5)
+for w_, (x, z, y) in SING4.items():
+    place(t1, w_, x, z, y, h=0.61 if z < -24 else 0); face(t1, w_, 'smile')
+choir(t1, E(2) - t1, tuple(SING4)); fx(t1 + 0.1, 'hb1'); notes(t1, E(2) - t1 + 0.3, [62, 6.4, -20.6], n=7, spread=3.0, rise=3.0, s=0.8)
 grow(t1 + 0.5, 'twing', 0.8, 0.7); pose(t1, 'twinb', 2.6, 0.05, rSx=1.0, rSz=-0.75, lSx=1.0, lSz=0.75)
-shot('S06 so only one of them got a song (they sing to her; he stands in front with his arms crossed)', t1 - 0.04, cam([59.6, 5.0, -4.8], [60.4, 3.8, -18.6]), cam([59.7, 4.7, -5.4], [60.5, 3.6, -18.6]), fov=(52, 52), ease='inout')
+shot('S06 so only one of them got a song (they sing to her; he stands in front with his arms crossed)', t1 - 0.04, cam([62, 6.0, -3.0], [62, 3.8, -18.6]), cam([62, 5.8, -3.8], [62, 3.7, -18.6]), fov=(58, 58), ease='inout', hand=0.0)
 
 t = S(3)
 clear(t)
-place(t, 'twing', 56.6, -17.4, 176); place(t, 'twinb', 60.6, -17.4, 184); face(t, 'twing', 'smug'); face(t, 'twinb', 'neutral')
-pose(t, 'twing', 3.0, 0.05, rSx=1.05, lSx=1.05, rSz=-0.2, lSz=0.2); pplace(t, 'twcake', [56.6, 1.75, -15.55], yaw=180, scale=0.52)
-cu("S07 now she's nine (smug, a cake with a 9)", t, 'twing', 56.6, -17.4, 176, d0=8.0, d1=7.2, y=3.9, side=0.2, dy=0.6, fov=(44, 40), root=0.7)
+place(t, 'twing', 62.0, -17.4, 180); place(t, 'twinb', 2000, 2000, 180); face(t, 'twing', 'smug'); face(t, 'twinb', 'neutral')
+pose(t, 'twing', 3.0, 0.05, rSx=1.05, lSx=1.05, rSz=-0.2, lSz=0.2); pplace(t, 'twcake', [62.0, 1.75, -15.55], yaw=180, scale=0.52)
+cu("S07 now she's nine (smug, a cake with a 9)", t, 'twing', 62.0, -17.4, 180, d0=8.0, d1=7.2, y=3.9, side=0.0, dy=0.6, fov=(44, 40), root=0.7)
 te = W(3, 'and')
-face(te, 'twinb', 'angry'); pose(te, 'twinb', 2.4, 0.05, rSx=1.05, lSx=1.05, rSz=-0.2, lSz=0.2); pplace(te, 'cup', [60.6, 1.7, -15.75], yaw=180, scale=0.9); fx(te + 0.45, 'womp')
-shot("S08 and he's still eight (side by side: one head shorter, one plain cupcake)", te - 0.04, cam([58.6, 4.0, -6.6], [58.6, 2.7, -17.2]), cam([58.6, 3.8, -7.2], [58.6, 2.6, -17.2]), fov=(56, 55), ease='inout')
+place(te, 'twing', 60.15, -17.4, 176); place(te, 'twinb', 63.85, -17.4, 184); pplace(te, 'twcake', [60.15, 1.75, -15.55], yaw=180, scale=0.52); pose(te, 'twing', 2.4, 0.01, rSx=1.05, lSx=1.05, rSz=-0.2, lSz=0.2)
+face(te, 'twinb', 'angry'); pose(te, 'twinb', 2.4, 0.05, rSx=1.05, lSx=1.05, rSz=-0.2, lSz=0.2); pplace(te, 'cup', [63.85, 1.7, -15.75], yaw=180, scale=0.9); fx(te + 0.45, 'womp')
+shot("S08 and he's still eight (side by side: one head shorter, one plain cupcake)", te - 0.04, cam([62, 4.0, -5.0], [62, 2.7, -17.2]), cam([62, 3.8, -5.8], [62, 2.6, -17.2]), fov=(56, 55), ease='inout', hand=0.0)
 
 # ================================================================ 4-5 MISS BELL
 t = S(4)
@@ -184,7 +185,7 @@ shot('S29 and hands me my cough syrup (a red spoonful, the bottle on the step)',
 cough(E(17) - 0.45, 'ren', 0.5)
 t = S(18)
 clear(t); light(t, 'softday')
-pplace(t, 'table', [500, 0.2, 0]); pplace(t, 'cup', [500, 3.1, -1.2], scale=1.0)
+pplace(t, 'table', [500, 0.2, 0], scale=1.0); pplace(t, 'cup', [500, 3.1, -1.2], scale=1.0)
 place(t, 'mom', 500, 4.4, 0); face(t, 'mom', 'neutral'); pose(t, 'mom', 5.0, 0.05, rSx=0.9, lSx=0.9, rSz=-0.3, lSz=0.3, neckX=-0.22); fx(t, 'tick')
 shot('S30 Mom never gets a song either (alone in the parlour, one cupcake, no candle)', t, cam([500, 6.6, -9.4], [500, 4.6, 3]), cam([500, 5.8, -7.0], [500, 4.4, 3.2]), fov=(60, 54), ease='inout')
 t = S(19)
@@ -196,7 +197,7 @@ cu("S31 she says she just doesn't like cake (the smile slips)", t, 'mom', 500, 4
 # ================================================================ 20-25 1955
 t = S(20)
 clear(t); light(t, 'memoryin')
-pplace(t, 'table', [500, 0.2, 0]); pplace(t, 'cake', [500, 3.1, 0], yaw=0); model(t, 'cake', 'cake_11_lit'); pplace(t, 'bunt', [500, 10.8, 8.6]); pplace(t, 'radio', [490.2, 3.43, 9.6]); model(t, 'radio', 'radio_on')
+pplace(t, 'table', [500, 0.2, 0], scale=1.0); pplace(t, 'cake', [500, 3.1, 0], yaw=0); model(t, 'cake', 'cake_11_lit'); pplace(t, 'bunt', [500, 10.8, 8.6]); pplace(t, 'radio', [490.2, 3.43, 9.6]); model(t, 'radio', 'radio_on')
 grow(t, 'ren', 0.8)
 place(t, 'ren', 497.7, 4.4, 356); place(t, 'otisboy', 502.3, 4.4, 4); place(t, 'mom', 506.7, 2.6, 40); place(t, 'n5', 493.3, 2.6, 320)
 hat_on(t); hat_on(t, 'otisboy', 'hat2')
@@ -213,8 +214,14 @@ notes(tb, E(21) - tb + 0.2, [502.3, 5.2, 3.4], n=11, spread=2.8, rise=3.4, s=0.7
 grow(tb + 0.4, 'ren', RS, 0.9)
 shot('S34 my best friend Otis sang so loud (head back, arms wide, bellowing)', tb - 0.04, cam([504.2, 5.4, -4.6], [502.0, 4.2, 4.4]), cam([503.0, 5.0, -3.6], [502.1, 4.2, 4.4]), fov=(52, 46), ease='in')
 tw = W(21, 'the')
-rumble(tw, E(21) - tw, 0.14, 0.12); fx(tw, 'rumble')
-shot('S35 the windows shook (the whole room rattles)', tw - 0.04, cam([500.0, 6.8, -0.6], [500.0, 7.0, 10]), cam([500.0, 6.9, 0.8], [500.0, 7.1, 10]), fov=(62, 58), ease='inout', roll=[-2.5, 2.5])
+for w_, x, z in (('otisboy', 500.0, 5.4), ('ren', 497.55, 6.9), ('mom', 502.5, 6.9), ('n5', 2000, 2000)):     # Otis under the window, the others cover their ears; the room holds still, only the window goes wild
+    place(tw, w_, x, z, 0)
+pplace(tw, 'table', [2000, 0.2, 2000]); pplace(tw, 'cake', [2000, 3.1, 2000])
+sing(tw, 'otisboy', S(22) - tw, 'laugh'); pose(tw, 'otisboy', S(22) - tw, 0.05, rSz=1.9, lSz=-1.9, rSx=0.4, lSx=0.4, neckX=0.3, leanX=0.1)
+for w_ in ('ren', 'mom'):
+    face(tw, w_, 'shock'); pose(tw, w_, S(22) - tw, 0.05, rSx=2.75, lSx=2.75, rSz=-0.42, lSz=0.42)
+rattle(W(21, 'loud'), tw - W(21, 'loud'), 0.35); rattle(tw, S(22) - tw - 0.1, 1.0); fx(W(21, 'windows') - 0.05, 'rattle'); fx(tw, 'rumble'); rumble(tw, S(22) - tw, 0.02, 0.12)
+shot('S35 the windows shook (Otis bellows under it: the frame, the panes and the curtains rattle)', tw - 0.04, cam([500.0, 6.2, -2.6], [500.0, 6.7, 10]), cam([500.0, 6.25, -2.1], [500.0, 6.75, 10]), fov=(65, 65), ease='inout', hand=0.0)
 t = S(22)
 clear(t); light(t, 'memory'); pplace(t, 'plight', [-53.5, 7.2, -15.0])
 for w_, (x, z) in (('otisboy', (ROCK1[0] - 0.02, ROCK1[1])), ('ren', ROCK2)):
@@ -536,7 +543,7 @@ shot('S96 "Because it took me seventy years to make this." (the bottle between t
 # ================================================================ 65-73 THAT NIGHT
 def party(t, wide=True):
     """the cake table in the middle of Hush Lane, lights across the street"""
-    pplace(t, 'table', [PARTY[0], 0.2, PARTY[1]]); pplace(t, 'cake', [PARTY[0], 3.1, PARTY[1]], yaw=180, scale=0.56)
+    pplace(t, 'table', [PARTY[0], 0.2, PARTY[1]], scale=1.0); pplace(t, 'cake', [PARTY[0], 3.1, PARTY[1]], yaw=180, scale=0.56)
     for k_, x in enumerate((-34, -25.5, -17, -7, 2)):
         pplace(t, f'pl{k_}', [x, 11.5, 0], yaw=90)
     pplace(t, 'nglow', [PARTY[0], 9.0, 5.0])

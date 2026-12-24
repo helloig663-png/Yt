@@ -249,6 +249,16 @@ def sfx(name):
         n, t = T(0.6)
         crackle = (np.random.rand(n) < 0.08) * np.random.randn(n)
         return (bandnoise(n, 900, 6000) * 0.6 + crackle * 0.5) * np.exp(-t * 3) * np.clip(t / 0.01, 0, 1) * 0.5
+    if name == 'rattle':  # a big old window shaking in its frame: loose panes buzzing, the wooden casements knocking, a latch jingling
+        n, t = T(1.6)
+        env = np.clip(t / 0.05, 0, 1) * np.clip((1.6 - t) / 0.5, 0, 1)
+        panes = sum(np.sin(2 * np.pi * f * t + 3 * np.sin(2 * np.pi * 21 * t)) * a for f, a in ((1870, 0.3), (2710, 0.22), (3940, 0.14), (5320, 0.08))) * (0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 19 * t))) * 0.35
+        knock = np.zeros(n)
+        for k in range(28):
+            i = int((0.02 + k * 0.055 + np.random.rand() * 0.02) * SR); m = min(n - i, int(0.05 * SR))
+            if m > 0:
+                q = np.arange(m) / SR; knock[i:i + m] += (np.sin(2 * np.pi * (210 + 60 * (k % 3)) * q) + 0.5 * np.random.randn(m)) * np.exp(-q * 90) * (0.6 + 0.4 * np.random.rand())
+        return (panes + knock * 0.6 + bandnoise(n, 2500, 8000) * 0.1 * np.abs(np.sin(2 * np.pi * 19 * t))) * env * 0.6
     if name == 'rumble':  # a deep thud behind a wall + gravelly rattle
         n, t = T(1.1)
         boom = np.sin(2 * np.pi * (42 - 12 * t) * t) * np.exp(-t * 4.5)
