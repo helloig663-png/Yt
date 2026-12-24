@@ -40,7 +40,7 @@ Path colours: Destruction crimson, The Hunt teal, Erudition blue, Preservation g
   collar lined **violet** (a quiet Enigmata hint), plum waistcoat, white collar, silver lapels, a long silver chain with an **old
   silver key** with a glowing violet stone (the forgotten Path's secret), plain starry cape lined violet (no badge: he isn't shown with a Path).
 
-## Kai (Erudition, Ren's best friend, Part 2) - design waiting for the user's OK
+## Kai (Erudition, Ren's best friend, Part 2) - APPROVED
 - Role: notices everything; the only one who never called Ren "Pathless"; the first memory Ren erases.
 - Skin: fair, freckles. Face **kai** (big amber eyes, one brow up, copper brows). When his memory goes: face kind **blank** (pale violet empty irises).
 - Hair **kai_swept** (`kai_hair.py`, sculpted): copper, parted on his right, fringe swept to his left; brass magnifier goggles pushed up on it, a white

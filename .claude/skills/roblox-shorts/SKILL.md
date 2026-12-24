@@ -294,3 +294,12 @@ Hair pieces can be `cyl` (top hats, chef hats) and `noShadow` (visor brims).
 - Captions must change exactly on the words, and a caption shouldn't hang into the next shot.
 - Counters must be readable in every shot that is about the number.
 - Send the MP4, list known issues honestly, and ask for notes.
+
+## Look features added for Series 117 Part 2 (switch on per map, in the map json)
+- `foliage` (preview/foliage.js): crowns of leaves / blossom / `needle` (pines), grass, bouquets of real flowers, fallen petals.
+- `displace: 0.2`: noise displacement on Cobblestone / Slate blocks and towers (`flat: true` on a part = leave it alone).
+- `pbr: true`: normal, roughness and occlusion maps for every material, metal that reflects the sky, sun shadow map + two lamp shadow maps, a depth pass. `look.pbr` does it for a sheet.
+- `chunk: 70`: one mesh per square, so sets out of view cost nothing.
+- `particles: [{type, at, ...}]` and story action `{a:'fx', kind:'ps', type, t, d, at}`: types in preview/particles.js (dust, embers, smoke, fog, motes, enigma, hush, memory, sparks, confetti ...).
+- Part shapes `Ribbon` (cloth strips), `Torus`, `Extrude`, `Lathe`; `text.bend` (curved book pages), `text.res` (sharper pictures).
+

@@ -3,6 +3,7 @@
 // stories/<id>/story.json) and draws it with R6 rigs wearing classic 2D clothing templates,
 // so the timing, shots, blocking and captions match what the Studio Director plays back.
 import * as THREE from 'three';
+import { createParticles } from './particles.js';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -32,11 +33,12 @@ function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 10139
 // ---------------------------------------------------------------- material textures
 // One texture per (material, colour). Each covers 8 x 8 studs (UVs are in studs / 8).
 const texCache = new Map();
+let PBR = false;   // set from map.pbr before anything is built
 function canvasTex(size, draw) {
   const c = document.createElement('canvas'); c.width = c.height = size;
   draw(c.getContext('2d'), size);
   const t = new THREE.CanvasTexture(c);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = PBR ? 2 : 8;
   return t;
 }
 function speckle(g, S, n, R, alpha = 0.06, size = 2) {
@@ -87,6 +89,16 @@ function materialTexture(mat, color) {
       g.strokeStyle = 'rgba(160,160,170,0.35)'; g.lineWidth = 1.2;
       for (let k = -n; k <= 2 * n; k++) { g.beginPath(); g.moveTo(k * d - 1.5, 0); g.lineTo(k * d + S - 1.5, S); g.stroke(); }
       for (let k = 0; k < 6; k++) { const x = R() * S, y = R() * S * 0.6; const sg = g.createRadialGradient(x, y, 0, x, y, 10); sg.addColorStop(0, 'rgba(255,255,255,0.7)'); sg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = sg; g.fillRect(x - 10, y - 10, 20, 20); }   // glints
+    });
+  } else if (mat === 'Slate' && PBR) {   // dark split stone: cloudy, flecked, a few pale veins
+    t = canvasTex(512, (g, S) => {
+      g.fillStyle = base; g.fillRect(0, 0, S, S); blotches(g, S, 90, R, 0.2, 0.09, 80); speckle(g, S, 14000, R, 0.12, 2);
+      for (let v = 0; v < 7; v++) { g.strokeStyle = `rgba(220,214,230,${0.05 + R() * 0.07})`; g.lineWidth = 1 + R() * 2; g.beginPath(); let x = R() * S, y = 0; g.moveTo(x, y); while (y < S) { x += (R() - 0.5) * 70; y += 14 + R() * 30; g.lineTo(x, y); } g.stroke(); }
+    });
+  } else if (mat === 'Leather' && PBR) {   // worn leather: rubbed lighter on the high spots, dark creases
+    t = canvasTex(512, (g, S) => {
+      g.fillStyle = base; g.fillRect(0, 0, S, S); blotches(g, S, 60, R, 0.12, 0.1, 70); speckle(g, S, 9000, R, 0.08, 2);
+      for (let v = 0; v < 26; v++) { g.strokeStyle = `rgba(20,10,6,${0.05 + R() * 0.1})`; g.lineWidth = 0.6 + R() * 0.7; g.beginPath(); let x = R() * S, y = R() * S; g.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (R() - 0.5) * 50; y += (R() - 0.5) * 30; g.lineTo(x, y); } g.stroke(); }
     });
   } else if (mat === 'Marble') {        // polished stone: pale base, soft grey veins
     t = canvasTex(512, (g, S) => {
@@ -202,7 +214,7 @@ function materialTexture(mat, color) {
 const MAT_PROPS = {
   SmoothPlastic: { roughness: 0.55 }, Plastic: { roughness: 0.6 }, Grass: { roughness: 1 },
   Asphalt: { roughness: 0.95 }, Concrete: { roughness: 0.95 }, Wood: { roughness: 0.85 },
-  WoodPlanks: { roughness: 0.75 }, Brick: { roughness: 0.95 }, RoofShingles: { roughness: 0.95 }, Slate: { roughness: 0.85 },
+  Leather: { roughness: 0.6 }, WoodPlanks: { roughness: 0.75 }, Brick: { roughness: 0.95 }, RoofShingles: { roughness: 0.95 }, Slate: { roughness: 0.85 },
   Cobblestone: { roughness: 0.92 }, LeadGlass: { roughness: 0.2, metalness: 0 }, Marble: { roughness: 0.25, metalness: 0.05 }, Sand: { roughness: 1 },
   Metal: { roughness: 0.45, metalness: 0.4 }, DiamondPlate: { roughness: 0.4, metalness: 0.5 },
   Glass: { roughness: 0.05, metalness: 0.3 }, Neon: { roughness: 1 }, Cardboard: { roughness: 0.9 },
@@ -236,6 +248,7 @@ function masonry(g, S, R, color, bump) {
           const gr = g.createLinearGradient(sx, sy, sx, sy + sh); gr.addColorStop(0, '#d8d8d8'); gr.addColorStop(0.5, '#f0f0f0'); gr.addColorStop(1, '#c4c4c4');
           g.fillStyle = gr; g.fillRect(sx, sy, sw, sh);
           g.strokeStyle = 'rgba(0,0,0,0.35)'; g.lineWidth = 6; g.strokeRect(sx, sy, sw, sh);
+          for (let q = 0; q < 34; q++) { const x_ = sx + R() * sw, y_ = sy + R() * sh, r_ = 3 + R() * 13, h = g.createRadialGradient(x_, y_, 0, x_, y_, r_), dk = R() < 0.6; h.addColorStop(0, dk ? 'rgba(40,40,40,0.42)' : 'rgba(255,255,255,0.4)'); h.addColorStop(1, dk ? 'rgba(40,40,40,0)' : 'rgba(255,255,255,0)'); g.fillStyle = h; g.fillRect(x_ - r_, y_ - r_, r_ * 2, r_ * 2); }   // pits and lumps
         } else {
           const gr = g.createLinearGradient(sx, sy, sx + sw, sy + sh);
           gr.addColorStop(0, css2(c, 1.12)); gr.addColorStop(0.55, css2(c, 1.0)); gr.addColorStop(1, css2(c, 0.8));
@@ -309,6 +322,60 @@ function goldEnv() {
   _goldEnv = new THREE.CanvasTexture(c); _goldEnv.mapping = THREE.EquirectangularReflectionMapping; _goldEnv.colorSpace = THREE.SRGBColorSpace;
   return _goldEnv;
 }
+// ---- PBR surfaces (map.pbr): every material gets a normal map, a roughness map and an occlusion map worked out from its own height field, real
+// metalness, and light reflected from the sky (scene.environment). Off for older maps, so finished stories render as before.
+
+const PBRM = {   // n: relief, r: [smoothest, roughest], ao: how dark the hollows get, m: metalness, noise: relief for materials that have no drawn texture
+  Cobblestone: { n: 2.6, r: [0.62, 1.0], ao: 1.5 }, Slate: { n: 1.0, r: [0.5, 0.95], ao: 0.9, noise: 1 }, Concrete: { n: 0.9, r: [0.75, 1.0], ao: 0.4 }, RoofShingles: { n: 1.8, r: [0.6, 0.95], ao: 1.0 }, Brick: { n: 1.8, r: [0.7, 1], ao: 1 },
+  WoodPlanks: { n: 1.5, r: [0.36, 0.78], ao: 0.9 }, Wood: { n: 1.6, r: [0.4, 0.8], ao: 0.7 }, Marble: { n: 0.1, r: [0.12, 0.34], ao: 0 }, Sand: { n: 1.3, r: [0.85, 1.0], ao: 0.5 }, Fabric: { n: 0.9, r: [0.82, 1.0], ao: 0.4 }, Burlap: { n: 1.6, r: [0.9, 1.0], ao: 0.6 },
+  Metal: { n: 0.4, r: [0.24, 0.58], ao: 0, m: 0.86 }, SmoothPlastic: { n: 0, r: [0.4, 0.66], ao: 0, noise: 1 }, Leather: { n: 0.55, r: [0.5, 0.82], ao: 0.35, noise: 2 },
+};
+const _pbrCache = new Map();
+function pbrMaps(mat, color, map) {
+  const M = PBRM[mat], key = M.noise ? mat : mat + '|' + color.join(',');
+  if (_pbrCache.has(key)) return _pbrCache.get(key);
+  const S = M.noise ? 256 : 512, H = new Float32Array(S * S);
+  if (M.noise) {       // tiling noise: slate = layered lumps, leather = a fine pebbled grain
+    const f = (x, y, q) => { const a = x / S * q, b = y / S * q, X = Math.floor(a), Y = Math.floor(b), u = smooth(a - X), v = smooth(b - Y), h = (i, j) => _h3(((i % q) + q) % q, ((j % q) + q) % q, q); return lerp(lerp(h(X, Y), h(X + 1, Y), u), lerp(h(X, Y + 1), h(X + 1, Y + 1), u), v); };
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) H[y * S + x] = M.noise === 2 ? 0.12 * f(x, y, 11) + 0.4 * Math.abs(f(x, y, 52) - 0.5) * 2 + 0.48 * Math.abs(f(x, y, 91) - 0.5) * 2 : 0.34 * f(x, y, 6) + 0.28 * f(x, y, 15) + 0.22 * f(x, y, 37) + 0.16 * f(x, y, 89);
+  } else {
+    const src = mat === 'Cobblestone' ? materialBump(mat, color).image : map.image, c = document.createElement('canvas'); c.width = c.height = S;
+    const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(src, 0, 0, S, S);
+    const d = g.getImageData(0, 0, S, S).data; let mean = 0;
+    for (let i = 0; i < H.length; i++) { H[i] = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) / 255; mean += H[i]; }
+    mean /= H.length; if (mat !== 'Cobblestone') for (let i = 0; i < H.length; i++) H[i] = Math.min(1, H[i] / Math.max(0.05, mean) * 0.5);
+  }
+  const W1 = S - 1, at = (x, y) => H[(y & W1) * S + (x & W1)], nd = new Uint8Array(S * S * 4), od = new Uint8Array(S * S * 4);
+  for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) {
+    const k = (y * S + x) * 4, dx = (at(x + 1, y) - at(x - 1, y)) * 2 + at(x + 1, y - 1) - at(x - 1, y - 1) + at(x + 1, y + 1) - at(x - 1, y + 1), dy = (at(x, y + 1) - at(x, y - 1)) * 2 + at(x - 1, y + 1) - at(x - 1, y - 1) + at(x + 1, y + 1) - at(x + 1, y - 1);
+    const nx = -dx, ny = dy, l = Math.hypot(nx, ny, 1); nd[k] = (nx / l * 0.5 + 0.5) * 255; nd[k + 1] = (ny / l * 0.5 + 0.5) * 255; nd[k + 2] = (1 / l * 0.5 + 0.5) * 255; nd[k + 3] = 255;
+    const h = at(x, y), near = (at(x - 5, y) + at(x + 5, y) + at(x, y - 5) + at(x, y + 5) + at(x - 9, y - 9) + at(x + 9, y + 9) + at(x - 9, y + 9) + at(x + 9, y - 9)) / 8;
+    od[k] = 255 * clamp01(1 - M.ao * Math.max(0, near - h)); od[k + 1] = 255 * clamp01(M.r[1] + (M.r[0] - M.r[1]) * clamp01(h * 1.1)); od[k + 2] = 255; od[k + 3] = 255;
+  }
+  const T = (a) => { const t = new THREE.DataTexture(a, S, S, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.flipY = !M.noise; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 1; t.needsUpdate = true; return t; };   // no anisotropic filtering: it costs a fifth of the frame and does not show
+  const out = { normal: M.n ? T(nd) : null, orm: T(od) };
+  _pbrCache.set(key, out);
+  return out;
+}
+function pbrUpgrade(m, mat, map, color) {
+  const M = PBRM[mat]; if (!M) return m;
+  const q = pbrMaps(mat, color, map);
+  if (q.normal) { m.normalMap = q.normal; m.normalScale.setScalar(M.n); m.bumpMap = null; }
+  m.roughness = 1; m.roughnessMap = q.orm;
+  if (M.ao) { m.aoMap = q.orm; m.aoMapIntensity = 1; }
+  if (M.m) { m.metalness = M.m; m.envMapIntensity = 1.5; }
+  return m;
+}
+function skyEnvironment(renderer, sunDir, night) {   // what shiny things mirror, and soft light from all round: sky, a bright horizon, the ground, the sun or the moon
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 0, 512);
+  for (const [u, k] of night ? [[0, '#0c1230'], [0.42, '#26345e'], [0.5, '#46507a'], [0.52, '#15182a'], [1, '#0a0b14']] : [[0, '#4f86d8'], [0.34, '#9cc4f2'], [0.49, '#f3f0e6'], [0.515, '#8d8f74'], [1, '#4c4a3a']]) gr.addColorStop(u, k);
+  g.fillStyle = gr; g.fillRect(0, 0, 1024, 512);
+  const x = (Math.atan2(sunDir.z, sunDir.x) / (2 * Math.PI) + 0.5) * 1024, y = Math.acos(sunDir.y) / Math.PI * 512, r = night ? 34 : 90;
+  const h = g.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, night ? 'rgba(220,230,255,1)' : 'rgba(255,255,250,1)'); h.addColorStop(night ? 0.3 : 0.2, night ? 'rgba(150,170,230,0.5)' : 'rgba(255,248,226,0.9)'); h.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = h; g.fillRect(0, 0, 1024, 512);
+  if (!night) for (let i = 0; i < 16; i++) { const R = rng(i + 5), X = R() * 1024, Y = 110 + R() * 110, Q = 40 + R() * 60, k = g.createRadialGradient(X, Y, 0, X, Y, Q); k.addColorStop(0, 'rgba(255,255,255,0.55)'); k.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = k; g.fillRect(X - Q, Y - Q, Q * 2, Q * 2); }
+  const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
+  const pm = new THREE.PMREMGenerator(renderer), e = pm.fromEquirectangular(t).texture; pm.dispose(); return e;
+}
 function makeMaterial(color, mat, transp) {
   const p = MAT_PROPS[mat] || MAT_PROPS.SmoothPlastic;
   const map = materialTexture(mat, color);
@@ -326,6 +393,7 @@ function makeMaterial(color, mat, transp) {
   if (mat === 'WetSnow') { m.envMap = goldEnv(); m.envMapIntensity = 0.45; m.emissive = rgb(color.map((v) => v * 0.05)); const b = materialBump('Snow', color); if (b) { m.bumpMap = b; m.bumpScale = 1.4; } }
   if (mat === 'LeadGlass') { m.emissive = new THREE.Color(1, 1, 1); m.emissiveMap = map; m.emissiveIntensity = 0.45; }   // old glass catching the sky: never a black hole
   const bump = materialBump(mat, color); if (bump) { m.bumpMap = bump; m.bumpScale = mat === 'Snow' ? 2.4 : mat === 'MeltWater' ? 0.6 : 3.0; }   // carved depth on castle stone
+  if (PBR && !(transp > 0.3)) pbrUpgrade(m, mat, map, color);
   if (transp) { m.transparent = true; m.opacity = 1 - transp; if (mat === 'Glass' || transp > 0.5) m.depthWrite = false; } // see-through glass must not hide what's inside it
   return m;
 }
@@ -418,6 +486,32 @@ const PASTRY = {
   Helix: (p, sx, sy) => { const T = p.turns || 4; class H extends THREE.Curve { getPoint(u, o = new THREE.Vector3()) { const a = u * T * 2 * Math.PI + (p.phase || 0); return o.set(Math.cos(a) * sx / 2, (u - 0.5) * sy, Math.sin(a) * sx / 2); } }
     return new THREE.TubeGeometry(new H(), T * 16, p.tube || 0.014, 6); },
 };
+// ---- noise displacement for stone (map.displace = depth in studs; props: part.disp). The faces are cut into a fine grid and pushed IN by
+// layered noise read at the world position, so blocks that touch keep meeting exactly and nothing mounted on a wall gets buried.
+const STONE = new Set(['Cobblestone', 'Slate']);
+const _h3 = (x, y, z) => { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 1274126177); h = Math.imul(h ^ (h >>> 13), 1103515245); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
+function noise3(x, y, z) {   // smooth value noise, 0..1
+  const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z), f = (t) => t * t * (3 - 2 * t), u = f(x - X), v = f(y - Y), w = f(z - Z), L = (a, b, t) => a + (b - a) * t;
+  return L(L(L(_h3(X, Y, Z), _h3(X + 1, Y, Z), u), L(_h3(X, Y + 1, Z), _h3(X + 1, Y + 1, Z), u), v), L(L(_h3(X, Y, Z + 1), _h3(X + 1, Y, Z + 1), u), L(_h3(X, Y + 1, Z + 1), _h3(X + 1, Y + 1, Z + 1), u), v), w);
+}
+const stoneNoise = (x, y, z) => { const n = 0.5 * noise3(x * 0.42, y * 0.42, z * 0.42) + 0.32 * noise3(x * 1.05 + 9, y * 1.3, z * 1.05) + 0.18 * noise3(x * 2.3, y * 2.6 + 5, z * 2.3); return Math.min(1, Math.max(0, (n - 0.24) * 1.9)); };
+const isFloor = (p) => (p.shape === 'Cylinder' ? p.size[0] < 0.9 && p.size[1] > 5 : p.size[1] < 0.9 && p.size[0] > 3 && p.size[2] > 3);
+const displaced = (p) => p.disp && (p.shape === 'Block' || p.shape === 'Cylinder' || !p.shape) && !isFloor(p) && Math.min(...p.size) > 0.35;
+const segs = (l, step) => Math.max(1, Math.min(120, Math.ceil(l / step)));
+function displaceStone(g, p, m) {
+  const P = g.attributes.position, s = p.size, v = new THREE.Vector3(), cyl = p.shape === 'Cylinder';
+  const srt = [...s].sort((a, b) => a - b), wall = !cyl && srt[1] > 2.4 * srt[0], thin = s.indexOf(srt[0]);     // a wall only wears on its two big faces (its ends must keep meeting the next block)
+  const A = Math.min(p.disp, (cyl ? s[1] : srt[0]) * 0.16);
+  for (let i = 0; i < P.count; i++) {
+    const q = [P.getX(i), P.getY(i), P.getZ(i)];
+    v.set(...q).applyMatrix4(m);
+    const d = A * stoneNoise(v.x, v.y, v.z);
+    if (cyl) { const r = Math.hypot(q[1], q[2]); if (r > s[1] * 0.49) { const k = (r - d) / r; q[1] *= k; q[2] *= k; } }
+    else for (let a = 0; a < 3; a++) if ((!wall || a === thin) && Math.abs(Math.abs(q[a]) - s[a] / 2) < 1e-4) q[a] -= Math.sign(q[a]) * d * (a === 1 && !wall ? 0.35 : 1);
+    P.setXYZ(i, ...q);
+  }
+  g.computeVertexNormals();
+}
 function partGeometry(p) {
   let g;
   const [sx, sy, sz] = p.size;
@@ -428,7 +522,7 @@ function partGeometry(p) {
     g = new THREE.LatheGeometry(pts, 40); g.scale(sx, sy, sz);
   }
   else if (p.shape === 'Cylinder') {
-    g = new THREE.CylinderGeometry(sy / 2, sy / 2, sx, p.seg || Math.max(20, Math.min(64, Math.round(sy * 2))));
+    g = new THREE.CylinderGeometry(sy / 2, sy / 2, sx, p.seg || Math.max(20, Math.min(64, Math.round(sy * (displaced(p) ? 3.6 : 2)))), displaced(p) ? segs(sx, 0.8) : 1);
     const uv = g.attributes.uv, n = g.attributes.normal;     // textures at the same scale as on blocks (1 tile = 8 studs), not stretched round a tower
     for (let i = 0; i < uv.count; i++) { if (Math.abs(n.getY(i)) < 0.5) uv.setXY(i, uv.getX(i) * Math.PI * sy / 8, uv.getY(i) * sx / 8); else uv.setXY(i, uv.getX(i) * sy / 8, uv.getY(i) * sy / 8); }
     g.rotateZ(-Math.PI / 2);
@@ -443,19 +537,19 @@ function partGeometry(p) {
     g = new THREE.LatheGeometry(pts, 20); g.scale(sx, sy, sz);
   }
   else if (p.shape === 'Rock') {   // a real stone: a lumpy, chipped, faceted solid (p.seed varies it), Studio: a Rock-material ball
-    g = new THREE.IcosahedronGeometry(0.5, 3);
+    g = new THREE.IcosahedronGeometry(0.5, 11);
     const pos = g.attributes.position, sd = (p.seed || 1) * 1.7, v = new THREE.Vector3();
     const n3 = (x, y, z) => Math.sin(x * 3.1 + sd) * Math.sin(y * 2.7 + sd * 1.3) * Math.sin(z * 3.3 + sd * 0.7);
     for (let i = 0; i < pos.count; i++) {
       v.fromBufferAttribute(pos, i).normalize();
-      let r = 0.5 * (1 + 0.22 * n3(v.x * 2, v.y * 2, v.z * 2) + 0.1 * n3(v.x * 5 + 1, v.y * 5, v.z * 5 - 2) + 0.05 * n3(v.x * 11, v.y * 11 + 3, v.z * 11));
+      let r = 0.5 * (1 + 0.22 * n3(v.x * 2, v.y * 2, v.z * 2) + 0.1 * n3(v.x * 5 + 1, v.y * 5, v.z * 5 - 2) + 0.05 * n3(v.x * 11, v.y * 11 + 3, v.z * 11) + 0.11 * (noise3(v.x * 3.4 + sd, v.y * 3.4, v.z * 3.4) - 0.5) + 0.06 * (noise3(v.x * 8 + sd, v.y * 8, v.z * 8) - 0.5) + 0.03 * (noise3(v.x * 17, v.y * 17 + sd, v.z * 17) - 0.5));   // noise displacement: lumps, pits, grain
       const flat = Math.max(0, -v.y - 0.55); r *= 1 - flat * 0.9;                       // a flatter base it rests on
       for (const [cx, cy, cz] of [[0.8, 0.5, 0.3], [-0.6, 0.6, -0.5], [0.1, -0.2, 0.95]]) {   // a few chipped-off planes
         const d = v.x * cx + v.y * cy + v.z * cz; if (d > 0.82) r *= 1 - (d - 0.82) * 1.4;
       }
       pos.setXYZ(i, v.x * r, v.y * r, v.z * r);
     }
-    g = g.toNonIndexed(); g.computeVertexNormals(); g.scale(sx, sy, sz);                 // flat facets, like split stone
+    g = toCreasedNormals(g.index ? g.toNonIndexed() : g, 24 * DEG); g.scale(sx, sy, sz);                 // soft where it is worn, sharp where it split
   }
   else if (p.shape === 'Lathe') {  // a turned shape about Y from a profile [[r, y], ...] (unit: r <= 0.5, y -0.5..0.5): bowls, buckets, sacks, coins
     let pr = p.profile.map(([r, y]) => new THREE.Vector2(Math.max(0.0001, r), y));
@@ -486,12 +580,23 @@ function partGeometry(p) {
     { const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 8, uv.getY(i) / 8); }
     g = toCreasedNormals(g.index ? g.toNonIndexed() : g, 40 * DEG);
   }
+  else if (p.shape === 'Ribbon') {   // a strip of cloth: swept smoothly along p.path ([[x, y, z], ...], about pos), p.ups = which way its face looks at each point, p.w = width. Use with double: true
+    const C = new THREE.CatmullRomCurve3(p.path.map((q) => new THREE.Vector3(...q))), N = p.path.length * 7, ps = [], uv = [], ix = [], T = new THREE.Vector3(), U = new THREE.Vector3(), S = new THREE.Vector3(), L = C.getLength();
+    for (let i = 0; i <= N; i++) {
+      const u = i / N, c = C.getPoint(u), k = u * (p.path.length - 1), a = Math.min(p.path.length - 2, Math.floor(k)); C.getTangent(u, T);
+      const ua = (p.ups || [[0, 1, 0]])[Math.min(a, (p.ups || [0]).length - 1)], ub = (p.ups || [[0, 1, 0]])[Math.min(a + 1, (p.ups || [0]).length - 1)];
+      U.set(...ua).lerp(new THREE.Vector3(...ub), k - a); S.crossVectors(T, U).normalize(); U.crossVectors(S, T).normalize();
+      for (let j = 0; j <= 4; j++) { const v = j / 4 - 0.5, cup = 0.07 * p.w * Math.sin(u * L * 5 + 1) * (v * v * 4 - 0.5); ps.push(c.x + S.x * v * p.w + U.x * cup, c.y + S.y * v * p.w + U.y * cup, c.z + S.z * v * p.w + U.z * cup); uv.push(u * L / 8 * 2.5, v * p.w / 8 * 2.5); }
+      if (i) for (let j = 0; j < 4; j++) { const q = (i - 1) * 5 + j; ix.push(q, q + 1, q + 5, q + 1, q + 6, q + 5); }
+    }
+    g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(ps, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals();
+  }
   else if (PASTRY[p.shape]) g = PASTRY[p.shape](p, sx, sy, sz);
   else if (p.shape === 'Torus') {  // a ring in the XY plane (axis Z): p.tube = tube radius (unit), p.arc = degrees (default a full ring)
     g = new THREE.TorusGeometry(0.5, p.tube ?? 0.1, 12, p.seg || 40, (p.arc ?? 360) * DEG); g.scale(sx, sy, sz);
   }
   else {
-    g = new THREE.BoxGeometry(sx, sy, sz);
+    g = displaced(p) ? new THREE.BoxGeometry(sx, sy, sz, segs(sx, 0.75), segs(sy, 0.75), segs(sz, 0.75)) : new THREE.BoxGeometry(sx, sy, sz);
     const uv = g.attributes.uv, n = g.attributes.normal;
     for (let i = 0; i < uv.count; i++) {
       const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i));
@@ -499,11 +604,12 @@ function partGeometry(p) {
       uv.setXY(i, uv.getX(i) * w / 8, uv.getY(i) * h / 8);
     }
   }
-  if (g.index) g = g.toNonIndexed();
   const m = new THREE.Matrix4().compose(
     new THREE.Vector3(...p.pos),
     new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rot || [0, 0, 0]).map((d) => d * DEG), 'XYZ')),
     new THREE.Vector3(1, 1, 1));
+  if (displaced(p)) displaceStone(g, p, m);
+  if (g.index) g = g.toNonIndexed();
   g.applyMatrix4(m);
   return g;
 }
@@ -513,7 +619,8 @@ const IMAGES = {};   // picture URL -> loaded <img>, filled in init() before any
 function signPlane(p) {
   const [sx, sy, sz] = p.size, face = p.text.face || 'Front';
   const top0 = face === 'Top';
-  const c = document.createElement('canvas'); c.width = 512; c.height = Math.max(8, Math.round(512 * (top0 ? sz : sy) / sx));
+  const W0 = p.text.res || 512;   // res: sharper pictures for close-ups (book pages)
+  const c = document.createElement('canvas'); c.width = W0; c.height = Math.max(8, Math.round(W0 * (top0 ? sz : sy) / sx));
   const g = c.getContext('2d');
   if (p.text.bg !== null) { g.fillStyle = css(p.text.bg || p.color || [255, 255, 255]); g.fillRect(0, 0, c.width, c.height); }
   if (p.text.image && IMAGES[p.text.image]) g.drawImage(IMAGES[p.text.image], 0, 0, c.width, c.height);   // a picture (photo, poster)
@@ -526,6 +633,11 @@ function signPlane(p) {
   const lit = p.text.screen;   // text.screen: a phone / tablet / monitor that lights itself: true colours day and night, right to the edge
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * (lit ? 1 : 0.96), (top ? sz : sy) * (lit ? 1 : 0.92)), lit ? new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(lit, lit, lit), fog: false, polygonOffset: true, polygonOffsetFactor: -2 }) : new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, transparent: p.text.bg === null, depthWrite: p.text.bg !== null, polygonOffset: true, polygonOffsetFactor: -2,
     emissive: p.text.glow ? 0xffffff : 0x000000, emissiveMap: p.text.glow ? tex : null, emissiveIntensity: p.text.glow || 0 }));   // text.glow: stained glass, glowing marks
+  if (p.text.bend) {   // a book page: rises out of the gutter and falls away to the outer edge. bend = {h, s: -1 | 1 (the side of the spine it lies on), inv: the back of a leaf}
+    const { h: bh, s: bs, inv } = p.text.bend, w = sx, bg = new THREE.PlaneGeometry(w, sz, 28, 1), bp = bg.attributes.position;
+    for (let i = 0; i < bp.count; i++) { const u = 0.5 - (inv ? -1 : 1) * bs * bp.getX(i) / w; bp.setZ(i, (inv ? -1 : 1) * bh * (1 - Math.exp(-7 * u)) * (1 - 0.5 * u)); }
+    bg.computeVertexNormals(); plane.geometry = bg;
+  }
   const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rot || [0, 0, 0]).map((d) => d * DEG), 'XYZ'));
   const off = new THREE.Vector3(0, top ? sy / 2 + 0.01 : 0, top ? 0 : (back ? 1 : -1) * (sz / 2 + 0.02)).applyQuaternion(q);
   plane.position.set(p.pos[0] + off.x, p.pos[1] + off.y, p.pos[2] + off.z);
@@ -540,7 +652,9 @@ function buildMap(scene, map) {
   for (const p of map.parts) if (p.name && p.name.startsWith('LampHead')) out.lamps.push(p.pos);
   for (const p of map.parts) {
     if (p.name === 'Baseplate') continue;
-    const key = `${p.color.join(',')}|${p.mat}|${p.transp || 0}|${p.noShadow ? 1 : 0}|${p.dside ? 1 : 0}|${p.nofog ? 1 : 0}`;
+    if (map.displace && STONE.has(p.mat) && !p.flat) p.disp = map.displace;
+    const cell = map.chunk ? `${Math.floor(p.pos[0] / map.chunk)},${Math.floor(p.pos[2] / map.chunk)}|` : '';   // map.chunk: one mesh per square, so sets that are out of view are not drawn at all
+    const key = `${cell}${p.color.join(',')}|${p.mat}|${p.transp || 0}|${p.noShadow ? 1 : 0}|${p.dside ? 1 : 0}|${p.nofog ? 1 : 0}`;
     if (!groups.has(key)) groups.set(key, { p, geoms: [] });
     groups.get(key).geoms.push(partGeometry(p));
   }
@@ -549,8 +663,9 @@ function buildMap(scene, map) {
     if (p.dside) mesh.material.side = THREE.DoubleSide;   // domes / barriers seen from inside too
     if (p.nofog) mesh.material.fog = false;               // the star sky: no fog greying it
     mesh.userData.label = 'map#' + p.color.map((c) => (c | 0).toString(16).padStart(2, '0')).join('') + '#' + p.mat;
-    mesh.castShadow = !p.noShadow && p.mat !== 'Glass';
+    mesh.castShadow = !p.noShadow && p.mat !== 'Glass' && !(PBR && (p.mat === 'Neon' || p.transp > 0.3));   // light sources and see-through things throw no shadow
     mesh.receiveShadow = true;
+    if (PBR && !p.transp) mesh.layers.enable(1);          // drawn in the depth pass first
     scene.add(mesh);
     if (p.mat === 'Glass' && !p.transp) out.glass.push(mesh);
     if (p.mat === 'Neon') out.neon = (out.neon || []).concat(mesh);
@@ -1196,6 +1311,9 @@ export async function init() {
     for (const k in story.actors || {}) for (const L of story.actors[k].layers || []) if (L.img) urls.add(L.img);   // layer pictures (Path marks, badges)
     await Promise.all([...urls].map((u) => new Promise((res) => { const im = new Image(); im.onload = () => { IMAGES[u] = im; res(); }; im.onerror = res; im.src = u; })));
   }
+  PBR = !!(map.pbr || look.pbr);
+  const envs = PBR ? [skyEnvironment(renderer, sunDir, false), skyEnvironment(renderer, sunDir, true)] : null;
+  if (envs) scene.environment = envs[0];
   const mapInfo = buildMap(scene, map);   // after the pictures are loaded: map signs draw them
 
   const hemi = new THREE.HemisphereLight(0xcfe0ff, 0x6b6a4a, look.ambient || 0.9);
@@ -1206,6 +1324,7 @@ export async function init() {
   sun.shadow.camera.left = -45; sun.shadow.camera.right = 45; sun.shadow.camera.top = 45; sun.shadow.camera.bottom = -45;
   sun.shadow.camera.near = 1; sun.shadow.camera.far = 300;
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 2.5;
+  if (PBR) { for (const k of ['left', 'bottom']) sun.shadow.camera[k] = -52; for (const k of ['right', 'top']) sun.shadow.camera[k] = 52; sun.shadow.bias = -0.0003; sun.shadow.normalBias = 0.04; }
   scene.add(sun); scene.add(sun.target);
 
   // ---- lighting presets (story actions {a:'light', preset, d}); 'day' is the story's look
@@ -1233,6 +1352,11 @@ export async function init() {
   PRESETS.sunset = { ...PRESETS.dusk, night: 0.16, sun: 2.5, sunCol: new THREE.Color(1.0, 0.6, 0.34), amb: 0.95, sky: new THREE.Color(0xffc9a0), gnd: new THREE.Color(0x5a4038), fog: new THREE.Color(0.9, 0.62, 0.46), near: 90, far: 480, exp: 1.02, lamps: 0, fill: 0.3 };
   PRESETS.hushnight = { ...PRESETS.latenight, sun: 0.62, amb: 0.42, exp: 0.98, lamps: 0.03, fill: 0.2 };
   PRESETS.memoryin = { ...PRESETS.memory, amb: 0.55, exp: 0.72 };
+  // rooms with real window openings: low sun (or moon) coming in from +X, so the window bars fall across the floor
+  PRESETS.hallday = { ...PRESETS.day, sun: 5.2, sunCol: new THREE.Color(1.0, 0.84, 0.62), sunDir: [0.78, 0.6, 0.18], amb: 0.62, sky: new THREE.Color(0xd8e2f4), gnd: new THREE.Color(0x7a6650), exp: 1.18, env: 0.4 };
+  PRESETS.hallmoon = { ...PRESETS.nightin, sun: 2.0, sunCol: new THREE.Color(0.56, 0.68, 1.0), sunDir: [0.78, 0.6, 0.18], amb: 0.34, exp: 1.05, env: 0.12 };
+  PRESETS.altarnight = { ...PRESETS.night, sun: 0.7, amb: 0.85, fill: 0.3, exp: 1.35, env: 0.16 };   // under the stars: the fires and the glowing mark do the work
+  for (const p of Object.values(PRESETS)) { p.env = p.env ?? (p.night > 0.5 ? 0.13 : 0.42); if (PBR) p.amb *= 0.78; }
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
   PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.latenight.mist = 0.35; PRESETS.sunset.mist = 0.2; PRESETS.hushnight.mist = 0.2; PRESETS.memoryin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
   const lightKeys = story.actions.filter((a) => a.a === 'light').sort((a, b) => a.t - b.t);
@@ -1244,7 +1368,7 @@ export async function init() {
     let cur = PRESETS[story.lighting?.preset || 'day'], prev = cur, u = 1;
     for (const k of lightKeys) if (k.t <= t) { prev = cur; cur = PRESETS[k.preset]; u = clamp01((t - k.t) / (k.d || 0.01)); }
     const L = (a, b) => lerp(a, b, smooth(u)), C = (a, b) => a.clone().lerp(b, smooth(u));
-    return { fill: L(prev.fill ?? 1, cur.fill ?? 1), gold: L(prev.gold, cur.gold), night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist), memory: L(prev.memory, cur.memory) };
+    return { env: L(prev.env, cur.env), sunDir: cur.sunDir, fill: L(prev.fill ?? 1, cur.fill ?? 1), gold: L(prev.gold, cur.gold), night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist), memory: L(prev.memory, cur.memory) };
   }
 
   // ---- props: story.props {id: {model, pos:[x,y,z], yaw, scale, visible, colors, hover:{amp,freq}, flap:{amp,freq}, light}}
@@ -1647,7 +1771,7 @@ export async function init() {
     for (const e of fxKeys) {
       const life = e.d || 1, lt0 = t - e.t;
       if (lt0 < 0 || lt0 > life + 1.2) continue;
-      if (e.kind === 'coinrain' || e.kind === 'candyrain' || e.kind === 'debris' || e.kind === 'rain') continue;   // 3D pieces: updateRain / updateDebris
+      if (e.kind === 'coinrain' || e.kind === 'candyrain' || e.kind === 'debris' || e.kind === 'rain' || e.kind === 'ps') continue;   // 3D pieces: updateRain / updateDebris
       if (e.kind === 'drips') {   // water dripping off a prop for the whole span: drops fall from local points to its floor
         const P = props[e.at.prop]; if (!P || !P.holder.visible) continue;
         const pts = e.points || [[0, 1, 0]], n = e.n || 24, base = propWorld(e.at.prop, [0, 0, 0]).y, G = 38;
@@ -1896,17 +2020,43 @@ export async function init() {
   // stays the same). The count is rounded up to a few fixed sizes: each new count makes three.js compile every shader again.
   const pointLights = []; scene.traverse((o) => { if (o.isPointLight && o !== camFill) pointLights.push(o); });
   const LIGHT_STEPS = [2, 5, 9, 14, 20, 999], _fr = new THREE.Frustum(), _lsp = new THREE.Sphere(), _pm = new THREE.Matrix4();
+  // ---- shadows from torches, candles and lamps: the two lamps that matter most in a shot hand their light to two shadow-casting stand-ins (a
+  // fixed number, so the shaders never have to be rebuilt; picked once per shot, so shadows never jump in the middle of it)
+  const _sd = new THREE.Vector3(), _sx = new THREE.Vector3(), _sy = new THREE.Vector3(), rigs = [], lampPick = new Map();
+  if (PBR) for (let i = 0; i < (look.lampShadows ?? 2); i++) {
+    const l = new THREE.PointLight(0xffffff, 0, 30, 1.2); l.castShadow = true; l.shadow.mapSize.setScalar(look.shadow && look.shadow < 4096 ? 256 : 512);
+    l.shadow.camera.near = 1.1; l.shadow.bias = -0.004; l.shadow.normalBias = 0.06; l.shadow.radius = 3; scene.add(l); rigs.push(l);
+  }
+  const _wp = new THREE.Vector3();
+  function pickShadowLamps(shot, t) {
+    let pick = lampPick.get(shot);
+    if (!pick) {
+      const L0 = resolveLook(shot.from.look, t).lerp(resolveLook(shot.to.look, t), 0.5);
+      pick = pointLights.map((l) => { l.updateWorldMatrix(true, false); const d = _wp.setFromMatrixPosition(l.matrixWorld).distanceTo(L0); return [l.intensity * Math.max(0, 1 - d / (l.distance || 60)) ** 2 / (d + 3), l]; }).filter((q) => q[0] > 0.02).sort((a, b) => b[0] - a[0]).slice(0, rigs.length).map((q) => q[1]);
+      lampPick.set(shot, pick);
+    }
+    rigs.forEach((r, i) => {
+      const l = pick[i]; r.userData.of = l || null;
+      if (!l || !(l.intensity > 0)) { r.intensity = 0; r.userData.of = null; return; }
+      r.position.setFromMatrixPosition(l.matrixWorld); r.position.y += 0.75;           // out of its own cup or holder
+      r.color.copy(l.color); r.intensity = l.intensity; r.distance = l.distance; r.decay = l.decay; r.shadow.camera.far = l.distance || 60; r.shadow.camera.updateProjectionMatrix();
+    });
+  }
   function cullLights() {
-    if (window.NO_LIGHT_CULL) { for (const l of pointLights) l.visible = true; return; }
+    if (window.NO_LIGHT_CULL && !rigs.length) { for (const l of pointLights) l.visible = true; return; }
     camera.updateMatrixWorld(true); _fr.setFromProjectionMatrix(_pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     const on = [], idle = [];
-    for (const l of pointLights) { l.updateWorldMatrix(true, false); _lsp.center.setFromMatrixPosition(l.matrixWorld); _lsp.radius = l.distance || 1e6; (l.intensity > 0 && _fr.intersectsSphere(_lsp) ? on : idle).push(l); }
+    const taken = new Set(rigs.map((r) => r.userData.of));
+    for (const l of pointLights) { if (taken.has(l)) { l.visible = false; continue; } l.updateWorldMatrix(true, false); _lsp.center.setFromMatrixPosition(l.matrixWorld); _lsp.radius = l.distance || 1e6; (l.intensity > 0 && _fr.intersectsSphere(_lsp) ? on : idle).push(l); }
     const want = LIGHT_STEPS.find((n) => n >= on.length);
     for (const l of on) l.visible = true;
     idle.forEach((l, i) => { l.visible = on.length + i < want; });
   }
 
-  let lastT = 0;
+  const particles = createParticles(scene, story, { propWorld, actorState: (id, tt) => actorState(tracks[id], tt), scale: (id) => actors[id].scale || 1,
+    head: (id) => { actors[id].head.updateWorldMatrix(true, false); return actors[id].head.matrixWorld; } }, map.particles || []);
+  let lastT = 0, lastFr = -9, lastShot = null;
+  const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
   function renderFrame(t) {
     setFoliageTime(t);
     lastT = t;
@@ -1916,6 +2066,7 @@ export async function init() {
     hemi.intensity = lt.amb; hemi.color.copy(lt.sky); hemi.groundColor.copy(lt.gnd);
     scene.fog.color.copy(lt.fog); scene.fog.near = lt.near; scene.fog.far = lt.far;
     renderer.toneMappingExposure = lt.exp;
+    if (envs) { scene.environment = envs[lt.night > 0.5 ? 1 : 0]; scene.environmentIntensity = lt.env; }
     for (const m of mistSprites) {
       const u = m.userData;
       m.position.set(u.x + Math.sin(t * u.sp + u.ph) * 1.6, u.y + Math.sin(t * 0.4 + u.ph) * 0.15, u.z + Math.cos(t * u.sp * 0.7 + u.ph) * 1.2);
@@ -2101,12 +2252,28 @@ export async function init() {
     if (kick) camera.rotateZ(kick * 0.035 * Math.sin(t * 53 + 0.7));   // impacts rattle the frame (a little roll), not only slide it
     camFill.position.copy(camera.position); { const dd = camera.position.distanceTo(lk); camFill.intensity = Math.min(260, 1.6 * dd * dd) * lt.night * (lt.fill ?? 1); } // same gentle fill at any distance
     sun.target.position.copy(lk);
-    sun.position.copy(lk).addScaledVector(sunDir, 150);
+    const sD = lt.sunDir ? _sd.set(...lt.sunDir).normalize() : sunDir;
+    if (PBR) {   // move the shadow map in whole texels: shadow edges stay still while the camera moves
+      const tx = 104 / sun.shadow.mapSize.x, X = _sx.crossVectors(_sy.set(0, 1, 0), sD).normalize(), Y = _sy.crossVectors(sD, X).normalize(), a = lk.dot(X), b = lk.dot(Y);
+      sun.target.position.addScaledVector(X, Math.round(a / tx) * tx - a).addScaledVector(Y, Math.round(b / tx) * tx - b);
+    }
+    sun.position.copy(sun.target.position).addScaledVector(sD, 150);
+    if (PBR) pickShadowLamps(shot, t);
 
     updateStatueCams();
     cullLights();
     if (window.noDraw) { scene.updateMatrixWorld(true); return null; }   // overlap / state checks only need positions, not pictures
-    renderer.render(scene, camera);
+    particles.update(t, camera);
+    if (PBR) {
+      // the lamps' shadow cubes are redrawn every second frame (nobody sees a 1/30 s lag), always after a jump in time
+      const fr = Math.round(t * 30), fresh = fr !== lastFr + 1 || shot !== lastShot || fr % 2 === 0; lastFr = fr; lastShot = shot;
+      for (const r of rigs) { r.shadow.autoUpdate = false; if (fresh) r.shadow.needsUpdate = true; }
+      // depth first: the room's depth is laid down with an empty material, so every pixel is lit only once
+      const bgAuto = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
+      scene.overrideMaterial = depthOnly; camera.layers.set(1); renderer.render(scene, camera);
+      scene.overrideMaterial = null; camera.layers.set(0); renderer.shadowMap.autoUpdate = bgAuto;
+      renderer.autoClear = false; renderer.render(scene, camera); renderer.autoClear = true;
+    } else renderer.render(scene, camera);
 
     // grade: warm, punchy, a little bloom (like the reference frames)
     og.filter = (look.grade || 'saturate(1.18) contrast(1.08) sepia(0.12)') + (lt.spook > 0.01 ? ` saturate(${1 - 0.38 * lt.spook}) hue-rotate(${-10 * lt.spook}deg) contrast(${1 + 0.1 * lt.spook})` : '') + (lt.memory > 0.01 ? ` sepia(${0.55 * lt.memory}) brightness(${1 + 0.06 * lt.memory})` : '');
@@ -2140,6 +2307,7 @@ export async function init() {
   }
 
   window.renderFrame = renderFrame;
+  window.__dbg = { renderer, scene, sun, rigs };   // for profiling
   window.storyInfo = { duration: story.duration, fps: story.fps, title: story.title };
   // QA helper: where every actor and visible prop is at time t (after renderFrame(t))
   // QA helper: bodies passing through each other at the current frame (call after renderFrame(t)).

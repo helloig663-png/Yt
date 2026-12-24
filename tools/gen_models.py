@@ -1662,6 +1662,10 @@ _s117.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '.
 from bday_models import add_models as _add_s12
 _add_s12(M, P)         # story 12 Birthday Song: curtain windows, radio, ice cream truck, cakes, syrup, hose, parrot, calendar + promise, doctor's bag, the cure
 
+_s117.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'stories', '13_series117_part2'))
+from p2_models import add_models as _add_s13
+_add_s13(M, P)         # Series 117 Part 2: the oldest Book of Paths, the forbidden gate, Kai's lantern and notebook, the bandages
+
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from zfight_fix import fix_zfighting

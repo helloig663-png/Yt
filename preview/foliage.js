@@ -1,6 +1,6 @@
 // Instanced foliage: map.foliage = [{kind: 'crown' | 'grass' | 'fallen', ...}] (kept apart from map.parts: the round 'core' parts
 // under a crown stay as the fallback in Roblox Studio and as the dark inside here).
-//   crown  {look: 'blossom' | 'leaf', lumps: [[x,y,z, rx,ry,rz], ...], n, size, colors: [[r,g,b], ...], seed}
+//   crown  {look: 'blossom' | 'leaf' | 'needle', lumps: [[x,y,z, rx,ry,rz], ...], n, size, colors: [[r,g,b], ...], seed}
 //          n little cards of blossom / leaves lying on the surface of the lumps (never inside another lump), tips swaying a little
 //   grass  {area: [x0,x1,z0,z1], holes: [[x0,x1,z0,z1], ...], density (tufts per square stud), h, y, color, seed}
 //   bouquet {stems: [[x0,y0,z0, x1,y1,z1, radius], ...], blooms: [[type, x,y,z, nx,ny,nz, size, [r,g,b]], ...], leaves: [[x,y,z, yaw, tilt, length, width, [r,g,b]], ...]}
@@ -26,8 +26,17 @@ function card(look) {   // a sprig: several blossoms or leaves on one card. rgb 
     g.strokeStyle = 'rgba(255,255,255,0.45)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(0, r * 0.95); g.lineTo(0, -r * 0.8); g.stroke();
     g.restore();
   };
+  if (look === 'needle') {   // a fir sprig: one main twig, side twigs, needles both ways
+    const twig = (x, y, a, l) => {
+      const dx = Math.sin(a), dy = -Math.cos(a); g.lineCap = 'round';
+      for (let q = 0; q < l; q += 3.1) for (const sd of [-1, 1]) { const px = x + dx * q, py = y + dy * q, b = a + sd * (0.85 + R() * 0.25), nl = 19 * (1 - 0.45 * q / l) * (0.8 + R() * 0.4), v = 130 + R() * 125 | 0; g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = 3.2; g.beginPath(); g.moveTo(px, py); g.lineTo(px + Math.sin(b) * nl, py - Math.cos(b) * nl); g.stroke(); }
+      g.strokeStyle = 'rgb(120,96,78)'; g.lineWidth = 3.4; g.beginPath(); g.moveTo(x, y); g.lineTo(x + dx * l, y + dy * l); g.stroke();
+    };
+    for (const [u, sd, l] of [[0.1, -1, 96], [0.1, 1, 96], [0.32, -1, 88], [0.32, 1, 88], [0.54, -1, 66], [0.54, 1, 66]]) twig(S / 2, S * 0.94 - u * S * 0.86, sd * 0.95, l);
+    twig(S / 2, S * 0.95, 0, S * 0.84);
+  }
   const spots = [];
-  const n = look === 'blossom' ? 13 : 24;
+  const n = look === 'needle' ? 0 : look === 'blossom' ? 13 : 24;
   for (let i = 0; i < n; i++) { const a = i * 2.399963, q = Math.sqrt((i + 0.4) / n) * S * 0.36; spots.push([S / 2 + Math.cos(a) * q + (R() - 0.5) * 12, S / 2 + Math.sin(a) * q + (R() - 0.5) * 12]); }
   spots.reverse();     // the middle ones on top
   spots.forEach(([x, y], i) => {
@@ -182,7 +191,7 @@ export function buildFoliage(scene, list) {
   const sprig = new THREE.PlaneGeometry(1, 1, 2, 2);                       // a bowed card, cupped round the crown
   { const p = sprig.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, -0.55 * (p.getX(i) ** 2 + p.getY(i) ** 2)); }
   const shape = new THREE.Shape(); shape.moveTo(0, -0.5); shape.bezierCurveTo(-0.6, -0.1, -0.5, 0.5, -0.1, 0.5); shape.lineTo(0, 0.38); shape.lineTo(0.1, 0.5); shape.bezierCurveTo(0.5, 0.5, 0.6, -0.1, 0, -0.5);
-  const geo = { grass: tuft(), petal: new THREE.ShapeGeometry(shape, 3), blossom: sprig, leaf: sprig, stem: new THREE.CylinderGeometry(1, 1.15, 1, 7), eye: new THREE.SphereGeometry(0.13, 12, 7).scale(1, 0.55, 1).translate(0, 0.03, 0), long: longLeaf(),
+  const geo = { grass: tuft(), petal: new THREE.ShapeGeometry(shape, 3), blossom: sprig, leaf: sprig, needle: sprig, stem: new THREE.CylinderGeometry(1, 1.15, 1, 7), eye: new THREE.SphereGeometry(0.13, 12, 7).scale(1, 0.55, 1).translate(0, 0.03, 0), long: longLeaf(),
     daisy: FLOWERS.daisy(), cosmos: FLOWERS.cosmos(), rose: FLOWERS.rose(), tulip: FLOWERS.tulip() };
   const REAL = new Set(['stem', 'eye', 'long', 'daisy', 'cosmos', 'rose', 'tulip']);     // real shapes: they keep their own normals
   const mats = {};
@@ -196,7 +205,7 @@ export function buildFoliage(scene, list) {
     items.forEach((it, i) => { im.setMatrixAt(i, it.M); im.setColorAt(i, it.c); if (it.nrm) nr.set([it.nrm.x, it.nrm.y, it.nrm.z], i * 3); });
     if (!REAL.has(look)) g.setAttribute('aN', new THREE.InstancedBufferAttribute(nr, 3));
     im.computeBoundingSphere();
-    im.castShadow = look === 'blossom' || look === 'leaf' || REAL.has(look); im.receiveShadow = true;
+    im.castShadow = look === 'blossom' || look === 'leaf' || look === 'needle' || REAL.has(look); im.receiveShadow = true;
     im.userData.label = 'foliage:' + look;
     scene.add(im); total += items.length;
   }

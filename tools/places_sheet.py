@@ -44,6 +44,8 @@ def main():
             actions.append({'t': 0, 'a': 'face', 'actor': aid, 'face': a['face']})
         if a.get('h'):   # standing on something (a plinth)
             actions.append({'t': 0, 'a': 'place', 'actor': aid, 'pos': [a['start'][0], a['start'][1]], 'yaw': a['start'][2], 'h': a['h']})
+    for e in spec.get('fx', []):                               # particle emitters to show running
+        actions.append({'t': -30, 'd': 999, 'a': 'fx', 'kind': 'ps', **e})
     base = json.load(open(os.path.join(ROOT, 'stories', '03_last_words', 'story.json')))
     look = dict(base['look'])
     look.update(spec.get('look', {}))

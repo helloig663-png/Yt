@@ -150,6 +150,21 @@ Look of the school: **magic academy** (user's call): capes lined in Path colours
   - Characters speak only a few short lines, always with moving mouths.
   - Cliffhanger into Part 3: Draven kneels under the stars and reports Ren to the Destruction Sovereign ("I found him"), who then wants Ren captured.
 
+## Part 2 kit (props, places, look) - `stories/13_series117_part2/`
+**Look upgrade for the whole academy (user, Part 2):** instanced foliage for every tree, pine, hedge, vine, flower and lawn (`tools/academy_foliage.py`), noise
+displacement on all stone (`map.displace`), PBR surfaces (`map.pbr`: normal + roughness + occlusion maps, sky reflections), shadow mapping from the sun AND the
+two main lamps of a shot, and a particle system (`preview/particles.js`, `map.particles` + story `{a:'fx', kind:'ps', type, t, d, at}`). Part 1's places have it too.
+**Places** (`tools/academy_part2.py`, coordinates in its docstring; sheets `places_a.jpg`, `places_b.jpg`):
+- HALLWAY (x -300): vaulted, windows on +X, classroom doors, notice board, suits of armour, a dark side passage at z 12.75 where Kai watches.
+- CLASSROOM (x -385): "The six Paths" blackboard, nine desks, shelves of potions, turning orrery, Mr Sable's doorway in the back wall (x +7).
+- ERUDITION TOWER (x -470): round reading room, stone stairs up the -X side (`stair_h(angle)`: Draven's shadow), way out on -Z (prop `tower_door`), the
+  FORBIDDEN ARCHIVE behind the iron gate on +Z (prop `forbidden_gate` at z 18), book pedestal at z 24.6, top y 3.6.
+- DESTRUCTION ALTAR (-670, -14), inside the star sky: look +Z and the Destruction Sovereign fills the sky.
+- Light presets: `hallday` (sun through the windows), `hallmoon` (night indoors), `altarnight`.
+**Props** (`p2_models.py`, sheet `props.jpg`): oldbook_closed (six gems round an EMPTY seventh socket), oldbook_0 / _1 / _2 (limb `page` turns), oldbook_torn
+("Enigmata"), forbidden_gate + gate_chain + padlock_open, tower_door, kai_lantern (blue flame), kai_notebook, bandage_roll / _strip / _heap.
+**Magic** (particles): `enigma` + `hush` on the mark, `memory` with `to` = gold sparks leave a head and are pulled into Ren's mark, turning violet (sheet `magic.jpg`).
+
 ## Reusable kit (built for Part 1 - use it again in every later part)
 Rebuild everything with `sh stories/08_series117_part1/make.sh` (map, models, hair, cast, story, re-time). A new part: copy
 `stories/08_series117_part1/build_story.py` (helpers, coordinates, crowd, physics, effects are all in it) and `make.sh`.

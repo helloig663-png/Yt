@@ -34,6 +34,7 @@ from path_marks import symbol, COL as PATH_COL  # noqa: E402
 
 R = random.Random(117)
 parts = []
+PARTICLES = []                  # map.particles: standing emitters of the particle system (preview/particles.js)
 SPIN, AMBIENT = [], []          # map.spin (turning groups) and map.ambient (rising light motes), animated by the engine
 
 
@@ -1383,11 +1384,28 @@ sovereign('harmony', X3 - 30, 92, yaw=0, y0=26, arms='clasped')             # sa
 for k, (pth, x, y) in enumerate((('hunt', 62, 140), ('erudition', 20, 154), ('preservation', -22, 152), ('abundance', -64, 138))):
     sky_symbol(pth, X3 + x, y, 140, yaw=0, SC=9, motes=30)
 
+import academy_part2  # noqa: E402
+FOL2 = academy_part2.build(globals())
+for f in [q for q in AMBIENT if q.get('kind') == 'fire']:                       # every torch and brazier throws sparks
+    big = f['radius'] > 0.5
+    PARTICLES.append({'type': 'embers', 'at': [f['center'][0], round(f['center'][1] + (1.2 if big else 0.5), 3), f['center'][2]], 'box': [0.5, 0.1, 0.5] if big else [0.12, 0.05, 0.12], 'n': 18 if big else 7, 'life': [0.8, 2.0], 'vel': [0.1, 1.9 if big else 1.2, 0], 'size': [0.09, 0.02], 'far': 55})
+PARTICLES += [{'type': 'dust', 'at': [X0, 8, 0], 'box': [18, 7, 34], 'n': 150, 'far': 80}, {'type': 'dust', 'at': [X1, 6, 0], 'box': [16, 5, 13], 'n': 80, 'far': 60}, {'type': 'dust', 'at': [X2, 7, 0], 'box': [11, 6, 11], 'n': 60, 'cols': [[0.7, 0.82, 1]], 'far': 60},
+              {'type': 'motes', 'at': [GX, 2, GZ], 'box': [14, 2, 10], 'n': 90, 'cols': [[0.6, 1, 0.55], [0.85, 1, 0.7]]}, {'type': 'leaves', 'at': [HX, 9, HZ], 'box': [24, 5, 24], 'n': 60, 'cols': [[1, 0.76, 0.86], [1, 0.88, 0.94]], 'size': [0.26, 0.26], 'far': 90},
+              {'type': 'motes', 'at': [0, 3, 20], 'box': [4, 1, 4], 'n': 24, 'cols': [[0.75, 0.88, 1]]}, {'type': 'embers', 'at': [0, 0.4, -130], 'box': [24, 0.1, 24], 'n': 60, 'life': [1.6, 3.6], 'vel': [0.3, 1.2, 0.1], 'turb': 0.6, 'far': 80}]
+# Part 2: hallway, classroom, tower with the forbidden archive, the Destruction altar
+
 for p in parts:                                                                # the star sky is fog-free (crisp stars, no grey horizon band)
     if p['pos'][0] < X3 + SW / 2 + 5:
         p['nofog'] = True
 out = os.path.join(here, '..', 'shared', 'maps', 'academy.json')
 from zfight_fix import fix_zfighting  # noqa: E402
+from academy_foliage import build as _foliage  # noqa: E402
+for p in parts:                                                                # carved pieces that other parts sit flush against stay flat; the beast's tunnel stays a black hole
+    if p['name'] in ('GateLintel', 'GateJamb'):
+        p['flat'] = True
+    elif p['name'].startswith('BeastTunnel'):
+        p['mat'], p['color'], p['flat'] = 'Slate', [13, 10, 12], True
+FOLIAGE = FOL2 + _foliage(parts)     # instanced leaves, needles, flowers and grass (user, Part 2)
 fix_zfighting(parts)       # user rule: never any Z-fighting (flush faces of different parts flicker)
-json.dump({'name': 'academy', 'parts': parts, 'spin': SPIN, 'ambient': AMBIENT}, open(out, 'w'), separators=(',', ':'))
+json.dump({'name': 'academy', 'parts': parts, 'spin': SPIN, 'ambient': AMBIENT, 'foliage': FOLIAGE, 'displace': 0.2, 'chunk': 70, 'pbr': True, 'particles': PARTICLES}, open(out, 'w'), separators=(',', ':'))
 print(f'wrote {len(parts)} parts -> {os.path.normpath(out)}')

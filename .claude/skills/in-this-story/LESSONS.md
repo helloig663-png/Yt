@@ -690,3 +690,20 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - A prop's `scale` stays until it is set again: give `scale=1.0` when it returns at full size (a small table left the next cake floating).
 - To re-render only what changed: keep the old stills, make new contact sheets, diff them per shot, then `finish.sh S01 S02 ...`.
 - **v2 was approved ("Alright, save everything").** Saved copy: `renders/12_birthday_song_save.mp4` (81 MB, under GitHub's 100 MB limit; the full-quality 144 MB file only goes to the user).
+
+## Session: Series 117 Part 2 (script, cast, props, places)
+- A series part opens with "In this world, ..." first and "In the last episode, ..." right after the world is explained (user asked which is better; agreed).
+  Check that a character only knows what they can know (Kai forgot the monster too, so Ren has to have told him).
+- Kai was approved first time: hair, prop (goggles + quill), scarf, satchel, his Path colour ONLY on mark / badge / lining. A scarf or collar must stay below the mouth
+  (lip sync), and a mark needs bare skin under it (short sleeves), not a white shirt sleeve.
+- Straps round hair: measure the hair (`hair_radius()` in series117/cast.py) and let the strap follow it; a plain ring floats at the back.
+- **User rule from now on (outdoor and stone sets): "Instanced foliage for grass, flowers, trees", "Noise displacement for stone", "PBR materials and shadow mapping",
+  "Particle system too".** New maps set `'foliage'`, `'displace': 0.2`, `'pbr': True`, `'chunk': 70`, `'particles': [...]` in the map json. Old maps stay as they were.
+  Noise pushes stone faces IN, read at the world position, only along the thin axis of a wall: blocks keep meeting, nothing mounted on them is buried. Mark carved
+  pieces that others sit flush against with `flat=True`.
+- **Frame time with all of it was 3.8 s; now 1.5 s** (1080x1920, hallway). What cost most: see-through light sheets nobody could see, anisotropic filtering on PBR maps.
+  What helped: a depth pass first, lamp shadows every second frame, one mesh per 70-stud square. Profile with `window.__dbg` before the long render.
+- Real window openings + a low sun (`sunDir` in a light preset) give bars of light on the floor: far better than painted windows. Keep the window tops below the vault.
+- Cloth (bandage, ribbon, bookmark) = shape `Ribbon` (a swept strip), never a row of little blocks. Book pages = `text.bend` (a picture lying on a curved page).
+- Leather / slate relief: keep it fine (n about 0.5-1); a large-scale bump reads as wet meat. Squares flying off a head read as confetti: use glowing sparks with a target.
+- Gaps to look for between a room and its lobby: the grass baseplate shows as a green strip at the threshold.

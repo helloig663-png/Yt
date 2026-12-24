@@ -116,6 +116,8 @@ def main():
     base = json.load(open(os.path.join(ROOT, 'stories', '03_last_words', 'story.json')))
     look = dict(base['look'])
     look.update(sunDir=[0.4, 0.8, -0.5])
+    if '--pbr' in args:                              # physically based surfaces, like the maps that use them
+        look.update(pbr=True)
     story = {'id': 'turnaround', 'title': 'turnaround', 'duration': round(t + 0.2, 2), 'fps': 30, 'map': 'suburb', 'frame': [W, H],
              'lighting': {'clockTime': 14.5}, 'look': look, 'actors': actors or {'dummy': dict(REN, start=[900, 900, 0], num=None)},
              'props': props, 'shots': shots, 'actions': actions, 'sfx': [], 'captionChunks': [], 'captions': []}
