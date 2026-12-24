@@ -1169,7 +1169,7 @@ export async function init() {
   PRESETS.latenight = { ...PRESETS.night, night: 0.94, sun: 0.75, amb: 0.5, exp: 1.0, lamps: 0.3, fog: new THREE.Color(0.05, 0.06, 0.13) };   // a sleeping street: dim lamps, blue moonlight, lit windows stand out
   // story 12: a warm low sun on the houses; a dim street lit by its party lights; sepia rooms that don't blow out
   PRESETS.sunset = { ...PRESETS.dusk, night: 0.16, sun: 2.5, sunCol: new THREE.Color(1.0, 0.6, 0.34), amb: 0.95, sky: new THREE.Color(0xffc9a0), gnd: new THREE.Color(0x5a4038), fog: new THREE.Color(0.9, 0.62, 0.46), near: 90, far: 480, exp: 1.02, lamps: 0, fill: 0.3 };
-  PRESETS.hushnight = { ...PRESETS.latenight, sun: 0.8, amb: 0.56, exp: 0.98, lamps: 0.05, fill: 0.26 };
+  PRESETS.hushnight = { ...PRESETS.latenight, sun: 0.62, amb: 0.42, exp: 0.98, lamps: 0.03, fill: 0.2 };
   PRESETS.memoryin = { ...PRESETS.memory, amb: 0.55, exp: 0.72 };
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
   PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.latenight.mist = 0.35; PRESETS.sunset.mist = 0.2; PRESETS.hushnight.mist = 0.2; PRESETS.memoryin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
