@@ -678,3 +678,4 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Shoe soles were flush with the feet (visible when a leg lifts or someone sits): `build_story.py` lowers them 0.012 / 0.024.
 - Fix single shots after a full render with `stories/12_birthday_song/finish.sh S01 S89` (redo only those frames, then mux + mix + thumbnail).
 - After stopping or timing out a script, check that its renderers/encoders are gone (they keep running and slow everything, or write the same file).
+- `alimiter` raises everything back to full level unless `level=disabled`: lowering its limit made the mix louder (+0.9 dBFS). Fixed in `mix_vo.sh`; the final peak must read below -1 dBFS.
