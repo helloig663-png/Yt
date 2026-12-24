@@ -605,7 +605,7 @@
      170
     ],
     "img": "/shared/marks/mark_harmony.png",
-    "glow": 1.0
+    "glow": 0.6
    },
    {
     "on": "rarm",
@@ -1310,7 +1310,7 @@
      44
     ],
     "img": "/shared/marks/mark_destruction.png",
-    "glow": 1.0
+    "glow": 0.6
    },
    {
     "on": "larm",
@@ -3159,7 +3159,16 @@
      236
     ],
     "img": "/shared/marks/mark_enigmata.png",
-    "glow": 0.45
+    "glow": 0.45,
+    "emit": {
+     "i": 2.6,
+     "r": 6,
+     "c": [
+      150,
+      84,
+      246
+     ]
+    }
    }
   ]
  },
@@ -3788,7 +3797,7 @@
      40
     ],
     "img": "/shared/marks/mark_preservation.png",
-    "glow": 1.0
+    "glow": 0.6
    },
    {
     "on": "hips",
@@ -6042,7 +6051,7 @@
      222
     ],
     "img": "/shared/marks/mark_erudition.png",
-    "glow": 1.0
+    "glow": 0.42
    },
    {
     "on": "torso",
@@ -7789,12 +7798,12 @@
      0
     ],
     "c": [
-     150,
-     206,
-     236
+     170,
+     214,
+     238
     ],
     "shiny": true,
-    "glow": 0.18
+    "glass": true
    },
    {
     "on": "head",
@@ -7865,12 +7874,12 @@
      0
     ],
     "c": [
-     150,
-     206,
-     236
+     170,
+     214,
+     238
     ],
     "shiny": true,
-    "glow": 0.18
+    "glass": true
    },
    {
     "on": "head",
@@ -8299,6 +8308,25 @@
    },
    {
     "on": "rarm",
+    "shape": "block",
+    "size": [
+     1.075,
+     0.16,
+     1.075
+    ],
+    "pos": [
+     0,
+     -0.955,
+     0
+    ],
+    "c": [
+     232,
+     224,
+     206
+    ]
+   },
+   {
+    "on": "rarm",
     "shape": "ball",
     "size": [
      0.2,
@@ -8593,6 +8621,25 @@
    },
    {
     "on": "rarm",
+    "shape": "block",
+    "size": [
+     1.075,
+     0.16,
+     1.075
+    ],
+    "pos": [
+     0,
+     -0.955,
+     0
+    ],
+    "c": [
+     232,
+     224,
+     206
+    ]
+   },
+   {
+    "on": "rarm",
     "shape": "ball",
     "size": [
      0.2,
@@ -8682,7 +8729,16 @@
      236
     ],
     "img": "/shared/marks/mark_enigmata_soft.png",
-    "glow": 0.8
+    "glow": 0.8,
+    "emit": {
+     "i": 2.0,
+     "r": 5,
+     "c": [
+      150,
+      84,
+      246
+     ]
+    }
    },
    {
     "on": "rarm",
@@ -9373,7 +9429,7 @@
      156
     ],
     "img": "/shared/marks/mark_hunt.png",
-    "glow": 1.0
+    "glow": 0.6
    }
   ],
   "armSpread": 0.06,
@@ -9971,7 +10027,7 @@
      222
     ],
     "img": "/shared/marks/mark_erudition.png",
-    "glow": 1.0
+    "glow": 0.6
    }
   ],
   "armSpread": 0.06,
@@ -10568,7 +10624,7 @@
      76
     ],
     "img": "/shared/marks/mark_abundance.png",
-    "glow": 1.0
+    "glow": 0.6
    },
    {
     "on": "hips",
@@ -11284,7 +11340,7 @@
      44
     ],
     "img": "/shared/marks/mark_destruction.png",
-    "glow": 1.0
+    "glow": 0.6
    }
   ],
   "armSpread": 0.06,
@@ -11877,7 +11933,7 @@
      44
     ],
     "img": "/shared/marks/mark_destruction.png",
-    "glow": 1.0
+    "glow": 0.6
    }
   ],
   "armSpread": 0.06,
@@ -12474,7 +12530,7 @@
      156
     ],
     "img": "/shared/marks/mark_hunt.png",
-    "glow": 1.0
+    "glow": 0.6
    },
    {
     "on": "hips",
@@ -13194,7 +13250,7 @@
      222
     ],
     "img": "/shared/marks/mark_erudition.png",
-    "glow": 1.0
+    "glow": 0.6
    },
    {
     "on": "hips",
@@ -13910,7 +13966,7 @@
      40
     ],
     "img": "/shared/marks/mark_preservation.png",
-    "glow": 1.0
+    "glow": 0.6
    }
   ],
   "armSpread": 0.06,
@@ -14512,7 +14568,7 @@
      76
     ],
     "img": "/shared/marks/mark_abundance.png",
-    "glow": 1.0
+    "glow": 0.6
    },
    {
     "on": "hips",
@@ -15232,7 +15288,7 @@
      170
     ],
     "img": "/shared/marks/mark_harmony.png",
-    "glow": 1.0
+    "glow": 0.6
    },
    {
     "on": "hips",
@@ -15952,7 +16008,7 @@
      44
     ],
     "img": "/shared/marks/mark_destruction.png",
-    "glow": 1.0
+    "glow": 0.6
    },
    {
     "on": "hips",
@@ -16668,7 +16724,7 @@
      156
     ],
     "img": "/shared/marks/mark_hunt.png",
-    "glow": 1.0
+    "glow": 0.6
    }
   ],
   "armSpread": 0.06,

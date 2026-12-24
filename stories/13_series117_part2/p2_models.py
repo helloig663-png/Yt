@@ -118,7 +118,8 @@ def add_models(M, P):
                   P('Block', [PW, 0.01, PD], [-PW / 2, 0.217, 0], [220, 200, 156], transp=1, rot=[0, 0, 180], tag='page', pivot=piv,
                     text={'text': '', 'bg': [228, 206, 160], 'image': A + leaf[1], 'face': 'Top', 'res': 1024, 'bend': {'h': PH, 's': -1, 'inv': 1}})]
         if torn:
-            d += [page_pic(-1, 'fragment.png', 0.022, t={'bg': None}), page_pic(-1, 'fragment_glow.png', 0.03, t={'bg': None, 'glow': 1.5})]
+            bl = '_blank' if torn == 'blank' else ''
+            d += [page_pic(-1, f'fragment{bl}.png', 0.022, t={'bg': None}), page_pic(-1, f'fragment_glow{bl}.png', 0.03, t={'bg': None, 'glow': 1.5})]
             for k in range(9):                                                   # burnt crumbs of the lost page along the gutter
                 z = rnd.uniform(-1.2, 1.3)
                 d.append(P('Block', [rnd.uniform(0.04, 0.1), 0.012, rnd.uniform(0.04, 0.09)], [-rnd.uniform(0.05, 0.5), 0.2 + curve(0.12) + 0.05, z], [48, 28, 20], rot=[0, rnd.uniform(0, 90), rnd.uniform(-20, 20)]))
@@ -138,6 +139,7 @@ def add_models(M, P):
     M['oldbook_0'] = opened('page_title.jpg', 'page_erudition.jpg', ('page_destruction.jpg', 'page_hunt.jpg'))
     M['oldbook_1'] = opened('page_hunt.jpg', 'page_abundance.jpg', ('page_erudition.jpg', 'page_preservation.jpg'))
     M['oldbook_2'] = opened('page_abundance.jpg', 'page_harmony.jpg')
+    M['oldbook_tornq'] = opened('page_preservation.jpg', 'page_abundance.jpg', torn='blank')     # before the word burns itself in
     M['oldbook_torn'] = opened('page_preservation.jpg', 'page_abundance.jpg', torn=True)
 
     # ------------------------------------------------------------------------------------------------ the forbidden gate
@@ -232,6 +234,7 @@ def add_models(M, P):
     nb += [P('Hex', [1.0, 0.075, 0.075], [-1.06, 0.03, 0.02], [240, 180, 60], 'Wood', rot=[0, 90, 0]), P('Cone', [0.13, 0.075, 0.075], [-1.06, 0.03, -0.545], [236, 208, 164], 'Wood', rot=[0, 90, 0], sides=6)]
     M['kai_notebook'] = nb
 
+    M['chalk_dot'] = [P('Ball', [0.05, 0.05, 0.05], [0, 0, 0], [255, 255, 255], transp=1, noShadow=True)]      # carries an invisible light
     # ------------------------------------------------------------------------------------------------ bandages
     def frays(b, X, S, w, n=6):
         """loose threads at a torn end b, pointing along X, spread across S"""

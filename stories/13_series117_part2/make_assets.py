@@ -122,7 +122,7 @@ def title():
     im.save(f'{OUT}/page_title.jpg', quality=90)
 
 
-def fragment():
+def fragment(blank=False):
     """what is left of the seventh page: a ragged strip along the spine (image left), wider at the bottom, its edge burnt, one word"""
     r = random.Random(5)
     prof = [(0, 0.09), (0.12, 0.13), (0.24, 0.08), (0.36, 0.14), (0.46, 0.1), (0.54, 0.2), (0.6, 0.42), (0.64, 0.68), (0.7, 0.86), (0.79, 0.9), (0.87, 0.84), (0.93, 0.76), (0.985, 0.7)]
@@ -139,7 +139,7 @@ def fragment():
     glow = Image.new('RGBA', (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(burn)
     f = F(SERB, 168); tx, ty = 78, int(H * 0.795)
-    T = Image.new('L', (W, H), 0); ImageDraw.Draw(T).text((tx, ty), 'Enigmata', font=f, fill=255, anchor='lm')
+    T = Image.new('L', (W, H), 0); ImageDraw.Draw(T).text((tx, ty), '' if blank else 'Enigmata', font=f, fill=255, anchor='lm')
     halo = T.filter(ImageFilter.GaussianBlur(16)).point(lambda v: min(255, int(v * 1.5)))
     burn.paste(Image.new('RGB', (W, H), (118, 66, 40)), (0, 0), halo.point(lambda v: int(v * 0.55)))              # scorched paper round the letters
     burn.paste(Image.new('RGB', (W, H), (150, 84, 246)), (0, 0), T.filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.GaussianBlur(3)))   # violet embers at the letters' rims
@@ -148,9 +148,9 @@ def fragment():
     sh = ImageChops.offset(m, 16, 14).filter(ImageFilter.GaussianBlur(14)).point(lambda v: int(v * 0.75))
     out = Image.new('RGBA', (W, H), (20, 10, 6, 0)); out.putalpha(sh)                                         # the soft shadow it throws on the page below
     b = burn.convert('RGBA'); b.putalpha(m); out.alpha_composite(b)
-    out.save(f'{OUT}/fragment.png')
+    out.save(f'{OUT}/fragment{"_blank" if blank else ""}.png')
     g = Image.new('RGBA', (W, H), (176, 116, 255, 0)); a = ImageChops.add(T.filter(ImageFilter.GaussianBlur(7)).point(lambda v: int(v * 0.9)), ember.filter(ImageFilter.GaussianBlur(6)))
-    g.putalpha(ImageChops.subtract(a, T.point(lambda v: int(v * 0.8)))); g.save(f'{OUT}/fragment_glow.png')
+    g.putalpha(ImageChops.subtract(a, T.point(lambda v: int(v * 0.8)))); g.save(f'{OUT}/fragment_glow{"_blank" if blank else ""}.png')
 
 
 def hand(im, x, y, text, size, col, seed, ang=0):
@@ -226,7 +226,7 @@ def signs():
 
 for i, p_ in enumerate(LINES):
     page(p_, 11 + i)
-title(); fragment(); notebook(); board(); signs()
+title(); fragment(); fragment(True); notebook(); board(); signs()
 th = [Image.open(f'{OUT}/{n}').convert('RGBA') for n in ('page_title.jpg', 'page_destruction.jpg', 'page_erudition.jpg', 'page_preservation.jpg', 'fragment.png', 'note_l.jpg', 'note_r.jpg')]
 sheet = Image.new('RGB', (len(th) * 340, 500 + 280), (90, 110, 90))
 for k, t in enumerate(th):

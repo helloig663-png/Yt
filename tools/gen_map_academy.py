@@ -228,7 +228,14 @@ add('Block', (90, 0.4, 10), (-105, 0.0, 30), (176, 170, 160), 'Cobblestone', nam
 
 # fountain with the floating crystal
 vcyl(0, 0.2, 20, 1.6, 15, STONE_D, 'Cobblestone', name='FountainBasin')
-vcyl(0, 0.2, 20, 1.75, 13.6, (70, 140, 200), 'Glass', name='FountainWater', transp=0.25)
+add('Lathe', (15.6, 0.9, 15.6), (0, 1.95, 20), STONE_L, 'Marble', name='FountainRim', profile=[[0.425, -0.5], [0.5, -0.5], [0.5, 0.32], [0.485, 0.5], [0.44, 0.5], [0.425, 0.32]], seg=64)   # a wide rim to sit on (top y 2.4)
+vcyl(0, 0.2, 20, 1.62, 13.2, (54, 104, 116), 'Marble', name='FountainFloor')                                                   # blue-green tiles under the water
+vcyl(0, 1.95, 20, 0.12, 13.3, (196, 232, 236), 'Water', name='FountainWater', noShadow=True, water={'c': [0, 20], 'ring': 3.3, 'rim': 6.62})
+_FP = [[1.72, 5.86], [1.95, 5.84], [2.2, 5.7], [2.5, 5.35], [2.75, 4.8], [2.95, 4.1], [3.1, 3.3], [3.22, 2.6], [3.3, 2.05]]          # the sheet of water spilling over the cup and falling
+add('Lathe', (6.6, 3.81, 6.6), (0, 3.955, 20), (190, 226, 240), 'WaterFall', name='FountainFall', noShadow=True, seg=72, profile=[[round(r / 6.6, 4), round((y - 3.955) / 3.81, 4)] for r, y in _FP], water={'c': [0, 20], 'y': [2.05, 5.86]})
+vcyl(0, 5.72, 20, 0.12, 3.2, (196, 232, 236), 'Water', name='CupWater', noShadow=True, water={'c': [0, 20], 'ring': 0.6, 'rim': 1.6})
+PARTICLES += [{'type': 'crowns', 'at': [0, 2.05, 20], 'ring': [3.3, 3.3], 'round': True, 'box': [0.25, 0.02, 0.25], 'n': 170, 'vel': [0, 2.1, 0], 'jit': 0.9, 'size': [0.08, 0.05], 'far': 60},      # drops jumping where it lands, a fine mist round it
+              {'type': 'steam', 'at': [0, 2.2, 20], 'box': [3.6, 0.1, 3.6], 'n': 26, 'vel': [0.05, 0.35, 0], 'size': [0.7, 1.9], 'op': 0.13, 'add': 0.3, 'cols': [[0.86, 0.94, 1]], 'far': 60}]
 vcyl(0, 0.2, 20, 5.0, 2.2, STONE_L, 'Marble', name='FountainPillar')
 vcyl(0, 5.2, 20, 0.6, 3.4, GOLD, 'Metal', name='FountainCup')
 crystal(0, 5.8, 20, 1.15, (200, 222, 255), name='FountainCrystal', light={'color': [200, 220, 255], 'i': 8, 'r': 18})   # standing on its point in the cup
@@ -915,7 +922,7 @@ add('Cylinder', (0.4, 7.4, 7.4), (GX0 - 0.9, 8.8, PZ), (88, 60, 36), 'WoodPlanks
 add('Block', (0.6, 5.4, 5.0), (GX0 - 0.6, 16.5, PZ), GOLDP, 'Metal', name='GatePlaque')            # stands on the lintel
 wall_mark(GX0 - 0.96, 16.5, PZ, 4.6, 'preservation', yaw=90, glow=0.9, name='BastionShieldMark')   # faces out (-X)
 # Preservation's barrier: a huge see-through golden dome over the whole bastion, meridians of light, a glowing ring at its foot
-add('Ball', (92, 78, 82), (PX, 0.2, PZ), GOLDP, 'Glass', name='BarrierDome', transp=0.86, dside=True, noShadow=True)
+add('Ball', (92, 78, 82), (PX, 0.2, PZ), GOLDP, 'ForceField', name='BarrierDome', transp=0.86, dside=True, noShadow=True)
 for k in range(6):
     yw = math.radians(k * 30)
     ehoop(PX, 0.2, PZ, 1 / math.sqrt((math.cos(yw) / 46) ** 2 + (math.sin(yw) / 41) ** 2), 39, (255, 226, 140), yaw=k * 30, n=48, t=0.22, name='BarrierRib', transp=0.5)
@@ -1044,7 +1051,7 @@ for k, a in enumerate((50, 110, 250, 310)):
         add('Ball', (r, r * 0.8, r), (x + dx, dy, z + dz), (250, 186, 210) if (k + int(dy)) % 2 else (255, 214, 230), 'Grass', name='Blossom')
 PX0, PZ0 = HX + 22, HZ - 6
 add('Cylinder', (0.5, 10, 10), (PX0, 0.0, PZ0), (230, 220, 228), 'Marble', rot=(0, 0, 90), name='PoolRim')
-add('Cylinder', (0.5, 9, 9), (PX0, 0.05, PZ0), (110, 160, 210), 'Glass', rot=(0, 0, 90), name='PoolWater', transp=0.2)
+add('Cylinder', (0.5, 9, 9), (PX0, 0.05, PZ0), (196, 232, 236), 'Water', rot=(0, 0, 90), name='PoolWater', noShadow=True, water={'c': [PX0, PZ0], 'rim': 4.45})
 for k in range(5):
     a = k * 1.25
     add('Cylinder', (0.06, 1.2, 1.2), (PX0 + math.cos(a) * 2.6, 0.32, PZ0 + math.sin(a) * 2.6), (90, 170, 90), rot=(0, 0, 90), name='LilyPad')
@@ -1400,6 +1407,25 @@ for p in parts:                                                                #
 out = os.path.join(here, '..', 'shared', 'maps', 'academy.json')
 from zfight_fix import fix_zfighting  # noqa: E402
 from academy_foliage import build as _foliage  # noqa: E402
+# ---- emissive lighting: every big glowing mark really lights what is around it (floor marks from below, wall marks into the room)
+_em = []
+for p in parts:
+    im = (p.get('text') or {}).get('image') or ''
+    if 'mark_' not in im or not p['text'].get('glow') or p['pos'][0] < -760 or p['name'].startswith('Sky'):
+        continue
+    pth = im.split('mark_')[1].split('.')[0]
+    top = p['text'].get('face') == 'Top'
+    sz = p['size'][0]
+    if sz < (3.8 if top else 4.4) or p.get('rot', [0])[0] == 180:
+        continue
+    a = math.radians((p.get('rot') or [0, 0, 0])[1])
+    x, y, z = p['pos']
+    pos = (x, y + 1.0 + sz * 0.1 + 0.6, z) if top else (x - math.sin(a) * 1.8, y + 0.6, z - math.cos(a) * 1.8)
+    k = max(p['text']['glow'], 0.75 if p['name'] == 'AltarMark' else 0.3) * min(sz, 16) * (0.6 if p['name'] == 'Tower2Mark' else 1)
+    _em.append((pos, PCOL[pth], {'color': [int(v) for v in PCOL[pth]], 'i': round((2.6 if top else 1.7) * k, 2), 'r': round(sz * 1.5 + 5, 1)}))
+for pos, c, l in _em:
+    add('Block', (0.1, 0.1, 0.1), pos, c, 'Neon', name='EmitLight', transp=1, light=l)
+print('emissive lights:', len(_em))
 for p in parts:                                                                # carved pieces that other parts sit flush against stay flat; the beast's tunnel stays a black hole
     if p['name'] in ('GateLintel', 'GateJamb'):
         p['flat'] = True

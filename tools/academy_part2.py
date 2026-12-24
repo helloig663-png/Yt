@@ -77,7 +77,7 @@ def build(g):
             add('Block', S(w - 0.3, 0.2 if k in (0, n) else 0.11, 0.22), at(0, 0.1 + (h - 0.2) * k / n), FR, 'Wood', name='WinBar')
         for u in (-w / 4, w / 4):
             add('Block', S(0.06, h - 0.3, 0.1), at(u, h / 2), IRON, 'Metal', name='WinLead')
-        add('Block', S(w - 0.2, h - 0.2, 0.05), at(0, h / 2), (196, 220, 246), 'Glass', name='WinPane', transp=0.86, noShadow=True)
+        add('Block', S(w - 0.2, h - 0.2, 0.05), at(0, h / 2), (236, 244, 252), 'Glass', name='WinPane', transp=0.86, noShadow=True)
 
     def armour(x, z, yaw, spear=1):
         """a suit of armour standing guard on a plinth"""
@@ -316,10 +316,14 @@ def build(g):
         else:
             for k in range(9):
                 z = -8.2 + k * 1.3; c = ((90, 200, 170), (230, 120, 160), (120, 140, 240), (240, 190, 80), (150, 220, 110))[(k + sh) % 5]
-                if k % 3 == 2:
-                    lathe(CX - W + 0.95, y + 0.09, z, 0.7, 1.2, [[0, -0.5], [0.5, -0.5], [0.5, 0.25], [0.3, 0.36], [0.34, 0.5], [0, 0.5]], c, 'Glass', 'Jar', transp=0.25)
+                CLEAR = (232, 246, 246)
+                if k % 3 == 2:                                                     # clear glass with a coloured potion inside, up to two thirds
+                    lathe(CX - W + 0.95, y + 0.09, z, 0.7, 1.2, [[0, -0.5], [0.47, -0.5], [0.5, -0.46], [0.5, 0.2], [0.48, 0.27], [0.34, 0.35], [0.3, 0.4], [0.34, 0.47], [0.34, 0.5], [0, 0.5]], CLEAR, 'Glass', 'Jar', transp=0.3)
+                    lathe(CX - W + 0.95, y + 0.14, z, 0.6, 0.7, [[0, -0.5], [0.47, -0.5], [0.5, -0.44], [0.5, 0.5], [0, 0.5]], c, 'Shiny', 'Potion')
                 else:
-                    lathe(CX - W + 0.95, y + 0.09, z, 0.86, 1.3, [[0, -0.5], [0.3, -0.5], [0.5, -0.24], [0.42, 0.0], [0.14, 0.16], [0.13, 0.42], [0.2, 0.5], [0, 0.5]], c, 'Glass', 'Flask', transp=0.25)
+                    FL = [[0, -0.5], [0.3, -0.5], [0.4, -0.46], [0.47, -0.38], [0.5, -0.27], [0.48, -0.15], [0.41, -0.03], [0.3, 0.07], [0.2, 0.14], [0.14, 0.2], [0.13, 0.4], [0.15, 0.44], [0.2, 0.46], [0.2, 0.5], [0, 0.5]]
+                    lathe(CX - W + 0.95, y + 0.09, z, 0.86, 1.3, FL, CLEAR, 'Glass', 'Flask', transp=0.3)
+                    lathe(CX - W + 0.95, y + 0.14, z, 0.76, 0.62, [[0, -0.5], [0.3, -0.5], [0.42, -0.4], [0.49, -0.2], [0.5, 0.05], [0.46, 0.3], [0.38, 0.5], [0, 0.5]], c, 'Shiny', 'Potion')
                     vcyl(CX - W + 0.95, y + 1.36, z, 0.16, 0.24, (150, 110, 70), 'Wood', name='FlaskCork')
     vcyl(CX, H - 2.7, 0, 2.5, 0.09, BRASS, 'Metal', name='OrreryRod')                                                    # an orrery hanging from a beam, turning
     orr = [{'shape': 'Ball', 'size': [1.3] * 3, 'pos': [0, 0, 0], 'color': [255, 206, 100], 'mat': 'Neon', 'name': 'OrrSun'}]
@@ -342,7 +346,7 @@ def build(g):
     vcyl(TW, -0.2, 0, 0.4, 2 * RT + 2.4, (58, 62, 92), 'Marble', name='Tower2Floor')
     for r_, c in ((15.2, (196, 184, 160)), (14.8, (58, 62, 92)), (9.6, GOLD), (9.3, (46, 52, 96))):                      # inlaid rings
         vcyl(TW, 0.2, 0, 0.012 + 0.006 * (16 - r_), 2 * r_, c, 'Marble' if c != GOLD else 'Metal', name='Tower2Inlay')
-    floor_mark(TW, 0.27, 0, 13, 'erudition', glow=0.5, name='Tower2Mark')
+    floor_mark(TW, 0.27, 0, 13, 'erudition', glow=0.24, name='Tower2Mark')
     vcyl(TW, HT + 0.2, 0, 0.6, 2 * RT + 2.4, (34, 36, 62), name='Tower2Ceiling')
     wall = lambda a, y0, h, w=None, n='Tower2Wall', c=STONE_D: add('Block', (w or seg_w, h, 1.0), (TW + sin(rad(a)) * (RT + 0.5), y0 + h / 2, cos(rad(a)) * (RT + 0.5)), c, 'Cobblestone', rot=(0, a, 0), name=n)
     for k in range(NT):
@@ -361,7 +365,7 @@ def build(g):
                 add('Block', (0.22, 10.4, 0.3), (px + cos(ar) * u, 17.8, pz - sin(ar) * u), (62, 48, 38), 'Wood', rot=(0, a, 0), name='WinPost')
             for q in range(7):
                 add('Block', (3.8, 0.14, 0.24), (px, 12.8 + q * 1.68, pz), (62, 48, 38), 'Wood', rot=(0, a, 0), name='WinBar')
-            add('Block', (3.8, 10.4, 0.06), (px, 17.8, pz), (190, 214, 250), 'Glass', rot=(0, a, 0), name='WinPane', transp=0.86, noShadow=True)
+            add('Block', (3.8, 10.4, 0.06), (px, 17.8, pz), (232, 242, 254), 'Glass', rot=(0, a, 0), name='WinPane', transp=0.86, noShadow=True)
         else:
             wall(a, 0.2, HT)
     for k in range(NT):                                                          # stone ribs up the corners, meeting a carved ring under the upper tier
@@ -430,7 +434,7 @@ def build(g):
         a = rad(k * 60)
         add('Cylinder', (3.5, 0.12, 0.12), (TW + cos(a) * 1.75, 21.6, -sin(a) * 1.75), BRASS, 'Metal', rot=(0, k * 60, 0), name='Tower2Spoke')
         add('Ball', (0.9, 1.1, 0.9), (TW + cos(a) * 3.5, 21.0, -sin(a) * 3.5), (170, 206, 255), 'Neon', name='Tower2Lamp')
-    add('Block', (0.1, 0.1, 0.1), (TW, 20.4, 0), (190, 214, 255), 'Neon', name='Tower2Light', transp=1, light={'color': [176, 204, 255], 'i': 34, 'r': 40})
+    add('Block', (0.1, 0.1, 0.1), (TW, 20.4, 0), (190, 214, 255), 'Neon', name='Tower2Light', transp=1, light={'color': [190, 210, 255], 'i': 17, 'r': 38})
     px, pz = TW + 9.2, -9.4
     lathe(px, 0.2, pz, 3.0, 2.6, [[0, -0.5], [0.5, -0.5], [0.5, -0.38], [0.36, -0.3], [0.3, 0.3], [0.42, 0.4], [0.42, 0.5], [0, 0.5]], STONE_L, 'Marble', 'ArmillaryPlinth')
     vcyl(px, 2.8, pz, 1.0, 0.2, BRASS, 'Metal', name='ArmillaryStem')
@@ -499,6 +503,7 @@ def build(g):
         a = rad(k * 10); L = 0.34 if k % 3 == 0 else 0.16
         add('Block', (0.05, 0.03, L), (TW + sin(a) * (3.33 - L / 2), 0.21, zc + cos(a) * (3.33 - L / 2)), vio, 'Neon', rot=(0, k * 10, 0), name='ArchTick')
     add('Block', (0.1, 0.1, 0.1), (TW, 8.4, zc - 0.6), vio, 'Neon', name='ArchLight', transp=1, light={'color': [176, 140, 255], 'i': 17, 'r': 22})
+    add('Block', (0.1, 0.1, 0.1), (TW, 1.3, zc), vio, 'Neon', name='ArchRingLight', transp=1, light={'color': [160, 104, 255], 'i': 9, 'r': 11})                       # the ring on the floor glows up at the pedestal
     for x, z, h in ((-3.9, zc - 3.4, 0.9), (3.9, zc - 2.9, 0.6), (-2.6, zc + 5.4, 0.7), (2.9, zc + 5.6, 1.0)):                                                                   # candle stubs on stacks of books
         for q in range(2):
             add('Block', (1.3, 0.34, 1.0), (TW + x, 0.37 + 0.35 * q, z), OLD[(q + int(x)) % 6], 'Leather', rot=(0, 14 * q + 10 * x, 0), name='ArchStack')
@@ -520,13 +525,19 @@ def build(g):
     ps('fog', (TW, 0.55, zc), box=[5.0, 0.2, 4.6], n=20, size=[2.4, 4.0], vel=[0.12, 0.01, 0.05], op=0.5, cols=[[0.34, 0.26, 0.5], [0.24, 0.2, 0.4]])
     ps('smoke', (TW - 3.0, 5.1, zc + 1.2)); ps('smoke', (TW + 3.05, 4.75, zc + 1.3))
     ps('dust', (TW, 5.0, zc), box=[5.4, 3.6, 5.0], n=50, cols=[[0.8, 0.7, 1]], size=[0.04, 0.04])
+    for p in g['parts']:                                                         # the small lamps of the archive only burn while the camera is in there or looks in
+        if p.get('light') and abs(p['pos'][0] - TW) < 7 and p['pos'][2] > RT and p['name'] != 'ArchLight':
+            p['light']['zone'] = [TW - 8, TW + 8, 14.5, 34]
+    for p in g['parts']:                                                         # the small lamps of the archive only burn while the camera is in there or looks in
+        if p.get('light') and abs(p['pos'][0] - TW) < 7 and p['pos'][2] > RT and p['name'] != 'ArchLight':
+            p['light']['zone'] = [TW - 8, TW + 8, 14.5, 34]
     # =================================================================================================== THE DESTRUCTION ALTAR, under the stars
     ax, az = AL
     DES = PCOL['destruction']
     BLK, BLK2 = (62, 54, 58), (84, 74, 76)
     vcyl(ax, 0.2, az, 1.2, 21, BLK2, 'Slate', name='AltarFloor', seg=12)
     vcyl(ax, 0.2, az, 0.7, 24, BLK, 'Slate', name='AltarStep', seg=12)
-    floor_mark(ax, 1.4, az, 13, 'destruction', glow=0.9, name='AltarMark')
+    floor_mark(ax, 1.4, az, 13, 'destruction', glow=0.42, name='AltarMark')
     for k in range(26):                                                          # the cliff: broken rock all round the edge
         a = rad(k * 360 / 26 + R.uniform(-4, 4)); r_ = R.uniform(12.6, 16.5); s_ = R.uniform(2.4, 5.2)
         if abs(((math.degrees(a) + 180) % 360) - 180) < 24:

@@ -4,6 +4,7 @@
 // so the timing, shots, blocking and captions match what the Studio Director plays back.
 import * as THREE from 'three';
 import { createParticles } from './particles.js';
+import { waterMaterial, waterfallMaterial, setWaterTime } from './water.js';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -39,6 +40,7 @@ function canvasTex(size, draw) {
   draw(c.getContext('2d'), size);
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = PBR ? 2 : 8;
+  if (PBR) t.onUpdate = () => { const q = t.image; if (q && q.width > 1) q.width = q.height = 1; };      // on the graphics card now: give the canvas back (4 renderers share the memory)
   return t;
 }
 function speckle(g, S, n, R, alpha = 0.06, size = 2) {
@@ -217,7 +219,7 @@ const MAT_PROPS = {
   Leather: { roughness: 0.6 }, WoodPlanks: { roughness: 0.75 }, Brick: { roughness: 0.95 }, RoofShingles: { roughness: 0.95 }, Slate: { roughness: 0.85 },
   Cobblestone: { roughness: 0.92 }, LeadGlass: { roughness: 0.2, metalness: 0 }, Marble: { roughness: 0.25, metalness: 0.05 }, Sand: { roughness: 1 },
   Metal: { roughness: 0.45, metalness: 0.4 }, DiamondPlate: { roughness: 0.4, metalness: 0.5 },
-  Glass: { roughness: 0.05, metalness: 0.3 }, Neon: { roughness: 1 }, Cardboard: { roughness: 0.9 },
+  Glass: { roughness: 0.05, metalness: 0.3 }, ForceField: { roughness: 0.05, metalness: 0.3 }, Water: { roughness: 0.05 }, WaterFall: { roughness: 0.1 }, Neon: { roughness: 1 }, Cardboard: { roughness: 0.9 },
   Gold: { roughness: 0.26, metalness: 0.9 }, Burlap: { roughness: 1 }, Wallpaper: { roughness: 0.9 }, Fabric: { roughness: 0.95 }, Shiny: { roughness: 0.18, metalness: 0.05 },
   Snow: { roughness: 0.92 }, WetSnow: { roughness: 0.28 }, Ice: { roughness: 0.12, metalness: 0.08 },
   Cream: { roughness: 0.58 }, Ganache: { roughness: 0.2 }, Berry: { roughness: 0.3 }, Wax: { roughness: 0.42 },   // pastry
@@ -327,14 +329,14 @@ function goldEnv() {
 
 const PBRM = {   // n: relief, r: [smoothest, roughest], ao: how dark the hollows get, m: metalness, noise: relief for materials that have no drawn texture
   Cobblestone: { n: 2.6, r: [0.62, 1.0], ao: 1.5 }, Slate: { n: 1.0, r: [0.5, 0.95], ao: 0.9, noise: 1 }, Concrete: { n: 0.9, r: [0.75, 1.0], ao: 0.4 }, RoofShingles: { n: 1.8, r: [0.6, 0.95], ao: 1.0 }, Brick: { n: 1.8, r: [0.7, 1], ao: 1 },
-  WoodPlanks: { n: 1.5, r: [0.36, 0.78], ao: 0.9 }, Wood: { n: 1.6, r: [0.4, 0.8], ao: 0.7 }, Marble: { n: 0.1, r: [0.12, 0.34], ao: 0 }, Sand: { n: 1.3, r: [0.85, 1.0], ao: 0.5 }, Fabric: { n: 0.9, r: [0.82, 1.0], ao: 0.4 }, Burlap: { n: 1.6, r: [0.9, 1.0], ao: 0.6 },
+  WoodPlanks: { n: 1.5, r: [0.36, 0.78], ao: 0.9 }, Wood: { n: 1.6, r: [0.4, 0.8], ao: 0.7 }, Marble: { n: 0.1, r: [0.34, 0.52], ao: 0 }, Sand: { n: 1.3, r: [0.85, 1.0], ao: 0.5 }, Fabric: { n: 0.9, r: [0.82, 1.0], ao: 0.4 }, Burlap: { n: 1.6, r: [0.9, 1.0], ao: 0.6 },
   Metal: { n: 0.4, r: [0.24, 0.58], ao: 0, m: 0.86 }, SmoothPlastic: { n: 0, r: [0.4, 0.66], ao: 0, noise: 1 }, Leather: { n: 0.55, r: [0.5, 0.82], ao: 0.35, noise: 2 },
 };
 const _pbrCache = new Map();
 function pbrMaps(mat, color, map) {
   const M = PBRM[mat], key = M.noise ? mat : mat + '|' + color.join(',');
   if (_pbrCache.has(key)) return _pbrCache.get(key);
-  const S = M.noise ? 256 : 512, H = new Float32Array(S * S);
+  const S = M.noise || !['Cobblestone', 'WoodPlanks', 'Marble'].includes(mat) ? 256 : 512, H = new Float32Array(S * S);
   if (M.noise) {       // tiling noise: slate = layered lumps, leather = a fine pebbled grain
     const f = (x, y, q) => { const a = x / S * q, b = y / S * q, X = Math.floor(a), Y = Math.floor(b), u = smooth(a - X), v = smooth(b - Y), h = (i, j) => _h3(((i % q) + q) % q, ((j % q) + q) % q, q); return lerp(lerp(h(X, Y), h(X + 1, Y), u), lerp(h(X, Y + 1), h(X + 1, Y + 1), u), v); };
     for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) H[y * S + x] = M.noise === 2 ? 0.12 * f(x, y, 11) + 0.4 * Math.abs(f(x, y, 52) - 0.5) * 2 + 0.48 * Math.abs(f(x, y, 91) - 0.5) * 2 : 0.34 * f(x, y, 6) + 0.28 * f(x, y, 15) + 0.22 * f(x, y, 37) + 0.16 * f(x, y, 89);
@@ -352,7 +354,7 @@ function pbrMaps(mat, color, map) {
     const h = at(x, y), near = (at(x - 5, y) + at(x + 5, y) + at(x, y - 5) + at(x, y + 5) + at(x - 9, y - 9) + at(x + 9, y + 9) + at(x - 9, y + 9) + at(x + 9, y - 9)) / 8;
     od[k] = 255 * clamp01(1 - M.ao * Math.max(0, near - h)); od[k + 1] = 255 * clamp01(M.r[1] + (M.r[0] - M.r[1]) * clamp01(h * 1.1)); od[k + 2] = 255; od[k + 3] = 255;
   }
-  const T = (a) => { const t = new THREE.DataTexture(a, S, S, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.flipY = !M.noise; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 1; t.needsUpdate = true; return t; };   // no anisotropic filtering: it costs a fifth of the frame and does not show
+  const T = (a) => { const t = new THREE.DataTexture(a, S, S, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.flipY = !M.noise; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 1; t.needsUpdate = true; t.onUpdate = () => { t.source.data = { data: null, width: S, height: S }; }; return t; };   // no anisotropic filtering: it costs a fifth of the frame and does not show
   const out = { normal: M.n ? T(nd) : null, orm: T(od) };
   _pbrCache.set(key, out);
   return out;
@@ -376,7 +378,22 @@ function skyEnvironment(renderer, sunDir, night) {   // what shiny things mirror
   const t = new THREE.CanvasTexture(c); t.mapping = THREE.EquirectangularReflectionMapping; t.colorSpace = THREE.SRGBColorSpace;
   const pm = new THREE.PMREMGenerator(renderer), e = pm.fromEquirectangular(t).texture; pm.dispose(); return e;
 }
+// real glass: light goes through it, bends, and picks up its tint (three.js draws what is behind it first; that extra picture is kept small, see init)
+const _glass = new Map();
+let _oldGlass = null;
+function glassMaterial(color, transp = 0.5) {
+  const key = color.join() + '|' + transp; if (_glass.has(key)) return _glass.get(key);
+  if (!_oldGlass) {   // hand-blown panes are never quite flat
+    const S = 128, a = new Uint8Array(S * S * 4), n = (x, y) => noise3(x / S * 6, y / S * 4, 3) + 0.4 * noise3(x / S * 13, y / S * 11, 8);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const k = (y * S + x) * 4, dx = (n(x + 1, y) - n(x - 1, y)) * 6, dy = (n(x, y + 1) - n(x, y - 1)) * 6, l = Math.hypot(dx, dy, 1); a[k] = (-dx / l * 0.5 + 0.5) * 255; a[k + 1] = (-dy / l * 0.5 + 0.5) * 255; a[k + 2] = (1 / l * 0.5 + 0.5) * 255; a[k + 3] = 255; }
+    _oldGlass = new THREE.DataTexture(a, S, S, THREE.RGBAFormat); _oldGlass.wrapS = _oldGlass.wrapT = THREE.MirroredRepeatWrapping; _oldGlass.repeat.set(3, 3); _oldGlass.magFilter = _oldGlass.minFilter = THREE.LinearFilter; _oldGlass.needsUpdate = true;
+  }
+  const pane = transp > 0.8, m = new THREE.MeshPhysicalMaterial({ color: rgb(color), roughness: pane ? 0.04 : 0.06, metalness: 0, transmission: 1, ior: pane ? 1.2 : 1.45, thickness: pane ? 0.12 : 0.5, envMapIntensity: pane ? 1.1 : 1.6, specularIntensity: 1 });
+  if (pane) { m.normalMap = _oldGlass; m.normalScale.setScalar(0.35); }
+  _glass.set(key, m); return m;
+}
 function makeMaterial(color, mat, transp) {
+  if (PBR && mat === 'Glass') return glassMaterial(color, transp);
   const p = MAT_PROPS[mat] || MAT_PROPS.SmoothPlastic;
   const map = materialTexture(mat, color);
   const m = new THREE.MeshStandardMaterial({ color: map ? 0xffffff : rgb(color), roughness: p.roughness, metalness: p.metalness || 0, map });
@@ -643,6 +660,7 @@ function signPlane(p) {
   plane.position.set(p.pos[0] + off.x, p.pos[1] + off.y, p.pos[2] + off.z);
   const faceRot = top ? new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, Math.PI)) : new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), back ? 0 : Math.PI);
   plane.quaternion.copy(q).multiply(faceRot);
+  if (p.text.glow || p.text.screen) plane.layers.enable(2);
   return plane;
 }
 
@@ -659,16 +677,16 @@ function buildMap(scene, map) {
     groups.get(key).geoms.push(partGeometry(p));
   }
   for (const { p, geoms } of groups.values()) {
-    const mesh = new THREE.Mesh(mergeGeometries(geoms), makeMaterial(p.color, p.mat, p.transp));
+    const mesh = new THREE.Mesh(mergeGeometries(geoms), p.mat === 'Water' ? waterMaterial(p.color, p.water) : p.mat === 'WaterFall' ? waterfallMaterial(p.color, p.water) : makeMaterial(p.color, p.mat, p.transp));
     if (p.dside) mesh.material.side = THREE.DoubleSide;   // domes / barriers seen from inside too
     if (p.nofog) mesh.material.fog = false;               // the star sky: no fog greying it
     mesh.userData.label = 'map#' + p.color.map((c) => (c | 0).toString(16).padStart(2, '0')).join('') + '#' + p.mat;
-    mesh.castShadow = !p.noShadow && p.mat !== 'Glass' && !(PBR && (p.mat === 'Neon' || p.transp > 0.3));   // light sources and see-through things throw no shadow
+    mesh.castShadow = !p.noShadow && p.mat !== 'Glass' && p.mat !== 'Water' && p.mat !== 'WaterFall' && !(PBR && (p.mat === 'Neon' || p.transp > 0.3));   // light sources and see-through things throw no shadow
     mesh.receiveShadow = true;
-    if (PBR && !p.transp) mesh.layers.enable(1);          // drawn in the depth pass first
+    if (PBR && !p.transp && p.mat !== 'Glass' && !p.mat.startsWith('Water')) mesh.layers.enable(1);          // drawn in the depth pass first
     scene.add(mesh);
     if (p.mat === 'Glass' && !p.transp) out.glass.push(mesh);
-    if (p.mat === 'Neon') out.neon = (out.neon || []).concat(mesh);
+    if (p.mat === 'Neon') { out.neon = (out.neon || []).concat(mesh); if (!(p.transp > 0.8)) mesh.layers.enable(2); }   // layer 2: everything that shines (the emissive pass)
   }
   buildFoliage(scene, map.foliage);   // instanced leaves, blossoms and grass
   // signs: parts with {text} get a text panel on one face (Studio: SurfaceGui + TextLabel)
@@ -679,7 +697,7 @@ function buildMap(scene, map) {
     const grp = new THREE.Group(); grp.position.set(...sp.center);
     const byKey = new Map();
     for (const p of sp.parts) { const key = `${p.color.join(',')}|${p.mat}|${p.transp || 0}`; if (!byKey.has(key)) byKey.set(key, { p, geoms: [] }); byKey.get(key).geoms.push(partGeometry(p)); }
-    for (const { p, geoms } of byKey.values()) { const m = new THREE.Mesh(mergeGeometries(geoms), makeMaterial(p.color, p.mat, p.transp)); m.castShadow = false; grp.add(m); }
+    for (const { p, geoms } of byKey.values()) { const m = new THREE.Mesh(mergeGeometries(geoms), makeMaterial(p.color, p.mat, p.transp)); m.castShadow = false; if (p.mat === 'Neon' && !(p.transp > 0.8)) m.layers.enable(2); grp.add(m); }
     for (const p of sp.parts) if (p.text) grp.add(signPlane(p));
     scene.add(grp);
     out.spinners.push({ grp, axis: new THREE.Vector3(...(sp.axis || [0, 1, 0])).normalize(), rpm: sp.rpm || 4, tilt: sp.tilt || [0, 0, 0] });
@@ -691,6 +709,7 @@ function buildMap(scene, map) {
     const n = f.n || 26, R0 = rng(f.seed || Math.round(f.center[0] * 13 + f.center[2] * 7));
     for (let i = 0; i < n; i++) {
       const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: flameTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+      s.layers.enable(2);
       s.userData = { c: f.center, r: (f.radius || 0.5) * Math.sqrt(R0()), a: R0() * 6.283, h: f.height || 2.2, ph: R0(), sp: (f.speed || 1.6) * (0.7 + R0() * 0.6), sz: (f.size || 0.9) * (0.7 + R0() * 0.6), wob: R0() * 9 };
       scene.add(s); out.flames.push(s);
     }
@@ -716,7 +735,7 @@ function buildMap(scene, map) {
   }
   // always-on point lights (interiors): part field light {color, i, r}  (Studio: PointLight)
   out.flicker = [];
-  for (const p of map.parts) if (p.light) { const L = new THREE.PointLight(new THREE.Color(...(p.light.color || [255, 220, 170]).map((v) => v / 255)), p.light.i || 30, p.light.r || 20, 1.2); L.position.set(p.pos[0], p.pos[1] - 0.6, p.pos[2]); scene.add(L); if (p.light.flicker) out.flicker.push({ L, base: p.light.i || 30, ph: p.pos[0] * 0.7 + p.pos[2] * 1.3 }); }
+  for (const p of map.parts) if (p.light) { const L = new THREE.PointLight(new THREE.Color(...(p.light.color || [255, 220, 170]).map((v) => v / 255)), p.light.i || 30, p.light.r || 20, 1.2); L.position.set(p.pos[0], p.pos[1] - 0.6, p.pos[2]); if (p.light.zone) L.userData.zone = p.light.zone; scene.add(L); if (p.light.flicker) out.flicker.push({ L, base: p.light.i || 30, ph: p.pos[0] * 0.7 + p.pos[2] * 1.3 }); }
   const base = map.parts.find((p) => p.name === 'Baseplate');
   if (base) {
     const t = materialTexture('Grass', base.color).clone(); t.needsUpdate = true;
@@ -748,7 +767,8 @@ function buildModel(parts, colors = {}) {
     const pv = p.pivot || [0, 0, 0];
     const q = { ...p, pos: p.tag && p.pivot ? [p.pos[0] - pv[0], p.pos[1] - pv[1], p.pos[2] - pv[2]] : p.pos };
     const m = new THREE.Mesh(plain(p) ? mergeGeometries(merged.get(p._mk).map((g) => { for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); return g; })) : partGeometry(q), makeMaterial(col(p), p.mat, p.transp));
-    m.castShadow = !p.noShadow; m.receiveShadow = true;
+    m.castShadow = !p.noShadow && !(PBR && p.mat === 'Neon'); m.receiveShadow = true;
+    if (p.mat === 'Neon' && !(p.transp > 0.8)) m.layers.enable(2);
     if (p.double) m.material.side = THREE.DoubleSide;   // open shells (an umbrella canopy, a net bag) are seen from both sides
     let parent = group;
     if (p.tag === 'wingL' || p.tag === 'wingR') {
@@ -977,6 +997,7 @@ function texFromCanvas(c) {
 
 const _layerMats = new Map();
 function layerMaterial(L) {
+  if (PBR && L.glass) return glassMaterial(L.c, 0.5);
   const key = JSON.stringify([L.c, L.fabric, L.fabric ? L.size : 0, L.rep || 0, L.glow || 0, L.img || '']);
   if (_layerMats.has(key)) return _layerMats.get(key);
   let mat;
@@ -1062,6 +1083,10 @@ function buildActor(spec, hairStyles, seed) {
       m.scale.set(...L.size); m.position.set(...L.pos);
       if (L.rot) m.rotation.set(...L.rot.map((d) => d * DEG));
       if (L.noShadow || L.shape === 'decal') m.castShadow = false;
+      if (L.glow >= 0.4) m.layers.enable(2);
+      if (L.emit) {   // a glowing mark or gem that lights the arm, the clothes and the wall next to it: {i, r, out: studs in front of it}
+        const pl = new THREE.PointLight(rgb(L.emit.c || L.c || [255, 255, 255]), L.emit.i, L.emit.r || 6, 1.4); pl.position.set(L.pos[0], L.pos[1], L.pos[2] - (L.emit.out ?? 0.7)); (parents[L.on] || torso).add(pl);
+      }
       (parents[L.on] || torso).add(m);
     }
   }
@@ -1297,6 +1322,10 @@ export async function init() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = look.exposure || 1.15;
 
+  {   // the picture glass looks through: 40 % size is plenty (it is seen bent and tinted), and it saves most of the cost
+    const T = THREE.WebGLRenderTarget.prototype, set0 = T.setSize;
+    T.setSize = function (w, h, d) { if (this.texture && this.texture.generateMipmaps && this.samples === 4) { this.samples = 0; this._small = true; } return this._small ? set0.call(this, Math.ceil(w * 0.4), Math.ceil(h * 0.4), d) : set0.call(this, w, h, d); };
+  }
   const scene = new THREE.Scene();
   scene.fog = new THREE.Fog(new THREE.Color(...(look.fog || [0.78, 0.8, 0.82])), 120, 650);
   const sunDir = new THREE.Vector3(...(look.sunDir || [-0.55, 0.5, 0.67])).normalize();
@@ -1355,6 +1384,7 @@ export async function init() {
   // rooms with real window openings: low sun (or moon) coming in from +X, so the window bars fall across the floor
   PRESETS.hallday = { ...PRESETS.day, sun: 5.2, sunCol: new THREE.Color(1.0, 0.84, 0.62), sunDir: [0.78, 0.6, 0.18], amb: 0.62, sky: new THREE.Color(0xd8e2f4), gnd: new THREE.Color(0x7a6650), exp: 1.18, env: 0.4 };
   PRESETS.hallmoon = { ...PRESETS.nightin, sun: 2.0, sunCol: new THREE.Color(0.56, 0.68, 1.0), sunDir: [0.78, 0.6, 0.18], amb: 0.34, exp: 1.05, env: 0.12 };
+  PRESETS.towerdim = { ...PRESETS.hallday, sun: 1.3, amb: 0.3, env: 0.16, exp: 1.0 };   // the same room when a cloud crosses the sun
   PRESETS.altarnight = { ...PRESETS.night, sun: 0.7, amb: 0.85, fill: 0.3, exp: 1.35, env: 0.16 };   // under the stars: the fires and the glowing mark do the work
   for (const p of Object.values(PRESETS)) { p.env = p.env ?? (p.night > 0.5 ? 0.13 : 0.42); if (PBR) p.amb *= 0.78; }
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
@@ -2019,7 +2049,7 @@ export async function init() {
   // every pixel pays for every point light, so lights whose reach does not touch the view are switched off for the frame (the picture
   // stays the same). The count is rounded up to a few fixed sizes: each new count makes three.js compile every shader again.
   const pointLights = []; scene.traverse((o) => { if (o.isPointLight && o !== camFill) pointLights.push(o); });
-  const LIGHT_STEPS = [2, 5, 9, 14, 20, 999], _fr = new THREE.Frustum(), _lsp = new THREE.Sphere(), _pm = new THREE.Matrix4();
+  const LIGHT_STEPS = PBR ? [3, 6, 9, 12, 16, 20, 999] : [2, 5, 9, 14, 20, 999], _fr = new THREE.Frustum(), _lsp = new THREE.Sphere(), _pm = new THREE.Matrix4();
   // ---- shadows from torches, candles and lamps: the two lamps that matter most in a shot hand their light to two shadow-casting stand-ins (a
   // fixed number, so the shaders never have to be rebuilt; picked once per shot, so shadows never jump in the middle of it)
   const _sd = new THREE.Vector3(), _sx = new THREE.Vector3(), _sy = new THREE.Vector3(), rigs = [], lampPick = new Map();
@@ -2042,12 +2072,13 @@ export async function init() {
       r.color.copy(l.color); r.intensity = l.intensity; r.distance = l.distance; r.decay = l.decay; r.shadow.camera.far = l.distance || 60; r.shadow.camera.updateProjectionMatrix();
     });
   }
+  const inZone = (z, p) => p.x > z[0] && p.x < z[1] && p.z > z[2] && p.z < z[3];   // a lamp in a side room (light.zone = [x0, x1, z0, z1]) only burns while the camera or what it looks at is in there
   function cullLights() {
     if (window.NO_LIGHT_CULL && !rigs.length) { for (const l of pointLights) l.visible = true; return; }
     camera.updateMatrixWorld(true); _fr.setFromProjectionMatrix(_pm.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
     const on = [], idle = [];
     const taken = new Set(rigs.map((r) => r.userData.of));
-    for (const l of pointLights) { if (taken.has(l)) { l.visible = false; continue; } l.updateWorldMatrix(true, false); _lsp.center.setFromMatrixPosition(l.matrixWorld); _lsp.radius = l.distance || 1e6; (l.intensity > 0 && _fr.intersectsSphere(_lsp) ? on : idle).push(l); }
+    for (const l of pointLights) { if (taken.has(l)) { l.visible = false; continue; } l.updateWorldMatrix(true, false); _lsp.center.setFromMatrixPosition(l.matrixWorld); _lsp.radius = l.distance || 1e6; const zn = l.userData.zone, away = PBR && (camera.position.distanceTo(_lsp.center) > 120 + _lsp.radius || (zn && !inZone(zn, camera.position) && !inZone(zn, sun.target.position))); (l.intensity > 0 && !away && _fr.intersectsSphere(_lsp) ? on : idle).push(l); }
     const want = LIGHT_STEPS.find((n) => n >= on.length);
     for (const l of on) l.visible = true;
     idle.forEach((l, i) => { l.visible = on.length + i < want; });
@@ -2055,10 +2086,60 @@ export async function init() {
 
   const particles = createParticles(scene, story, { propWorld, actorState: (id, tt) => actorState(tracks[id], tt), scale: (id) => actors[id].scale || 1,
     head: (id) => { actors[id].head.updateWorldMatrix(true, false); return actors[id].head.matrixWorld; } }, map.particles || []);
+  // ---- emissive bloom: only what shines (neon, flames, glowing marks, sparks) is drawn once more, alone and unlit, against the depth that is
+  // already there (so walls still hide it), blurred at three sizes and added on top. White walls and faces never bloom.
+  const EM = [[2, 5, 0.16], [5, 8, 0.26], [12, 11, 0.42]].map(([div, blur, a]) => { const c = document.createElement('canvas'); c.width = Math.round(W / div); c.height = Math.round(H / div); return { c, g: c.getContext('2d'), blur, a }; });
+  function emissiveBloom() {
+    const k = (look.emissive ?? 1) * lerp(0.6, 1.0, clamp01(lt.night)); if (k <= 0) return;
+    const sm = renderer.shadowMap.autoUpdate, ei = scene.environmentIntensity; renderer.shadowMap.autoUpdate = false; scene.environmentIntensity = 0;
+    camera.layers.set(2); renderer.autoClear = false; renderer.clear(true, false, false); particles.emissiveOnly(true);
+    renderer.render(scene, camera);
+    particles.emissiveOnly(false); renderer.autoClear = true; camera.layers.set(0); renderer.shadowMap.autoUpdate = sm; scene.environmentIntensity = ei;
+    og.save(); og.globalCompositeOperation = 'lighter';
+    let src = renderer.domElement;
+    for (const e of EM) { e.g.filter = `blur(${e.blur * W / 1080}px)` + (src === renderer.domElement ? ' saturate(1.7)' : ''); e.g.globalCompositeOperation = 'copy'; e.g.drawImage(src, 0, 0, e.c.width, e.c.height); og.globalAlpha = e.a * k; og.drawImage(e.c, 0, 0, W, H); src = e.c; }
+    og.restore();
+  }
+  // ---- colour grading (user, Series 117 Part 2), like a film grade: an S-curve for contrast, one tint in the shadows and another in the highlights,
+  // and saturation - all worked out per pixel after the bloom and before captions. Every light preset has its own grade; {a:'grade', name, t, d} overrides
+  // it ('auto' hands it back) and crossfades over d. keep: this hue stays coloured while the rest of the picture is drained.
+  const GRADES = {   // sh / hi: r g b added in the shadows / highlights, c: contrast, s: saturation, lift: raised blacks
+    none: { sh: [0, 0, 0], hi: [0, 0, 0], c: 0, s: 1, lift: 0 },
+    academy: { sh: [-0.012, 0.004, 0.03], hi: [0.03, 0.012, -0.03], c: 0.26, s: 1.08, lift: 0 },          // outdoors: clean sunlight, cool shade
+    golden: { sh: [-0.012, 0.006, 0.042], hi: [0.05, 0.016, -0.06], c: 0.34, s: 1.06, lift: 0 },           // hallway, classroom: honey light, blue shade
+    recap: { sh: [0.03, 0.018, 0.03], hi: [0.035, 0.012, -0.06], c: 0.12, s: 0.8, lift: 0.035 },             // the last episode: faded, warm, like an old photograph
+    arcane: { sh: [0.012, -0.01, 0.05], hi: [0.045, 0.012, -0.02], c: 0.4, s: 1.12, lift: 0 },              // the forbidden shelves: violet dark, amber candles
+    tense: { sh: [-0.02, 0.008, 0.05], hi: [0.035, 0.004, -0.035], c: 0.46, s: 0.94, lift: 0 },              // the argument: teal and orange, hard contrast
+    violet: { sh: [0.022, -0.02, 0.06], hi: [0.03, -0.012, 0.05], c: 0.48, s: 1.14, lift: 0 },               // the mark blazing
+    erased: { sh: [-0.006, 0.004, 0.034], hi: [-0.014, 0, 0.022], c: 0.42, s: 0.24, lift: 0.01, keep: 1 },     // a memory gone: the colour drains out, only violet stays
+    lonely: { sh: [-0.012, 0.0, 0.045], hi: [-0.012, 0.0, 0.012], c: 0.36, s: 0.66, lift: 0.006 },           // after it
+    ember: { sh: [-0.012, 0.0, 0.04], hi: [0.07, 0.008, -0.07], c: 0.42, s: 1.12, lift: 0 },                 // the altar: fire against the night
+  };
+  const GRADE_OF = { day: 'academy', softday: 'academy', dusk: 'golden', hallday: 'golden', towerdim: 'tense', hallmoon: 'arcane', nightin: 'arcane', night: 'arcane', altarnight: 'ember' };
+  const gradeKeys = story.actions.filter((a) => a.a === 'grade').sort((a, b) => a.t - b.t);
+  const gradeName = (t) => { let p = story.lighting?.preset || 'day'; for (const k of lightKeys) if (k.t <= t) p = k.preset; return GRADE_OF[p] || 'none'; };
+  const _gt = [new Uint8ClampedArray(256), new Uint8ClampedArray(256), new Uint8ClampedArray(256)];
+  function colourGrade(t) {
+    if (!PBR || look.grading === 0) return;
+    let cur = GRADES[gradeName(t)], prev = cur, u = 1;
+    for (const k of gradeKeys) if (k.t <= t) { prev = k.t > 0 ? cur : GRADES[k.name] || cur; cur = k.name === 'auto' ? GRADES[gradeName(t)] : GRADES[k.name]; u = smooth(clamp01((t - k.t) / (k.d || 0.01))); }
+    const L = (f) => lerp(prev[f] || 0, cur[f] || 0, u), c = L('c'), sat = L('s'), lift = L('lift'), keep = L('keep'), A = look.grading ?? 1;
+    for (let q = 0; q < 3; q++) {
+      const sh = lerp(prev.sh[q], cur.sh[q], u), hi = lerp(prev.hi[q], cur.hi[q], u);
+      for (let v = 0; v < 256; v++) { const x = v / 255, s = x * x * (3 - 2 * x), y = lerp(x, s, c * A); _gt[q][v] = 255 * (lift * A * (1 - y) + y + A * (sh * (1 - y) * (1 - y) * Math.min(1, y * 7) + hi * y * y)); }
+    }
+    const im = og.getImageData(0, 0, W, H), d = im.data, [R, G, B] = _gt, k = 1 + (sat - 1) * A;
+    for (let i = 0; i < d.length; i += 4) {
+      const r = R[d[i]], g = G[d[i + 1]], b = B[d[i + 2]], y = 0.299 * r + 0.587 * g + 0.114 * b;
+      let s = k; if (keep) { const vi = Math.min(1, Math.max(0, (Math.min(r, b) - g - 5) / 26)) * (b > r * 0.8 ? 1 : 0); s += (1.15 - s) * vi * keep; }
+      d[i] = y + (r - y) * s; d[i + 1] = y + (g - y) * s; d[i + 2] = y + (b - y) * s;
+    }
+    og.putImageData(im, 0, 0);
+  }
   let lastT = 0, lastFr = -9, lastShot = null;
   const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
   function renderFrame(t) {
-    setFoliageTime(t);
+    setFoliageTime(t); setWaterTime(t);
     lastT = t;
     lt = lightingAt(t);
     skyMat.uniforms.night.value = lt.night; skyMat.uniforms.gold.value = lt.gold || 0;
@@ -2275,13 +2356,15 @@ export async function init() {
       renderer.autoClear = false; renderer.render(scene, camera); renderer.autoClear = true;
     } else renderer.render(scene, camera);
 
+    // the emissive pass, step 1 (after the picture has been copied below): see emissiveBloom()
     // grade: warm, punchy, a little bloom (like the reference frames)
     og.filter = (look.grade || 'saturate(1.18) contrast(1.08) sepia(0.12)') + (lt.spook > 0.01 ? ` saturate(${1 - 0.38 * lt.spook}) hue-rotate(${-10 * lt.spook}deg) contrast(${1 + 0.1 * lt.spook})` : '') + (lt.memory > 0.01 ? ` sepia(${0.55 * lt.memory}) brightness(${1 + 0.06 * lt.memory})` : '');
     if (shot.feed) og.filter = 'saturate(0.62) contrast(1.12) brightness(1.18)';   // feed: seen through a cheap night camera
     og.drawImage(renderer.domElement, 0, 0);
     og.filter = 'none';
     gg.filter = 'blur(10px) brightness(1.15)'; gg.clearRect(0, 0, glow.width, glow.height); gg.drawImage(out, 0, 0, glow.width, glow.height);
-    og.save(); og.globalCompositeOperation = 'screen'; og.globalAlpha = look.bloom ?? 0.22; og.drawImage(glow, 0, 0, W, H); og.restore();
+    og.save(); og.globalCompositeOperation = 'screen'; og.globalAlpha = look.bloom ?? (PBR ? 0.1 : 0.22); og.drawImage(glow, 0, 0, W, H); og.restore();
+    if (PBR) { emissiveBloom(); colourGrade(t); }
     const vg = og.createRadialGradient(W / 2, H / 2, H * 0.38, W / 2, H / 2, H * 0.78);
     vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${0.25 + 0.4 * (lt.spook || 0)})`);
     og.fillStyle = vg; og.fillRect(0, 0, W, H);
@@ -2307,7 +2390,7 @@ export async function init() {
   }
 
   window.renderFrame = renderFrame;
-  window.__dbg = { renderer, scene, sun, rigs };   // for profiling
+  window.__dbg = { renderer, scene, sun, rigs, look, pointLights };   // for profiling
   window.storyInfo = { duration: story.duration, fps: story.fps, title: story.title };
   // QA helper: where every actor and visible prop is at time t (after renderFrame(t))
   // QA helper: bodies passing through each other at the current frame (call after renderFrame(t)).

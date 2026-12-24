@@ -96,6 +96,7 @@ function drawFeatures(g, style, kind, S, talk) {
     }
     else if (kind === 'laugh' || kind === 'happy' && F.eyes !== 'sparkle') { line([[x - 11, EY + 4], [x, EY - 8], [x + 11, EY + 4]], 5); }
     else if (kind === 'sleep') { arc(x, EY - 4, 11, 0.15, 0.85, 4.5); }
+    else if (kind === 'blink') line([[x - 11, EY + 2], [x + 11, EY + 2]], 5);   // eyes shut for a moment
     else if (kind === 'cry') { line([[x - 11, EY + 2], [x, EY - 3], [x + 11, EY + 2]], 5); }   // eyes squeezed shut
     else if (kind === 'brace') { line([[x + s * 11, EY - 4], [x - s * 3, EY + 1], [x + s * 11, EY + 6]], 5); }   // eyes screwed shut (> <), bracing
     else if (kind === 'blank') {   // memory wiped: the light goes out of the eyes (pale irises, no sparkle)
@@ -206,7 +207,7 @@ function drawFeatures(g, style, kind, S, talk) {
     else if (F.lipFill) { g.fillStyle = F.lip; g.beginPath(); g.moveTo(cx - 20, my - 2); g.quadraticCurveTo(cx, my + 16, cx + 20, my - 2); g.quadraticCurveTo(cx, my + 6, cx - 20, my - 2); g.fill(); }
     else if (F.gap) openMouth(16, 14);
     else arc(cx, my - 18, 20, 0.25, 0.75, lw, lip);
-  } else if (kind === 'neutral') line([[cx - 10, my + 1], [cx + 10, my - 1]], lw, lip);
+  } else if (kind === 'neutral' || kind === 'blink') line([[cx - 10, my + 1], [cx + 10, my - 1]], lw, lip);
   else if (kind === 'sad') arc(cx, my + 16, 15, 1.25, 1.75, lw, lip);
   else if (kind === 'cry') { g.fillStyle = '#2a0f12'; g.beginPath(); g.moveTo(cx - 18, my + 12); g.quadraticCurveTo(cx, my - 6, cx + 18, my + 12); g.quadraticCurveTo(cx, my + 4, cx - 18, my + 12); g.fill(); }   // wobbly open sob
   else if (kind === 'happy') openMouth(22, 22);

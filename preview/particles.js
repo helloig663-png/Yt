@@ -59,14 +59,14 @@ function atlas() {   // 4 x 2 tiles of 128 px: soft dot, smoke, star, square, le
 
 export function createParticles(scene, story, api, standing = []) {
   const keys = story.actions.filter((a) => a.a === 'fx' && a.kind === 'ps').concat(standing.map((e, i) => ({ far: 70, seed: i * 5.17 + 400, ...e, t: -1e3, d: 1e9 }))).map((e, k) => ({ ...TYPES[e.type], ...e, seed: e.seed ?? k * 7.31 + 1 }));
-  if (!keys.length) return { update() {} };
+  if (!keys.length) return { update() {}, emissiveOnly() {} };
   const MAX = 6000, q = new THREE.PlaneGeometry(1, 1), geo = new THREE.InstancedBufferGeometry();
   geo.index = q.index; geo.setAttribute('position', q.attributes.position);
   const mk = (n) => { const b = new THREE.InstancedBufferAttribute(new Float32Array(MAX * n), n); b.setUsage(THREE.DynamicDrawUsage); return b; };
   const A = { iPos: mk(3), iSize: mk(3), iCol: mk(4), iMisc: mk(2), iDir: mk(3) };
   for (const k in A) geo.setAttribute(k, A[k]);
   const mat = new THREE.ShaderMaterial({
-    uniforms: { map: { value: atlas() } }, transparent: true, depthWrite: false, depthTest: true,
+    uniforms: { map: { value: atlas() }, uE: { value: 0 } }, transparent: true, depthWrite: false, depthTest: true,
     blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendEquation: THREE.AddEquation,
     vertexShader: `attribute vec3 iPos; attribute vec3 iSize; attribute vec4 iCol; attribute vec2 iMisc; attribute vec3 iDir;
       varying vec2 vUv; varying vec4 vCol; varying float vAdd; varying float vY; varying float vSoft;
@@ -80,10 +80,10 @@ export function createParticles(scene, story, api, standing = []) {
         float k = iMisc.x; vec2 uv0 = position.xy + 0.5; uv0 = uv0 * 0.97 + 0.015; vUv = (vec2(mod(k, 4.0), floor(k / 4.0)) + uv0) / vec2(4.0, 2.0);
         vCol = iCol; vCol.a *= smoothstep(0.35, 1.5, -mv.z); vAdd = iMisc.y;
       }`,
-    fragmentShader: `uniform sampler2D map; varying vec2 vUv; varying vec4 vCol; varying float vAdd; varying float vY; varying float vSoft;
-      void main(){ vec4 s = texture2D(map, vUv); float a = s.a * vCol.a * mix(1.0, smoothstep(0.22, 1.5, vY), vSoft); if (a < 0.004) discard; gl_FragColor = vec4(vCol.rgb * s.rgb * a, a * (1.0 - vAdd)); }`,
+    fragmentShader: `uniform sampler2D map; uniform float uE; varying vec2 vUv; varying vec4 vCol; varying float vAdd; varying float vY; varying float vSoft;
+      void main(){ vec4 s = texture2D(map, vUv); float a = s.a * vCol.a * mix(1.0, smoothstep(0.22, 1.5, vY), vSoft); a *= mix(1.0, vAdd, uE); if (a < 0.004) discard; gl_FragColor = vec4(vCol.rgb * s.rgb * a, a * (1.0 - vAdd)); }`,
   });
-  const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.renderOrder = 6; mesh.castShadow = false; scene.add(mesh);
+  const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.renderOrder = 6; mesh.castShadow = false; mesh.layers.enable(2); scene.add(mesh);
   const P = new Float32Array(MAX * 15), order = [], v = new THREE.Vector3(), o = new THREE.Vector3(), f = new THREE.Vector3();
 
   // where the emitter is at time tb (a walker's breath stays where it was breathed out)
@@ -152,5 +152,5 @@ export function createParticles(scene, story, api, standing = []) {
     }
     for (const k in A) A[k].needsUpdate = true;
   }
-  return { update };
+  return { update, emissiveOnly: (on) => { mat.uniforms.uE.value = on ? 1 : 0; } };
 }

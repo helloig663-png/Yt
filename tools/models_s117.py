@@ -177,6 +177,7 @@ def add_models(M, P):
                     w = 2.4 if not (row % 2 and k == 1) else 1.2
                     tint = [int(c * (0.86 + 0.07 * ((k + row + int(a)) % 3))) for c in [128, 112, 104]]
                     d.append(P('Block', [w - 0.05, 1.36, 1.6], [cx + tx * off, 0.7 + row * 1.4, cz + tz * off], tint, 'Cobblestone', rot=[0, a, 0]))
+            d.append(P('Block', [4.95 + 0.02 * (int(a) % 3), 19.5, 0.7], [math.sin(ar) * (R0 + 0.15), 9.8, math.cos(ar) * (R0 + 0.15)], [92, 80, 74], 'Cobblestone', rot=[0, a, 0]))     # behind the courses: no holes to look through
             if cracked:
                 inner = R0 - 0.83
                 ix, iz = math.sin(ar) * inner, math.cos(ar) * inner

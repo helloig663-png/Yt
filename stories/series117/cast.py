@@ -25,7 +25,7 @@ def crest(path, x=-0.55, y=0.42, z=ZF, size=0.46):
                img=f'/shared/marks/badge_{path}.png', glow=0.35, shiny=True)]
 
 
-def hand_mark(path, arm='rarm', size=0.82, glow=1.0, y=-0.45):
+def hand_mark(path, arm='rarm', size=0.82, glow=0.6, y=-0.45):
     """a Path mark on the front of the forearm/hand (the face the camera sees), big and glowing as if lit under the skin.
     (user: "make sure the mark on everyone is more noticeable")"""
     return [_p(arm, [size, size, 0.01], [0, y, -0.512], c=PATH[path], shape='decal', img=f'/shared/marks/mark_{path}.png', glow=glow)]
@@ -212,7 +212,8 @@ for spec, spread in ((milo, 0.06), (draven, 0.08), (sable, 0.16), (pres, 0.12)):
 # Ren after Part 1's ending: the Enigmata mark burning on the back of his right hand (glowing violet hooded eye)
 VIO = PATH['enigmata']
 ren_marked = copy.deepcopy(ren)
-ren_marked['layers'] = hand_mark('enigmata', 'rarm', size=0.9, glow=0.45)   # lower glow keeps the violet strong on yellow skin; the burning shot adds fx   # glow is raised in the burning shot
+ren_marked['layers'] = hand_mark('enigmata', 'rarm', size=0.9, glow=0.45)
+ren_marked['layers'][0]['emit'] = {'i': 2.6, 'r': 6, 'c': [150, 84, 246]}      # the mark lights his arm and his side   # lower glow keeps the violet strong on yellow skin; the burning shot adds fx   # glow is raised in the burning shot
 
 # ---- Kai (Part 2): Ren's best friend, an Erudition student who notices everything. Copper hair, brass magnifier goggles pushed up
 #      on it, a quill behind his ear, an oversized cream scarf, a cream knit vest, a satchel with a scroll and books.
@@ -254,7 +255,7 @@ def goggles():
         c, r = [s_ * 0.27, 0.77, -0.68], [38, s_ * -10, 0]
         out += [_p('head', [0.46, 0.2, 0.46], [c[0], c[1] - 0.045, c[2] + 0.06], rot=[r[0] + 90, 0, s_ * 10], c=[92, 58, 34], shape='cyl'),      # leather eyecup
                 tor('head', [0.44, 0.44, 0.6], c, r, BRASS, tube=0.13, shiny=True),
-                _p('head', [0.38, 0.38, 0.1], c, rot=r, c=[150, 206, 236], shape='ball', shiny=True, glow=0.18)]                                 # the lens
+                _p('head', [0.38, 0.38, 0.1], c, rot=r, c=[170, 214, 238], shape='ball', shiny=True, glass=True)]                                 # the lens
     out += [_p('head', [0.2, 0.07, 0.07], [0, 0.78, -0.71], rot=[38, 0, 0], c=BRASS, shiny=True),                                             # the bridge
             _p('head', [0.1, 0.1, 0.12], [-0.27, 1.0, -0.54], rot=[38, 0, 0], c=BRASS, shape='ball', shiny=True)]                             # focus knob
     return out
@@ -299,7 +300,7 @@ kai = {"name": "Kai", "role": "Ren's best friend, an Erudition student who notic
        + lapels([150, 104, 66], 0.98, depth=2) + gold_trim(0.98, depth=2)
        + sleeves({'color': NAVY}, 0.92, cuff=CREAM, cuff_h=0.2)
        + cape({'color': NAVY}, ERU, ERU, length=2.9, z0=0.5 + 3 * T + 0.05, collar=False) + back_emblem('erudition', y=0.0, cape_len=2.9, z0=0.5 + 3 * T + 0.05)
-       + crest('erudition', x=-0.74, y=-0.1, size=0.44, z=-0.5 - 2 * T - 0.03) + hand_mark('erudition', 'rarm', size=0.84, y=-0.47)
+       + crest('erudition', x=-0.74, y=-0.1, size=0.44, z=-0.5 - 2 * T - 0.03) + hand_mark('erudition', 'rarm', size=0.84, y=-0.47, glow=0.42)
        + scarf() + satchel() + goggles()
        + [q for leg, d in (('rleg', 1), ('lleg', -1)) for q in (                                                                              # ankle boots: each clear of the other
            _p(leg, [1.03, 0.4 + 0.004 * d, 1.08], [d * 0.035, -0.79, 0], c=[96, 58, 36]), _p(leg, [0.98, 0.24 + 0.004 * d, 0.24], [d * 0.03, -0.87, -0.6], c=[96, 58, 36]),
@@ -315,6 +316,7 @@ def bandage(glow=0.0):
     for k in range(7):
         g = 0.05 + 0.03 * (k % 2) + 0.004 * k
         out.append(_p('rarm', [1.0 + g, 0.27, 1.0 + g], [0, -0.88 + 0.165 * k, 0], rot=[(-1) ** k * 2, 0, (-1) ** k * 3.4 + (k % 3) - 1], c=G[k % 3]))
+    out.append(_p('rarm', [1.075, 0.16, 1.075], [0, -0.955, 0], c=G[1]))                                                                 # wrapped right over the knuckles
     out += [_p('rarm', [0.2, 0.16, 0.12], [0.24, 0.16, -0.57], rot=[0, 0, 18], c=G[0], shape='ball'),                                           # knot
             _p('rarm', [0.1, 0.36, 0.035], [0.34, -0.01, -0.605], rot=[-4, 0, 22], c=G[0]), _p('rarm', [0.09, 0.26, 0.035], [0.18, 0.03, -0.612], rot=[-4, 0, -14], c=G[1])]
     if glow:
@@ -327,6 +329,7 @@ ren_bandaged = copy.deepcopy(ren)
 ren_bandaged['layers'] = bandage()
 ren_glow = copy.deepcopy(ren)                                                      # "his hand glowed through the bandage"
 ren_glow['layers'] = bandage(glow=0.8)
+ren_glow['layers'][-5]['emit'] = {'i': 2.0, 'r': 5, 'c': [150, 84, 246]}
 
 A = {"ren": ren, "milo": milo, "draven": draven, "sable": sable, "ren_marked": ren_marked, "pres": pres, "sable_pale": sable_pale, "kai": kai, "ren_bandaged": ren_bandaged, "ren_glow": ren_glow, **STUDENTS, **TEACHERS}
 json.dump(A, open(f'{D}/cast_actors.json', 'w'), indent=1)

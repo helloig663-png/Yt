@@ -1,0 +1,1822 @@
+[
+{
+"text": "In",
+"start": 0.043,
+"end": 0.136
+},
+{
+"text": "this",
+"start": 0.136,
+"end": 0.314
+},
+{
+"text": "world,",
+"start": 0.314,
+"end": 0.686
+},
+{
+"text": "everyone",
+"start": 0.857,
+"end": 1.179
+},
+{
+"text": "is",
+"start": 1.179,
+"end": 1.271
+},
+{
+"text": "born",
+"start": 1.271,
+"end": 1.536
+},
+{
+"text": "with",
+"start": 1.536,
+"end": 1.604
+},
+{
+"text": "a",
+"start": 1.604,
+"end": 1.664
+},
+{
+"text": "mark",
+"start": 1.664,
+"end": 2.021
+},
+{
+"text": "that",
+"start": 2.036,
+"end": 2.121
+},
+{
+"text": "gives",
+"start": 2.157,
+"end": 2.321
+},
+{
+"text": "them",
+"start": 2.321,
+"end": 2.404
+},
+{
+"text": "a",
+"start": 2.404,
+"end": 2.464
+},
+{
+"text": "power.",
+"start": 2.464,
+"end": 2.85
+},
+{
+"text": "Everyone",
+"start": 3.271,
+"end": 3.714
+},
+{
+"text": "except",
+"start": 3.821,
+"end": 4.071
+},
+{
+"text": "Ren.",
+"start": 4.071,
+"end": 4.876
+},
+{
+"text": "The",
+"start": 4.876,
+"end": 4.936
+},
+{
+"text": "whole",
+"start": 4.936,
+"end": 5.121
+},
+{
+"text": "school",
+"start": 5.121,
+"end": 5.471
+},
+{
+"text": "called",
+"start": 5.486,
+"end": 5.693
+},
+{
+"text": "him",
+"start": 5.693,
+"end": 5.929
+},
+{
+"text": "\"Pathless.\"",
+"start": 6.057,
+"end": 6.636
+},
+{
+"text": "In",
+"start": 7.064,
+"end": 7.124
+},
+{
+"text": "the",
+"start": 7.124,
+"end": 7.179
+},
+{
+"text": "last",
+"start": 7.179,
+"end": 7.429
+},
+{
+"text": "episode,",
+"start": 7.429,
+"end": 7.969
+},
+{
+"text": "a",
+"start": 7.969,
+"end": 8.029
+},
+{
+"text": "monster",
+"start": 8.029,
+"end": 8.436
+},
+{
+"text": "attacked,",
+"start": 8.436,
+"end": 8.8
+},
+{
+"text": "and",
+"start": 8.957,
+"end": 9.057
+},
+{
+"text": "Ren",
+"start": 9.057,
+"end": 9.293
+},
+{
+"text": "stood",
+"start": 9.293,
+"end": 9.479
+},
+{
+"text": "in",
+"start": 9.486,
+"end": 9.564
+},
+{
+"text": "front",
+"start": 9.564,
+"end": 9.747
+},
+{
+"text": "of",
+"start": 9.747,
+"end": 9.807
+},
+{
+"text": "it",
+"start": 9.807,
+"end": 9.879
+},
+{
+"text": "with",
+"start": 9.879,
+"end": 10.014
+},
+{
+"text": "nothing",
+"start": 10.014,
+"end": 10.357
+},
+{
+"text": "but",
+"start": 10.357,
+"end": 10.419
+},
+{
+"text": "a",
+"start": 10.419,
+"end": 10.479
+},
+{
+"text": "broom.",
+"start": 10.479,
+"end": 11.297
+},
+{
+"text": "The",
+"start": 11.297,
+"end": 11.357
+},
+{
+"text": "monster",
+"start": 11.357,
+"end": 11.671
+},
+{
+"text": "vanished,",
+"start": 11.671,
+"end": 12.086
+},
+{
+"text": "and",
+"start": 12.257,
+"end": 12.317
+},
+{
+"text": "a",
+"start": 12.317,
+"end": 12.364
+},
+{
+"text": "strange",
+"start": 12.364,
+"end": 12.821
+},
+{
+"text": "mark",
+"start": 12.821,
+"end": 13.086
+},
+{
+"text": "burned",
+"start": 13.114,
+"end": 13.486
+},
+{
+"text": "onto",
+"start": 13.486,
+"end": 13.707
+},
+{
+"text": "his",
+"start": 13.707,
+"end": 13.793
+},
+{
+"text": "hand.",
+"start": 13.793,
+"end": 14.15
+},
+{
+"text": "After",
+"start": 14.579,
+"end": 14.764
+},
+{
+"text": "the",
+"start": 14.764,
+"end": 14.843
+},
+{
+"text": "Path",
+"start": 14.843,
+"end": 15.079
+},
+{
+"text": "Trials,",
+"start": 15.079,
+"end": 15.421
+},
+{
+"text": "nobody",
+"start": 15.593,
+"end": 15.993
+},
+{
+"text": "remembered",
+"start": 15.993,
+"end": 16.319
+},
+{
+"text": "the",
+"start": 16.319,
+"end": 16.379
+},
+{
+"text": "monster.",
+"start": 16.379,
+"end": 16.786
+},
+{
+"text": "Nobody",
+"start": 17.157,
+"end": 17.6
+},
+{
+"text": "except",
+"start": 17.743,
+"end": 18.021
+},
+{
+"text": "Ren.",
+"start": 18.021,
+"end": 18.379
+},
+{
+"text": "And",
+"start": 18.793,
+"end": 18.893
+},
+{
+"text": "now",
+"start": 18.893,
+"end": 19.164
+},
+{
+"text": "he",
+"start": 19.293,
+"end": 19.386
+},
+{
+"text": "had",
+"start": 19.386,
+"end": 19.454
+},
+{
+"text": "a",
+"start": 19.454,
+"end": 19.514
+},
+{
+"text": "mark",
+"start": 19.514,
+"end": 19.807
+},
+{
+"text": "that",
+"start": 19.807,
+"end": 19.893
+},
+{
+"text": "wasn't",
+"start": 19.9,
+"end": 20.214
+},
+{
+"text": "in",
+"start": 20.214,
+"end": 20.336
+},
+{
+"text": "any",
+"start": 20.336,
+"end": 20.571
+},
+{
+"text": "book.",
+"start": 20.571,
+"end": 20.864
+},
+{
+"text": "So",
+"start": 21.3,
+"end": 21.6
+},
+{
+"text": "he",
+"start": 21.721,
+"end": 21.793
+},
+{
+"text": "hid",
+"start": 21.793,
+"end": 21.943
+},
+{
+"text": "it.",
+"start": 21.943,
+"end": 22.114
+},
+{
+"text": "He",
+"start": 22.493,
+"end": 22.571
+},
+{
+"text": "wrapped",
+"start": 22.571,
+"end": 22.786
+},
+{
+"text": "his",
+"start": 22.786,
+"end": 22.9
+},
+{
+"text": "hand",
+"start": 22.9,
+"end": 23.183
+},
+{
+"text": "in",
+"start": 23.183,
+"end": 23.243
+},
+{
+"text": "bandages",
+"start": 23.243,
+"end": 23.707
+},
+{
+"text": "and",
+"start": 23.871,
+"end": 23.971
+},
+{
+"text": "told",
+"start": 23.971,
+"end": 24.157
+},
+{
+"text": "everyone",
+"start": 24.157,
+"end": 24.486
+},
+{
+"text": "he",
+"start": 24.486,
+"end": 24.571
+},
+{
+"text": "burned",
+"start": 24.571,
+"end": 24.857
+},
+{
+"text": "it",
+"start": 24.857,
+"end": 24.971
+},
+{
+"text": "sweeping.",
+"start": 24.971,
+"end": 25.364
+},
+{
+"text": "And",
+"start": 25.364,
+"end": 25.429
+},
+{
+"text": "when",
+"start": 25.75,
+"end": 25.907
+},
+{
+"text": "he",
+"start": 25.907,
+"end": 25.979
+},
+{
+"text": "told",
+"start": 25.979,
+"end": 26.193
+},
+{
+"text": "them",
+"start": 26.193,
+"end": 26.293
+},
+{
+"text": "about",
+"start": 26.293,
+"end": 26.469
+},
+{
+"text": "the",
+"start": 26.469,
+"end": 26.529
+},
+{
+"text": "monster,",
+"start": 26.529,
+"end": 26.986
+},
+{
+"text": "they",
+"start": 27.179,
+"end": 27.279
+},
+{
+"text": "laughed.",
+"start": 27.279,
+"end": 27.693
+},
+{
+"text": "Only",
+"start": 28.286,
+"end": 28.464
+},
+{
+"text": "one",
+"start": 28.464,
+"end": 28.729
+},
+{
+"text": "person",
+"start": 28.729,
+"end": 29.071
+},
+{
+"text": "didn't",
+"start": 29.071,
+"end": 29.257
+},
+{
+"text": "laugh.",
+"start": 29.257,
+"end": 29.579
+},
+{
+"text": "Kai,",
+"start": 29.943,
+"end": 30.286
+},
+{
+"text": "his",
+"start": 30.479,
+"end": 30.6
+},
+{
+"text": "best",
+"start": 30.6,
+"end": 30.821
+},
+{
+"text": "friend,",
+"start": 30.821,
+"end": 31.097
+},
+{
+"text": "an",
+"start": 31.097,
+"end": 31.157
+},
+{
+"text": "Erudition",
+"start": 31.443,
+"end": 31.871
+},
+{
+"text": "kid,",
+"start": 31.871,
+"end": 32.121
+},
+{
+"text": "the",
+"start": 32.3,
+"end": 32.407
+},
+{
+"text": "only",
+"start": 32.407,
+"end": 32.643
+},
+{
+"text": "one",
+"start": 32.643,
+"end": 32.836
+},
+{
+"text": "who",
+"start": 32.836,
+"end": 32.929
+},
+{
+"text": "never",
+"start": 32.929,
+"end": 33.214
+},
+{
+"text": "called",
+"start": 33.221,
+"end": 33.45
+},
+{
+"text": "him",
+"start": 33.45,
+"end": 33.593
+},
+{
+"text": "\"Pathless.\"",
+"start": 33.593,
+"end": 34.143
+},
+{
+"text": "But",
+"start": 34.239,
+"end": 34.563
+},
+{
+"text": "Kai",
+"start": 34.563,
+"end": 34.886
+},
+{
+"text": "noticed",
+"start": 34.886,
+"end": 35.25
+},
+{
+"text": "things.",
+"start": 35.25,
+"end": 35.636
+},
+{
+"text": "He",
+"start": 35.914,
+"end": 36.0
+},
+{
+"text": "noticed",
+"start": 36.0,
+"end": 36.293
+},
+{
+"text": "Ren",
+"start": 36.293,
+"end": 36.507
+},
+{
+"text": "flinch",
+"start": 36.536,
+"end": 36.929
+},
+{
+"text": "every",
+"start": 36.929,
+"end": 37.143
+},
+{
+"text": "time",
+"start": 37.143,
+"end": 37.35
+},
+{
+"text": "his",
+"start": 37.35,
+"end": 37.45
+},
+{
+"text": "hand",
+"start": 37.45,
+"end": 37.764
+},
+{
+"text": "glowed",
+"start": 37.764,
+"end": 38.093
+},
+{
+"text": "through",
+"start": 38.093,
+"end": 38.236
+},
+{
+"text": "the",
+"start": 38.236,
+"end": 38.3
+},
+{
+"text": "bandage.",
+"start": 38.3,
+"end": 38.714
+},
+{
+"text": "He",
+"start": 39.0,
+"end": 39.079
+},
+{
+"text": "noticed",
+"start": 39.079,
+"end": 39.336
+},
+{
+"text": "Mr",
+"start": 39.336,
+"end": 39.536
+},
+{
+"text": "Sable",
+"start": 39.536,
+"end": 39.914
+},
+{
+"text": "watching",
+"start": 39.914,
+"end": 40.207
+},
+{
+"text": "Ren",
+"start": 40.207,
+"end": 40.336
+},
+{
+"text": "in",
+"start": 40.436,
+"end": 40.529
+},
+{
+"text": "every",
+"start": 40.586,
+"end": 40.793
+},
+{
+"text": "class.",
+"start": 40.793,
+"end": 41.221
+},
+{
+"text": "And",
+"start": 41.536,
+"end": 41.629
+},
+{
+"text": "one",
+"start": 41.629,
+"end": 41.8
+},
+{
+"text": "night,",
+"start": 41.8,
+"end": 42.057
+},
+{
+"text": "Kai",
+"start": 42.264,
+"end": 42.486
+},
+{
+"text": "snuck",
+"start": 42.493,
+"end": 42.771
+},
+{
+"text": "into",
+"start": 42.771,
+"end": 42.886
+},
+{
+"text": "the",
+"start": 42.886,
+"end": 42.957
+},
+{
+"text": "tower's",
+"start": 42.957,
+"end": 43.307
+},
+{
+"text": "forbidden",
+"start": 43.307,
+"end": 43.65
+},
+{
+"text": "shelves",
+"start": 43.65,
+"end": 44.057
+},
+{
+"text": "and",
+"start": 44.207,
+"end": 44.336
+},
+{
+"text": "opened",
+"start": 44.357,
+"end": 44.643
+},
+{
+"text": "the",
+"start": 44.643,
+"end": 44.75
+},
+{
+"text": "oldest",
+"start": 44.821,
+"end": 45.186
+},
+{
+"text": "Book",
+"start": 45.186,
+"end": 45.371
+},
+{
+"text": "of",
+"start": 45.371,
+"end": 45.443
+},
+{
+"text": "Paths.",
+"start": 45.479,
+"end": 45.914
+},
+{
+"text": "Six",
+"start": 46.321,
+"end": 46.607
+},
+{
+"text": "Paths.",
+"start": 46.629,
+"end": 47.021
+},
+{
+"text": "Six",
+"start": 47.271,
+"end": 47.543
+},
+{
+"text": "pages.",
+"start": 47.557,
+"end": 47.979
+},
+{
+"text": "But",
+"start": 48.293,
+"end": 48.386
+},
+{
+"text": "between",
+"start": 48.386,
+"end": 48.693
+},
+{
+"text": "them,",
+"start": 48.693,
+"end": 48.879
+},
+{
+"text": "one",
+"start": 49.086,
+"end": 49.321
+},
+{
+"text": "page",
+"start": 49.321,
+"end": 49.586
+},
+{
+"text": "had",
+"start": 49.586,
+"end": 49.664
+},
+{
+"text": "been",
+"start": 49.664,
+"end": 49.8
+},
+{
+"text": "torn",
+"start": 49.807,
+"end": 50.036
+},
+{
+"text": "out.",
+"start": 50.036,
+"end": 50.279
+},
+{
+"text": "All",
+"start": 50.664,
+"end": 50.85
+},
+{
+"text": "that",
+"start": 50.85,
+"end": 50.95
+},
+{
+"text": "was",
+"start": 50.95,
+"end": 51.057
+},
+{
+"text": "left",
+"start": 51.057,
+"end": 51.293
+},
+{
+"text": "was",
+"start": 51.293,
+"end": 51.421
+},
+{
+"text": "one",
+"start": 51.421,
+"end": 51.721
+},
+{
+"text": "word,",
+"start": 51.721,
+"end": 52.057
+},
+{
+"text": "burned",
+"start": 52.243,
+"end": 52.607
+},
+{
+"text": "into",
+"start": 52.607,
+"end": 52.764
+},
+{
+"text": "the",
+"start": 52.764,
+"end": 52.886
+},
+{
+"text": "edge:",
+"start": 52.886,
+"end": 53.214
+},
+{
+"text": "\"Enigmata.\"",
+"start": 53.629,
+"end": 54.897
+},
+{
+"text": "The",
+"start": 54.897,
+"end": 54.957
+},
+{
+"text": "next",
+"start": 54.957,
+"end": 55.171
+},
+{
+"text": "morning,",
+"start": 55.171,
+"end": 55.471
+},
+{
+"text": "Draven",
+"start": 55.621,
+"end": 55.768
+},
+{
+"text": "grabbed",
+"start": 55.768,
+"end": 56.102
+},
+{
+"text": "Ren",
+"start": 56.102,
+"end": 56.288
+},
+{
+"text": "in",
+"start": 56.288,
+"end": 56.436
+},
+{
+"text": "the",
+"start": 56.436,
+"end": 56.621
+},
+{
+"text": "hall.",
+"start": 56.621,
+"end": 56.95
+},
+{
+"text": "\"What",
+"start": 56.957,
+"end": 57.164
+},
+{
+"text": "are",
+"start": 57.214,
+"end": 57.336
+},
+{
+"text": "you",
+"start": 57.336,
+"end": 57.479
+},
+{
+"text": "hiding,",
+"start": 57.479,
+"end": 57.821
+},
+{
+"text": "Pathless?\"",
+"start": 57.836,
+"end": 58.329
+},
+{
+"text": "He",
+"start": 58.354,
+"end": 58.567
+},
+{
+"text": "ripped",
+"start": 58.686,
+"end": 58.964
+},
+{
+"text": "the",
+"start": 58.993,
+"end": 59.071
+},
+{
+"text": "bandage",
+"start": 59.071,
+"end": 59.386
+},
+{
+"text": "off,",
+"start": 59.386,
+"end": 59.586
+},
+{
+"text": "and",
+"start": 59.586,
+"end": 59.664
+},
+{
+"text": "the",
+"start": 59.714,
+"end": 59.843
+},
+{
+"text": "mark",
+"start": 59.843,
+"end": 60.1
+},
+{
+"text": "blazed",
+"start": 60.143,
+"end": 60.586
+},
+{
+"text": "violet.",
+"start": 60.586,
+"end": 61.036
+},
+{
+"text": "Draven",
+"start": 61.271,
+"end": 61.621
+},
+{
+"text": "stumbled",
+"start": 61.621,
+"end": 61.95
+},
+{
+"text": "back.",
+"start": 61.95,
+"end": 62.214
+},
+{
+"text": "Then",
+"start": 62.5,
+"end": 62.614
+},
+{
+"text": "he",
+"start": 62.614,
+"end": 62.7
+},
+{
+"text": "blinked...",
+"start": 62.7,
+"end": 63.043
+},
+{
+"text": "and",
+"start": 63.386,
+"end": 63.457
+},
+{
+"text": "walked",
+"start": 63.457,
+"end": 63.693
+},
+{
+"text": "away",
+"start": 63.693,
+"end": 63.936
+},
+{
+"text": "like",
+"start": 63.936,
+"end": 64.093
+},
+{
+"text": "nothing",
+"start": 64.093,
+"end": 64.357
+},
+{
+"text": "had",
+"start": 64.357,
+"end": 64.429
+},
+{
+"text": "happened.",
+"start": 64.429,
+"end": 64.779
+},
+{
+"text": "Like",
+"start": 65.071,
+"end": 65.2
+},
+{
+"text": "he'd",
+"start": 65.207,
+"end": 65.307
+},
+{
+"text": "forgotten.",
+"start": 65.307,
+"end": 65.721
+},
+{
+"text": "That's",
+"start": 66.279,
+"end": 66.464
+},
+{
+"text": "when",
+"start": 66.464,
+"end": 66.607
+},
+{
+"text": "Kai",
+"start": 66.607,
+"end": 66.879
+},
+{
+"text": "understood.",
+"start": 66.879,
+"end": 67.4
+},
+{
+"text": "He",
+"start": 67.743,
+"end": 67.821
+},
+{
+"text": "pulled",
+"start": 67.821,
+"end": 68.093
+},
+{
+"text": "Ren",
+"start": 68.093,
+"end": 68.214
+},
+{
+"text": "into",
+"start": 68.307,
+"end": 68.443
+},
+{
+"text": "the",
+"start": 68.443,
+"end": 68.55
+},
+{
+"text": "empty",
+"start": 68.55,
+"end": 68.743
+},
+{
+"text": "tower.",
+"start": 68.743,
+"end": 69.086
+},
+{
+"text": "\"The",
+"start": 69.4,
+"end": 69.479
+},
+{
+"text": "monster.",
+"start": 69.479,
+"end": 69.914
+},
+{
+"text": "Draven.",
+"start": 70.221,
+"end": 70.643
+},
+{
+"text": "It",
+"start": 70.893,
+"end": 70.971
+},
+{
+"text": "was",
+"start": 70.971,
+"end": 71.107
+},
+{
+"text": "you.",
+"start": 71.107,
+"end": 71.314
+},
+{
+"text": "Your",
+"start": 71.757,
+"end": 71.871
+},
+{
+"text": "Path",
+"start": 71.871,
+"end": 72.2
+},
+{
+"text": "erases",
+"start": 72.2,
+"end": 72.614
+},
+{
+"text": "memories.\"",
+"start": 72.614,
+"end": 73.114
+},
+{
+"text": "Ren",
+"start": 73.564,
+"end": 73.843
+},
+{
+"text": "begged",
+"start": 73.843,
+"end": 74.107
+},
+{
+"text": "him",
+"start": 74.107,
+"end": 74.221
+},
+{
+"text": "not",
+"start": 74.221,
+"end": 74.357
+},
+{
+"text": "to",
+"start": 74.357,
+"end": 74.429
+},
+{
+"text": "tell",
+"start": 74.429,
+"end": 74.65
+},
+{
+"text": "anyone.",
+"start": 74.65,
+"end": 74.971
+},
+{
+"text": "But",
+"start": 75.257,
+"end": 75.35
+},
+{
+"text": "Kai",
+"start": 75.35,
+"end": 75.571
+},
+{
+"text": "said",
+"start": 75.571,
+"end": 75.704
+},
+{
+"text": "it",
+"start": 75.704,
+"end": 75.764
+},
+{
+"text": "was",
+"start": 75.764,
+"end": 75.886
+},
+{
+"text": "too",
+"start": 75.9,
+"end": 76.036
+},
+{
+"text": "dangerous,",
+"start": 76.036,
+"end": 76.529
+},
+{
+"text": "that",
+"start": 76.693,
+"end": 76.8
+},
+{
+"text": "Mr",
+"start": 76.8,
+"end": 76.993
+},
+{
+"text": "Sable",
+"start": 77.0,
+"end": 77.336
+},
+{
+"text": "had",
+"start": 77.336,
+"end": 77.557
+},
+{
+"text": "to",
+"start": 77.557,
+"end": 77.636
+},
+{
+"text": "know.",
+"start": 77.636,
+"end": 77.943
+},
+{
+"text": "He",
+"start": 78.293,
+"end": 78.364
+},
+{
+"text": "turned",
+"start": 78.364,
+"end": 78.586
+},
+{
+"text": "to",
+"start": 78.586,
+"end": 78.65
+},
+{
+"text": "leave.",
+"start": 78.65,
+"end": 78.986
+},
+{
+"text": "Ren",
+"start": 79.257,
+"end": 79.514
+},
+{
+"text": "grabbed",
+"start": 79.521,
+"end": 79.757
+},
+{
+"text": "his",
+"start": 79.757,
+"end": 79.879
+},
+{
+"text": "arm.",
+"start": 79.879,
+"end": 80.143
+},
+{
+"text": "He",
+"start": 80.271,
+"end": 80.35
+},
+{
+"text": "didn't",
+"start": 80.35,
+"end": 80.5
+},
+{
+"text": "mean",
+"start": 80.5,
+"end": 80.686
+},
+{
+"text": "to.",
+"start": 80.686,
+"end": 81.183
+},
+{
+"text": "The",
+"start": 81.183,
+"end": 81.243
+},
+{
+"text": "mark",
+"start": 81.243,
+"end": 81.521
+},
+{
+"text": "burned,",
+"start": 81.557,
+"end": 81.95
+},
+{
+"text": "the",
+"start": 82.107,
+"end": 82.186
+},
+{
+"text": "room",
+"start": 82.186,
+"end": 82.443
+},
+{
+"text": "went",
+"start": 82.443,
+"end": 82.586
+},
+{
+"text": "silent,",
+"start": 82.586,
+"end": 83.007
+},
+{
+"text": "and",
+"start": 83.164,
+"end": 83.264
+},
+{
+"text": "Kai's",
+"start": 83.264,
+"end": 83.629
+},
+{
+"text": "eyes",
+"start": 83.629,
+"end": 83.914
+},
+{
+"text": "went",
+"start": 83.914,
+"end": 84.107
+},
+{
+"text": "blank.",
+"start": 84.114,
+"end": 84.429
+},
+{
+"text": "Then",
+"start": 84.793,
+"end": 84.964
+},
+{
+"text": "Kai",
+"start": 84.964,
+"end": 85.164
+},
+{
+"text": "looked",
+"start": 85.193,
+"end": 85.393
+},
+{
+"text": "at",
+"start": 85.393,
+"end": 85.457
+},
+{
+"text": "him",
+"start": 85.457,
+"end": 85.543
+},
+{
+"text": "like",
+"start": 85.543,
+"end": 85.647
+},
+{
+"text": "a",
+"start": 85.647,
+"end": 85.707
+},
+{
+"text": "stranger",
+"start": 85.707,
+"end": 86.186
+},
+{
+"text": "and",
+"start": 86.186,
+"end": 86.25
+},
+{
+"text": "asked,",
+"start": 86.25,
+"end": 86.543
+},
+{
+"text": "\"Who",
+"start": 86.879,
+"end": 87.071
+},
+{
+"text": "are",
+"start": 87.071,
+"end": 87.236
+},
+{
+"text": "you?\"",
+"start": 87.236,
+"end": 87.479
+},
+{
+"text": "Ren",
+"start": 88.164,
+"end": 88.379
+},
+{
+"text": "had",
+"start": 88.379,
+"end": 88.479
+},
+{
+"text": "just",
+"start": 88.479,
+"end": 88.679
+},
+{
+"text": "erased",
+"start": 88.679,
+"end": 89.007
+},
+{
+"text": "his",
+"start": 89.007,
+"end": 89.114
+},
+{
+"text": "only",
+"start": 89.114,
+"end": 89.393
+},
+{
+"text": "friend.",
+"start": 89.393,
+"end": 89.786
+},
+{
+"text": "He",
+"start": 90.093,
+"end": 90.179
+},
+{
+"text": "ran",
+"start": 90.179,
+"end": 90.414
+},
+{
+"text": "out",
+"start": 90.414,
+"end": 90.514
+},
+{
+"text": "of",
+"start": 90.514,
+"end": 90.576
+},
+{
+"text": "the",
+"start": 90.576,
+"end": 90.636
+},
+{
+"text": "tower,",
+"start": 90.636,
+"end": 90.95
+},
+{
+"text": "shaking.",
+"start": 90.95,
+"end": 91.379
+},
+{
+"text": "He",
+"start": 91.679,
+"end": 91.757
+},
+{
+"text": "never",
+"start": 91.757,
+"end": 91.95
+},
+{
+"text": "saw",
+"start": 91.95,
+"end": 92.164
+},
+{
+"text": "the",
+"start": 92.164,
+"end": 92.229
+},
+{
+"text": "shadow",
+"start": 92.229,
+"end": 92.521
+},
+{
+"text": "on",
+"start": 92.521,
+"end": 92.611
+},
+{
+"text": "the",
+"start": 92.611,
+"end": 92.671
+},
+{
+"text": "stairs.",
+"start": 92.671,
+"end": 93.121
+},
+{
+"text": "Draven.",
+"start": 93.514,
+"end": 94.39
+},
+{
+"text": "The",
+"start": 94.39,
+"end": 94.45
+},
+{
+"text": "mark",
+"start": 94.45,
+"end": 94.721
+},
+{
+"text": "hadn't",
+"start": 94.721,
+"end": 94.979
+},
+{
+"text": "erased",
+"start": 94.979,
+"end": 95.271
+},
+{
+"text": "his",
+"start": 95.271,
+"end": 95.379
+},
+{
+"text": "memory.",
+"start": 95.379,
+"end": 95.721
+},
+{
+"text": "He",
+"start": 96.05,
+"end": 96.126
+},
+{
+"text": "had",
+"start": 96.126,
+"end": 96.186
+},
+{
+"text": "only",
+"start": 96.186,
+"end": 96.379
+},
+{
+"text": "pretended",
+"start": 96.379,
+"end": 96.893
+},
+{
+"text": "to",
+"start": 96.893,
+"end": 96.964
+},
+{
+"text": "forget.",
+"start": 96.964,
+"end": 97.343
+},
+{
+"text": "And",
+"start": 97.736,
+"end": 97.85
+},
+{
+"text": "that",
+"start": 97.85,
+"end": 97.986
+},
+{
+"text": "night,",
+"start": 97.986,
+"end": 98.25
+},
+{
+"text": "Draven",
+"start": 98.421,
+"end": 98.764
+},
+{
+"text": "knelt",
+"start": 98.764,
+"end": 99.064
+},
+{
+"text": "under",
+"start": 99.064,
+"end": 99.243
+},
+{
+"text": "the",
+"start": 99.243,
+"end": 99.314
+},
+{
+"text": "stars,",
+"start": 99.314,
+"end": 99.771
+},
+{
+"text": "his",
+"start": 99.95,
+"end": 100.071
+},
+{
+"text": "Destruction",
+"start": 100.079,
+"end": 100.529
+},
+{
+"text": "mark",
+"start": 100.529,
+"end": 100.771
+},
+{
+"text": "burning,",
+"start": 100.836,
+"end": 101.2
+},
+{
+"text": "and",
+"start": 101.393,
+"end": 101.493
+},
+{
+"text": "whispered",
+"start": 101.493,
+"end": 101.871
+},
+{
+"text": "to",
+"start": 101.871,
+"end": 101.936
+},
+{
+"text": "the",
+"start": 101.936,
+"end": 102.014
+},
+{
+"text": "god",
+"start": 102.014,
+"end": 102.271
+},
+{
+"text": "above",
+"start": 102.271,
+"end": 102.493
+},
+{
+"text": "him,",
+"start": 102.493,
+"end": 102.7
+},
+{
+"text": "\"I",
+"start": 103.186,
+"end": 103.3
+},
+{
+"text": "found",
+"start": 103.3,
+"end": 103.693
+},
+{
+"text": "him.\"",
+"start": 103.693,
+"end": 103.964
+}
+]
