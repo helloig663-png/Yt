@@ -252,6 +252,20 @@ hide(0, 'nglow')
 
 exec(open(os.path.join(HERE, 'plan.py')).read())
 
+# a movement written for one shot must not leak into the next (a faster voice makes shots shorter): anything planned BEFORE a character
+# or prop is re-placed on a cut, but timed after that cut, is dropped
+PLACED, drop = {}, set()
+for i_ in range(len(actions) - 1, -1, -1):
+    a_ = actions[i_]
+    who_ = a_.get('actor') or a_.get('prop')
+    if a_['a'] in ('place', 'pplace') or (a_['a'] in ('move', 'prop', 'pmove') and not a_.get('d')):
+        PLACED.setdefault(who_, []).append(a_['t'])
+    elif a_['a'] not in ('light',) and any(a_['t'] > p_ + 0.03 for p_ in PLACED.get(who_, [])):
+        drop.add(i_)
+for i_ in sorted(drop):
+    print('  leaked past its shot, dropped:', {k: v for k, v in actions[i_].items() if k in ('t', 'a', 'actor', 'prop', 'name', 'to', 'face')})
+actions[:] = [a_ for i_, a_ in enumerate(actions) if i_ not in drop]
+
 # ================================================================ camera polish, then assemble (as in story 11)
 for s_ in shots:
     if isinstance(s_['to']['look'], dict) and 'actor' in s_['to']['look']:

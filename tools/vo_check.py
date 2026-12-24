@@ -14,6 +14,7 @@ but a missing sentence or a recording that stops early shows up as a long MISSIN
 """
 import difflib
 import json
+import multiprocessing
 import re
 import subprocess
 import sys
@@ -48,16 +49,25 @@ for c in cuts[1:]:
     if c - a > 600 or c == cuts[-1]:
         chunks.append((a, c))
         a = c
-dec = Decoder(samprate=SR, logfn='/dev/null')
-rec = []
-for a, b in chunks:
-    dec.start_utt()
-    dec.process_raw(pcm[a * 160:b * 160].tobytes(), full_utt=True)
-    dec.end_utt()
-    for s in dec.seg() or []:
-        w = s.word.split('(')[0]
-        if not (w.startswith('<') or w.startswith('[') or w == '(NULL)'):
-            rec.append((w, (a + s.start_frame) / 100, (a + s.end_frame + 1) / 100))
+
+
+def recognise(c, text=None):
+    """one stretch of the voice -> [(word, start, end)]; with text: only WHERE those words are (forced alignment)"""
+    global _dec
+    if '_dec' not in globals():
+        _dec = Decoder(samprate=SR, logfn='/dev/null')
+    a, b = c
+    if text:
+        _dec.set_align_text(text)
+    else:
+        _dec.activate_search()
+    _dec.start_utt(); _dec.process_raw(pcm[a * 160:b * 160].tobytes(), full_utt=True); _dec.end_utt()
+    return [(s.word.split('(')[0], (a + s.start_frame) / 100, (a + s.end_frame + 1) / 100) for s in _dec.seg() or []
+            if not (s.word.startswith(('<', '[')) or s.word == '(NULL)')]
+
+
+pool = multiprocessing.get_context('fork').Pool(4)          # one recogniser per core: 85 s -> ~25 s, same words
+rec = [w for part in pool.map(recognise, chunks, chunksize=1) for w in part]
 speech_end = rec[-1][2] if rec else 0
 
 # ---- match to the script
@@ -81,12 +91,42 @@ for tag, i1, i2, j1, j2 in sm.get_opcodes():
     kind = {'delete': 'MISSING', 'insert': 'ADDED', 'replace': 'DIFFERENT'}[tag]
     print(f'  {kind:9s} script: "{" ".join(words[i1:i2])}"  | heard: "{" ".join(B[j1:j2])}"')
     problems += 1
+print('check each DIFFERENT line by ear-shape: a mishearing sounds alike; anything else is a real difference.' if problems else 'no differences.')
+
+# ---- the words it misheard: look for the SCRIPT's words in that gap. A good fit = they are spoken there, just misheard.
+SAY = {'1985': 'nineteen eighty five', 'mrs': 'missus', 'twentynine': 'twenty nine', 'eightytwo': 'eighty two', 'birth': 'birth'}
+i = 0
+while i < len(A):
+    if st[i] is not None:
+        i += 1
+        continue
+    j = i
+    while j < len(A) and st[j] is None:
+        j += 1
+    t0, t1 = (en[i - 1] if i else 0.0), (st[j] if j < len(A) else len(pcm) / SR)
+    say = [SAY.get(t.lower().replace("'", ''), t.lower()).split() for t in toks[i:j]]
+    got = []
+    for pad in (0, 0.12, 0.25):                               # a tight gap: give it a little more room
+        try:
+            got = recognise((max(0, int((t0 - pad) * 100)), min(len(pcm) // 160, int((t1 + pad) * 100))), ' '.join(w for g in say for w in g)) if t1 + 2 * pad - t0 > 0.08 * (j - i) else []
+        except Exception:                                     # a word the dictionary does not know
+            got = []
+        if len(got) == sum(map(len, say)):
+            break
+    if len(got) == sum(map(len, say)):
+        k = 0
+        for q, g in enumerate(say):
+            st[i + q], en[i + q] = min(max(got[k][1], t0), t1), max(t0, min(got[k + len(g) - 1][2], t1))
+            k += len(g)
+        print(f'  misheard, found by alignment: "{" ".join(words[i:j])}" {t0:.2f}-{t1:.2f} s')
+    else:
+        print(f'  not aligned: "{" ".join(words[i:j])}" {t0:.2f}-{t1:.2f} s')
+    i = j
+
 last = max((i for i, s in enumerate(st) if s is not None), default=-1)
 if last < len(A) - 3:
     print(f'!! THE RECORDING STOPS EARLY: nothing after "{" ".join(words[max(0, last - 4):last + 1])}" '
           f'({len(A) - 1 - last} script words never spoken). Ask the user for the rest.')
-print('check each DIFFERENT line by ear-shape: a mishearing sounds alike; anything else is a real difference.' if problems else 'no differences.')
-
 if out:
     i = 0
     while i < len(A):
@@ -105,6 +145,11 @@ if out:
             i = j
         else:
             i += 1
+    for k in range(len(A)):               # no pause inside a word: trim the silence at its edges (captions and mouths follow this)
+        f0, f1 = int(st[k] * 100), min(int(en[k] * 100), len(quiet))
+        loud = [f for f in range(f0, f1) if not quiet[f]]
+        if loud and (f1 - f0) > 12:
+            st[k], en[k] = max(st[k], loud[0] / 100 - 0.03), min(en[k], loud[-1] / 100 + 0.08)
     res = [{'text': w, 'start': round(s / speed, 3), 'end': round(e / speed, 3)} for w, s, e in zip(words, st, en)]
     for i in range(1, len(res)):          # no zero-length words (they would flash): borrow from the word before
         if res[i]['end'] - res[i]['start'] < 0.06:
