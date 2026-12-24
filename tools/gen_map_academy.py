@@ -202,7 +202,7 @@ def crystal(x, y0, z, sc, color, name='Crystal', light=None):
     add('Cone', (Tt, 2 * R_, 2 * R_), (x, y0 + Bt + B + Tt / 2, z), color, 'Glass', rot=(0, 0, 90), name=name, transp=0.45)
     kw = {'light': light} if light else {}
     add('Hex', (B * 0.9, 1.3 * R_, 1.3 * R_), (x, y0 + Bt + B / 2, z), color, 'Neon', rot=(0, 30, 90), name=name + 'Heart', transp=0.25, **kw)
-    add('Cone', (Tt * 0.8, 1.3 * R_, 1.3 * R_), (x, y0 + Bt + B + Tt * 0.4, z), color, 'Neon', rot=(0, 30, 90), name=name + 'Heart', transp=0.25)
+    add('Cone', (Tt * 0.8, 1.3 * R_, 1.3 * R_), (x, y0 + Bt + B + Tt * 0.4 - 0.03, z), color, 'Neon', rot=(0, 30, 90), name=name + 'Heart', transp=0.25)
 
 
 def brazier(x, z, y0=0.2, name='Brazier'):

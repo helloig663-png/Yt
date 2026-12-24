@@ -60,7 +60,7 @@ def add_models(M, P):
     def corner(x, z, sx, sz, y, big=0.62):
         """a pierced brass corner plate"""
         d = [P('Wedge', [0.05, big, big], [x - sx * big / 2, y, z - sz * big / 2], BRASS, 'Metal', rot=[0, 0, 90] if sx * sz > 0 else [180, 0, 90])]
-        return [slab(big, 0.16, 0.06, 0.05, [x - sx * big / 2, y, z - sz * 0.08], BRASS, 'Metal', 0.02), slab(0.16, big, 0.058, 0.05, [x - sx * 0.08, y, z - sz * big / 2], BRASS, 'Metal', 0.02),
+        return [slab(big, 0.16, 0.06, 0.05, [x - sx * big / 2, y, z - sz * 0.08], BRASS, 'Metal', 0.02), slab(0.16, big, 0.046, 0.05, [x - sx * 0.08, y, z - sz * big / 2], BRASS, 'Metal', 0.02),
                 P('Cylinder', [0.056, 0.34, 0.34], [x - sx * 0.26, y, z - sz * 0.26], BRASS, 'Metal', rot=[0, 0, 90]), P('Ball', [0.14, 0.1, 0.14], [x - sx * 0.26, y + 0.04, z - sz * 0.26], [230, 190, 110], 'Metal')]
 
     def closed():
@@ -88,7 +88,7 @@ def add_models(M, P):
             a = rnd.uniform(0, 6.28); r = rnd.uniform(0.95, 1.3)
             d.append(P('Block', [rnd.uniform(0.25, 0.5), 0.012, 0.022], [cos(a) * r * 0.7, T + 0.002, sin(a) * r], [40, 18, 16], rot=[0, rnd.uniform(0, 180), 0]))
         for z in (-0.85, 0.85):                                                  # two clasps
-            d += [P('Block', [0.5, 0.05, 0.36], [CW / 2 - 0.2, T + 0.02, z], LEA2, 'Leather'), P('Block', [0.07, T + 0.04, 0.36], [CW / 2 + 0.05, T / 2 + 0.02, z], LEA2, 'Leather'),
+            d += [P('Block', [0.5, 0.05, 0.36], [CW / 2 - 0.2, T + 0.02, z], LEA2, 'Leather'), P('Block', [0.07, T + 0.04, 0.345], [CW / 2 + 0.05, T / 2 + 0.02, z], LEA2, 'Leather'),
                   P('Block', [0.05, 0.3, 0.26], [CW / 2 + 0.11, T * 0.46, z], BRASS, 'Metal'), P('Ball', [0.1, 0.12, 0.12], [CW / 2 + 0.15, T * 0.46, z], [230, 190, 110], 'Metal')]
         return d
 

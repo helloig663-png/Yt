@@ -300,8 +300,10 @@ def build(g):
             add('Block', (3.2, 0.9, 0.16), (x, 4.2, zs - 0.78), (150, 100, 62), 'WoodPlanks', name='SeatBack')
             q = i * 3 + j
             for s in (-1, 1):                                                    # an open book, an inkwell with a quill, a scroll or a candle
-                add('Block', (0.72, 0.1, 0.96), (x - 0.7 + s * 0.35, 3.31, z + 0.05), (244, 234, 208), 'Concrete', rot=(0, 0, s * 7), name='DeskOpenBook')
-            add('Block', (1.56, 0.06, 1.04), (x - 0.7, 3.255, z + 0.05), NEW[q % 8], 'Leather', name='DeskBookCover')
+                if q != 3:                                                       # (Kai's desk, middle front, is clear: his own notebook lies there)
+                    add('Block', (0.72, 0.1, 0.96), (x - 0.7 + s * 0.35, 3.31, z + 0.05), (244, 234, 208), 'Concrete', rot=(0, 0, s * 7), name='DeskOpenBook')
+            if q != 3:
+                add('Block', (1.56, 0.06, 1.04), (x - 0.7, 3.255, z + 0.05), NEW[q % 8], 'Leather', name='DeskBookCover')
             lathe(x + 1.5, 3.23, z + 0.45, 0.42, 0.36, [[0, -0.5], [0.5, -0.5], [0.5, 0.1], [0.28, 0.3], [0.3, 0.5], [0, 0.5]], (40, 44, 70), 'Shiny', 'Inkwell')
             add('Block', (0.05, 1.0, 0.16), (x + 1.58, 4.0, z + 0.48), (250, 250, 252) if q % 2 else (150, 190, 230), rot=(8, 20, -16), name='InkQuill')
             if q % 3 == 1:

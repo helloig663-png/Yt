@@ -107,7 +107,7 @@ def add_models(M, P):
         jp = [0, 5.6, -7.8]
         d.append(P('Block', [4.1, 1.1, 6.2], [0, 5.0, -10.7], DEEP, 'Slate', tag='jaw', pivot=jp))
         d.append(P('Block', [4.2, 0.3, 6.3], [0, 4.4, -10.7], BONE_D, 'Slate', tag='jaw', pivot=jp))          # jaw bone edge
-        d.append(P('Block', [3.0, 0.06, 4.8], [0, 5.58, -10.9], [130, 40, 70], tag='jaw', pivot=jp))          # tongue
+        d.append(P('Block', [2.95, 0.06, 4.8], [0, 5.58, -10.9], [130, 40, 70], tag='jaw', pivot=jp))          # tongue
         for k in range(7):
             z = -13.9 + k * 0.82
             for s in (-1, 1):
@@ -209,7 +209,7 @@ def add_models(M, P):
     rb = _r.Random(3)
     broom = [P('Cylinder', [5.0, 0.2, 0.2], [0, -1.3, 0], [150, 104, 62], 'Wood', rot=[0, 0, 90]),
              P('Cylinder', [0.08, 0.26, 0.26], [0, 1.22, 0], [120, 80, 46], 'Wood', rot=[0, 0, 90]),
-             P('Cylinder', [0.32, 0.27, 0.27], [0, -3.78, 0], [150, 150, 158], 'Metal', rot=[0, 0, 90]),
+             P('Cylinder', [0.3, 0.27, 0.27], [0, -3.77, 0], [150, 150, 158], 'Metal', rot=[0, 0, 90]),
              P('Block', [0.9, 0.62, 0.36], [0, -4.25, 0], [206, 172, 104], 'Fabric'),                      # the bound top of the head
              P('Wedge', [0.9, 0.3, 0.36], [0, -3.79, 0], [206, 172, 104], 'Fabric', rot=[0, 0, 0])]
     for y in (-4.08, -4.36):                                                                            # stitched twine bands
@@ -246,7 +246,7 @@ def add_models(M, P):
                 P('Hex', [B, 2 * R_, 2 * R_], [0, Bt + B / 2, 0], 'main', 'Glass', rot=[0, 0, 90], transp=0.45),          # the body
                 P('Cone', [Tt, 2 * R_, 2 * R_], [0, Bt + B + Tt / 2, 0], 'main', 'Glass', rot=[0, 0, 90], transp=0.45),   # upper point
                 P('Hex', [B * 0.9, 1.3 * R_, 1.3 * R_], [0, Bt + B / 2, 0], 'main', 'Neon', rot=[0, 30, 90], transp=0.25),   # the glowing heart
-                P('Cone', [Tt * 0.8, 1.3 * R_, 1.3 * R_], [0, Bt + B + Tt * 0.4, 0], 'main', 'Neon', rot=[0, 30, 90], transp=0.25),
+                P('Cone', [Tt * 0.8, 1.3 * R_, 1.3 * R_], [0, Bt + B + Tt * 0.4 - 0.03, 0], 'main', 'Neon', rot=[0, 30, 90], transp=0.25),
                 P('Ball', [0.5 * sc, 0.9 * sc, 0.5 * sc], [0, Bt + B * 0.55, 0], [255, 255, 255], 'Neon', transp=0.2)]
     M['sort_crystal'] = crystal()
 

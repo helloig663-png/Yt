@@ -2508,7 +2508,7 @@ export async function init() {
     }
     return out;
   };
-  window.sceneState = () => ({ actors: Object.fromEntries(Object.entries(actors).map(([id, a]) => [id, [a.root.position.x, a.root.position.z, a.root.rotation.y / DEG].map((v) => +v.toFixed(2))])), props: Object.fromEntries(Object.entries(props).filter(([, p]) => p.holder.visible).map(([id]) => { const v = propWorld(id, [0, 0, 0]); return [id, [v.x, v.y, v.z].map((q) => +q.toFixed(2))]; })) });
+  window.sceneState = () => ({ actors: Object.fromEntries(Object.entries(actors).map(([id, a]) => [id, [a.root.position.x, a.root.position.z, a.root.rotation.y / DEG].map((v) => +v.toFixed(2))])), ay: Object.fromEntries(Object.entries(actors).map(([id, a]) => [id, +a.root.position.y.toFixed(2)])), props: Object.fromEntries(Object.entries(props).filter(([, p]) => p.holder.visible).map(([id]) => { const v = propWorld(id, [0, 0, 0]); return [id, [v.x, v.y, v.z].map((q) => +q.toFixed(2))]; })) });
   window.exportAssets = () => {
     const outA = [];
     const used = new Set();

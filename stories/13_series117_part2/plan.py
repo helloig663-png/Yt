@@ -19,9 +19,9 @@ clear(t, 'smash1')
 place(t, 'smash1', OFF[0], OFF[1], 0)
 DR = (4.0, -112.0)
 place(t, 'draven', *DR, 0); face(t, 'draven', 'angry')
-BOULDER = [DR[0] + 1.5, 0.2, DR[1] - 3.8]
+BOULDER = [DR[0] + 0.7, 0.2, DR[1] - 4.5]
 Pp(t, 'model', 'boulder', model='boulder')
-pplace(t, 'boulder', BOULDER, yaw=20, scale=1.25)
+pplace(t, 'boulder', BOULDER, yaw=6, scale=1.25)
 anim(tb - 0.16, 'draven', 'punch', 0.95); fx(tb - 0.14, 'whoosh')
 fx(tb, 'punch'); fx(tb + 0.02, 'crack'); fx(tb + 0.1, 'debris'); kick(tb, 1.1, 0.5)
 Pp(tb, 'model', 'boulder', model='boulder_split')
@@ -29,9 +29,9 @@ shards(tb, [BOULDER[0], 3.2, BOULDER[2] + 1.6], n=40, color=[0.55, 0.52, 0.48])
 smoke(tb, [BOULDER[0], 1.4, BOULDER[2]], d=1.4, n=36, size=2.6, radius=2.4, color=DUST)
 act(tb, 'fx', kind='burst', at=[BOULDER[0], 3.6, BOULDER[2] + 1.8], color=c01(PC['destruction']), d=0.6, size=0.4, ground=0.2)
 ps(tb, 1.0, 'sparks', [BOULDER[0], 3.6, BOULDER[2] + 1.8], n=60)
-for k, (vx, vy, vz) in enumerate(((-5, 7, 6), (6, 9, 3), (1, 11, 8))):
-    actions.extend(tumble(f'chip{k}', tb, [BOULDER[0] + vx * 0.1, 3.0, BOULDER[2] + 1.5], [vx, vy, vz], spin=(400, 200, -300), half=0.25, rest=0.3, friction=0.6, life=1.5)); PON.add(f'chip{k}')
-shot('S01c ...that gives them a power (Draven\'s fist splits a boulder)', t, cam([DR[0] - 10.4, 5.0, DR[1] - 5.6], [DR[0] + 0.8, 3.9, DR[1] - 1.1]), cam([DR[0] - 9.0, 4.4, DR[1] - 6.0], [DR[0] + 1.0, 3.7, DR[1] - 1.3]), fov=(54, 60), ease='out', roll=[-3, 2])
+for k, (vx, vy, vz) in enumerate(((-5, 7, -7), (6, 9, -5), (1, 11, -9))):
+    actions.extend(tumble(f'chip{k}', tb, [BOULDER[0] + vx * 0.1, 3.4, BOULDER[2] - 1.8], [vx, vy, vz], spin=(400, 200, -300), half=0.25, rest=0.3, friction=0.6, life=1.5)); PON.add(f'chip{k}')
+shot('S01c ...that gives them a power (Draven\'s fist splits a boulder)', t, cam([DR[0] - 2.4, 8.4, DR[1] - 15.6], [DR[0] + 0.3, 3.9, DR[1] - 2.0]), cam([DR[0] - 1.0, 6.4, DR[1] - 14.6], [DR[0] + 0.5, 3.7, DR[1] - 2.4]), fov=(50, 55), ease='out', roll=[-3, 2])
 
 # ================================================================ 1-2. Everyone except Ren. The whole school called him "Pathless."
 t = S(1) - 0.04
@@ -45,7 +45,7 @@ tr = W(1, 'Ren') - 0.06
 hide(tr, 'crys_w'); show(tr, 'crys_dim'); PON.add('crys_dim'); fx(tr, 'womp')
 face(tr, 'ren', 'sad')
 shot('S02 Everyone except (Ren touches the sorting crystal)', t, cam([X0 - 7.6, 8.8, 26.8], [X0, 8.6, 28.6]), cam([X0 - 6.6, 8.8, 27.6], [X0, 8.8, 28.8]), fov=(50, 44), ease='in')
-turn(tr + 0.02, 'ren', 0, d=0.01); anim(tr + 0.02, 'ren', 'show_mark', S(2) - tr + 0.2)
+place(tr, 'ren', *REN_D, 0, DAIS_H); anim(tr + 0.02, 'ren', 'show_mark', S(2) - tr + 0.2)
 cu('S02b ...Ren (his bare hand; the crystal has gone grey behind him)', tr, 'ren', *REN_D, 0, 6.6, 5.6, y=4.5, side=1.4, h=DAIS_H, fov=(46, 42))
 t = S(2) - 0.05
 anim(t, 'ren', 'sad', 2.2)
@@ -64,7 +64,7 @@ shot('S03b ...called him "Pathless." (Draven, smirking, points)', tq, cam(front_
 t = S(3) - 0.06
 clear(t); hide(t, 'crys_dim'); show(t, 'crys_w')
 grade(t, 'recap')
-for who, x, z, yw in (('draven', -4.6, -137.0, 0), ('pres', -10.5, -134.0, 0), ('archer', 11.6, -141.0, 0), ('smash2', -7.6, -130.0, 0)):
+for who, x, z, yw in (('draven', -4.6, -137.0, 0), ('pres', -8.2, -134.4, 0), ('archer', 11.6, -141.0, 0), ('smash2', -7.6, -130.0, 0)):
     place(t, who, x, z, yw); face(t, who, 'shock'); anim(t, who, 'shock', 2.0)
 fx(t, 'rumble'); kick(t, 0.5, 0.9)
 hide(t, 'wall'); show(t, 'wallc'); PON.add('wallc')
@@ -87,7 +87,7 @@ pplace(t, 'mon', [0, 0.2, -156], yaw=180); limb(t, 'mon', 'jaw', [-20, 0, 0], d=
 place(t, 'ren', *REN_STAND, 0); face(t, 'ren', 'angry')
 anim(t, 'ren', 'arms_out', S(5) - t, arms=True)
 attach(t, 'broom', 'ren', **BROOM_ARMOUT)
-place(t, 'milo', 3.8, -135.0, 0); face(t, 'milo', 'cry'); anim(t, 'milo', 'trip', 6.0)
+place(t, 'milo', 3.8, -135.0, 0); face(t, 'milo', 'cry'); pose(t, 'milo', 6.0, 0.01, rootX=-1.48, bob=0.5, rSx=2.6, lSx=2.6, rSz=-0.3, lSz=0.3, neckX=-0.5, rHx=-0.3, lHx=0.2)      # already flat on his face
 limb(t + 0.05, 'mon', 'armR', [104, 0, 0], d=0.7, ease='out'); fx(t + 0.1, 'stomp')
 shot('S05 ...and Ren stood in front of it (low, behind Milo: Ren, arms spread, the claw going up)', t, cam([4.6, 1.3, -129.6], [1.8, 7.4, -150.0]), cam([4.2, 1.2, -130.6], [1.4, 9.4, -150.0]), fov=(66, 62), ease='out', roll=[2, 4])
 t = W(3, 'nothing') - 0.06
@@ -129,7 +129,7 @@ for k, (who, x, z) in enumerate(BACK):
     place(t, who, x, z, yaw_to(x, z, *REN_K)); face(t, who, 'confused' if who != 'milo' else 'smile')
     anim(t + 0.25 + 0.1 * k, who, 'shrug' if k % 2 else 'headshake', 2.6, arms=True)
 angs = [204.5, 213.5, 222.5, 231.5, 240.5, 249.5, 258.5, 267.5, 276.5, 285.5, 294.5, 303.5, 312.5, 321.5, 330.5, 339.5, 22.5, 31.5, 40.5, 49.5, 58.5, 67.5]
-for k in range(NCROWD):
+for k in range(1, NCROWD):                                      # (seat 0 is inside the gate pillar)
     tier = (k * 2) % 4
     x, z, yw, h = seat(tier, angs[k])
     place(t, f'c{k}', x, z, yw, h); anim(t, f'c{k}', 'sit', 6.0); face(t, f'c{k}', 'smile')
@@ -181,7 +181,7 @@ for who, x, z in (('s_hunt2', X1 - 8.6, -3.2), ('smash1', X1 + 4.8, -2.4), ('s_h
     place(t, who, x, z, yaw_to(x, z, *RT_)); face(t, who, 'confused')
 tb = W(9, 'burned')
 face(tb, 'ren_bandaged', 'laugh'); face(tb + 0.35, 'smash1', 'smug'); face(tb + 0.4, 's_harm2', 'smile'); anim(tb + 0.2, 's_hunt2', 'shrug', 1.0, arms=True)
-shot('S13 ...and told everyone he burned it sweeping (broom in one hand, the bandage held up, a nervous grin)', t, cam([X1 - 0.4, 6.4, -13.6], [X1 - 2.6, 4.4, 1.0]), cam([X1 - 1.2, 6.0, -11.8], [X1 - 2.6, 4.4, 1.0]), fov=(56, 50), ease='inout')
+shot('S13 ...and told everyone he burned it sweeping (broom in one hand, the bandage held up, a nervous grin)', t, cam([X1 - 5.6, 6.4, -13.4], [X1 - 2.7, 4.4, 1.0]), cam([X1 - 5.0, 6.0, -11.6], [X1 - 2.7, 4.4, 1.0]), fov=(56, 50), ease='inout')
 
 # ================================================================ 10-11. And when he told them about the monster, they laughed. Only one person didn't laugh.
 t = S(10) - 0.05
@@ -221,7 +221,7 @@ shot('S17b ...an Erudition kid (his mark lights up blue)', te, cam([KM[0] + 0.7,
 t = W(12, 'the', 0) - 0.04
 clear(t)
 RIM = 0.7                                                       # sitting on the fountain's rim (top y 2.4)
-place(t, 'kai', 2.35, 13.2, -14, RIM); place(t, 'ren_bandaged', -2.35, 13.2, 14, RIM)
+place(t, 'kai', 2.35, 13.2, -14, RIM + 0.03); place(t, 'ren_bandaged', -2.35, 13.2, 14, RIM)
 for who in ('kai', 'ren_bandaged'):
     anim(t, who, 'sit', 2.4); face(t, who, 'smile')
 pose(t, 'kai', 2.2, 0.01, rHx=1.5, lHx=1.5, rSx=0.35, lSx=0.9, lSz=-0.85, neckY=0.42)                                # an arm round his friend's side
@@ -259,16 +259,17 @@ face(tg, 'ren_glow', 'scared')
 shot('S20b ...every time his hand glowed through the bandage (close: violet light between the strips)', tg, cam([RSW[0] - 3.4, 4.6, RSW[1] + 6.2], [RSW[0] - 0.9, 3.8, RSW[1] + 0.6]), cam([RSW[0] - 2.8, 4.2, RSW[1] + 5.0], [RSW[0] - 0.9, 3.6, RSW[1] + 0.7]), fov=(46, 38), ease='drift')
 tn = W(14, 'through') + 0.02
 pplace(tn, 'note', [CX + 0.55, 3.27, 4.62], yaw=4)
+place(tn, 'kai', OFF[0], OFF[1], 0)                                 # (seen through his eyes: his goggles would fill the frame)
 shot("S20c ...the bandage (Kai's notebook: Ren's hand, it GLOWS?!)", tn, cam([CX + 0.6, 6.7, 2.7], [CX + 0.55, 3.3, 4.62]), cam([CX + 0.55, 6.2, 2.9], [CX + 0.55, 3.3, 4.62]), fov=(50, 47), ease='drift'); fx(tn, 'scratch')
 
 # ================================================================ 15. He noticed Mr Sable watching Ren in every class
 t = S(15) - 0.05
 clear(t, 'note')
-R1 = (CX + 1.6, -7.6 - 3.0)
+R1 = (CX + 2.0, -12.6)
 place(t, 'ren_bandaged', *R1, 180); face(t, 'ren_bandaged', 'sad'); attach(t, 'broom', 'ren_bandaged', **BROOM_SWEEP); anim(t, 'ren_bandaged', 'sweep', 1.6)
 place(t, 'sable', CX + 7.0, -16.4, 160); face(t, 'sable', 'neutral')
 fx(t + 0.1, 'heartbeat')
-shot('S21 He noticed Mr Sable (behind Ren, in the doorway: the headmaster, not moving)', t, cam([CX + 1.6, 5.6, 0.6], [CX + 3.7, 4.6, -12.0]), cam([CX + 1.9, 5.5, -0.8], [CX + 4.2, 4.7, -14.0]), fov=(52, 47), ease='inout')
+shot('S21 He noticed Mr Sable (behind Ren, in the doorway: the headmaster, not moving)', t, cam([CX + 1.0, 5.8, 0.6], [CX + 3.8, 4.5, -14.0]), cam([CX + 1.5, 5.6, -0.8], [CX + 4.4, 4.6, -14.6]), fov=(52, 47), ease='inout')
 t = W(15, 'watching') + 0.02
 clear(t); light(t, 'day'); grade(t, 'golden')
 R2 = (X1 - 2.3, -2.6)
@@ -306,7 +307,7 @@ KB = (TW, 21.4)
 t = W(16, 'oldest') - 0.12
 place(t, 'kai', *KB, 180); pose(t, 'kai', 2.0, 0.01, lSx=1.2, lSz=-0.6, rSx=1.3, rSz=-0.2, neckX=-0.35)
 BV = lambda h, z, x=0.0, dz=0.0: cam([TW + x, h, z], [TW + x * 0.4, 3.75, 24.35 + dz])                             # looking down on the book from the reader's side
-shot('S24 ...and opened the oldest Book of Paths (looking down: six gems, one empty socket; it falls open in a puff of dust)', t, BV(10.3, 20.7, 0.6), BV(9.9, 21.0, 0.1), fov=(60, 57), ease='inout')
+shot('S24 ...and opened the oldest Book of Paths (looking down: six gems, one empty socket; it falls open in a puff of dust)', t, BV(10.8, 22.5, 0.6, 0.8), BV(10.3, 22.7, 0.1, 0.8), fov=(57, 55), ease='inout')
 to = W(16, 'Paths') - 0.1
 hide(to, 'bookc'); pplace(to, 'book0', BOOK); fx(to, 'thud'); fx(to, 'flutter')
 ps(to, 1.4, 'puff', [TW, 4.0, 24.3], n=26, box=[1.8, 0.1, 1.4], size=[0.4, 1.5], op=0.35, cols=[[0.75, 0.7, 0.8]])
@@ -314,7 +315,7 @@ ps(to, 1.6, 'motes', [TW, 4.0, 24.3], box=[1.8, 0.1, 1.4], n=40, start=True)
 
 # ================================================================ 17-20. Six Paths. Six pages. But between them, one page had been torn out. All that was left was one word: "Enigmata."
 t = S(17) - 0.05
-shot('S25 Six Paths. Six pages (the pages turn under the camera)', t, BV(10.0, 20.9, 0.0), BV(9.4, 21.3, -0.1), fov=(57, 54), ease='drift')
+shot('S25 Six Paths. Six pages (the pages turn under the camera)', t, BV(10.3, 22.7, 0.0, 0.8), BV(9.7, 22.9, -0.1, 0.75), fov=(55, 54), ease='drift')
 t1 = t + 0.08
 limb(t1, 'book0', 'page', [0, 0, -168], d=0.5, ease='inout'); fx(t1, 'flutter')
 hide(t1 + 0.5, 'book0'); pplace(t1 + 0.5, 'book1', BOOK)
@@ -329,7 +330,7 @@ face(t, 'kai', 'shock'); pose(t, 'kai', 2.4, 0.1, lSx=1.2, lSz=-0.6, rSx=1.5, rS
 shot('S26b ...had been torn out (across the book: Kai, violet light on his face)', t, cam([TW + 2.4, 5.4, 28.4], [TW + 0.1, 4.7, 21.4]), cam([TW + 1.8, 5.2, 27.4], [TW + 0.1, 4.7, 21.4]), fov=(48, 42), ease='out')
 t = S(20) - 0.05
 face(t, 'kai', 'confused'); pose(t, 'kai', 2.4, 0.3, lSx=1.0, lSz=-0.5, rSx=1.35, rSz=-0.25, neckX=-0.55, leanX=0.3)
-shot('S27 All that was left was one word (over his shoulder, he bends down to it)', t, cam([TW - 3.4, 7.6, 18.2], [TW - 0.2, 4.0, 24.0]), cam([TW - 2.7, 7.4, 19.0], [TW - 0.4, 3.9, 24.0]), fov=(50, 42), ease='inout')
+shot('S27 All that was left was one word (over his shoulder, he bends down to it)', t, cam([TW - 1.5, 8.4, 18.9], [TW - 0.2, 4.0, 24.0]), cam([TW - 1.8, 7.7, 19.6], [TW - 0.4, 3.9, 24.0]), fov=(50, 42), ease='inout')
 t = W(20, 'burned') - 0.05
 ti = W(20, 'Enigmata') - 0.06
 hide(ti, 'bookq'); pplace(ti, 'bookt', BOOK)                           # the letters burn themselves into the scrap as the word is said
@@ -435,10 +436,10 @@ cu('S37 That\'s when Kai understood (at the corner: he saw everything)', t, 'kai
 t = S(28) - 0.05
 clear(t); grade(t, 'tense')
 limb(t - 0.02, 'door', 'doorL', [0, 0, 0], d=0.01); limb(t - 0.02, 'door', 'doorR', [0, 0, 0], d=0.01)
-limb(t + 0.04, 'door', 'doorL', [0, -84, 0], d=0.22, ease='out'); limb(t + 0.04, 'door', 'doorR', [0, 84, 0], d=0.22, ease='out'); fx(t + 0.04, 'door'); kick(t + 0.1, 0.4, 0.3)
+limb(t + 0.02, 'door', 'doorL', [0, 84, 0], d=0.24, ease='out'); limb(t + 0.02, 'door', 'doorR', [0, -84, 0], d=0.24, ease='out')     # pushed open into the room, ahead of him; fx(t + 0.04, 'door'); kick(t + 0.1, 0.4, 0.3)
 KT, RT2 = (TW + 2.1, 0.0), (TW - 2.1, 0.0)
-place(t, 'kai', TW + 1.0, -20.0, 180); walk(t, 'kai', TW + 1.0, -3.4, 13.0, yaw=180); face(t, 'kai', 'scared'); pose(t, 'kai', 1.6, 0.01, lSx=-0.75, lSz=0.35)
-place(t, 'ren_marked', TW - 1.9, -23.0, 180); walk(t, 'ren_marked', TW - 1.9, -6.4, 13.0, yaw=180); face(t, 'ren_marked', 'shock'); pose(t, 'ren_marked', 1.6, 0.01, rSx=1.35, rSz=0.0)
+place(t, 'kai', TW + 0.35, -21.6, 180); walk(t, 'kai', TW + 1.3, -3.4, 13.0, yaw=180); face(t, 'kai', 'scared'); pose(t, 'kai', 1.6, 0.01, lSx=-0.75, lSz=0.35)
+place(t, 'ren_marked', TW - 0.35, -25.0, 180); walk(t, 'ren_marked', TW - 0.35, -14.4, 13.0, yaw=180); walk(t + 0.83, 'ren_marked', TW - 2.2, -6.6, 13.0, yaw=180); face(t, 'ren_marked', 'shock'); pose(t, 'ren_marked', 1.6, 0.01, rSx=1.35, rSz=0.0)
 for k in range(5):
     fx(t + 0.1 + k * 0.24, 'step')
 shot('S38 He pulled Ren into the empty tower (the doors fly open, Kai drags him in by the hand)', t, cam([TW + 6.4, 6.0, 7.0], [TW + 0.2, 4.4, -14.0]), cam([TW + 5.2, 5.4, 6.0], [TW + 0.4, 4.2, -7.0]), fov=(56, 50), ease='inout')
@@ -547,7 +548,7 @@ fx(t + 0.2, 'heartbeat')
 shot('S55 Ren had just erased his only friend (from his face, pulling back until the two are far apart)', t, cam([TW + 1.0, 5.6, 0.0 - 9.4], A('ren_marked', 4.6)), cam([TW + 1.6, 7.4, -14.6], [TW, 4.2, -3.8]), fov=(38, 50), ease='inout')
 t = S(41) - 0.05
 limb(t, 'door', 'doorL', [0, -84, 0], d=0.4, ease='out'); limb(t, 'door', 'doorR', [0, 84, 0], d=0.4, ease='out'); fx(t + 0.1, 'door')
-place(t, 'ren_marked', TW - 1.6, -5.6, 0); walk(t, 'ren_marked', TW - 0.4, -25.0, 13.0, yaw=0); anim(t, 'ren_marked', 'sobrun', 1.8, arms=True)
+place(t, 'ren_marked', TW - 1.4, -5.6, 0); walk(t, 'ren_marked', TW + 0.8, -25.0, 13.0, yaw=0); anim(t, 'ren_marked', 'sobrun', 1.8, arms=True)
 place(t, 'kai', TW + 3.4, -2.0, yaw_to(TW + 3.4, -2.0, TW, -18.0)); face(t, 'kai', 'confused')
 for k in range(5):
     fx(t + 0.06 + k * 0.24, 'step')
@@ -591,7 +592,7 @@ clear(t); light(t, 'altarnight'); grade(t, 'auto')
 AK = (ALX, ALZ + 0.6)
 place(t, 'draven', *AK, 180, 1.2); face(t, 'draven', 'neutral'); anim(t, 'draven', 'kneel', 9.0)
 fx(t, 'wind'); fx(t + 0.3, 'fire')
-shot('S61 And that night, Draven knelt under the stars (low behind him: the Destruction Sovereign fills the sky)', t, cam([ALX + 2.6, 2.8, ALZ - 13.0], [ALX + 0.2, 6.0, ALZ + 10.0]), cam([ALX + 1.6, 3.2, ALZ - 10.6], [ALX + 0.2, 16.5, ALZ + 26.0]), fov=(66, 70), ease='inout')
+shot('S61 And that night, Draven knelt under the stars (low behind him: the Destruction Sovereign fills the sky)', t, cam([ALX + 1.6, 4.4, ALZ - 10.4], [ALX + 0.2, 6.0, ALZ + 10.0]), cam([ALX + 1.0, 3.6, ALZ - 8.6], [ALX + 0.2, 16.5, ALZ + 26.0]), fov=(66, 70), ease='inout')
 t = W(46, 'his') - 0.06
 pose(t, 'draven', 2.2, 0.01, rHx=1.55, lHx=-0.2, bob=-1.0, leanX=0.1, rSx=0.5, rSz=-0.1, lSz=-2.35, lSx=0.2, neckY=0.3)
 LM = {'actor': 'draven', 'y': 3.2, 'f': 0.7, 'r': -2.2}

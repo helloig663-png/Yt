@@ -181,6 +181,14 @@ for a_ in actions:                                              # a pose stops d
                 a_['d'], a_['cut'] = round(max(0.05, pt - a_['t'] - 0.004), 3), True
                 break
 exec(cut('s11', 'shots.sort(key=lambda s: s[\'t\'])\nSCENE', "base = json.load(open(os.path.join(ROOT, 'stories', '03"))
+for v_ in actors.values():                         # the lowest layer of each shoe sits clearly below the foot (right 0.012, left 0.019): a lifted foot shows its sole
+    for leg in ('rleg', 'lleg'):
+        L = [q for q in v_.get('layers', []) if q.get('on') == leg and q.get('shape') == 'block' and 'rot' not in q]
+        low = min(L, key=lambda q: q['pos'][1] - q['size'][1] / 2, default=None)
+        if low:
+            bot = low['pos'][1] - low['size'][1] / 2
+            if -1.006 < bot < -0.98:
+                low['pos'] = [low['pos'][0], round(low['pos'][1] + (-1.012 if leg == 'rleg' else -1.019) - bot, 4), low['pos'][2]]
 base = json.load(open(os.path.join(ROOT, 'stories', '03_last_words', 'story.json')))
 look = dict(base['look'])
 look.update(sunDir=[-0.35, 0.85, 0.45], grade='saturate(1.06) contrast(1.03)')
