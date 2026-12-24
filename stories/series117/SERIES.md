@@ -165,6 +165,9 @@ two main lamps of a shot, and a particle system (`preview/particles.js`, `map.pa
 ("Enigmata"), forbidden_gate + gate_chain + padlock_open, tower_door, kai_lantern (blue flame), kai_notebook, bandage_roll / _strip / _heap.
 **Magic** (particles): `enigma` + `hush` on the mark, `memory` with `to` = gold sparks leave a head and are pulled into Ren's mark, turning violet (sheet `magic.jpg`).
 
+**Emissive lights, colour grades, glass, water** (user, Part 2) are on in this map. Grades used: golden (everyday), `recap` (last episode), `tense` (the tower), `violet` (the power at work),
+`erased` -> `lonely` (after the memory is gone), `ember` (altar). Face kinds `blank` (wiped: grey irises) and `blink`.
+
 ## Reusable kit (built for Part 1 - use it again in every later part)
 Rebuild everything with `sh stories/08_series117_part1/make.sh` (map, models, hair, cast, story, re-time). A new part: copy
 `stories/08_series117_part1/build_story.py` (helpers, coordinates, crowd, physics, effects are all in it) and `make.sh`.

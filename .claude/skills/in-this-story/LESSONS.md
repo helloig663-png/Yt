@@ -707,3 +707,13 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Cloth (bandage, ribbon, bookmark) = shape `Ribbon` (a swept strip), never a row of little blocks. Book pages = `text.bend` (a picture lying on a curved page).
 - Leather / slate relief: keep it fine (n about 0.5-1); a large-scale bump reads as wet meat. Squares flying off a head read as confetti: use glowing sparks with a target.
 - Gaps to look for between a room and its lobby: the grass baseplate shows as a green strip at the threshold.
+
+## Session: Series 117 Part 2 (video)
+- **User, during props and places: "Emissive lighting", "Lastly, color grading", "Glass transmission for any glass in the video", "For water fountain, water shader".** All four are engine features now (see roblox-shorts SKILL.md); use them in every new story.
+- Memory: a renderer of the academy map needs about 3.6 GB. Three at once is the limit on 16 GB; do not run a browser check next to a full render. `render.sh` works in blocks of 270 frames and re-makes whatever is missing.
+- `tools/qa_furniture.py` (new) tests bodies against walls, desks and pillars; `qa_overlaps.mjs` only tests bodies against bodies and props. It found a crowd kid inside a pillar. Its prop test uses the whole box of a prop: a character
+  walking between two open gate leaves is reported although nothing touches (check the angle of the leaves).
+- Look at the FIRST and LAST moment of every shot too (`sheet.py out.jpg 1-27 0.06,0.95`), not only the middle: a pillar in front of the lens, an empty doorway and a covered notebook only showed there.
+- A thing that breaks must break TOWARDS the camera: a boulder split seen along its crack looks whole. Film from the far side, the one who did it standing in the gap.
+- Looking down on a book over someone's shoulder: keep the head out of the frame (the top of a head with a strap looks like a face).
+- Background heads: a training dummy straight behind someone looks like a ball on their head; move the camera sideways.

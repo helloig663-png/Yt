@@ -301,5 +301,8 @@ Hair pieces can be `cyl` (top hats, chef hats) and `noShadow` (visor brims).
 - `pbr: true`: normal, roughness and occlusion maps for every material, metal that reflects the sky, sun shadow map + two lamp shadow maps, a depth pass. `look.pbr` does it for a sheet.
 - `chunk: 70`: one mesh per square, so sets out of view cost nothing.
 - `particles: [{type, at, ...}]` and story action `{a:'fx', kind:'ps', type, t, d, at}`: types in preview/particles.js (dust, embers, smoke, fog, motes, enigma, hush, memory, sparks, confetti ...).
+- Emissive lighting: `look.emissive` (neon, marks, flames and `glow` text bloom and light what is round them); a part or actor layer with `emit` carries a light.
+- Colour grading per scene: action `{a:'grade', name, d}`: academy, golden, recap (faded memory), arcane, tense, violet, erased (grey, only violet keeps its colour), lonely, ember; `'auto'` = the preset's own grade.
+- Glass bends what is behind it (`Glass` parts, `glass: true` on an actor layer); materials `Water` / `WaterFall` with `water: {c, ring, rim}` for pools and fountains (`preview/water.js`).
 - Part shapes `Ribbon` (cloth strips), `Torus`, `Extrude`, `Lathe`; `text.bend` (curved book pages), `text.res` (sharper pictures).
 

@@ -1,7 +1,7 @@
 # Series 117 Part 2 - status
-- Script: APPROVED (`script.txt`, 364 words, about 1:33). `narration.txt` = the voiceover block (one paragraph).
-- Cast: APPROVED (Kai, the bandage).
-- Props + places: built, sheets sent (`props.jpg`, `places_a.jpg`, `places_b.jpg`, `places_upgraded.jpg`, `magic.jpg`), waiting for the user's OK.
-- Next: the voiceover (Adam, normal speed MP3), then `build_story.py`.
-- Rebuild: `python3 stories/13_series117_part2/make_assets.py /tmp/x.jpg; python3 tools/gen_map_academy.py; python3 tools/gen_models.py`; sheets: `places.py`, `props.py`.
-- Render time to expect: about 1.5 s per frame with one renderer, about 2,800 frames.
+- Script, cast, props, places, voice: APPROVED. `narration.txt` = 364 words; `vo/vo_adam_raw.mp3` (the user's Adam take, 145.7 s, played at 1.4x with the pitch up = 104.1 s); `vo_words.json` = word times.
+- Video: 81 shots, 106.3 s. The scenes are in `plan.py` (one block per sentence), run by `build_story.py`; BGM `shared/bgm/fantasy_7_weeks_3_days.mp3` (same as Part 1).
+- **After every edit:** `sh stories/13_series117_part2/make.sh` (`--all` also rebuilds artwork, cast, models, map), then
+  `python3 .../sheet.py out.jpg 1-27 0.1,0.5,0.95` (contact sheet of those shots at those points), `sh .../scan.sh .55 0` (flicker, parts 0 1 2), `tools/qa_overlaps.mjs`, `tools/qa_furniture.py`, `tools/qa_cams.py`, `tools/qa_framing.py`.
+- **Render:** `sh .../render.sh fresh` (3 renderers, about 45 min; a renderer that dies is restarted, only missing frames are made). Fix some shots: `sh .../finish.sh S20c S24` (also mixes voice + music + thumbnail).
+- Never start another browser check during the render: each renderer needs about 3.6 GB, a fourth one gets one of them killed.
