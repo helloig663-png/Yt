@@ -141,9 +141,9 @@ Look of the school: **magic academy** (user's call): capes lined in Path colours
   (Thanos-snap style) when the claw came down on Ren, who stood arms spread in front of Milo; the breached arena wall is whole
   again, no dust; Milo and everyone else remember NO monster; Mr Sable went pale in the teachers' box and watched Ren.
 
-- **Part 2** (`stories/13_series117_part2/script.txt`, user's own script + a short recap for new viewers; STATUS: waiting for the user's OK on the
-  final wording). Agreed with the user (Dec 2026):
-  - Opens with "In the last episode..." (user) and then a small recap of Part 1 ("In this world, ...") so new viewers can follow; third person, like Part 1.
+- **Part 2** (`stories/13_series117_part2/script.txt`, user's own script + a short recap for new viewers; SCRIPT APPROVED by the user, one
+  paragraph). Agreed with the user (Dec 2026):
+  - Opens with "In this world, ..." (the marks), then "In the last episode, a monster attacked, ..." = a small recap for new viewers; third person, like Part 1.
   - Kai is an ERUDITION student: he notices things, and finds the torn-out page ("Enigmata" burned into the edge) in the oldest Book of Paths.
   - Kai is the FIRST real memory erased. Draven only PRETENDS to forget (he saw the mark blaze violet).
   - Ren's mark stays on his right forearm, hidden under a bandage until Draven rips it off.
