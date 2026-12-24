@@ -14,4 +14,4 @@ P
 sh $D/render.sh; fi
 python3 tools/synth_audio.py $R --no-music > /dev/null
 node preview/render.mjs --story $R --out renders/13_raw.mp4 --muxOnly 1 > preview/.review/r13_mux.log 2>&1
-tools/finish_short.sh $D/vo/vo_adam_raw.mp3 renders/13_raw.mp4 $D/thumb.jpg renders/13_series117_part2_final.mp4 1.4 shared/bgm/fantasy_7_weeks_3_days.mp3 0.65; ls -la renders/13_series117_part2_final.mp4
+tools/finish_short.sh $D/vo/vo_adam_raw.mp3 renders/13_raw.mp4 $D/thumb.jpg renders/13_series117_part2_final.mp4 1.4 shared/bgm/fantasy_7_weeks_3_days.mp3 0.46; ls -la renders/13_series117_part2_final.mp4
