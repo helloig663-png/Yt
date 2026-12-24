@@ -19,7 +19,7 @@ for c in s["captionChunks"]:
     while norm(words[wi]["text"]) != toks[0]: wi += 1
     if c["t"] > old[-1]: old.append(c["t"]); new.append(words[wi]["start"])
     wi += len(toks)
-end = words[-1]["end"] + 0.8
+end = words[-1]["end"] + s.get("tail", 0.8)      # story["tail"]: how long the last picture holds after the last word
 old.append(s["duration"]); new.append(max(end, new[-1] + 0.5))
 def warp(t):
     i = min(max(bisect.bisect_right(old, t) - 1, 0), len(old) - 2)

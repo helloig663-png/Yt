@@ -82,6 +82,7 @@ strip_win('Ren')
 quiet('w_ren1', -12.4, 5.7, F + 0.12, 0.86, 'hush_window', (226, 74, 84), WHITE, FOREST), quiet('w_ren2', -4.2, 5.7, F + 0.12, 0.86, 'hush_window2', (226, 74, 84), WHITE, FOREST)
 house(OTIC, -45.5, (244, 200, 96), WHITE, (112, 66, 52), shutter=(150, 60, 50), door=(150, 60, 50), chimney=0, name='Otis')
 strip_win('Otis')
+parts[:] = [p for p in parts if not (p.get('name', '').startswith('OtisColumn') and abs(p['pos'][0] - OTIC) < 0.1)]   # nothing between the two rocking chairs and the street
 TX_, TZ_ = OTIC - 11.0, F - 2.5
 add('Cylinder', (24.0, 7.2, 7.2), (TX_, 12.8, TZ_), (234, 190, 88), 'WoodPlanks', rot=(0, 0, 90), name='OtisTurret'), add('Cylinder', (0.6, 8.2, 8.2), (TX_, 25.0, TZ_), WHITE, rot=(0, 0, 90), name='OtisTurretRim')
 add('Cone', (9.0, 8.6, 8.6), (TX_, 29.8, TZ_), (112, 66, 52), 'RoofShingles', rot=(0, 0, 90), sides=16, top=0.0, name='OtisSpire')
@@ -110,7 +111,7 @@ for p in parts:
     if p.get('name', '').endswith(('ColFascia', 'MillerFascia')):                               # the eave board belongs right under the roof's edge
         p['pos'][2] += -0.95 if p['pos'][2] < 0 and p['pos'][2] > F else (0.95 if p['pos'][2] < -F else 0)
 MB = [(236, 90, 110), (80, 160, 200), (250, 190, 70), (120, 180, 120)]
-for k, x in enumerate((RENC + 11.5, OTIC + 1.0, DUFC - 9.4, MILC + 7.0, 104.0, -86.0, -126.0, 146.0)):
+for k, x in enumerate((RENC + 11.5, OTIC + 12.6, DUFC - 9.4, MILC + 7.0, 104.0, -86.0, -126.0, 146.0)):
     mailbox(x, -13.9, MB[k % 4])
 for k, x in enumerate((-108.0, -62.0, -26.0, 17.0, 60.0, 97.0, 134.0)):
     mailbox(x, 13.9, MB[(k + 1) % 4])
@@ -734,7 +735,7 @@ def bench(x, z, yaw=0, n=4):
         add('Block', (0.2, 1.3, 0.2), at(s_ * (n * 1.25 - 0.8), 0.8, 0), DK5, 'Metal', rot=(0, yaw, 0), name='BusBenchLeg'), add('Block', (0.24, 0.14, 1.9), at(s_ * (n * 1.25 - 0.8), 0.28, 0), DK5, 'Metal', rot=(0, yaw, 0), name='BusBenchLeg')
 
 
-bench(X5 - 13.0, 3.4, 180), bench(X5 - 13.0, -4.0, 180), bench(X5 + 1.0, -9.6, 180), bench(X5 + 13.0, 6.6, 180, 3)
+bench(X5 - 13.0, 3.4, 180), bench(X5 - 13.0, -4.0, 180), bench(X5 + 13.0, 6.6, 180, 3)
 L.box(12.0, 5.2, 0.4, 1.0, 9.0, 0.0, DK5, 'Metal', 'BusBoardFrame'), L.box(11.6, 4.8, 0.03, 1.0, 9.0, 0.41, (18, 20, 26), name='BusBoard', text={'text': '', 'bg': [18, 20, 26], 'image': A_ + 'departures.png', 'screen': 0.8})
 Fr.clock(0, 10.4, 1.8, GOLD, 4, 52, 'BusClock')
 Fr.box(16.0, 1.7, 0.1, 0, 7.3, 0.0, TL5, 'Shiny', 'BusNameBand'), Fr.box(15.6, 1.4, 0.03, 0, 7.3, 0.11, TL5, name='BusName', text={'text': 'BUS STATION', 'color': [255, 244, 214], 'bg': list(TL5), 'size': 190})

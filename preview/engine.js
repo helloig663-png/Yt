@@ -1027,10 +1027,11 @@ function buildTracks(story) {
     } else if (a.a === 'turn') {
       const { p, y, h } = lastPos(tr);
       tr.segs.push({ t0: a.t, t1: a.t + (a.d || 0.3), p0: p, p1: p, y0: y, y1: a.yaw, h0: h, h1: h, walk: false });
-    } else if (a.a === 'anim') tr.anims.push({ t0: a.t, t1: a.t + a.d, name: a.name, arms: !!a.arms, pose: a.pose || null, ramp: a.ramp || 0.15, snap: !!a.snap });   // snap: already in the pose on its first frame (a cut), no easing in   // pose: {rSx: 1.2, neckY: 0.8, ...}: only these joints, eased in over ramp seconds
+    } else if (a.a === 'anim') tr.anims.push({ t0: a.t, t1: a.t + a.d, name: a.name, arms: !!a.arms, pose: a.pose || null, ramp: a.ramp || 0.15, snap: !!a.snap, cut: !!a.cut });   // snap: already in the pose on its first frame (a cut), no easing in   // pose: {rSx: 1.2, neckY: 0.8, ...}: only these joints, eased in over ramp seconds
    // arms: only the arms/neck (layer on a sit)
     else if (a.a === 'face') tr.faces.push({ t: a.t, face: a.face });
     else if (a.a === 'talk') tr.talks.push({ t: a.t, d: a.d || 1 });
+    else if (a.a === 'grow') (tr.grows ||= []).push({ t: a.t, d: a.d || 0.01, to: a.to });   // a character gets bigger / smaller: to = their new scale
     else if (a.a === 'num') tr.nums.push({ t: a.t, value: a.value, fx: a.fx, color: a.color || 'white' });
     else if (a.a === 'prop') tr.props.push({ t: a.t, on: a.on });
     else if (a.a === 'drop') tr.props.push({ t: a.t, on: false, drop: true });
@@ -1053,6 +1054,7 @@ function actorState(tr, t) {
   const h = lerp(seg.h0 || 0, seg.h1 || 0, u) + 4 * (seg.arc || 0) * u * (1 - u);   // arc > 0: a jump (up first, then falls)
   return { x, z, h, yaw, walking, walkDist: walking ? (t - seg.t0) * seg.speed : 0, speed: seg.speed || 0, walkT: t - seg.t0, walkEnd: seg.t1 };
 }
+const growScale = (tr, base, t) => { let s = base; for (const g of tr.grows || []) if (g.t <= t) { const u = clamp01((t - g.t) / g.d), k = u * u * (3 - 2 * u); s = lerp(s, g.to, k); } return s; };
 const stepAt = (list, t) => { let r = list[0]; for (const e of list) if (e.t <= t) r = e; return r; };
 
 // ---------------------------------------------------------------- captions: one word at a time
@@ -1164,8 +1166,12 @@ export async function init() {
   PRESETS.softday = { ...PRESETS.day, amb: 1.75, sun: 2.7 };   // daytime with more sky light: faces under big hair stay readable
   PRESETS.rainy = { ...PRESETS.day, night: 0.42, sun: 0.7, sunCol: new THREE.Color(0.8, 0.88, 1.0), amb: 1.7, sky: new THREE.Color(0x9fb0c8), gnd: new THREE.Color(0x505a68), fog: new THREE.Color(0.42, 0.48, 0.56), near: 20, far: 170, exp: 1.0 };   // a grey downpour
   PRESETS.latenight = { ...PRESETS.night, night: 0.94, sun: 0.75, amb: 0.5, exp: 1.0, lamps: 0.3, fog: new THREE.Color(0.05, 0.06, 0.13) };   // a sleeping street: dim lamps, blue moonlight, lit windows stand out
+  // story 12: a warm low sun on the houses; a dim street lit by its party lights; sepia rooms that don't blow out
+  PRESETS.sunset = { ...PRESETS.dusk, night: 0.16, sun: 2.5, sunCol: new THREE.Color(1.0, 0.6, 0.34), amb: 0.95, sky: new THREE.Color(0xffc9a0), gnd: new THREE.Color(0x5a4038), fog: new THREE.Color(0.9, 0.62, 0.46), near: 90, far: 480, exp: 1.02, lamps: 0, fill: 0.3 };
+  PRESETS.hushnight = { ...PRESETS.latenight, sun: 0.85, amb: 0.7, exp: 0.98, lamps: 0.07, fill: 0.34 };
+  PRESETS.memoryin = { ...PRESETS.memory, amb: 0.55, exp: 0.72 };
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
-  PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.latenight.mist = 0.35; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
+  PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.latenight.mist = 0.35; PRESETS.sunset.mist = 0.2; PRESETS.hushnight.mist = 0.2; PRESETS.memoryin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
   const lightKeys = story.actions.filter((a) => a.a === 'light').sort((a, b) => a.t - b.t);
   const lampLights = mapInfo.lamps.filter((p) => Math.abs(p[0]) < 260).map((p) => {
     const l = new THREE.PointLight(0xffd9a0, 0, 36, 1.2); l.position.set(p[0], p[1] - 0.6, p[2]); scene.add(l); return l;
@@ -1175,7 +1181,7 @@ export async function init() {
     let cur = PRESETS[story.lighting?.preset || 'day'], prev = cur, u = 1;
     for (const k of lightKeys) if (k.t <= t) { prev = cur; cur = PRESETS[k.preset]; u = clamp01((t - k.t) / (k.d || 0.01)); }
     const L = (a, b) => lerp(a, b, smooth(u)), C = (a, b) => a.clone().lerp(b, smooth(u));
-    return { gold: L(prev.gold, cur.gold), night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist), memory: L(prev.memory, cur.memory) };
+    return { fill: L(prev.fill ?? 1, cur.fill ?? 1), gold: L(prev.gold, cur.gold), night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist), memory: L(prev.memory, cur.memory) };
   }
 
   // ---- props: story.props {id: {model, pos:[x,y,z], yaw, scale, visible, colors, hover:{amp,freq}, flap:{amp,freq}, light}}
@@ -1885,6 +1891,7 @@ export async function init() {
       const st = actorState(tr, t);
       a.root.position.set(st.x, 0.2 + st.h, st.z);
       a.root.rotation.y = st.yaw * DEG;
+      if (tr.grows) a.scale = growScale(tr, story.actors[id].scale || 1, t);
       a.root.scale.setScalar(a.scale);
       const ride = tr.rides.filter((r) => r.t <= t).pop();
       a.riding = ride && ride.on ? ride : null;
@@ -1910,7 +1917,7 @@ export async function init() {
         }
       }
       for (const an of tr.anims) {
-        if (t >= an.t0 && t < an.t1 + 0.2) {
+        if (t >= an.t0 && t < an.t1 + (an.cut ? 0 : 0.2)) {   // cut: the pose ends on a hard cut, no easing out
           const lt = t - an.t0;
           const ww = t < an.t1 ? (an.snap ? 1 : clamp01(lt / 0.15)) : clamp01(1 - (t - an.t1) / 0.2);
           if (an.pose) {   // a hand-made pose layered on top of whatever plays (a slow head turn, a phone at the ear)
@@ -2029,7 +2036,7 @@ export async function init() {
     camera.lookAt(lk);
     if (shot.roll) camera.rotateZ(lerp(shot.roll[0], shot.roll[1], u) * DEG);   // dutch angle
     if (kick) camera.rotateZ(kick * 0.035 * Math.sin(t * 53 + 0.7));   // impacts rattle the frame (a little roll), not only slide it
-    camFill.position.copy(camera.position); { const dd = camera.position.distanceTo(lk); camFill.intensity = Math.min(260, 1.6 * dd * dd) * lt.night; } // same gentle fill at any distance
+    camFill.position.copy(camera.position); { const dd = camera.position.distanceTo(lk); camFill.intensity = Math.min(260, 1.6 * dd * dd) * lt.night * (lt.fill ?? 1); } // same gentle fill at any distance
     sun.target.position.copy(lk);
     sun.position.copy(lk).addScaledVector(sunDir, 150);
 

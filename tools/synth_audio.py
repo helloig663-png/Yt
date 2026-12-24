@@ -406,6 +406,85 @@ def sfx(name):
             st = int(st0 * SR); tt = np.arange(n - st) / SR
             out[st:] += np.sin(2 * np.pi * 88 * np.exp(-tt * 4) * tt) * np.exp(-tt * 20) * 0.9 + bandnoise(n - st, 200, 1800) * np.exp(-tt * 45) * 0.4
         return out * 0.8
+    # ---- story 12 (Birthday Song)
+    if name in ('hb1', 'hb2', 'hb3', 'hball', 'jingle', 'truckjingle'):   # little tunes: a warm choir of "la" voices, a jangly music box, a truck's horn chime running down
+        A4 = 440.0
+        N = lambda s_: A4 * 2 ** ((s_ - 9) / 12)                    # semitones above C4
+        tunes = {'hb1': [(7, .5), (7, .25), (9, .75), (7, .75), (12, .75), (11, 1.2)], 'hb2': [(7, .5), (7, .25), (9, .75), (7, .75), (14, .75), (12, 1.2)], 'hb3': [(7, .5), (7, .25), (19, .75), (16, .75), (12, 1.0)],
+                 'hball': [(7, .5), (7, .25), (19, .75), (16, .75), (12, .75), (11, .75), (9, 1.0), (17, .5), (17, .25), (16, .75), (12, .75), (14, .75), (12, 1.8)],
+                 'jingle': [(16, .5), (16, .5), (16, 1), (16, .5), (16, .5), (16, 1), (16, .5), (19, .5), (12, .75), (14, .25), (16, 1.6)], 'truckjingle': [(12, .5), (16, .5), (19, .5), (16, .5), (12, .5), (16, .5), (19, 1.0)]}[name]
+        beat = {'hball': 0.36, 'jingle': 0.27, 'truckjingle': 0.3}.get(name, 0.42)
+        tot = sum(b for _, b in tunes) * beat + 0.8
+        n, t = T(tot); out = np.zeros(n); st = 0.0
+        for k, (s_, b) in enumerate(tunes):
+            i0 = int(st * SR); m = min(n - i0, int((b * beat + (0.25 if name[0] == 'h' else 0.7)) * SR)); tt = np.arange(m) / SR
+            if name.startswith('hb'):
+                env = np.clip(tt / 0.05, 0, 1) * np.clip((m / SR - tt) / 0.22, 0, 1)
+                v = np.zeros(m)
+                for det, oc, g in ((0.995, 1, 1.0), (1.004, 1, 0.9), (1.0, 0.5, 0.7), (1.008, 1, 0.5), (0.99, 2, 0.16)):
+                    f = N(s_) * det * oc * (1 + 0.006 * np.sin(2 * np.pi * (5.1 + det) * tt)); ph = 2 * np.pi * np.cumsum(f) / SR
+                    v += g * (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.28 * np.sin(3 * ph) + 0.1 * np.sin(4 * ph))
+                out[i0:i0 + m] += v * env * 0.13
+            else:
+                slow = 1 - 0.42 * max(0, k - 3) / 4 if name == 'truckjingle' else 1        # the truck's chime droops as it is switched off
+                f = N(s_ + 12) * slow
+                out[i0:i0 + m] += (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 2.76 * tt) * np.exp(-tt * 9) + 0.25 * np.sin(2 * np.pi * f * 5.4 * tt) * np.exp(-tt * 16)) * np.exp(-tt * 6) * 0.3
+            st += b * beat
+        return out / np.abs(out).max() * (0.5 if name.startswith('hb') else 0.42)
+    if name in ('cough', 'coughs'):  # a hacking cough: throat bursts with a rasp (coughs = a fit of three)
+        reps = (0.0,) if name == 'cough' else (0.0, 0.3, 0.62)
+        n, t = T(0.5 + reps[-1]); out = np.zeros(n)
+        for st0 in reps:
+            st = int(st0 * SR); tt = np.arange(n - st) / SR
+            env = np.clip(tt / 0.006, 0, 1) * np.exp(-tt * 15) + 0.35 * np.exp(-((tt - 0.17) / 0.05) ** 2)
+            out[st:] += (bandnoise(n - st, 380, 1500) * 1.3 + bandnoise(n - st, 1500, 4200) * 0.5 + 0.5 * np.sign(np.sin(2 * np.pi * 165 * np.exp(-tt * 1.6) * tt)) * 0.5) * env
+        return out / np.abs(out).max() * 0.7
+    if name == 'spray':  # a garden hose at full blast
+        n, t = T(1.5)
+        return (bandnoise(n, 900, 7000) + 0.5 * bandnoise(n, 250, 900)) * np.clip(t / 0.05, 0, 1) * np.clip((1.5 - t) / 0.35, 0, 1) * (0.85 + 0.15 * np.sin(2 * np.pi * 23 * t)) * 0.42
+    if name == 'curtain':  # curtain rings sliding along a rod
+        n, t = T(0.34); out = bandnoise(n, 1800, 6500) * np.sin(np.pi * np.clip(t / 0.3, 0, 1)) * 0.4
+        for k in range(7):
+            st = int((0.02 + k * 0.035) * SR); tt = np.arange(n - st) / SR
+            out[st:] += np.sin(2 * np.pi * (3100 + 170 * k) * tt) * np.exp(-tt * 70) * 0.22
+        return out
+    if name == 'radio':  # half a bar of tinny dance music through a small speaker, then a click and nothing
+        n, t = T(0.95); f = np.repeat([523, 659, 784, 659, 880, 784], int(0.13 * SR))[:n]; f = np.pad(f, (0, max(0, n - len(f))), mode='edge')
+        v = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.25 + bandnoise(n, 1500, 4000) * (np.sin(2 * np.pi * 3.8 * t) > 0.6) * 0.3
+        sos = butter(2, [500, 2800], btype='band', fs=SR, output='sos'); v = sosfilt(sos, v) * (t < 0.62)
+        ck = int(0.62 * SR); tt = np.arange(n - ck) / SR
+        v[ck:] += np.sin(2 * np.pi * 1700 * tt) * np.exp(-tt * 120) * 0.8 + bandnoise(n - ck, 900, 5000) * np.exp(-tt * 90) * 0.7
+        return v * 0.75
+    if name == 'squawk':  # a parrot: two raspy, sliding cries
+        n, t = T(0.62); out = np.zeros(n)
+        for st0, f0 in ((0.0, 1250), (0.27, 1550)):
+            st = int(st0 * SR); tt = np.arange(n - st) / SR
+            f = f0 * (1 + 0.5 * np.sin(np.pi * np.clip(tt / 0.24, 0, 1))) * (1 + 0.09 * np.sign(np.sin(2 * np.pi * 85 * tt)))
+            out[st:] += np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.sin(np.pi * np.clip(tt / 0.25, 0, 1)) * 0.3
+        sos = butter(2, [900, 5200], btype='band', fs=SR, output='sos')
+        return sosfilt(sos, out)
+    if name == 'gulp':  # drinking: three swallows
+        n, t = T(0.95); out = np.zeros(n)
+        for st0 in (0.0, 0.3, 0.6):
+            st = int(st0 * SR); tt = np.arange(n - st) / SR
+            out[st:] += np.sin(2 * np.pi * np.cumsum(210 + 330 * np.clip(tt / 0.1, 0, 1)) / SR) * np.sin(np.pi * np.clip(tt / 0.13, 0, 1)) * 0.6
+        return out
+    if name == 'cane':  # a cane tapping quickly over a stone floor
+        n, t = T(0.9); out = np.zeros(n)
+        for st0 in (0.0, 0.3, 0.6):
+            st = int(st0 * SR); tt = np.arange(n - st) / SR
+            out[st:] += (np.sin(2 * np.pi * 420 * tt) * 0.6 + bandnoise(n - st, 1500, 5000) * 0.5) * np.exp(-tt * 55)
+        return out * 0.7
+    if name == 'grow':  # getting older: a rising shimmer with a soft pop at the top
+        n, t = T(1.0)
+        v = sum(np.sin(2 * np.pi * np.cumsum(f0 * 2 ** (t * 0.9)) / SR) * g for f0, g in ((330, 1), (415, 0.7), (495, 0.6), (990, 0.25)))
+        return v * np.clip(t / 0.1, 0, 1) * np.clip((1.0 - t) / 0.2, 0, 1) * (0.7 + 0.3 * np.sin(2 * np.pi * 11 * t)) * 0.2
+    if name == 'match':  # striking a match, a flame catching
+        n, t = T(0.6)
+        return bandnoise(n, 2500, 9000) * (np.exp(-((t - 0.07) / 0.04) ** 2) + 0.45 * np.exp(-np.clip(t - 0.12, 0, 9) * 7) * (t > 0.12)) * 0.6
+    if name == 'cork':  # a tiny cork popping out
+        n, t = T(0.3)
+        return np.sin(2 * np.pi * np.cumsum(380 + 900 * np.exp(-t * 60)) / SR) * np.exp(-t * 32) * 0.8 + bandnoise(n, 1000, 5000) * np.exp(-t * 90) * 0.4
     raise ValueError(name)
 
 
