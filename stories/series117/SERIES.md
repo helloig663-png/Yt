@@ -149,7 +149,7 @@ Look of the school: **magic academy** (user's call): capes lined in Path colours
   - Ren's mark stays on his right forearm, hidden under a bandage until Draven rips it off.
   - Characters speak only a few short lines, always with moving mouths.
   - Cliffhanger into Part 3: Draven kneels under the stars and reports Ren to the Destruction Sovereign ("I found him"), who then wants Ren captured.
-  **SENT TO THE USER (v2, 106.3 s, waiting for corrections)** - `renders/13_series117_part2_final.mp4` (local; over GitHub's 100 MB limit). Where Part 3 picks up:
+  **DELIVERED AND APPROVED (v2, 106.3 s)** - `renders/13_series117_part2_save.mp4` (smaller copy in git; the user has the full-quality file). Where Part 3 picks up:
   - Ren (`ren_marked`): bandage GONE (Draven ripped it off), the mark is bare on the right forearm; Ren ran out of the Erudition tower alone, shaking.
   - Kai: every memory of Ren is erased ("Who are you?"), does not know what happened; the knowledge of the torn page and the notebook ("it GLOWS ?!", "Mr Sable is
     ALWAYS watching him. WHY?") still exist on paper in the tower: a way back for later.
