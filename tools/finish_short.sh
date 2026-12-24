@@ -24,7 +24,7 @@ else
 fi
 ffmpeg -v error -y -loop 1 -framerate 30 -t 0.0333 -i "$thumb" -f lavfi -t 0.0333 -i anullsrc=r=44100:cl=stereo -i "$tmp/mixed.mp4" \
   -filter_complex "[0:v]scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1,fps=30,format=yuv420p[t];\
-   $intro;[t][1:a][m][2:a]concat=n=2:v=1:a=1[v][a]" \
+   $intro;[t][1:a][m][2:a]concat=n=2:v=1:a=1[v][ar];[ar]volume=-0.7dB[a]" \
   -map "[v]" -map "[a]" -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k -movflags +faststart "$out"
 rm -rf "$tmp"
 ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate:format=duration -of compact "$out"

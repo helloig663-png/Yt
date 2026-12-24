@@ -6,3 +6,4 @@
 - **Render:** `sh .../render.sh fresh` (3 renderers, about 45 min; a renderer that dies is restarted, only missing frames are made). Fix some shots: `sh .../finish.sh S20c S24` (also mixes voice + music + thumbnail).
 - Never start another browser check during the render: each renderer needs about 3.6 GB, a fourth one gets one of them killed.
 - **v1 sent to the user** (106.3 s, 154 MB, stays local): flashback look on the recap and on Draven's memory (user), thumbnail `thumb.jpg` (Kai's blank eyes + Ren's blazing mark, from `thumb.py`), music 0.46 = 14.9 dB under the voice, peak -1.0 dBFS. Waiting for corrections.
+- **v2 sent** (user: "at the blackboard scene, can u make all 6 paths visible in camera"): S10 filmed wide down the aisle, Ren nearer at (CX - 3.3, 7.9); S11 unchanged. Peak -1.3 dBFS. Waiting for corrections.
