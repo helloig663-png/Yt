@@ -661,3 +661,20 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Interior sets on the horizon show at the end of a long street: close the street with a hedge and trees.
 - **"What about the flower in house"**: when one kind of thing is upgraded (foliage), upgrade EVERY instance of it in the same pass, indoors too: vases, shelf pots, house plants,
   seedlings, porch pots, baskets. Balls on sticks are never flowers: use `flowers()` / `plant()` (kind `bouquet`). Vases need a smooth profile (15+ points). No blue daisies.
+
+### Story 12, build + delivery (after the voice arrived)
+- **Checks are fast now, so run them after every change:** `qa_overlaps.mjs` skips drawing (~40 s for the whole story in 4 ranges),
+  `stories/12_birthday_song/scan.sh [.12|.6|.92]` flicker-scans every shot (~80 s; copy it per story), `vo_check.py` uses 4 cores (~28 s).
+  Scan at three points of each shot: seated and walking poses only touch at some of them.
+- **`vo_check.py` says "stops early" only after a second look:** it now aligns the script's own words in every misheard gap
+  ("like ketchup" = "I catch up"), which also gives exact word times. Silence is trimmed off word edges so captions do not hang.
+- **A faster voice makes shots shorter: motion written with fixed steps leaks into the next shot** (twins' tug of war put the girl inside
+  the cake table). `build_story.py` drops movements planned before a re-placement but timed after it, and prints them.
+- **Frame 0:** the picture must start at 0, not on the first word (`retime_to_vo.py` does it now, size changes included). Always look at the
+  first 24 frames of the finished file one by one.
+- **The ending was silent:** ducking stopped with the last word. `mix_vo.sh` pads the voice to the picture's length. Check that the last 2 s have sound.
+- **Opening shake:** done with a centred `zoompan`; the old crop drifted and let black corners in. Test it on a white picture (0 black pixels).
+- **Faces under a porch roof at sunset are too dark:** put the `plight` bounce light in every porch shot where a face carries the emotion.
+- Shoe soles were flush with the feet (visible when a leg lifts or someone sits): `build_story.py` lowers them 0.012 / 0.024.
+- Fix single shots after a full render with `stories/12_birthday_song/finish.sh S01 S89` (redo only those frames, then mux + mix + thumbnail).
+- After stopping or timing out a script, check that its renderers/encoders are gone (they keep running and slow everything, or write the same file).

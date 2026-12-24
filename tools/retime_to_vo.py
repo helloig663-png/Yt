@@ -60,6 +60,6 @@ t0 = first["t"]
 if 0 < t0 < 1:
     first["t"], first["d"] = 0, round(first["d"] + t0, 3)
     for a in s["actions"]:
-        if a["t"] <= t0 + 0.001: a["t"] = 0
+        if a["t"] <= t0 + 0.001: a["t"] = -0.05 if a["a"] == "grow" else 0      # a size change that opens the video is already done on frame 0
 json.dump(s, open(sp, "w"), indent=1, ensure_ascii=False)
 print("duration", s["duration"], "anchors", len(old))

@@ -14,9 +14,10 @@ cp "$tmp/mixed_vo.mp3" "${out%.mp4}_vo.mp3"
 # thumbnail frame the picture jolts hard - quick random-looking jerks in x/y, a little roll and a slight zoom snap - and settles. No blur.
 # PUNCH=0 turns it off.
 E="pow(max(0\\,1-t/0.55)\\,2)"
+F="pow(max(0\\,1-on/16.5)\\,2)"      # the same curve counted in frames, for zoompan (always centred, zoomed enough that no black corner shows)
 if [ "${PUNCH:-1}" = "1" ]; then
   intro="[2:v]setsar=1,fps=30,split=2[pa][pb];\
-   [pa]trim=0:0.6,setpts=PTS-STARTPTS,rotate=a='0.05*$E*sin(t*59+0.5)':ow=iw:oh=ih:fillcolor=black,scale=w='trunc(1080*(1+0.1*max(0\,1-t/0.6)+0.12*$E)/2)*2':h='trunc(1920*(1+0.1*max(0\,1-t/0.6)+0.12*$E)/2)*2':eval=frame,crop=1080:1920:x='(iw-1080)/2+48*$E*sin(t*67)':y='(ih-1920)/2+48*$E*sin(t*83+1.3)',setsar=1,format=yuv420p[pi];\
+   [pa]trim=0:0.6,setpts=PTS-STARTPTS,rotate=a='0.05*$E*sin(t*59+0.5)':ow=iw:oh=ih:fillcolor=black,zoompan=z='1+0.1*max(0\,1-on/18)+0.2*$F':x='(iw-iw/zoom)/2+40*$F*sin(on*2.2333)':y='(ih-ih/zoom)/2+40*$F*sin(on*2.7667+1.3)':d=1:s=1080x1920:fps=30,setsar=1,format=yuv420p[pi];\
    [pb]trim=start=0.6,setpts=PTS-STARTPTS,setsar=1,format=yuv420p[pr];[pi][pr]concat=n=2:v=1:a=0[m]"
 else
   intro="[2:v]setsar=1,fps=30,format=yuv420p[m]"
