@@ -717,3 +717,5 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - A thing that breaks must break TOWARDS the camera: a boulder split seen along its crack looks whole. Film from the far side, the one who did it standing in the gap.
 - Looking down on a book over someone's shoulder: keep the head out of the frame (the top of a head with a strap looks like a face).
 - Background heads: a training dummy straight behind someone looks like a ball on their head; move the camera sideways.
+- A recap or a memory needs a flashback look the viewer reads at once (user, Series 117 Part 2): a slightly faded grade alone was not enough. Use the `flashback` action (roblox-shorts skill) from the first draft on, for every scene that shows the past.
+- Only the changed frames have to be rendered again: delete them (0.3 s before the first cut to 0.5 s after the last one) and run `render.sh` without `fresh`.

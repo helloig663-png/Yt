@@ -346,6 +346,13 @@ def sfx(name):
     if name == 'magic':  # a soft magical whoosh-chime (powers in the opening montage)
         n, t = T(0.9)
         return sweep_noise(0.9, 500, 5000) * np.sin(np.pi * t / 0.9) ** 2 * 0.3 + sum(np.sin(2 * np.pi * f * t) * np.exp(-t * 5) * 0.08 for f in (1320, 1760, 2640))
+    if name == 'flashback':  # into / out of a memory: air sucked in for 0.34 s, then on the cut a soft washed-out bloom of bells that swims in pitch
+        n, t = T(1.9); c = 0.34; k = np.clip(t / c, 0, 1); a = np.clip(t - c, 0, None); on = (t >= c) * np.minimum(1, a / 0.012)
+        inhale = bandnoise(n, 500, 5200) * k ** 3 * (t < c) * 0.55 + np.sin(2 * np.pi * 440 * t) * k ** 4 * (t < c) * 0.1
+        wob = 0.35 * np.sin(2 * np.pi * 5.2 * a)
+        bells = sum(g * np.sin(2 * np.pi * f * a + wob * f / 900) * np.exp(-a * r) for f, g, r in ((587.3, 0.2, 2.2), (880, 0.16, 2.6), (1174.7, 0.12, 3.0), (1760, 0.07, 3.8)))
+        air = bandnoise(n, 1200, 7000) * np.exp(-a * 4.5) * 0.3; low = np.sin(2 * np.pi * 82 * a) * np.exp(-a * 5) * 0.35
+        return (inhale + on * (bells + air + low)) * 0.52 * np.minimum(1, (1.9 - t) / 0.2)
     if name == 'stomp':  # giant footstep: low thud
         n, t = T(0.5)
         return (np.sin(2 * np.pi * (55 - 20 * t) * t) * np.exp(-t * 9) + bandnoise(n, 40, 300) * np.exp(-t * 14) * 0.6) * 0.8

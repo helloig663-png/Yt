@@ -63,7 +63,7 @@ shot('S03b ...called him "Pathless." (Draven, smirking, points)', tq, cam(front_
 # ================================================================ 3. In the last episode, a monster attacked, and Ren stood in front of it with nothing but a broom
 t = S(3) - 0.06
 clear(t); hide(t, 'crys_dim'); show(t, 'crys_w')
-grade(t, 'recap')
+grade(t, 'recap'); flashback(t, True)
 for who, x, z, yw in (('draven', -4.6, -137.0, 0), ('pres', -8.2, -134.4, 0), ('archer', 11.6, -141.0, 0), ('smash2', -7.6, -130.0, 0)):
     place(t, who, x, z, yw); face(t, who, 'shock'); anim(t, who, 'shock', 2.0)
 fx(t, 'rumble'); kick(t, 0.5, 0.9)
@@ -122,7 +122,6 @@ shot('S07b ...burned onto his hand (extreme close-up: the hooded eye)', tb, cam(
 t = S(5) - 0.05
 REN_K = (4.6, -134.6)
 YK = yaw_to(*REN_K, 3.0, -129.0)
-grade(t, 'academy', 0.6)
 place(t, 'ren_marked', *REN_K, YK); face(t, 'ren_marked', 'confused'); anim(t, 'ren_marked', 'hold_low', 2.6, arms=True)
 BACK = [('draven', -2.6, -124.4), ('archer', 6.6, -122.4), ('s_hunt2', 11.0, -126.6), ('pres', -7.2, -128.6), ('smash2', 2.0, -119.6), ('healer', 11.4, -120.6), ('milo', 1.4, -128.8)]
 for k, (who, x, z) in enumerate(BACK):
@@ -142,7 +141,7 @@ shot('S09 Nobody except Ren (dolly zoom on his face)', t, cam(front_cam(*REN_K, 
 
 # ================================================================ 7-8. And now he had a mark that wasn't in any book. So he hid it.
 t = S(7) - 0.05
-clear(t); light(t, 'hallday'); grade(t, 'auto')
+clear(t); light(t, 'hallday'); grade(t, 'auto'); flashback(t, False)
 RB = (CX - 0.6, 11.2)
 place(t, 'ren_marked', *RB, 0); face(t, 'ren_marked', 'confused')
 anim(t, 'ren_marked', 'raise_mark', S(8) - t)
@@ -570,7 +569,7 @@ face(t, 'draven', 'smug'); fx(t, 'sting'); kick(t, 0.5, 0.4)
 F_ = front_cam(SX_, SZ_, YS, 7.4, SH + 4.9, 0.9); G_ = front_cam(SX_, SZ_, YS, 5.4, SH + 4.9, 0.6)
 shot('S58 Draven (he leans into the light, smirking)', t, cam(F_, A('draven', 4.6)), cam(G_, A('draven', 4.65)), fov=(46, 36), ease='snap')
 t = S(44) - 0.05
-clear(t); grade(t, 'violet')
+clear(t); grade(t, 'recap'); flashback(t, True)
 place(t, 'draven', *DH, 90); face(t, 'draven', 'shock'); pose(t, 'draven', 1.8, 0.01, rSx=1.2, rSz=0.3, lSx=1.1, lSz=-0.3, leanX=-0.1)
 place(t, 'ren_marked', *RH, 270); face(t, 'ren_marked', 'shock'); anim(t, 'ren_marked', 'raise_mark', 1.8)
 ps(t, 1.7, 'enigma', MR, n=110, ring=[0.8, 0.8], out=2.0, size=[0.26, 0.04]); ps(t, 1.7, 'hush', MR, n=20)
@@ -579,7 +578,6 @@ pplace(t, 'plight', [HW - 6.4, 6.0, -6.8]); fx(t, 'magic')
 face(W(44, 'erased'), 'draven', 'angry')
 shot("S59 The mark hadn't erased his memory (the hall again: the violet light in his eyes - and they narrow)", t, cam([HW - 7.0, 5.7, -7.6], [DH[0], 4.6, DH[1]]), cam([HW - 6.9, 5.4, -7.0], [DH[0], 4.7, DH[1]]), fov=(52, 42), ease='inout')
 t = S(45) - 0.05
-grade(t, 'golden', 0.2)
 place(t, 'draven', HW + 1.2, -5.4, 0); walk(t, 'draven', HW + 0.8, -13.4, 4.6, yaw=0); face(t, 'draven', 'neutral')
 anim(t, 'ren_marked', 'hold_low', 2.0, arms=True); face(t, 'ren_marked', 'confused')
 face(W(45, 'pretended') - 0.02, 'draven', 'smug'); fx(W(45, 'pretended'), 'sting')
@@ -588,7 +586,7 @@ shot('S60 He had only pretended to forget (the shot we never saw: his face as he
 
 # ================================================================ 47. And that night, Draven knelt under the stars, his Destruction mark burning, and whispered to the god above him, "I found him."
 t = S(46) - 0.05
-clear(t); light(t, 'altarnight'); grade(t, 'auto')
+clear(t); light(t, 'altarnight'); grade(t, 'auto'); flashback(t, False)
 AK = (ALX, ALZ + 0.6)
 place(t, 'draven', *AK, 180, 1.2); face(t, 'draven', 'neutral'); anim(t, 'draven', 'kneel', 9.0)
 fx(t, 'wind'); fx(t + 0.3, 'fire')

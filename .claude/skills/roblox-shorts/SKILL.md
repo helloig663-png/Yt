@@ -303,6 +303,7 @@ Hair pieces can be `cyl` (top hats, chef hats) and `noShadow` (visor brims).
 - `particles: [{type, at, ...}]` and story action `{a:'fx', kind:'ps', type, t, d, at}`: types in preview/particles.js (dust, embers, smoke, fog, motes, enigma, hush, memory, sparks, confetti ...).
 - Emissive lighting: `look.emissive` (neon, marks, flames and `glow` text bloom and light what is round them); a part or actor layer with `emit` carries a light.
 - Colour grading per scene: action `{a:'grade', name, d}`: academy, golden, recap (faded memory), arcane, tense, violet, erased (grey, only violet keeps its colour), lonely, ember; `'auto'` = the preset's own grade.
+- **Flashbacks / "in the last episode"** (user asked for it, Series 117 Part 2): `{a:'flashback', t, on:true}` ... `{a:'flashback', t, on:false}` on the cuts plus `{a:'grade', name:'recap'}`; helper `flashback(t, on)` in `stories/13_series117_part2/build_story.py` also adds the `flashback` sound. Sepia with only violet still in colour, soft glow, blurred cream-mist edges, warm light leak, film grain; the picture ripples and washes to white across each cut. Captions stay sharp. Anything that shows the PAST gets it, the present never does.
 - Glass bends what is behind it (`Glass` parts, `glass: true` on an actor layer); materials `Water` / `WaterFall` with `water: {c, ring, rim}` for pools and fountains (`preview/water.js`).
 - Part shapes `Ribbon` (cloth strips), `Torus`, `Extrude`, `Lathe`; `text.bend` (curved book pages), `text.res` (sharper pictures).
 

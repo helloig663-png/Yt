@@ -47,6 +47,7 @@ HW, CX, TW, (ALX, ALZ) = -300.0, -385.0, -470.0, (-670.0, -14.0)      # hallway,
 
 def grade(t, name, d=0.01):
     act(t, 'grade', name=name, d=d)
+def flashback(t, on): act(t, 'flashback', on=on); fx(t - 0.34, 'flashback')   # the memory look (engine flashbackLook) from here / until here, with its own sound
 
 
 def ps(t, d, type_, at, **kw):

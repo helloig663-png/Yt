@@ -2107,7 +2107,7 @@ export async function init() {
     none: { sh: [0, 0, 0], hi: [0, 0, 0], c: 0, s: 1, lift: 0 },
     academy: { sh: [-0.012, 0.004, 0.03], hi: [0.03, 0.012, -0.03], c: 0.26, s: 1.08, lift: 0 },          // outdoors: clean sunlight, cool shade
     golden: { sh: [-0.012, 0.006, 0.042], hi: [0.05, 0.016, -0.06], c: 0.34, s: 1.06, lift: 0 },           // hallway, classroom: honey light, blue shade
-    recap: { sh: [0.03, 0.018, 0.03], hi: [0.035, 0.012, -0.06], c: 0.12, s: 0.8, lift: 0.035 },             // the last episode: faded, warm, like an old photograph
+    recap: { sh: [0.1, 0.035, -0.045], hi: [0.13, 0.045, -0.22], c: 0.16, s: 0.44, lift: 0.045, keep: 1 },  // a flashback: faded sepia like an old photograph, only the violet mark keeps its colour
     arcane: { sh: [0.012, -0.01, 0.05], hi: [0.045, 0.012, -0.02], c: 0.4, s: 1.12, lift: 0 },              // the forbidden shelves: violet dark, amber candles
     tense: { sh: [-0.02, 0.008, 0.05], hi: [0.035, 0.004, -0.035], c: 0.46, s: 0.94, lift: 0 },              // the argument: teal and orange, hard contrast
     violet: { sh: [0.022, -0.02, 0.06], hi: [0.03, -0.012, 0.05], c: 0.48, s: 1.14, lift: 0 },               // the mark blazing
@@ -2135,6 +2135,46 @@ export async function init() {
       d[i] = y + (r - y) * s; d[i + 1] = y + (g - y) * s; d[i + 2] = y + (b - y) * s;
     }
     og.putImageData(im, 0, 0);
+  }
+  // ---- flashbacks (user, Series 117 Part 2): {a:'flashback', t, on:true} .. {a:'flashback', t, on:false}, together with the 'recap' grade.
+  // While it is on: a soft dream glow, the edges out of focus, cream mist drifting round the frame, a slow warm light leak and fine film grain.
+  // On the cut itself, in and out: the picture ripples like water and washes to white (from 0.3 s before the cut to 0.5 s after it). Captions are drawn on top, untouched.
+  const fbKeys = story.actions.filter((a) => a.a === 'flashback').sort((a, b) => a.t - b.t);
+  let fbA = null, fbB = null, fbGrain = null;
+  const fbOn = (t) => { let on = false; for (const k of fbKeys) if (k.t <= t + 1e-4) on = !!k.on; return on; };
+  const fbCut = (t) => { let v = 0; for (const k of fbKeys) { const d = t - k.t; if (d >= -0.3 && d < 0) v = Math.max(v, Math.pow((d + 0.3) / 0.3, 2)); else if (d >= 0 && d < 0.5) v = Math.max(v, Math.pow(1 - d / 0.5, 2)); } return v; };
+  function flashbackLook(t) {
+    const cv = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+    fbA = fbA || cv(W >> 2, H >> 2); fbB = fbB || cv(W >> 2, H >> 2);
+    const w = fbA.width, h = fbA.height, q = W / 1080, ga = fbA.getContext('2d'), gb = fbB.getContext('2d');
+    ga.globalCompositeOperation = 'copy'; ga.filter = `blur(${5 * q}px) brightness(1.06)`; ga.drawImage(out, 0, 0, w, h); ga.filter = 'none';
+    og.save();
+    og.globalCompositeOperation = 'lighten'; og.globalAlpha = 0.42; og.drawImage(fbA, 0, 0, W, H);                       // the dream glow: bright parts bleed softly
+    gb.globalCompositeOperation = 'copy'; gb.drawImage(fbA, 0, 0); gb.globalCompositeOperation = 'destination-in';       // the edges out of focus
+    gb.save(); gb.translate(w / 2, h * 0.47); gb.scale(w / 2, h / 2);
+    const m = gb.createRadialGradient(0, 0, 0.62, 0, 0, 1.12); m.addColorStop(0, 'rgba(0,0,0,0)'); m.addColorStop(1, 'rgba(0,0,0,1)'); gb.fillStyle = m; gb.fillRect(-1, -1, 2, 2.2); gb.restore();
+    og.globalCompositeOperation = 'source-over'; og.globalAlpha = 0.95; og.drawImage(fbB, 0, 0, W, H); og.globalAlpha = 1;
+    const ell = (x, y, rx, ry, r0, stops, op) => { og.save(); og.globalCompositeOperation = op || 'source-over'; og.translate(x, y); og.scale(rx, ry); const e = og.createRadialGradient(0, 0, r0, 0, 0, 1); stops.forEach((s, k) => e.addColorStop(k / (stops.length - 1), s)); og.fillStyle = e; og.fillRect(-x / rx, -y / ry, W / rx, H / ry); og.restore(); };
+    const br = 1 + 0.02 * Math.sin(t * 1.1);
+    ell(W / 2, H * 0.47, W * 0.72 * br, H * 0.68 * br, 0.52, ['rgba(255,240,214,0)', 'rgba(255,240,214,0.15)', 'rgba(255,240,214,0.64)']);   // cream mist closing in from the edges
+    for (let k = 0; k < 11; k++) {                                                                                       // puffs of it drift slowly round the rim
+      const an = k / 11 * Math.PI * 2 + 0.16 * t * (k % 2 ? 1 : -1) + k, R0 = 1 + 0.05 * Math.sin(t * 0.8 + k * 2.1);
+      const x = W / 2 + Math.cos(an) * W * 0.53 * R0, y = H * 0.48 + Math.sin(an) * H * 0.51 * R0, r = W * (0.2 + 0.06 * Math.sin(k * 3.7));
+      ell(x, y, r, r * 1.15, 0, ['rgba(255,245,224,0.34)', 'rgba(255,243,220,0.16)', 'rgba(255,240,214,0)']);
+    }
+    ell(W * (0.02 + 0.1 * Math.sin(t * 0.5)), H * (0.3 + 0.12 * Math.sin(t * 0.37 + 1)), W * 0.62, H * 0.34, 0, ['rgba(255,150,60,0.24)', 'rgba(255,150,60,0.1)', 'rgba(255,150,60,0)'], 'screen');   // a warm light leak
+    if (!fbGrain) { fbGrain = cv(270, 270); const g = fbGrain.getContext('2d'), im = g.createImageData(270, 270), R = rng(77); for (let i = 0; i < im.data.length; i += 4) { const v = 128 + (R() + R() - 1) * 120; im.data[i] = im.data[i + 1] = im.data[i + 2] = v; im.data[i + 3] = 255; } g.putImageData(im, 0, 0); }
+    const gR = rng(Math.round(t * 30) + 5), gx = -Math.floor(gR() * 270) * 2 * q, gy = -Math.floor(gR() * 270) * 2 * q;
+    og.globalCompositeOperation = 'soft-light'; og.globalAlpha = 0.2; for (let y = gy; y < H; y += 540 * q) for (let x = gx; x < W; x += 540 * q) og.drawImage(fbGrain, x, y, 540 * q, 540 * q);   // film grain
+    og.restore();
+  }
+  let fbRip = null;
+  function flashbackCut(t, k) {   // the ripple + the wash to white
+    if (!fbRip) { fbRip = document.createElement('canvas'); fbRip.width = W; fbRip.height = H; }
+    const g = fbRip.getContext('2d'), q = W / 1080, amp = 34 * q * k, m = amp + 2; g.globalCompositeOperation = 'copy'; g.drawImage(out, 0, 0);
+    const st = Math.max(2, Math.round(4 * q));
+    for (let y = 0; y < H; y += st) { const dx = amp * (0.7 * Math.sin(y / (74 * q) + t * 17) + 0.3 * Math.sin(y / (31 * q) - t * 23)); og.drawImage(fbRip, 0, y, W, st, -m + dx, y, W + 2 * m, st); }
+    og.fillStyle = `rgba(255,248,234,${(0.94 * k).toFixed(3)})`; og.fillRect(0, 0, W, H);
   }
   let lastT = 0, lastFr = -9, lastShot = null;
   const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
@@ -2365,9 +2405,11 @@ export async function init() {
     gg.filter = 'blur(10px) brightness(1.15)'; gg.clearRect(0, 0, glow.width, glow.height); gg.drawImage(out, 0, 0, glow.width, glow.height);
     og.save(); og.globalCompositeOperation = 'screen'; og.globalAlpha = look.bloom ?? (PBR ? 0.1 : 0.22); og.drawImage(glow, 0, 0, W, H); og.restore();
     if (PBR) { emissiveBloom(); colourGrade(t); }
+    const fb = fbKeys.length && fbOn(t), fbk = fbKeys.length ? fbCut(t) : 0;
+    if (fb) flashbackLook(t);
     const vg = og.createRadialGradient(W / 2, H / 2, H * 0.38, W / 2, H / 2, H * 0.78);
     vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, `rgba(0,0,0,${0.25 + 0.4 * (lt.spook || 0)})`);
-    og.fillStyle = vg; og.fillRect(0, 0, W, H);
+    if (!fb) { og.fillStyle = vg; og.fillRect(0, 0, W, H); }   // (a flashback has light edges, not dark ones)
     const eg = drawEdgeGlow(t);
     if (eg) { og.save(); og.filter = 'blur(3px)'; og.drawImage(eg, 0, 0, W, H); og.restore(); }
     for (const f of flashes) {
@@ -2376,6 +2418,7 @@ export async function init() {
       const k = (f.amp ?? 0.9) * (dt < 0.06 ? dt / 0.06 : Math.pow(1 - (dt - 0.06) / (d - 0.06), 2));
       og.fillStyle = `rgba(${(f.color || [255, 255, 255]).join(',')},${k.toFixed(3)})`; og.fillRect(0, 0, W, H);
     }
+    if (fbk > 0.004) flashbackCut(t, fbk);
     if (shot.feed) {   // scan lines, grain, a cold tint, then the app's frame on top (shot.feed = the overlay picture)
       og.fillStyle = 'rgba(40,90,140,0.13)'; og.fillRect(0, 0, W, H);
       og.fillStyle = 'rgba(0,0,0,0.10)'; for (let y = 0; y < H; y += 6) og.fillRect(0, y, W, 2);
