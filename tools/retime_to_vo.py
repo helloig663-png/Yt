@@ -55,5 +55,11 @@ if len(sys.argv) > 3:
     ref = np.percentile(rms[rms > rms.max() * 0.05], 90)
     lv = np.digitize(rms / ref, [0.12, 0.35, 0.7])          # 0 closed, 1 slightly open, 2 open, 3 wide
     s["voiceEnv"] = {"fps": fps, "v": lv.astype(int).tolist()}
+first = min(s["shots"], key=lambda q: q["t"])           # the picture starts at 0, not on the first word: otherwise the first frames show an empty set
+t0 = first["t"]
+if 0 < t0 < 1:
+    first["t"], first["d"] = 0, round(first["d"] + t0, 3)
+    for a in s["actions"]:
+        if a["t"] <= t0 + 0.001: a["t"] = 0
 json.dump(s, open(sp, "w"), indent=1, ensure_ascii=False)
 print("duration", s["duration"], "anchors", len(old))

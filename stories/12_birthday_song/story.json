@@ -12009,7 +12009,7 @@
  "shots": [
   {
    "id": "S01 in this world (the lit 9 on the cake, a little girl beside it waiting for her song)",
-   "t": 0.043,
+   "t": 0,
    "ease": "in",
    "fov": [
     56,
@@ -12040,7 +12040,7 @@
     ]
    },
    "hand": 0.025,
-   "d": 0.75
+   "d": 0.793
   },
   {
    "id": "S02 you only get older when someone sings (the neighbours sing, notes fly, she grows before our eyes)",
@@ -15995,13 +15995,13 @@
  ],
  "actions": [
   {
-   "t": 0.043,
+   "t": 0,
    "a": "light",
    "preset": "softday",
    "d": 0.01
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_ren1",
    "limb": "curtL",
@@ -16014,7 +16014,7 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_ren1",
    "limb": "curtR",
@@ -16027,7 +16027,7 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_ren2",
    "limb": "curtL",
@@ -16040,7 +16040,7 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_ren2",
    "limb": "curtR",
@@ -16053,7 +16053,7 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_otis1",
    "limb": "curtL",
@@ -16066,7 +16066,7 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_otis1",
    "limb": "curtR",
@@ -16079,7 +16079,7 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_duf1",
    "limb": "curtL",
@@ -16092,7 +16092,7 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_duf1",
    "limb": "curtR",
@@ -16105,7 +16105,7 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_duf2",
    "limb": "curtL",
@@ -16118,7 +16118,7 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_duf2",
    "limb": "curtR",
@@ -16131,7 +16131,7 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_mil1",
    "limb": "curtL",
@@ -16144,7 +16144,7 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_mil1",
    "limb": "curtR",
@@ -16157,7 +16157,7 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_mil2",
    "limb": "curtL",
@@ -16170,7 +16170,7 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "limb",
    "prop": "w_mil2",
    "limb": "curtR",
@@ -16183,12 +16183,12 @@
    "ease": "out"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "hide",
    "prop": "nglow"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "place",
    "prop": "table",
    "pos": [
@@ -16199,7 +16199,7 @@
    "yaw": 0
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "place",
    "prop": "twcake",
    "pos": [
@@ -16210,7 +16210,7 @@
    "yaw": 180
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "place",
    "actor": "twing",
    "pos": [
@@ -16221,7 +16221,7 @@
    "h": 0.0
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "place",
    "actor": "n1",
    "pos": [
@@ -16232,7 +16232,7 @@
    "h": 0.0
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "place",
    "actor": "n3",
    "pos": [
@@ -16243,7 +16243,7 @@
    "h": 0.0
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "place",
    "actor": "n2",
    "pos": [
@@ -16254,7 +16254,7 @@
    "h": 0.0
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "place",
    "actor": "n4",
    "pos": [
@@ -16265,54 +16265,54 @@
    "h": 0.0
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "light",
    "preset": "softday",
    "d": 0.01
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "show",
    "prop": "table"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "show",
    "prop": "twcake"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "grow",
    "actor": "twing",
    "to": 0.68,
    "d": 0.01
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "face",
    "actor": "twing",
    "face": "smile"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "face",
    "actor": "n1",
    "face": "smile"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "face",
    "actor": "n3",
    "face": "smile"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "face",
    "actor": "n2",
    "face": "smile"
   },
   {
-   "t": 0.043,
+   "t": 0,
    "a": "face",
    "actor": "n4",
    "face": "smile"
@@ -19491,12 +19491,12 @@
   {
    "t": 19.3,
    "a": "hide",
-   "prop": "hat"
+   "prop": "brush"
   },
   {
    "t": 19.3,
    "a": "hide",
-   "prop": "brush"
+   "prop": "hat"
   },
   {
    "t": 19.3,
@@ -21421,17 +21421,17 @@
   {
    "t": 37.421,
    "a": "hide",
-   "prop": "plight"
-  },
-  {
-   "t": 37.421,
-   "a": "hide",
    "prop": "syr"
   },
   {
    "t": 37.421,
    "a": "hide",
    "prop": "hat"
+  },
+  {
+   "t": 37.421,
+   "a": "hide",
+   "prop": "plight"
   },
   {
    "t": 37.421,
@@ -22498,12 +22498,12 @@
   {
    "t": 45.5,
    "a": "hide",
-   "prop": "cake"
+   "prop": "hat"
   },
   {
    "t": 45.5,
    "a": "hide",
-   "prop": "hat"
+   "prop": "bunt"
   },
   {
    "t": 45.5,
@@ -22513,7 +22513,7 @@
   {
    "t": 45.5,
    "a": "hide",
-   "prop": "bunt"
+   "prop": "cake"
   },
   {
    "t": 45.5,
@@ -23121,17 +23121,17 @@
   {
    "t": 49.364,
    "a": "hide",
-   "prop": "hat2"
-  },
-  {
-   "t": 49.364,
-   "a": "hide",
    "prop": "hat"
   },
   {
    "t": 49.364,
    "a": "hide",
    "prop": "plight"
+  },
+  {
+   "t": 49.364,
+   "a": "hide",
+   "prop": "hat2"
   },
   {
    "t": 49.364,
@@ -23954,22 +23954,22 @@
   {
    "t": 57.94,
    "a": "hide",
-   "prop": "jet"
-  },
-  {
-   "t": 57.94,
-   "a": "hide",
-   "prop": "reel"
-  },
-  {
-   "t": 57.94,
-   "a": "hide",
    "prop": "hat"
   },
   {
    "t": 57.94,
    "a": "hide",
+   "prop": "jet"
+  },
+  {
+   "t": 57.94,
+   "a": "hide",
    "prop": "gun"
+  },
+  {
+   "t": 57.94,
+   "a": "hide",
+   "prop": "reel"
   },
   {
    "t": 57.94,
@@ -24947,12 +24947,12 @@
   {
    "t": 62.207,
    "a": "hide",
-   "prop": "par"
+   "prop": "perch"
   },
   {
    "t": 62.207,
    "a": "hide",
-   "prop": "perch"
+   "prop": "par"
   },
   {
    "t": 62.207,
@@ -28882,12 +28882,12 @@
   {
    "t": 101.743,
    "a": "hide",
-   "prop": "bus1"
+   "prop": "cane"
   },
   {
    "t": 101.743,
    "a": "hide",
-   "prop": "cane"
+   "prop": "bus1"
   },
   {
    "t": 101.743,
@@ -29547,12 +29547,12 @@
   {
    "t": 107.9,
    "a": "hide",
-   "prop": "clip"
+   "prop": "syr"
   },
   {
    "t": 107.9,
    "a": "hide",
-   "prop": "syr"
+   "prop": "clip"
   },
   {
    "t": 107.9,
@@ -31194,12 +31194,12 @@
   {
    "t": 125.65,
    "a": "hide",
-   "prop": "bagc"
+   "prop": "cure"
   },
   {
    "t": 125.65,
    "a": "hide",
-   "prop": "cure"
+   "prop": "bagc"
   },
   {
    "t": 125.65,
@@ -31494,12 +31494,12 @@
   {
    "t": 127.614,
    "a": "hide",
-   "prop": "nglow"
+   "prop": "cure"
   },
   {
    "t": 127.614,
    "a": "hide",
-   "prop": "cure"
+   "prop": "nglow"
   },
   {
    "t": 127.714,
@@ -32197,7 +32197,7 @@
   {
    "t": 132.6,
    "a": "hide",
-   "prop": "pl2"
+   "prop": "pl3"
   },
   {
    "t": 132.6,
@@ -32207,7 +32207,7 @@
   {
    "t": 132.6,
    "a": "hide",
-   "prop": "nglow"
+   "prop": "par"
   },
   {
    "t": 132.6,
@@ -32217,17 +32217,17 @@
   {
    "t": 132.6,
    "a": "hide",
+   "prop": "pl2"
+  },
+  {
+   "t": 132.6,
+   "a": "hide",
+   "prop": "nglow"
+  },
+  {
+   "t": 132.6,
+   "a": "hide",
    "prop": "pl1"
-  },
-  {
-   "t": 132.6,
-   "a": "hide",
-   "prop": "par"
-  },
-  {
-   "t": 132.6,
-   "a": "hide",
-   "prop": "pl3"
   },
   {
    "t": 132.6,
@@ -33783,27 +33783,7 @@
   {
    "t": 139.821,
    "a": "hide",
-   "prop": "cake"
-  },
-  {
-   "t": 139.821,
-   "a": "hide",
-   "prop": "pl2"
-  },
-  {
-   "t": 139.821,
-   "a": "hide",
-   "prop": "pl0"
-  },
-  {
-   "t": 139.821,
-   "a": "hide",
-   "prop": "nglow"
-  },
-  {
-   "t": 139.821,
-   "a": "hide",
-   "prop": "hat"
+   "prop": "pl3"
   },
   {
    "t": 139.821,
@@ -33813,12 +33793,7 @@
   {
    "t": 139.821,
    "a": "hide",
-   "prop": "pl4"
-  },
-  {
-   "t": 139.821,
-   "a": "hide",
-   "prop": "pl1"
+   "prop": "hat"
   },
   {
    "t": 139.821,
@@ -33828,7 +33803,32 @@
   {
    "t": 139.821,
    "a": "hide",
-   "prop": "pl3"
+   "prop": "pl0"
+  },
+  {
+   "t": 139.821,
+   "a": "hide",
+   "prop": "pl4"
+  },
+  {
+   "t": 139.821,
+   "a": "hide",
+   "prop": "pl2"
+  },
+  {
+   "t": 139.821,
+   "a": "hide",
+   "prop": "nglow"
+  },
+  {
+   "t": 139.821,
+   "a": "hide",
+   "prop": "pl1"
+  },
+  {
+   "t": 139.821,
+   "a": "hide",
+   "prop": "cake"
   },
   {
    "t": 139.821,
