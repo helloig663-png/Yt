@@ -689,3 +689,4 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   `Helix` (candle stripes); materials `Cream`, `Ganache`, `Berry`, `Wax`. Food is matte cream + glossy glaze + real fruit.
 - A prop's `scale` stays until it is set again: give `scale=1.0` when it returns at full size (a small table left the next cake floating).
 - To re-render only what changed: keep the old stills, make new contact sheets, diff them per shot, then `finish.sh S01 S02 ...`.
+- **v2 was approved ("Alright, save everything").** Saved copy: `renders/12_birthday_song_save.mp4` (81 MB, under GitHub's 100 MB limit; the full-quality 144 MB file only goes to the user).

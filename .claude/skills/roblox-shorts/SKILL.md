@@ -282,6 +282,12 @@ Hair pieces can be `cyl` (top hats, chef hats) and `noShadow` (visor brims).
 - **ElevenLabs connector (Vocie):** `creative_list_voices`, `creative_generate_speech` (returns word timings).
 - YouTube itself is blocked. Don't try proxies or mirrors.
 
+## Added in story 12 (reuse them)
+- **Instanced foliage** (`preview/foliage.js`, `map.foliage`): blossom crowns, grass, bouquets, fallen leaves. **Pastry shapes** `Swirl`, `Frost`, `Glaze`, `Berry`/`Seeds`, `Helix` + materials
+  `Cream`, `Ganache`, `Berry`, `Wax`: the cakes, cupcake and candles are in `stories/12_birthday_song/bday_models.py`.
+- **Quiet windows** (curtains that open and close), a **rattling window** (`par_window` + `rattle()` in `build_story.py`), a `grow` action (a character ages on screen), light presets `sunset`, `hushnight`, `memoryin`.
+- **Fast checks and fixes:** `scan.sh` (flicker, ~80 s), `stills.sh out.jpg t1,t2` (quick stills), `finish.sh S01 S02 ...` (re-render only these shots, then mix and thumbnail). Copy them to the next story.
+
 ## Before calling a short done
 
 - Check stills for blocked faces: walkers crossing the frame, backs to camera, props covering faces.
