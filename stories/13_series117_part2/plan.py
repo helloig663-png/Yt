@@ -143,13 +143,13 @@ shot('S09 Nobody except Ren (dolly zoom on his face)', t, cam(front_cam(*REN_K, 
 t = S(7) - 0.05
 clear(t); light(t, 'hallday'); grade(t, 'auto'); flashback(t, False)
 RB = (CX - 0.6, 11.2)
-place(t, 'ren_marked', *RB, 0); face(t, 'ren_marked', 'confused')
+place(t, 'ren_marked', CX - 3.3, 7.9, 0); face(t, 'ren_marked', 'confused')        # nearer to us for the wide shot, seen down the aisle
 anim(t, 'ren_marked', 'raise_mark', S(8) - t)
 ps(t, S(8) - t + 0.3, 'enigma', {**MK}, n=30); ps(t, S(8) - t, 'hush', {**MK}, n=8, op=0.35)
-shot("S10 And now he had a mark that wasn't in any book (in front of the six Paths on the blackboard, his arm up)", t, cam([CX + 4.6, 6.2, -1.6], [CX - 0.4, 6.4, 13.0]), cam([CX - 2.6, 6.0, 0.4], [CX + 0.4, 6.2, 13.0]), fov=(58, 52), ease='inout')
+shot("S10 And now he had a mark that wasn't in any book (in front of the six Paths on the blackboard, his arm up)", t, cam([CX - 2.4, 8.0, -4.0], [CX - 0.5, 4.6, 14.6]), cam([CX - 4.2, 7.7, -3.0], [CX - 0.7, 4.9, 14.6]), fov=(78, 77), ease='inout')      # user: all six Paths in the picture, from the first frame to the last
 fx(t + 0.2, 'magic')
 t = S(8) - 0.05
-face(t, 'ren_marked', 'scared'); pose(t, 'ren_marked', 1.4, 0.12, rSx=-0.95, rSz=-0.2, lSx=0.35, lSz=-0.1, leanX=0.08, neckY=0.55)
+place(t, 'ren_marked', *RB, 0); face(t, 'ren_marked', 'scared'); pose(t, 'ren_marked', 1.4, 0.12, rSx=-0.95, rSz=-0.2, lSx=0.35, lSz=-0.1, leanX=0.08, neckY=0.55)
 pose(t + 0.55, 'ren_marked', 0.8, 0.14, rSx=-0.95, rSz=-0.2, lSx=0.35, lSz=-0.1, leanX=0.08, neckY=-0.55)
 cu('S11 So he hid it (his arm goes behind his back, his eyes go left and right)', t, 'ren_marked', *RB, 0, 6.8, 5.8, y=4.1, side=0.8, fov=(46, 42)); fx(t, 'rustle')
 
