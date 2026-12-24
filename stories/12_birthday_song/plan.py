@@ -501,7 +501,7 @@ cu('S88 "If nobody sang, you\'d never have to turn twelve." (Otis, tears on his 
 t = S(57)
 clear(t); light(t, 'sunset'); windows(t, True)
 place(t, 'ren', *STEP, 180, h=STEP_H); anim(t, 'ren', 'sit', 5); face(t, 'ren', 'sad'); hat_on(t)
-place(t, 'mom', -23.7, -24.6, 216, h=DECK); face(t, 'mom', 'cry'); pose(t, 'mom', 5.0, 0.05, rSx=2.05, rSz=-0.62, lSx=0.9, lSz=0.6, neckX=-0.22); tears(t, 'mom', 1.8); fx(t, 'magic')
+place(t, 'mom', -23.7, -24.6, 216, h=DECK); face(t, 'mom', 'cry'); pose(t, 'mom', 5.0, 0.05, rSx=2.05, rSz=-0.62, lSx=0.9, lSz=0.6, neckX=-0.22); tears(t, 'mom', 1.8); fx(t, 'magic'); pplace(t, 'plight', [-22.4, 7.4, -16.4])
 shot('S89 every quiet birthday (the same porch, wider: Mom was crying behind him)', t, cam([-20.4, 5.4, -10.6], [-21.9, 4.4, -22.4]), cam([-20.6, 5.2, -12.0], [-22.2, 4.6, -23.0]), fov=(50, 46), ease='inout')
 t = S(58)
 clear(t); light(t, 'softday')
