@@ -23,6 +23,10 @@ for (let t = 0; t < story.duration; t += step) times.add(+t.toFixed(2));
 // name the map parts at a point: AABB (rotation ignored, padded) of parts with that colour
 const near = (at, hex) => parts.filter((p) => p.color && hex === p.color.map((c) => c.toString(16).padStart(2, '0')).join('') &&
   p.pos.every((v, i) => Math.abs(at[i] - v) <= Math.max(...p.size) / 2 + 0.05)).map((p) => p.name || p.shape).slice(0, 3);
+if (process.env.ZF_PROFILE) {   // what is in the scan at ZF_PROFILE seconds: biggest meshes, fullest buckets
+  await page.evaluate((tt) => window.renderFrame(tt), Number(process.env.ZF_PROFILE));
+  console.log(JSON.stringify(await page.evaluate(() => window.qaZFight(0.004, true)), null, 0)); await browser.close(); server.close(); process.exit(0);
+}
 const found = new Map();
 const only = process.env.ZF_TIMES ? process.env.ZF_TIMES.split(',').map(Number) : null;
 const T = only || [...times].sort((a, b) => a - b);

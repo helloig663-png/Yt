@@ -198,7 +198,7 @@ MILT = (57.4, -19.4)                                          # the twins' table
 PERCH = (567.4, -5.4)
 STEP = (-20.5, -20.55)                                         # sitting on the edge of Ren's porch
 STEP_H = round(0.8 + 0.5 * RS - 0.2 - 2 * RS, 3)
-ROCK1, ROCK2, ROCK_TOP = (-55.6, -23.5), (-51.4, -23.5), 2.24
+ROCK1, ROCK2, ROCK_TOP = (-55.57, -23.5), (-51.4, -23.5), 2.24
 PARTY = (-12.0, 0.0)                                           # the cake table in the street
 RST, LST = (782.0, -4.6), (778.2, -4.2)                         # Ren and the lady at the station
 HAT_AT = (0, 0.6, 0)
@@ -288,6 +288,12 @@ for a_ in actions:                                              # a pose never o
                 a_['d'], a_['cut'] = round(max(0.05, pt - a_['t'] - 0.004), 3), True
                 break
 exec(cut('# ---------------------------------------------------------------- assemble', "base = json.load(open(os.path.join(ROOT, 'stories', '03"))
+for v_ in actors.values():                         # soles sit clearly below the foot (right 0.012, left 0.024): a lifted foot shows its sole
+    for q in v_.get('layers', []):
+        if q.get('on') in ('rleg', 'lleg') and q.get('shape') == 'block' and 'rot' not in q:
+            bot = q['pos'][1] - q['size'][1] / 2
+            if -1.006 < bot < -0.98:
+                q['pos'] = [q['pos'][0], round(q['pos'][1] + (-1.012 if q['on'] == 'rleg' else -1.024) - bot, 4), q['pos'][2]]
 base = json.load(open(os.path.join(ROOT, 'stories', '03_last_words', 'story.json')))
 look = dict(base['look'])
 look.update(sunDir=[-0.35, 0.8, 0.45], grade='saturate(1.1) contrast(1.06)')

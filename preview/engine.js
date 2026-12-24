@@ -856,8 +856,8 @@ function buildActor(spec, hairStyles, seed) {
   }
   const limb = (parent, x, y, reg, mat) => {
     const piv = new THREE.Group(); piv.position.set(x, y, 0); parent.add(piv);
-    // arms 0.99 deep: their front/back never share the torso's plane where a swung arm dips into it
-    const m = mesh(parent === body ? templateBox(0.99, 2, 0.99, reg) : templateBox(1, 2, 0.99, reg), mat); piv.add(m); m.userData.part = 'body:' + (reg === REG.right ? 'R' : 'L') + (parent === body ? 'leg' : 'arm');
+    // arms 0.98 deep (small children are scaled down, so 0.99 was not enough for them): their front/back never share the torso's plane where a swung arm dips into it
+    const m = mesh(parent === body ? templateBox(0.98, 2, 0.98, reg) : templateBox(1, 2, 0.98, reg), mat); piv.add(m); m.userData.part = 'body:' + (reg === REG.right ? 'R' : 'L') + (parent === body ? 'leg' : 'arm');
     return { piv, m };
   };
   // R6 joints: shoulders 0.5 below the top of the torso, hips at the bottom of the torso
@@ -2085,7 +2085,7 @@ export async function init() {
   // ---- Z-fighting scan: two DIFFERENT-looking surfaces in the same plane, facing the same way, overlapping = flicker.
   // Returns [{a, b, area, at:[x,y,z]}] for everything visible now (map + props in their pose + actors' layered clothes).
   // Decals with polygonOffset (faces, signs) are skipped: they are offset on purpose.
-  window.qaZFight = (minArea = 0.004) => {
+  window.qaZFight = (minArea = 0.004, profile = false) => {
     scene.updateMatrixWorld(true);
     const label = (o) => { let n = o, part = ''; while (n) { if (!part && n.userData.part) part = n.userData.part; if (n.userData.label) return n.userData.label + (part ? '/' + part : ''); n = n.parent; } return '?'; };
     const sig = (m) => [m.color ? m.color.getHexString() : '', m.map ? m.map.uuid : '', m.roughness, m.opacity, m.transparent].join('|');
@@ -2102,7 +2102,7 @@ export async function init() {
         if (ar < 2e-3) continue;
         n.normalize(); const d = n.dot(A);
         if (n.y < -0.9 && Math.max(A.y, B.y, C.y) < 0.85) continue;   // undersides at floor level: no camera ever sees them
-        out.push({ lab, sg, tex: !!mat.map, n: n.clone(), d, p: [A.clone(), B.clone(), C.clone()], key: `${Math.round(n.x * 40)},${Math.round(n.y * 40)},${Math.round(n.z * 40)}`, db: Math.round(d / 0.01) });
+        out.push({ lab, sg, tex: !!mat.map, n: n.clone(), d, p: [A.clone(), B.clone(), C.clone()], lo: [Math.min(A.x, B.x, C.x), Math.min(A.y, B.y, C.y), Math.min(A.z, B.z, C.z)], hi: [Math.max(A.x, B.x, C.x), Math.max(A.y, B.y, C.y), Math.max(A.z, B.z, C.z)], key: `${Math.round(n.x * 40)},${Math.round(n.y * 40)},${Math.round(n.z * 40)}`, db: Math.round(d / 0.01) });
       }
     };
     const bucketise = (list) => { const m = new Map(); for (const t of list) { const k = t.key + '|' + t.db; if (!m.has(k)) m.set(k, []); m.get(k).push(t); } return m; };
@@ -2112,8 +2112,16 @@ export async function init() {
       window._zfStatic = { tris: st, buckets: bucketise(st) };
     }
     const dyn = [];
-    scene.traverseVisible((o) => { if (o.isMesh && !o.isInstancedMesh && !(o.userData.label || '').startsWith('map#')) collect(o, dyn); });
+    const at = new THREE.Vector3();   // skip what stands off stage or on another set: no camera sees it, and it was most of the work
+    scene.traverseVisible((o) => { if (o.isMesh && !o.isInstancedMesh && !(o.userData.label || '').startsWith('map#')) { at.setFromMatrixPosition(o.matrixWorld); if (at.distanceTo(camera.position) < 150) collect(o, dyn); } });
+    const ranks = new Map([...new Set(dyn.map((t) => t.lab + t.sg))].sort().map((k, i) => [k, i])); for (const t of dyn) t.rank = ranks.get(t.lab + t.sg);   // compare numbers, not glued strings, per pair
     const dynB = bucketise(dyn);
+    if (profile) {
+      const by = {}; for (const t of dyn) by[t.lab] = (by[t.lab] || 0) + 1;
+      const top = (o) => Object.entries(o).sort((x, y) => y[1] - x[1]).slice(0, 12);
+      const bk = {}; for (const [k, l] of dynB) bk[k + ' ' + l[0].lab] = l.length;
+      return { dyn: dyn.length, stat: window._zfStatic.tris.length, by: top(by), buckets: top(bk) };
+    }
     const clip = (poly, a, b) => {
       const out = [], side = (p) => (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0]);
       for (let i = 0; i < poly.length; i++) {
@@ -2126,6 +2134,7 @@ export async function init() {
     const area2 = (poly) => { let s = 0; for (let i = 0; i < poly.length; i++) { const P = poly[i], Q = poly[(i + 1) % poly.length]; s += P[0] * Q[1] - Q[0] * P[1]; } return s / 2; };
     const hits = new Map(), U = new THREE.Vector3(), V = new THREE.Vector3(), X = new THREE.Vector3(1, 0, 0), Y = new THREE.Vector3(0, 1, 0);
     const test = (t, s) => {
+      for (let i = 0; i < 3; i++) if (t.lo[i] > s.hi[i] + 0.005 || s.lo[i] > t.hi[i] + 0.005) return;   // boxes apart: cannot touch (cheap, and skips almost every pair)
       if (s === t || (s.sg === t.sg && !t.tex) || s.n.dot(t.n) < 0.9995) return;   // same textured material still flickers (UVs differ)
       if (Math.max(...s.p.map((P) => Math.abs(t.n.dot(P) - t.d))) > 0.004) return;   // real distance of s from t's plane (not origin offsets)
       U.copy(Math.abs(t.n.x) < 0.9 ? X : Y).cross(t.n).normalize(); V.crossVectors(t.n, U);
@@ -2146,7 +2155,7 @@ export async function init() {
       hits.set(key, h);
     };
     const near = (t, buckets, fn) => { for (const k of [t.db - 1, t.db, t.db + 1]) { const l = buckets.get(t.key + '|' + k); if (l) for (const s of l) fn(s); } };
-    for (const t of dyn) { near(t, window._zfStatic.buckets, (s) => test(t, s)); near(t, dynB, (s) => { if (s.lab + s.sg < t.lab + t.sg || (s.lab + s.sg === t.lab + t.sg && s !== t)) test(t, s); }); }
+    for (const t of dyn) { near(t, window._zfStatic.buckets, (s) => test(t, s)); near(t, dynB, (s) => { if (s.rank < t.rank || (s.rank === t.rank && s !== t)) test(t, s); }); }
     if (fresh) for (const t of window._zfStatic.tris) near(t, window._zfStatic.buckets, (s) => { if (s.sg < t.sg) test(t, s); });
     return [...hits.values()].filter((h) => h.area >= minArea).map((h) => ({ ...h, area: +h.area.toFixed(3) }));
   };
