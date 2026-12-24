@@ -938,6 +938,8 @@ function buildActor(spec, hairStyles, seed) {
       if (L.shape === 'ball') geo = new THREE.SphereGeometry(0.5, 24, 16);
       else if (L.shape === 'cyl') geo = new THREE.CylinderGeometry(0.5 * (L.taper ?? 1), 0.5, 1, 28);
       else if (L.shape === 'wedge') geo = wedgeGeometry(1, 1, 1);
+      else if (L.shape === 'torus') geo = new THREE.TorusGeometry(0.5, L.tube ?? 0.1, 14, L.seg || 44, (L.arc ?? 360) * DEG);   // a ring in the XY plane: goggles, scarves
+      else if (L.shape === 'mesh') geo = hairMeshGeometry(L);   // sculpted cloth (tools/hair_sculpt.py), size [1, 1, 1]
       else if (L.shape === 'decal') { geo = new THREE.PlaneGeometry(1, 1); geo.rotateY(Math.PI); }   // faces -Z (the part's front) before rot; size z unused
       else geo = new THREE.BoxGeometry(1, 1, 1);
       const m = mesh(geo, layerMaterial(L));

@@ -40,8 +40,21 @@ Path colours: Destruction crimson, The Hunt teal, Erudition blue, Preservation g
   collar lined **violet** (a quiet Enigmata hint), plum waistcoat, white collar, silver lapels, a long silver chain with an **old
   silver key** with a glowing violet stone (the forgotten Path's secret), plain starry cape lined violet (no badge: he isn't shown with a Path).
 
+## Kai (Erudition, Ren's best friend, Part 2) - design waiting for the user's OK
+- Role: notices everything; the only one who never called Ren "Pathless"; the first memory Ren erases.
+- Skin: fair, freckles. Face **kai** (big amber eyes, one brow up, copper brows). When his memory goes: face kind **blank** (pale violet empty irises).
+- Hair **kai_swept** (`kai_hair.py`, sculpted): copper, parted on his right, fringe swept to his left; brass magnifier goggles pushed up on it, a white
+  feather quill behind his right ear.
+- Outfit (kept **off blue** so his blue Erudition mark and badge stand out): open navy blazer with gold trim, tan lapels and cream cuffs rolled to the elbow,
+  cream knit vest, oversized cream scarf with brown stripes and a fringe, navy cape lined blue with the Erudition badge on the back, brown trousers and
+  leather boots, a leather satchel (left hip) with a scroll and two books. Mark: Erudition, big, front of his right forearm.
+
+## Ren in Part 2
+- `ren_bandaged` = classic Ren with a gauze bandage wound round his RIGHT forearm and hand; `ren_glow` = the same with the violet mark soaking through;
+  `ren_marked` = the bandage ripped off.
+
 ## Later parts (designed when they first appear, then fixed here)
-- Kai (Part 2), Lumi (Preservation, Part 4), Noct (hunters' leader, same mark, Part 4), Destruction Sovereign (Part 3+),
+- Lumi (Preservation, Part 4), Noct (hunters' leader, same mark, Part 4), Destruction Sovereign (Part 3+),
   Enigmata Sovereign (Part 5: the hooded figure in `ref/`, the hood is the giant eye).
 
 ## Background NPCs (keep the same in every shot)

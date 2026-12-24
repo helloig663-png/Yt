@@ -1,6 +1,6 @@
 // Classic-Roblox-style face decals, drawn procedurally (used by the preview and exported as PNGs for Studio).
 // Face styles = a set of features; the emotion ("kind") then reshapes eyes, brows and mouth.
-// kinds: smile, happy, laugh, neutral, sad, shock, scared, angry, smug, sleep, cry, brace (eyes screwed shut, teeth gritted), confused
+// kinds: smile, happy, laugh, neutral, sad, shock, scared, angry, smug, sleep, cry, brace (eyes screwed shut, teeth gritted), confused, blank (memory wiped)
 export const FACE_STYLES = {
   classic: { eyes: 'oval' },                                                     // Ren: the classic noob face
   lashes: { eyes: 'oval', lashes: true, lip: '#5a1f1f' },
@@ -50,6 +50,7 @@ export const FACE_STYLES = {
   twing12: { eyes: 'anime', lashes: true, blush: true, brows: 'thin', iris: '#3a2414', smirk: true },                            // story 12 Miller girl (nine)
   twinb12: { eyes: 'anime', blush: true, brows: 'thick', iris: '#3a2414', toothy: true },                                        // story 12 Miller boy (still eight)
   lady12: { eyes: 'kind', lashes: true, brows: 'arch', lip: '#a23a5e', lipFill: true, dimples: true },                           // story 12 the lady at the bus station
+  kai: { eyes: 'anime', brows: 'thick', browColor: '#8a3a16', iris: '#b8701c', freckles: true, raisedOne: true, nose: true },      // Series 117 Kai: big amber eyes that notice everything, one brow up
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
 // talk: 0 = the emotion's own mouth; 1..3 = talking mouth shapes (slightly open .. wide), eyes and brows keep the emotion
@@ -97,6 +98,11 @@ function drawFeatures(g, style, kind, S, talk) {
     else if (kind === 'sleep') { arc(x, EY - 4, 11, 0.15, 0.85, 4.5); }
     else if (kind === 'cry') { line([[x - 11, EY + 2], [x, EY - 3], [x + 11, EY + 2]], 5); }   // eyes squeezed shut
     else if (kind === 'brace') { line([[x + s * 11, EY - 4], [x - s * 3, EY + 1], [x + s * 11, EY + 6]], 5); }   // eyes screwed shut (> <), bracing
+    else if (kind === 'blank') {   // memory wiped: the light goes out of the eyes (pale irises, no sparkle)
+      const rx = F.eyes === 'narrow' ? 11 : 15, ry = F.eyes === 'narrow' ? 8 : 18;
+      g.fillStyle = '#fff'; g.strokeStyle = ink; g.lineWidth = 3; g.beginPath(); g.ellipse(x, EY, rx, ry, 0, 0, 7); g.fill(); g.stroke();
+      fillE(x, EY + 1, rx * 0.6, ry * 0.62, '#c3b4e6'); fillE(x, EY + 1, rx * 0.34, ry * 0.36, '#ded5f4');
+    }
     else if (kind === 'angry') { fillE(x, EY + 3, 8, 9); }
     else if (F.eyes === 'anime' || F.eyes === 'sparkle') {
       const big = kind === 'shock' || kind === 'scared' ? 1.2 : 1;
@@ -127,6 +133,7 @@ function drawFeatures(g, style, kind, S, talk) {
     else if (kind === 'confused') { if (s === 1) arc(x, by - 4, 13, 1.15, 1.85, bw, bc); else line([[x - 12, by + 4], [x + 12, by + 2]], bw, bc); }   // one brow up, one down
     else if (kind === 'sad' || kind === 'scared' || kind === 'cry') line([[x - s * 12, by - 5], [x + s * 12, by + 3]], bw, bc); // inner high = worried
     else if (kind === 'shock') arc(x, by - 2, 13, 1.15, 1.85, bw, bc);
+    else if (kind === 'blank') line([[x - 12, by], [x + 12, by]], bw, bc);   // brows go flat
     else if ((F.raisedOne || F.brows === 'raised') && s === 1 && kind !== 'sleep') arc(x, by - 6, 13, 1.15, 1.85, bw, bc);
     else if (F.brows === 'arch') arc(x, by + 4, 14, 1.2, 1.8, bw, bc);
     else if (F.brows === 'stern') line([[x - s * 13, by + 5], [x + s * 12, by - 2]], 5, bc);
@@ -209,5 +216,6 @@ function drawFeatures(g, style, kind, S, talk) {
   else if (kind === 'angry') arc(cx, my + 18, 16, 1.2, 1.8, lw + 1, lip);
   else if (kind === 'brace') { g.fillStyle = '#fff'; g.strokeStyle = ink; g.lineWidth = 3.5; g.beginPath(); g.rect(cx - 20, my - 7, 40, 14); g.fill(); g.stroke(); line([[cx - 20, my], [cx + 20, my]], 2, ink); for (const k of [-10, 0, 10]) line([[cx + k, my - 7], [cx + k, my + 7]], 2, ink); }   // teeth gritted
   else if (kind === 'confused') line([[cx - 14, my + 4], [cx - 5, my - 1], [cx + 4, my + 3], [cx + 14, my - 3]], lw, lip);   // a crooked, unsure mouth
+  else if (kind === 'blank') fillE(cx, my + 2, 7, 4.5, '#2a0f12');   // mouth hanging a little open
   else if (kind === 'sleep') { fillE(cx, my + 2, 5, 4, '#2a0f12'); g.fillStyle = '#7cc8ff'; g.globalAlpha = 0.85; g.beginPath(); g.arc(cx + 18, my + 2, 7, 0, 7); g.fill(); g.globalAlpha = 1; }
 }

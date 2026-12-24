@@ -214,7 +214,121 @@ VIO = PATH['enigmata']
 ren_marked = copy.deepcopy(ren)
 ren_marked['layers'] = hand_mark('enigmata', 'rarm', size=0.9, glow=0.45)   # lower glow keeps the violet strong on yellow skin; the burning shot adds fx   # glow is raised in the burning shot
 
-A = {"ren": ren, "milo": milo, "draven": draven, "sable": sable, "ren_marked": ren_marked, "pres": pres, "sable_pale": sable_pale, **STUDENTS, **TEACHERS}
+# ---- Kai (Part 2): Ren's best friend, an Erudition student who notices everything. Copper hair, brass magnifier goggles pushed up
+#      on it, a quill behind his ear, an oversized cream scarf, a cream knit vest, a satchel with a scroll and books.
+#      Kept OFF blue (his Path): blue only on the cape lining, gem, badge and mark, so they pop.
+ERU = PATH['erudition']
+CREAM, BRASS, LEATHER, BROWN = [238, 226, 200], [206, 156, 62], [118, 72, 40], [84, 62, 50]
+SCARF, STRIPE = [226, 202, 158], [122, 78, 52]
+
+
+def tor(on, size, pos, rot, c, tube=0.1, **kw):
+    return _p(on, size, pos, rot=rot, c=c, shape='torus', tube=tube, **kw)
+
+
+def hair_radius(style, y_of, step=8):
+    """how far the hair sticks out at each angle at height y_of(angle): straps follow the real hair, so they never float"""
+    import base64
+    import numpy as np
+    h = json.load(open('shared/hair.json'))[style][0]
+    v = np.frombuffer(base64.b64decode(h['v']), '<i2').reshape(-1, 3) / 8000
+    a = np.degrees(np.arctan2(v[:, 0], -v[:, 2])); r = np.hypot(v[:, 0], v[:, 2])
+    out = []
+    for b in range(-180, 180, step):
+        m = (np.abs((a - b + 180) % 360 - 180) < step * 0.75) & (np.abs(v[:, 1] - y_of(b) - 0.03) < 0.035)
+        out.append((b, float(np.percentile(r[m], 85)) if m.any() else 0.66))
+    r = np.array([q[1] for q in out]); r = (np.roll(r, 1) + np.roll(r, -1) + 2 * r) / 4
+    return [(q[0], float(k)) for q, k in zip(out, r)]
+
+
+def goggles():
+    """brass magnifier goggles resting on the front of the hair, tipped back; a leather strap follows the hair all the way round"""
+    out, yy = [], lambda a: 0.6 - 0.1 * abs(a) / 180
+    P = [(math.sin(math.radians(b)) * (r + 0.015), yy(b), -math.cos(math.radians(b)) * (r + 0.015)) for b, r in hair_radius('kai_swept', yy)]
+    for k, (x0, y0, z0) in enumerate(P):
+        x1, y1, z1 = P[(k + 1) % len(P)]
+        L = math.hypot(x1 - x0, z1 - z0)
+        out.append(_p('head', [0.05, 0.13 + 0.004 * (k % 2), L + 0.035], [(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2],
+                      rot=[0, round(math.degrees(math.atan2(x1 - x0, z1 - z0)), 2), 0], c=LEATHER))
+    for s_ in (-1, 1):
+        c, r = [s_ * 0.27, 0.77, -0.68], [38, s_ * -10, 0]
+        out += [_p('head', [0.46, 0.2, 0.46], [c[0], c[1] - 0.045, c[2] + 0.06], rot=[r[0] + 90, 0, s_ * 10], c=[92, 58, 34], shape='cyl'),      # leather eyecup
+                tor('head', [0.44, 0.44, 0.6], c, r, BRASS, tube=0.13, shiny=True),
+                _p('head', [0.38, 0.38, 0.1], c, rot=r, c=[150, 206, 236], shape='ball', shiny=True, glow=0.18)]                                 # the lens
+    out += [_p('head', [0.2, 0.07, 0.07], [0, 0.78, -0.71], rot=[38, 0, 0], c=BRASS, shiny=True),                                             # the bridge
+            _p('head', [0.1, 0.1, 0.12], [-0.27, 1.0, -0.54], rot=[38, 0, 0], c=BRASS, shape='ball', shiny=True)]                             # focus knob
+    return out
+
+
+def scarf():
+    """an oversized knitted scarf: two rolls round the neck (low in front: the mouth stays clear), one end hanging down his right side, stripes and a fringe"""
+    knit = {'color': SCARF, 'pattern': 'knitfine'}
+    out = [_p('torso', [1.42, 1.34, 1.2], [0, 1.15, 0.02], rot=[77, 0, 3], fabric=knit, shape='torus', tube=0.14, rep=[8, 1]),
+           _p('torso', [1.24, 1.16, 0.95], [0.0, 1.27, 0.06], rot=[72, 0, -3], fabric=knit, shape='torus', tube=0.12, rep=[8, 1]),
+           _p('torso', [0.46, 0.38, 0.32], [0.42, 0.95, -0.74], c=SCARF, shape='ball')]                                                      # the knot
+    x, z, rz = 0.52, -0.84, 3
+    out.append(_p('torso', [0.46, 1.36, 0.09], [x, 0.3, z], rot=[0, 0, rz], fabric=knit))
+    for y in (0.12, -0.06, -0.24):
+        out.append(_p('torso', [0.475, 0.08, 0.11], [x + 0.052 * (0.3 - y), y, z], rot=[0, 0, rz], c=STRIPE))
+    for k in range(6):                                                             # fringe
+        out.append(_p('torso', [0.045, 0.2, 0.045], [x + 0.045 - 0.19 + 0.076 * k, -0.46 - 0.012 * (k % 2), z], rot=[0, 0, rz + (k - 2.5) * 2], c=SCARF if k % 2 else STRIPE))
+    return out
+
+
+def satchel():
+    """a leather book satchel at thigh height on his left, a strap across the chest, a rolled scroll and two books poking out"""
+    s_, zf, zb = -1, -0.5 - 2 * T - 0.075, 0.5 + 2 * T + 0.035
+    X = s_ * 1.3
+    out = [_p('torso', [0.15, 2.5, 0.05], [0.0, 0.0, zf], rot=[0, 0, -38], c=LEATHER),
+           _p('torso', [0.2, 0.2, 0.05], [0.3, 0.385, zf - 0.03], rot=[0, 0, -38], c=BRASS, shiny=True),                                      # strap buckle
+           _p('hips', [0.1, 0.62, 0.15], [s_ * 1.1, -0.2, -0.42], c=LEATHER)]
+    out += [_p('hips', [0.4, 0.72, 1.0], [X, -0.86, 0], c=LEATHER),
+            _p('hips', [0.44, 0.36, 1.04], [X - 0.012, -0.64, 0], c=[140, 88, 50]),                                                          # the flap
+            _p('hips', [0.05, 0.3, 0.12], [X - 0.25, -0.8, -0.24], c=[90, 54, 32]), _p('hips', [0.05, 0.3, 0.12], [X - 0.25, -0.8, 0.24], c=[90, 54, 32]),
+            _p('hips', [0.04, 0.09, 0.14], [X - 0.28, -0.88, -0.24], c=BRASS, shiny=True), _p('hips', [0.04, 0.09, 0.14], [X - 0.28, -0.88, 0.24], c=BRASS, shiny=True)]
+    out += [_p('hips', [0.2, 0.8, 0.2], [X, -0.24, -0.33], rot=[-10, 0, 0], c=[244, 232, 200], shape='cyl'),                                   # scroll
+            _p('hips', [0.215, 0.07, 0.215], [X, -0.1, -0.355], rot=[-10, 0, 0], c=STRIPE, shape='cyl'),
+            _p('hips', [0.13, 0.6, 0.42], [X + 0.09, -0.36, 0.22], c=[58, 92, 86]), _p('hips', [0.14, 0.58, 0.38], [X - 0.08, -0.4, 0.2], c=[140, 52, 48])]
+    return out
+
+
+kai = {"name": "Kai", "role": "Ren's best friend, an Erudition student who notices everything; the first memory Ren erases", "skin": [240, 204, 172], "faceStyle": "kai", "face": "smile",
+       "hair": "kai_swept", "hairColor": [178, 82, 34], "shirt": {"style": "tee", "color": WHITE},
+       "pants": {"style": "pants", "color": BROWN}, "shoes": [70, 44, 30], "num": None,
+       "layers": vest({'color': CREAM, 'pattern': 'knitfine'}, v_depth=0.5, open_w=0.6) + coat({'color': NAVY}, length=2.0, open_w=0.98, depth=2)
+       + lapels([150, 104, 66], 0.98, depth=2) + gold_trim(0.98, depth=2)
+       + sleeves({'color': NAVY}, 0.92, cuff=CREAM, cuff_h=0.2)
+       + cape({'color': NAVY}, ERU, ERU, length=2.9, z0=0.5 + 3 * T + 0.05, collar=False) + back_emblem('erudition', y=0.0, cape_len=2.9, z0=0.5 + 3 * T + 0.05)
+       + crest('erudition', x=-0.74, y=-0.1, size=0.44, z=-0.5 - 2 * T - 0.03) + hand_mark('erudition', 'rarm', size=0.84, y=-0.47)
+       + scarf() + satchel() + goggles()
+       + [q for leg, d in (('rleg', 1), ('lleg', -1)) for q in (                                                                              # ankle boots: each clear of the other
+           _p(leg, [1.03, 0.4 + 0.004 * d, 1.08], [d * 0.035, -0.79, 0], c=[96, 58, 36]), _p(leg, [0.98, 0.24 + 0.004 * d, 0.24], [d * 0.03, -0.87, -0.6], c=[96, 58, 36]),
+           _p(leg, [1.05, 0.09, 1.12 + 0.004 * d], [d * 0.06, -0.6, 0], c=[150, 104, 66]), _p(leg, [1.05, 0.07, 1.36 + 0.004 * d], [d * 0.054, -0.965, -0.06], c=[44, 32, 28]))],
+       "armSpread": 0.1}
+
+
+# ---- Ren in Part 2: the mark hidden under a bandage wrapped round his right forearm and hand
+def bandage(glow=0.0):
+    """strips of gauze wound round the forearm at slightly different angles, a knot and a loose end; glow: the mark's violet light soaking through"""
+    out = []
+    G = ([244, 238, 224], [232, 224, 206], [239, 231, 214])
+    for k in range(7):
+        g = 0.05 + 0.03 * (k % 2) + 0.004 * k
+        out.append(_p('rarm', [1.0 + g, 0.27, 1.0 + g], [0, -0.88 + 0.165 * k, 0], rot=[(-1) ** k * 2, 0, (-1) ** k * 3.4 + (k % 3) - 1], c=G[k % 3]))
+    out += [_p('rarm', [0.2, 0.16, 0.12], [0.24, 0.16, -0.57], rot=[0, 0, 18], c=G[0], shape='ball'),                                           # knot
+            _p('rarm', [0.1, 0.36, 0.035], [0.34, -0.01, -0.605], rot=[-4, 0, 22], c=G[0]), _p('rarm', [0.09, 0.26, 0.035], [0.18, 0.03, -0.612], rot=[-4, 0, -14], c=G[1])]
+    if glow:
+        out += [_p('rarm', [1.06, 1.06, 0.01], [0, -0.44, -0.575], c=PATH['enigmata'], shape='decal', img='/shared/marks/mark_enigmata_soft.png', glow=glow)]
+        out += [_p('rarm', [1.112, 0.022, 1.112], [0, -0.79 + 0.165 * k, 0], rot=[0, 0, (-1) ** k * 3.4], c=[160, 104, 250], glow=0.9) for k in range(4)]
+    return out
+
+
+ren_bandaged = copy.deepcopy(ren)
+ren_bandaged['layers'] = bandage()
+ren_glow = copy.deepcopy(ren)                                                      # "his hand glowed through the bandage"
+ren_glow['layers'] = bandage(glow=0.8)
+
+A = {"ren": ren, "milo": milo, "draven": draven, "sable": sable, "ren_marked": ren_marked, "pres": pres, "sable_pale": sable_pale, "kai": kai, "ren_bandaged": ren_bandaged, "ren_glow": ren_glow, **STUDENTS, **TEACHERS}
 json.dump(A, open(f'{D}/cast_actors.json', 'w'), indent=1)
 labels = {"ren": "REN", "milo": "MILO", "draven": "DRAVEN", "sable": "MR SABLE", "ren_marked": "REN (MARKED)", "pres": "PRESERVATION STUDENT"}
 os.makedirs(f'{D}/sheets', exist_ok=True)
@@ -222,4 +336,10 @@ main = ["ren", "milo", "draven", "sable"]
 json.dump([{"label": labels[k], "actor": A[k], "face": A[k].get('face', 'smile'), "views": ["front"]} for k in main], open(f'{D}/sheets/lineup_items.json', 'w'))
 json.dump([{"label": labels[k], "actor": A[k], "face": A[k].get('face', 'smile'), "views": ["front", "3/4", "side", "back"]} for k in labels], open(f'{D}/sheets/cast_items.json', 'w'))
 json.dump([{"label": v["name"].upper(), "actor": v, "face": "smile", "views": ["front"]} for k, v in {**STUDENTS, **TEACHERS, "sable_pale": sable_pale}.items()], open(f'{D}/sheets/npc_items.json', 'w'))
+W4 = ["front", "3/4", "side", "back"]
+json.dump([{"label": "KAI", "actor": kai, "face": "smile", "views": W4}, {"label": "KAI: HEAD", "actor": kai, "face": "smile", "views": W4, "h": 2.8, "y": 3.744}], open(f'{D}/sheets/kai_items.json', 'w'))
+json.dump([{"label": "REN", "actor": ren_bandaged, "face": "smile", "views": ["front"]}, {"label": "KAI", "actor": kai, "face": "smile", "views": ["front"]},
+           {"label": "DRAVEN", "actor": draven, "face": "smug", "views": ["front"]}, {"label": "MR SABLE", "actor": sable, "face": "neutral", "views": ["front"]},
+           {"label": "MILO", "actor": milo, "face": "smile", "views": ["front"]}], open(f'{D}/sheets/lineup2_items.json', 'w'))
+json.dump([{"label": "REN, BANDAGED", "actor": ren_bandaged, "face": "smile", "views": W4}, {"label": "THE MARK GLOWS THROUGH", "actor": ren_glow, "face": "scared", "views": W4}], open(f'{D}/sheets/bandage_items.json', 'w'))
 print('cast:', ', '.join(f"{k} {len(v.get('layers', []))} layers" for k, v in A.items()))
