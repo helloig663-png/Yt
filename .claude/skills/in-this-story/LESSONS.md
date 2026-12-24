@@ -721,3 +721,4 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Only the changed frames have to be rendered again: delete them (0.3 s before the first cut to 0.5 s after the last one) and run `render.sh` without `fresh`.
 - The music volume does not carry over from the last part: a quieter voice take needs quieter music (Part 1 0.65, Part 2 0.46, both 14.9 dB under). Measure for every new voice. If only the audio changes, mix again and copy the picture (`-c:v copy`), no new encode.
 - Before `git add -A` add the new video files to `.gitignore`: a file over 100 MB blocks the push.
+- **The look upgrades are standard now** (user, after Part 2: "save everything, like instanced foliage etc"): start every new map from `tools/look_kit.py`, never from a plain old generator.

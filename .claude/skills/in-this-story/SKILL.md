@@ -51,6 +51,9 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
 4. **Generate the video** (story.json, map, shots, actions, SFX, render, Studio file). Don't send it yet.
    Tell the user right away if anything goes wrong.
    - Keep the story as a generator (`stories/<id>/build_story.py`) so every fix is a one-line edit.
+   - **The full look, every video (user rule):** build the map with `tools/look_kit.py` (instanced foliage for grass, flowers and trees; noise displacement for stone; PBR materials and
+     shadow mapping; particle system; emissive lighting; glass transmission for any glass; water shader for any water), give every scene a colour grade, and use the flashback look for
+     every scene that shows the past or the last episode. The user should never have to ask for these again.
    - Every new model or prop gets a turnaround still (front, side, back, 3/4) and a sheet the user sees (cast, faces,
      props, places). Fix the model before it goes in the video. Plain boxes get rejected.
    - Hold props realistically (`cradle` for an egg, `sit_hold` for a carried child), break things in stages (crack →

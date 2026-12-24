@@ -295,7 +295,14 @@ Hair pieces can be `cyl` (top hats, chef hats) and `noShadow` (visor brims).
 - Counters must be readable in every shot that is about the number.
 - Send the MP4, list known issues honestly, and ask for notes.
 
-## Look features added for Series 117 Part 2 (switch on per map, in the map json)
+## THE LOOK KIT: use it in every new video (user: "save everything, like instanced foliage etc")
+`tools/look_kit.py` builds any new map with ALL the look upgrades on: `K = Kit('my_town')`, then `K.tree / pine / hedge / flowers / fountain / pool / window / pane / lamp / torch / dust / emit`,
+your own houses and rooms with `K.add(...)`, `K.grass(area)` LAST, `K.save()` (instanced foliage, noise displacement on stone, PBR + shadow mapping, particles, emissive light, glass transmission, water shader).
+On the story side `L = story_looks(act, fx)` gives `L.grade`, `L.ps` (particles) and `L.flashback`. Picture of it all: `look_kit.jpg` in this folder (day, night, flashback, through glass);
+`python3 tools/look_kit.py` rebuilds that demo. An OLD map gets the same look by adding `displace: 0.2, chunk: 70, pbr: true, particles, foliage` to its json (see the end of `gen_map_academy.py`).
+Costs: about 3 renderers at once on this machine, 70 frames a minute for a fresh render. Water and glass seen through another glass pane disappear: don't film them through a window.
+
+## Look features added for Series 117 Part 2 (the details; `look_kit.py` switches them on)
 - `foliage` (preview/foliage.js): crowns of leaves / blossom / `needle` (pines), grass, bouquets of real flowers, fallen petals.
 - `displace: 0.2`: noise displacement on Cobblestone / Slate blocks and towers (`flat: true` on a part = leave it alone).
 - `pbr: true`: normal, roughness and occlusion maps for every material, metal that reflects the sky, sun shadow map + two lamp shadow maps, a depth pass. `look.pbr` does it for a sheet.
