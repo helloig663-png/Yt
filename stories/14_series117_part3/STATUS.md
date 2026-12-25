@@ -1,10 +1,10 @@
 # Series 117 Part 3 - status
 - `script.txt` / `narration.txt` = **APPROVED by the user** (372 words, one paragraph, about 1:48). `script_user.txt` = the user's own text as pasted; the opening and the recap in front of it were
   written in the Part 2 format; the user's change: "Then the **office** door exploded".
-- OPEN QUESTION (ask before the voice): the user wants the Enigmata page BURNED, not torn; the script still says "tore the page from the books".
+- Changed with the user's OK after the props round: "tore the page from the books" -> "**burned the page out of the books**" (the page burns in the picture too).
 - Cast: **APPROVED** (hunters and Enigmata kids redone once each; the kids look serious, float, no legs, purple mist). Approved too: the boy Sable gets the silver key from the last Enigmata kid.
-- Props and places: built and checked (`places.py`, `props.py`, `sets.py`; sheets in `sheets/`), **sent for approval**.
-- NEXT: approval -> "Send the voiceover." -> `tools/vo_check.py` -> 1.4x speed -> retime -> stage (scene plan below) -> QA -> render -> mix -> thumbnail that spoils nothing -> deliver.
+- Props and places: built and checked (`places.py`, `props.py`, `sets.py`; sheets in `sheets/`), **APPROVED by the user** (with the painting, the mask, the doll and the eye card in Mr Sable's office).
+- NEXT: "Send the voiceover." -> `tools/vo_check.py` -> 1.4x speed -> retime -> stage (scene plan below) -> QA -> render -> mix -> thumbnail that spoils nothing -> deliver.
 
 ## Scene plan (line -> place)
 1 marks / courtyard, blue morning. 2 Ren alone, hand burning. 3 recap: the tower (flashback). 4 recap: tower stairs + altar (flashback). 5 courtyard, the sky turns red, meteors. 6 great hall, Destruction marks burn. 7 the hall shakes, the Sovereign

@@ -157,7 +157,7 @@ Look of the school: **magic academy** (user's call): capes lined in Path colours
   - Mr Sable follows Ren around and has not been told anything.
   - Look: every scene from the past uses the `flashback` action + `recap` grade (user). Recaps of Part 2 in Part 3 get it too.
 
-- **Part 3** (`stories/14_series117_part3/script.txt`, the user's own script + opening and recap in the Part 2 format; SCRIPT APPROVED by the user, Dec 2026). What it fixes for the series:
+- **Part 3** (`stories/14_series117_part3/script.txt`, the user's own script + opening and recap in the Part 2 format; SCRIPT, CAST, PROPS AND PLACES APPROVED by the user, Dec 2026). What it fixes for the series:
   - The Destruction Sovereign hears Draven's prayer: the sky over the academy turns RED, every Destruction mark burns, its voice shakes the walls ("Bring me the Pathless boy."), every Destruction kid hunts Ren.
   - Kai walks past Ren and does not even look at him.
   - **The secret of the seventh Path** (Mr Sable tells it): long ago there were SEVEN Paths. Enigmata = the Path of MEMORY; its kids could make anyone forget anything, even the gods. So the Sovereigns hunted
