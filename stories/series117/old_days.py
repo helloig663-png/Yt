@@ -1,7 +1,7 @@
 """Series 117, long ago (Part 3's flashback): hair and sculpted old-fashioned robes -> shared/sculpt.json. Run from the repo root: python3 stories/series117/old_days.py [name ...]
-  eni_braid = the last Enigmata girl: a long plait over her left shoulder, a violet ribbon over the parting and round the plait's end
+  eni_braid = the last Enigmata girl: a long plait over her left shoulder, a violet ribbon wound round it
   sable_boy = Mr Sable as a boy: slicked straight back into the same small low knot he still wears, two strands that won't stay put
-  old_robe  = [robe skirt, its lining (hips), hood lying on the back, its lining (torso), bell sleeve, its lining (each arm)]"""
+  old_robe  = [robe skirt, its lining (hips), hood lying on the back, its lining (torso), bell sleeve, its lining (each arm), hem braid (hips), sleeve braid (each arm)]"""
 import math
 import sys
 
@@ -50,10 +50,13 @@ def braid():
     for k in range(5):                                                             # the loose brush at the end
         d = (k - 2) * 0.05
         S.clump([('xyz', *end), ('xyz', end[0] + d, end[1] - 0.16, end[2] - 0.02), ('xyz', end[0] + d * 1.7, end[1] - 0.34 - 0.04 * (k % 2), end[2])], 0.06, 0.05, hug=False, root=0.9, tip=0.1, belly=0.4, out=[d, 0, -1])
-    W = Sculpt(res=0.018, k=0.02)                                                    # ribbon: a band over the hair, wound round the end of the plait with a small bow
-    W.clump([(-97, 0.12, 0.13), (-80, 0.42, 0.16), ('xyz', -0.42, 0.75, -0.12), ('xyz', 0, 0.83, -0.16), ('xyz', 0.42, 0.75, -0.12), (80, 0.42, 0.16), (97, 0.12, 0.13)], 0.055, 0.03, hug=False, root=0.9, tip=0.9, belly=0.5, ridges=0, out=[0, 1, -0.35])
-    W.items[-1]['S'] = np.tile([[0, 0.3, 1.0]], (len(W.items[-1]['c']), 1)) / np.hypot(0.3, 1)
-    W.items[-1]['N'] = np.cross(W.items[-1]['T'], W.items[-1]['S'])
+    W = Sculpt(res=0.018, k=0.02)                                                    # a violet ribbon wound round the plait in three places, a small bow at its end
+    for f in (0.1, 0.42, 0.7):
+        c, q1 = at(f), at(min(1, f + 0.04))
+        ax = q1 - c; ax /= np.linalg.norm(ax)
+        e1 = np.cross(ax, [0.3, 0.2, 1.0]); e1 /= np.linalg.norm(e1); e2 = np.cross(ax, e1)
+        w = 0.155 * (1 - 0.42 * f)
+        W.clump([('xyz', *(c + e1 * cos(rad(a)) * w * 1.5 + e2 * sin(rad(a)) * w * 1.18)) for a in range(0, 361, 24)], 0.05, 0.035, hug=False, root=1, tip=1, ridges=0, out=list(ax + np.array([0.01, 0.0, 0.0])))
     W.clump([('xyz', end[0] + cos(rad(a)) * 0.115, end[1] + 0.03, end[2] + sin(rad(a)) * 0.1) for a in range(0, 361, 24)], 0.05, 0.04, hug=False, root=1, tip=1, ridges=0, out=[0.01, 1, 0])
     o = np.array([end[0], end[1] + 0.03, end[2] - 0.12])
     q = lambda x, y, z=0.0: ('xyz', o[0] + x, o[1] + y, o[2] + z)
@@ -138,8 +141,28 @@ def bell(inner):
         a = np.arctan2(x, z)
         d = ring4(x, z, r, r) - 0.03 * v * crease(a * 4 + 0.8 * np.sin(y * 3)) - 0.02 * crease(y * 7 + np.cos(a)) * sm(0.2, 0.7, v) + off
         d = np.maximum(d, -np.maximum(d + th, y - 1.0))
-        return np.maximum(d, np.maximum(low - y, y - 1.05)) * 0.9
+        return np.maximum(d, np.maximum(low - y, y - (0.94 if inner else 1.05))) * 0.9
     return f
+
+
+def hem(p):
+    """a band of violet braid just above the robe's hem"""
+    x, y, z = p.T
+    u = np.clip((0.16 - y) / 1.96, 0, 1)
+    a = np.arctan2(x, -z)
+    d = ring4(x, z, 1.15 + 0.4 * u ** 1.1, 0.67 + 0.42 * u ** 1.1) - 0.07 * u * crease(a * 4.5 + 0.5 * np.sin(y * 1.6)) + 0.03 * u * np.sin(a * 9 + 1)
+    e = np.maximum(np.maximum(d - 0.022, -(d + 0.03)), np.abs(y + 1.58 - 0.03 * np.sin(a * 5)) - 0.055)
+    return np.maximum(e, -np.maximum(np.maximum(np.abs(x) - 0.05 - 0.34 * np.clip(-y - 0.25, 0, 2) ** 1.2, z), y + 0.2) * 0.7) * 0.9
+
+
+def cuff(p):
+    """the same braid round the wide sleeve"""
+    x, y, z = p.T
+    v = np.clip((1.05 - y) / 1.08, 0, 1)
+    r = 0.585 + 0.2 * v ** 1.7
+    a = np.arctan2(x, z)
+    d = ring4(x, z, r, r) - 0.03 * v * crease(a * 4 + 0.8 * np.sin(y * 3))
+    return np.maximum(np.maximum(d - 0.022, -(d + 0.03)), np.abs(y - 0.12) - 0.05) * 0.9
 
 
 weave = lambda seed: (lambda v, n: 0.96 + 0.05 * noise(v, 2.0, seed) + 0.025 * np.sin((v[:, 0] + v[:, 2]) * 90) * np.sin(v[:, 1] * 90))
@@ -148,7 +171,8 @@ JOBS = {
     'eni_braid': braid, 'sable_boy': sable_boy,
     'old_robe': lambda: [piece(robe(0), (-1.75, -1.9, -1.3), (1.75, 0.22, 1.3), 0.034, G, weave(1)), piece(robe(1), (-1.75, -1.9, -1.3), (1.75, 0.22, 1.3), 0.034, G),
                          piece(hood_down(0), (-1.0, -0.25, -0.85), (1.0, 1.42, 1.25), 0.028, G, weave(2)), piece(hood_down(1), (-0.7, 0.2, 0.4), (0.7, 1.1, 1.1), 0.028, G),
-                         piece(bell(0), (-0.95, -0.12, -0.95), (0.95, 1.12, 0.95), 0.028, G, weave(3)), piece(bell(1), (-0.95, -0.12, -0.95), (0.95, 1.12, 0.95), 0.028, G)],
+                         piece(bell(0), (-0.95, -0.12, -0.95), (0.95, 1.12, 0.95), 0.028, G, weave(3)), piece(bell(1), (-0.95, -0.12, -0.95), (0.95, 1.12, 0.95), 0.028, G),
+                         piece(hem, (-1.78, -1.75, -1.32), (1.78, -1.4, 1.32), 0.03, G), piece(cuff, (-0.95, 0.0, -0.95), (0.95, 0.24, 0.95), 0.026, G)],
 }
 if __name__ == '__main__':
     out = {}

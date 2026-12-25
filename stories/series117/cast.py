@@ -406,7 +406,47 @@ HUNTERS = {
     'hunter_raven': hunter('Hunter: the Raven', 'raven', [46, 40, 46], [44, 42, 56], (0.24, 0.13, -0.74, 0.135, 0.135, 0), 1.18, [66, 38, 34]),
 }
 
-A = {**HUNTERS, "ren": ren, "milo": milo, "draven": draven, "sable": sable, "ren_marked": ren_marked, "pres": pres, "sable_pale": sable_pale, "kai": kai, "ren_bandaged": ren_bandaged, "ren_glow": ren_glow, **STUDENTS, **TEACHERS}
+# ---- Part 3, long ago (the flashback): kids of the seventh Path in the old school's long robes: pale stone cloth, violet only on the lining, sash, ribbon, badge and mark
+#      (in the sepia of a flashback only violet keeps its colour). Sculpted robes and hair: old_days.py. No uniform blazers: another time.
+STONEC = [198, 188, 172]
+
+
+def old_robe(cloth, lining, sash, sleeves_=True):
+    out = coat({'color': cloth}, length=2.0, open_w=0.02) + [sculpted('hips', 0, cloth, ref='old_robe'), sculpted('hips', 1, lining, ref='old_robe'), sculpted('torso', 2, cloth, ref='old_robe'), sculpted('torso', 3, lining, ref='old_robe')]
+    if sleeves_:
+        for arm in ('rarm', 'larm'):
+            out += [sculpted(arm, 4, cloth, ref='old_robe'), sculpted(arm, 5, lining, ref='old_robe'), sculpted(arm, 7, sash, ref='old_robe')]
+        out.append(sculpted('hips', 6, sash, ref='old_robe'))
+    out += [ring('torso', sash, -0.84, h=0.3, grow=0.05, w=2.0), _p('torso', [0.26, 0.24, 0.12], [-0.42, -0.84, -0.66], c=sash, shape='ball')]                             # a sash knotted on the left, its ends hanging down
+    for k, (x, l, r) in enumerate(((-0.56, 1.1, -4), (-0.34, 0.84, 5))):                                    # they lie on the flaring skirt
+        u = (0.28 + l / 2) / 1.96
+        out.append(_p('hips', [0.2, l, 0.045], [x, -0.12 - l / 2, -(0.67 + 0.42 * u ** 1.1 + 0.105 + 0.03 * k)], rot=[13, 0, r], c=sash))
+    out += [_p('torso', [0.05, 1.7, 0.03], [0, -0.05, -0.5 - T - 0.02], c=[round(v * 0.72) for v in cloth])] + [_p('torso', [0.1, 0.1, 0.05], [0, y, -0.5 - T - 0.045], c=[186, 178, 160], shape='ball') for y in (0.42, 0.06, -0.3)]     # buttoned down the front
+    return out
+
+
+def old_kid(name, skin, face, hair, hair_c, scale, hat=None, **kw):
+    V_ = PATH['enigmata']
+    L = old_robe(STONEC, V_, [132, 88, 214]) + crest('enigmata', x=-0.6, y=0.34, size=0.44) + hand_mark('enigmata', 'rarm', size=0.84, y=-0.47, glow=0.5)
+    L[-1]['emit'] = {'i': 1.6, 'r': 5, 'c': [150, 84, 246]}
+    return {"name": name, "role": "a kid of the seventh Path, long ago", "skin": skin, "faceStyle": face, "face": "smile", "hair": hair, "hairColor": hair_c, "hatColor": hat or [132, 88, 214], "hairColor2": [132, 88, 214],
+            "shirt": {"style": "tee", "color": [232, 226, 212]}, "pants": {"style": "pants", "color": [96, 88, 82]}, "shoes": [84, 62, 46], "num": None, "layers": L, "armSpread": 0.12, "scale": scale, **kw}
+
+
+OLD = {
+    'eni_girl': old_kid('The last Enigmata kid', [132, 88, 62], 'enigirl', 'eni_braid', [46, 32, 30], 0.96),
+    'eni_boy': old_kid('Enigmata boy', [232, 194, 160], 'eniboy', 'coils', [150, 84, 44], 0.9),
+    'eni_little': old_kid('Enigmata little one', [196, 146, 108], 'enilittle', 'twin_buns', [74, 46, 32], 0.76),
+}
+# Mr Sable as a boy ("Because I was there"): the starry cloth, the round silver glasses and the low knot he still has; a robe a size too big, no mark to be seen
+sable_boy = {"name": "Mr Sable as a boy", "role": "saw what happened to the seventh Path", "skin": [140, 94, 66], "faceStyle": "sableboy", "face": "neutral", "hair": "sable_boy", "hairColor": [38, 32, 36], "hatColor": SILVER,
+             "shirt": {"style": "long", "color": [220, 218, 226]}, "pants": {"style": "pants", "color": [40, 38, 52]}, "shoes": [30, 26, 30], "num": None,
+             "layers": coat(ROBE, length=2.0, open_w=0.5) + lapels([88, 92, 116], 0.5, depth=1.45) + flat_collar(WHITE) + sleeves(ROBE, 2.06, cuff=SILVER, cuff_h=0.26) + skirt(ROBE, length=1.72, flare=6, top=0.12)
+             + [sculpted('torso', 2, [48, 46, 78], ref='old_robe'), sculpted('torso', 3, [150, 152, 170], ref='old_robe')]
+             + [_p('torso', [0.1, 0.1, 0.05], [0, y, -0.5 - T - 0.02], c=SILVER, shape='ball', shiny=True) for y in (0.3, -0.05, -0.4)] + [ring('torso', [88, 92, 116], -0.84, h=0.22, grow=0.05, w=2.0)],
+             "armSpread": 0.14, "scale": 0.78}
+
+A = {**HUNTERS, **OLD, "sable_boy": sable_boy, "ren": ren, "milo": milo, "draven": draven, "sable": sable, "ren_marked": ren_marked, "pres": pres, "sable_pale": sable_pale, "kai": kai, "ren_bandaged": ren_bandaged, "ren_glow": ren_glow, **STUDENTS, **TEACHERS}
 json.dump(A, open(f'{D}/cast_actors.json', 'w'), indent=1)
 labels = {"ren": "REN", "milo": "MILO", "draven": "DRAVEN", "sable": "MR SABLE", "ren_marked": "REN (MARKED)", "pres": "PRESERVATION STUDENT"}
 os.makedirs(f'{D}/sheets', exist_ok=True)
@@ -422,4 +462,9 @@ json.dump([{"label": "REN", "actor": ren_bandaged, "face": "smile", "views": ["f
 json.dump([{"label": "REN, BANDAGED", "actor": ren_bandaged, "face": "smile", "views": W4}, {"label": "THE MARK GLOWS THROUGH", "actor": ren_glow, "face": "scared", "views": W4}], open(f'{D}/sheets/bandage_items.json', 'w'))
 json.dump([{"label": v['name'].upper(), "actor": v, "views": W4, "h": 8.6 if 'stag' in k else 7.4} for k, v in HUNTERS.items()], open(f'{D}/sheets/hunter_items.json', 'w'))
 json.dump([{"label": v['name'].upper() + ': HEAD', "actor": v, "views": W4, "h": 4.4 if 'stag' in k else 3.7, "y": 4.3} for k, v in HUNTERS.items()], open(f'{D}/sheets/hunter_head_items.json', 'w'))
+json.dump([{"label": v['name'].upper(), "actor": v, "face": v['face'], "views": W4, "h": 6.2 * v['scale']} for v in (*OLD.values(), sable_boy)], open(f'{D}/sheets/old_items.json', 'w'))
+json.dump([{"label": v['name'].upper(), "actor": v, "face": v['face'], "views": W4, "h": 2.9 * v['scale'], "y": 3.6 * v['scale']} for v in (OLD['eni_girl'], sable_boy)], open(f'{D}/sheets/old_head_items.json', 'w'))
+json.dump([{"label": l, "actor": A[k], "face": f, "views": ["front"], "h": h} for l, k, f, h in (("REN", "ren_bandaged", "scared", 6.2), ("MR SABLE", "sable", "neutral", 6.6), ("KAI", "kai", "neutral", 6.2), ("DRAVEN", "draven", "angry", 6.4),
+           ("MILO (flashback)", "milo", "scared", 6.2), ("HUNTER: THE STAG", "hunter_stag", "neutral", 8.6), ("HUNTER: THE WOLF", "hunter_wolf", "neutral", 7.4), ("HUNTER: THE RAVEN", "hunter_raven", "neutral", 7.2),
+           ("THE LAST ENIGMATA KID", "eni_girl", "smile", 6.2), ("ENIGMATA BOY", "eni_boy", "smile", 6.0), ("ENIGMATA LITTLE ONE", "eni_little", "smile", 5.4), ("MR SABLE AS A BOY", "sable_boy", "scared", 5.4))], open(f'{D}/sheets/lineup3_items.json', 'w'))
 print('cast:', ', '.join(f"{k} {len(v.get('layers', []))} layers" for k, v in A.items()))

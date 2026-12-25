@@ -51,6 +51,10 @@ export const FACE_STYLES = {
   twinb12: { eyes: 'anime', blush: true, brows: 'thick', iris: '#3a2414', toothy: true },                                        // story 12 Miller boy (still eight)
   lady12: { eyes: 'kind', lashes: true, brows: 'arch', lip: '#a23a5e', lipFill: true, dimples: true },                           // story 12 the lady at the bus station
   kai: { eyes: 'anime', brows: 'thick', browColor: '#8a3a16', iris: '#b8701c', freckles: true, raisedOne: true, nose: true },      // Series 117 Kai: big amber eyes that notice everything, one brow up
+  enigirl: { eyes: 'anime', lashes: true, brows: 'arch', iris: '#5a3a2a', dimples: true },                                      // Series 117, long ago: the last Enigmata girl, calm and kind
+  eniboy: { eyes: 'oval', brows: 'thick', freckles: true, gap: true, dimples: true },                                             // Series 117, long ago: Enigmata boy, gap-toothed grin
+  enilittle: { eyes: 'sparkle', lashes: true, blush: true, brows: 'thin', iris: '#6a4426' },                                     // Series 117, long ago: the little one
+  sableboy: { eyes: 'anime', brows: 'thin', glasses: 'round', glassColor: '#c9ccd4', iris: '#4a3226', nose: true },               // Series 117, long ago: Mr Sable as a boy, the same round silver glasses
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
 // talk: 0 = the emotion's own mouth; 1..3 = talking mouth shapes (slightly open .. wide), eyes and brows keep the emotion
