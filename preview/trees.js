@@ -16,9 +16,10 @@ const vn = (x, y) => { const X = Math.floor(x), Y = Math.floor(y), u = smooth(x 
 // ---------------------------------------------------------------- the ground
 const LAND = [];
 export function clearLand() { LAND.length = 0; }
-export function addLand(p) { LAND.push({ x0: p.pos[0] - p.size[0] / 2, x1: p.pos[0] + p.size[0] / 2, z0: p.pos[2] - p.size[2] / 2, z1: p.pos[2] + p.size[2] / 2, y: p.pos[1], a: p.size[1], s: p.seed || 0, flat: p.flat || [], lanes: p.lanes || [] }); }
+export function addLand(p) { LAND.push({ x0: p.pos[0] - p.size[0] / 2, x1: p.pos[0] + p.size[0] / 2, z0: p.pos[2] - p.size[2] / 2, z1: p.pos[2] + p.size[2] / 2, y: p.pos[1], a: p.size[1], s: p.seed || 0, valley: p.valley, flat: p.flat || [], lanes: p.lanes || [] }); }
 export function groundAt(x, z) {   // how much higher the ground is here than its base (0 where nothing is set)
   for (const L of LAND) {
+    if (L.valley) { if (x < L.x0 || x > L.x1 || z < L.z0 || z > L.z1) continue; const X = x - (L.x0 + L.x1) / 2, u = Math.max(0, (z - 10) / 60); return 1.2 + 7.5 * Math.pow(u, 1.2) + 2.2 * Math.sin(X * 0.11 + 1.3) * Math.cos(z * 0.09) + 1.4 * Math.sin(X * 0.05 - z * 0.07); }   // the valley of the long-ago lights (stones_set.py: valley_y)
     if (x < L.x0 || x > L.x1 || z < L.z0 || z > L.z1) continue;
     let k = Math.min(1, Math.min(x - L.x0, L.x1 - x, z - L.z0, L.z1 - z) / 4);                       // sinks to nothing at the edge
     for (const [a, b, r] of L.flat) k *= smooth(clamp((Math.hypot(x - a, z - b) - r) / 4));

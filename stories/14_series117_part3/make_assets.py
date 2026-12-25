@@ -116,7 +116,68 @@ def web():
     im.save(OUT + '/web.png')
 
 
-JOBS = {f.__name__: f for f in (wall_stars, rug, ceiling, sign, web)}
+def pages():
+    """the seventh page as it was, and the same page torn out, whole and on fire (transparent PNGs, right-hand page: its torn edge is on the spine side)"""
+    import ast
+    import types
+    f = os.path.join(HERE, '..', '13_series117_part2', 'make_assets.py'); src = open(f).read()
+    m = types.SimpleNamespace(); env = {'__file__': f, '__name__': 'ma13'}                                            # only its functions and colours: running it would make all of Part 2's pictures again
+    for node in ast.parse(src).body:
+        if isinstance(node, (ast.FunctionDef, ast.Import, ast.ImportFrom, ast.Assign)):
+            exec(ast.get_source_segment(src, node), env)
+    m.LINES, m.page, m.parchment = env['LINES'], env['page'], env['parchment']
+    m.LINES['enigmata'] = ('ENIGMATA', 'The power of memory.')
+    im = m.page('enigmata', 71).convert('RGBA'); W, H = im.size
+    glow = Image.open(os.path.join(HERE, '..', '..', 'shared', 'marks', 'mark_enigmata.png')).convert('RGBA').resize((560, 560), Image.LANCZOS)
+    im.alpha_composite(glow, (W // 2 - 280, 610 - 280)); im.convert('RGB').save(os.path.join(HERE, '..', '13_series117_part2', 'assets', 'page_enigmata.jpg'), quality=90)
+    burn_stages(im)
+
+
+def burn_stages(im):
+    """user: "I want the page of enigmata not be torn, but burned". The seventh page burning away inside the book, from the outer corner toward the spine (left):
+    page_burn_1 .. 3 (transparent where it is gone) and page_burn_1_glow .. (the burning edge). The paper keeps its straight edges everywhere else"""
+    import numpy as np
+    W, H = im.size; out = os.path.join(HERE, '..', '13_series117_part2', 'assets')                              # beside the other pages of the book
+    rnd = np.random.default_rng(7); f = np.zeros((H, W))
+    for cells, amp in ((5, 0.20), (11, 0.11), (25, 0.055), (60, 0.028), (140, 0.014)):                          # ragged like real burnt paper: big bays, small teeth
+        g = Image.fromarray((rnd.random((max(2, cells * H // W), cells)) * 255).astype('uint8')).resize((W, H), Image.BICUBIC); f += (np.asarray(g, float) / 255 - 0.5) * 2 * amp
+    y, x = np.mgrid[0:H, 0:W]; u, v = x / W, y / H
+    front = 0.74 * u + 0.50 * v + f                                                                             # 0 at the spine's top corner, about 1.24 at the outer bottom corner
+    a = np.asarray(im.convert('RGB'), float)
+    for n, T in ((1, 0.98), (2, 0.70), (3, 0.36)):
+        d = T - front                                                                                           # > 0 = paper still there, in "burn depth"
+        scorch = np.clip(1 - d / 0.17, 0, 1)[..., None]; char = np.clip(1 - d / 0.045, 0, 1)[..., None]
+        c = a * (1 - scorch * 0.85) + np.array([92, 48, 20]) * scorch * 0.85; c = c * (1 - char ** 0.7) + np.array([16, 10, 9]) * char ** 0.7
+        al = np.clip(d / 0.004 + 0.5, 0, 1) * 255
+        Image.fromarray(np.dstack([c, al]).clip(0, 255).astype('uint8'), 'RGBA').save(f'{out}/page_burn_{n}.png')
+        spots = np.asarray(Image.fromarray((rnd.random((H // 9, W // 9)) * 255).astype('uint8')).resize((W, H), Image.BICUBIC), float) / 255
+        rim = np.clip(1 - np.abs(d - 0.008) / 0.017, 0, 1) * (0.55 + 0.6 * spots) + 0.65 * np.clip((spots - 0.80) * 6, 0, 1) * np.clip(1 - d / 0.07, 0, 1) * (d > 0)      # the burning edge, sparks still crawling in the char behind it
+        rim = np.clip(rim, 0, 1) * (d > -0.002); hot = np.clip((rim - 0.55) * 2.2, 0, 1)[..., None]
+        col = np.array([255, 92, 16]) * (1 - hot) + np.array([255, 226, 150]) * hot
+        Image.fromarray(np.dstack([col, rim * 255]).clip(0, 255).astype('uint8'), 'RGBA').save(f'{out}/page_burn_{n}_glow.png')
+
+
+def painting():
+    """the painting over the fireplace: the hill of the seven stones, as somebody remembered it (from a still of the real set: painting_src.jpg)"""
+    im = Image.open(os.path.join(OUT, 'painting_src.jpg')).convert('RGB'); W, H = im.size
+    from PIL import ImageEnhance
+    a = im.filter(ImageFilter.GaussianBlur(1.2)).filter(ImageFilter.ModeFilter(9)); a = Image.blend(a, im.filter(ImageFilter.ModeFilter(5)), 0.35)
+    a = ImageEnhance.Color(a).enhance(0.92); a = ImageEnhance.Contrast(a).enhance(1.12); a = Image.blend(a, Image.new('RGB', (W, H), (120, 84, 40)), 0.16)
+    strokes = Image.new('L', (W, H), 128); d = ImageDraw.Draw(strokes); q = random.Random(4)
+    for _ in range(26000):
+        x, y, t, l, v = q.uniform(0, W), q.uniform(0, H), q.uniform(-0.6, 0.6), q.uniform(8, 26), q.randint(96, 164); d.line((x, y, x + math.cos(t) * l, y + math.sin(t) * l), fill=v, width=q.choice((1, 2, 3)))
+    a = ImageChops.overlay(a, Image.merge('RGB', [strokes.filter(ImageFilter.GaussianBlur(0.7))] * 3))
+    crack = Image.new('L', (W, H), 0); d = ImageDraw.Draw(crack)
+    for _ in range(120):
+        x, y, t = q.uniform(0, W), q.uniform(0, H), q.uniform(0, 6.28)
+        for _k in range(q.randint(4, 11)):
+            x1, y1 = x + math.cos(t) * 14, y + math.sin(t) * 14; d.line((x, y, x1, y1), fill=90, width=1); x, y, t = x1, y1, t + q.uniform(-0.8, 0.8)
+    a = Image.composite(Image.new('RGB', (W, H), (40, 28, 20)), a, crack)
+    vg = Image.new('L', (W, H), 0); d = ImageDraw.Draw(vg); d.ellipse((-W * 0.12, -H * 0.12, W * 1.12, H * 1.12), fill=255); a = Image.composite(a, Image.blend(a, Image.new('RGB', (W, H), (26, 16, 10)), 0.75), vg.filter(ImageFilter.GaussianBlur(110)))
+    a.save(OUT + '/painting.jpg', quality=92)
+
+
+JOBS = {f.__name__: f for f in (wall_stars, rug, ceiling, sign, web, pages, painting)}
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for k in sys.argv[1:] or JOBS:

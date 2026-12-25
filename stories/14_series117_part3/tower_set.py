@@ -47,7 +47,7 @@ def office(K):
 
     def arch_ring(z, w, spring, t, d, c, mat, name, y0=F, sides=True, n=15, key=True):
         """the stone surround of an arch: jambs, voussoirs, a keystone"""
-        r = w / 2 + t / 2
+        r = w / 2 + t / 2 - 0.045                                                              # (a finger inside the opening: no two stones in one plane)
         for k in range(n):
             a = math.pi * (k + 0.5) / n
             big = key and k == n // 2
@@ -66,7 +66,7 @@ def office(K):
     arch_wall(ZD0, ZD1, XI, HI, 5.6, 6.6, STONE, 'Cobblestone', 'DoorWall')
     arch_wall(ZW0, ZW1, XI, HI + 5.6, 6.4, 7.7, STONE, 'Cobblestone', 'WindowWall', base=2.2)
     B((2 * XI, 2.2, ZW1 - ZW0), (OX, F + 1.1, (ZW0 + ZW1) / 2), STONE, 'Cobblestone', name='WindowWallLow')
-    B((2 * XI, 0.6, ZW1 - ZC0), (OX, F + HI + 0.3, (ZC0 + ZW1) / 2), WALNUT_D, 'WoodPlanks', name='OfficeCeiling', flat=True)
+    B((2 * XI + 0.12, 0.6, ZW1 - ZC0), (OX, F + HI + 0.3, (ZC0 + ZW1) / 2), WALNUT_D, 'WoodPlanks', name='OfficeCeiling', flat=True)
     # the passage behind the door
     B((9.4, 0.4, ZD0 - ZC0), (OX, F - 0.2, (ZC0 + ZD0) / 2), STONE_D, 'Cobblestone', name='PassageFloor', flat=True)
     for s in (-1, 1):
@@ -80,16 +80,17 @@ def office(K):
         L = x1 - x0; n = max(1, round(L / 2.7)); w = L / n
         P = (lambda u, y, o: (u, y, z + face * o)) if axis == 'x' else (lambda u, y, o: (z + face * o, y, u))
         S = (lambda a, b, d: (a, b, d)) if axis == 'x' else (lambda a, b, d: (d, b, a))
-        B(S(L, 4.3, 0.16), P((x0 + x1) / 2, F + 2.15, 0.08), WALNUT, name='Wainscot')
-        B(S(L, 0.42, 0.34), P((x0 + x1) / 2, F + 0.21, 0.17), WALNUT_D, name='Skirting')
-        B(S(L, 0.2, 0.4), P((x0 + x1) / 2, F + 4.4, 0.2), WALNUT_L, name='DadoRail'); B(S(L, 0.16, 0.28), P((x0 + x1) / 2, F + 4.18, 0.14), WALNUT_D, name='DadoRailLow')
+        L2 = L - 0.05
+        B(S(L2, 4.34, 0.2), P((x0 + x1) / 2, F + 2.13, 0.06), WALNUT, name='Wainscot')
+        B(S(L - 0.09, 0.47, 0.36), P((x0 + x1) / 2, F + 0.185, 0.16), WALNUT_D, name='Skirting')
+        B(S(L - 0.13, 0.2, 0.43), P((x0 + x1) / 2, F + 4.4, 0.185), WALNUT_L, name='DadoRail'); B(S(L - 0.17, 0.16, 0.31), P((x0 + x1) / 2, F + 4.18, 0.125), WALNUT_D, name='DadoRailLow')
         for k in range(n):
             u = x0 + w * (k + 0.5)
             for (a, b, du, dy) in ((w * 0.72, 0.14, 0, 1.42), (w * 0.72, 0.14, 0, -1.42), (0.14, 2.98, w * 0.36, 0), (0.14, 2.98, -w * 0.36, 0)):
                 B(S(a, b, 0.12), P(u + du, F + 2.25 + dy, 0.21), WALNUT_L, name='PanelFrame')
             B(S(w * 0.6, 2.4, 0.07), P(u, F + 2.25, 0.185), (94, 61, 40), name='PanelField')
 
-    def paper(x0, x1, z, face, axis='x', y0=4.5, y1=HI):
+    def paper(x0, x1, z, face, axis='x', y0=4.5, y1=HI - 0.03):
         """star wallpaper: square pieces of the picture, so the stars keep their shape"""
         L, H0 = x1 - x0, y1 - y0
         S0 = min(6.5, H0) if H0 < 9 else H0 / 2
@@ -112,7 +113,7 @@ def office(K):
     paper(ZD1, ZW0, OX + XI, -1, 'z', y0=11.6)
     for x, z in ((-1, 1), (1, 1), (-1, -1), (1, -1)):                                        # stone corner shafts carrying the ceiling
         cx, cz = OX + x * (XI - 0.45), (ZW0 - 0.45 if z > 0 else ZD1 + 0.45)
-        vcyl(cx, F, cz, HI - 0.6, 0.9, STONE_L, 'Marble', name='CornerShaft'); vcyl(cx, F, cz, 0.7, 1.24, STONE_L, 'Marble', name='ShaftFoot'); vcyl(cx, F + HI - 1.5, cz, 0.9, 1.3, GOLD, 'Metal', name='ShaftCap')
+        vcyl(cx, F - 0.08, cz, HI - 0.52, 0.9, STONE_L, 'Marble', name='CornerShaft'); vcyl(cx, F - 0.12, cz, 0.82, 1.24, STONE_L, 'Marble', name='ShaftFoot'); vcyl(cx, F + HI - 1.5, cz, 0.9, 1.3, GOLD, 'Metal', name='ShaftCap')
     # ceiling: heavy beams, the painted sky between them
     for x in (-8.6, 8.6):
         B((0.9, 1.1, ZW0 - ZD1), (OX + x, F + HI - 0.55, (ZD1 + ZW0) / 2), WALNUT, name='BeamLong')
@@ -163,7 +164,7 @@ def office(K):
             if not lean and R.random() < 0.65:
                 for q in (0.2, 0.76):
                     B((0.03, 0.06, w - 0.015), (p[0] - d / 2 - 0.012, y + h * q, p[2]), GOLD, 'Metal', name='BookBand')
-            u += w + (0.14 if lean else 0)
+            u += w + (0.27 if lean else 0.004)
     X1, SH = OX + XI, [0.55, 2.55, 4.45, 6.35, 8.25, 10.15]
     bays = [(ZD1 + 1.1, 112.0), (112.0, 119.0), (119.0, ZW0 - 1.1)]
     B((0.16, 11.2, bays[-1][1] - bays[0][0]), (X1 - 0.1, F + 5.6, (bays[0][0] + bays[-1][1]) / 2), WALNUT_D, 'WoodPlanks', name='CaseBack')
@@ -192,7 +193,7 @@ def office(K):
     zm, ys = 115.5, F + SH[2] + 0.07
     B((0.05, 3.56, 6.6), (X1 - 0.21, ys + 1.8, zm), VELVET, 'Fabric', name='NicheVelvet')
     lathe(X1 - 0.98, ys, zm, 1.5, 0.22, [[0, -0.5], [0.5, -0.5], [0.5, 0.2], [0.42, 0.5], [0, 0.5]], WALNUT_D, 'Wood', 'DomeFoot')
-    add('Lathe', (1.36, 2.1, 1.36), (X1 - 0.98, ys + 0.22 + 1.05, zm), (226, 220, 246), 'Glass', name='GlassDome', transp=0.72, profile=[[0.5, -0.5], [0.5, 0.05], [0.46, 0.24], [0.34, 0.4], [0.16, 0.48], [0.0, 0.5], [0.0, 0.47], [0.15, 0.45], [0.32, 0.37], [0.44, 0.22], [0.475, 0.04], [0.475, -0.5]])
+    add('Lathe', (1.36, 2.1, 1.36), (X1 - 0.98, ys + 0.22 + 1.05, zm), (226, 220, 246), 'Glass', name='GlassDome', transp=0.88, profile=[[0.5, -0.5], [0.5, 0.05], [0.46, 0.24], [0.34, 0.4], [0.16, 0.48], [0.0, 0.5], [0.0, 0.47], [0.15, 0.45], [0.32, 0.37], [0.44, 0.22], [0.475, 0.04], [0.475, -0.5]])
     vcyl(X1 - 0.98, ys + 0.2, zm, 0.72, 0.07, BRASS, 'Metal', name='MaskStand')
     for i, c, mat in ((0, (242, 234, 214), 'SmoothPlastic'), (1, (44, 22, 92), 'SmoothPlastic'), (2, (150, 100, 246), 'SmoothPlastic')):
         add('Sculpt', (0.86, 0.86, 0.86), (X1 - 1.02, ys + 1.2, zm), c, mat, rot=(0, 90, 0), name='KeptMask', ref='eni_mask', refI=i)
@@ -217,7 +218,7 @@ def office(K):
     B((1.7, 1.3, 8.4), (X0 + 0.85, F + 5.6, zf), STONE_L, 'Marble', name='HearthLintel', flat=True)
     B((2.2, 0.36, 9.0), (X0 + 1.1, F + 6.42, zf), WALNUT, name='Mantel')
     B((0.3, 5.0, 5.2), (X0 + 0.16, F + 2.5, zf), (34, 28, 28), 'Brick', name='HearthBack', flat=True)
-    B((3.4, 0.24, 8.6), (X0 + 1.7, F + 0.12, zf), STONE_D, 'Slate', name='HearthStone', flat=True)
+    B((3.5, 0.24, 8.6), (X0 + 1.66, F + 0.12, zf), STONE_D, 'Slate', name='HearthStone', flat=True)
     B((1.1, HI - 6.6, 7.4), (X0 + 0.55, F + 6.6 + (HI - 6.6) / 2, zf), STONE, 'Cobblestone', name='ChimneyBreast', dmap=0.16, dstep=0.16)
     for s in (-1, 1):                                                                        # carved shields on the piers: a star each
         B((0.05, 1.0, 1.0), (X0 + 1.63, F + 4.0, zf + s * 3.35), GOLD, 'Metal', rot=(45, 0, 0), name='HearthStar'); B((0.07, 0.42, 0.42), (X0 + 1.64, F + 4.0, zf + s * 3.35), VELVET, 'Metal', rot=(45, 0, 0), name='HearthStarIn')
@@ -305,7 +306,11 @@ def office(K):
         a = rad(k * 72); E['candle'](fx + sin(a) * 1.0, F + 5.35, fz + cos(a) * 1.0, h=0.5 + 0.12 * (k % 3), d=0.2, lit=False)
         rod((fx, F + 5.3, fz), (fx + sin(a), F + 5.3, fz + cos(a)), 0.07, IRON, 'Metal', 'CandleSpoke')
     lamp(fx, F + 7.4, fz, 9, 14); lamp(X1 - 1.6, ys + 1.9, zm, 3.0, 7)
-    K.dust([OX, F + 6, 117], [10, 5, 10], 110)
+    # smoke curling up from every group of candles, violet sparks round the things he kept
+    for q in ((fx, F + 6.6, fz), (cx, top + 2.7, cz), (X0 + 1.3, F + 7.9, zf - 3.4), (X1 - 1.35, ys + 1.3, zm - 1.0)):
+        K.emit('smoke', list(q), 45, box=[0.45, 0.05, 0.45], n=9, size=[0.06, 0.55], vel=[0.05, 0.75, 0.02], op=0.17)
+    K.emit('motes', [X1 - 1.4, ys + 1.6, zm], 40, box=[0.5, 1.2, 2.9], n=34, vel=[0, 0.18, 0], size=[0.05, 0.02], cols=[[0.66, 0.44, 1], [0.84, 0.7, 1]])
+    K.dust([OX, F + 6, 117], [10, 5, 10], 170)
 
 
 def tower(K):
@@ -458,6 +463,12 @@ def tower(K):
             K.pine(-88 - R.uniform(0, 6), z, R.uniform(1.6, 2.1)); K.pine(66 + R.uniform(0, 6), z, R.uniform(1.6, 2.1))
     K.flowers([OX - 12, OX - 4, 136, 144], 16); K.flowers([OX + 5, OX + 13, 137, 146], 16); K.flowers([OX - 26, OX - 18, 160, 176], 14)
 
+    # the air: ash and cinders over the lawn on the red morning, sparks from the lanterns, leaves that let go, fireflies at night
+    K.emit('ash', [OX, 13, 166], 170, box=[34, 13, 34], n=280, when='red'); K.emit('cinders', [OX, 12, 166], 170, box=[34, 12, 34], n=160, when='red')
+    K.emit('ash', [OX, 9, 216], 120, box=[16, 8, 12], n=90, when='red'); K.emit('cinders', [OX, 8, 216], 120, box=[15, 7, 12], n=60, when='red')
+    for s in (-1, 1):
+        K.emit('embers', [OX + s * 5.0, 7.8, ZL], 90, box=[0.2, 0.1, 0.2], n=10)
+    K.emit('leaves', [OX + 8, 11, 168], 120, box=[26, 5, 24], n=34, vel=[1.6, -0.9, 0.5], cols=[[0.34, 0.5, 0.2], [0.5, 0.46, 0.18], [0.44, 0.3, 0.14]])
     from forest import forest
     forest(K, OX, CZ, flip=True)
     K.grass([-84, 58, 96, 208], density=2.5, h=0.62, color=(88, 140, 56), wild=0.4)

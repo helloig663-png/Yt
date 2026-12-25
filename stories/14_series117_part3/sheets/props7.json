@@ -1,0 +1,1 @@
+[{"label": "THE HUNTERS' BOW, DRAWN", "prop": {"model": "hunter_bow_drawn", "scale": 1, "colors": {}}, "h": 7.4, "y": 4.0, "views": ["side", "3/4", "front"], "cy": 0.0, "dist": 11.5}, {"label": "THE HAND OF LIGHT", "prop": {"model": "light_claw", "scale": 1, "colors": {}}, "h": 5.0, "y": 3.2, "views": ["front", "3/4", "side"], "cy": 0.0, "dist": 12, "yaw": 180}]

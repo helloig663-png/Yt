@@ -713,7 +713,7 @@ function buildMap(scene, map) {
     if (p.name === 'Baseplate') continue;
     if (map.displace && STONE.has(p.mat) && !p.flat) p.disp = map.displace;
     if (p.shape === 'Terrain') {   // displaced ground (trees.js)
-      const m = new THREE.Mesh(terrainGeometry(p), new THREE.MeshStandardMaterial({ map: groundTexture(p.color), normalMap: groundTexture(p.color, 'n'), normalScale: new THREE.Vector2(1.3, 1.3), roughness: 0.96 }));
+      const m = new THREE.Mesh(terrainGeometry(p), p.plain ? new THREE.MeshStandardMaterial({ color: rgb(p.color), roughness: 1 }) : new THREE.MeshStandardMaterial({ map: groundTexture(p.color), normalMap: groundTexture(p.color, 'n'), normalScale: new THREE.Vector2(1.3, 1.3), roughness: 0.96 }));
       m.receiveShadow = true; m.userData.label = 'map#' + p.name; if (PBR) m.layers.enable(1); scene.add(m); continue;
     }
     if (p.shape === 'Sculpt') {   // sculpted trees, rocks, ruins ...: one mesh each, the geometry is shared
@@ -1387,8 +1387,8 @@ function sparkleTexture() {
 export async function init() {
   const params = new URLSearchParams(location.search);
   const storyPath = params.get('story') || 'stories/01_friend_counter/story.json';
-  const [story, hair0, sculpt] = await Promise.all([fetch('/' + storyPath).then((r) => r.json()), fetch('/shared/hair.json').then((r) => r.json()), fetch('/shared/sculpt.json').then((r) => (r.ok ? r.json() : {}))]);
-  const hair = { ...hair0, ...sculpt }; SCULPTS = hair;   // sculpted masks, hoods and clothes have their own file (tools/sdf_sculpt.py)
+  const [story, hair0, sculpt, sculptSets] = await Promise.all([fetch('/' + storyPath).then((r) => r.json()), fetch('/shared/hair.json').then((r) => r.json()), fetch('/shared/sculpt.json').then((r) => (r.ok ? r.json() : {})), fetch('/shared/sculpt_sets.json').then((r) => (r.ok ? r.json() : {}))]);
+  const hair = { ...hair0, ...sculpt, ...sculptSets }; SCULPTS = hair;   // sculpted masks, hoods and clothes have their own file (tools/sdf_sculpt.py)
   const map = await fetch(`/shared/maps/${story.map}.json`).then((r) => r.json());
   await document.fonts.load(`900 100px "Source Sans 3"`);
   const look = story.look || {};
@@ -1473,14 +1473,17 @@ export async function init() {
   PRESETS.redsky = { ...PRESETS.day, red: 1, eye: [0.02, 0.62, 0.78], sun: 1.6, sunCol: new THREE.Color(1.0, 0.46, 0.28), sunDir: [0.42, 0.62, -0.66], amb: 0.86, sky: new THREE.Color(0xd8685c), gnd: new THREE.Color(0x4a1c1c), fog: new THREE.Color(0.24, 0.028, 0.026), near: 80, far: 460, exp: 1.04, env: 0.1 };
   PRESETS.redback = { ...PRESETS.redsky, eye: [0.06, 0.55, -0.83], sun: 2.4, sunCol: new THREE.Color(1.0, 0.36, 0.2), sunDir: [-0.36, 0.5, -0.78], amb: 1.3, near: 60, far: 330 };
   PRESETS.redhall = { ...PRESETS.hallday, red: 1, house: 0.22, face: 0.26, sun: 6.0, sunCol: new THREE.Color(1.0, 0.24, 0.1), amb: 0.3, sky: new THREE.Color(0xd06a62), gnd: new THREE.Color(0x4a1e20), fog: new THREE.Color(0.2, 0.03, 0.03), exp: 1.1, env: 0.07 };
+  PRESETS.redpass = { ...PRESETS.redhall, face: 0.07, amb: 0.13, house: 0.12 };                                                           // the dark side passage
+  PRESETS.redgreat = { ...PRESETS.redhall, sun: 5.0, face: 0.3, house: 0.4 };                                                              // the great hall: five tall windows
   PRESETS.redwood = { ...PRESETS.redback, night: 0.35, sun: 3.6, sunDir: [-0.12, 0.3, -0.92], amb: 0.95, sky: new THREE.Color(0xa85a58), gnd: new THREE.Color(0x20181c), fog: new THREE.Color(0.26, 0.06, 0.035), near: 14, far: 125, exp: 1.12 };
+  PRESETS.agonight = { ...PRESETS.night, sun: 2.6, sunCol: new THREE.Color(0.62, 0.72, 1.0), sunDir: [-0.42, 0.6, 0.55], amb: 0.95, sky: new THREE.Color(0x6a78a8), gnd: new THREE.Color(0x282c38), fog: new THREE.Color(0.11, 0.12, 0.18), near: 22, far: 130, exp: 1.3, fill: 0.7, env: 0.1 };   // the last night of the seventh Path
   PRESETS.office = { ...PRESETS.nightin, red: 1, night: 0.6, eye: [0.06, 0.4, 0.9], sun: 3.4, sunCol: new THREE.Color(1.0, 0.3, 0.13), sunDir: [-0.34, 0.5, 0.8], amb: 0.5, sky: new THREE.Color(0xb07a86), gnd: new THREE.Color(0x3a2830), fog: new THREE.Color(0.2, 0.05, 0.04), near: 60, far: 330, exp: 1.12, env: 0.12 };   // Mr Sable's office: candles, and the red morning through the window
-  PRESETS.officeblast = { ...PRESETS.office, sun: 6.5, sunCol: new THREE.Color(1.0, 0.5, 0.2), sunDir: [0.08, 0.3, -0.95], amb: 0.62, sky: new THREE.Color(0xffa070), exp: 1.18 };                                    // the light coming through the broken door
+  PRESETS.officeblast = { ...PRESETS.office, sun: 8.5, sunCol: new THREE.Color(1.0, 0.44, 0.14), sunDir: [0.06, 0.24, -0.96], sunZ: 101.6, amb: 0.34, sky: new THREE.Color(0xd06a48), house: 0.35, face: 0.12, exp: 0.9 };   // the light coming through the broken door
   for (const p of Object.values(PRESETS)) { p.env = p.env ?? (p.night > 0.5 ? 0.13 : 0.42); if (PBR) p.amb *= 0.78; }
-  for (const [n, k] of Object.entries({ redsky: 1, redback: 1, redhall: 1, redwood: 0.8, office: 1 })) PRESETS[n].meteors = k;             // burning meteors fall through the red sky (meteors.js)
+  for (const [n, k] of Object.entries({ redsky: 1, redback: 1, redhall: 1, redgreat: 1, redpass: 1, redwood: 0.8, office: 1 })) PRESETS[n].meteors = k;             // burning meteors fall through the red sky (meteors.js)
   // volumetric light: how much the air catches the sun (vol) and the lamps (volLamp)
-  const VOLS = { day: 0.05, softday: 0.05, dusk: 0.15, sunset: 0.15, night: 0.13, moon: 0.15, latenight: 0.13, hallday: 1.7, hallmoon: 3.6, towerdim: 1.8, altarnight: 0.12, forestnight: 0.17, redsky: 0.1, redback: 0.09, redhall: 3.4, redwood: 0.26, office: 2.0, officeblast: 2.6, winter: 0.06, snownight: 0.12, goldstorm: 0.08 };   // thin in the open (it would only be fog), strong where walls and trees cut the light into beams
-  for (const [n, p] of Object.entries(PRESETS)) { p.vol = VOLS[n] ?? 0.12; p.volLamp = p.night > 0.3 || /hall|office|tower|in$/.test(n) ? 1 : 0.25; }
+  const VOLS = { day: 0.05, softday: 0.05, dusk: 0.15, sunset: 0.15, night: 0.13, moon: 0.15, latenight: 0.13, hallday: 1.7, hallmoon: 3.6, towerdim: 1.8, altarnight: 0.12, forestnight: 0.17, redsky: 0.1, redback: 0.09, redhall: 3.4, redpass: 3.0, redgreat: 1.5, redwood: 0.26, office: 2.0, officeblast: 1.0, winter: 0.06, snownight: 0.12, goldstorm: 0.08 };   // thin in the open (it would only be fog), strong where walls and trees cut the light into beams
+  for (const [n, p] of Object.entries(PRESETS)) { p.vol = VOLS[n] ?? 0.12; p.volD = { office: 25, officeblast: 30, redhall: 70, redpass: 70, redgreat: 70, hallday: 70, hallmoon: 70, towerdim: 44 }[n] || 95; p.volLamp = p.night > 0.3 || /hall|office|tower|in$/.test(n) ? 1 : 0.25; }
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
   PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.latenight.mist = 0.35; PRESETS.sunset.mist = 0.2; PRESETS.hushnight.mist = 0.2; PRESETS.memoryin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
   const lightKeys = story.actions.filter((a) => a.a === 'light').sort((a, b) => a.t - b.t);
@@ -1492,7 +1495,7 @@ export async function init() {
     let cur = PRESETS[story.lighting?.preset || 'day'], prev = cur, u = 1;
     for (const k of lightKeys) if (k.t <= t) { prev = cur; cur = PRESETS[k.preset]; u = clamp01((t - k.t) / (k.d || 0.01)); }
     const L = (a, b) => lerp(a, b, smooth(u)), C = (a, b) => a.clone().lerp(b, smooth(u));
-    return { env: L(prev.env, cur.env), sunDir: cur.sunDir, fill: L(prev.fill ?? 1, cur.fill ?? 1), gold: L(prev.gold, cur.gold), red: L(prev.red || 0, cur.red || 0), meteors: L(prev.meteors || 0, cur.meteors || 0), vol: L(prev.vol, cur.vol), volLamp: L(prev.volLamp, cur.volLamp), house: L(prev.house ?? 1, cur.house ?? 1), face: L(prev.face || 0, cur.face || 0), eye: cur.eye || prev.eye, night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist), memory: L(prev.memory, cur.memory) };
+    return { env: L(prev.env, cur.env), sunDir: cur.sunDir, fill: L(prev.fill ?? 1, cur.fill ?? 1), gold: L(prev.gold, cur.gold), red: L(prev.red || 0, cur.red || 0), meteors: L(prev.meteors || 0, cur.meteors || 0), sunZ: cur.sunZ, vol: L(prev.vol, cur.vol), volD: cur.volD, volLamp: L(prev.volLamp, cur.volLamp), house: L(prev.house ?? 1, cur.house ?? 1), face: L(prev.face || 0, cur.face || 0), eye: cur.eye || prev.eye, night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist), memory: L(prev.memory, cur.memory) };
   }
 
   // ---- props: story.props {id: {model, pos:[x,y,z], yaw, scale, visible, colors, hover:{amp,freq}, flap:{amp,freq}, light}}
@@ -2180,7 +2183,7 @@ export async function init() {
     idle.forEach((l, i) => { l.visible = on.length + i < want; });
   }
 
-  const particles = createParticles(scene, story, { propWorld, actorState: (id, tt) => actorState(tracks[id], tt), scale: (id) => actors[id].scale || 1,
+  const particles = createParticles(scene, story, { light: () => lt || {}, propWorld, actorState: (id, tt) => actorState(tracks[id], tt), scale: (id) => actors[id].scale || 1,
     head: (id) => { actors[id].head.updateWorldMatrix(true, false); return actors[id].head.matrixWorld; } },
     [...(map.particles || []), ...Object.entries(story.actors).flatMap(([id, s]) => (s.mist || []).map((m) => ({ ...m, at: { actor: id, ...m.at } })))]);   // mist that belongs to a character goes where they go
   // ---- emissive bloom: only what shines (neon, flames, glowing marks, sparks) is drawn once more, alone and unlit, against the depth that is
@@ -2219,7 +2222,7 @@ export async function init() {
     lonely: { sh: [-0.012, 0.0, 0.045], hi: [-0.012, 0.0, 0.012], c: 0.36, s: 0.66, lift: 0.006 },           // after it
     ember: { sh: [-0.012, 0.0, 0.04], hi: [0.07, 0.008, -0.07], c: 0.42, s: 1.12, lift: 0 },                 // the altar: fire against the night
   };
-  const GRADE_OF = { day: 'academy', softday: 'academy', dusk: 'golden', hallday: 'golden', towerdim: 'tense', hallmoon: 'arcane', nightin: 'arcane', night: 'arcane', altarnight: 'ember', redsky: 'crimson', redback: 'crimson', redhall: 'crimson', redwood: 'crimson', office: 'crimson', officeblast: 'crimson', forestnight: 'arcane' };
+  const GRADE_OF = { day: 'academy', softday: 'academy', dusk: 'golden', hallday: 'golden', towerdim: 'tense', hallmoon: 'arcane', nightin: 'arcane', night: 'arcane', altarnight: 'ember', redsky: 'crimson', redback: 'crimson', redhall: 'crimson', redgreat: 'crimson', redpass: 'crimson', redwood: 'crimson', office: 'crimson', officeblast: 'crimson', forestnight: 'arcane' };
   const gradeKeys = story.actions.filter((a) => a.a === 'grade').sort((a, b) => a.t - b.t);
   const gradeName = (t) => { let p = story.lighting?.preset || 'day'; for (const k of lightKeys) if (k.t <= t) p = k.preset; return GRADE_OF[p] || 'none'; };
   const _gt = [new Uint8ClampedArray(256), new Uint8ClampedArray(256), new Uint8ClampedArray(256)];
@@ -2495,6 +2498,7 @@ export async function init() {
       sun.target.position.addScaledVector(X, Math.round(a / tx) * tx - a).addScaledVector(Y, Math.round(b / tx) * tx - b);
     }
     sun.position.copy(sun.target.position).addScaledVector(sD, 150);
+    { const near = lt.sunZ !== undefined ? Math.max(1, 150 - Math.max(2, (sun.target.position.z - lt.sunZ) / Math.max(0.05, -sD.z))) : 1; if (Math.abs(sun.shadow.camera.near - near) > 0.01) { sun.shadow.camera.near = near; sun.shadow.camera.updateProjectionMatrix(); } }
     if (PBR) pickShadowLamps(shot, t);
 
     if (shot !== lodShot) { lodShot = shot; const a0 = resolvePos(shot.from.pos, t), b0 = resolvePos(shot.to.pos, t); foliageLOD([a0, a0.clone().lerp(b0, 0.5), b0, camera.position]); }   // far lawns: fewer tufts
@@ -2522,7 +2526,7 @@ export async function init() {
     og.filter = 'none';
     gg.filter = 'blur(10px) brightness(1.15)'; gg.clearRect(0, 0, glow.width, glow.height); gg.drawImage(out, 0, 0, glow.width, glow.height);
     og.save(); og.globalCompositeOperation = 'screen'; og.globalAlpha = look.bloom ?? (PBR ? 0.1 : 0.22); og.drawImage(glow, 0, 0, W, H); og.restore();
-    if (PBR) { emissiveBloom(); if (volumetric) volumetric(og, camera, sun, [...pointLights, ...rigs].filter((l) => l.visible && l.intensity > 0), { k: lt.vol * volAt(t), lampK: lt.volLamp * volAt(t), t, floorY: Math.min(camera.position.y, sun.target.position.y) - 5 }); colourGrade(t); }
+    if (PBR) { emissiveBloom(); if (volumetric) volumetric(og, camera, sun, [...pointLights, ...rigs].filter((l) => l.visible && l.intensity > 0), { k: lt.vol * volAt(t), lampK: lt.volLamp * volAt(t), maxD: lt.volD, t, floorY: Math.min(camera.position.y, sun.target.position.y) - 5 }); colourGrade(t); }
     const fb = fbKeys.length && fbOn(t), fbk = fbKeys.length ? fbCut(t) : 0;
     if (fb) flashbackLook(t);
     const vg = og.createRadialGradient(W / 2, H / 2, H * 0.38, W / 2, H / 2, H * 0.78);

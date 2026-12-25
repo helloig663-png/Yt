@@ -178,6 +178,10 @@ def forest(K, cx=0.0, cz=0.0, half=(46, 46), seed=5, flip=False):
     # mist at the ankles, dust in the moonlight
     K.emit('fog', [cx, 0.8, cz + g * 2], 90, box=[22, 0.35, 18], n=44, op=0.62, cols=[[0.2, 0.3, 0.42], [0.12, 0.19, 0.3]])
     K.emit('fog', [cx, 0.8, cz + g * 32], 90, box=[13, 0.35, 17], n=40, op=0.6, cols=[[0.18, 0.25, 0.36], [0.11, 0.16, 0.26]])
+    K.emit('spores', [cx, 4.0, cz + g * 2], 90, box=[17, 4.5, 15], n=110); K.emit('spores', [cx, 4.0, cz + g * 32], 90, box=[9, 4, 17], n=80)
+    for x, y, z in ((-13.5, 2.2, 2.0), (12.5, 3.0, -8.5), (-5.0, 2.0, -17.0), (15.0, 2.4, 8.5), (-11.5, 2.6, 27.0), (12.0, 2.0, 33.0), (-12.5, 3.2, 40.0)):                # ghost lights between the trunks
+        X, Z = W(x, z); K.emit('wisp', [X, y, Z], 100, when='night')
+    K.emit('leaves', [cx, 9.5, cz + g * 34], 90, box=[8, 3, 15], n=14, vel=[0.05, -0.55, 0], turb=0.5, cols=[[0.3, 0.2, 0.12], [0.22, 0.17, 0.1]])
     K.emit('motes', [cx, 4.0, cz + g * 4], 60, box=[12, 4, 10], n=26, vel=[0.02, 0.03, 0], size=[0.05, 0.03], op=0.4, cols=[[0.5, 0.66, 0.9]])
 
 

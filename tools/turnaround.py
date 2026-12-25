@@ -25,12 +25,12 @@ VIEW = {'front': 0, '3/4': 40, 'side': 90, 'back': 180, '3/4 back': 140, 'left':
 
 
 def studio(tag, spots):
-    """the place every sheet is photographed in: a round stone in a real meadow, trees behind (user: "instanced foliage for the grass, it looks so plain"). spots = [(x, z, radius of the stone, distance of the camera)]"""
+    """the place every sheet is photographed in: a round stone in a real meadow, trees behind (user: "instanced foliage for the grass, it looks so plain"). spots = [(x, z, radius of the stone, distance of the camera, height of the stone)]"""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from look_kit import Kit
     K = Kit('_studio_' + tag, ground=(1900, 1400), ground_color=(84, 132, 56), seed=7)
-    for n, (x, z, r, dist) in enumerate(spots):
-        K.vcyl(x, 0.0, z, 0.2, 2 * r, (188, 182, 170), 'Cobblestone', name='Plinth', flat=True)
+    for n, (x, z, r, dist, st) in enumerate(spots):
+        K.vcyl(x, 0.0, z, 0.2 + st, 2 * r, (188, 182, 170), 'Cobblestone', name='Plinth', flat=True)
         ring = max(24.0, dist + 11)
         for k in range(11):                                                            # a loose ring of trees and bushes: no camera sees the empty horizon
             a = 2 * math.pi * (k + 0.5) / 11 + 0.13 * math.sin(n * 7 + k * 3)
@@ -59,7 +59,7 @@ def main():
     t = 0.0
     for i, it in enumerate(items):
         x, z = -((min(len(items), 6) - 1) / 2) * GAP + (i % 6) * GAP, -300 + (i // 6) * 2 * BACK
-        y0 = it.get('y', 0)
+        y0 = it.get('y', 0) + it.get('stand', 0)                                        # stand: height of the stone it lies on
         if 'prop' in it:
             pid = f'p{i}'
             pd = dict(it['prop'])
@@ -99,9 +99,9 @@ def main():
         dist = it.get('dist', max(4.2, h * 1.75))
         vs, rr = it.get('views', ['front', '3/4', 'side', 'back']), it.get('plinth', 2.4 if 'actor' in it else max(1.6, h * 0.55))
         if any(v not in ('back', '3/4 back') for v in vs):
-            spots.append((x, z, rr, dist))
+            spots.append((x, z, rr, dist, it.get('stand', 0)))
         if any(v in ('back', '3/4 back') for v in vs):
-            spots.append((x, z + BACK, rr, dist))
+            spots.append((x, z + BACK, rr, dist, it.get('stand', 0)))
         for v in it.get('views', ['front', '3/4', 'side', 'back']):
             if v in ('back', '3/4 back') and 'prop' in it and not it.get('extra'):
                 # a prop's back, lit: a twin turned 180 deg toward the sun

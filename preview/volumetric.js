@@ -57,13 +57,13 @@ export function createVolumetric(renderer, scene, W, H) {
     scene.traverse((o) => { if (!o.isMesh || !o.material) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m.transparent && !(m.alphaTest > 0) && m.depthWrite !== false && m.side !== THREE.BackSide && o.userData.label !== 'foliage:grass' && !m.isShaderMaterial) o.layers.enable(3); });
   }
   // og = the 2D picture. sun: DirectionalLight with its shadow map drawn, lights: the point lights that burn in this frame
-  return function draw(og, camera, sun, lights, { k, t, lampK, floorY }) {
+  return function draw(og, camera, sun, lights, { k, t, lampK, floorY, maxD }) {
     if (!(k > 0) || !sun.shadow.map) return;
     if (marked++ % 90 === 0) solids();
     const am = scene.overrideMaterial, au = renderer.shadowMap.autoUpdate, vp = renderer.getViewport(v4).clone(), mask = camera.layers.mask, bg = scene.background; renderer.shadowMap.autoUpdate = false;
     camera.layers.set(3); scene.overrideMaterial = depthMat; renderer.setRenderTarget(depthRT); renderer.clear(true, true, false); renderer.render(scene, camera); renderer.setRenderTarget(null); scene.overrideMaterial = am; camera.layers.mask = mask; scene.background = bg;
     U.tShadow.value = sun.shadow.map.texture; U.mShadow.value.copy(sun.shadow.matrix); U.mInv.value.multiplyMatrices(camera.matrixWorld, camera.projectionMatrixInverse); U.cam.value.setFromMatrixPosition(camera.matrixWorld);
-    U.sunDir.value.copy(sun.position).sub(sun.target.position).normalize(); U.sunCol.value.copy(sun.color).multiplyScalar(sun.intensity); U.dens.value = k; U.time.value = t; U.floorY.value = floorY || 0; U.lamps.value = lampK;
+    U.sunDir.value.copy(sun.position).sub(sun.target.position).normalize(); U.sunCol.value.copy(sun.color).multiplyScalar(sun.intensity); U.dens.value = k; U.time.value = t; U.floorY.value = floorY || 0; U.lamps.value = lampK; U.maxD.value = maxD || 95;
     const L = lights.filter((l) => l.intensity > 0.05).map((l) => { l.updateWorldMatrix(true, false); wp.setFromMatrixPosition(l.matrixWorld); return { l, p: wp.clone(), s: l.intensity / (6 + wp.distanceTo(U.cam.value)) }; }).sort((a, b) => b.s - a.s).slice(0, MAXL);
     U.nL.value = L.length; L.forEach(({ l, p }, i) => { U.lPos.value[i].set(p.x, p.y, p.z, l.distance || 40); U.lCol.value[i].set(l.color.r, l.color.g, l.color.b).multiplyScalar(l.intensity); });
     const ac = renderer.autoClear; renderer.autoClear = true; renderer.setViewport(0, 0, w, h); renderer.render(qs, qc); renderer.setViewport(vp); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = au;

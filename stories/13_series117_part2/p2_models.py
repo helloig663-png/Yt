@@ -139,6 +139,9 @@ def add_models(M, P):
     M['oldbook_0'] = opened('page_title.jpg', 'page_erudition.jpg', ('page_destruction.jpg', 'page_hunt.jpg'))
     M['oldbook_1'] = opened('page_hunt.jpg', 'page_abundance.jpg', ('page_erudition.jpg', 'page_preservation.jpg'))
     M['oldbook_2'] = opened('page_abundance.jpg', 'page_harmony.jpg')
+    M['oldbook_7'] = opened('page_preservation.jpg', 'page_enigmata.jpg')                          # Part 3, long ago: the seventh page is still in the book
+    for n in (1, 2, 3):                                                                          # Part 3 (user: burned, not torn): the seventh page burning away in the book, the next one showing underneath
+        M[f'oldbook_burn{n}'] = opened('page_preservation.jpg', 'page_abundance.jpg') + [page_pic(-1, f'page_burn_{n}.png', 0.022, t={'bg': None}), page_pic(-1, f'page_burn_{n}_glow.png', 0.03, t={'bg': None, 'glow': 2.4})]
     M['oldbook_tornq'] = opened('page_preservation.jpg', 'page_abundance.jpg', torn='blank')     # before the word burns itself in
     M['oldbook_torn'] = opened('page_preservation.jpg', 'page_abundance.jpg', torn=True)
 

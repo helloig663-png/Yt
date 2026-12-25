@@ -508,7 +508,7 @@ sable_boy = {"name": "Mr Sable as a boy", "role": "saw what happened to the seve
              + [_p('torso', [0.1, 0.1, 0.05], [0, y, -0.5 - T - 0.02], c=SILVER, shape='ball', shiny=True) for y in (0.3, -0.05, -0.4)] + [ring('torso', [88, 92, 116], -0.84, h=0.22, grow=0.05, w=2.0)],
              "armSpread": 0.14, "scale": 0.78}
 
-A = {**HUNTERS, **OLD, "sable_boy": sable_boy, "ren": ren, "milo": milo, "draven": draven, "sable": sable, "ren_marked": ren_marked, "pres": pres, "sable_pale": sable_pale, "kai": kai, "ren_bandaged": ren_bandaged, "ren_glow": ren_glow, **STUDENTS, **TEACHERS}
+A = {**HUNTERS, **OLD, "sable_boy": sable_boy, "ren": ren, "milo": milo, "draven": draven, "sable": sable, "sable_nokey": {**sable, "layers": [l for l in sable["layers"] if l not in key]}, "ren_marked": ren_marked, "pres": pres, "sable_pale": sable_pale, "kai": kai, "ren_bandaged": ren_bandaged, "ren_glow": ren_glow, **STUDENTS, **TEACHERS}
 json.dump(A, open(f'{D}/cast_actors.json', 'w'), indent=1)
 labels = {"ren": "REN", "milo": "MILO", "draven": "DRAVEN", "sable": "MR SABLE", "ren_marked": "REN (MARKED)", "pres": "PRESERVATION STUDENT"}
 os.makedirs(f'{D}/sheets', exist_ok=True)

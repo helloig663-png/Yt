@@ -131,8 +131,10 @@ def compact(q):
     return q
 
 
-def save(styles):
-    H = json.load(open(SCULPT)) if os.path.exists(SCULPT) else {}
+def save(styles, file='sculpt.json'):
+    """file: 'sculpt.json' = characters and what they wear; 'sculpt_sets.json' = places and big props (two files, so neither gets near GitHub's 100 MB limit)"""
+    f = os.path.join(os.path.dirname(SCULPT), file)
+    H = json.load(open(f)) if os.path.exists(f) else {}
     H.update({k: [compact(q) for q in v] for k, v in styles.items()})
-    json.dump(H, open(SCULPT, 'w'), separators=(',', ':'))
-    print('sculpted:', ', '.join(styles), '| shared/sculpt.json', round(os.path.getsize(SCULPT) / 1e6, 1), 'MB')
+    json.dump(H, open(f, 'w'), separators=(',', ':'))
+    print('sculpted:', ', '.join(styles), '| shared/' + file, round(os.path.getsize(f) / 1e6, 1), 'MB')

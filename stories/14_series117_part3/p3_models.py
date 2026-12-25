@@ -54,3 +54,20 @@ def add_models(M, P):
     # ---- the Destruction Sovereign, looking down out of the red sky (the same figure as in the star sky of Parts 1-2)
     from academy_kit import sky_sovereign
     M['sky_sovereign'] = sky_sovereign()
+
+    # ---- long ago: the seventh stone in its three states (front -Z, foot at the origin, 8 studs tall), a mark seen from far away, a god's beam
+    def big(ref, pos=(0, 0, 0), rot=None, **kw):
+        return P('Sculpt', [2.0, 2.0, 2.0], list(pos), [182, 174, 164], 'Slate', ref=ref, refI=0, tile=1, **({'rot': list(rot)} if rot else {}), **kw)
+    eye = lambda g: P('Block', [3.0 / 0.96, 3.0 / 0.92, 0.04], [0, 5.1, -0.875], [40, 30, 60], transp=1, text={'text': '', 'image': '/shared/marks/mark_enigmata.png', 'bg': None, 'glow': g, 'res': 512})
+    M['stone7'] = [big('stone7'), eye(0.75)]
+    M['stone7_dead'] = [big('stone7_dead')]
+    M['stone7_broken'] = [big('stone7_low'), big('stone7_top', (2.7, 0.92, -2.3), (-86, 0, 24))] + [P('Rock', [s, s * 0.7, s * 0.9], [x, s * 0.25, z], [172, 164, 154], 'Slate', seed=k + 2, rot=[0, 40 * k, 0]) for k, (x, z, s) in enumerate(((-1.6, -1.5, 0.8), (-0.7, -2.3, 0.55), (2.6, -1.0, 0.7), (0.2, -3.9, 0.6), (3.1, -3.0, 0.9), (-2.3, -0.6, 0.5)))]
+    M['mark_light'] = [P('Ball', [0.46, 0.46, 0.46], [0, 0, 0], [140, 78, 255], 'Neon', nofog=True)]                 # story prop: glow {color: [84, 20, 255], i: 0, halo: 3.6}
+    M['sov_beam'] = [P('Cone', [90, 11, 11], [0, 45, 0], [255, 214, 170], 'Neon', rot=[0, 0, 90], sides=24, top=0.12, transp=0.86, nofog=True), P('Cone', [90, 5.5, 5.5], [0, 45, 0], [255, 232, 200], 'Neon', rot=[0, 0, 90], sides=20, top=0.12, transp=0.80, nofog=True)]
+
+    for path_ in ('destruction', 'hunt', 'erudition', 'preservation', 'abundance', 'harmony', 'enigmata'):      # the seven signs shining in the sky of long ago (origin = the middle, 16 across, front -Z)
+        M['sky_sign_' + path_] = [P('Block', [16 / 0.96, 16 / 0.92, 0.1], [0, 0, 0], [20, 20, 30], transp=1, nofog=True, noShadow=True, text={'text': '', 'image': f'/shared/marks/mark_{path_}.png', 'bg': None, 'glow': 0.75, 'res': 512})]
+
+
+    from p3_props import add_props
+    add_props(M, P)

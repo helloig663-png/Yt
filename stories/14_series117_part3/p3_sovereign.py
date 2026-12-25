@@ -1,5 +1,5 @@
 """The Destruction Sovereign, sculpted for close-ups as big as the sky (the figure of Parts 1-2, same design and proportions: symbol head, spiked halo, a robe of
-crystal folds full of stars, open arms with clawed hands). -> shared/sculpt.json 'sov_sky'. Run from the repo root: python3 stories/14_series117_part3/p3_sovereign.py
+crystal folds full of stars, open arms with clawed hands). -> shared/sculpt_sets.json 'sov_sky'. Run from the repo root: python3 stories/14_series117_part3/p3_sovereign.py
 Pieces (unit = 10 studs of the 60-stud figure, origin = its feet): [0 dark folds, 1 blue folds, 2 pale folds, 3 ember folds, 4 arms, 5 glowing cracks in the arms, 6 symbol, 7 its white-hot core]"""
 import math
 import os
@@ -108,4 +108,4 @@ if __name__ == '__main__':
     for k in ('main', 'hot'):
         g = head(k)
         out.append(piece(lambda p, g=g: g(p + (0, HEAD_Y / U, 0)), (-1.35, -1.35, -0.16), (1.35, 1.35, 0.16), 0.014, G, smallest=20))
-    save({'sov_sky': out})
+    save({'sov_sky': out}, 'sculpt_sets.json')

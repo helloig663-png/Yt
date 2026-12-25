@@ -1,4 +1,4 @@
-"""Series 117 Part 3: sculpted pieces for props and places -> shared/sculpt.json (part shape 'Sculpt'). Run from the repo root: python3 stories/14_series117_part3/p3_sculpts.py [name ...]
+"""Series 117 Part 3: sculpted pieces for props and places -> shared/sculpt_sets.json (part shape 'Sculpt'). Run from the repo root: python3 stories/14_series117_part3/p3_sculpts.py [name ...]
   hunter_bow = [black twisted wood, horn tips, glowing carved lines]  grip at the origin, string toward +Z, arrows leave toward -Z"""
 import sys
 
@@ -143,4 +143,4 @@ if __name__ == '__main__':
     for k, f in JOBS.items():
         if not want or k in want:
             print(k); out[k] = f()
-    save(out)
+    save(out, 'sculpt_sets.json')

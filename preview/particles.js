@@ -41,6 +41,13 @@ const TYPES = {
   memory:   { n: 150, life: [1.1, 2.3], box: [0.5, 0.45, 0.5], vel: [0, 1.5, 0], jit: 0.9, drag: 1.2, turb: 0.35, tf: 2.4, size: [0.2, 0.08], var: 0.7, op: 1, fin: 0.1, fout: 0.18, add: 1, tex: 0, flick: 0.25, cols: [[1, 0.84, 0.42], [1, 0.95, 0.76], [1, 0.72, 0.36]], cols2: [[0.66, 0.38, 1]] },   // memories leaving someone's head: gold sparks rising, then pulled into the mark (to: a point / actor) and turning violet
   // Part 3: the followers of the Enigmata have no legs: they float on clouds of violet mist (spec.mist in the cast)
   wraith:   { n: 46, stick: true, life: [1.8, 3.6], ring: [0.2, 1.2], round: true, box: [0.35, 0.24, 0.35], vel: [0, -0.05, 0], jit: 0.16, out: 0.4, turb: 0.45, tf: 1.1, size: [1.1, 3.0], var: 0.35, op: 0.9, fin: 0.22, fout: 0.5, add: 0.1, tex: 1, spin: 0.35, cols: [[0.46, 0.26, 0.86], [0.33, 0.16, 0.70], [0.64, 0.46, 1.0], [0.40, 0.23, 0.80]] },
+  // user, Part 3: "also add some particle system". when: 'red' | 'night' | 'day' = only while that light is on
+  ash:      { n: 170, life: [6, 11], box: [18, 8, 14], vel: [0.5, -0.85, 0.15], jit: 0.35, turb: 1.0, tf: 1.1, size: [0.13, 0.13], var: 0.6, op: 0.92, fin: 0.1, fout: 0.15, add: 0, tex: 4, tumble: 2.6, cols: [[0.13, 0.1, 0.1], [0.24, 0.2, 0.2], [0.07, 0.055, 0.06], [0.34, 0.28, 0.27]] },
+  cinders:  { n: 80, life: [4, 8], box: [18, 7, 14], vel: [0.65, -0.75, 0.2], jit: 0.45, turb: 0.9, tf: 1.4, size: [0.11, 0.035], var: 0.65, op: 1, fin: 0.1, fout: 0.4, add: 1, tex: 0, flick: 0.6, cols: [[1, 0.4, 0.08], [1, 0.6, 0.18], [1, 0.25, 0.05]] },
+  spores:   { n: 70, life: [6, 11], box: [12, 4, 10], vel: [0.05, 0.1, 0], jit: 0.1, turb: 0.6, tf: 0.5, size: [0.07, 0.05], var: 0.6, op: 0.8, fin: 0.25, fout: 0.3, add: 1, tex: 0, flick: 0.3, cols: [[0.6, 0.86, 0.92], [0.5, 0.7, 1], [0.8, 0.92, 0.72]] },
+  wisp:     { n: 4, life: [60, 60], orbit: 1.6, box: [0.4, 0.7, 0.4], vel: [0, 0, 0], jit: 0, size: [0.62, 0.62], var: 0.35, op: 0.6, fin: 0, fout: 0, add: 1, tex: 0, flick: 0.35, cols: [[0.36, 0.7, 1], [0.5, 0.95, 0.82]] },
+  papers:   { n: 22, life: [2.6, 4.4], box: [2.4, 1.2, 6], vel: [0.2, 0.55, -3.4], jit: 1.1, turb: 1.3, tf: 1.7, size: [0.42, 0.42], var: 0.25, op: 1, fin: 0.04, fout: 0.08, add: 0, tex: 3, tumble: 4.2, cols: [[0.95, 0.9, 0.78], [0.88, 0.82, 0.68], [0.98, 0.95, 0.88]] },
+  splinters:{ n: 90, burst: true, life: [0.7, 1.7], box: [1.6, 2.6, 0.3], vel: [0, 3.0, 9.0], jit: 5.5, g: -16, drag: 0.7, size: [0.13, 0.1], var: 0.6, stretch: 0.03, op: 1, fin: 0.01, fout: 0.2, add: 0, tex: 5, cols: [[0.45, 0.28, 0.16], [0.62, 0.42, 0.26], [0.3, 0.18, 0.1]] },
   glassfog: { n: 26, burst: true, life: [6, 7], box: [0.42, 0.3, 0.005], vel: [0, 0, 0], jit: 0, size: [0.25, 0.8], var: 0.4, grow: 0.5, op: 0.1, fin: 0.05, fout: 0.4, add: 0.1, tex: 1, cols: [[0.9, 0.94, 1]] },
 };
 
@@ -135,6 +142,7 @@ export function createParticles(scene, story, api, standing = []) {
         const gu = e.grow ? 1 - Math.exp(-age / e.grow) : u, S = mix(e.size[0], e.size[1], gu) * (1 + (R(18) - 0.5) * 2 * e.var) * (e.scale || 1);
         let op = e.op * (e.fin ? cl(u / e.fin) : 1) * (e.fout ? cl((1 - u) / e.fout) : 1);
         if (e.fade) op *= cl(lt / e.fade) * cl((e.d - lt) / e.fade);
+        if (e.when) { const L = api.light(); op *= e.when === 'red' ? cl((L.red || 0) * (e.dark ? L.night * 2 : 1)) : e.when === 'night' ? cl(L.night * 1.6 - 0.3) : 1 - cl(L.night + (L.red || 0)); }
         if (e.flick) op *= 1 - e.flick * (0.5 + 0.5 * Math.sin(t * 23 + R(19) * 40)) * (0.6 + 0.4 * Math.sin(t * 41 + R(20) * 60));
         if (op < 0.004 || S <= 0) continue;
         let w = S, h = S * (e.flat || 1), rot = e.spin ? R(21) * TAU + (R(22) - 0.5) * 2 * e.spin * age : 0, br = 1, dx = 0, dY = 0, dz = 0;

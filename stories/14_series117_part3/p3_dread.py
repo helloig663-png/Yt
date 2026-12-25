@@ -1,4 +1,4 @@
-"""Sculpted horrors for the forest (user: "make the forest more intimidating") -> shared/sculpt.json. Run from the repo root: python3 stories/14_series117_part3/p3_dread.py [name ...]
+"""Sculpted horrors for the forest (user: "make the forest more intimidating") -> shared/sculpt_sets.json. Run from the repo root: python3 stories/14_series117_part3/p3_dread.py [name ...]
 All stand on y 0, front -Z.
   dread_tree  3 dead trees, 4 units tall: trunks wrung like cloth, bare branches ending in claws, hollows that nearly make a face
   maw         the way in: two trees grown together over the path into a face, the path runs into its open mouth (roots for teeth). 5.2 wide, mouth 2.3 wide
@@ -179,4 +179,4 @@ if __name__ == '__main__':
     for k, f in JOBS.items():
         if not want or k in want:
             print(k); out[k] = f()
-    save(out)
+    save(out, 'sculpt_sets.json')

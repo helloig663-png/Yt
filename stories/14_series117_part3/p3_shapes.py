@@ -1,4 +1,4 @@
-"""Sculpted pieces for the Part 3 sets and props -> shared/sculpt.json. Run from the repo root: python3 stories/14_series117_part3/p3_shapes.py [name ...]
+"""Sculpted pieces for the Part 3 sets and props -> shared/sculpt_sets.json. Run from the repo root: python3 stories/14_series117_part3/p3_shapes.py [name ...]
   p3_roof    a steep hipped roof, unit box -1..1, courses of real shingles (size = half width, half height, half depth)      p3_hat   the same for a round turret
   silver_key = [0 metal, 1 the stone]      light_claw = [0 shell, 1 hot core]      dust_cloth = [0 hanging, 1 a heap]"""
 import math
@@ -128,7 +128,9 @@ def dust_cloth():
         x, y, z = p.T
         low = -2.75 + 0.34 * np.sin(x * 1.25 + 0.7) + 0.12 * np.sin(x * 4.1)
         dn = np.clip((2.3 - y) / 5.0, 0, 1)
-        f = 0.05 + 0.16 * dn * (0.5 + 0.5 * np.sin(x * 3.1 + 1.1 * np.sin(y * 0.7) + 0.6)) + 0.05 * crease(x * 2.2 + y * 0.9) + 0.05 * crease(-x * 1.9 + y * 1.3 + 1)
+        hang_ = 0.5 + 0.5 * np.sin(x * 2.7 + 0.8 * np.sin(y * 0.55) + 0.6)
+        sag = 1.55 - 1.0 * (1 - (x / 3.3) ** 2)                                                         # the cloth sags between the two corners it hangs from
+        f = 0.05 + 0.24 * dn ** 0.8 * hang_ ** 1.6 + 0.10 * np.exp(-((y - sag) / 0.2) ** 2) + 0.07 * np.exp(-((y - sag + 0.75) / 0.28) ** 2) + 0.03 * np.sin(x * 6.3 + y * 1.1) * dn
         corner = 0.3 * np.exp(-((np.abs(x) - 3.05) / 0.35) ** 2) * sm(2.4, 1.2, y)
         zs = -(0.34 + f + corner)
         sheet = np.maximum(np.abs(z - zs) * 0.8 - 0.045, np.maximum(np.abs(x) - 3.36 - 0.06 * np.sin(y * 2.4), low - y))
@@ -151,4 +153,4 @@ if __name__ == '__main__':
     for k, f in JOBS.items():
         if not want or k in want:
             print(k); out[k] = f()
-    save(out)
+    save(out, 'sculpt_sets.json')
