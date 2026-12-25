@@ -746,3 +746,17 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - First pictures that failed: light so strong that the hero vanished in it (keep the beams at half, the figure dark against them); particles too small and too far away to see (use `field`); a camera inside a branch; a prop floating in front of
   a face; fx of one view leaking into the next (start them at the view's own time); two faces of a prop in one plane.
 - Checks that found something: `qa_zfight.mjs` on the places stories (belts, a quiver, candle dish, book rows), `qa_floating.py <map> --skip FaintStar,...` (a lamp ball, two old hedges).
+
+## Session: Series 117 Part 3 (video)
+- **Speed of the voice is chosen per take:** this take was read faster, so 1.35x (not 1.4x) was enough: 3.75 words a second, Part 1 had 3.72, Part 2 3.43. Compare words per second with the last parts before picking the number.
+- **Cut the map into regions** (`regions.py`: front, back, tower, hallway ...): a renderer that loads only what it films needs about half the memory and is much faster. The full render of 2985 frames took about 1 hour with 4 renderers.
+  4 renderers + a test sheet at the same time ran out of memory: with a render going, look at finished frames with `film.py` only.
+- **A lamp inside a hidden prop used to keep shining** (at the map's origin, or where it was last seen): white glare on the ground, wrong light on faces. The engine now skips lamps whose prop is hidden. If something is lit and nobody knows
+  why: `node tools/lights_at.mjs <story.json> <t>` lists every light that burns at that moment.
+- When a lamp prop is hidden the scene gets darker than on the sheets made before the fix: give the scene its own light on purpose (`plight`, `dlight`).
+- **Look at first, middle and last frame of every finished shot** (`film.py out.jpg S01,S02 3`). Only found there: the camera backing into a wall (a white flash of a third of a second), Draven running through the camera, the cut-off end of a
+  floating arm, one kid's back filling the picture, only three of six kids in frame, an arm in front of the hunters. Middle frames alone looked fine.
+- "Everyone has a mark" = all six kids in frame, whole, at the END of the shot too (9:16 is narrow: put them in a bow and pull the camera back, do not stand them in a line).
+- When a shot is about somebody ("just like Ren had stood in front of Milo"), both must be readable in it. Moving one out of the way must not push them out of the picture.
+- A strong coloured lamp close to a face changes the skin (purple headmaster): keep it 3+ studs away and add a warm light.
+- Music level measured again: 0.55 = 15 dB under this voice (`tools/mix_levels.py`).
