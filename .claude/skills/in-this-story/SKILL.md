@@ -132,6 +132,10 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
    and put it as **the first frame only** (1 frame, 1/30 s) at the very start, so it can be chosen as the Shorts
    thumbnail. The voice and captions start right after it. Render candidates **without captions** and pick the one that
    shows the hook (story 06: the glowing jar with its price tag).
+   **Never spoil the story (user rule):** the thumbnail shows the QUESTION, not the answer. No twist, no ending, no face or effect that only makes sense after the twist. Test: could a new viewer
+   guess the twist from it? Then pick another. One big face with a feeling + the mysterious thing glowing + whoever threatens the hero behind works (Series 117 Part 2: the glowing bandaged hand).
+   Stage it on its own (`stories/13_series117_part2/thumb.py`), look at it 200 px wide too, and check that nothing in the background sits on a head. To change only the thumbnail of a finished
+   video: `tools/swap_thumb.sh <video> <thumb.jpg> <out>` (15 s, the rest is copied bit for bit).
 
 10. **Send the video** (SendUserFile, display: render) and ask if anything should be corrected or changed.
     Then commit and push.

@@ -723,3 +723,8 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Before `git add -A` add the new video files to `.gitignore`: a file over 100 MB blocks the push.
 - **The look upgrades are standard now** (user, after Part 2: "save everything, like instanced foliage etc"): start every new map from `tools/look_kit.py`, never from a plain old generator.
 - **A picture of a set shows the WHOLE set** (user: "make all 6 paths visible"): when the line or the board is about N things, all N are in frame, readable, from the first frame of the shot to the last. A wide thing in 9:16 needs a wide lens (75-78 deg) from inside the room; stand the hero nearer to the camera so they stay big, and look down an aisle so no desk hides them.
+
+## After Series 117 Part 2 (thumbnail) and Part 3 (script)
+- **"Can u change the thumbnail of last part? Because it kinda spoiled the story away":** it showed Kai's blank eyes and the memories flying into Ren's mark = the twist. A thumbnail asks a question and never
+  answers it. New one: Ren shielding the glowing bandaged hand, Draven and Mr Sable staring from behind.
+- For a glow to look violet instead of white: tint the glowing thing itself (cloth, skin) and keep lamps next to it weak (`i` 1-3 within 3 studs); strong lamps close up wash everything out.

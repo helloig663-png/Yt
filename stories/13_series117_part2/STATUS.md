@@ -8,3 +8,4 @@
 - **v1 sent to the user** (106.3 s, 154 MB, stays local): flashback look on the recap and on Draven's memory (user), thumbnail `thumb.jpg` (Kai's blank eyes + Ren's blazing mark, from `thumb.py`), music 0.46 = 14.9 dB under the voice, peak -1.0 dBFS.
 - **v2 sent** (user: "at the blackboard scene, can u make all 6 paths visible in camera"): S10 filmed wide down the aisle, Ren nearer at (CX - 3.3, 7.9); S11 unchanged. Peak -1.3 dBFS.
 - **FINISHED: v2 approved by the user ("Part 2 is finished, save everything").** A smaller copy of the video is in git: `renders/13_series117_part2_save.mp4`; the full-quality file (154 MB) was sent to the user.
+- **v3 = v2 with a new thumbnail** (user: the old one spoiled the story): only the first frame changed (`tools/swap_thumb.sh`), checked frame by frame. `renders/13_series117_part2_save.mp4` has it too.
