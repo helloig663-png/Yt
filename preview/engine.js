@@ -2178,16 +2178,18 @@ export async function init() {
     l.shadow.camera.near = 1.1; l.shadow.bias = -0.004; l.shadow.normalBias = 0.06; l.shadow.radius = 3; scene.add(l); rigs.push(l);
   }
   const _wp = new THREE.Vector3();
+  const lampOn = (l) => { for (let q = l.parent; q; q = q.parent) if (!q.visible) return false; return true; };   // a lamp inside a hidden prop is off (its place is stale: the origin, or where it was last seen)
   function pickShadowLamps(shot, t) {
     let pick = lampPick.get(shot);
     if (!pick) {
       const L0 = resolveLook(shot.from.look, t).lerp(resolveLook(shot.to.look, t), 0.5);
-      pick = pointLights.map((l) => { l.updateWorldMatrix(true, false); const d = _wp.setFromMatrixPosition(l.matrixWorld).distanceTo(L0); return [l.intensity * Math.max(0, 1 - d / (l.distance || 60)) ** 2 / (d + 3), l]; }).filter((q) => q[0] > 0.02).sort((a, b) => b[0] - a[0]).slice(0, rigs.length).map((q) => q[1]);
+      pick = pointLights.filter((l) => window.GHOSTS || lampOn(l)).map((l) => { l.updateWorldMatrix(true, false); const d = _wp.setFromMatrixPosition(l.matrixWorld).distanceTo(L0); return [l.intensity * Math.max(0, 1 - d / (l.distance || 60)) ** 2 / (d + 3), l]; }).filter((q) => q[0] > 0.02).sort((a, b) => b[0] - a[0]).slice(0, rigs.length).map((q) => q[1]);
       lampPick.set(shot, pick);
     }
     rigs.forEach((r, i) => {
       const l = pick[i]; r.userData.of = l || null;
-      if (!l || !(l.intensity > 0)) { r.intensity = 0; r.userData.of = null; return; }
+      r.userData.ghost = !!l && !lampOn(l);
+      if (!l || !(l.intensity > 0) || (r.userData.ghost && !window.GHOSTS)) { r.intensity = 0; r.userData.of = null; return; }
       r.position.setFromMatrixPosition(l.matrixWorld); r.position.y += 0.75;           // out of its own cup or holder
       r.color.copy(l.color); r.intensity = l.intensity; r.distance = l.distance; r.decay = l.decay; r.shadow.camera.far = l.distance || 60; r.shadow.camera.updateProjectionMatrix();
     });

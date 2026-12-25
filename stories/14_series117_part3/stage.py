@@ -45,6 +45,7 @@ prop('plight', 'chalk_dot', scale=0.01, glow={'color': [255, 226, 196], 'i': 16,
 prop('olight', 'chalk_dot', scale=0.01, glow={'color': [255, 130, 60], 'i': 12, 'r': 12, 'y': 0, 'halo': 0})        # a burning mark lighting a face
 prop('vlight', 'chalk_dot', scale=0.01, glow={'color': [150, 96, 255], 'i': 26, 'r': 12, 'y': 0, 'halo': 0})        # violet, in the dark passage
 prop('mlight', 'chalk_dot', scale=0.01, glow={'color': [150, 184, 255], 'i': 40, 'r': 34, 'y': 0, 'halo': 0})       # the moon on the hunters
+prop('dlight', 'chalk_dot', scale=0.01, glow={'color': [255, 140, 60], 'i': 30, 'r': 26, 'y': 0, 'halo': 0})      # the fire in the broken doorway
 # ---- the god over the castle (he only shows himself when he speaks)
 prop('sov', 'sky_sovereign', [0, -96, 152], scale=5.0)
 prop('sov2', 'sky_sovereign', [-6, -104, -46], yaw=180, scale=5.0)          # the same god seen from the lawn: over the castle, looking down at the forest

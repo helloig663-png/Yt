@@ -3,13 +3,13 @@ PACK = ['smash1', 'smash2', 's_dest3', 'c3', 'c4', 'c10', 'c15', 'c16']         
 # ================================================================ 0. In this world, everyone is born with a mark that gives them a power
 t = 0.0
 act(0, 'meteors', k=0, d=0.01); act(0, 'eyes', on=True); lamps(0, 0)
-ROW = [('archer', 'hunt', 0.0, -1.0), ('smash1', 'destruction', -4.7, 2.0), ('reader', 'erudition', 4.7, 2.0), ('pres', 'preservation', -9.2, 5.2), ('healer', 'abundance', 9.2, 5.2), ('s_harm2', 'harmony', 0.2, 6.0)]
+ROW = [('archer', 'hunt', 2.2, -1.4), ('smash1', 'destruction', -2.4, -1.0), ('reader', 'erudition', 5.6, 2.6), ('pres', 'preservation', -5.8, 2.8), ('healer', 'abundance', 9.0, 6.2), ('s_harm2', 'harmony', -9.2, 6.4)]
 for k, (who, pth, x, z) in enumerate(ROW):
     place(t, who, x, z, 0); face(t, who, 'happy' if k else 'smile')
     tk = 0.02 + 0.13 * k
     anim(tk, who, 'raise_mark', 3.0, arms=True)
     ps(tk + 0.05, 2.6, 'enigma', MARK(who), n=30, cols=[c01(PC[pth]), [1, 1, 1]], start=True); fx(tk + 0.1, 'sparkle')
-shot('S01 In this world, everyone is born with a mark (from one glowing arm back to all six, the castle behind them)', t, cam([3.6, 4.0, -6.6], [1.9, 4.3, 0.0]), cam([0.6, 5.4, -17.4], [0.2, 6.2, 6.0]), fov=(50, 60), ease='out')
+shot('S01 In this world, everyone is born with a mark (from one glowing arm back to all six, the castle behind them)', t, cam([5.6, 4.0, -7.2], [4.0, 4.3, 0.0]), cam([0.4, 5.6, -20.5], [0.1, 6.4, 6.0]), fov=(50, 66), ease='out')
 t = W(0, 'gives') - 0.05
 clear(t); lamps(t, 1)
 PB, SB = (X1 + 4.4, 1.4), (X1 - 1.6, 1.4)
@@ -268,6 +268,7 @@ tl = W(16, 'locked') - 0.05
 limb(tl, 'odoor', 'bar', [0, 0, 0], d=0.2, ease='in'); fx(tl + 0.16, 'thunk'); slide(tl + 0.22, 'odoor', 'bolt1', [0, 0, 0], 0.12); slide(tl + 0.4, 'odoor', 'bolt2', [0, 0, 0], 0.12); fx(tl + 0.3, 'deadbolt'); fx(tl + 0.48, 'deadbolt')
 pose(tl, 'sable', 1.4, 0.12, rSx=1.75, rSz=-0.3, lSx=0.4)
 shot('S17 The headmaster locked the door (the bar drops, two bolts slam home)', t, cam([OX + 2.6, OF + 5.6, 116.0], [OX - 0.4, OF + 4.7, 104.0]), cam([OX + 1.8, OF + 5.1, 113.4], [OX + 0.1, OF + 4.5, 104.0]), fov=(56, 49), ease='inout')
+pplace(t, 'plight', [OX + 0.8, OF + 7.4, 112.0])
 t = W(16, 'and') - 0.05
 clear(t); show(t, 'cloth')
 SP, RP = (OX - 7.6, 112.6), (OX - 4.6, 117.6)
@@ -408,6 +409,7 @@ place(t, 'ren_bandaged', *RK, 272, HO); face(t, 'ren_bandaged', 'shock'); pose(t
 pplace(t, 'key', [OX - 0.95, OF + 4.35, 117.55], yaw=-24, scale=0.8); ps(t, 1.2, 'enigma', [OX - 0.95, OF + 4.7, 117.5], n=40); fx(t + 0.05, 'ding')
 shot('S25 "This opens it." (the key in his hand)', t, cam([OX + 2.0, OF + 5.8, 112.0], [OX - 1.6, OF + 4.4, 117.8]), cam([OX + 1.7, OF + 5.6, 112.8], [OX - 1.5, OF + 4.5, 117.8]), fov=(46, 41), ease='drift')
 t = S(26) - 0.05
+pplace(t, 'plight', [OX - 1.6, OF + 6.8, 114.6]); grade(t, 'auto')
 talk(S(26) - 0.03, 'sable_nokey', E(26) - S(26) + 0.1); hide(t, 'key')
 place(t, 'ren_bandaged', OX - 1.4, 118.0, 270, HO); place(t, 'sable_nokey', OX + 1.9, 118.1, 90, HO); face(t, 'sable_nokey', 'angry'); pose(t, 'sable_nokey', 1.6, 0.08, rSx=1.42, rSz=0.12, lSx=1.42, lSz=-0.12, leanX=-0.06)
 kick(t + 0.05, 0.25, 0.2); fx(t, 'heartbeat')
@@ -440,7 +442,7 @@ t = S(28) - 0.05
 clear(t)
 place(t, 'ren_bandaged', OX + 2.4, 122.9, 4, HO); face(t, 'ren_bandaged', 'scared'); pose(t, 'ren_bandaged', 4.0, 0.01, rSx=1.5, rSz=-0.35, neckX=0.1, leanX=0.1)
 pplace(t, 'claw', [OX - 1.2, OF + 5.0, 99.0], yaw=2, scale=1.9, pitch=-4, roll=0); pmove(t, 'claw', [OX + 1.7, OF + 6.8, 107.2], W(28, 'and') - t + 0.5, yaw=20, ease='out', pitch=-17); rate(t, 0.01, 0.42); rate(W(28, 'and') + 0.3, 0.3, 0.9)
-ps(t, 7.0, 'embers', [OX, OF + 4, 108], n=130, box=[4, 3.5, 5], vel=[0.2, 1.0, 3.0], size=[0.12, 0.04]); fx(t, 'firewind'); fx(t + 3.0, 'firewind'); fx(t + 0.2, 'roar'); kick(t, 0.5, 1.6)
+pplace(t, 'dlight', [OX, OF + 4.6, 104.12]); ps(t, 7.0, 'embers', [OX, OF + 4, 108], n=130, box=[4, 3.5, 5], vel=[0.2, 1.0, 3.0], size=[0.12, 0.04]); fx(t, 'firewind'); fx(t + 3.0, 'firewind'); fx(t + 0.2, 'roar'); kick(t, 0.5, 1.6)
 ts = W(28, 'and') - 0.04
 shot("S28 The Destruction Sovereign's light poured into the room (a hand of light reaches in through the doorway)", t, cam([OX - 3.0, OF + 2.6, 120.6], [OX + 0.4, OF + 5.8, 104.0]), cam([OX - 2.0, OF + 2.6, 118.0], [OX + 0.5, OF + 6.2, 104.0]), fov=(66, 62), ease='inout')
 place(ts, 'sable_nokey', OX - 3.4, 114.6, 340, HO); face(ts, 'sable_nokey', 'angry'); walk(ts, 'sable_nokey', OX, 113.4, 8.0, yaw=0); ta_ = W(28, 'arms') - 0.12
@@ -452,10 +454,10 @@ t = W(28, 'just') - 0.05
 clear(t); lamps(t, 0); light(t, 'day'); grade(t, 'recap'); flashback(t, True); hide(t, 'wall'); show(t, 'rubble'); PON.add('rubble')
 pplace(t, 'mon', [0, 0.2, -156], yaw=180); limb(t, 'mon', 'jaw', [-26, 0, 0], d=0.01); limb(t, 'mon', 'armR', [60, 0, 0], d=0.01); limb(t + 0.1, 'mon', 'armR', [108, 0, 0], d=1.2, ease='out')
 place(t, 'ren', *REN_STAND, 0); face(t, 'ren', 'angry'); anim(t, 'ren', 'arms_out', S(29) - t, arms=True); attach(t, 'broom', 'ren', **BROOM_ARMOUT)
-place(t, 'milo', 3.5, -131.8, 0); face(t, 'milo', 'cry'); pose(t, 'milo', 6.0, 0.01, rSx=1.5, rSz=-0.35, neckX=0.12, leanX=0.1)
+place(t, 'milo', 4.5, -131.6, 0); face(t, 'milo', 'cry'); pose(t, 'milo', 6.0, 0.01, rSx=0.3, lSx=0.3, neckX=0.12)
 fx(t, 'heartbeat')
 tr2 = W(28, 'Ren', 1) + 0.18
-shot('S28d ...just like Ren had stood in front of Milo (the arena, the same picture: from behind Milo, Ren with his arms spread, the claw above him)', t, cam([1.0, 2.0, -122.6], [2.3, 6.4, -150.0]), cam([1.5, 1.8, -124.6], [2.4, 7.4, -150.0]), fov=(66, 62), ease='inout')
+shot('S28d ...just like Ren had stood in front of Milo (the arena, the same picture: from behind Milo, Ren with his arms spread, the claw above him)', t, cam([0.6, 2.6, -123.0], [2.4, 5.8, -150.0]), cam([1.0, 2.4, -125.0], [2.5, 6.6, -150.0]), fov=(62, 58), ease='inout')
 pass
 
 # ================================================================ 29. "Go!"
@@ -465,7 +467,7 @@ talk(S(29) - 0.04, 'sable_nokey', E(29) - S(29) + 0.16)
 place(t, 'sable_nokey', OX, 113.4, 0, HO); face(t, 'sable_nokey', 'angry'); pose(t, 'sable_nokey', 2.0, 0.01, rSz=1.5, lSz=-1.3, neckY=1.05, twist=0.2)
 place(t, 'ren_bandaged', OX - 2.6, 121.4, 330, HO); face(t, 'ren_bandaged', 'cry')
 pplace(t, 'claw', [OX + 1.6, OF + 6.9, 107.4], yaw=20, scale=1.6, pitch=-17)
-ps(t, 2.0, 'embers', [OX, OF + 4, 108], n=130, box=[4, 3.5, 5], vel=[0.2, 1.0, 3.0], size=[0.12, 0.04]); kick(S(29), 0.9, 0.4); fx(S(29) - 0.05, 'whoosh'); fx(t, 'heartbeat')
+pplace(t, 'dlight', [OX, OF + 4.6, 104.12]); ps(t, 2.0, 'embers', [OX, OF + 4, 108], n=130, box=[4, 3.5, 5], vel=[0.2, 1.0, 3.0], size=[0.12, 0.04]); kick(S(29), 0.9, 0.4); fx(S(29) - 0.05, 'whoosh'); fx(t, 'heartbeat')
 shot('S29 "Go!" (over his shoulder, shouting)', t, cam([OX - 5.0, OF + 6.7, 111.0], A('sable_nokey', 4.9)), cam([OX - 4.2, OF + 6.5, 111.4], A('sable_nokey', 4.95)), fov=(44, 36), ease='snap')
 
 # ================================================================ 30. Ren jumped out the window and ran for the trees.
@@ -558,7 +560,7 @@ BX = [OX + 1.0, 9.0, CZ + 9.0]                                            # a bo
 pplace(tbw, 'bowr_stag', BX, yaw=0, scale=1.0); Pp(tbw, 'model', 'bowr_stag', model='hunter_bow_drawn'); Pp(tbw + 0.05, 'wobble', 'bowr_stag', amp=0.8, d=0.9); pplace(tbw, 'mlight', [BX[0] + 3.0, BX[1] + 4.0, BX[2] - 2.0], scale=0.01)
 shot('S39b ...being pulled tight (so close: a string like a wire, embers in black wood)', tbw, cam([BX[0] + 3.6, BX[1] + 1.2, BX[2] + 1.4], [BX[0], BX[1] + 1.7, BX[2] + 0.7]), cam([BX[0] + 3.0, BX[1] + 1.5, BX[2] + 1.8], [BX[0], BX[1] + 1.5, BX[2] + 1.1]), fov=(46, 40), ease='drift')
 ts2 = W(39, 'somewhere') - 0.06
-pose(ts2, 'ren_bandaged', 5.0, 0.6, neckX=0.35, neckY=0.15, rSx=0.3, lSx=0.3); hide(ts2, 'bowr_stag'); hide(ts2, 'mlight'); light(ts2, 'forestdark'); light(S(40) - 0.05, 'forestnight')
+pose(ts2, 'ren_bandaged', 5.0, 0.6, neckX=0.35, neckY=0.15, rSx=0.3, lSx=0.3); hide(ts2, 'bowr_stag'); light(ts2, 'forestdark'); light(S(40) - 0.05, 'forestnight')
 shot('S39c ...somewhere in the dark above him (over the hunter\'s shoulder: Ren far below)', ts2, cam([sgx - 4.4, sgy + 7.0, sgz - 2.6], [CL[0] - 0.6, 2.4, CL[1] + 0.6]), cam([sgx - 4.0, sgy + 6.7, sgz - 2.0], [CL[0] - 0.4, 2.6, CL[1] + 0.8]), fov=(56, 48), ease='inout')
 
 # ================================================================ 40. The Destruction Sovereign hadn't only called the Destruction kids.
@@ -566,6 +568,7 @@ t = S(40) - 0.05
 place(t, 'ren_bandaged', OX + 0.3, CZ + 2.6, 4, HG); face(t, 'ren_bandaged', 'shock'); pose(t, 'ren_bandaged', 8.0, 0.4, neckX=0.35, rSx=0.3, lSx=0.3)
 fx(t, 'rumble'); fx(t + 0.2, 'riser')
 tk2 = W(40, 'called') - 0.05
+place(tk2, 'ren_bandaged', OFF[0], OFF[1], 0)
 shot("S40 The Destruction Sovereign hadn't only (Ren lifts his head; embers glow in the branches over him)", t, cam([OX - 2.6, 3.6, CZ - 5.0], A('ren_bandaged', 4.8)), cam([OX - 2.0, 2.6, CZ - 3.8], A('ren_bandaged', 5.0)), fov=(50, 42), ease='inout')
 shot('S40b ...called the Destruction kids (up through the claws of the trees: one mask, then the next)', tk2, cam([OX - 2.0, 2.4, CZ + 8.0], [OX - 1.2, 11.0, CZ - 8.0]), cam([OX - 1.4, 2.6, CZ + 6.6], [OX - 1.0, 11.4, CZ - 8.0]), fov=(56, 48), ease='inout')
 
