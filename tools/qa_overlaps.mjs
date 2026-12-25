@@ -10,8 +10,9 @@ page.on('console', (m) => { if (m.type() === 'error') console.error('[page]', m.
 await page.goto(`http://127.0.0.1:${server.address().port}/preview/index.html?story=${encodeURIComponent(process.argv[2])}`);
 await page.waitForFunction(() => window.ready || window.initError, null, { timeout: 120000 });
 await page.evaluate(() => { window.noDraw = true; });
-const [t0, t1, step] = process.argv.slice(3).map(Number);
-for (let t = t0; t < t1; t += step) {
+let T = [];                                                                   // or: story.json t 1.2,1.5,...  = exactly these times
+if (process.argv[3] === 't') T = process.argv[4].split(',').map(Number); else { const [t0, t1, step] = process.argv.slice(3).map(Number); for (let t = t0; t < t1; t += step) T.push(t); }
+for (const t of T) {
   await page.evaluate((tt) => window.renderFrame(tt), t);
   const o = await page.evaluate(() => window.qaOverlaps());
   if (o.length) console.log(t.toFixed(2), o.join('  '));

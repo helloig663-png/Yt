@@ -487,7 +487,7 @@ eni_boy = e_kid('Enigmata boy', 'the card reader of the seventh Path: eye cards 
                 long_robe() + sleeves(E_ROBE, 0.98, cuff=E_DARK, cuff_h=0.16)
                 + [ew(3, 'torso', E_CLOAK), glow_line('eni_wear', 4, 'torso'), ew(19, 'torso', E_CLOAK), ew(20, 'torso', E_LINE)] + e_clasp()
                 + [ring('torso', [92, 62, 44], -0.84, h=0.24, grow=0.2, w=2.0), _p('torso', [0.34, 0.3, 0.06], [0, -0.84, -0.7], c=SILVER, shiny=True), _p('torso', [0.19, 0.15, 0.03], [0, -0.84, -0.735], c=[60, 40, 30])]
-                + [_p('hips', [0.4, 0.46, 0.24], [0.86, -0.24, -0.84], rot=[10, 0, -4], c=[108, 74, 50]), _p('hips', [0.43, 0.2, 0.3], [0.86, -0.1, -0.872], rot=[10, 0, -4], c=[80, 54, 38])]                       # the card pouch, two cards sticking out
+                + [_p('hips', [0.4, 0.46, 0.24], [0.86, -0.24, -0.84], rot=[10, 0, -4], c=[108, 74, 50]), _p('hips', [0.44, 0.25, 0.32], [0.86, -0.09, -0.872], rot=[10, 0, -4], c=[80, 54, 38])]                       # the card pouch, two cards sticking out
                 + [_p('hips', [0.26, 0.34, 0.012], [0.8 + 0.1 * k, 0.1 + 0.03 * k, -0.8 - 0.02 * k], rot=[8, 0, 8 - 22 * k], c=[222, 208, 255], shape='decal', img='/shared/marks/eye_card.png') for k in range(2)]
                 + [sculpted('head', 0, E_CREAM, ref='eni_mask', **_mp), {**sculpted('head', 1, E_DARK, ref='eni_mask', **_mp)}, glow_line('eni_mask', 2, 'head', 0.6, [138, 84, 240], **_mp)]                          # the cream mask, tied on with a ribbon
                 )
@@ -505,7 +505,7 @@ sable_boy = {"name": "Mr Sable as a boy", "role": "saw what happened to the seve
              "shirt": {"style": "long", "color": [220, 218, 226]}, "pants": {"style": "pants", "color": [40, 38, 52]}, "shoes": [30, 26, 30], "num": None,
              "layers": coat(ROBE, length=2.0, open_w=0.5) + lapels([88, 92, 116], 0.5, depth=1.45) + flat_collar(WHITE) + sleeves(ROBE, 2.06, cuff=SILVER, cuff_h=0.26) + skirt(ROBE, length=1.72, flare=6, top=0.12)
              + [sculpted('torso', 0, [48, 46, 78], ref='old_hood'), sculpted('torso', 1, [150, 152, 170], ref='old_hood')]
-             + [_p('torso', [0.1, 0.1, 0.05], [0, y, -0.5 - T - 0.02], c=SILVER, shape='ball', shiny=True) for y in (0.3, -0.05, -0.4)] + [ring('torso', [88, 92, 116], -0.84, h=0.22, grow=0.075, w=2.0)],
+             + [_p('torso', [0.1, 0.1, 0.05], [0, y, -0.5 - T - 0.02], c=SILVER, shape='ball', shiny=True) for y in (0.3, -0.05, -0.4)] + [ring('torso', [88, 92, 116], -0.84, h=0.22, grow=0.11, w=2.0)],
              "armSpread": 0.14, "scale": 0.78}
 
 A = {**HUNTERS, **OLD, "sable_boy": sable_boy, "ren": ren, "milo": milo, "draven": draven, "sable": sable, "sable_nokey": {**sable, "layers": [l for l in sable["layers"] if l not in key]}, "ren_marked": ren_marked, "pres": pres, "sable_pale": sable_pale, "kai": kai, "ren_bandaged": ren_bandaged, "ren_glow": ren_glow, **STUDENTS, **TEACHERS}

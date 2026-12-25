@@ -278,6 +278,36 @@ def sfx(name):
         dust = bandnoise(n, 400, 5000) * np.exp(-t * 1.2) * 0.12 * np.clip(t * 4, 0, 1)
         out = crack + boom * 1.0 + crumble + dust
         return out / np.abs(out).max() * 0.95
+    if name == 'explode':  # Series 117 Part 3: a door blown in by fire: a crack, a chest-deep boom that sinks, a roar of flame, splinters raining down
+        n, t = T(3.0)
+        crack = bandnoise(n, 900, 11000) * np.exp(-t * 34)
+        boom = np.sin(2 * np.pi * (62 * t - 11 * t ** 2 + 1.6 * t ** 3)) * np.exp(-t * 2.2) * 1.2 + bandnoise(n, 28, 160) * np.exp(-t * 2.6)
+        roar = bandnoise(n, 160, 2600) * np.exp(-t * 2.3) * np.clip(t * 9, 0, 1) * (0.75 + 0.25 * np.sin(2 * np.pi * 11 * t)) * 0.55
+        wood = np.zeros(n)
+        for k in range(46):
+            st = int((0.12 + rng.exponential(0.45)) * SR); m = int(rng.uniform(0.02, 0.07) * SR); tt = np.arange(m) / SR
+            if st + m < n: wood[st:st + m] += bandnoise(m, rng.uniform(300, 900), rng.uniform(2500, 6000)) * np.exp(-tt * 70) * rng.uniform(0.2, 0.6)
+        out = crack + boom + roar + wood * 0.6
+        return out / np.abs(out).max() * 0.98
+    if name == 'bowdraw':  # a bowstring pulled tight: dry little creaks that climb, the wood groaning under them
+        n, t = T(1.5); out = np.zeros(n); st = 0.03
+        while st < 1.32:                                         # creak after creak, closer together and higher
+            u = st / 1.4; m = int(0.05 * SR); tt = np.arange(m) / SR; f = 210 + 330 * u + rng.uniform(-12, 12); i = int(st * SR)
+            out[i:i + m] += (np.sin(2 * np.pi * f * tt) + 0.5 * np.sin(2 * np.pi * f * 2.76 * tt) + 0.35 * bandnoise(m, 900, 4200)) * np.exp(-tt * 75) * (0.35 + 0.5 * u); st += 0.085 - 0.05 * u + rng.uniform(-0.006, 0.006)
+        groan = np.sin(2 * np.pi * (88 * t + 16 * t ** 2)) * (0.5 + 0.5 * np.sin(2 * np.pi * 19 * t)) * np.clip(t * 2, 0, 1) * np.clip((1.45 - t) * 6, 0, 1) * 0.28
+        out = out + groan; return out / np.abs(out).max() * 0.8
+    if name == 'meteor':  # something burning falls across the sky, far away: a long sinking hiss
+        n, t = T(2.2); e = np.clip(t * 2.2, 0, 1) * np.clip((2.15 - t) * 1.2, 0, 1)
+        out = sweep_noise(2.2, 2600, 260, 0.7)[:n] * e; out = out / np.abs(out).max() + 0.35 * np.sin(2 * np.pi * (330 * t - 58 * t ** 2)) * e; return out / np.abs(out).max() * 0.4
+    if name == 'firewind':  # a storm of light and fire pouring through a doorway
+        n, t = T(4.2); e = np.clip(t * 4, 0, 1) * np.clip((4.1 - t) * 1.2, 0, 1)
+        out = bandnoise(n, 90, 900) * (0.7 + 0.3 * np.sin(2 * np.pi * 3.1 * t + 2 * np.sin(2 * np.pi * 0.7 * t))) * e + bandnoise(n, 1200, 6500) * (0.5 + 0.5 * np.sin(2 * np.pi * 7.3 * t)) * 0.22 * e
+        return out / np.abs(out).max() * 0.55
+    if name == 'godcall':  # a huge low brass-like swell: the Sovereign shows itself
+        n, t = T(2.4); e = np.clip(t * 7, 0, 1) * np.clip((2.35 - t) * 1.1, 0, 1); out = np.zeros(n)
+        for f, a in ((36.7, 1.0), (55.0, 0.8), (73.4, 0.7), (110.0, 0.45), (146.8, 0.25)):
+            for h in range(1, 6): out += a / h ** 1.25 * np.sin(2 * np.pi * f * h * t + 0.35 * np.sin(2 * np.pi * 5.2 * t) + h)
+        return np.tanh(out * e * 0.5) * 0.7
     if name == 'debris':  # stones bouncing and rolling to rest
         n, t = T(1.6); out = np.zeros(n)
         for k in range(22):
@@ -566,10 +596,13 @@ def main(path, with_music=True):
     with_music = with_music and story.get('bgm') != 'youtube'
     mix = music(dur) * 0.55 if with_music else np.zeros(n)
     fx = np.zeros(n + SR * 2)
-    for e in story['sfx']:
-        s = sfx(e['name'])
-        st = int(e['t'] * SR)
-        fx[st:st + len(s)] += s
+    for e in story['sfx']:                                       # {t, name, gain} or {t, file: 'a wav in the repo', gain}
+        if e.get('file'):
+            sr_, s = wavfile.read(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', e['file'])); assert sr_ == SR; s = s.astype(float) / 32767; s = s.mean(1) if s.ndim > 1 else s
+        else:
+            s = sfx(e['name'])
+        st = int(e['t'] * SR); s = s[:max(0, len(fx) - st)]
+        fx[st:st + len(s)] += s * e.get('gain', 1.0)
     for t in walk_steps(story):
         s = sfx('step'); st = int(t * SR)
         if st + len(s) < len(fx): fx[st:st + len(s)] += s
@@ -588,7 +621,7 @@ def export_sfx(story_path, out_dir):
     import tempfile
     story = json.load(open(story_path))
     os.makedirs(out_dir, exist_ok=True)
-    clips = {name: sfx(name) for name in sorted({e['name'] for e in story['sfx']})}
+    clips = {name: sfx(name) for name in sorted({e['name'] for e in story['sfx'] if e.get('name')})}
     clips['music_bed'] = music(story['duration']) * 0.9
     for name, s in clips.items():
         s = s / max(1e-6, np.abs(s).max()) * 0.9

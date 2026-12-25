@@ -1471,6 +1471,7 @@ export async function init() {
   PRESETS.altarnight = { ...PRESETS.night, sun: 0.7, amb: 0.85, fill: 0.3, exp: 1.35, env: 0.16 };   // under the stars: the fires and the glowing mark do the work
   // Series 117 Part 3: the forest beyond the academy. Black trunks against a thin blue mist, the moon low behind them, almost no fill: whatever glows carries the picture
   PRESETS.forestnight = { ...PRESETS.night, sun: 3.4, sunCol: new THREE.Color(0.46, 0.62, 1.0), sunDir: [-0.5, 0.62, 0.6], amb: 1.25, sky: new THREE.Color(0x5a7cb0), gnd: new THREE.Color(0x1c2a2c), fog: new THREE.Color(0.075, 0.125, 0.2), near: 7, far: 62, exp: 1.3, env: 0.1, fill: 0.5, lamps: 0 };
+  PRESETS.forestdark = { ...PRESETS.forestnight, fill: 0.1 };   // the same without the soft light on the camera: for shots past something close by (it would burn out)
   // the morning the sky turns red. redsky: the courtyard (looking at the castle); redback: behind the castle (looking back at it); redhall: indoors with real windows; redwood: the first trees, the burning sky behind
   PRESETS.redsky = { ...PRESETS.day, red: 1, eye: [0.02, 0.62, 0.78], sun: 1.6, sunCol: new THREE.Color(1.0, 0.46, 0.28), sunDir: [0.42, 0.62, -0.66], amb: 0.86, sky: new THREE.Color(0xd8685c), gnd: new THREE.Color(0x4a1c1c), fog: new THREE.Color(0.24, 0.028, 0.026), near: 80, far: 460, exp: 1.04, env: 0.1 };
   PRESETS.redback = { ...PRESETS.redsky, eye: [0.06, 0.55, -0.83], sun: 2.4, sunCol: new THREE.Color(1.0, 0.36, 0.2), sunDir: [-0.36, 0.5, -0.78], amb: 1.3, near: 60, far: 330 };
@@ -1485,7 +1486,7 @@ export async function init() {
   for (const p of Object.values(PRESETS)) { p.env = p.env ?? (p.night > 0.5 ? 0.13 : 0.42); if (PBR) p.amb *= 0.78; }
   for (const [n, k] of Object.entries({ redsky: 1, redback: 1, redhall: 1, redgreat: 1, redpass: 1, redwood: 0.8, office: 1 })) PRESETS[n].meteors = k;             // burning meteors fall through the red sky (meteors.js)
   // volumetric light: how much the air catches the sun (vol) and the lamps (volLamp)
-  const VOLS = { day: 0.05, softday: 0.05, dusk: 0.15, sunset: 0.15, night: 0.13, moon: 0.15, latenight: 0.13, hallday: 1.7, hallmoon: 3.6, towerdim: 1.8, altarnight: 0.12, forestnight: 0.17, redsky: 0.1, redback: 0.09, redhall: 3.4, redpass: 3.0, redgreat: 1.5, redwood: 0.26, office: 2.0, officeblast: 0.5, winter: 0.06, snownight: 0.12, goldstorm: 0.08 };   // thin in the open (it would only be fog), strong where walls and trees cut the light into beams
+  const VOLS = { day: 0.05, softday: 0.05, dusk: 0.15, sunset: 0.15, night: 0.13, moon: 0.15, latenight: 0.13, hallday: 1.7, hallmoon: 3.6, towerdim: 1.8, altarnight: 0.12, forestnight: 0.17, forestdark: 0.17, redsky: 0.1, redback: 0.09, redhall: 3.4, redpass: 3.0, redgreat: 1.5, redwood: 0.26, office: 2.0, officeblast: 0.5, winter: 0.06, snownight: 0.12, goldstorm: 0.08 };   // thin in the open (it would only be fog), strong where walls and trees cut the light into beams
   for (const [n, p] of Object.entries(PRESETS)) { p.vol = VOLS[n] ?? 0.12; p.volD = { office: 25, officeblast: 30, redhall: 70, redpass: 70, redgreat: 70, hallday: 70, hallmoon: 70, towerdim: 44 }[n] || 95; p.volLamp = p.night > 0.3 || /hall|office|tower|in$/.test(n) ? 1 : 0.25; }
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
   PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.latenight.mist = 0.35; PRESETS.sunset.mist = 0.2; PRESETS.hushnight.mist = 0.2; PRESETS.memoryin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
@@ -2168,7 +2169,7 @@ export async function init() {
   // every pixel pays for every point light, so lights whose reach does not touch the view are switched off for the frame (the picture
   // stays the same). The count is rounded up to a few fixed sizes: each new count makes three.js compile every shader again.
   const pointLights = []; scene.traverse((o) => { if (o.isPointLight && o !== camFill) pointLights.push(o); });
-  const LIGHT_STEPS = PBR ? [3, 6, 9, 12, 16, 20, 999] : [2, 5, 9, 14, 20, 999], _fr = new THREE.Frustum(), _lsp = new THREE.Sphere(), _pm = new THREE.Matrix4();
+  const LIGHT_STEPS = look.lampSteps || (PBR ? [3, 6, 9, 12, 16, 20, 999] : [2, 5, 9, 14, 20, 999]), _fr = new THREE.Frustum(), _lsp = new THREE.Sphere(), _pm = new THREE.Matrix4();
   // ---- shadows from torches, candles and lamps: the two lamps that matter most in a shot hand their light to two shadow-casting stand-ins (a
   // fixed number, so the shaders never have to be rebuilt; picked once per shot, so shadows never jump in the middle of it)
   const _sd = new THREE.Vector3(), _sx = new THREE.Vector3(), _sy = new THREE.Vector3(), rigs = [], lampPick = new Map();
@@ -2237,13 +2238,14 @@ export async function init() {
     tense: { sh: [-0.02, 0.008, 0.05], hi: [0.035, 0.004, -0.035], c: 0.46, s: 0.94, lift: 0 },              // the argument: teal and orange, hard contrast
     violet: { sh: [0.022, -0.02, 0.06], hi: [0.03, -0.012, 0.05], c: 0.48, s: 1.14, lift: 0 },               // the mark blazing
     longago: { sh: [0.095, 0.04, -0.035], hi: [0.115, 0.045, -0.2], c: 0.22, s: 0.3, lift: 0.04, keep: 1, pure: 1 },   // Series 117 Part 3: a hundred years back. Older than 'recap', and violet stays a true violet (pure: the warm tint leaves it alone)
+    recapfire: { sh: [0.1, 0.035, -0.045], hi: [0.13, 0.045, -0.22], c: 0.2, s: 0.44, lift: 0.035, keep: 1, fire: 1 },   // a flashback with fire in it
     longfire: { sh: [0.07, 0.028, -0.03], hi: [0.1, 0.035, -0.16], c: 0.34, s: 0.4, lift: 0.02, keep: 1, pure: 1, fire: 1 },   // the same, but fire keeps its colour too (the burning page)
     crimson: { sh: [0.02, -0.012, 0.018], hi: [0.05, 0.006, -0.05], c: 0.42, s: 1.1, lift: 0, keep: 0.6, pure: 0.8 },   // the red sky: black-red shade, burning light; violet stays violet
     erased: { sh: [-0.006, 0.004, 0.034], hi: [-0.014, 0, 0.022], c: 0.42, s: 0.24, lift: 0.01, keep: 1 },     // a memory gone: the colour drains out, only violet stays
     lonely: { sh: [-0.012, 0.0, 0.045], hi: [-0.012, 0.0, 0.012], c: 0.36, s: 0.66, lift: 0.006 },           // after it
     ember: { sh: [-0.012, 0.0, 0.04], hi: [0.07, 0.008, -0.07], c: 0.42, s: 1.12, lift: 0 },                 // the altar: fire against the night
   };
-  const GRADE_OF = { day: 'academy', softday: 'academy', dusk: 'golden', hallday: 'golden', towerdim: 'tense', hallmoon: 'arcane', nightin: 'arcane', night: 'arcane', altarnight: 'ember', redsky: 'crimson', redback: 'crimson', redhall: 'crimson', redgreat: 'crimson', redpass: 'crimson', redwood: 'crimson', office: 'crimson', officeblast: 'crimson', forestnight: 'arcane' };
+  const GRADE_OF = { day: 'academy', softday: 'academy', dusk: 'golden', hallday: 'golden', towerdim: 'tense', hallmoon: 'arcane', nightin: 'arcane', night: 'arcane', altarnight: 'ember', redsky: 'crimson', redback: 'crimson', redhall: 'crimson', redgreat: 'crimson', redpass: 'crimson', redwood: 'crimson', office: 'crimson', officeblast: 'crimson', forestnight: 'arcane', forestdark: 'arcane' };
   const gradeKeys = story.actions.filter((a) => a.a === 'grade').sort((a, b) => a.t - b.t);
   const gradeName = (t) => { let p = story.lighting?.preset || 'day'; for (const k of lightKeys) if (k.t <= t) p = k.preset; return GRADE_OF[p] || 'none'; };
   const _gt = [new Uint8ClampedArray(256), new Uint8ClampedArray(256), new Uint8ClampedArray(256)];
@@ -2310,6 +2312,7 @@ export async function init() {
   let lastT = 0, lastFr = -9, lastShot = null, lodShot = null;
   const eyeKeys = story.actions.filter((a) => a.a === 'eyes').sort((a, b) => a.t - b.t), storyEyes = (t) => { let v = true; for (const k of eyeKeys) if (k.t <= t) v = k.on; return v; };   // {a: 'eyes', t, on}
   const houseLights = pointLights.filter((l) => l.userData.house !== undefined); let lastHouse = 1;
+  const lampKeys = story.actions.filter((a) => a.a === 'lamps').sort((a, b) => a.t - b.t), lampAt = (t) => { let v = 1; for (const k of lampKeys) if (k.t <= t) v = lerp(v, k.k, clamp01((t - k.t) / (k.d || 0.01))); return v; };   // {a: 'lamps', t, k, d}: turns all lamps of the map down (0 in full daylight: nobody sees them, and a frame takes a third less time)
   const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
   function renderFrame(t) {
     setFoliageTime(t); setWaterTime(t);
@@ -2329,6 +2332,7 @@ export async function init() {
       m.visible = lt.mist > 0.01;
     }
     for (const l of lampLights) l.intensity = 260 * lt.lamps;
+    if (lampKeys.length) lt.house *= lampAt(t);
     if (lt.house !== lastHouse) { lastHouse = lt.house; for (const l of houseLights) l.intensity = l.userData.house * lt.house; }
     for (const sp of mapInfo.spinners) { sp.grp.rotation.set(0, 0, 0); sp.grp.rotateOnAxis(sp.axis, t * sp.rpm * Math.PI / 30); }
     for (const fl of mapInfo.flicker) fl.L.intensity = lt.house * fl.base * (0.78 + 0.12 * Math.sin(t * 17 + fl.ph) + 0.1 * Math.sin(t * 31 + fl.ph * 2.3));
@@ -2527,6 +2531,8 @@ export async function init() {
     updateStatueCams();
     cullLights();
     if (window.noDraw) { scene.updateMatrixWorld(true); return null; }   // overlap / state checks only need positions, not pictures
+    const mk = window.PROF ? (n) => { renderer.getContext().finish(); const q = performance.now(); window.PROF[n] = (window.PROF[n] || 0) + q - window.PROF.t; window.PROF.t = q; } : null;   // tools/bench_frame.mjs
+    mk && mk('move');
     particles.update(t, camera);
     if (meteors) meteors(t, camera, lt.meteors * metAt(t), lt.eye || [0, 0.5, 0.86]);
     if (PBR) {
@@ -2536,9 +2542,10 @@ export async function init() {
       // depth first: the room's depth is laid down with an empty material, so every pixel is lit only once
       const bgAuto = renderer.shadowMap.autoUpdate; renderer.shadowMap.autoUpdate = false;
       scene.overrideMaterial = depthOnly; camera.layers.set(1); renderer.render(scene, camera);
-      scene.overrideMaterial = null; camera.layers.set(0); renderer.shadowMap.autoUpdate = bgAuto;
+      scene.overrideMaterial = null; camera.layers.set(0); renderer.shadowMap.autoUpdate = bgAuto; mk && mk('depth');
       renderer.autoClear = false; renderer.render(scene, camera); renderer.autoClear = true;
     } else renderer.render(scene, camera);
+    mk && mk('shadows + picture');
 
     // the emissive pass, step 1 (after the picture has been copied below): see emissiveBloom()
     // grade: warm, punchy, a little bloom (like the reference frames)
@@ -2548,7 +2555,9 @@ export async function init() {
     og.filter = 'none';
     gg.filter = 'blur(10px) brightness(1.15)'; gg.clearRect(0, 0, glow.width, glow.height); gg.drawImage(out, 0, 0, glow.width, glow.height);
     og.save(); og.globalCompositeOperation = 'screen'; og.globalAlpha = look.bloom ?? (PBR ? 0.1 : 0.22); og.drawImage(glow, 0, 0, W, H); og.restore();
-    if (PBR) { emissiveBloom(); if (volumetric) volumetric(og, camera, sun, [...pointLights, ...rigs].filter((l) => l.visible && l.intensity > 0), { k: lt.vol * volAt(t), lampK: lt.volLamp * volAt(t), maxD: lt.volD, t, floorY: Math.min(camera.position.y, sun.target.position.y) - 5 }); colourGrade(t); }
+    mk && mk('copy, bloom');
+    if (PBR) { emissiveBloom(); mk && mk('emissive'); if (volumetric) volumetric(og, camera, sun, [...pointLights, ...rigs].filter((l) => l.visible && l.intensity > 0), { k: lt.vol * volAt(t), lampK: lt.volLamp * volAt(t), maxD: lt.volD, t, floorY: Math.min(camera.position.y, sun.target.position.y) - 5 }); colourGrade(t); }
+    mk && mk('air + grade');
     const fb = fbKeys.length && fbOn(t), fbk = fbKeys.length ? fbCut(t) : 0;
     if (fb) flashbackLook(t);
     const vg = og.createRadialGradient(W / 2, H / 2, H * 0.38, W / 2, H / 2, H * 0.78);
@@ -2573,11 +2582,11 @@ export async function init() {
     let cap = null;
     for (const c of story.captions) if (c.t <= t) cap = c;
     drawCaption(og, cap, t);
-    return out.toDataURL('image/jpeg', 0.93);
+    const url = out.toDataURL('image/jpeg', 0.93); mk && mk('look, captions, jpeg'); return url;
   }
 
   window.renderFrame = renderFrame;
-  window.__dbg = { renderer, scene, sun, rigs, look, pointLights };   // for profiling
+  window.__dbg = { renderer, scene, camera, THREE, sun, rigs, look, pointLights };   // for profiling
   window.storyInfo = { duration: story.duration, fps: story.fps, title: story.title };
   // QA helper: where every actor and visible prop is at time t (after renderFrame(t))
   // QA helper: bodies passing through each other at the current frame (call after renderFrame(t)).

@@ -12,9 +12,10 @@ step, t0, t1 = get('--step', 0.25), get('--t0', 0), min(get('--t1', 1e9), story[
 times = [round(t0 + k * step, 2) for k in range(int((t1 - t0) / step) + 1)]
 out = subprocess.run(['node', os.path.join(ROOT, 'tools', 'qa_state.mjs'), os.path.relpath(path, ROOT), ','.join(map(str, times))], capture_output=True, text=True, cwd=ROOT).stdout
 SKIP = ('Water', 'WaterFall', 'ForceField', 'Neon')
+ARCH = tuple(a[a.index('--skip') + 1].split(',')) if '--skip' in a else ()                       # sculpted arches one walks through: their box is solid, they are not
 boxes = []
 for p in json.load(open(os.path.join(ROOT, 'shared', 'maps', story['map'] + '.json')))['parts']:
-    if p.get('mat') in SKIP or p.get('transp', 0) >= 0.95 or p['shape'] in ('Flame',): continue
+    if p.get('mat') in SKIP or p.get('transp', 0) >= 0.95 or p['shape'] in ('Flame', 'Terrain') or p.get('name') in ARCH: continue
     rx, ry, rz = [math.radians(v) for v in (p.get('rot') or (0, 0, 0))]
     cx, sx, cy, sy, cz, sz = math.cos(rx), math.sin(rx), math.cos(ry), math.sin(ry), math.cos(rz), math.sin(rz)
     # tilt first (x, z), then the turn: footprint in the turned frame

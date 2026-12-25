@@ -14,7 +14,7 @@ for q in (HERE, os.path.join(ROOT, 'tools')):
 from look_kit import Kit  # noqa: E402
 
 # the old places that stay: everything else is dropped, so the map is lighter than Part 2's
-KEEP = {'courtyard + castle': (-100, 120, -62, 112), 'arena': (-100, 120, -180, -62), 'great hall': (380, 460, -60, 60), 'hallway': (-345, -240, -60, 60), 'classroom': (-430, -345, -40, 40), 'erudition tower': (-520, -430, -60, 60), 'star sky': (-880, -545, -170, 170)}
+KEEP = {'courtyard + castle': (-100, 120, -62, 112), 'arena': (-100, 120, -180, -62), 'great hall': (380, 460, -60, 60), 'training hall': (500, 620, -60, 60), 'hallway': (-345, -240, -60, 60), 'erudition tower': (-520, -430, -60, 60), 'star sky': (-880, -545, -170, 170)}
 KEEP_AS = {'court': 'courtyard + castle', 'hall': 'great hall', 'hallway': 'hallway', 'star': 'star sky'}                    # quick maps of one old place
 
 

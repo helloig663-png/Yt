@@ -5,7 +5,7 @@ Everything is really there: Ren jumps out of the real window onto the real lawn 
            DOOR on -Z (story prop 'office_door' at (OX, F, 104.1)); behind it a dark passage z 96.2 .. 103.4 where the light comes from.
            WINDOW on +Z (story prop 'office_window' at (OX, F + 2.2, 129.5)), 6.4 wide, sill F + 2.2, top F + 10.9. Look through it: lawn, wall, forest, sky.
            +X wall: bookcases, in the middle one the things he kept (mask, doll, eye card). -X wall: fireplace, the covered painting above it (prop), clock, portraits.
-           Desk at (OX + 6.4, 119.6) facing the door; chair behind it. Free floor: the rug, middle (OX, 114.6), r 6.2. Telescope (OX - 6.4, 125).
+           Desk at (OX + 6.4, 119.6) facing the door; chair behind it. Free floor: the rug, middle (OX, 114.6), r 6.2. Telescope (OX + 8.8, 126).
   LAWN     z 131 .. 200, the path runs at x = OX. Under the window: a hedge gap at (OX, 134).
   OLD WALL z = 200, gap x OX +- 4 with two lantern posts, the sign at (OX + 8.6, 199).
   FOREST   the trail goes on at x = OX; the clearing (forest.py) has its middle at (OX, CZ = 262).
@@ -280,11 +280,11 @@ def office(K):
         add('Ball', (0.38, 0.38, 0.38), ch(dx, 6.1, 0.86), GOLD, 'Metal', name='ChairKnob')
 
     # ================================================================ by the window: telescope and star globe
-    tx, tz = OX - 6.9, 124.6
+    tx, tz = OX + 8.8, 126.2                                                                 # (left of the window it stuck out of Ren's head in the key shot)
     for k in range(3):
         a = rad(k * 120 + 20); rod((tx + sin(a) * 1.5, F, tz + cos(a) * 1.5), (tx + sin(a) * 0.12, F + 4.1, tz + cos(a) * 0.12), 0.17, OAK, name='TripodLeg')
     add('Ball', (0.5, 0.5, 0.5), (tx, F + 4.1, tz), BRASS, 'Metal', name='TripodHead')
-    aim = (0, -68, 24)                                                                        # points up and out of the window
+    aim = (0, -112, 24)                                                                        # points up and out of the window
     for L0, d, off, c in ((2.2, 0.62, -0.9, BRASS), (1.8, 0.5, 0.95, (120, 84, 50)), (1.0, 0.4, 2.2, BRASS)):
         a, e = rad(aim[1]), rad(aim[2])
         ux, uy, uz = cos(e) * cos(a), sin(e), -cos(e) * sin(a)
