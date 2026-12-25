@@ -191,3 +191,17 @@ small close to the camera), `edgeglow` (user's reference: dark smoky colour tend
 pulsing - use INSTEAD of full-screen flashes), physics in `tools/physics_fx.py` (tumble, arrow_bounce, shatter_shards),
 smoke/shards/sparkle/motes, camkick on every impact. Engine shapes: Rock, Cone, Flame, Hex.
 
+## Draft scripts (written by Claude, waiting for the user's review - NOT approved)
+- Part 2 `stories/09_series117_part2/script_draft.txt`: Ren hides the mark; Kai finds the torn 'Enigmata' page; Draven rips the
+  bandage off and seems to forget; Ren erases Kai by accident ("Who are you?"); cliffhanger: Draven only pretended, tells the
+  Destruction Sovereign "I found him."
+- Part 3 `stories/10_series117_part3/script_draft.txt`: red sky, "Bring me the Pathless boy"; Mr Sable reveals the seventh Path
+  (memory) was hunted and erased by the Sovereigns, gives Ren the old silver key ("a door beyond the forest") and stands arms
+  spread against the Destruction Sovereign; Ren flees into the forest; cliffhanger: the hunters were called too.
+- Part 4 `stories/11_series117_part4/script_draft.txt`: hunters + Noct corner Ren; Lumi (Preservation) shields him; they reach
+  the hooded-eye door in the cliffs; Noct shows the same faded mark ("You're not the last one"); cliffhanger: the key doesn't
+  open a way out, it wakes something up - a giant eye opens.
+- Part 5 `stories/12_series117_part5/script_draft.txt`: the Enigmata Sovereign (giant eye) - forgotten gods fade; Ren gives every
+  stolen memory back (Kai remembers him, Milo remembers the monster, a seventh constellation lights up), the Destruction
+  Sovereign fades; cliffhanger: the eye feeds on memories, and now Ren is forgetting his own (his mother's face, his friends' names).
+
