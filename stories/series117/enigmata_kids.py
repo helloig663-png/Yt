@@ -287,47 +287,34 @@ def mask_lines(kind):
 
 
 # ---------- the rag doll
+DK, DY = 0.31, 0.27                                                                                         # the doll wears the little one's own hood, in small
+
+
 def doll(kind):
+    small = lambda g: [[(x * DK, y * DK + DY, z * DK) for x, y, z in c] for c in _rim(g)]
+    R = small(0.0) if kind == 'cloth' else small(0.12) if kind == 'edge' else None
+
     def f(p):
         x, y, z = p.T
         q = np.stack([np.abs(x), y, z], -1)
-        hood = smin(ellipsoid(p, (0, 0.27, 0.03), (0.29, 0.29, 0.27)), capsule(q, (0.14, 0.25, -0.1), (0.4, 0.25, -0.16), 0.14, 0.02), 0.08)
         if kind == 'face':
-            return np.maximum(ellipsoid(p, (0, 0.26, -0.13), (0.175, 0.2, 0.13)), -9)
+            return np.maximum(ellipsoid(p, (0, 0.26, -0.115), (0.172, 0.195, 0.13)), -9)
         if kind == 'lines':
-            P3 = [[(s * 0.1, 0.27, -0.243), (s * 0.04, 0.265, -0.262)] for s in (-1, 1)] + [[(-0.05, 0.185, -0.25), (0, 0.17, -0.258), (0.05, 0.185, -0.25)]]
+            P3 = [[(s * 0.1, 0.27, -0.228), (s * 0.04, 0.265, -0.247)] for s in (-1, 1)] + [[(-0.05, 0.185, -0.235), (0, 0.17, -0.243), (0.05, 0.185, -0.235)]]
             return np.minimum.reduce([path(p, L, [0.011] * len(L), 0.003) for L in P3])
-        s = np.clip(np.abs(x) / 0.36, 0, 1)
-        op = 0.225 * (1 - s ** 1.7) - np.abs(y - 0.26)
         if kind == 'edge':
-            return np.minimum(*[path(p, c, [0.017] * len(c), 0.004) for c in DOLL_RIM()])
-        body = capsule(p, (0, 0.06, 0), (0, -0.38, 0), 0.14, 0.29)
+            return np.minimum(*[path(p, c, [0.0135] * len(c), 0.004) for c in R])
+        big = (p - np.array([0, DY, 0])) / DK
+        hood = eye_outer(big) * DK
+        hood = np.maximum(hood, -np.maximum(-almond(big[:, 0], big[:, 1]) * 0.6, (big[:, 2] - front_z(big[:, 0])) * 0.8) * DK)
+        for c in R:
+            hood = smin(hood, path(p, c, [0.019] * len(c), 0.006), 0.01)
+        body = capsule(p, (0, 0.0, 0), (0, -0.38, 0), 0.14, 0.29)
         body = np.maximum(body - 0.02 * np.sin(np.arctan2(x, z) * 7) * sm(0, -0.4, y), -0.52 - y)
-        arms = capsule(q, (0.12, -0.02, 0), (0.33, -0.2, -0.05), 0.075, 0.09)
-        d = smin(smin(body, arms, 0.04), np.maximum(hood, -np.maximum(-op, z + 0.02)), 0.04)
-        d = np.maximum(d, -np.maximum(np.abs(np.hypot(x, y + 0.22) - 0.075) - 0.012, z + 0.2))                 # a stitched button ring on the belly
-        return d
+        arms = capsule(q, (0.12, -0.06, 0), (0.33, -0.22, -0.05), 0.075, 0.09)
+        d = smin(smin(body, arms, 0.04), hood, 0.03)
+        return np.maximum(d, -np.maximum(np.abs(np.hypot(x, y + 0.24) - 0.075) - 0.012, z + 0.2))              # a stitched button ring on the belly
     return f
-
-
-_dr = []
-
-
-def DOLL_RIM():
-    if not _dr:
-        def hood(p):
-            q = np.stack([np.abs(p[:, 0]), p[:, 1], p[:, 2]], -1)
-            return smin(ellipsoid(p, (0, 0.27, 0.03), (0.29, 0.29, 0.27)), capsule(q, (0.14, 0.25, -0.1), (0.4, 0.25, -0.16), 0.14, 0.02), 0.08)
-        for up in (1, -1):
-            c = []
-            for s in np.linspace(-1, 1, 27):
-                x, y = 0.36 * s, 0.26 + up * 0.235 * (1 - abs(s) ** 1.7)
-                zs = np.linspace(-0.45, 0.02, 400)
-                d = hood(np.stack([np.full(400, x), np.full(400, y), zs], -1)) < 0
-                if d.any():
-                    c.append((x, y, zs[np.argmax(d)] - 0.004))
-            _dr.append(c)
-    return _dr
 
 
 # ---------- hair
