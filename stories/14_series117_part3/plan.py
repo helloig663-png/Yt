@@ -441,7 +441,9 @@ shot('S27b ...exploded (the door flies at us in pieces)', TX, cam([OX - 1.0, OF 
 t = S(28) - 0.05
 clear(t)
 place(t, 'ren_bandaged', OX + 2.4, 122.9, 4, HO); face(t, 'ren_bandaged', 'scared'); pose(t, 'ren_bandaged', 4.0, 0.01, rSx=1.5, rSz=-0.35, neckX=0.1, leanX=0.1)
-pplace(t, 'claw', [OX - 1.2, OF + 5.0, 99.0], yaw=2, scale=1.9, pitch=-4, roll=0); pmove(t, 'claw', [OX + 0.6, OF + 5.8, 102.4], W(28, 'and') - 0.06 - t, yaw=12, ease='out', pitch=-12); pplace(W(28, 'and') - 0.04, 'claw', [OX + 1.7, OF + 6.8, 107.2], yaw=20, scale=1.9, pitch=-17); rate(t, 0.01, 0.42); rate(W(28, 'and') + 0.3, 0.3, 0.9)
+pplace(t, 'claw', [OX - 7.0, OF + 5.6, 93.2], yaw=25, scale=1.9, pitch=-4, roll=0); pmove(t, 'claw', [OX - 3.8, OF + 5.9, 100.2], W(28, 'and') - 0.06 - t, yaw=25, ease='out', pitch=-7)
+smoke(t + 0.5, [OX + 0.6, OF + 3.6, 99.0], d=1.6, n=24, size=3.0, radius=2.4, color=[1.0, 0.66, 0.34])      # the light keeps pouring behind the hand; the arm comes round the left door frame, its end is behind the wall
+pplace(W(28, 'and') - 0.04, 'claw', [OX + 1.7, OF + 6.8, 107.2], yaw=20, scale=1.9, pitch=-17); rate(t, 0.01, 0.42); rate(W(28, 'and') + 0.3, 0.3, 0.9)
 pplace(t, 'dlight', [OX, OF + 4.6, 104.12]); ps(t, 7.0, 'embers', [OX, OF + 4, 108], n=130, box=[4, 3.5, 5], vel=[0.2, 1.0, 3.0], size=[0.12, 0.04]); fx(t, 'firewind'); fx(t + 3.0, 'firewind'); fx(t + 0.2, 'roar'); kick(t, 0.5, 1.6)
 ts = W(28, 'and') - 0.04
 shot("S28 The Destruction Sovereign's light poured into the room (a hand of light reaches in through the doorway)", t, cam([OX - 3.0, OF + 2.6, 120.6], [OX + 0.4, OF + 5.8, 104.0]), cam([OX - 2.0, OF + 2.6, 118.0], [OX + 0.5, OF + 6.2, 104.0]), fov=(66, 62), ease='inout')
