@@ -56,6 +56,7 @@ Path colours: Destruction crimson, The Hunt teal, Erudition blue, Preservation g
 ## Part 3 (details: `stories/14_series117_part3/CAST.md`)
 - The hunters `hunter_stag`, `hunter_wolf`, `hunter_raven` (sheets `sheets/hunters.jpg`, `sheets/hunters_night.jpg`); long ago: `eni_girl`, `eni_boy`, `eni_little`, `sable_boy`.
 - Sculpted pieces: `hunter_shapes.py`, `enigmata_kids.py`, `old_days.py` -> `shared/sculpt.json` (tool: `tools/sdf_sculpt.py`).
+- The three Enigmata kids of long ago are always `serious` (user), never smiling.
 - Everything "long ago" uses the `flashback` action with the grade `longago` (not `recap`): violet stays a true violet there.
 
 ## Later parts (designed when they first appear, then fixed here)

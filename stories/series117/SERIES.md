@@ -163,6 +163,7 @@ Look of the school: **magic academy** (user's call): capes lined in Path colours
   - **The secret of the seventh Path** (Mr Sable tells it): long ago there were SEVEN Paths. Enigmata = the Path of MEMORY; its kids could make anyone forget anything, even the gods. So the Sovereigns hunted
     every Enigmata mark until none were left, tore the page from the books and made the whole world forget. Mr Sable remembers "because I was there" (how he can remember, and how the Sovereigns made the world
     forget, is left open: mysteries for later parts).
+  - **Where the key comes from (approved by the user):** Mr Sable was a boy when the seventh Path was hunted down, and he saw it. The last Enigmata kid (a girl) pressed her silver key into his hand. He has kept it ever since.
   - Mr Sable gives Ren the old silver key with the violet stone: it opens **a door beyond the forest** (never shown yet).
   - Mr Sable stands in front of Ren, arms spread wide, like Ren in front of Milo; the Sovereign's light takes the office; it goes silent. What happened to him is NOT shown.
   - Cliffhanger into Part 4: Ren alone in the silent night forest with the key; a bowstring is drawn in the dark above him: the Sovereign has called **the hunters**.

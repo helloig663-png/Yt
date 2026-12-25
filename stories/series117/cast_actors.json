@@ -4298,7 +4298,7 @@
    62
   ],
   "faceStyle": "enigirl",
-  "face": "smile",
+  "face": "serious",
   "hair": "eni_last",
   "hairColor": [
    40,
@@ -5528,14 +5528,14 @@
  },
  "eni_boy": {
   "name": "Enigmata boy",
-  "role": "the trickster of the seventh Path: eye cards up his sleeve, the mask pushed to the side of his head",
+  "role": "the card reader of the seventh Path: eye cards up his sleeve, the mask pushed to the side of his head",
   "skin": [
    234,
    196,
    160
   ],
   "faceStyle": "eniboy",
-  "face": "smile",
+  "face": "serious",
   "hair": "eni_trick",
   "hairColor": [
    206,
@@ -6486,7 +6486,7 @@
    112
   ],
   "faceStyle": "enilittle",
-  "face": "smile",
+  "face": "serious",
   "hair": "eni_tiny",
   "hairColor": [
    112,

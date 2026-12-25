@@ -1,6 +1,6 @@
 // Classic-Roblox-style face decals, drawn procedurally (used by the preview and exported as PNGs for Studio).
 // Face styles = a set of features; the emotion ("kind") then reshapes eyes, brows and mouth.
-// kinds: smile, happy, laugh, neutral, sad, shock, scared, angry, smug, sleep, cry, brace (eyes screwed shut, teeth gritted), confused, blank (memory wiped)
+// kinds: smile, happy, laugh, neutral, sad, shock, scared, angry, smug, sleep, cry, brace (eyes screwed shut, teeth gritted), confused, blank (memory wiped), serious (level lids, low straight brows, a closed mouth: solemn, not cross)
 export const FACE_STYLES = {
   classic: { eyes: 'oval' },                                                     // Ren: the classic noob face
   lashes: { eyes: 'oval', lashes: true, lip: '#5a1f1f' },
@@ -80,7 +80,7 @@ function drawFeatures(g, style, kind, S, talk) {
   const arc = (x, y, r, a0, a1, w = 4.5, c = ink) => { g.strokeStyle = c; g.lineWidth = w * INK_W; g.beginPath(); g.arc(x, y, r, a0 * Math.PI, a1 * Math.PI); g.stroke(); };
   const smugK = kind === 'smug' || (F.smirk && (kind === 'smile'));
   // cheeks / skin details first (under the ink)
-  if (F.blush || kind === 'happy' || kind === 'laugh') for (const s of [-1, 1]) fillE(cx + s * 44, EY + 30, 15, 8, F.blush ? 'rgba(240,110,120,0.45)' : 'rgba(240,110,120,0.25)');
+  if (F.blush && kind !== 'serious' || kind === 'happy' || kind === 'laugh') for (const s of [-1, 1]) fillE(cx + s * 44, EY + 30, 15, 8, F.blush ? 'rgba(240,110,120,0.45)' : 'rgba(240,110,120,0.25)');
   if (F.freckles) { g.fillStyle = 'rgba(150,80,40,0.75)'; for (const [dx, dy] of [[-40, 22], [-32, 28], [-46, 30], [40, 22], [32, 28], [46, 30], [-4, 24], [5, 26]]) { g.beginPath(); g.arc(cx + dx, EY + dy, 2.2, 0, 7); g.fill(); } }
   if (F.stubble) { g.fillStyle = 'rgba(60,40,30,0.35)'; for (let k = 0; k < 40; k++) { const a = k * 2.4, r = 18 + (k * 7 % 22); g.beginPath(); g.arc(cx + Math.cos(a) * r * 1.3, MY + 18 + Math.sin(a) * r * 0.45, 1.6, 0, 7); g.fill(); } }
   if (F.wrinkles) { for (const s of [-1, 1]) { arc(cx + s * 30, MY - 2, 16, s > 0 ? 1.6 : 0.9, s > 0 ? 2.0 : 1.4, 2, 'rgba(90,60,40,0.5)'); line([[cx + s * 50, EY - 6], [cx + s * 58, EY - 2]], 2, 'rgba(90,60,40,0.5)'); line([[cx + s * 50, EY + 2], [cx + s * 58, EY + 3]], 2, 'rgba(90,60,40,0.5)'); } }
@@ -109,6 +109,13 @@ function drawFeatures(g, style, kind, S, talk) {
       fillE(x, EY + 1, rx * 0.6, ry * 0.62, '#c3b4e6'); fillE(x, EY + 1, rx * 0.34, ry * 0.36, '#ded5f4');
     }
     else if (kind === 'angry') { fillE(x, EY + 3, 8, 9); }
+    else if (kind === 'serious') {   // the upper lid comes down level over the eye, the look stays steady
+      const an = F.eyes === 'anime' || F.eyes === 'sparkle', rx = an ? 15 : F.eyes === 'small' ? 7 : 8.5, ry = an ? 18 : 13, yi = EY - ry * 0.45, yo = EY - ry * 0.55, xi = x - s * (rx + 2), xo = x + s * (rx + 2);
+      g.save(); g.beginPath(); g.moveTo(xi, yi); g.lineTo(xo, yo); g.lineTo(xo, EY + 40); g.lineTo(xi, EY + 40); g.closePath(); g.clip();
+      if (an) { g.fillStyle = '#fff'; g.strokeStyle = ink; g.lineWidth = 3; g.beginPath(); g.ellipse(x, EY, rx, ry, 0, 0, 7); g.fill(); g.stroke(); fillE(x + s * 0.5, EY + 2, 8, 12, F.iris || '#3b2a1e'); fillE(x - 3.5, EY - 3, 3, 3, '#fff'); }
+      else fillE(x, EY + 1, rx, ry);
+      g.restore(); line([[xi, yi], [xo, yo]], an ? 4.2 : 3.6);
+    }
     else if (F.eyes === 'anime' || F.eyes === 'sparkle') {
       const big = kind === 'shock' || kind === 'scared' ? 1.2 : 1;
       g.fillStyle = '#fff'; g.strokeStyle = ink; g.lineWidth = 3;
@@ -139,6 +146,7 @@ function drawFeatures(g, style, kind, S, talk) {
     else if (kind === 'sad' || kind === 'scared' || kind === 'cry') line([[x - s * 12, by - 5], [x + s * 12, by + 3]], bw, bc); // inner high = worried
     else if (kind === 'shock') arc(x, by - 2, 13, 1.15, 1.85, bw, bc);
     else if (kind === 'blank') line([[x - 12, by], [x + 12, by]], bw, bc);   // brows go flat
+    else if (kind === 'serious') line([[x - s * 13, by + 6.5], [x + s * 13, by + 2.8]], Math.max(bw, 4.5), bc);   // straight and low
     else if ((F.raisedOne || F.brows === 'raised') && s === 1 && kind !== 'sleep') arc(x, by - 6, 13, 1.15, 1.85, bw, bc);
     else if (F.brows === 'arch') arc(x, by + 4, 14, 1.2, 1.8, bw, bc);
     else if (F.brows === 'stern') line([[x - s * 13, by + 5], [x + s * 12, by - 2]], 5, bc);
@@ -151,7 +159,7 @@ function drawFeatures(g, style, kind, S, talk) {
   if (F.cheeks) for (const s of [-1, 1]) line([[cx + s * 46, EY + 22], [cx + s * 40, MY + 2]], 2.2, 'rgba(80,50,40,0.45)');
   if (F.nose) arc(cx, MY - 24, 9, 0.1, 0.9, 3, 'rgba(110,70,50,0.6)');
   if (F.rednose) { fillE(cx, MY - 22, 11, 9, 'rgba(225,70,80,0.8)'); fillE(cx - 3, MY - 25, 3.5, 2.5, 'rgba(255,220,220,0.8)'); }
-  if (F.dimples) for (const s of [-1, 1]) arc(cx + s * 40, MY + 2, 5, s > 0 ? 0.6 : -0.6, s > 0 ? 1.2 : 0.0, 2.4, 'rgba(90,50,40,0.6)');
+  if (F.dimples && kind !== 'serious') for (const s of [-1, 1]) arc(cx + s * 40, MY + 2, 5, s > 0 ? 0.6 : -0.6, s > 0 ? 1.2 : 0.0, 2.4, 'rgba(90,50,40,0.6)');
   if (F.glasses === 'half') for (const s of [-1, 1]) { arc(cx + s * EX, EY - 2, 17, 0, 1, 3.5, '#b08a3a'); line([[cx + s * EX - 17, EY - 2], [cx + s * EX + 17, EY - 2]], 3.5, '#b08a3a'); if (s === 1) line([[cx - EX + 17, EY - 2], [cx + EX - 17, EY - 2]], 2.5, '#b08a3a'); }
   if (F.monocle) { g.strokeStyle = '#d4a632'; g.lineWidth = 4; g.beginPath(); g.arc(cx + EX, EY, 18, 0, 7); g.stroke(); g.fillStyle = 'rgba(200,230,255,0.18)'; g.fill(); line([[cx + EX + 13, EY + 13], [cx + EX + 30, EY + 50], [cx + EX + 24, EY + 90]], 2, '#d4a632'); }
   if (F.glasses === 'cateye') {
@@ -217,6 +225,7 @@ function drawFeatures(g, style, kind, S, talk) {
     else arc(cx, my - 18, 20, 0.25, 0.75, lw, lip);
   } else if (kind === 'neutral' || kind === 'blink') line([[cx - 10, my + 1], [cx + 10, my - 1]], lw, lip);
   else if (kind === 'sad') arc(cx, my + 16, 15, 1.25, 1.75, lw, lip);
+  else if (kind === 'serious') { g.strokeStyle = lip; g.lineWidth = lw * INK_W; g.beginPath(); g.moveTo(cx - 13, my + 2.4); g.quadraticCurveTo(cx, my - 0.6, cx + 13, my + 2.4); g.stroke(); }   // closed, level
   else if (kind === 'cry') { g.fillStyle = '#2a0f12'; g.beginPath(); g.moveTo(cx - 18, my + 12); g.quadraticCurveTo(cx, my - 6, cx + 18, my + 12); g.quadraticCurveTo(cx, my + 4, cx - 18, my + 12); g.fill(); }   // wobbly open sob
   else if (kind === 'happy') openMouth(22, 22);
   else if (kind === 'laugh') openMouth(25, 30);

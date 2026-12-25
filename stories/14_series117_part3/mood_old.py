@@ -11,7 +11,7 @@ who = {k: {**C[k], 'start': [500, 500, 0]} for k in ('eni_girl', 'eni_boy', 'eni
 act(0, 'light', preset='day', d=0.01); act(0, 'grade', name='academy', d=0.01)
 if 'plain' not in sys.argv:
     act(0, 'grade', name='longago', d=0.01); act(0, 'flashback', on=True)
-for w, x, z, yaw, f in (('eni_girl', 0.1, -2.6, 0, 'smile'), ('eni_boy', -2.7, -5.2, 12, 'smile'), ('eni_little', 2.5, -6.4, -10, 'happy')):
+for w, x, z, yaw, f in (('eni_girl', 0.1, -2.6, 0, 'serious'), ('eni_boy', -2.7, -5.2, 12, 'serious'), ('eni_little', 2.5, -6.4, -10, 'serious')):
     act(0, 'place', actor=w, pos=[x, z], yaw=yaw, h=0.0); act(0, 'face', actor=w, face=f)
 pose(0, 'eni_girl', rSz=2.75, rSx=0.15, neckY=0.05); pose(0, 'eni_boy', lSx=1.75, lSz=0.1, rSz=0.16, neckZ=0.0); pose(0, 'eni_little', lSx=1.15, lSz=0.42, rSz=0.1, neckX=0.1)
 held('cards', 'eye_cards', 'eni_boy', [0, -0.02, 0.12], [-100, 0, 0], 1.25); held('doll', 'eni_doll', 'eni_little', [0.3, 0.1, -0.62], [-66, 0, 0], 1.25)

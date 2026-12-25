@@ -451,7 +451,7 @@ def e_mark():
 
 
 def e_kid(name, role, skin, face, hair, hair_c, scale, layers, **kw):
-    return {"name": name, "role": role, "skin": skin, "faceStyle": face, "face": "smile", "hair": hair, "hairColor": hair_c, "hatColor": [138, 92, 236], "shirt": {"style": "tee", "color": [226, 218, 240]},
+    return {"name": name, "role": role, "skin": skin, "faceStyle": face, "face": "serious", "hair": hair, "hairColor": hair_c, "hatColor": [138, 92, 236], "shirt": {"style": "tee", "color": [226, 218, 240]},
             "pants": {"style": "pants", "color": [70, 60, 84]}, "shoes": [70, 50, 44], "num": None, "layers": layers + e_mark(), "armSpread": 0.12, "scale": scale, **kw}
 
 
@@ -465,7 +465,7 @@ eni_girl = e_kid('The last Enigmata kid', 'the last kid of the seventh Path; giv
                  + star([-0.74, -0.98, -1.03], 0.3, 8) + star([-0.73, -1.62, -1.0], 0.24, -10) + star([0.56, 0.5, -0.62], 0.24, 14))
 _MR = rotm(0, 40, 0) @ rotm(-26, 0, 0) @ rotm(0, 0, -14)                                            # pushed up on the left of his head, still looking at us
 _mp = {'pos': [-0.66, 0.72, -0.66], 'rot': euler(_MR), 'size': [0.84, 0.84, 0.84]}
-eni_boy = e_kid('Enigmata boy', 'the trickster of the seventh Path: eye cards up his sleeve, the mask pushed to the side of his head', [234, 196, 160], 'eniboy', 'eni_trick', [206, 170, 104], 0.93,
+eni_boy = e_kid('Enigmata boy', 'the card reader of the seventh Path: eye cards up his sleeve, the mask pushed to the side of his head', [234, 196, 160], 'eniboy', 'eni_trick', [206, 170, 104], 0.93,
                 coat(E_ROBE, length=2.0, open_w=0.02) + [ew(7, 'hips', E_ROBE), glow_line('eni_wear', 8, 'hips')] + e_panel(True) + sleeves(E_ROBE, 0.98, cuff=E_DARK, cuff_h=0.16)
                 + [ew(3, 'torso', E_CLOAK), glow_line('eni_wear', 4, 'torso'), ew(19, 'torso', E_CLOAK), ew(20, 'torso', E_LINE)] + e_clasp()
                 + [ring('torso', [92, 62, 44], -0.84, h=0.24, grow=0.2, w=2.0), _p('torso', [0.34, 0.3, 0.06], [0, -0.84, -0.7], c=SILVER, shiny=True), _p('torso', [0.19, 0.15, 0.03], [0, -0.84, -0.735], c=[60, 40, 30])]
@@ -511,5 +511,5 @@ json.dump([{"label": v['name'].upper(), "actor": v, "face": v['face'], "views": 
 json.dump([{"label": v['name'].upper(), "actor": v, "face": v['face'], "views": W4, "h": 3.2 * v['scale'], "y": 3.5 * v['scale'], **E_HOLD[k]} for k, v in OLD.items()], open(f'{D}/sheets/old_head_items.json', 'w'))
 json.dump([{"label": l, "actor": A[k], "face": f, "views": ["front"], "h": h, **E_HOLD.get(k, {})} for l, k, f, h in (("REN", "ren_bandaged", "scared", 6.2), ("MR SABLE", "sable", "neutral", 6.6), ("KAI", "kai", "neutral", 6.2), ("DRAVEN", "draven", "angry", 6.4),
            ("MILO (flashback)", "milo", "scared", 6.2), ("HUNTER: THE STAG", "hunter_stag", "neutral", 8.6), ("HUNTER: THE WOLF", "hunter_wolf", "neutral", 7.4), ("HUNTER: THE RAVEN", "hunter_raven", "neutral", 7.2),
-           ("THE LAST ENIGMATA KID", "eni_girl", "smile", 6.5), ("ENIGMATA BOY", "eni_boy", "smile", 6.2), ("ENIGMATA LITTLE ONE", "eni_little", "smile", 5.4), ("MR SABLE AS A BOY", "sable_boy", "scared", 5.4))], open(f'{D}/sheets/lineup3_items.json', 'w'))
+           ("THE LAST ENIGMATA KID", "eni_girl", "serious", 6.5), ("ENIGMATA BOY", "eni_boy", "serious", 6.2), ("ENIGMATA LITTLE ONE", "eni_little", "serious", 5.4), ("MR SABLE AS A BOY", "sable_boy", "scared", 5.4))], open(f'{D}/sheets/lineup3_items.json', 'w'))
 print('cast:', ', '.join(f"{k} {len(v.get('layers', []))} layers" for k, v in A.items()))

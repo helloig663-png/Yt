@@ -1,4 +1,4 @@
-# Series 117 Part 3: cast (sheet `cast.jpg`, new faces `faces.png`; WAITING for the user's approval)
+# Series 117 Part 3: cast (sheet `cast.jpg`, new faces `faces.png`; **APPROVED by the user**)
 Returning, unchanged (specs in `stories/series117/cast.py`): **Ren** (`ren_bandaged` / `ren_glow`: a fresh bandage, Draven ripped the old one off in Part 2), **Mr Sable**, **Kai** (does not know Ren),
 **Draven**, **Milo** (one flashback cut), the **Destruction Sovereign** (now in the red sky over the academy), the Destruction kids (`smash1`, `smash2`, `s_dest3` + crowd).
 
@@ -12,8 +12,9 @@ New:
   glowing edges, a cream panel with a pointed arch and a closed eye, the seventh Path's badge, the mask's tears (and diamond) painted on their faces. Always shown with `flashback` + grade `longago`:
   the world is sepia, they are the only colour in it. Sculpts `enigmata_kids.py`, sheets `enigmata_kids.jpg`, `enigmata_kids_longago.jpg`.
   - `eni_girl`, **the last Enigmata kid** (0.98): long black hair, a braid round the head, a thick plait with silver stars and violet ribbons, long cloak, **the silver key with the violet stone** on her chest
-    (the one Mr Sable wears later). Calm, kind.
-  - `eni_boy`, **the trickster** (0.93): windblown blond hair, freckles, the cream mask (closed eyes, tears, smile) pushed to the side of his head, a fan of **eye cards** (`eye_cards`, single `eye_card`), short tunic.
+    (the one Mr Sable wears later). Calm, the leader of the three.
+  - `eni_boy`, **the card reader** (0.93): windblown blond hair, freckles, the cream mask (closed eyes, tears, smile) pushed to the side of his head, a fan of **eye cards** (`eye_cards`, single `eye_card`), short tunic.
   - `eni_little`, **the little one** (0.76): hidden in a big hood whose opening IS an eye, a second eye on its back, two red plaits, a tooth gap, a rag doll in the same hood (`eni_doll`).
+  - **Expression: serious, all three, always** (user: "make enigmata's child expression serious too"): face `serious` (level lids, low straight brows, closed mouth). Never smiling, never cute; when they are hunted: `scared`, `brace`, not `cry`-comedy.
   - What they hold and how: `E_HOLD` in `stories/series117/cast.py`.
-- `sable_boy` (0.78): **Mr Sable as a boy**: the same skin, round silver glasses, starry cloth and low knot; black hair with two loose strands; no mark to be seen. For "Because I was there."
+- `sable_boy` (0.78): **Mr Sable as a boy**: the same skin, round silver glasses, starry cloth and low knot; black hair with two loose strands; no mark to be seen. For "Because I was there." **Approved by the user:** he watches as a boy, and the last Enigmata kid presses her silver key into his hand: the same key he wears as headmaster and gives to Ren.
