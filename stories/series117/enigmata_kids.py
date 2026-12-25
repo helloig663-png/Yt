@@ -7,7 +7,9 @@ Run from the repo root: python3 stories/series117/enigmata_kids.py [name ...]
   eye_hood  = [0 hood whose opening is an eye, 1 its glowing outline, 2 the second eye on the back]   (head)
   eni_mask  = [0 cream mask, 1 dark lines, 2 violet diamond + tears]   (own centre, front -Z)
   eni_doll  = [0 cloth body, 1 cream face, 2 lines, 3 glowing edge]     (own centre, about 1.1 tall)
-  eni_last / eni_trick / eni_tiny = their hair"""
+  eni_last / eni_trick / eni_tiny = their hair
+  eni_float = [0 skirt torn into tongues, 1 its glowing hem, 2 the tail that takes the place of the legs, 3 glowing wisps round it (hips) | 4 pointed cream panel, 5 its outline (hips)
+               | 6 torn cloak, 7 its lining, 8 its glowing edge (torso)]     (user: they have no legs, they float, clouds of purple mist)"""
 import math
 import sys
 
@@ -317,6 +319,98 @@ def doll(kind):
     return f
 
 
+# ---------- floating: no legs. The skirt is torn into long tongues, underneath a tail of cloth winds down to a point and goes over into the mist
+NT = 11
+tri = lambda u: 1 - np.abs(2 * (u - np.floor(u)) - 1)
+
+
+def tongues(p):
+    """(distance to the cloth, how far above its torn hem)"""
+    x, y, z = p.T
+    a = np.arctan2(x, -z)
+    u = np.clip((0.16 - y) / 1.9, 0, 1)
+    k = a * NT / (2 * np.pi) + 0.5
+    n = np.floor(k)
+    long_ = 0.75 + 0.5 * np.modf(np.abs(np.sin(n * 91.7) * 437.5))[0]                       # every tongue has its own length
+    hem = -0.62 - 1.35 * long_ * tri(k) ** 0.85
+    pull = 0.12 * np.clip((-0.6 - y) / 1.2, 0, 1) ** 2                                    # the points blow outward
+    rx, rz = 1.15 + 0.4 * u ** 1.1 + pull, 0.67 + 0.42 * u ** 1.1 + pull
+    flat = 1 - sm(1.0, 0.7, np.abs(x)) * (z < 0) * sm(-1.3, -0.9, y)
+    d = ring4(x, z, rx, rz) - (0.075 * u * crease(a * 4.5 + 0.7 * np.sin(y * 2.1)) - 0.03 * u * np.sin(a * 9 + 1)) * flat
+    return d, (y - hem) * 0.55
+
+
+def skirt(edge):
+    def f(p):
+        d, e = tongues(p)
+        if edge:
+            return np.maximum(np.maximum(d - 0.02, -(d + 0.035)), np.maximum(np.abs(e - 0.055) - 0.02, p[:, 1] - 0.0)) * 0.85
+        return np.maximum(np.maximum(d, -(d + 0.05)), np.maximum(-e, p[:, 1] - 0.16)) * 0.85
+    return f
+
+
+TAIL = [(0, 0.12, 0.0), (0.0, -0.55, 0.03), (0.05, -1.1, 0.1), (-0.06, -1.65, 0.22), (0.06, -2.15, 0.44), (0.2, -2.5, 0.74), (0.12, -2.66, 1.08), (-0.1, -2.6, 1.34)]
+TRAD = [0.98, 0.86, 0.66, 0.46, 0.29, 0.17, 0.085, 0.01]
+
+
+def tail(p):
+    q = p * V(1.0, 1.0, 1.36)
+    L = [(x, y, z * 1.36) for x, y, z in TAIL]
+    d = path(q, L, TRAD, 0.16)
+    a = np.arctan2(p[:, 0], p[:, 2] - 0.1)
+    return (d - 0.07 * crease(a * 2.5 + p[:, 1] * 1.9) * sm(0.1, -0.7, p[:, 1])) * 0.62
+
+
+def wisps(p):
+    """three thin streams of light winding round the tail"""
+    d = np.full(len(p), 9.0)
+    for j in range(3):
+        L, r = [], []
+        for t in np.linspace(0, 1, 26):
+            y = -0.75 - 1.75 * t; k = np.interp(-y, [-0.12, 0.55, 1.1, 1.65, 2.15, 2.5, 2.66], [0, 1, 2, 3, 4, 5, 6])
+            cx, cz, rr = (np.interp(k, range(8), [q[i] for q in TAIL]) for i in (0, 2, 2)); rr = np.interp(k, range(8), TRAD)
+            a = j * 2.094 + t * 5.2
+            L.append((cx + np.sin(a) * (rr * 1.12 + 0.13 + 0.12 * t), y + 0.05 * np.sin(t * 9 + j), cz + np.cos(a) * (rr * 0.8 + 0.13 + 0.12 * t))); r.append(0.034 * np.sin(np.pi * min(1, 0.08 + t * 0.95)) + 0.004)
+        d = np.minimum(d, path(p, L, r, 0.004))
+    return d
+
+
+def stole(edge):
+    """the cream front running out to a point"""
+    def f(p):
+        x, y, z = p.T
+        u = np.clip((0.16 - y) / 1.9, 0, 1)
+        zs = -(0.67 + 0.42 * u ** 1.1 + 0.12 * np.clip((-0.6 - y) / 1.2, 0, 1) ** 2 + 0.05)
+        w = (0.62 + 0.1 * u) * np.clip((y + 1.78) / 0.95, 0, 1) ** 0.62
+        e = (w - np.abs(x)) * 0.75
+        if edge:
+            return np.maximum(np.abs(z - zs + 0.012) - 0.034, np.maximum(np.abs(e) - 0.025, y - 0.12)) * 0.85
+        return np.maximum(np.abs(z - zs) - 0.03, np.maximum(-e, y - 0.14)) * 0.85
+    return f
+
+
+def _torn(p):
+    b, eb, fr, ef = _cloak(p)
+    x, y = p[:, 0], p[:, 1]
+    k = x * 1.35 + 0.5
+    long_ = 0.7 + 0.6 * np.modf(np.abs(np.sin(np.floor(k) * 57.3 + 3) * 211.7))[0]
+    low = (y + 1.62 + 1.12 * long_ * tri(k) ** 0.85) * 0.55
+    lf = (y + 1.5 + 0.9 * tri(np.abs(x) * 1.9) ** 0.85) * 0.55
+    return b, np.minimum(eb, low), fr, np.minimum(ef, lf)
+
+
+def torn_cloak(kind):
+    def f(p):
+        b, eb, fr, ef = _torn(p)
+        y = p[:, 1]
+        if kind == 'edge':
+            return np.minimum(np.maximum(np.maximum(np.abs(b) - 0.052, np.abs(eb - 0.07) - 0.024), y - 0.3), np.maximum(np.maximum(np.abs(fr) - 0.052, np.abs(ef - 0.06) - 0.022), y - 0.4))
+        if kind == 'lining':
+            return np.maximum(np.minimum(np.maximum(np.abs(b + 0.045) - 0.016, 0.03 - eb), np.maximum(np.abs(fr - 0.045) - 0.016, 0.03 - ef)), y - 0.45)
+        return np.minimum(np.maximum(np.maximum(np.abs(b) - 0.034, -eb), y - 0.86), np.maximum(np.maximum(np.abs(fr) - 0.034, -ef), y - 0.5))
+    return f
+
+
 # ---------- hair
 def line(front, side, back, f=42, sb=70):
     return lambda a: float(np.interp(abs(a), [0, f, sb, 105, 140, 180], [front, front, side, side, back, back]))
@@ -455,6 +549,10 @@ JOBS = {
     'eni_mask': lambda: [piece(mask_base, (-0.55, -0.68, -0.4), (0.55, 0.68, 0.1), 0.014, G), piece(mask_lines('dark'), (-0.4, -0.4, -0.4), (0.4, 0.2, 0.05), 0.01, G, smallest=10), piece(mask_lines('violet'), (-0.4, -0.5, -0.4), (0.4, 0.55, 0.05), 0.01, G, smallest=10)],
     'eni_doll': lambda: [piece(doll('cloth'), (-0.5, -0.6, -0.4), (0.5, 0.62, 0.4), 0.014, G, weave(11)), piece(doll('face'), (-0.25, 0.0, -0.32), (0.25, 0.52, 0.05), 0.012, G), piece(doll('lines'), (-0.16, 0.1, -0.32), (0.16, 0.34, -0.18), 0.006, G, smallest=10),
                          piece(doll('edge'), (-0.5, -0.05, -0.4), (0.5, 0.6, 0.05), 0.01, G)],
+    'eni_float': lambda: [piece(skirt(0), (-1.95, -2.35, -1.55), (1.95, 0.24, 1.55), 0.032, G, weave(3)), piece(skirt(1), (-1.95, -2.35, -1.55), (1.95, 0.1, 1.55), 0.024, G, smallest=30),
+                          piece(tail, (-1.15, -2.85, -0.95), (1.15, 0.24, 1.5), 0.03, G, lambda v, n: weave(4)(v, n) * (0.74 + 0.26 * sm(-2.6, -0.4, v[:, 1]))), piece(wisps, (-1.5, -2.7, -1.3), (1.5, -0.6, 1.6), 0.018, G, smallest=20),
+                          piece(stole(0), (-0.9, -1.85, -1.4), (0.9, 0.2, -0.6), 0.02, G, seams(False)), piece(stole(1), (-0.9, -1.85, -1.4), (0.9, 0.2, -0.6), 0.016, G),
+                          piece(torn_cloak('cloth'), (-2.4, -3.0, -1.1), (2.4, 1.0, 1.65), 0.036, G, weave(1)), piece(torn_cloak('lining'), (-2.4, -3.0, -1.1), (2.4, 1.0, 1.65), 0.036, G), piece(torn_cloak('edge'), (-2.4, -3.0, -1.15), (2.4, 1.0, 1.7), 0.026, G, smallest=30)],
     'eni_last': last_hair, 'eni_trick': trick_hair, 'eni_tiny': tiny_hair,
 }
 if __name__ == '__main__':
@@ -462,4 +560,7 @@ if __name__ == '__main__':
     for k, f in JOBS.items():
         if not want or k in want:
             print(k); out[k] = f()
+    if 'eni_wear' in out:                                                                  # straight skirts and cloak: replaced by eni_float; tiny stand-ins keep the numbering
+        for i in (0, 1, 2, 5, 6, 7, 8, 12, 13, 14, 15):
+            out['eni_wear'][i] = piece(lambda p: norm(p) - 0.02, (-0.03,) * 3, (0.03,) * 3, 0.02, G, smallest=1)
     save(out)

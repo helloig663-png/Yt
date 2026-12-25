@@ -96,7 +96,27 @@ def sign():
     n = Image.effect_noise(im.size, 90).convert('L').point(lambda v: 255 if v > 74 else 120); im.putalpha(ImageChops.multiply(im.split()[3], n)); im.save(OUT + '/sign.png')
 
 
-JOBS = {f.__name__: f for f in (wall_stars, rug, ceiling, sign)}
+def web():
+    """a cobweb with dew on it, cut out by its alpha"""
+    S = 1024; im = Image.new('RGBA', (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); q = random.Random(9); cx, cy = S * 0.47, S * 0.45
+    A_ = sorted(k * 2 * math.pi / 17 + q.uniform(-0.09, 0.09) for k in range(17)); L = [S * q.uniform(0.44, 0.62) for _ in A_]
+    P_ = lambda k, u: (cx + math.cos(A_[k % 17]) * L[k % 17] * u, cy + math.sin(A_[k % 17]) * L[k % 17] * u)
+    for k in range(17):
+        d.line([(cx, cy), P_(k, 1.0)], fill=(226, 232, 244, 210), width=3)
+    for j in range(17):
+        u = 0.06 + j * 0.052
+        for k in range(17):
+            if q.random() < 0.045:
+                continue
+            a, b = P_(k, u * q.uniform(0.985, 1.015)), P_(k + 1, u); m = ((a[0] + b[0]) / 2 * 0.955 + cx * 0.045, (a[1] + b[1]) / 2 * 0.955 + cy * 0.045 + 3)
+            pts = [((1 - s) ** 2 * a[0] + 2 * s * (1 - s) * m[0] + s * s * b[0], (1 - s) ** 2 * a[1] + 2 * s * (1 - s) * m[1] + s * s * b[1]) for s in [i / 6 for i in range(7)]]
+            d.line(pts, fill=(214, 222, 238, 170), width=2)
+            if q.random() < 0.6:
+                x, y = pts[3]; r = q.uniform(1.6, 3.4); d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, 235))
+    im.save(OUT + '/web.png')
+
+
+JOBS = {f.__name__: f for f in (wall_stars, rug, ceiling, sign, web)}
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     for k in sys.argv[1:] or JOBS:

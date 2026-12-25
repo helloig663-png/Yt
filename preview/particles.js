@@ -39,6 +39,8 @@ const TYPES = {
   enigma:   { n: 70, life: [0.7, 1.6], ring: [0.62, 0.62], round: true, box: [0.1, 0.45, 0.1], vel: [0, 0.75, 0], jit: 0.35, out: 0.45, turb: 0.3, tf: 3.2, size: [0.17, 0.03], var: 0.6, op: 1, fin: 0.08, fout: 0.5, add: 1, tex: 0, flick: 0.4, cols: [[0.62, 0.36, 1], [0.8, 0.55, 1], [0.42, 0.22, 1], [1, 0.9, 1]] },      // the mark burning
   hush:     { n: 34, life: [0.9, 1.9], ring: [0.5, 0.5], round: true, box: [0.2, 0.3, 0.2], vel: [0, 0.6, 0], jit: 0.25, out: 0.35, turb: 0.5, tf: 2, size: [0.35, 1.3], var: 0.4, op: 0.62, fin: 0.2, fout: 0.6, add: 0, tex: 1, spin: 0.9, cols: [[0.16, 0.06, 0.3], [0.1, 0.03, 0.2], [0.24, 0.1, 0.44]] },                      // dark smoke curling off it
   memory:   { n: 150, life: [1.1, 2.3], box: [0.5, 0.45, 0.5], vel: [0, 1.5, 0], jit: 0.9, drag: 1.2, turb: 0.35, tf: 2.4, size: [0.2, 0.08], var: 0.7, op: 1, fin: 0.1, fout: 0.18, add: 1, tex: 0, flick: 0.25, cols: [[1, 0.84, 0.42], [1, 0.95, 0.76], [1, 0.72, 0.36]], cols2: [[0.66, 0.38, 1]] },   // memories leaving someone's head: gold sparks rising, then pulled into the mark (to: a point / actor) and turning violet
+  // Part 3: the followers of the Enigmata have no legs: they float on clouds of violet mist (spec.mist in the cast)
+  wraith:   { n: 46, stick: true, life: [1.8, 3.6], ring: [0.2, 1.2], round: true, box: [0.35, 0.24, 0.35], vel: [0, -0.05, 0], jit: 0.16, out: 0.4, turb: 0.45, tf: 1.1, size: [1.1, 3.0], var: 0.35, op: 0.9, fin: 0.22, fout: 0.5, add: 0.1, tex: 1, spin: 0.35, cols: [[0.46, 0.26, 0.86], [0.33, 0.16, 0.70], [0.64, 0.46, 1.0], [0.40, 0.23, 0.80]] },
   glassfog: { n: 26, burst: true, life: [6, 7], box: [0.42, 0.3, 0.005], vel: [0, 0, 0], jit: 0, size: [0.25, 0.8], var: 0.4, grow: 0.5, op: 0.1, fin: 0.05, fout: 0.4, add: 0.1, tex: 1, cols: [[0.9, 0.94, 1]] },
 };
 
@@ -86,6 +88,9 @@ export function createParticles(scene, story, api, standing = []) {
   const mesh = new THREE.Mesh(geo, mat); mesh.frustumCulled = false; mesh.renderOrder = 6; mesh.castShadow = false; mesh.layers.enable(2); scene.add(mesh);
   const P = new Float32Array(MAX * 15), order = [], v = new THREE.Vector3(), o = new THREE.Vector3(), f = new THREE.Vector3();
 
+  // stick: mist that belongs to a character is there at once when they are put somewhere new (a cut), and trails behind them when they move
+  const placed = {}; for (const a of story.actions) if (a.a === 'place' && a.actor) (placed[a.actor] ||= []).push(a.t); for (const k in placed) placed[k].sort((a, b) => a - b);
+  const lastPlace = (id, t) => { let v = -1e9; for (const q of placed[id] || []) if (q <= t) v = q; else break; return v; };
   // where the emitter is at time tb (a walker's breath stays where it was breathed out)
   function origin(e, tb) {
     const at = e.at; f.set(0, 0, -1);
@@ -112,7 +117,7 @@ export function createParticles(scene, story, api, standing = []) {
         if (e.start && !e.burst && age > lt) continue;                                                                                          // start: nothing before the emitter's own time
         if (age < 0 || age > L) continue;
         const n0 = e.burst || e.every ? 0 : Math.floor((t + r(2) * 97) / L), R = (k) => H(id + n0 * 13.7, k);
-        origin(e, e.now ? t : t - age); const u = age / L, ex = e.expand || 1;
+        origin(e, e.now ? t : e.stick ? Math.max(t - age, lastPlace(e.at.actor, t)) : t - age); const u = age / L, ex = e.expand || 1;
         let px, py, pz;
         if (e.ring) { const a = R(3) * TAU, w = e.ring; px = Math.sign(Math.cos(a)) * Math.min(w[0], Math.abs(Math.cos(a)) * w[0] * 1.4); pz = Math.sign(Math.sin(a)) * Math.min(w[1], Math.abs(Math.sin(a)) * w[1] * 1.4); py = 0; if (e.round) { px = Math.cos(a) * w[0]; pz = Math.sin(a) * w[1]; } px += (R(4) - 0.5) * 2 * e.box[0]; pz += (R(5) - 0.5) * 2 * e.box[2]; }
         else { px = (R(3) - 0.5) * 2 * e.box[0] * ex; py = (R(4) - 0.5) * 2 * e.box[1]; pz = (R(5) - 0.5) * 2 * e.box[2]; if (e.shell) { if (R(6) < 0.5) px = Math.sign(px) * e.box[0]; else pz = Math.sign(pz) * e.box[2]; } }

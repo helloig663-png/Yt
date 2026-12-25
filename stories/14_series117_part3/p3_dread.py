@@ -35,20 +35,21 @@ def add_paths(p, d, L, k=0.09):
     return d
 
 
-def claw_branch(R, o, a, L, r, rise, droop):
-    """a limb that climbs, bends over and ends in three or four long fingers pointing down"""
-    c, s = np.cos(a), np.sin(a); u = np.linspace(0, 1, 7)
-    P_ = [np.array([o[0] + c * L * q + 0.09 * np.sin(q * 6 + a) * L, o[1] + rise * np.sin(q * 2.3) - droop * q ** 3, o[2] + s * L * q + 0.09 * np.cos(q * 5 + a) * L]) for q in u]
-    out = [([tuple(q) for q in P_], [r * (1.1 - 0.72 * q ** 1.1) for q in u])]
+def claw_branch(R, o, a, L, r, rise, droop, top=3.92):
+    """a limb that climbs, bends over at a knuckle and ends in four or five long thin fingers hooked downward. Nothing goes above 'top' (the box it is cut from)"""
+    c, s = np.cos(a), np.sin(a); u = np.linspace(0, 1, 8)
+    P_ = [np.array([o[0] + c * L * q + 0.07 * np.sin(q * 9 + a * 3) * L, min(top - 0.1, o[1] + rise * np.sin(q * 2.3) - droop * q ** 3 + 0.05 * np.sin(q * 11 + a)), o[2] + s * L * q + 0.07 * np.cos(q * 8 + a) * L]) for q in u]
+    out = [([tuple(q) for q in P_], [r * (1.0 - 0.72 * q ** 0.9) + 0.012 * (np.sin(q * 14 + a) > 0.6) for q in u])]
     e, q0 = P_[-1], P_[-2]; dr = (e - q0) / np.linalg.norm(e - q0)
-    for k in range(R.integers(3, 5)):
-        sd = (k - 1.3) * 0.42 + R.uniform(-0.12, 0.12); l = L * R.uniform(0.34, 0.52)
+    for k in range(R.integers(4, 6)):
+        sd = (k - 1.9) * 0.38 + R.uniform(-0.12, 0.12); l = L * R.uniform(0.36, 0.6)
         dx, dz = dr[0] * np.cos(sd) - dr[2] * np.sin(sd), dr[0] * np.sin(sd) + dr[2] * np.cos(sd)
-        b = e + np.array([dx * l * 0.5, 0.05 - R.uniform(0, 0.08), dz * l * 0.5]); t = b + np.array([dx * l * 0.38, -l * R.uniform(0.5, 0.8), dz * l * 0.38])
-        out.append(([tuple(e), tuple(b), tuple(t)], [r * 0.4, r * 0.3, 0.006]))
-    for q in (0.45, 0.68):                                                         # side twigs
-        b = np.array([np.interp(q, u, [w[j] for w in P_]) for j in range(3)]); sd = R.choice((-1, 1)); l = L * R.uniform(0.25, 0.4)
-        out.append(([tuple(b), tuple(b + np.array([-s * sd * l * 0.6 + c * 0.1, 0.12, c * sd * l * 0.6 + s * 0.1])), tuple(b + np.array([-s * sd * l + c * 0.2, -0.12, c * sd * l + s * 0.2]))], [r * 0.42, r * 0.28, 0.006]))
+        b = e + np.array([dx * l * 0.42, 0.07 + R.uniform(0, 0.06), dz * l * 0.42]); m = b + np.array([dx * l * 0.3, -l * 0.18, dz * l * 0.3]); t_ = m + np.array([dx * l * 0.12, -l * R.uniform(0.35, 0.6), dz * l * 0.12])
+        out.append(([tuple(e), tuple(b), tuple(m), tuple(t_)], [r * 0.3, r * 0.27, r * 0.17, 0.004]))
+    for q in (0.3, 0.5, 0.7, 0.85):                                                # broken side twigs, all hooked
+        b = np.array([np.interp(q, u, [w[j] for w in P_]) for j in range(3)]); sd = R.choice((-1, 1)); l = L * R.uniform(0.2, 0.42)
+        k1 = b + np.array([-s * sd * l * 0.55 + c * 0.08, 0.1, c * sd * l * 0.55 + s * 0.08]); k2 = b + np.array([-s * sd * l + c * 0.16, -0.12 * R.uniform(0.4, 2), c * sd * l + s * 0.16]); k1[1], k2[1] = min(k1[1], top), min(k2[1], top)
+        out.append(([tuple(b), tuple(k1), tuple(k2)], [r * 0.34, r * 0.22, 0.004]))
     return out
 
 
@@ -56,7 +57,7 @@ def dread(seed, lean, limbs, face=True):
     R = np.random.default_rng(seed)
     hs = [-0.12, 0.35, 0.9, 1.5, 2.1, 2.7, 3.2, 3.7]
     trunk = [(lean * h / 3 + 0.13 * np.sin(h * 1.7 + seed), h, 0.13 * np.sin(h * 1.4 + 2 * seed)) for h in hs]
-    rr = [0.42, 0.32, 0.27, 0.25, 0.2, 0.15, 0.1, 0.02]
+    rr = [0.44, 0.33, 0.27, 0.255, 0.2, 0.15, 0.1, 0.03]
     at = lambda h: np.array([np.interp(h, hs, [q[j] for q in trunk]) for j in range(3)])
     L = []
     for k in range(9):                                                             # roots like fingers dug into the ground
@@ -89,9 +90,9 @@ def maw():
         for k in range(7):                                                         # roots
             a = np.pi * (k + 0.5) / 7 - np.pi / 2 + R.uniform(-0.15, 0.15); l = R.uniform(0.5, 0.85); c, z = np.cos(a), np.sin(a)
             L.append(([(s * 1.78, 0.5, 0.04), (s * (1.78 + c * 0.4), 0.26, z * 0.4), (s * (1.78 + c * (0.4 + l * 0.6)), 0.12, z * (0.4 + l * 0.5)), (s * (1.78 + c * (0.4 + l)), -0.1, z * (0.4 + l * 0.8))], [0.18, 0.15, 0.1, 0.03]))
-        L += claw_branch(R, np.array([s * 1.72, 2.05, 0]), 0.25 if s > 0 else np.pi - 0.2, 1.15, 0.17, 0.95, 0.35)
-        L += claw_branch(R, np.array([s * 1.2, 2.7, 0]), 0.7 if s > 0 else np.pi - 0.9, 1.0, 0.15, 0.95, 0.15)
-        L += claw_branch(R, np.array([s * 0.55, 3.15, 0]), 1.2 if s > 0 else np.pi - 1.5, 0.75, 0.12, 0.8, 0.0)
+        L += claw_branch(R, np.array([s * 1.72, 2.05, 0]), 0.25 if s > 0 else np.pi - 0.2, 1.2, 0.15, 0.8, 0.55)
+        L += claw_branch(R, np.array([s * 1.2, 2.7, 0]), 0.7 if s > 0 else np.pi - 0.9, 1.1, 0.13, 0.75, 0.4)
+        L += claw_branch(R, np.array([s * 0.55, 3.15, 0]), 1.2 if s > 0 else np.pi - 1.5, 0.95, 0.11, 0.6, 0.35)
     teeth = []
     for k in range(9):                                                             # upper teeth: roots hanging from the lip
         u = (k + 0.5) / 9 * 2 - 1; x = u * 1.22; y = 2.62 - 0.75 * abs(u) ** 2.4; l = (0.62, 0.95, 0.55, 0.8, 0.5, 0.86, 0.6, 1.0, 0.58)[k]
@@ -163,13 +164,13 @@ def claw_root():
 
 
 dark = lambda v, n: (0.74 + 0.24 * noise(v, 2.6, 4)) * (0.62 + 0.38 * sm(-0.1, 1.2, v[:, 1]))
-TREES = ((21, 0.35, [(2.0, 0.3, 1.25, 0.15, 0.95, 0.5), (2.5, 2.6, 1.15, 0.13, 0.8, 0.35), (2.9, 4.4, 1.0, 0.11, 0.7, 0.2), (3.2, 1.4, 0.85, 0.085, 0.55, 0.1)]),
-         (34, -0.45, [(1.8, 3.0, 1.35, 0.155, 1.05, 0.6), (2.4, 0.9, 1.1, 0.13, 0.85, 0.3), (2.9, 5.2, 1.05, 0.11, 0.7, 0.25), (3.3, 2.2, 0.8, 0.08, 0.5, 0.0)]),
-         (55, 0.2, [(2.2, 1.7, 1.2, 0.14, 1.0, 0.45), (2.2, 4.5, 1.25, 0.14, 0.9, 0.55), (2.8, 0.1, 1.05, 0.11, 0.75, 0.2), (3.1, 3.3, 0.95, 0.095, 0.6, 0.1)]))
+TREES = ((21, 0.25, [(2.0, 0.3, 1.1, 0.125, 0.7, 0.55), (2.45, 2.6, 1.05, 0.105, 0.6, 0.45), (2.85, 4.4, 0.95, 0.09, 0.5, 0.35)]),
+         (34, -0.32, [(1.8, 3.0, 1.15, 0.13, 0.75, 0.6), (2.35, 0.9, 1.0, 0.105, 0.65, 0.4), (2.8, 5.2, 0.95, 0.09, 0.5, 0.35)]),
+         (55, 0.15, [(2.15, 1.7, 1.1, 0.115, 0.75, 0.55), (2.1, 4.5, 1.1, 0.12, 0.65, 0.6), (2.75, 0.1, 0.95, 0.09, 0.55, 0.3)]))
 JOBS = {
-    'dread_tree': lambda: [piece(dread(*q), (-2.3, -0.08, -2.3), (2.3, 4.05, 2.3), 0.066, G, dark, ao=(0.05, 0.14, 0.3)) for q in TREES],
-    'maw': lambda: [piece(maw(), (-3.6, -0.08, -1.25), (3.6, 4.06, 1.6), 0.06, G, dark, ao=(0.06, 0.16, 0.34))],
-    'root_rib': lambda: [piece(rib(), (-2.1, -0.08, -0.85), (2.1, 2.55, 0.85), 0.05, G, dark)],
+    'dread_tree': lambda: [piece(dread(*q), (-2.45, -0.08, -2.45), (2.45, 4.05, 2.45), 0.05, G, dark, ao=(0.05, 0.14, 0.3), smallest=900) for q in TREES],
+    'maw': lambda: [piece(maw(), (-3.9, -0.08, -1.7), (3.9, 4.06, 1.9), 0.05, G, dark, ao=(0.06, 0.16, 0.34), smallest=900)],
+    'root_rib': lambda: [piece(rib(), (-2.1, -0.08, -0.85), (2.1, 2.55, 0.85), 0.042, G, dark, smallest=400)],
     'bramble': lambda: [piece(bramble(k), (-1.75, -0.07, -1.0), (1.75, 1.15, 1.0), 0.034, G, dark, ao=(0.04, 0.1)) for k in (3, 8)],
     'claw_root': lambda: [piece(claw_root(), (-1.2, -0.07, -1.3), (0.9, 0.55, 1.0), 0.034, G, dark)],
 }

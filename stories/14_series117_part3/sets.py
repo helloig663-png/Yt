@@ -38,6 +38,13 @@ def old_places(only=None):
     m = json.load(open(os.path.join(ROOT, 'shared', 'maps', 'academy.json')))
     n = len(m['parts'])
     m['parts'] = [p for p in m['parts'] if p['name'] == 'Baseplate' or inside(p['pos'][0], p['pos'][2])]
+    for p in list(m['parts']):                                                          # displacement mapping: the front of the castle, and the cobbles round the fountain
+        if p['name'] == 'CastleMain':
+            p.update(dmap=0.15, dstep=0.32)
+        elif p['name'] == 'Courtyard':                                                  # cut into five, on the 8-stud grid of the stone pattern, so nobody sees the joints
+            m['parts'].remove(p)
+            for x0, x1, z0, z1 in ((-28, 28, -8, 48), (-60, -28, -12, 72), (28, 60, -12, 72), (-28, 28, -12, -8), (-28, 28, 48, 72)):
+                m['parts'].append({**p, 'size': [x1 - x0, 0.4, z1 - z0], 'pos': [(x0 + x1) / 2, 0.0, (z0 + z1) / 2], **({'dmap': 0.095, 'dstep': 0.27} if z0 == -8 else {})})
     m['foliage'] = [f for f in m['foliage'] if inside(*spot(f))]
     m['particles'] = [e for e in m['particles'] if inside(e['at'][0], e['at'][2])]
     m['ambient'] = [e for e in m['ambient'] if inside(e['center'][0], e['center'][2])]

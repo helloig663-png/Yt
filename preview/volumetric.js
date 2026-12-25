@@ -54,7 +54,7 @@ export function createVolumetric(renderer, scene, W, H) {
   const cv = document.createElement('canvas'); cv.width = w; cv.height = h; const cg = cv.getContext('2d');
   const v4 = new THREE.Vector4(), wp = new THREE.Vector3(); let marked = 0;
   function solids() {   // layer 3 = everything that stops a ray (not the thin grass, glass, mist or glow)
-    scene.traverse((o) => { if (!o.isMesh || !o.material) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m.transparent && m.depthWrite !== false && m.side !== THREE.BackSide && o.userData.label !== 'foliage:grass' && !m.isShaderMaterial) o.layers.enable(3); });
+    scene.traverse((o) => { if (!o.isMesh || !o.material) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m.transparent && !(m.alphaTest > 0) && m.depthWrite !== false && m.side !== THREE.BackSide && o.userData.label !== 'foliage:grass' && !m.isShaderMaterial) o.layers.enable(3); });
   }
   // og = the 2D picture. sun: DirectionalLight with its shadow map drawn, lights: the point lights that burn in this frame
   return function draw(og, camera, sun, lights, { k, t, lampK, floorY }) {

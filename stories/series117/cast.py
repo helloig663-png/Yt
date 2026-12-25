@@ -416,14 +416,32 @@ def ew(i, on, c, **kw):
     return sculpted(on, i, c, ref='eni_wear', **kw)
 
 
+def efl(i, on, c, **kw):
+    return sculpted(on, i, c, ref='eni_float', **kw)
+
+
 def glow_line(ref, i, on, g=0.9, c=None, **kw):
     return {'on': on, 'shape': 'mesh', 'ref': ref, 'refI': i, 'size': [1, 1, 1], 'pos': [0, 0, 0], 'c': c or E_GLOW, 'glow': g, 'noShadow': True, **kw}
 
 
-def e_panel(short=False):
-    """the cream front with the closed eye"""
-    n = 14 if short else 12
-    return [ew(9, 'torso', E_CREAM), glow_line('eni_wear', 10, 'torso', 0.7), ew(11, 'torso', E_DARK), ew(n, 'hips', E_CREAM), glow_line('eni_wear', n + 1, 'hips', 0.7)]
+def e_panel():
+    """the cream front with the closed eye, running out to a point"""
+    return [ew(9, 'torso', E_CREAM), glow_line('eni_wear', 10, 'torso', 0.7), ew(11, 'torso', E_DARK), efl(4, 'hips', E_CREAM), glow_line('eni_float', 5, 'hips', 0.7)]
+
+
+def e_float():
+    """user: "does[n't] have leg instead floats and with clouds of purple mist around their leg": the skirt is torn into tongues, a tail of cloth takes the place of the legs"""
+    return [efl(0, 'hips', E_ROBE), glow_line('eni_float', 1, 'hips'), efl(2, 'hips', [66, 34, 132]), glow_line('eni_float', 3, 'hips', 1.0, [150, 104, 255])]
+
+
+def e_cloak():
+    return [efl(6, 'torso', E_CLOAK), efl(7, 'torso', E_LINE), glow_line('eni_float', 8, 'torso')]
+
+
+# they hover, and violet mist rolls out from under them (engine: spec.legless, spec.float, spec.mist)
+E_MIST = [{'type': 'wraith', 'at': {'y': 0.62, 'f': -0.1, 'r': 0}, 'n': 58, 'ring': None, 'box': [1.35, 0.25, 1.25], 'size': [1.3, 3.4], 'op': 0.8}, {'type': 'wraith', 'at': {'y': 1.45, 'f': -0.12, 'r': 0}, 'n': 26, 'ring': None, 'box': [0.75, 0.35, 0.7], 'size': [0.9, 2.0], 'op': 0.6},
+          {'type': 'motes', 'at': {'y': 0.9, 'f': 0, 'r': 0}, 'n': 22, 'stick': True, 'box': [1.6, 0.5, 1.6], 'cols': [[0.62, 0.42, 1.0], [0.8, 0.66, 1.0]], 'size': [0.09, 0.03]}]
+E_FLOAT = {'legless': True, 'float': {'h': 0.95, 'amp': 0.16, 'f': 1.6}, 'mist': E_MIST}
 
 
 def e_sleeves():
@@ -452,30 +470,29 @@ def e_mark():
 
 def e_kid(name, role, skin, face, hair, hair_c, scale, layers, **kw):
     return {"name": name, "role": role, "skin": skin, "faceStyle": face, "face": "serious", "hair": hair, "hairColor": hair_c, "hatColor": [138, 92, 236], "shirt": {"style": "tee", "color": [226, 218, 240]},
-            "pants": {"style": "pants", "color": [70, 60, 84]}, "shoes": [70, 50, 44], "num": None, "layers": layers + e_mark(), "armSpread": 0.12, "scale": scale, **kw}
+            "pants": {"style": "pants", "color": [70, 60, 84]}, "shoes": [70, 50, 44], "num": None, "layers": layers + e_mark(), "armSpread": 0.12, "scale": scale, **E_FLOAT, **kw}
 
 
-long_robe = lambda: coat(E_ROBE, length=2.0, open_w=0.02) + [ew(5, 'hips', E_ROBE), glow_line('eni_wear', 6, 'hips')] + e_panel()
+long_robe = lambda: coat(E_ROBE, length=2.0, open_w=0.02) + e_float() + e_panel()
 the_key = [_p('torso', [0.24, 0.05, 0.24], [0, 0.56, -0.7], rot=[90, 0, 0], c=SILVER, shape='cyl', shiny=True), _p('torso', [0.075, 0.36, 0.05], [0, 0.31, -0.7], c=SILVER, shiny=True), _p('torso', [0.14, 0.055, 0.05], [0.08, 0.17, -0.7], c=SILVER, shiny=True),
            _p('torso', [0.11, 0.055, 0.05], [0.07, 0.27, -0.7], c=SILVER, shiny=True), _p('torso', [0.11, 0.11, 0.04], [0, 0.56, -0.735], c=PATH['enigmata'], shape='ball', glow=0.8)]                # the very key Mr Sable wears later: silver, a violet stone
 eni_girl = e_kid('The last Enigmata kid', 'the last kid of the seventh Path; gives the silver key away', [132, 88, 62], 'enigirl', 'eni_last', [40, 32, 40], 0.98,
-                 long_robe() + e_sleeves() + [ew(0, 'torso', E_CLOAK), ew(1, 'torso', E_LINE), glow_line('eni_wear', 2, 'torso'), ew(3, 'torso', E_CLOAK), glow_line('eni_wear', 4, 'torso'), ew(19, 'torso', E_CLOAK), ew(20, 'torso', E_LINE)]
+                 long_robe() + e_sleeves() + e_cloak() + [ew(3, 'torso', E_CLOAK), glow_line('eni_wear', 4, 'torso'), ew(19, 'torso', E_CLOAK), ew(20, 'torso', E_LINE)]
                  + e_clasp() + the_key + [_p('torso', [0.03, 0.2, 0.02], [s_ * 0.03, 0.72, -0.72], rot=[0, 0, s_ * -12], c=E_LINE) for s_ in (-1, 1)]
                  + [ring('torso', E_DARK, -0.84, h=0.26, grow=0.2, w=2.0), _p('torso', [0.3, 0.3, 0.08], [0, -0.84, -0.72], rot=[0, 0, 45], c=SILVER, shiny=True), _p('torso', [0.13, 0.13, 0.06], [0, -0.84, -0.77], c=E_GLOW, shape='ball', glow=0.9)]
                  + star([-0.74, -0.98, -1.03], 0.3, 8) + star([-0.73, -1.62, -1.0], 0.24, -10) + star([0.56, 0.5, -0.62], 0.24, 14))
 _MR = rotm(0, 40, 0) @ rotm(-26, 0, 0) @ rotm(0, 0, -14)                                            # pushed up on the left of his head, still looking at us
 _mp = {'pos': [-0.66, 0.72, -0.66], 'rot': euler(_MR), 'size': [0.84, 0.84, 0.84]}
 eni_boy = e_kid('Enigmata boy', 'the card reader of the seventh Path: eye cards up his sleeve, the mask pushed to the side of his head', [234, 196, 160], 'eniboy', 'eni_trick', [206, 170, 104], 0.93,
-                coat(E_ROBE, length=2.0, open_w=0.02) + [ew(7, 'hips', E_ROBE), glow_line('eni_wear', 8, 'hips')] + e_panel(True) + sleeves(E_ROBE, 0.98, cuff=E_DARK, cuff_h=0.16)
+                long_robe() + sleeves(E_ROBE, 0.98, cuff=E_DARK, cuff_h=0.16)
                 + [ew(3, 'torso', E_CLOAK), glow_line('eni_wear', 4, 'torso'), ew(19, 'torso', E_CLOAK), ew(20, 'torso', E_LINE)] + e_clasp()
                 + [ring('torso', [92, 62, 44], -0.84, h=0.24, grow=0.2, w=2.0), _p('torso', [0.34, 0.3, 0.06], [0, -0.84, -0.7], c=SILVER, shiny=True), _p('torso', [0.19, 0.15, 0.03], [0, -0.84, -0.735], c=[60, 40, 30])]
                 + [_p('hips', [0.4, 0.46, 0.24], [0.86, -0.24, -0.84], rot=[10, 0, -4], c=[108, 74, 50]), _p('hips', [0.43, 0.2, 0.27], [0.86, -0.1, -0.83], rot=[10, 0, -4], c=[80, 54, 38])]                       # the card pouch, two cards sticking out
                 + [_p('hips', [0.26, 0.34, 0.012], [0.8 + 0.1 * k, 0.1 + 0.03 * k, -0.8 - 0.02 * k], rot=[8, 0, 8 - 22 * k], c=[222, 208, 255], shape='decal', img='/shared/marks/eye_card.png') for k in range(2)]
                 + [sculpted('head', 0, E_CREAM, ref='eni_mask', **_mp), {**sculpted('head', 1, E_DARK, ref='eni_mask', **_mp)}, glow_line('eni_mask', 2, 'head', 0.6, [138, 84, 240], **_mp)]                          # the cream mask, tied on with a ribbon
-                + [ring(leg, E_CREAM, y, h=0.15, grow=g_) for leg, g_ in (('rleg', 0.0), ('lleg', 0.012)) for y in (0.06, -0.14, -0.34)]                                                                               # wrapped shins, soft boots
-                + [_p(leg, [1.05 + g_, 0.44, 1.12 + g_], [0, -0.76, -0.02], c=[84, 58, 46]) for leg, g_ in (('rleg', 0.0), ('lleg', 0.012))] + [_p(leg, [1.03 + g_, 0.24, 0.3], [0, -0.86, -0.64], c=[84, 58, 46]) for leg, g_ in (('rleg', 0.0), ('lleg', 0.012))])
+                )
 eni_little = e_kid('Enigmata little one', 'the smallest of the seventh Path, hidden in a hood that is an eye, never without the rag doll', [200, 150, 112], 'enilittle', 'eni_tiny', [112, 58, 36], 0.76,
-                   long_robe() + e_sleeves() + [ew(0, 'torso', E_CLOAK), ew(1, 'torso', E_LINE), glow_line('eni_wear', 2, 'torso'), ew(3, 'torso', E_CLOAK), glow_line('eni_wear', 4, 'torso')]
+                   long_robe() + e_sleeves() + e_cloak() + [ew(3, 'torso', E_CLOAK), glow_line('eni_wear', 4, 'torso')]
                    + [sculpted('head', 0, E_CLOAK, ref='eye_hood'), glow_line('eye_hood', 1, 'head', 1.0), glow_line('eye_hood', 2, 'head', 0.9)]
                    + [ring('torso', E_DARK, -0.84, h=0.24, grow=0.2, w=2.0), _p('torso', [0.2, 0.2, 0.12], [0, -0.84, -0.72], c=E_GLOW, shape='ball')])
 OLD = {'eni_girl': eni_girl, 'eni_boy': eni_boy, 'eni_little': eni_little}

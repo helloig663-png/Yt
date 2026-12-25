@@ -59,10 +59,10 @@ def office(K):
                     B((t + (0.16 if k % 2 else 0), spring / m - 0.04, d + (k % 2) * 0.05), (OX + s * (r + (0.08 if k % 2 else 0)), y0 + spring * (k + 0.5) / m, z), c, mat, name=name, flat=True)
 
     # ================================================================ the shell
-    B((2 * XO, F - 0.4, ZW1 - ZC0), (OX, (F - 0.4) / 2, (ZC0 + ZW1) / 2), STONE, 'Cobblestone', name='TowerBase')
+    B((2 * XO, F - 0.4, ZW1 - ZC0), (OX, (F - 0.4) / 2, (ZC0 + ZW1) / 2), STONE, 'Cobblestone', name='TowerBase', dmap=0.17, dstep=0.2)
     B((2 * XI + 0.3, 0.4, ZW0 - ZD0 + 0.2), (OX, F - 0.2, (ZD0 + ZW0) / 2), (104, 70, 46), 'WoodPlanks', name='OfficeFloor', flat=True)
     for s in (-1, 1):                                                                        # the two long walls
-        B((XO - XI, HI + 6.0, ZW1 - ZC0), (OX + s * (XI + XO) / 2, F - 0.4 + (HI + 6.0) / 2, (ZC0 + ZW1) / 2), STONE, 'Cobblestone', name='TowerWall')
+        B((XO - XI, HI + 6.0, ZW1 - ZC0), (OX + s * (XI + XO) / 2, F - 0.4 + (HI + 6.0) / 2, (ZC0 + ZW1) / 2), STONE, 'Cobblestone', name='TowerWall', dmap=0.16, dstep=0.28)
     arch_wall(ZD0, ZD1, XI, HI, 5.6, 6.6, STONE, 'Cobblestone', 'DoorWall')
     arch_wall(ZW0, ZW1, XI, HI + 5.6, 6.4, 7.7, STONE, 'Cobblestone', 'WindowWall', base=2.2)
     B((2 * XI, 2.2, ZW1 - ZW0), (OX, F + 1.1, (ZW0 + ZW1) / 2), STONE, 'Cobblestone', name='WindowWallLow')
@@ -218,7 +218,7 @@ def office(K):
     B((2.2, 0.36, 9.0), (X0 + 1.1, F + 6.42, zf), WALNUT, name='Mantel')
     B((0.3, 5.0, 5.2), (X0 + 0.16, F + 2.5, zf), (34, 28, 28), 'Brick', name='HearthBack', flat=True)
     B((3.4, 0.24, 8.6), (X0 + 1.7, F + 0.12, zf), STONE_D, 'Slate', name='HearthStone', flat=True)
-    B((1.1, HI - 6.6, 7.4), (X0 + 0.55, F + 6.6 + (HI - 6.6) / 2, zf), STONE, 'Cobblestone', name='ChimneyBreast')
+    B((1.1, HI - 6.6, 7.4), (X0 + 0.55, F + 6.6 + (HI - 6.6) / 2, zf), STONE, 'Cobblestone', name='ChimneyBreast', dmap=0.16, dstep=0.16)
     for s in (-1, 1):                                                                        # carved shields on the piers: a star each
         B((0.05, 1.0, 1.0), (X0 + 1.63, F + 4.0, zf + s * 3.35), GOLD, 'Metal', rot=(45, 0, 0), name='HearthStar'); B((0.07, 0.42, 0.42), (X0 + 1.64, F + 4.0, zf + s * 3.35), VELVET, 'Metal', rot=(45, 0, 0), name='HearthStarIn')
         add('Cylinder', (1.5, 0.16, 0.16), (X0 + 1.3, F + 0.75, zf + s * 1.6), IRON, 'Metal', name='FireDog'); B((0.16, 1.2, 0.16), (X0 + 2.0, F + 0.8, zf + s * 1.6), IRON, 'Metal', name='FireDogPost'); add('Ball', (0.34, 0.34, 0.34), (X0 + 2.0, F + 1.5, zf + s * 1.6), BRASS, 'Metal', name='FireDogKnob')
@@ -318,7 +318,7 @@ def tower(K):
     B = lambda size, pos, c, mat='Cobblestone', rot=None, name='Tower', **kw: add('Block', size, pos, c, mat, rot=rot, name=name, **kw)
     top = F + HI + 5.6                                                                        # 25.8: where the roof starts
     zm = (ZC0 + ZW1) / 2
-    B((2 * XO + 1.0, 1.4, ZW1 - ZC0 + 0.5), (OX, 0.7, zm + 0.25), STONE_D, name='TowerPlinth')
+    B((2 * XO + 1.0, 1.4, ZW1 - ZC0 + 0.5), (OX, 0.7, zm + 0.25), STONE_D, name='TowerPlinth', dmap=0.16, dstep=0.22)
     for y, w in ((F - 0.5, 0.5), (top - 0.6, 0.9)):                                            # string course at the floor, cornice under the roof
         B((2 * XO + w, 0.7, 0.6), (OX, y, ZW1 + 0.16 * w), STONE_L, name='TowerBand')
         for s in (-1, 1):
@@ -393,18 +393,9 @@ def tower(K):
         if abs(-44 + 4 * k - 0) > 7.5:
             B((2.4, 2.4, 2.4), (-44 + 4 * k, 35.4, ZB - 1.2), STONE, name='BackMerlon')
     # ivy: climbing from the ground beside the window and up the old wall
-    IVY = [(58, 104, 50), (74, 124, 56), (48, 88, 46), (92, 136, 62)]
-
-    def ivy(x, z, y0, y1, w, n, axis='x', seed=1):
-        q = random.Random(seed); lumps = []
-        m = max(3, round((y1 - y0) / 1.7))
-        for k in range(m):
-            u = (k + 0.5) / m; ww = w * (1 - 0.55 * u) * q.uniform(0.7, 1.15); dx = q.uniform(-0.5, 0.5) * w * 0.7 + 0.5 * w * sin(u * 5 + seed)
-            lumps.append([round(x + (dx if axis == 'x' else 0), 2), round(y0 + (y1 - y0) * u, 2), round(z + (0 if axis == 'x' else dx), 2), round(ww if axis == 'x' else 0.3, 2), 1.5, round(0.3 if axis == 'x' else ww, 2)])
-        K.foliage.append({'kind': 'crown', 'look': 'leaf', 'lumps': lumps, 'n': n, 'size': 0.72, 'colors': IVY, 'seed': 400 + seed, 'floor': 0.1})
-    ivy(OX - 9.0, ZW1 + 0.1, 0.4, 22.0, 3.0, 900, seed=3); ivy(OX + 10.6, ZW1 + 0.1, 0.4, 13.0, 2.2, 480, seed=4); ivy(OX - XO - 0.1, 124, 0.4, 17.0, 3.4, 620, 'z', 5)
-    for x, y1, w, s in ((-40, 20, 3.4, 6), (6, 25, 3.6, 7), (21, 14, 3.0, 8), (33, 27, 4.0, 9), (45, 17, 3.0, 10)):
-        ivy(x, ZB + 0.15, 0.4, y1, w, 640, seed=s)
+    K.ivy(OX - 8.6, 0.0, ZW1 + 0.02, 180, 7.5, 23, seed=3); K.ivy(OX + 8.4, 0.0, ZW1 + 0.02, 180, 5.0, 12, seed=4); K.ivy(OX - XO - 0.02, 0.0, 122, 90, 8.0, 18, seed=5)
+    for x, h, w, s in ((-40, 20, 8, 6), (6.5, 26, 9, 7), (20.5, 15, 7, 8), (32, 28, 10, 9), (40, 18, 6, 10)):
+        K.ivy(x, 0.0, ZB + 0.02, 180, w, h, seed=s)
     # bushes along the foot of the walls, broken in front of the window
     for x, z, w in ((OX - 10, 132.2, 7), (OX + 10, 132.2, 7), (-38, 99.4, 9), (12, 99.4, 14), (32, 99.4, 13)):
         K.hedge(x, z, w, 2.2, 2.0)
@@ -412,7 +403,7 @@ def tower(K):
     # ================================================================ lawn, path, the old wall
     n = 0
     z = 134.5
-    while z < 222:                                                                            # worn stepping stones, no two alike
+    while z < 207:                                                                            # worn stepping stones, no two alike
         w = R.uniform(2.6, 3.6)
         x = OX + 0.5 * sin(z / 7.5) + R.uniform(-0.25, 0.25) + (2.6 * sin((z - CZ) / 9.0) * min(1, max(0, (z - 205) / 14)))
         add('Rock', (w, 0.5, R.uniform(1.7, 2.3)), (x, 0.02, z), R.choice([(150, 144, 136), (164, 158, 148), (138, 134, 130)]), 'Slate', rot=(0, R.uniform(-20, 20), 0), name='PathStone', seed=n % 7 + 1)
@@ -469,8 +460,7 @@ def tower(K):
 
     from forest import forest
     forest(K, OX, CZ, flip=True)
-    K.grass([-84, 58, 96, 206], density=2.5, h=0.62, color=(88, 140, 56), wild=0.4)
-    K.grass([OX - 46, OX + 46, 206, CZ + 40], density=1.5, h=0.5, color=(58, 88, 48), wild=0.05)
+    K.grass([-84, 58, 96, 208], density=2.5, h=0.62, color=(88, 140, 56), wild=0.4)
 
 
 if __name__ == '__main__':

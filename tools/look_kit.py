@@ -8,7 +8,10 @@
   K.save()                                # writes shared/maps/my_town.json with everything below switched on
 
 What that switches on, and where it lives:
-  instanced foliage     preview/foliage.js     trees, pines, hedges, flowers, lawns, fallen petals: thousands of real leaves in one draw call
+  instanced foliage     preview/foliage.js     pines, hedges, flowers, lawns (blades, clover, seed heads, wind), fallen petals: thousands of real leaves in one draw call
+  fractal trees         preview/trees.js       K.tree(x, z, s, 'green' | 'blossom' | 'autumn' | 'dead' | 'grim'): every fork grows by the same rule, down to the twigs
+  alpha masking         preview/trees.js       leaves, twigs, moss, fern fronds, ivy cut out of pictures: K.ferns, K.ivy
+  displacement mapping  engine 'dmap', Terrain  part dmap=0.16: the stones really stand out of their mortar; K.terrain: ground with real bumps; bark cut into the trunks
   noise displacement    engine 'displace'      Cobblestone / Slate blocks and Rock props are really uneven (part flat=True leaves one alone)
   PBR + shadow mapping  engine 'pbr'           normal, roughness and occlusion maps, reflecting metal, sun shadows + the two main lamps of a shot
   particle system       preview/particles.js   K.emit(type, at, ...) standing emitters; ps(t, d, type, at) in the story
@@ -62,18 +65,40 @@ class Kit:
 
     # ---- instanced foliage
     def tree(self, x, z, s=1.0, kind='green', y=0.0, fallen=True):
-        """green | blossom | autumn. s 1 = about 13 studs tall"""
+        """a fractal tree (preview/trees.js): trunk -> limbs -> branches -> twigs, displaced bark, leaves cut out by their alpha. green | blossom | autumn, or without leaves: dead (crooked, claws)
+        | grim (tall, the worst wood). s 1 = about 13 studs tall (dead 16, grim 20)"""
+        if kind in ('dead', 'grim'):
+            return self._fractal(kind, None, None, x, z, s, y, leaves=0, twigs=46, moss=7 if kind == 'grim' else 3, bark=(78, 70, 66))
         colors, look, core = KINDS[kind]
-        self.vcyl(x, y - 0.1, z, 7 * s, 1.4 * s, (110, 76, 48), 'Wood', name='TreeTrunk')
-        lumps = []
-        for dx, dy, dz, k in ((0, 9, 0, 1.0), (1.6, 7.6, 0.8, 0.75), (-1.5, 7.8, -0.6, 0.72), (0.4, 10.6, -0.4, 0.6)):
-            c = [x + dx * s, y + dy * s, z + dz * s]
-            lumps.append([*[r3(v) for v in c], r3(3.5 * s * k), r3(3 * s * k), r3(3.5 * s * k)])
-            self.add('Ball', (5.6 * s * k, 4.8 * s * k, 5.6 * s * k), c, core, 'Grass', name='TreeCore')      # the dark inside of the crown
-        self.foliage.append({'kind': 'crown', 'look': look, 'lumps': lumps, 'n': 1300, 'size': r3(1.3 * s ** 0.5), 'colors': colors, 'seed': len(self.foliage) * 7 + 3})
+        self._fractal('oak', look, colors, x, z, s, y, leaves=1500 if look == 'leaf' else 1700, size=1.2, bark=(112, 84, 60))
         if fallen and kind != 'green':
             self.foliage.append({'kind': 'fallen', 'at': [x, z], 'r': r3(5.5 * s), 'n': 130, 'colors': colors, 'y': y + 0.05, 'seed': len(self.foliage)})
             self.emit('leaves', [x, y + 8 * s, z], n=9, box=[3 * s, 1.5, 3 * s], vel=[0.4, -0.9, 0.1], cols=[[v / 255 for v in c] for c in colors])
+
+    def _fractal(self, style, look, colors, x, z, s, y, yaw=None, **kw):
+        """trees of one look share a group: every one of them is an instance of a few grown shapes"""
+        key = (style, look, tuple(kw.items()), tuple(map(tuple, colors)) if colors else None)
+        if not hasattr(self, '_groves'):
+            self._groves = {}
+        if key not in self._groves:
+            self._groves[key] = {'kind': 'fractal', 'style': style, 'look': look, 'colors': [list(c) for c in colors] if colors else None, 'trees': [], **{k: list(v) if isinstance(v, tuple) else v for k, v in kw.items()}}
+            self.foliage.append(self._groves[key])
+        g = self._groves_last = self._groves[key]
+        g['trees'].append([r3(x), r3(y), r3(z), round(self.R.uniform(0, 360)) if yaw is None else yaw, r3(s), len(g['trees']) % 4])
+        rt = {'oak': 0.95, 'dead': 1.2, 'grim': 1.55}[style] * s
+        self.parts.append({'shape': 'Block', 'size': [r3(2 * rt), 0.6, r3(2 * rt)], 'pos': [r3(x), r3(y + 0.1), r3(z)], 'color': [0, 0, 0], 'mat': 'SmoothPlastic', 'name': 'TreeFoot', 'transp': 0.999, 'noShadow': True})      # keeps the grass off the trunk; nobody sees it
+
+    def ferns(self, spots, colors=((62, 104, 62), (50, 88, 56), (76, 118, 66))):
+        """fern plants [(x, z, scale), ...]: alpha-cut fronds"""
+        self.foliage.append({'kind': 'fern', 'at': [[r3(x), 0.0, r3(z), r3(s)] for x, z, s in spots], 'colors': [list(c) for c in colors]})
+
+    def ivy(self, x, y, z, yaw, w, h, n=None, colors=((58, 104, 50), (74, 124, 56), (48, 88, 46), (92, 136, 62)), seed=1):
+        """ivy climbing a wall: (x, y, z) = the foot in the wall's face, yaw = the way the wall looks (0 = -Z), w x h studs"""
+        self.foliage.append({'kind': 'ivy', 'wall': [r3(x), r3(y), r3(z), yaw, w, h], 'n': n or round(w * h * 5.5), 'colors': [list(c) for c in colors], 'seed': seed})
+
+    def terrain(self, area, height, y=0.0, color=(74, 62, 48), flat=(), lanes=(), seed=1):
+        """ground with real bumps (displacement) over [x0, x1, z0, z1]: up to 'height' above y, level inside the circles flat = [(x, z, r)] and along lanes = [(x0, z0, x1, z1, half width)]"""
+        self.add('Terrain', (area[1] - area[0], height, area[3] - area[2]), ((area[0] + area[1]) / 2, y, (area[2] + area[3]) / 2), color, 'Ground', name='Terrain', flat=[list(q) for q in flat], lanes=[list(q) for q in lanes], seed=seed)
 
     def pine(self, x, z, s=1.0, y=0.0):
         self.vcyl(x, y - 0.1, z, 4 * s, 1.0 * s, (96, 66, 42), 'Wood', name='PineTrunk')
@@ -202,7 +227,7 @@ class Kit:
 def footprint(p, ground=0.0):
     """the ground a part covers if it stands on it: [x0, x1, z0, z1]"""
     s, (_, ry, rz) = p['size'], p.get('rot') or (0, 0, 0)
-    if p['name'] in ('Baseplate', 'Lawn') or p.get('transp', 0) >= 1:
+    if p['name'] in ('Baseplate', 'Lawn', 'Terrain') or p.get('transp', 0) >= 1:
         return None
     if p['shape'] in ('Cylinder', 'Cone', 'Hex') and abs(abs(rz) - 90) < 1:
         ex, ey, ez = s[1] / 2, s[0] / 2, s[2] / 2

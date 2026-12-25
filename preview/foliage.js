@@ -11,12 +11,13 @@
 //   fallen {at: [x,z], r, n, colors, y, seed}   petals lying on the ground under a tree
 // Everything of one look within a 40-stud square is one InstancedMesh, so what is out of view costs nothing.
 import * as THREE from 'three';
+import { buildTrees, groundAt, setTreeTime } from './trees.js';
 import { mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const CHUNK = 40;
 const rand = (seed) => { let s = (seed * 2654435761) >>> 0 || 1; return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296); };
 const time = { value: 0 };
-export const setFoliageTime = (t) => { time.value = t; };
+export const setFoliageTime = (t) => { time.value = t; setTreeTime(t); };
 
 function card(look) {   // a sprig: several blossoms or leaves on one card. rgb is filled in behind the cut-out so edges never go dark
   const S = 256, c = document.createElement('canvas'); c.width = c.height = S;
@@ -214,7 +215,7 @@ export function buildFoliage(scene, list) {
         const kind = r < 0.03 + 0.09 * mid * big ? 'mead2' : r < 0.12 + 0.3 * big * mid ? 'mead1' : r > 0.93 - 0.14 * (1 - big) ? 'clover' : 'mead0';
         const h = H0 * (kind === 'mead2' ? 1.9 + 0.5 * r4 : kind === 'mead1' ? 1.35 + 0.8 * r4 * big : kind === 'clover' ? 0.42 + 0.2 * r4 : (0.62 + 0.5 * r4 + 0.35 * big)), s = kind === 'clover' ? 0.9 + 0.5 * r4 : 1.0 + 0.35 * r4;
         const c = f.color || [96, 150, 58], v = 0.86 + 0.2 * r3, dry = kind === 'mead2' ? 0.75 : warm * warm * 0.42, cl = kind === 'clover' ? [0.72, 0.98, 0.86] : [1, 1, 1];
-        const M = new THREE.Matrix4().compose(new THREE.Vector3(px, y, pz), new THREE.Quaternion().setFromAxisAngle(UP, r2 * 6.283), new THREE.Vector3(s, h, s));
+        const M = new THREE.Matrix4().compose(new THREE.Vector3(px, y + groundAt(px, pz), pz), new THREE.Quaternion().setFromAxisAngle(UP, r2 * 6.283), new THREE.Vector3(s, h, s));
         put(kind, px, pz, { M, nrm: UP, c: srgb([(c[0] * (1 - dry) + c[0] * 1.55 * dry) * v * cl[0], (c[1] * (1 - dry) + c[1] * 1.06 * dry) * v * cl[1], (c[2] * (1 - dry) + c[2] * 0.95 * dry) * v * cl[2]].map((q) => Math.min(255, q))) });
       }
       const nf = Math.round((x1 - x0) * (z1 - z0) * 0.085 * wild);                                                       // wild flowers, in drifts
@@ -223,7 +224,7 @@ export function buildFoliage(scene, list) {
         if (pn(cx, cz, 0.16, 21) < 0.36) continue;
         for (let j = 0; j < m; j++) {
           const px = cx + (R() - 0.5) * 1.7, pz = cz + (R() - 0.5) * 1.7, hh = H0 * (1.25 + R() * 0.9), lx = (R() - 0.5) * 0.25, lz = (R() - 0.5) * 0.25; if (!free(px, pz)) continue;
-          const a = new THREE.Vector3(px, y, pz), b = new THREE.Vector3(px + lx, y + hh, pz + lz), d = b.clone().sub(a), l = d.length(), sz = 0.2 + R() * 0.14;
+          const gy = y + groundAt(px, pz), a = new THREE.Vector3(px, gy, pz), b = new THREE.Vector3(px + lx, gy + hh, pz + lz), d = b.clone().sub(a), l = d.length(), sz = 0.2 + R() * 0.14;
           put('stem', px, pz, { M: new THREE.Matrix4().compose(a.clone().add(b).multiplyScalar(0.5), new THREE.Quaternion().setFromUnitVectors(UP, d.normalize()), new THREE.Vector3(0.012, l, 0.012)), c: srgb([84, 132, 60]) });
           const nn = new THREE.Vector3((R() - 0.5) * 0.9, 1, (R() - 0.5) * 0.9 - 0.25).normalize(), q = new THREE.Quaternion().setFromUnitVectors(UP, nn).multiply(new THREE.Quaternion().setFromAxisAngle(UP, R() * 6.283)), M = new THREE.Matrix4().compose(b, q, new THREE.Vector3(sz, sz, sz)), ty = col[0] === 250 ? 'daisy' : 'cosmos';
           put(ty, px, pz, { M, c: srgb(col, 0.9 + R() * 0.15) }); put('eye', px, pz, { M, c: srgb(ty === 'daisy' ? [250, 190, 40] : [244, 206, 70]) });
@@ -253,6 +254,7 @@ export function buildFoliage(scene, list) {
       }
     }
   });
+  buildTrees(scene, list.filter((f) => ['fractal', 'fern', 'ivy', 'moss'].includes(f.kind)), put, srgb);   // fractal trees and alpha-masked cards (trees.js)
   const sprig = new THREE.PlaneGeometry(1, 1, 2, 2);                       // a bowed card, cupped round the crown
   { const p = sprig.attributes.position; for (let i = 0; i < p.count; i++) p.setZ(i, -0.55 * (p.getX(i) ** 2 + p.getY(i) ** 2)); }
   const shape = new THREE.Shape(); shape.moveTo(0, -0.5); shape.bezierCurveTo(-0.6, -0.1, -0.5, 0.5, -0.1, 0.5); shape.lineTo(0, 0.38); shape.lineTo(0.1, 0.5); shape.bezierCurveTo(0.5, 0.5, 0.6, -0.1, 0, -0.5);

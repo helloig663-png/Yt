@@ -9,6 +9,7 @@ import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { createVolumetric } from './volumetric.js';
 import { createMeteors } from './meteors.js';
+import { addLand, clearLand, groundTexture, terrainGeometry } from './trees.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { drawShirt, drawPants, fabricSwatch, REG, TW, TH } from './clothing.js';
 import { drawFace, FACE_STYLES } from './faces.js';
@@ -531,6 +532,25 @@ function displaceStone(g, p, m) {
   }
   g.computeVertexNormals();
 }
+// ---- displacement mapping (part.dmap = depth in studs): the drawn stone pattern itself is pressed into the geometry, so every stone stands out of its mortar and throws a real
+// shadow. The face is cut into a grid of dstep studs (default 0.17); the edges of the block stay where they are, nothing opens up
+const _hf = new Map();
+function heightField(mat, color) {
+  const key = mat + color.join(); if (_hf.has(key)) return _hf.get(key);
+  const S = 512, c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d', { willReadFrequently: true }); g.filter = 'blur(1.2px)'; g.drawImage(materialBump('Cobblestone', color).image, 0, 0, S, S);
+  const d = g.getImageData(0, 0, S, S).data, H = new Float32Array(S * S); let lo = 1, hi = 0; for (let i = 0; i < H.length; i++) { H[i] = d[i * 4] / 255; lo = Math.min(lo, H[i]); hi = Math.max(hi, H[i]); } for (let i = 0; i < H.length; i++) H[i] = (H[i] - lo) / (hi - lo + 1e-6);
+  const at = (x, y) => H[(y & 511) * S + (x & 511)], f = (u, v) => { const x = u * S - 0.5, y = (1 - v) * S - 0.5, X = Math.floor(x), Y = Math.floor(y), a = x - X, b = y - Y; return lerp(lerp(at(X, Y), at(X + 1, Y), a), lerp(at(X, Y + 1), at(X + 1, Y + 1), a), b); };
+  _hf.set(key, f); return f;
+}
+const mapped = (p) => PBR && p.dmap && p.mat === 'Cobblestone' && (p.shape === 'Block' || !p.shape);
+function displaceByMap(g, p, m) {
+  const f = heightField(p.mat, p.color), P = g.attributes.position, N = g.attributes.normal, uv = g.attributes.uv, s = p.size, v = new THREE.Vector3();
+  for (let i = 0; i < P.count; i++) {
+    const q = [P.getX(i), P.getY(i), P.getZ(i)], n = [N.getX(i), N.getY(i), N.getZ(i)]; let edge = 1; for (let a = 0; a < 3; a++) if (Math.abs(n[a]) < 0.5) edge = Math.min(edge, (s[a] / 2 - Math.abs(q[a])) / 0.12);
+    if (edge <= 0.01) continue; v.set(...q).applyMatrix4(m); const d = (p.dmap * (1 - f(uv.getX(i), uv.getY(i))) + p.dmap * 0.55 * stoneNoise(v.x, v.y, v.z)) * Math.min(1, edge); P.setXYZ(i, q[0] - n[0] * d, q[1] - n[1] * d, q[2] - n[2] * d);
+  }
+  g.computeVertexNormals();
+}
 // shape 'Sculpt' (props and maps): a sculpted mesh from shared/sculpt.json, {ref, refI, size: scale, pos, rot, color, mat}, its baked shading multiplied into the material
 let SCULPTS = {};
 const _sculptGeo = new Map();
@@ -631,7 +651,8 @@ function partGeometry(p) {
     g = new THREE.TorusGeometry(0.5, p.tube ?? 0.1, 12, p.seg || 40, (p.arc ?? 360) * DEG); g.scale(sx, sy, sz);
   }
   else {
-    g = displaced(p) ? new THREE.BoxGeometry(sx, sy, sz, segs(sx, 0.75), segs(sy, 0.75), segs(sz, 0.75)) : new THREE.BoxGeometry(sx, sy, sz);
+    const ds = p.dstep || 0.17, dn = (l) => Math.max(1, Math.min(420, Math.ceil(l / ds)));
+    g = mapped(p) ? new THREE.BoxGeometry(sx, sy, sz, dn(sx), dn(sy), dn(sz)) : displaced(p) ? new THREE.BoxGeometry(sx, sy, sz, segs(sx, 0.75), segs(sy, 0.75), segs(sz, 0.75)) : new THREE.BoxGeometry(sx, sy, sz);
     const uv = g.attributes.uv, n = g.attributes.normal;
     for (let i = 0; i < uv.count; i++) {
       const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i));
@@ -643,7 +664,7 @@ function partGeometry(p) {
     new THREE.Vector3(...p.pos),
     new THREE.Quaternion().setFromEuler(new THREE.Euler(...(p.rot || [0, 0, 0]).map((d) => d * DEG), 'XYZ')),
     new THREE.Vector3(1, 1, 1));
-  if (displaced(p)) displaceStone(g, p, m);
+  if (mapped(p)) displaceByMap(g, p, m); else if (displaced(p)) displaceStone(g, p, m);
   if (g.index) g = g.toNonIndexed();
   g.applyMatrix4(m);
   return g;
@@ -678,6 +699,7 @@ function signPlane(p) {
   plane.position.set(p.pos[0] + off.x, p.pos[1] + off.y, p.pos[2] + off.z);
   const faceRot = top ? new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, Math.PI)) : new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), back ? 0 : Math.PI);
   plane.quaternion.copy(q).multiply(faceRot);
+  if (p.text.both) plane.material.side = THREE.DoubleSide;
   if (p.text.glow || p.text.screen) plane.layers.enable(2);
   return plane;
 }
@@ -685,10 +707,15 @@ function signPlane(p) {
 function buildMap(scene, map) {
   const groups = new Map();
   const out = { glass: [], lamps: [] };
+  clearLand(); for (const p of map.parts) if (p.shape === 'Terrain') addLand(p);
   for (const p of map.parts) if (p.name && p.name.startsWith('LampHead')) out.lamps.push(p.pos);
   for (const p of map.parts) {
     if (p.name === 'Baseplate') continue;
     if (map.displace && STONE.has(p.mat) && !p.flat) p.disp = map.displace;
+    if (p.shape === 'Terrain') {   // displaced ground (trees.js)
+      const m = new THREE.Mesh(terrainGeometry(p), new THREE.MeshStandardMaterial({ map: groundTexture(p.color), normalMap: groundTexture(p.color, 'n'), normalScale: new THREE.Vector2(1.3, 1.3), roughness: 0.96 }));
+      m.receiveShadow = true; m.userData.label = 'map#' + p.name; if (PBR) m.layers.enable(1); scene.add(m); continue;
+    }
     if (p.shape === 'Sculpt') {   // sculpted trees, rocks, ruins ...: one mesh each, the geometry is shared
       const m = sculptPart(p, p.color); m.userData.label = 'map#' + p.name; m.castShadow = !p.noShadow && p.mat !== 'Neon'; m.receiveShadow = true;
       if (PBR && p.mat !== 'Neon') m.layers.enable(1); if (p.mat === 'Neon') m.layers.enable(2);
@@ -747,7 +774,16 @@ function buildMap(scene, map) {
       scene.add(s); out.drips.push(s);
     }
   }
-  for (const f of (map.ambient || []).filter((q) => q.kind !== 'fire' && q.kind !== 'drip')) {
+  out.eyes = [];
+  { const ec = document.createElement('canvas'); ec.width = 128; ec.height = 64; const eg = ec.getContext('2d'); const q = eg.createRadialGradient(64, 32, 0, 64, 32, 62); q.addColorStop(0, 'rgba(255,255,255,0.55)'); q.addColorStop(0.5, 'rgba(255,255,255,0.12)'); q.addColorStop(1, 'rgba(255,255,255,0)'); eg.fillStyle = q; eg.fillRect(0, 0, 128, 64);
+    eg.fillStyle = '#fff'; eg.beginPath(); eg.moveTo(18, 26); eg.quadraticCurveTo(66, 8, 112, 40); eg.quadraticCurveTo(62, 54, 18, 26); eg.fill(); eg.globalCompositeOperation = 'destination-out'; eg.beginPath(); eg.ellipse(66, 31, 4.5, 14, 0, 0, 7); eg.fill();
+    const et = new THREE.CanvasTexture(ec);
+    for (const f of (map.ambient || []).filter((e) => e.kind === 'eyes')) {
+      const gr = new THREE.Group(); gr.position.set(...f.at); gr.rotation.y = (f.yaw || 0) * DEG; const s = f.size || 0.5, R0 = rng(Math.round(f.at[0] * 31 + f.at[2] * 17));
+      for (const sd of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(s, s / 2), new THREE.MeshBasicMaterial({ map: et, color: new THREE.Color(...(f.color || [255, 150, 60]).map((v) => v / 255)), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide })); m.position.x = sd * s * (f.gap || 0.72); m.scale.x = -sd; m.layers.enable(2); gr.add(m); }
+      gr.userData = { ph: R0() * 20, per: 5.5 + R0() * 5, on: 0.5 + 0.3 * R0() }; scene.add(gr); out.eyes.push(gr);
+    } }
+  for (const f of (map.ambient || []).filter((q) => q.kind !== 'fire' && q.kind !== 'drip' && q.kind !== 'eyes')) {
     const n = f.n || 60, R0 = rng(f.seed || 7);
     for (let i = 0; i < n; i++) {
       const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: moteTex, color: new THREE.Color(...(f.color || [180, 210, 255]).map((v) => v / 255)), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
@@ -1104,6 +1140,7 @@ function buildActor(spec, hairStyles, seed) {
   const lA = limb(torsoPivot, -1.5, 1.5, REG.left, upperMat); lA.m.position.y = -0.5;
   const rL = limb(body, 0.5, 2, REG.right, legMat); rL.m.position.y = -1;
   const lL = limb(body, -0.5, 2, REG.left, legMat); lL.m.position.y = -1;
+  if (spec.legless) rL.m.visible = lL.m.visible = false;   // floats: no legs under the robe (spec.float, spec.mist)
 
   // 3D layered clothing (spec.layers): pieces fixed to a body part, so they move with it, like Roblox layered clothing /
   // welded accessories. on: torso | rarm | larm | rleg | lleg | head | hips (hips = the waist, doesn't swing with a leg).
@@ -1442,7 +1479,7 @@ export async function init() {
   for (const p of Object.values(PRESETS)) { p.env = p.env ?? (p.night > 0.5 ? 0.13 : 0.42); if (PBR) p.amb *= 0.78; }
   for (const [n, k] of Object.entries({ redsky: 1, redback: 1, redhall: 1, redwood: 0.8, office: 1 })) PRESETS[n].meteors = k;             // burning meteors fall through the red sky (meteors.js)
   // volumetric light: how much the air catches the sun (vol) and the lamps (volLamp)
-  const VOLS = { day: 0.05, softday: 0.05, dusk: 0.15, sunset: 0.15, night: 0.13, moon: 0.15, latenight: 0.13, hallday: 1.7, hallmoon: 3.6, towerdim: 1.8, altarnight: 0.12, forestnight: 1.1, redsky: 0.1, redback: 0.09, redhall: 3.4, redwood: 0.6, office: 2.0, officeblast: 2.6, winter: 0.06, snownight: 0.12, goldstorm: 0.08 };   // thin in the open (it would only be fog), strong where walls and trees cut the light into beams
+  const VOLS = { day: 0.05, softday: 0.05, dusk: 0.15, sunset: 0.15, night: 0.13, moon: 0.15, latenight: 0.13, hallday: 1.7, hallmoon: 3.6, towerdim: 1.8, altarnight: 0.12, forestnight: 0.17, redsky: 0.1, redback: 0.09, redhall: 3.4, redwood: 0.26, office: 2.0, officeblast: 2.6, winter: 0.06, snownight: 0.12, goldstorm: 0.08 };   // thin in the open (it would only be fog), strong where walls and trees cut the light into beams
   for (const [n, p] of Object.entries(PRESETS)) { p.vol = VOLS[n] ?? 0.12; p.volLamp = p.night > 0.3 || /hall|office|tower|in$/.test(n) ? 1 : 0.25; }
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
   PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.latenight.mist = 0.35; PRESETS.sunset.mist = 0.2; PRESETS.hushnight.mist = 0.2; PRESETS.memoryin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
@@ -2144,7 +2181,8 @@ export async function init() {
   }
 
   const particles = createParticles(scene, story, { propWorld, actorState: (id, tt) => actorState(tracks[id], tt), scale: (id) => actors[id].scale || 1,
-    head: (id) => { actors[id].head.updateWorldMatrix(true, false); return actors[id].head.matrixWorld; } }, map.particles || []);
+    head: (id) => { actors[id].head.updateWorldMatrix(true, false); return actors[id].head.matrixWorld; } },
+    [...(map.particles || []), ...Object.entries(story.actors).flatMap(([id, s]) => (s.mist || []).map((m) => ({ ...m, at: { actor: id, ...m.at } })))]);   // mist that belongs to a character goes where they go
   // ---- emissive bloom: only what shines (neon, flames, glowing marks, sparks) is drawn once more, alone and unlit, against the depth that is
   // already there (so walls still hide it), blurred at three sizes and added on top. White walls and faces never bloom.
   const EM = [[2, 5, 0.16], [5, 8, 0.26], [12, 11, 0.42]].map(([div, blur, a]) => { const c = document.createElement('canvas'); c.width = Math.round(W / div); c.height = Math.round(H / div); return { c, g: c.getContext('2d'), blur, a }; });
@@ -2245,6 +2283,7 @@ export async function init() {
     og.fillStyle = `rgba(255,248,234,${(0.94 * k).toFixed(3)})`; og.fillRect(0, 0, W, H);
   }
   let lastT = 0, lastFr = -9, lastShot = null, lodShot = null;
+  const eyeKeys = story.actions.filter((a) => a.a === 'eyes').sort((a, b) => a.t - b.t), storyEyes = (t) => { let v = true; for (const k of eyeKeys) if (k.t <= t) v = k.on; return v; };   // {a: 'eyes', t, on}
   const houseLights = pointLights.filter((l) => l.userData.house !== undefined); let lastHouse = 1;
   const depthOnly = new THREE.MeshBasicMaterial({ colorWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
   function renderFrame(t) {
@@ -2283,6 +2322,10 @@ export async function init() {
       m.material.opacity = (1 - k) * u.op;
       m.scale.set(u.sz * 0.7, u.sz * (1 + k * 1.4), 1);                       // stretches into a drip as it falls
     }
+    for (const e of mapInfo.eyes) {   // open slowly, stare, blink once or twice, close
+      const u = e.userData, k = ((t + u.ph) % u.per) / u.per / u.on, tt = (t + u.ph) % u.per; let o = k > 1 ? 0 : Math.min(1, k * 9) * Math.min(1, (1 - k) * 12); if (o > 0) { const b = (tt * 0.61 + u.ph) % 1.7; if (b < 0.13) o *= Math.abs(b - 0.065) / 0.065; }
+      const show = o > 0.02 && (lt.night > 0.25 || lt.red > 0.5) && storyEyes(t); e.visible = show; if (show) for (const m of e.children) { m.scale.y = o; m.material.opacity = 0.35 + 0.65 * o; }
+    }
     for (const m of mapInfo.motes) {
       const u = m.userData, k = ((t * u.sp / u.h) + u.ph) % 1;
       m.position.set(u.x + Math.sin(t * 0.7 + u.wob) * 0.4, u.y0 + k * u.h, u.z + Math.cos(t * 0.6 + u.wob) * 0.4);
@@ -2294,14 +2337,17 @@ export async function init() {
     for (const [id, a] of Object.entries(actors)) {
       const tr = tracks[id];
       const st = actorState(tr, t);
-      a.root.position.set(st.x, 0.2 + st.h, st.z);
+      const flt = a.spec.float; a.root.position.set(st.x, 0.2 + st.h + (flt ? flt.h + (flt.amp ?? 0.14) * Math.sin(t * (flt.f ?? 1.7) + a.seed) : 0), st.z);
       a.root.rotation.y = st.yaw * DEG;
       if (tr.grows) a.scale = growScale(tr, story.actors[id].scale || 1, t);
       a.root.scale.setScalar(a.scale);
       const ride = tr.rides.filter((r) => r.t <= t).pop();
       a.riding = ride && ride.on ? ride : null;
       const pose = zeroPose();
-      if (st.walking) {
+      if (flt) {   // glides: leans into the way it goes, arms trailing, no steps
+        addPose(pose, idlePose(t, a.seed), 1);
+        if (st.walking) { const g = clamp01(st.walkT / 0.35) * clamp01((st.walkEnd - t) / 0.35), k = 0.6 + 0.4 * clamp01(st.speed / 12); pose.leanX -= 0.26 * g * k; pose.rSx -= 0.5 * g * k; pose.lSx -= 0.5 * g * k; pose.neckX += 0.16 * g * k; }
+      } else if (st.walking) {
         const ramp = clamp01(st.walkT / 0.12) * clamp01((st.walkEnd - t) / 0.12);
         const run = clamp01((st.speed - 9) / 6);
         addPose(pose, idlePose(t, a.seed), 1 - ramp);
