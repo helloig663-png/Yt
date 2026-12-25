@@ -1,3 +1,3 @@
 # Series 117 Part 3 - status
-- `script_user.txt` = the user's own script, exactly as pasted. `script_draft.txt` = the same with the Part 2 format's opening ("In this world, ...") and recap ("In the last episode, ...") in front.
-- **Waiting for the user to approve the script.** Suggested, not applied: "Then the office door exploded" (so it isn't mixed up with the door beyond the forest).
+- `script.txt` / `narration.txt` = **APPROVED by the user** (372 words, one paragraph, about 1:48). `script_user.txt` = the user's own text as pasted; the opening and the recap in front of it were
+  written in the Part 2 format; the user's change: "Then the **office** door exploded".

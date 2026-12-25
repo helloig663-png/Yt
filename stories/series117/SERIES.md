@@ -157,6 +157,16 @@ Look of the school: **magic academy** (user's call): capes lined in Path colours
   - Mr Sable follows Ren around and has not been told anything.
   - Look: every scene from the past uses the `flashback` action + `recap` grade (user). Recaps of Part 2 in Part 3 get it too.
 
+- **Part 3** (`stories/14_series117_part3/script.txt`, the user's own script + opening and recap in the Part 2 format; SCRIPT APPROVED by the user, Dec 2026). What it fixes for the series:
+  - The Destruction Sovereign hears Draven's prayer: the sky over the academy turns RED, every Destruction mark burns, its voice shakes the walls ("Bring me the Pathless boy."), every Destruction kid hunts Ren.
+  - Kai walks past Ren and does not even look at him.
+  - **The secret of the seventh Path** (Mr Sable tells it): long ago there were SEVEN Paths. Enigmata = the Path of MEMORY; its kids could make anyone forget anything, even the gods. So the Sovereigns hunted
+    every Enigmata mark until none were left, tore the page from the books and made the whole world forget. Mr Sable remembers "because I was there" (how he can remember, and how the Sovereigns made the world
+    forget, is left open: mysteries for later parts).
+  - Mr Sable gives Ren the old silver key with the violet stone: it opens **a door beyond the forest** (never shown yet).
+  - Mr Sable stands in front of Ren, arms spread wide, like Ren in front of Milo; the Sovereign's light takes the office; it goes silent. What happened to him is NOT shown.
+  - Cliffhanger into Part 4: Ren alone in the silent night forest with the key; a bowstring is drawn in the dark above him: the Sovereign has called **the hunters**.
+
 ## Part 2 kit (props, places, look) - `stories/13_series117_part2/`
 **Look upgrade for the whole academy (user, Part 2):** instanced foliage for every tree, pine, hedge, vine, flower and lawn (`tools/academy_foliage.py`), noise
 displacement on all stone (`map.displace`), PBR surfaces (`map.pbr`: normal + roughness + occlusion maps, sky reflections), shadow mapping from the sun AND the
