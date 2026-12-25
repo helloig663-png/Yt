@@ -2,8 +2,13 @@
   hunter_bow     black twisted wood with horn tips and ember cracks (grip at the origin, string toward +Z); BOW_GRIP like Part 1's bow
   hunter_bow_drawn  the same with the string pulled back to z 2.35 and an arrow on it
   eye_card / eye_cards   a lavender card with an eye (Enigmata design) / a fan of four (origin = where the hand holds it)      eni_doll   a rag doll in the eye hood
+  sky_sovereign   the Destruction Sovereign of Parts 1-2 as a prop (hem at y 0, 60 tall, faces -Z, no fog)
   hunter_arrow   dark shaft, a barbed head with a burning edge, glowing vanes (tip at -Z)"""
 import math
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 EMBER, BLACKWOOD, HORN = [255, 92, 28], [58, 46, 42], [206, 192, 164]
 
@@ -45,3 +50,7 @@ def add_models(M, P):
     M['eye_cards'] = fan
     D = lambda i, c, mat='Fabric': P('Sculpt', [1, 1, 1], [0, 0, 0], c, mat, ref='eni_doll', refI=i)
     M['eni_doll'] = [D(0, [104, 62, 190], 'SmoothPlastic'), D(1, [244, 238, 222], 'SmoothPlastic'), D(2, [38, 22, 74], 'SmoothPlastic'), D(3, [196, 164, 255], 'SmoothPlastic')]      # about 1.1 tall, its middle at the origin
+
+    # ---- the Destruction Sovereign, looking down out of the red sky (the same figure as in the star sky of Parts 1-2)
+    from academy_kit import sky_sovereign
+    M['sky_sovereign'] = sky_sovereign()

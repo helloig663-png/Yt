@@ -18,3 +18,5 @@ renders/12_*
 renders/13_raw.mp4
 renders/13_series117_part2_final*
 shared/maps/_thumb.json
+shared/maps/_p3_*.json
+shared/maps/_studio_*.json

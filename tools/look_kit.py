@@ -4,7 +4,7 @@
   K = Kit('my_town')                      # K.parts is the normal parts list; add your own houses, roads and rooms to it with K.add(...)
   K.tree(12, 8); K.pine(20, 4); K.tree(-9, 6, kind='blossom'); K.hedge(0, 14, 18); K.flowers([-6, 6, 4, 8]); K.fountain(0, 20)
   K.window(4, 5, -10, 3, 4); K.lamp(8, 2); K.torch(-8, 4, -9); K.dust([0, 5, 0], [10, 4, 10])
-  K.grass([-60, 60, -40, 60])             # LAST: the grass grows round everything that already stands on the ground
+  K.grass([-60, 60, -40, 60])             # LAST: the grass grows round everything that already stands on the ground. Every bit of ground a camera sees gets it
   K.save()                                # writes shared/maps/my_town.json with everything below switched on
 
 What that switches on, and where it lives:
@@ -15,7 +15,8 @@ What that switches on, and where it lives:
   emissive lighting     engine emissiveBloom   'Neon' parts, flames, text with 'glow': they bloom and light what is round them
   glass transmission    engine 'Glass'         every Glass part bends and tints what is behind it; 'LeadGlass' for castle windows
   water shader          preview/water.js       'Water' (pools) and 'WaterFall' (falling sheets). Water and glass vanish when seen THROUGH a glass pane: never film them through a window
-  colour grading        engine GRADES          grade(t, name): academy golden recap longago arcane tense violet erased lonely ember auto
+  volumetric light      preview/volumetric.js  beams through windows, doors and branches, glow round lamps; {a: 'vol', t, d, k} in the story turns it up or down
+  colour grading        engine GRADES          grade(t, name): academy golden recap longago crimson arcane tense violet erased lonely ember auto
   flashbacks            engine flashbackLook   flashback(t, True) .. flashback(t, False): anything that shows the past
 
   L = story_looks(act, fx)                # act(t, action, **fields) and fx(t, sound) of the story generator
@@ -112,13 +113,23 @@ class Kit:
                 lv.append([r3(x), y + 0.02, r3(z), round(R.uniform(0, 360), 1), round(R.uniform(14, 40), 1), r3(L), r3(L * 0.32), LEAFY[q]])
         self.foliage.append({'kind': 'bouquet', 'stems': st, 'blooms': bl, 'leaves': lv})
 
-    def grass(self, area, density=2.0, h=0.52, y=0.0, color=(108, 162, 60)):
-        """a lawn over [x0, x1, z0, z1], clear of everything already standing on the ground: call it after everything else is placed"""
+    def grass(self, area, density=2.6, h=0.55, y=0.0, color=(92, 146, 56), wild=0.35, round_=None, clear=None, soil=True):
+        """a real lawn over [x0, x1, z0, z1], clear of everything already standing on the ground (call it after everything else is placed): dense short tufts, long blades, seed heads,
+        clover, wild flowers (wild 0..1), wind. round_ = [x, z, r]: only inside this circle; clear = [x, z, r]: not in here. NEVER leave ground without it where a camera can see it (user)"""
         solid = [q for q in (footprint(p, y) for p in self.parts) if q]
+        dark = [round(v * k) for v, k in zip(color, (0.62, 0.66, 0.6))]
         for gx in range(math.floor(area[0]), math.ceil(area[1]), 40):
             for gz in range(math.floor(area[2]), math.ceil(area[3]), 40):
                 a = [gx, min(gx + 40, area[1]), gz, min(gz + 40, area[3])]
-                self.foliage.append({'kind': 'grass', 'area': a, 'holes': [q for q in solid if q[0] < a[1] and q[1] > a[0] and q[2] < a[3] and q[3] > a[2]], 'density': density, 'h': h, 'y': y, 'color': list(color), 'seed': gx * 3 + gz + 900})
+                if round_ and math.hypot(max(a[0] - round_[0], 0, round_[0] - a[1]), max(a[2] - round_[1], 0, round_[1] - a[3])) > round_[2]:
+                    continue
+                self.foliage.append({'kind': 'meadow', 'area': a, 'holes': [q for q in solid if q[0] < a[1] and q[1] > a[0] and q[2] < a[3] and q[3] > a[2]], 'density': density, 'h': h, 'y': y, 'color': list(color), 'wild': wild,
+                                     'seed': gx * 3 + gz + 900, **({'round': list(round_)} if round_ else {}), **({'clear': list(clear)} if clear else {})})
+        if soil:                                                                       # the earth between the blades: darker than the grass, so the lawn looks deep
+            if round_:
+                self.vcyl(round_[0], y - 0.3, round_[1], 0.31, 2 * round_[2], dark, 'Grass', name='Lawn', flat=True)
+            else:
+                self.add('Block', (area[1] - area[0], 0.31, area[3] - area[2]), ((area[0] + area[1]) / 2, y - 0.145, (area[2] + area[3]) / 2), dark, 'Grass', name='Lawn', flat=True)
 
     # ---- water, glass, light
     def fountain(self, x, z, y=0.0):
@@ -181,7 +192,7 @@ class Kit:
             if f['kind'] == 'fallen':
                 (x, z), r = f['at'], f['r']
                 f['holes'] = [h for h in (footprint(p, f['y'] - 0.05) for p in self.parts) if h and h[0] < x + r and h[1] > x - r and h[2] < z + r and h[3] > z - r]
-        m = {'name': self.name, 'parts': self.parts, 'ambient': self.ambient, 'foliage': self.foliage, 'particles': self.particles, 'displace': displace, 'chunk': chunk, 'pbr': True, **more}
+        m = {'name': self.name, 'parts': self.parts, 'ambient': self.ambient, 'foliage': self.foliage, 'particles': self.particles, 'displace': displace, 'chunk': chunk, 'pbr': True, 'volumetric': True, **more}
         path = path or os.path.join(ROOT, 'shared', 'maps', self.name + '.json')
         json.dump(m, open(path, 'w'), separators=(',', ':'))
         print('wrote', os.path.relpath(path, ROOT), len(self.parts), 'parts,', len(self.foliage), 'foliage groups,', len(self.particles), 'emitters')
@@ -191,7 +202,7 @@ class Kit:
 def footprint(p, ground=0.0):
     """the ground a part covers if it stands on it: [x0, x1, z0, z1]"""
     s, (_, ry, rz) = p['size'], p.get('rot') or (0, 0, 0)
-    if p['name'] == 'Baseplate' or p.get('transp', 0) >= 1:
+    if p['name'] in ('Baseplate', 'Lawn') or p.get('transp', 0) >= 1:
         return None
     if p['shape'] in ('Cylinder', 'Cone', 'Hex') and abs(abs(rz) - 90) < 1:
         ex, ey, ez = s[1] / 2, s[0] / 2, s[2] / 2
@@ -203,7 +214,7 @@ def footprint(p, ground=0.0):
     return [round(v, 2) for v in (p['pos'][0] - ex - 0.12, p['pos'][0] + ex + 0.12, p['pos'][2] - ez - 0.12, p['pos'][2] + ez + 0.12)]
 
 
-GRADES = ('none', 'academy', 'golden', 'recap', 'longago', 'arcane', 'tense', 'violet', 'erased', 'lonely', 'ember', 'auto')
+GRADES = ('none', 'academy', 'golden', 'recap', 'longago', 'crimson', 'arcane', 'tense', 'violet', 'erased', 'lonely', 'ember', 'auto')
 
 
 def story_looks(act, fx=None):

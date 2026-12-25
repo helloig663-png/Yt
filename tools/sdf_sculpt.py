@@ -107,6 +107,20 @@ def piece(fn, lo, hi, res=0.02, c=(200, 200, 200), tone=None, ao=(0.04, 0.1, 0.2
             'uv': b(np.round((np.stack([v[:, 0] + v[:, 2], v[:, 1]], -1) % 8.0) * 4000), '<u2'), 's': b(np.clip(s * 200, 0, 255), 'u1'), 'i': b(f, '<u4'), **kw}
 
 
+def facets(tris, shade, c=(200, 200, 200), **kw):
+    """a piece from flat-shaded triangles (crystal folds, chipped stone): tris (T, 3, 3) wound counter-clockwise seen from outside, shade (T,) or (T, 3), 1 = the plain colour"""
+    tris = np.asarray(tris, float)
+    v = tris.reshape(-1, 3)
+    n = np.cross(tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0]); n /= norm(n)[:, None] + 1e-9
+    n = np.repeat(n, 3, 0)
+    s = np.asarray(shade, float); s = np.repeat(s, 3) if s.ndim == 1 else s.reshape(-1)
+    assert np.abs(v).max() < 4.09, 'a sculpted piece must stay within 4 studs of its part'
+    b = lambda A, ty: base64.b64encode(np.ascontiguousarray(A.astype(ty)).tobytes()).decode()
+    print(f'  {len(v)} verts, {len(tris)} flat tris')
+    return {'shape': 'mesh', 'size': [1, 1, 1], 'pos': [0, 0, 0], 'c': list(c), 'plain': True, 'verts': len(v), 'v': b(np.round(v * 8000), '<i2'), 'n': b(np.round(n * 127), 'i1'),
+            'uv': b(np.round((np.stack([v[:, 0] + v[:, 2], v[:, 1]], -1) % 8.0) * 4000), '<u2'), 's': b(np.clip(s * 200, 0, 255), 'u1'), 'i': b(np.arange(len(v)), '<u4'), **kw}
+
+
 SCULPT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'shared', 'sculpt.json')
 
 
