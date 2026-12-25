@@ -3,13 +3,13 @@ PACK = ['smash1', 'smash2', 's_dest3', 'c3', 'c4', 'c10', 'c15', 'c16']         
 # ================================================================ 0. In this world, everyone is born with a mark that gives them a power
 t = 0.0
 act(0, 'meteors', k=0, d=0.01); act(0, 'eyes', on=True); lamps(0, 0)
-ROW = [('archer', 'hunt', 2.2, -1.4), ('smash1', 'destruction', -2.4, -1.0), ('reader', 'erudition', 5.6, 2.6), ('pres', 'preservation', -5.8, 2.8), ('healer', 'abundance', 9.0, 6.2), ('s_harm2', 'harmony', -9.2, 6.4)]
+ROW = [('archer', 'hunt', 2.2, -1.4), ('smash1', 'destruction', -2.4, -1.0), ('reader', 'erudition', 5.6, 2.6), ('pres', 'preservation', -5.8, 2.8), ('healer', 'abundance', 8.5, 6.0), ('s_harm2', 'harmony', -8.7, 6.2)]
 for k, (who, pth, x, z) in enumerate(ROW):
     place(t, who, x, z, 0); face(t, who, 'happy' if k else 'smile')
     tk = 0.02 + 0.13 * k
     anim(tk, who, 'raise_mark', 3.0, arms=True)
     ps(tk + 0.05, 2.6, 'enigma', MARK(who), n=30, cols=[c01(PC[pth]), [1, 1, 1]], start=True); fx(tk + 0.1, 'sparkle')
-shot('S01 In this world, everyone is born with a mark (from one glowing arm back to all six, the castle behind them)', t, cam([5.6, 4.0, -7.2], [4.0, 4.3, 0.0]), cam([0.4, 5.6, -20.5], [0.1, 6.4, 6.0]), fov=(50, 66), ease='out')
+shot('S01 In this world, everyone is born with a mark (from one glowing arm back to all six, the castle behind them)', t, cam([5.6, 4.0, -7.2], [4.0, 4.3, 0.0]), cam([0.2, 5.8, -23.6], [0.0, 6.4, 6.0]), fov=(50, 66), ease='out')
 t = W(0, 'gives') - 0.05
 clear(t); lamps(t, 1)
 PB, SB = (X1 + 4.4, 1.4), (X1 - 1.6, 1.4)
@@ -454,10 +454,10 @@ t = W(28, 'just') - 0.05
 clear(t); lamps(t, 0); light(t, 'day'); grade(t, 'recap'); flashback(t, True); hide(t, 'wall'); show(t, 'rubble'); PON.add('rubble')
 pplace(t, 'mon', [0, 0.2, -156], yaw=180); limb(t, 'mon', 'jaw', [-26, 0, 0], d=0.01); limb(t, 'mon', 'armR', [60, 0, 0], d=0.01); limb(t + 0.1, 'mon', 'armR', [108, 0, 0], d=1.2, ease='out')
 place(t, 'ren', *REN_STAND, 0); face(t, 'ren', 'angry'); anim(t, 'ren', 'arms_out', S(29) - t, arms=True); attach(t, 'broom', 'ren', **BROOM_ARMOUT)
-place(t, 'milo', 4.5, -131.6, 0); face(t, 'milo', 'cry'); pose(t, 'milo', 6.0, 0.01, rSx=0.3, lSx=0.3, neckX=0.12)
+place(t, 'milo', 4.1, -131.4, 0); face(t, 'milo', 'cry'); pose(t, 'milo', 6.0, 0.01, rSx=0.3, lSx=0.3, neckX=0.12)
 fx(t, 'heartbeat')
 tr2 = W(28, 'Ren', 1) + 0.18
-shot('S28d ...just like Ren had stood in front of Milo (the arena, the same picture: from behind Milo, Ren with his arms spread, the claw above him)', t, cam([0.6, 2.6, -123.0], [2.4, 5.8, -150.0]), cam([1.0, 2.4, -125.0], [2.5, 6.6, -150.0]), fov=(62, 58), ease='inout')
+shot('S28d ...just like Ren had stood in front of Milo (the arena, the same picture: from behind Milo, Ren with his arms spread, the claw above him)', t, cam([2.2, 2.8, -122.4], [2.9, 5.6, -150.0]), cam([2.4, 2.6, -124.0], [2.9, 6.2, -150.0]), fov=(62, 60), ease='inout')
 pass
 
 # ================================================================ 29. "Go!"
