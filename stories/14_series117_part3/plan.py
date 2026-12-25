@@ -57,7 +57,7 @@ pose(t, 'kai', 2.6, 0.01, rSx=0.7, lSx=0.7, rSz=0.25, lSz=-0.25)
 tf = W(3, 'found') - 0.05
 anim(tf, 'ren_marked', 'show_mark', S(4) - tf); face(tf + 0.25, 'kai', 'scared'); fx(tf, 'magic')
 ps(tf, S(4) - tf, 'enigma', {'actor': 'ren_marked', 'y': 4.4, 'f': 1.2, 'r': 1.1}, n=50); ps(tf, S(4) - tf, 'hush', {'actor': 'ren_marked', 'y': 4.4, 'f': 1.2, 'r': 1.1}, n=12)
-shot('S04 In the last episode, he found out what it does (the tower: the camera comes down round the two of them)', t, cam([TW + 9.6, 11.6, 8.4], [TW, 3.8, 0.0]), cam([TW + 3.4, 5.6, 8.8], [TW - 0.6, 4.4, 0.0]), fov=(54, 44), ease='inout')
+shot('S04 In the last episode, he found out what it does (the tower: the camera comes down round the two of them)', t, cam([TW + 9.6, 11.6, 8.4], [TW, 3.8, 0.0]), cam([TW + 2.2, 6.0, 12.4], [TW, 4.2, 0.0]), fov=(54, 50), ease='inout')
 t = S(4) - 0.05
 KG, RG = (TW + 1.5, -5.0), (TW - 1.5, -3.05)                       # his right hand on Kai's left arm
 HOLD = dict(rSx=1.5, rSz=0.0, lSx=0.3)
@@ -160,7 +160,7 @@ for k, (who, dx, z, yw) in enumerate(HALL):
     pose(t + 0.1, who, 3.0, 0.15, rSx=1.3, rSz=-0.5, lSx=1.2, lSz=0.4, leanX=-0.16, neckX=0.35); face(t, who, 'shock')
 fx(t, 'rumble'); fx(t + 0.15, 'roar'); fx(t + 0.5, 'debris'); fx(t + 0.9, 'rumble'); kick(t + 0.05, 1.5, 1.6)
 ps(t, 2.0, 'dust', [X0, 17.0, 6.0], box=[13, 4, 12], n=260, vel=[0, -4.0, 0], life=[1.2, 2.6], size=[0.16, 0.1], op=0.9, cols=[[0.8, 0.66, 0.56]]); ps(t + 0.1, 1.8, 'ash', [X0, 16.0, 4.0], box=[12, 3, 10], n=90, vel=[0, -5.0, 0], life=[1.0, 2.2], size=[0.26, 0.26])
-smoke(t + 0.1, [X0 - 4, 17.0, 14.0], d=1.6, n=18, size=2.4, radius=3.0, color=[0.42, 0.3, 0.26]); smoke(t + 0.3, [X0 + 6, 17.0, 12.0], d=1.6, n=18, size=2.4, radius=3.0, color=[0.42, 0.3, 0.26])
+place(t, 'reader', OFF[0], OFF[1], 0)
 shot('S10e ...and a voice shook the walls (from the floor: dust comes down from the ceiling, everything shakes)', t, cam([X0 - 5.6, 2.2, -9.8], [X0 + 1.0, 9.4, 12.0]), cam([X0 - 4.6, 2.0, -8.4], [X0 + 0.8, 10.6, 12.0]), fov=(66, 62), ease='inout', roll=[-3, 4])
 
 # ================================================================ 10. "Bring me the Pathless boy."
@@ -205,7 +205,7 @@ for who, dx, z, yw in (('reader', 5.2, 6.0, 90), ('healer', -5.7, 3.0, 270), ('s
     place(t, who, HW + dx, z, yw); face(t, who, 'scared'); anim(t, who, 'scared', 3.0)
 for k in range(8):
     fx(t + 0.05 + 0.14 * k, 'step')
-shot('S13b ...was hunting Ren (they storm down the hallway, kids flatten themselves against the walls)', t, cam([HW + 1.0, 2.4, 2.6], [HW - 0.2, 4.6, 18.0]), cam([HW + 0.4, 2.2, -9.6], [HW, 4.2, 6.0]), fov=(62, 58), ease='linear')
+shot('S13b ...was hunting Ren (they storm down the hallway, kids flatten themselves against the walls)', t, cam([HW + 1.0, 2.4, 2.6], [HW - 0.2, 4.6, 18.0]), cam([HW + 0.4, 2.4, -14.6], [HW, 4.4, 0.0]), fov=(62, 58), ease='linear')
 
 # ================================================================ 13. Ren ran through the halls with his bandaged hand, past Kai, who didn't even look at him.
 t = S(13) - 0.05
@@ -251,7 +251,7 @@ place(ti, 'ren_bandaged', HW - 6.0, PZ_ + 0.1, 84); face(ti, 'ren_bandaged', 'sh
 place(ti, 'sable', HW - 9.8, PZ_ - 1.7, 262); pose(ti, 'sable', 1.4, 0.01, rSx=1.2, rSz=0.2, neckY=-0.4)
 for k, (who, z) in enumerate((('smash1', 24.0), ('smash2', 27.0), ('s_dest3', 30.0))):
     place(ti, who, HW - 1.0 + 0.8 * k, z, 0); face(ti, who, 'angry'); walk(ti + 0.25, who, HW - 1.0 + 0.8 * k, z - 30.0, 15.0, yaw=0)
-shot('S15b ...pulled him into the dark (from inside: the bright hallway shrinks, the pack storms past outside)', ti, cam([HW - 13.6, 5.0, PZ_ + 0.5], [HW - 6.0, 4.4, PZ_ + 0.2]), cam([HW - 15.2, 5.0, PZ_ + 0.4], [HW - 6.0, 4.3, PZ_ + 0.1]), fov=(56, 52), ease='inout')
+shot('S15b ...pulled him into the dark (from inside: the bright hallway shrinks, the pack storms past outside)', ti, cam([HW - 13.0, 5.0, PZ_ + 0.5], [HW - 6.0, 4.4, PZ_ + 0.2]), cam([HW - 13.8, 5.0, PZ_ + 0.4], [HW - 6.0, 4.3, PZ_ + 0.1]), fov=(56, 58), ease='inout')
 t = S(15) - 0.06
 clear(t); hide(t, 'vlight'); pplace(t, 'plight', [HW - 7.0, 7.0, PZ_ + 1.6])
 place(t, 'sable', HW - 11.6, PZ_, 270); face(t, 'sable', 'neutral'); pose(t, 'sable', 1.4, 0.3, neckX=-0.06); fx(t, 'heartbeat')
@@ -441,7 +441,7 @@ shot('S27b ...exploded (the door flies at us in pieces)', TX, cam([OX - 1.0, OF 
 t = S(28) - 0.05
 clear(t)
 place(t, 'ren_bandaged', OX + 2.4, 122.9, 4, HO); face(t, 'ren_bandaged', 'scared'); pose(t, 'ren_bandaged', 4.0, 0.01, rSx=1.5, rSz=-0.35, neckX=0.1, leanX=0.1)
-pplace(t, 'claw', [OX - 1.2, OF + 5.0, 99.0], yaw=2, scale=1.9, pitch=-4, roll=0); pmove(t, 'claw', [OX + 1.7, OF + 6.8, 107.2], W(28, 'and') - t + 0.5, yaw=20, ease='out', pitch=-17); rate(t, 0.01, 0.42); rate(W(28, 'and') + 0.3, 0.3, 0.9)
+pplace(t, 'claw', [OX - 1.2, OF + 5.0, 99.0], yaw=2, scale=1.9, pitch=-4, roll=0); pmove(t, 'claw', [OX + 0.6, OF + 5.8, 102.4], W(28, 'and') - 0.06 - t, yaw=12, ease='out', pitch=-12); pplace(W(28, 'and') - 0.04, 'claw', [OX + 1.7, OF + 6.8, 107.2], yaw=20, scale=1.9, pitch=-17); rate(t, 0.01, 0.42); rate(W(28, 'and') + 0.3, 0.3, 0.9)
 pplace(t, 'dlight', [OX, OF + 4.6, 104.12]); ps(t, 7.0, 'embers', [OX, OF + 4, 108], n=130, box=[4, 3.5, 5], vel=[0.2, 1.0, 3.0], size=[0.12, 0.04]); fx(t, 'firewind'); fx(t + 3.0, 'firewind'); fx(t + 0.2, 'roar'); kick(t, 0.5, 1.6)
 ts = W(28, 'and') - 0.04
 shot("S28 The Destruction Sovereign's light poured into the room (a hand of light reaches in through the doorway)", t, cam([OX - 3.0, OF + 2.6, 120.6], [OX + 0.4, OF + 5.8, 104.0]), cam([OX - 2.0, OF + 2.6, 118.0], [OX + 0.5, OF + 6.2, 104.0]), fov=(66, 62), ease='inout')
