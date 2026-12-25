@@ -66,7 +66,8 @@ def add_models(M, P):
     M['sov_beam'] = [P('Cone', [90, 11, 11], [0, 45, 0], [255, 214, 170], 'Neon', rot=[0, 0, 90], sides=24, top=0.12, transp=0.86, nofog=True), P('Cone', [90, 5.5, 5.5], [0, 45, 0], [255, 232, 200], 'Neon', rot=[0, 0, 90], sides=20, top=0.12, transp=0.80, nofog=True)]
 
     for path_ in ('destruction', 'hunt', 'erudition', 'preservation', 'abundance', 'harmony', 'enigmata'):      # the seven signs shining in the sky of long ago (origin = the middle, 16 across, front -Z)
-        M['sky_sign_' + path_] = [P('Block', [16 / 0.96, 16 / 0.92, 0.1], [0, 0, 0], [20, 20, 30], transp=1, nofog=True, noShadow=True, text={'text': '', 'image': f'/shared/marks/mark_{path_}.png', 'bg': None, 'glow': 0.75, 'res': 512})]
+        M['sky_sign_' + path_] = [P('Block', [27 / 0.96, 27 / 0.92, 0.1], [0, 0, 0.6], [20, 20, 30], transp=1, nofog=True, noShadow=True, text={'text': '', 'image': '/stories/14_series117_part3/assets/sign_shade.png', 'bg': None, 'res': 256}),       # its own patch of night, so it reads against white clouds
+                                   P('Block', [16 / 0.96, 16 / 0.92, 0.1], [0, 0, 0], [20, 20, 30], transp=1, nofog=True, noShadow=True, text={'text': '', 'image': f'/shared/marks/mark_{path_}.png', 'bg': None, 'glow': 1.2, 'res': 512})]
 
 
     from p3_props import add_props

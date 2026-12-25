@@ -6,7 +6,7 @@
   office_window      two leaded leaves, origin = the middle of the sill, looks out to +Z; limbs 'winL' (+x side, rot [0, 100, 0] = flung open) / 'winR' ([0, -100, 0])
   silver_key         the key with the violet stone, upright, 2.1 long (origin = its middle)      silver_key_chain   the same on its chain (origin = the ring, hangs down)
   old_painting       the big painting over the fireplace (7 x 5.2), origin = its middle, front -Z      dust_cloth   the cloth over it      dust_cloth_heap   lying on the floor
-  (the burning page: oldbook_7 -> oldbook_burn1 .. 3 -> oldbook_torn, 13_series117_part2/p2_models.py)
+  (the burning page: oldbook_burn, 13_series117_part2/p2_models.py + preview/burn.js, action {a: 'burn'})
   light_claw         a hand of light reaching along +Z (wrist at the origin, 7 long)
   hunter_* and the rest: p3_models.py"""
 import math

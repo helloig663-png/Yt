@@ -113,17 +113,17 @@ def office(K):
     paper(ZD1, ZW0, OX + XI, -1, 'z', y0=11.6)
     for x, z in ((-1, 1), (1, 1), (-1, -1), (1, -1)):                                        # stone corner shafts carrying the ceiling
         cx, cz = OX + x * (XI - 0.45), (ZW0 - 0.45 if z > 0 else ZD1 + 0.45)
-        vcyl(cx, F - 0.08, cz, HI - 0.52, 0.9, STONE_L, 'Marble', name='CornerShaft'); vcyl(cx, F - 0.12, cz, 0.82, 1.24, STONE_L, 'Marble', name='ShaftFoot'); vcyl(cx, F + HI - 1.5, cz, 0.9, 1.3, GOLD, 'Metal', name='ShaftCap')
+        vcyl(cx, F - 0.2, cz, HI - 0.4, 0.9, STONE_L, 'Marble', name='CornerShaft'); vcyl(cx, F - 0.12, cz, 0.82, 1.24, STONE_L, 'Marble', name='ShaftFoot'); vcyl(cx, F + HI - 1.5, cz, 0.9, 1.3, GOLD, 'Metal', name='ShaftCap')
     # ceiling: heavy beams, the painted sky between them
     for x in (-8.6, 8.6):
-        B((0.9, 1.1, ZW0 - ZD1), (OX + x, F + HI - 0.55, (ZD1 + ZW0) / 2), WALNUT, name='BeamLong')
+        B((0.9, 1.1, ZW0 - ZD1), (OX + x, F + HI - 0.5, (ZD1 + ZW0) / 2), WALNUT, name='BeamLong')
     for k in range(5):
         z = ZD1 + 0.6 + k * (ZW0 - ZD1 - 1.2) / 4
         if k in (1, 2, 3):                                                                   # (the middle is open: the painted sky)
             for s in (-1, 1):
                 B((3.6, 0.9, 0.7), (OX + s * 10.75, F + HI - 0.45, z), WALNUT, name='BeamShort')
         else:
-            B((2 * XI, 0.9, 0.7), (OX, F + HI - 0.46, z), WALNUT, name='BeamCross')
+            B((2 * XI, 0.9, 0.7), (OX, F + HI - 0.37, z), WALNUT, name='BeamCross')
     B((16.2 / 0.96, 0.06, 16.2 / 0.92), (OX, F + HI - 0.06, 116.8), (14, 16, 40), rot=(180, 0, 0), name='CeilingSky', transp=1, text={'text': '', 'image': A + 'ceiling.png', 'bg': None, 'face': 'Top', 'res': 1400, 'glow': 0.32})
     for s in (-1, 1):
         B((0.36, 0.3, 17.0), (OX + s * 8.0, F + HI - 0.2, 116.8), GOLD, 'Metal', name='SkyFrame'); B((16.4, 0.3, 0.36), (OX, F + HI - 0.21, 116.8 + s * 8.3), GOLD, 'Metal', name='SkyFrame')
@@ -149,6 +149,8 @@ def office(K):
     # ================================================================ +X wall: bookcases
     PAL = [(128, 40, 40), (44, 74, 138), (52, 104, 66), (150, 112, 44), (84, 52, 116), (62, 62, 74), (140, 84, 50), (206, 190, 154), (92, 34, 58), (40, 92, 98)]
 
+    nb = [0]
+
     def books(x, y, z0, z1, hmax, depth=1.05, gap=0.08):
         """a row of books on the +X wall, spines toward -X"""
         u = z0
@@ -158,7 +160,7 @@ def office(K):
                 u += R.uniform(0.3, 0.8); continue
             if u + w > z1:
                 break
-            c, d, lean = R.choice(PAL), depth * R.uniform(0.8, 1.0), R.choice((0,) * 7 + (6, -6))
+            c, d, lean = R.choice(PAL), depth * R.uniform(0.8, 1.0), R.choice((0,) * 7 + (6, -6)); nb[0] += 1; d = round(d / 0.06) * 0.06 + (0.03 if nb[0] % 2 else 0)      # neighbours never end in the same plane
             p = (x + (depth - d) / 2, y + h / 2 + (0.03 if lean else 0), u + w / 2)
             B((d, h, w - 0.02), p, c, 'Leather', rot=(lean, 0, 0), name='OfficeBook')
             if not lean and R.random() < 0.65:
@@ -201,7 +203,8 @@ def office(K):
         add('Sculpt', (1.5, 1.5, 1.5), (X1 - 1.0, ys + 0.78, zm + 2.1), c, rot=(0, 80, 0), name='KeptDoll', ref='eni_doll', refI=i)
     B((0.08, 1.5, 1.2), (X1 - 0.66, ys + 0.74, zm - 2.05), GOLD, 'Metal', rot=(0, 0, -12), name='CardFrame')
     B((1.0, 1.28, 0.03), (X1 - 0.72, ys + 0.75, zm - 2.05), (222, 208, 255), rot=(0, 90, 0), name='KeptCard', transp=1, text={'text': '', 'image': '/shared/marks/eye_card.png', 'bg': None, 'res': 300})
-    add('Ball', (0.16, 0.16, 0.16), (X1 - 1.3, ys + 3.2, zm), (170, 120, 255), 'Neon', name='NicheGlow', transp=0.4, light={'color': [160, 104, 255], 'i': 2.4, 'r': 7})
+    vcyl(X1 - 1.3, ys + 3.5, zm, 0.12, 0.34, BRASS, 'Metal', name='NicheLamp'); vcyl(X1 - 1.3, ys + 3.31, zm, 0.22, 0.07, BRASS, 'Metal', name='NicheLamp')                                     # a little brass lamp under the shelf
+    add('Ball', (0.2, 0.2, 0.2), (X1 - 1.3, ys + 3.27, zm), (170, 120, 255), 'Neon', name='NicheGlow', transp=0.3, light={'color': [160, 104, 255], 'i': 2.4, 'r': 7})
     for z in (zm - 1.0, zm + 1.0):
         E['candle'](X1 - 1.35, ys, z, h=0.55, d=0.2, lit=False)
     # the ladder on its rail
@@ -464,8 +467,8 @@ def tower(K):
     K.flowers([OX - 12, OX - 4, 136, 144], 16); K.flowers([OX + 5, OX + 13, 137, 146], 16); K.flowers([OX - 26, OX - 18, 160, 176], 14)
 
     # the air: ash and cinders over the lawn on the red morning, sparks from the lanterns, leaves that let go, fireflies at night
-    K.emit('ash', [OX, 13, 166], 170, box=[34, 13, 34], n=280, when='red'); K.emit('cinders', [OX, 12, 166], 170, box=[34, 12, 34], n=160, when='red')
-    K.emit('ash', [OX, 9, 216], 120, box=[16, 8, 12], n=90, when='red'); K.emit('cinders', [OX, 8, 216], 120, box=[15, 7, 12], n=60, when='red')
+    lawn = [OX - 70, 130.5, OX + 70, 236]                                                                       # behind the castle: from the office window to the first trees
+    K.emit('ash', [OX, 13, 166], 170, field=[26, 18, 26], area=lawn, n=1300, size=[0.2, 0.2], vel=[0.9, -0.95, 0.35], when='red'); K.emit('cinders', [OX, 12, 166], 170, field=[24, 16, 24], area=lawn, n=640, size=[0.15, 0.05], vel=[1.2, -0.7, 0.4], when='red')
     for s in (-1, 1):
         K.emit('embers', [OX + s * 5.0, 7.8, ZL], 90, box=[0.2, 0.1, 0.2], n=10)
     K.emit('leaves', [OX + 8, 11, 168], 120, box=[26, 5, 24], n=34, vel=[1.6, -0.9, 0.5], cols=[[0.34, 0.5, 0.2], [0.5, 0.46, 0.18], [0.44, 0.3, 0.14]])

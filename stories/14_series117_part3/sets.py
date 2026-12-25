@@ -49,6 +49,9 @@ def old_places(only=None):
     for f in m['foliage']:                                                              # the lawns get the new grass too
         if f['kind'] == 'grass':
             f.update(kind='meadow', density=2.4, h=0.5, wild=0.3, color=[96, 148, 58])
+    for p in m['parts']:                                                                # two hedges of Part 1 hung a hand above the ground
+        if p.get('name') == 'Hedge' and p['pos'][1] - p['size'][1] / 2 > 0.1:
+            p['pos'] = [p['pos'][0], round(p['size'][1] / 2 - 0.06, 3), p['pos'][2]]
     red_hall(m['parts'])
     red_air(m['particles']); m['particles'] = [e for e in m['particles'] if inside(e['at'][0], e['at'][2])]
     print('old places:', n, '->', len(m['parts']), 'parts')
@@ -58,7 +61,8 @@ def old_places(only=None):
 def red_air(P):
     """particles for the red morning in the old places (only while the light is red): falling ash and cinders, smoke over the roofs, dust shaken from the ceiling, papers blowing down the halls"""
     add = lambda type_, at, far=170, **k: P.append({'type': type_, 'at': at, 'far': far, 'when': 'red', **k})
-    add('ash', [0, 14, 12], box=[26, 14, 26], n=260); add('cinders', [0, 13, 14], box=[26, 13, 26], n=150)
+    yard = [-110, -40, 110, 40]                                                                                  # the whole front court: a cloud of ash round the camera, sparks in it
+    add('ash', [0, 14, 12], field=[26, 18, 26], area=yard, n=1500, size=[0.2, 0.2], vel=[0.9, -0.95, 0.35]); add('cinders', [0, 13, 14], field=[24, 16, 24], area=yard, n=760, size=[0.15, 0.05], vel=[1.2, -0.7, 0.4])
     for x in (-40, -14, 22, 44):
         add('smoke', [x, 36, 74], box=[5, 1, 2], n=16, size=[3, 14], life=[5, 9], vel=[1.3, 2.2, 0], op=0.4, cols=[[0.2, 0.05, 0.05], [0.09, 0.03, 0.04]])
     for z in (-14, 8):

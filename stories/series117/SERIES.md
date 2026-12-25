@@ -161,12 +161,26 @@ Look of the school: **magic academy** (user's call): capes lined in Path colours
   - The Destruction Sovereign hears Draven's prayer: the sky over the academy turns RED, every Destruction mark burns, its voice shakes the walls ("Bring me the Pathless boy."), every Destruction kid hunts Ren.
   - Kai walks past Ren and does not even look at him.
   - **The secret of the seventh Path** (Mr Sable tells it): long ago there were SEVEN Paths. Enigmata = the Path of MEMORY; its kids could make anyone forget anything, even the gods. So the Sovereigns hunted
-    every Enigmata mark until none were left, tore the page from the books and made the whole world forget. Mr Sable remembers "because I was there" (how he can remember, and how the Sovereigns made the world
+    every Enigmata mark until none were left, BURNED its page out of the books (user: "not be torn, but burned"; what the fire left is the scrap with the word "Enigmata" that Kai and Ren found) and made the whole world forget. Mr Sable remembers "because I was there" (how he can remember, and how the Sovereigns made the world
     forget, is left open: mysteries for later parts).
   - **Where the key comes from (approved by the user):** Mr Sable was a boy when the seventh Path was hunted down, and he saw it. The last Enigmata kid (a girl) pressed her silver key into his hand. He has kept it ever since.
   - Mr Sable gives Ren the old silver key with the violet stone: it opens **a door beyond the forest** (never shown yet).
   - Mr Sable stands in front of Ren, arms spread wide, like Ren in front of Milo; the Sovereign's light takes the office; it goes silent. What happened to him is NOT shown.
   - Cliffhanger into Part 4: Ren alone in the silent night forest with the key; a bowstring is drawn in the dark above him: the Sovereign has called **the hunters**.
+
+## Part 3 kit (props, places, look) - `stories/14_series117_part3/`
+Map `academy3` = the old places + the new ones (`sets.py`; quick maps with `sets.py court | hall | hallway | tower | office | stones | star valley`). Sheets: `sheets/places_1..4.jpg` (every place with its scene), `sheets/props_all.jpg`.
+- **THE RED MORNING** (presets `redsky`, `redback`, `redhall`, `redpass`, `redgreat`): the same academy under a dark blood-red storm; the **Destruction Sovereign stands over the castle** (prop `sky_sovereign` at (0, -96, 152), scale 5: head = the
+  symbol, halo, crystal robe) and **burning meteors fall in the sky, never to the ground** (user). Ash and embers fill the air.
+- **MR SABLE'S OFFICE** (`tower_set.py`, a tower behind the castle, OX -16, floor 6.2): ceiling = a star chart with ALL SEVEN signs, rug, desk, fireplace, door with bar, bolts and an eye lock (`office_door`, `office_door_glow`, 18 `door_shard_*`,
+  `light_claw` = the Sovereign's hand of light), window over the lawn (`office_window`, limbs winL / winR), **the old painting** under a violet cloth (`old_painting`, `dust_cloth`: seven signs, seven stones, the three kids), and **what he kept**: an
+  Enigmata mask under glass, a rag doll, an eye card.
+- **THE LAWN, THE OLD WALL, THE FOREST WITH A FACE** (`forest.py`; user: "make the forest more intimidating"): a gate, then a mouth of roots with hollow eyes, ribs, thorns, bone charms, stag skulls, old arrows, blinking eyes, ghost lights; a clearing at
+  (-16, 262) where the hunters stand in the trees (`perch('stag' | 'raven', q, ...)`).
+- **LONG AGO** (`stones_set.py`, always `flashback` + grade `longago`): the hill of the seven stones (`stone7`, `stone7_dead` eye hacked out, `stone7_broken`), the seven signs in the sky (`sky_sign_<path>`), the stone table with the books
+  (`oldbook_7` whole -> `oldbook_burn` + action `burn`), the valley of violet lights under the six gods (`mark_light`, `sov_beam`, map `star valley`), the last night (`agonight`).
+- **The silver key** (`silver_key`, `silver_key_chain`): a ring that is an open eye with a violet stone. After he gives it away Mr Sable is `sable_nokey`.
+- **The Enigmata kids float** (user): no legs, the robe ends in torn points, clouds of purple mist underneath. In every part.
 
 ## Part 2 kit (props, places, look) - `stories/13_series117_part2/`
 **Look upgrade for the whole academy (user, Part 2):** instanced foliage for every tree, pine, hedge, vine, flower and lawn (`tools/academy_foliage.py`), noise
@@ -235,4 +249,3 @@ visible until it ends), `fx` kind `burst` (a real light source flaring + glow + 
 small close to the camera), `edgeglow` (user's reference: dark smoky colour tendrils creeping in from the screen edges and
 pulsing - use INSTEAD of full-screen flashes), physics in `tools/physics_fx.py` (tumble, arrow_bounce, shatter_shards),
 smoke/shards/sparkle/motes, camkick on every impact. Engine shapes: Rock, Cone, Flame, Hex.
-

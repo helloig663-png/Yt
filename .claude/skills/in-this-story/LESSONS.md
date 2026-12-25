@@ -734,3 +734,15 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
   also in the light of its real scene (`mood.py`, `mood_old.py`): the user judges the picture, not the sheet. Do this in the FIRST round.
 - A ring of feathers round a head reads as a Native American headdress: never on a villain. Feathers go on the shoulders.
 - Glow colours next to a warm grade turn pink (= Harmony): grade `longago` leaves violet alone.
+
+## Session: Series 117 Part 3 (props and places)
+- The user kept adding wishes while the places were being built (instanced foliage "it looks so plain", volumetric light, "make the forest more intimidating", floating kids, fractal trees, alpha masking, displacement mapping, meteors,
+  "also add some particle system", "I want the page of enigmata not be torn, but burned"). All of them are now standard (roblox-shorts skill, "Look features added for Series 117 Part 3"). Build every new place with them from the start.
+- "Update" = send pictures of what is there right now, with one line about what is still missing; then go on working.
+- An unclear wish ("does have leg instead floats and with clouds of purple mist around their leg") was built in the likeliest reading and SAID in plain words with the pictures, so the user could correct it. No question needed.
+- A change to a fact that a script line also tells ("tore the page from the books") must be asked about before the voice is recorded.
+- What makes a burning page real: a continuous burn (not three pictures), char before glow, its own flickering firelight, sparks from the edge, and it ends in EXACTLY the scrap the last part showed ("Enigmata").
+- All seven signs, all seven stones, in every picture that says "seven" (user's rule from Part 2): signs over white clouds need their own dark halo; people must not stand in front of a sign.
+- First pictures that failed: light so strong that the hero vanished in it (keep the beams at half, the figure dark against them); particles too small and too far away to see (use `field`); a camera inside a branch; a prop floating in front of
+  a face; fx of one view leaking into the next (start them at the view's own time); two faces of a prop in one plane.
+- Checks that found something: `qa_zfight.mjs` on the places stories (belts, a quiver, candle dish, book rows), `qa_floating.py <map> --skip FaintStar,...` (a lamp ball, two old hedges).

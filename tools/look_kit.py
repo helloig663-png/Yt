@@ -101,7 +101,8 @@ class Kit:
         self.add('Terrain', (area[1] - area[0], height, area[3] - area[2]), ((area[0] + area[1]) / 2, y, (area[2] + area[3]) / 2), color, 'Ground', name='Terrain', flat=[list(q) for q in flat], lanes=[list(q) for q in lanes], seed=seed)
 
     def pine(self, x, z, s=1.0, y=0.0):
-        self.vcyl(x, y - 0.1, z, 4 * s, 1.0 * s, (96, 66, 42), 'Wood', name='PineTrunk')
+        self._pines = getattr(self, '_pines', 0) + 1                                                      # no two trunks the same: neighbours never share a surface
+        self.vcyl(x, y - 0.1, z, 4 * s, (0.96 + 0.013 * (self._pines % 7)) * s, (96, 66, 42), 'Wood', name='PineTrunk')
         lumps = []
         for k in range(4):
             h, d, y0 = 3.6 * s, (8.4 - k * 1.9) * s, y + (3 + k * 3.2) * s

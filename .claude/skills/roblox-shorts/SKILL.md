@@ -302,6 +302,24 @@ On the story side `L = story_looks(act, fx)` gives `L.grade`, `L.ps` (particles)
 `python3 tools/look_kit.py` rebuilds that demo. An OLD map gets the same look by adding `displace: 0.2, chunk: 70, pbr: true, particles, foliage` to its json (see the end of `gen_map_academy.py`).
 Costs: about 3 renderers at once on this machine, 70 frames a minute for a fresh render. Water and glass seen through another glass pane disappear: don't film them through a window.
 
+## Look features added for Series 117 Part 3 (user rules: these too are in EVERY new video)
+- **Volumetric light** (`preview/volumetric.js`, on when the map or `look` says `volumetric`): real beams through windows, doors and trees (the sun's shadow map) and a glow round lamps. Strength per light preset in `VOLS`
+  (engine.js): thin outdoors, strong indoors; `{a:'vol', t, d, k}` turns it up or down in a scene. Too strong = milky picture.
+- **Real grass** (`foliage` kind `meadow`, made by `K.grass(area, density, h, y, color, wild, round_, clear, soil)`): tufts, long blades, seed heads, clover, wild flowers, wind. Never a plain green plate, not on sheets either
+  (`tools/turnaround.py` photographs everything in a studio meadow).
+- **Fractal trees** (`preview/trees.js`, `K.tree(x, z, s, 'green' | 'blossom' | 'autumn' | 'dead' | 'grim')`), **alpha-masked cards** for leaves, twigs, moss, ferns, ivy, cobwebs (`K.ivy`, `K.ferns`), **displacement mapping** of
+  masonry and ground (part `dmap` + `dstep`; `shape: 'Terrain'` via `K.terrain`).
+- **Particles everywhere** (user: "also add some particle system"): on top of the older types: `ash`, `cinders`, `spores`, `wisp` (ghost lights), `papers`, `splinters` (burst), `flame`, `wraith` (mist under a floating character).
+  `field: [x, y, z]` + `area` = an endless cloud round the camera (ash, snow, dust): use it whenever the AIR should be full of something, a box far away is hardly seen. `when: 'red' | 'night' | 'day'` = only in that light.
+- **A page, letter, photo or map that burns** (`preview/burn.js`): part `text: {image, burn: {dir, seed}}`, story `{a:'burn', prop, t, d, to: 1}`; it browns, chars, curls and glows along a ragged line and lights what is round it;
+  `at: {burn: prop}` lets `flame`, `embers`, `smoke`, `ash` rise exactly from that line. Film it at night (preset `agofire`, grade `longfire`): in sunlight fire looks pale.
+- **Red storm sky** with **meteors** that burn out high up and never land (`preview/meteors.js`, `{a:'meteors', t, d, k}`), presets `redsky`, `redback`, `redhall`, `redpass`, `redgreat`, `redwood`; `office`, `officeblast` (light through an
+  exploding door), `agonight`, `agofire`, `forestnight`. Grades `crimson`, `longago`, `longfire`.
+- Characters without legs: actor `legless`, `float: {h, amp, f}`, `mist: [...]`. Sliding limbs `{a:'limb', limb, pos}` (bolts, drawers). `{a:'eyes', t, on}`: blinking eyes in the dark.
+- Sculpting (`tools/sdf_sculpt.py`) for anything organic; two mesh files: `shared/sculpt.json` (characters), `shared/sculpt_sets.json` (places and props), GitHub refuses files over 100 MB and warns from 50.
+- **Fast looks:** `tools/look_at.py out.jpg spec.json --map <map>` (many cameras in one render, 10-15 s). **Quick maps** (one place each, `sets.py <names>`) while building, the full map only at the end.
+- **Places sheet** = every place with its scene in it (people, light, effects), one generator (`stories/14_series117_part3/places.py`), three renderers at once.
+
 ## Look features added for Series 117 Part 2 (the details; `look_kit.py` switches them on)
 - `foliage` (preview/foliage.js): crowns of leaves / blossom / `needle` (pines), grass, bouquets of real flowers, fallen petals.
 - `displace: 0.2`: noise displacement on Cobblestone / Slate blocks and towers (`flat: true` on a part = leave it alone).
@@ -313,4 +331,3 @@ Costs: about 3 renderers at once on this machine, 70 frames a minute for a fresh
 - **Flashbacks / "in the last episode"** (user asked for it, Series 117 Part 2): `{a:'flashback', t, on:true}` ... `{a:'flashback', t, on:false}` on the cuts plus `{a:'grade', name:'recap'}`; helper `flashback(t, on)` in `stories/13_series117_part2/build_story.py` also adds the `flashback` sound. Sepia with only violet still in colour, soft glow, blurred cream-mist edges, warm light leak, film grain; the picture ripples and washes to white across each cut. Captions stay sharp. Anything that shows the PAST gets it, the present never does.
 - Glass bends what is behind it (`Glass` parts, `glass: true` on an actor layer); materials `Water` / `WaterFall` with `water: {c, ring, rim}` for pools and fountains (`preview/water.js`).
 - Part shapes `Ribbon` (cloth strips), `Torus`, `Extrude`, `Lathe`; `text.bend` (curved book pages), `text.res` (sharper pictures).
-

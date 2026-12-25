@@ -42,8 +42,9 @@ const TYPES = {
   // Part 3: the followers of the Enigmata have no legs: they float on clouds of violet mist (spec.mist in the cast)
   wraith:   { n: 46, stick: true, life: [1.8, 3.6], ring: [0.2, 1.2], round: true, box: [0.35, 0.24, 0.35], vel: [0, -0.05, 0], jit: 0.16, out: 0.4, turb: 0.45, tf: 1.1, size: [1.1, 3.0], var: 0.35, op: 0.9, fin: 0.22, fout: 0.5, add: 0.1, tex: 1, spin: 0.35, cols: [[0.46, 0.26, 0.86], [0.33, 0.16, 0.70], [0.64, 0.46, 1.0], [0.40, 0.23, 0.80]] },
   // user, Part 3: "also add some particle system". when: 'red' | 'night' | 'day' = only while that light is on
-  ash:      { n: 170, life: [6, 11], box: [18, 8, 14], vel: [0.5, -0.85, 0.15], jit: 0.35, turb: 1.0, tf: 1.1, size: [0.13, 0.13], var: 0.6, op: 0.92, fin: 0.1, fout: 0.15, add: 0, tex: 4, tumble: 2.6, cols: [[0.13, 0.1, 0.1], [0.24, 0.2, 0.2], [0.07, 0.055, 0.06], [0.34, 0.28, 0.27]] },
+  ash:      { n: 170, life: [6, 11], box: [18, 8, 14], vel: [0.5, -0.85, 0.15], jit: 0.35, turb: 1.0, tf: 1.1, size: [0.13, 0.13], var: 0.6, op: 0.92, fin: 0.1, fout: 0.15, add: 0, tex: 4, tumble: 2.6, cols: [[0.13, 0.1, 0.1], [0.24, 0.2, 0.2], [0.07, 0.055, 0.06], [0.42, 0.34, 0.33], [0.62, 0.52, 0.5]] },
   cinders:  { n: 80, life: [4, 8], box: [18, 7, 14], vel: [0.65, -0.75, 0.2], jit: 0.45, turb: 0.9, tf: 1.4, size: [0.11, 0.035], var: 0.65, op: 1, fin: 0.1, fout: 0.4, add: 1, tex: 0, flick: 0.6, cols: [[1, 0.4, 0.08], [1, 0.6, 0.18], [1, 0.25, 0.05]] },
+  flame:    { n: 90, life: [0.2, 0.5], box: [0.015, 0.01, 0.015], vel: [0, 0.95, 0], jit: 0.16, turb: 0.07, tf: 6, size: [0.17, 0.02], var: 0.5, flat: 2.0, op: 0.8, fin: 0.12, fout: 0.7, add: 1, tex: 0, flick: 0.45, cols: [[1, 0.6, 0.18], [1, 0.44, 0.09], [1, 0.74, 0.3]], cols2: [[1, 0.2, 0.03]] },   // small tongues of fire: at: {burn: prop}
   spores:   { n: 70, life: [6, 11], box: [12, 4, 10], vel: [0.05, 0.1, 0], jit: 0.1, turb: 0.6, tf: 0.5, size: [0.07, 0.05], var: 0.6, op: 0.8, fin: 0.25, fout: 0.3, add: 1, tex: 0, flick: 0.3, cols: [[0.6, 0.86, 0.92], [0.5, 0.7, 1], [0.8, 0.92, 0.72]] },
   wisp:     { n: 4, life: [60, 60], orbit: 1.6, box: [0.4, 0.7, 0.4], vel: [0, 0, 0], jit: 0, size: [0.62, 0.62], var: 0.35, op: 0.6, fin: 0, fout: 0, add: 1, tex: 0, flick: 0.35, cols: [[0.36, 0.7, 1], [0.5, 0.95, 0.82]] },
   papers:   { n: 22, life: [2.6, 4.4], box: [2.4, 1.2, 6], vel: [0.2, 0.55, -3.4], jit: 1.1, turb: 1.3, tf: 1.7, size: [0.42, 0.42], var: 0.25, op: 1, fin: 0.04, fout: 0.08, add: 0, tex: 3, tumble: 4.2, cols: [[0.95, 0.9, 0.78], [0.88, 0.82, 0.68], [0.98, 0.95, 0.88]] },
@@ -69,7 +70,7 @@ function atlas() {   // 4 x 2 tiles of 128 px: soft dot, smoke, star, square, le
 export function createParticles(scene, story, api, standing = []) {
   const keys = story.actions.filter((a) => a.a === 'fx' && a.kind === 'ps').concat(standing.map((e, i) => ({ far: 70, seed: i * 5.17 + 400, ...e, t: -1e3, d: 1e9 }))).map((e, k) => ({ ...TYPES[e.type], ...e, seed: e.seed ?? k * 7.31 + 1 }));
   if (!keys.length) return { update() {}, emissiveOnly() {} };
-  const MAX = 6000, q = new THREE.PlaneGeometry(1, 1), geo = new THREE.InstancedBufferGeometry();
+  const MAX = 8000, q = new THREE.PlaneGeometry(1, 1), geo = new THREE.InstancedBufferGeometry();
   geo.index = q.index; geo.setAttribute('position', q.attributes.position);
   const mk = (n) => { const b = new THREE.InstancedBufferAttribute(new Float32Array(MAX * n), n); b.setUsage(THREE.DynamicDrawUsage); return b; };
   const A = { iPos: mk(3), iSize: mk(3), iCol: mk(4), iMisc: mk(2), iDir: mk(3) };
@@ -99,8 +100,9 @@ export function createParticles(scene, story, api, standing = []) {
   const placed = {}; for (const a of story.actions) if (a.a === 'place' && a.actor) (placed[a.actor] ||= []).push(a.t); for (const k in placed) placed[k].sort((a, b) => a - b);
   const lastPlace = (id, t) => { let v = -1e9; for (const q of placed[id] || []) if (q <= t) v = q; else break; return v; };
   // where the emitter is at time tb (a walker's breath stays where it was breathed out)
-  function origin(e, tb) {
+  function origin(e, tb, R) {
     const at = e.at; f.set(0, 0, -1);
+    if (at.burn) { const q2 = api.burnWorld(at.burn, tb, [R(31), R(32), R(33)]); if (q2) o.copy(q2); return !!q2; }
     if (Array.isArray(at)) { o.set(...at); if (e.face !== undefined) f.set(-Math.sin(e.face * Math.PI / 180), 0, -Math.cos(e.face * Math.PI / 180)); return; }
     if (at.prop) { o.copy(api.propWorld(at.prop, at.local)); return; }
     if (at.head) { const h = api.head(at.head); o.set(0, -0.2, -0.68).applyMatrix4(h); f.set(0, 0, -1).transformDirection(h); return; }
@@ -112,7 +114,23 @@ export function createParticles(scene, story, api, standing = []) {
     let m = 0;
     for (const e of keys) {
       const lt = t - e.t; if (lt < 0 || lt >= e.d) continue;
-      if (e.far && Array.isArray(e.at) && camera.position.distanceTo(o.set(...e.at)) > e.far) continue;
+      if (e.far && !e.field && Array.isArray(e.at) && camera.position.distanceTo(o.set(...e.at)) > e.far) continue;
+      if (e.field) {   // field: [x, y, z] = an endless cloud round the camera (ash, snow, dust): every flake keeps its own place in the world, the box only follows the lens. area: [x0, z0, x1, z1] = only while the camera is in there
+        const c = camera.position, [Lx, Ly, Lz] = e.field, a = e.area; if (a && (c.x < a[0] || c.z < a[1] || c.x > a[2] || c.z > a[3])) continue;
+        const L = api.light(), on = !e.when ? 1 : e.when === 'red' ? cl(L.red || 0) : e.when === 'night' ? cl(L.night * 1.6 - 0.3) : 1 - cl(L.night + (L.red || 0)); if (on < 0.01) continue;
+        const E = camera.matrixWorld.elements, cx = c.x - E[8] * Lx * 0.36, cy = c.y - E[9] * Ly * 0.36, cz = c.z - E[10] * Lz * 0.36, wrap = (v, mid, l) => v - l * Math.floor((v - mid) / l + 0.5);
+        for (let i = 0; i < e.n && m < MAX; i++) {
+          const id = i + e.seed * 131, r = (k) => H(id, k), x = wrap(r(3) * Lx + (e.vel[0] + (r(7) - 0.5) * 2 * e.jit) * t + wob(t * e.tf, r(10)) * e.turb, cx, Lx), z = wrap(r(5) * Lz + (e.vel[2] + (r(9) - 0.5) * 2 * e.jit) * t + wob(t * e.tf * 0.9, r(10) + r(11)) * e.turb, cz, Lz),
+            y = wrap(r(4) * Ly + (e.vel[1] * (0.7 + 0.6 * r(8))) * t + wob(t * e.tf * 0.8, r(11)) * e.turb * 0.4, cy, Ly);
+          if (y < (e.floor ?? 0.1)) continue;
+          const edge = cl((1 - Math.max(Math.abs(x - cx) / Lx, Math.abs(y - cy) / Ly, Math.abs(z - cz) / Lz) * 2) * 6); let op = e.op * on * edge; if (op < 0.01) continue;
+          if (e.flick) op *= 1 - e.flick * (0.5 + 0.5 * Math.sin(t * 23 + r(19) * 40)) * (0.6 + 0.4 * Math.sin(t * 41 + r(20) * 60));
+          const S = e.size[0] * (1 + (r(18) - 0.5) * 2 * e.var) * (e.scale || 1), b = m * 15, col = e.cols[Math.floor(r(25) * e.cols.length)]; let h = S, rot = 0, br = 1;
+          if (e.tumble) { const q2 = r(21) * TAU + t * e.tumble * (0.6 + 0.8 * r(22)); rot = r(23) * TAU + t * (r(24) - 0.5) * 3; h = S * (0.16 + 0.84 * Math.abs(Math.cos(q2))) * 0.8; br = 0.72 + 0.28 * Math.cos(q2); }
+          P[b] = x; P[b + 1] = y; P[b + 2] = z; P[b + 3] = S; P[b + 4] = h; P[b + 5] = rot; P[b + 6] = col[0] * br; P[b + 7] = col[1] * br; P[b + 8] = col[2] * br; P[b + 9] = op; P[b + 10] = e.tex; P[b + 11] = e.add; P[b + 12] = P[b + 13] = P[b + 14] = 0; m++;
+        }
+        continue;
+      }
       let tgt = null;
       const nC = e.every ? Math.ceil((e.life[1] + e.every) / e.every) : 1;
       for (let c = 0; c < nC; c++) for (let i = 0; i < e.n && m < MAX; i++) {
@@ -124,7 +142,7 @@ export function createParticles(scene, story, api, standing = []) {
         if (e.start && !e.burst && age > lt) continue;                                                                                          // start: nothing before the emitter's own time
         if (age < 0 || age > L) continue;
         const n0 = e.burst || e.every ? 0 : Math.floor((t + r(2) * 97) / L), R = (k) => H(id + n0 * 13.7, k);
-        origin(e, e.now ? t : e.stick ? Math.max(t - age, lastPlace(e.at.actor, t)) : t - age); const u = age / L, ex = e.expand || 1;
+        if (origin(e, e.now ? t : e.stick ? Math.max(t - age, lastPlace(e.at.actor, t)) : t - age, R) === false) continue; const u = age / L, ex = e.expand || 1;
         let px, py, pz;
         if (e.ring) { const a = R(3) * TAU, w = e.ring; px = Math.sign(Math.cos(a)) * Math.min(w[0], Math.abs(Math.cos(a)) * w[0] * 1.4); pz = Math.sign(Math.sin(a)) * Math.min(w[1], Math.abs(Math.sin(a)) * w[1] * 1.4); py = 0; if (e.round) { px = Math.cos(a) * w[0]; pz = Math.sin(a) * w[1]; } px += (R(4) - 0.5) * 2 * e.box[0]; pz += (R(5) - 0.5) * 2 * e.box[2]; }
         else { px = (R(3) - 0.5) * 2 * e.box[0] * ex; py = (R(4) - 0.5) * 2 * e.box[1]; pz = (R(5) - 0.5) * 2 * e.box[2]; if (e.shell) { if (R(6) < 0.5) px = Math.sign(px) * e.box[0]; else pz = Math.sign(pz) * e.box[2]; } }

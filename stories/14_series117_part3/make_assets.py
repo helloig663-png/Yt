@@ -117,7 +117,7 @@ def web():
 
 
 def pages():
-    """the seventh page as it was, and the same page torn out, whole and on fire (transparent PNGs, right-hand page: its torn edge is on the spine side)"""
+    """the seventh page as it was (it burns in the engine: preview/burn.js)"""
     import ast
     import types
     f = os.path.join(HERE, '..', '13_series117_part2', 'make_assets.py'); src = open(f).read()
@@ -130,31 +130,6 @@ def pages():
     im = m.page('enigmata', 71).convert('RGBA'); W, H = im.size
     glow = Image.open(os.path.join(HERE, '..', '..', 'shared', 'marks', 'mark_enigmata.png')).convert('RGBA').resize((560, 560), Image.LANCZOS)
     im.alpha_composite(glow, (W // 2 - 280, 610 - 280)); im.convert('RGB').save(os.path.join(HERE, '..', '13_series117_part2', 'assets', 'page_enigmata.jpg'), quality=90)
-    burn_stages(im)
-
-
-def burn_stages(im):
-    """user: "I want the page of enigmata not be torn, but burned". The seventh page burning away inside the book, from the outer corner toward the spine (left):
-    page_burn_1 .. 3 (transparent where it is gone) and page_burn_1_glow .. (the burning edge). The paper keeps its straight edges everywhere else"""
-    import numpy as np
-    W, H = im.size; out = os.path.join(HERE, '..', '13_series117_part2', 'assets')                              # beside the other pages of the book
-    rnd = np.random.default_rng(7); f = np.zeros((H, W))
-    for cells, amp in ((5, 0.20), (11, 0.11), (25, 0.055), (60, 0.028), (140, 0.014)):                          # ragged like real burnt paper: big bays, small teeth
-        g = Image.fromarray((rnd.random((max(2, cells * H // W), cells)) * 255).astype('uint8')).resize((W, H), Image.BICUBIC); f += (np.asarray(g, float) / 255 - 0.5) * 2 * amp
-    y, x = np.mgrid[0:H, 0:W]; u, v = x / W, y / H
-    front = 0.74 * u + 0.50 * v + f                                                                             # 0 at the spine's top corner, about 1.24 at the outer bottom corner
-    a = np.asarray(im.convert('RGB'), float)
-    for n, T in ((1, 0.98), (2, 0.70), (3, 0.36)):
-        d = T - front                                                                                           # > 0 = paper still there, in "burn depth"
-        scorch = np.clip(1 - d / 0.17, 0, 1)[..., None]; char = np.clip(1 - d / 0.045, 0, 1)[..., None]
-        c = a * (1 - scorch * 0.85) + np.array([92, 48, 20]) * scorch * 0.85; c = c * (1 - char ** 0.7) + np.array([16, 10, 9]) * char ** 0.7
-        al = np.clip(d / 0.004 + 0.5, 0, 1) * 255
-        Image.fromarray(np.dstack([c, al]).clip(0, 255).astype('uint8'), 'RGBA').save(f'{out}/page_burn_{n}.png')
-        spots = np.asarray(Image.fromarray((rnd.random((H // 9, W // 9)) * 255).astype('uint8')).resize((W, H), Image.BICUBIC), float) / 255
-        rim = np.clip(1 - np.abs(d - 0.008) / 0.017, 0, 1) * (0.55 + 0.6 * spots) + 0.65 * np.clip((spots - 0.80) * 6, 0, 1) * np.clip(1 - d / 0.07, 0, 1) * (d > 0)      # the burning edge, sparks still crawling in the char behind it
-        rim = np.clip(rim, 0, 1) * (d > -0.002); hot = np.clip((rim - 0.55) * 2.2, 0, 1)[..., None]
-        col = np.array([255, 92, 16]) * (1 - hot) + np.array([255, 226, 150]) * hot
-        Image.fromarray(np.dstack([col, rim * 255]).clip(0, 255).astype('uint8'), 'RGBA').save(f'{out}/page_burn_{n}_glow.png')
 
 
 def painting():

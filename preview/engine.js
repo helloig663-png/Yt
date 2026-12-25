@@ -4,6 +4,7 @@
 // so the timing, shots, blocking and captions match what the Studio Director plays back.
 import * as THREE from 'three';
 import { createParticles } from './particles.js';
+import { burnable, burnPoint, levelAt } from './burn.js';
 import { waterMaterial, waterfallMaterial, setWaterTime } from './water.js';
 import { DecalGeometry } from 'three/addons/geometries/DecalGeometry.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -690,7 +691,7 @@ function signPlane(p) {
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * (lit ? 1 : 0.96), (top ? sz : sy) * (lit ? 1 : 0.92)), lit ? new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(lit, lit, lit), fog: false, polygonOffset: true, polygonOffsetFactor: -2 }) : new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, transparent: p.text.bg === null, depthWrite: p.text.bg !== null, polygonOffset: true, polygonOffsetFactor: -2,
     emissive: p.text.glow ? 0xffffff : 0x000000, emissiveMap: p.text.glow ? tex : null, emissiveIntensity: p.text.glow || 0 }));   // text.glow: stained glass, glowing marks
   if (p.text.bend) {   // a book page: rises out of the gutter and falls away to the outer edge. bend = {h, s: -1 | 1 (the side of the spine it lies on), inv: the back of a leaf}
-    const { h: bh, s: bs, inv } = p.text.bend, w = sx, bg = new THREE.PlaneGeometry(w, sz, 28, 1), bp = bg.attributes.position;
+    const { h: bh, s: bs, inv } = p.text.bend, w = sx, bg = new THREE.PlaneGeometry(w, sz, p.text.burn ? 56 : 28, p.text.burn ? 72 : 1), bp = bg.attributes.position;
     for (let i = 0; i < bp.count; i++) { const u = 0.5 - (inv ? -1 : 1) * bs * bp.getX(i) / w; bp.setZ(i, (inv ? -1 : 1) * bh * (1 - Math.exp(-7 * u)) * (1 - 0.5 * u)); }
     bg.computeVertexNormals(); plane.geometry = bg;
   }
@@ -700,6 +701,7 @@ function signPlane(p) {
   const faceRot = top ? new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, Math.PI)) : new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), back ? 0 : Math.PI);
   plane.quaternion.copy(q).multiply(faceRot);
   if (p.text.both) plane.material.side = THREE.DoubleSide;
+  if (p.text.burn) { plane.userData.burn = burnable(plane.material, p.text.burn, plane.geometry.parameters.width, plane.geometry.parameters.height); plane.layers.enable(2); }   // burn.js
   if (p.text.glow || p.text.screen) plane.layers.enable(2);
   return plane;
 }
@@ -1473,16 +1475,17 @@ export async function init() {
   PRESETS.redsky = { ...PRESETS.day, red: 1, eye: [0.02, 0.62, 0.78], sun: 1.6, sunCol: new THREE.Color(1.0, 0.46, 0.28), sunDir: [0.42, 0.62, -0.66], amb: 0.86, sky: new THREE.Color(0xd8685c), gnd: new THREE.Color(0x4a1c1c), fog: new THREE.Color(0.24, 0.028, 0.026), near: 80, far: 460, exp: 1.04, env: 0.1 };
   PRESETS.redback = { ...PRESETS.redsky, eye: [0.06, 0.55, -0.83], sun: 2.4, sunCol: new THREE.Color(1.0, 0.36, 0.2), sunDir: [-0.36, 0.5, -0.78], amb: 1.3, near: 60, far: 330 };
   PRESETS.redhall = { ...PRESETS.hallday, red: 1, house: 0.22, face: 0.26, sun: 6.0, sunCol: new THREE.Color(1.0, 0.24, 0.1), amb: 0.3, sky: new THREE.Color(0xd06a62), gnd: new THREE.Color(0x4a1e20), fog: new THREE.Color(0.2, 0.03, 0.03), exp: 1.1, env: 0.07 };
-  PRESETS.redpass = { ...PRESETS.redhall, face: 0.07, amb: 0.13, house: 0.12 };                                                           // the dark side passage
+  PRESETS.redpass = { ...PRESETS.redhall, face: 0.15, amb: 0.2, house: 0.16 };                                                           // the dark side passage
   PRESETS.redgreat = { ...PRESETS.redhall, sun: 5.0, face: 0.3, house: 0.4 };                                                              // the great hall: five tall windows
   PRESETS.redwood = { ...PRESETS.redback, night: 0.35, sun: 3.6, sunDir: [-0.12, 0.3, -0.92], amb: 0.95, sky: new THREE.Color(0xa85a58), gnd: new THREE.Color(0x20181c), fog: new THREE.Color(0.26, 0.06, 0.035), near: 14, far: 125, exp: 1.12 };
+  PRESETS.agofire = { ...PRESETS.night, sun: 1.0, sunCol: new THREE.Color(0.62, 0.72, 1.0), sunDir: [-0.42, 0.6, 0.55], amb: 0.36, sky: new THREE.Color(0x6a78a8), gnd: new THREE.Color(0x282c38), fog: new THREE.Color(0.06, 0.065, 0.1), near: 18, far: 110, exp: 1.2, fill: 0.25, env: 0.05 };   // the same night, dark enough for a fire to be the light
   PRESETS.agonight = { ...PRESETS.night, sun: 2.6, sunCol: new THREE.Color(0.62, 0.72, 1.0), sunDir: [-0.42, 0.6, 0.55], amb: 0.95, sky: new THREE.Color(0x6a78a8), gnd: new THREE.Color(0x282c38), fog: new THREE.Color(0.11, 0.12, 0.18), near: 22, far: 130, exp: 1.3, fill: 0.7, env: 0.1 };   // the last night of the seventh Path
   PRESETS.office = { ...PRESETS.nightin, red: 1, night: 0.6, eye: [0.06, 0.4, 0.9], sun: 3.4, sunCol: new THREE.Color(1.0, 0.3, 0.13), sunDir: [-0.34, 0.5, 0.8], amb: 0.5, sky: new THREE.Color(0xb07a86), gnd: new THREE.Color(0x3a2830), fog: new THREE.Color(0.2, 0.05, 0.04), near: 60, far: 330, exp: 1.12, env: 0.12 };   // Mr Sable's office: candles, and the red morning through the window
-  PRESETS.officeblast = { ...PRESETS.office, sun: 8.5, sunCol: new THREE.Color(1.0, 0.44, 0.14), sunDir: [0.06, 0.24, -0.96], sunZ: 101.6, amb: 0.34, sky: new THREE.Color(0xd06a48), house: 0.35, face: 0.12, exp: 0.9 };   // the light coming through the broken door
+  PRESETS.officeblast = { ...PRESETS.office, sun: 6.6, sunCol: new THREE.Color(1.0, 0.44, 0.14), sunDir: [0.06, 0.24, -0.96], sunZ: 101.6, amb: 0.34, sky: new THREE.Color(0xd06a48), house: 0.35, face: 0.12, exp: 0.9 };   // the light coming through the broken door
   for (const p of Object.values(PRESETS)) { p.env = p.env ?? (p.night > 0.5 ? 0.13 : 0.42); if (PBR) p.amb *= 0.78; }
   for (const [n, k] of Object.entries({ redsky: 1, redback: 1, redhall: 1, redgreat: 1, redpass: 1, redwood: 0.8, office: 1 })) PRESETS[n].meteors = k;             // burning meteors fall through the red sky (meteors.js)
   // volumetric light: how much the air catches the sun (vol) and the lamps (volLamp)
-  const VOLS = { day: 0.05, softday: 0.05, dusk: 0.15, sunset: 0.15, night: 0.13, moon: 0.15, latenight: 0.13, hallday: 1.7, hallmoon: 3.6, towerdim: 1.8, altarnight: 0.12, forestnight: 0.17, redsky: 0.1, redback: 0.09, redhall: 3.4, redpass: 3.0, redgreat: 1.5, redwood: 0.26, office: 2.0, officeblast: 1.0, winter: 0.06, snownight: 0.12, goldstorm: 0.08 };   // thin in the open (it would only be fog), strong where walls and trees cut the light into beams
+  const VOLS = { day: 0.05, softday: 0.05, dusk: 0.15, sunset: 0.15, night: 0.13, moon: 0.15, latenight: 0.13, hallday: 1.7, hallmoon: 3.6, towerdim: 1.8, altarnight: 0.12, forestnight: 0.17, redsky: 0.1, redback: 0.09, redhall: 3.4, redpass: 3.0, redgreat: 1.5, redwood: 0.26, office: 2.0, officeblast: 0.5, winter: 0.06, snownight: 0.12, goldstorm: 0.08 };   // thin in the open (it would only be fog), strong where walls and trees cut the light into beams
   for (const [n, p] of Object.entries(PRESETS)) { p.vol = VOLS[n] ?? 0.12; p.volD = { office: 25, officeblast: 30, redhall: 70, redpass: 70, redgreat: 70, hallday: 70, hallmoon: 70, towerdim: 44 }[n] || 95; p.volLamp = p.night > 0.3 || /hall|office|tower|in$/.test(n) ? 1 : 0.25; }
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
   PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.latenight.mist = 0.35; PRESETS.sunset.mist = 0.2; PRESETS.hushnight.mist = 0.2; PRESETS.memoryin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
@@ -1535,17 +1538,19 @@ export async function init() {
     const evs = story.actions.filter((a) => a.prop === id).sort((a, b) => a.t - b.t);
     holder.userData.label = 'prop:' + id;
     props[id] = { def: pd, m, holder, evs, alts };
+    if (pd.burn > 0 || evs.some((e) => e.a === 'burn')) { const L = new THREE.PointLight(0xff8636, 0, pd.fireR || 11, 1.3); scene.add(L); props[id].fire = L; }   // a burning page lights what is round it
   }
   const BONES = { torso: (a) => [a.torsoPivot, [0, 1, 0]], back: (a) => [a.torsoPivot, [0, 1, 0.5]], chest: (a) => [a.torsoPivot, [0, 1.2, -0.5]],
     rhand: (a) => [a.rS, [0, -1.6, 0]], lhand: (a) => [a.lS, [0, -1.6, 0]], head: (a) => [a.head, [0, 0, 0]], root: (a) => [a.root, [0, 0, 0]] };
   function propState(P, t) {
     const d = P.def;
-    const st = { pos: [...(d.pos || [0, 0, 0])], yaw: d.yaw || 0, scale: d.scale || 1, visible: d.visible !== false, attach: d.attach || null, pitch: 0, roll: 0, model: d.model, limbs: {}, limbScale: {}, limbPos: {}, stomp: null, opacity: d.opacity ?? 1, parts: {} };
+    const st = { pos: [...(d.pos || [0, 0, 0])], yaw: d.yaw || 0, scale: d.scale || 1, visible: d.visible !== false, attach: d.attach || null, pitch: 0, roll: 0, model: d.model, limbs: {}, limbScale: {}, limbPos: {}, stomp: null, opacity: d.opacity ?? 1, parts: {}, burn: d.burn || 0, heat: d.burn > 0 && d.burn < 1 ? 1 : 0 };
     for (const e of P.evs) {
       if (e.t > t) break;
       if (e.a === 'model') { st.model = e.model; continue; }
       if (e.a === 'talk') { if (t < e.t + (e.d || 1)) { const env = story.voiceEnv, i = Math.floor(t * (env?.fps || 30)); const open = env ? (env.v[i] || 0) >= 2 : Math.floor(t * 9) % 2 === 0; if (open) st.talkModel = e.open; } continue; }
       if (e.a === 'partfade') { const u = clamp01((t - e.t) / (e.d || 0.8)); st.parts[e.part] = u; continue; }
+      if (e.a === 'burn') { const u = clamp01((t - e.t) / (e.d || 1.5)); st.burn = lerp(st.burn, e.to ?? 1, u); st.heat = u < 1 ? Math.min(1, st.heat + (t - e.t) / 0.12) : Math.exp(-(t - e.t - (e.d || 1.5)) / 0.9); continue; }   // a page burning away (burn.js)
       if (e.a === 'fade') { st.opacity = lerp(st.opacity, e.to, clamp01((t - e.t) / (e.d || 0.5))); continue; }
       if (e.a === 'limb') {   // ease a limb pivot to rot (degrees, XYZ) over d
         const prev = st.limbs[e.limb] || [0, 0, 0], u = (EASE[e.ease] || EASE.inout)(clamp01((t - e.t) / (e.d || 0.4)));
@@ -1576,9 +1581,10 @@ export async function init() {
     return st;
   }
   function updateProps(t) {
-    for (const P of Object.values(props)) {
+    for (const [id, P] of Object.entries(props)) {
       const st = propState(P, t), d = P.def;
       P.holder.visible = st.visible;
+      if (P.fire) P.fire.intensity = 0;
       if (!st.visible) continue;
       const showM = st.talkModel && P.alts[st.talkModel] ? st.talkModel : st.model;
       for (const [name, alt] of Object.entries(P.alts)) alt.group.visible = name === showM;
@@ -1592,6 +1598,9 @@ export async function init() {
         const ls = st.limbScale[tag]; if (ls) piv.scale.set(...ls);
         const lp = st.limbPos[tag]; if (lp) { const pv = piv.userData.pv; piv.position.set(pv[0] + lp[0], pv[1] + lp[1], pv[2] + lp[2]); }
       }
+      if (!P.m.burns) { P.m.burns = []; P.m.group.traverse((o) => { if (o.userData.burn) P.m.burns.push(o); }); }
+      for (const o of P.m.burns) { const b = o.userData.burn, U = b.U; U.uBT.value = levelAt(st.burn, b.dir); U.uHeat.value = st.heat; U.uBTime.value = t; }
+      if (P.fire && st.heat > 0.01) P.lit = [st, t]; else P.lit = null;
       const pkey = JSON.stringify(st.parts);
       if (P.m.lastParts !== pkey) {   // named parts being erased: grey first (first 45%), then fade out
         P.m.group.traverse((o) => { const nm = o.userData.part; if (!nm || !o.material) return;
@@ -1631,7 +1640,18 @@ export async function init() {
       P.holder.matrixWorldNeedsUpdate = true;
       if (d.flap) for (const w of P.m.wings) w.piv.rotation.z = w.side * (Math.sin(t * (d.flap.freq || 6)) * (d.flap.amp || 0.5));
       if (P.m.spot) P.m.cone.material.opacity = 0.09 * (0.4 + lt.night);
+      if (P.lit) {   // the light sits over the middle of the burning edge and flickers
+        const c = new THREE.Vector3(); let n = 0; for (const y of [0.12, 0.3, 0.5, 0.7, 0.88]) { const q = burnWorld(id, t, [y]); if (q) { c.add(q); n++; } }
+        if (n) { P.fire.position.copy(c.multiplyScalar(1 / n)); P.fire.position.y += 0.8; P.fire.intensity = (d.fire ?? 9) * st.heat * (0.82 + 0.1 * Math.sin(t * 17.3) + 0.08 * Math.sin(t * 31.7 + 1.3)); }
+      }
     }
+  }
+  const _bq = new THREE.Vector3();
+  function burnWorld(id, tb, r) {   // where the burning edge of a prop's page is at time tb (particles rise from it); null = nothing burns there then
+    const P = props[id], st = propState(P, tb), o = (P.m.burns || [])[0]; if (!o || !st.visible || st.burn <= 0 || st.burn >= 1 || st.heat < 0.35) return null;
+    const b = o.userData.burn, q = burnPoint(b, st.burn, r); if (!q) return null;
+    const pos = o.geometry.attributes.position, gx = Math.round(q[0] * 56), gy = Math.round(q[1] * 72);
+    P.holder.updateMatrixWorld(true); return _bq.set((q[0] - 0.5) * b.w, (0.5 - q[1]) * b.h, pos.getZ(gy * 57 + gx) + 0.04 * b.w).applyMatrix4(o.matrixWorld);
   }
   function propWorld(id, localPos) {
     const P = props[id]; P.holder.updateMatrixWorld(true);
@@ -2183,7 +2203,7 @@ export async function init() {
     idle.forEach((l, i) => { l.visible = on.length + i < want; });
   }
 
-  const particles = createParticles(scene, story, { light: () => lt || {}, propWorld, actorState: (id, tt) => actorState(tracks[id], tt), scale: (id) => actors[id].scale || 1,
+  const particles = createParticles(scene, story, { light: () => lt || {}, propWorld, burnWorld, actorState: (id, tt) => actorState(tracks[id], tt), scale: (id) => actors[id].scale || 1,
     head: (id) => { actors[id].head.updateWorldMatrix(true, false); return actors[id].head.matrixWorld; } },
     [...(map.particles || []), ...Object.entries(story.actors).flatMap(([id, s]) => (s.mist || []).map((m) => ({ ...m, at: { actor: id, ...m.at } })))]);   // mist that belongs to a character goes where they go
   // ---- emissive bloom: only what shines (neon, flames, glowing marks, sparks) is drawn once more, alone and unlit, against the depth that is
@@ -2217,6 +2237,7 @@ export async function init() {
     tense: { sh: [-0.02, 0.008, 0.05], hi: [0.035, 0.004, -0.035], c: 0.46, s: 0.94, lift: 0 },              // the argument: teal and orange, hard contrast
     violet: { sh: [0.022, -0.02, 0.06], hi: [0.03, -0.012, 0.05], c: 0.48, s: 1.14, lift: 0 },               // the mark blazing
     longago: { sh: [0.095, 0.04, -0.035], hi: [0.115, 0.045, -0.2], c: 0.22, s: 0.3, lift: 0.04, keep: 1, pure: 1 },   // Series 117 Part 3: a hundred years back. Older than 'recap', and violet stays a true violet (pure: the warm tint leaves it alone)
+    longfire: { sh: [0.07, 0.028, -0.03], hi: [0.1, 0.035, -0.16], c: 0.34, s: 0.4, lift: 0.02, keep: 1, pure: 1, fire: 1 },   // the same, but fire keeps its colour too (the burning page)
     crimson: { sh: [0.02, -0.012, 0.018], hi: [0.05, 0.006, -0.05], c: 0.42, s: 1.1, lift: 0, keep: 0.6, pure: 0.8 },   // the red sky: black-red shade, burning light; violet stays violet
     erased: { sh: [-0.006, 0.004, 0.034], hi: [-0.014, 0, 0.022], c: 0.42, s: 0.24, lift: 0.01, keep: 1 },     // a memory gone: the colour drains out, only violet stays
     lonely: { sh: [-0.012, 0.0, 0.045], hi: [-0.012, 0.0, 0.012], c: 0.36, s: 0.66, lift: 0.006 },           // after it
@@ -2230,7 +2251,7 @@ export async function init() {
     if (!PBR || look.grading === 0) return;
     let cur = GRADES[gradeName(t)], prev = cur, u = 1;
     for (const k of gradeKeys) if (k.t <= t) { prev = k.t > 0 ? cur : GRADES[k.name] || cur; cur = k.name === 'auto' ? GRADES[gradeName(t)] : GRADES[k.name]; u = smooth(clamp01((t - k.t) / (k.d || 0.01))); }
-    const L = (f) => lerp(prev[f] || 0, cur[f] || 0, u), c = L('c'), sat = L('s'), lift = L('lift'), keep = L('keep'), pure = L('pure'), A = look.grading ?? 1;
+    const L = (f) => lerp(prev[f] || 0, cur[f] || 0, u), c = L('c'), sat = L('s'), lift = L('lift'), keep = L('keep'), pure = L('pure'), fire = L('fire'), A = look.grading ?? 1;
     for (let q = 0; q < 3; q++) {
       const sh = lerp(prev.sh[q], cur.sh[q], u), hi = lerp(prev.hi[q], cur.hi[q], u);
       for (let v = 0; v < 256; v++) { const x = v / 255, s = x * x * (3 - 2 * x), y = lerp(x, s, c * A); _gt[q][v] = 255 * (lift * A * (1 - y) + y + A * (sh * (1 - y) * (1 - y) * Math.min(1, y * 7) + hi * y * y)); }
@@ -2239,8 +2260,9 @@ export async function init() {
     for (let i = 0; i < d.length; i += 4) {
       let r = R[d[i]], g = G[d[i + 1]], b = B[d[i + 2]];
       if (pure) { const r0 = d[i], g0 = d[i + 1], b0 = d[i + 2], v = b0 > r0 * 0.8 ? pure * Math.min(1, Math.max(0, (Math.min(r0, b0) - g0 - 5) / 26)) : 0; r += (r0 - r) * v; g += (g0 - g) * v; b += (b0 - b) * v; }
+      let hot = 0; if (fire) { const r0 = d[i], g0 = d[i + 1], b0 = d[i + 2]; hot = fire * clamp01((r0 - b0 - 112) / 50) * clamp01((r0 - 150) / 60); r += (r0 - r) * hot; g += (g0 - g) * hot; b += (b0 - b) * hot; }
       const y = 0.299 * r + 0.587 * g + 0.114 * b;
-      let s = k; if (keep) { const vi = Math.min(1, Math.max(0, (Math.min(r, b) - g - 5) / 26)) * (b > r * 0.8 ? 1 : 0); s += (1.15 - s) * vi * keep; }
+      let s = k + (1.1 - k) * hot; if (keep) { const vi = Math.min(1, Math.max(0, (Math.min(r, b) - g - 5) / 26)) * (b > r * 0.8 ? 1 : 0); s += (1.15 - s) * vi * keep; }
       d[i] = y + (r - y) * s; d[i + 1] = y + (g - y) * s; d[i + 2] = y + (b - y) * s;
     }
     og.putImageData(im, 0, 0);

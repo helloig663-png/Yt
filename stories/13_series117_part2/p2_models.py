@@ -120,7 +120,7 @@ def add_models(M, P):
         if torn:
             bl = '_blank' if torn == 'blank' else ''
             d += [page_pic(-1, f'fragment{bl}.png', 0.022, t={'bg': None}), page_pic(-1, f'fragment_glow{bl}.png', 0.03, t={'bg': None, 'glow': 1.5})]
-            for k in range(9):                                                   # burnt crumbs of the lost page along the gutter
+            for k in range(0 if torn == 'burn' else 9):                          # burnt crumbs of the lost page along the gutter
                 z = rnd.uniform(-1.2, 1.3)
                 d.append(P('Block', [rnd.uniform(0.04, 0.1), 0.012, rnd.uniform(0.04, 0.09)], [-rnd.uniform(0.05, 0.5), 0.2 + curve(0.12) + 0.05, z], [48, 28, 20], rot=[0, rnd.uniform(0, 90), rnd.uniform(-20, 20)]))
         if not torn:                                                             # a faded silk bookmark lying in the gutter
@@ -140,8 +140,8 @@ def add_models(M, P):
     M['oldbook_1'] = opened('page_hunt.jpg', 'page_abundance.jpg', ('page_erudition.jpg', 'page_preservation.jpg'))
     M['oldbook_2'] = opened('page_abundance.jpg', 'page_harmony.jpg')
     M['oldbook_7'] = opened('page_preservation.jpg', 'page_enigmata.jpg')                          # Part 3, long ago: the seventh page is still in the book
-    for n in (1, 2, 3):                                                                          # Part 3 (user: burned, not torn): the seventh page burning away in the book, the next one showing underneath
-        M[f'oldbook_burn{n}'] = opened('page_preservation.jpg', 'page_abundance.jpg') + [page_pic(-1, f'page_burn_{n}.png', 0.022, t={'bg': None}), page_pic(-1, f'page_burn_{n}_glow.png', 0.03, t={'bg': None, 'glow': 2.4})]
+    # Part 3 (user: "not be torn, but burned"): the seventh page burns away in the book (preview/burn.js, action {a: 'burn', prop, t, d}); what it leaves is the scrap with the one word that Ren found
+    M['oldbook_burn'] = opened('page_preservation.jpg', 'page_abundance.jpg', torn='burn') + [page_pic(-1, 'page_enigmata.jpg', 0.042, t={'burn': {'dir': [0.74, 0.5], 'seed': 4}})]
     M['oldbook_tornq'] = opened('page_preservation.jpg', 'page_abundance.jpg', torn='blank')     # before the word burns itself in
     M['oldbook_torn'] = opened('page_preservation.jpg', 'page_abundance.jpg', torn=True)
 

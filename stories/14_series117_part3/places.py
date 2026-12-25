@@ -21,6 +21,8 @@ C = json.load(open('stories/series117/cast_actors.json'))
 at = lambda x, z, yaw, h=0.0, face=None, **pose: dict(pos=[x, z], yaw=yaw, h=h, face=face, pose=pose)
 pr = lambda model, pos, yaw=0, scale=1.0, **k: dict(model=model, pos=list(pos), yaw=yaw, scale=scale, **k)
 ps = lambda type_, at_, **k: {'a': 'fx', 'kind': 'ps', 'type': type_, 'at': at_, **k}
+burn_fx = lambda prop, k=1.0: [ps('flame', {'burn': prop}, n=round(90 * k)), ps('embers', {'burn': prop}, n=round(60 * k), box=[0.02] * 3, vel=[0.1, 1.3, 0], jit=0.5, life=[0.8, 1.9], size=[0.06, 0.015]), ps('smoke', {'burn': prop}, n=round(26 * k), box=[0.05, 0.02, 0.05], size=[0.15, 0.9], vel=[0.12, 1.1, 0], op=0.3),
+                               ps('ash', {'burn': prop}, n=round(40 * k), box=[0.02] * 3, vel=[0.25, 1.0, 0.1], jit=0.45, life=[1.0, 2.2], size=[0.09, 0.07])]
 SOV = pr('sky_sovereign', (0, -96, 152), 0, 5.0)
 DOOR, WIN = pr('office_door', (OX, F + 0.015, 104.1)), pr('office_window', (OX, F + 2.29, 129.5))
 OPEN = {'winL': {'rot': [0, 100, 0]}, 'winR': {'rot': [0, -100, 0]}}
@@ -34,8 +36,10 @@ view = lambda label, light, grade, cam, look, fov, who=None, props=None, acts=()
 def blast():
     rnd = random.Random(5); out = {}
     for k, (m, (x, y, z)) in enumerate(shards()):
-        d = rnd.uniform(1.0, 7.5); a = rnd.uniform(0.9, 2.0)
-        out[f's{k}'] = pr(m, (OX + x * (1 + 0.16 * d * a) + rnd.uniform(-0.5, 0.5), max(F + 0.6, F + y + 0.42 * d - 0.075 * d * d + rnd.uniform(-0.3, 0.9)), 104.6 + d), rnd.uniform(-80, 80))
+        d = rnd.uniform(2.0, 14.0); a = rnd.uniform(0.9, 1.7); px = x * (1 + 0.17 * d * a) + rnd.uniform(-0.5, 0.5)
+        if d > 7 and abs(px) < 2.6:                                                                                 # past him, not through him
+            px = math.copysign(rnd.uniform(2.6, 4.4), px)
+        out[f's{k}'] = dict(pr(m, (OX + px, max(F + 0.6, F + y + 0.42 * d - 0.03 * d * d + rnd.uniform(-0.3, 0.9)), 104.6 + d), rnd.uniform(-80, 80)), pitch=rnd.uniform(-70, 70), roll=rnd.uniform(-60, 60))
     return out
 
 
@@ -55,19 +59,20 @@ G = {
              acts=[ps('embers', {'actor': 'smash1', 'y': 3.6, 'f': 1.3, 'r': 0}, n=110, box=[0.6, 0.5, 0.6], size=[0.12, 0.04]), ps('embers', {'actor': 'smash2', 'y': 3.4, 'f': 1.1, 'r': -0.6}, n=70, box=[0.5, 0.4, 0.5])])]),
     'hallway': ('hallway', [
         view("REN RUNS, KAI DOESN'T LOOK UP", 'redhall', 'crimson', [HW - 1.9, 4.4, -26.5], [HW + 1.4, 5.0, -2], 62, {'ren_bandaged': at(HW - 1.2, -13.5, 4, 0, 'scared', **run), 'kai': at(HW + 4.6, -6.4, 62, 0, 'neutral', neckX=-0.3, rSx=0.9, lSx=0.9), 'smash2': at(HW - 1.9, 8.0, 0, 0, 'angry', **run), 'smash1': at(HW + 1.7, 11.0, 0, 0, 'angry', **{**run, 'rHx': -0.9, 'lHx': 0.9, 'rSx': 1.0, 'lSx': -1.0})}),
-        view('A HAND PULLS HIM INTO THE DARK', 'redpass', 'crimson', [HW + 1.2, 5.6, 5.2], [HW - 7.6, 4.7, 13.0], 58, {'ren_bandaged': at(HW - 4.6, 12.0, 330, 0, 'shock', leanX=0.2, rSx=0.7, rSz=0.7, lSx=0.5, lSz=-0.8), 'sable': at(HW - 8.4, 12.9, 262, 0, 'neutral', rSx=1.45, rSz=-0.12, lSx=0.2)})]),
+        view('A HAND PULLS HIM INTO THE DARK', 'redpass', 'crimson', [HW + 1.2, 5.6, 5.2], [HW - 7.6, 4.7, 13.0], 58, {'ren_bandaged': at(HW - 4.6, 12.0, 330, 0, 'shock', leanX=0.2, rSx=0.7, rSz=0.7, lSx=0.5, lSz=-0.8), 'sable': at(HW - 8.4, 12.9, 262, 0, 'neutral', rSx=1.45, rSz=-0.12, lSx=0.2)},
+             {'v': dict(pr('chalk_dot', (HW - 9.9, 7.4, 11.9)), glow={'color': [150, 96, 255], 'i': 26, 'r': 12, 'y': 0, 'halo': 0})})]),
     'office': ('tower', [
         view("MR SABLE'S OFFICE", 'office', 'crimson', [OX + 1.6, F + 6.3, 106.0], [OX - 0.4, F + 5.6, 128], 74, {'sable': at(OX + 2.9, 117.2, 10, 6.0, 'neutral'), 'ren_bandaged': at(OX - 2.2, 113.6, 196, 6.0, 'scared')}, {'win': WIN, 'pt': PAINT, 'door': DOOR}),
         view('THREE BOLTS, ONE LOCK', 'office', 'crimson', [OX + 2.4, F + 5.0, 117.4], [OX + 0.2, F + 4.9, 104], 60, {'sable': at(OX - 2.6, 107.0, 14, 6.0, 'neutral', rSx=1.2, rSz=-0.25)}, {'win': WIN, 'pt': PAINT, 'door': DOOR}),
-        view('WHAT HE HAS HIDDEN FOR YEARS', 'office', 'crimson', [OX - 1.2, F + 6.2, 114.4], [OX - 12, F + 7.6, 117.0], 66, {'ren_bandaged': at(OX - 6.2, 118.6, 78, 6.0, 'scared')}, {'win': WIN, 'pt': PAINT, 'door': DOOR}),
+        view('WHAT HE HAS HIDDEN FOR YEARS', 'office', 'crimson', [OX + 0.6, F + 6.4, 115.4], [OX - 12, F + 7.9, 116.9], 66, {'ren_bandaged': at(OX - 6.2, 118.6, 78, 6.0, 'scared')}, {'win': WIN, 'pt': PAINT, 'door': DOOR}),
         view('WHAT HE KEPT', 'office', 'violet', [OX + 6.4, F + 6.2, 115.5], [OX + 12.4, F + 6.0, 115.55], 58, {}, {'win': WIN, 'pt': PAINT, 'door': DOOR}),
-        view('THE SILVER KEY', 'office', 'violet', [OX - 1.0, F + 5.6, 106.8], [OX + 0.7, F + 4.5, 115.0], 46, {'sable_nokey': at(OX + 2.9, 115.6, 78, 6.0, 'neutral', rSx=1.25, rSz=0.12), 'ren_bandaged': at(OX - 2.7, 115.4, 282, 6.0, 'neutral', lSx=1.2, lSz=-0.12)}, {'win': WIN, 'pt': PAINT, 'door': DOOR, 'key': pr('silver_key', (OX + 1.0, F + 5.05, 113.4), 8, 0.95, glow=KEYGLOW)}, [ps('enigma', [OX + 1.0, F + 5.5, 113.4], n=30)])]),
+        view('THE SILVER KEY', 'office', 'violet', [OX + 0.1, F + 5.5, 106.2], [OX + 0.02, F + 4.7, 118.0], 49, {'sable_nokey': at(OX + 2.55, 118.2, 78, 6.0, 'neutral', rSx=1.25, rSz=0.12), 'ren_bandaged': at(OX - 2.5, 118.0, 282, 6.0, 'neutral', lSx=1.2, lSz=-0.12)}, {'win': WIN, 'pt': PAINT, 'door': DOOR, 'key': pr('silver_key', (OX + 0.03, F + 5.0, 116.9), 4, 0.9, glow=KEYGLOW)}, [ps('enigma', [OX + 0.03, F + 5.4, 116.9], n=30)])]),
     'blast': ('tower', [
         view('THE LIGHT FINDS THEM', 'office', 'ember', [OX + 1.9, F + 4.6, 118.6], [OX, F + 4.7, 104], 60, {'sable': at(OX - 3.0, 111.2, 330, 6.0, 'shock', leanX=0.1)}, {'win': WIN, 'pt': PAINT, 'door': DOOR, 'glow': GLOWDOOR}, [ps('embers', [OX, F + 4, 105], n=70, box=[2.6, 4, 0.4], vel=[0, 0.5, 2.2])]),
-        view('THE DOOR EXPLODES', 'officeblast', 'ember', [OX - 1.9, F + 2.7, 124.4], [OX + 0.1, F + 5.6, 104], 68, {'sable_nokey': at(OX, 113.4, 0, 6.0, 'angry', rSz=1.5, lSz=-1.5), 'ren_bandaged': at(OX + 2.5, 118.6, 8, 6.0, 'shock', rSx=0.6, lSx=0.5)}, {'win': WIN, 'pt': PAINT, 'claw': pr('light_claw', (OX + 1.2, F + 7.7, 102.4), 0, 1.3), **blast()},
-             [ps('embers', [OX, F + 4, 107], n=120, box=[3.5, 3.5, 4], vel=[0.2, 1.2, 3.0], size=[0.12, 0.04]), ps('smoke', [OX, F + 1, 105.5], n=24, box=[3.2, 0.6, 1.5], size=[1.2, 4.5], vel=[0, 0.7, 1.4], op=0.4, cols=[[0.4, 0.2, 0.12], [0.25, 0.13, 0.1]])]),
+        view('THE DOOR EXPLODES', 'officeblast', 'ember', [OX - 1.9, F + 2.7, 124.4], [OX + 0.1, F + 5.6, 104], 68, {'sable_nokey': at(OX, 113.4, 0, 6.0, 'angry', rSz=1.5, lSz=-1.5), 'ren_bandaged': at(OX + 2.5, 118.6, 8, 6.0, 'shock', rSx=0.6, lSx=0.5)}, {'win': WIN, 'pt': PAINT, 'claw': dict(pr('light_claw', (OX + 2.2, F + 7.0, 107.0), 20, 1.6), pitch=-17, roll=8, opacity=0.85), **blast()},
+             [ps('splinters', [OX, F + 4.6, 105], n=150, dt=1.0, size=[0.2, 0.16]), ps('papers', [OX + 3, F + 4, 113], n=30, box=[5, 2, 5], vel=[0.4, 0.9, 3.2]), ps('embers', [OX, F + 4, 107], n=120, box=[3.5, 3.5, 4], vel=[0.2, 1.2, 3.0], size=[0.12, 0.04]), ps('smoke', [OX, F + 1, 105.5], n=24, box=[3.2, 0.6, 1.5], size=[1.2, 4.5], vel=[0, 0.7, 1.4], op=0.4, cols=[[0.4, 0.2, 0.12], [0.25, 0.13, 0.1]])]),
         view('"GO!"', 'officeblast', 'ember', [OX - 3.6, F + 4.3, 106.6], [OX + 0.8, F + 4.9, 121], 62, {'sable_nokey': at(OX + 0.6, 113.6, 10, 6.0, 'angry', rSz=1.45, lSz=-1.45, neckX=0.05), 'ren_bandaged': at(OX - 2.3, 121.0, 14, 6.0, 'scared', leanX=0.1)}, {'win': dict(WIN, limbs=OPEN), 'pt': PAINT},
-             [ps('embers', [OX, F + 4, 110], n=80, box=[4, 3.5, 5], vel=[0.2, 1.0, 2.0], size=[0.1, 0.04])])]),
+             [ps('embers', [OX, F + 4, 110], n=80, box=[4, 3.5, 5], vel=[0.2, 1.0, 2.0], size=[0.1, 0.04]), ps('papers', [OX, F + 4, 116], n=22, box=[4, 2, 5], vel=[0.2, 0.8, 3.0])])]),
     'out': ('tower', [
         view('OUT OF THE WINDOW', 'redback', 'crimson', [OX + 5.6, 3.4, 147.5], [OX - 0.4, 11.4, 130], 64, {'ren_bandaged': at(OX + 0.4, 135.4, 184, 5.6, 'scared', rSz=1.9, lSz=-1.8, rHx=0.8, lHx=-0.5, leanX=-0.15)}, {'win': dict(WIN, limbs=OPEN)}, [ps('embers', [OX, F + 6, 131], n=60, box=[2.6, 3, 1], vel=[0, 0.8, 1.5])]),
         view('THE FOREST HAS A FACE', 'redback', 'crimson', [OX + 1.6, 4.0, 180], [OX - 0.2, 9.6, 213], 58, {'ren_bandaged': at(OX - 1.4, 189.5, 180, -0.1, 'scared', **run)}),
@@ -79,13 +84,13 @@ G = {
              {'ren_bandaged': at(OX + 0.3, CZ + 2.6, 4, -0.2, 'scared', neckX=0.35), 'hunter_stag': at(sx, sz, 176, sy - 0.2, None, lSx=1.25, lSz=0.05, rSx=1.2, rSz=-0.5, twist=0.3, leanX=0.12, neckX=-0.3), 'hunter_raven': at(rx, rz, 188, ry - 0.2, None, lSx=1.2, lSz=-0.1, rSx=1.1, rSz=-0.5, twist=0.3, leanX=0.12, neckX=-0.3)},
              {'b1': BOWS('hunter_stag'), 'b2': BOWS('hunter_raven'), 'm1': dict(pr('chalk_dot', (OX + 5, 12, CZ + 8)), glow={'color': [150, 184, 255], 'i': 40, 'r': 34, 'y': 0, 'halo': 0})})]),
     'ago': ('stones', [
-        view('LONG AGO: SEVEN PATHS', 'day', 'longago', [0, 4.4, SZ + 29], [0, 10.6, SZ - 6], 74, {'eni_girl': at(0, SZ - 6.4, 180, 5.2, 'serious'), 'eni_boy': at(-3.4, SZ - 2.6, 176, 3.4, 'serious'), 'eni_little': at(3.4, SZ - 2.8, 184, 3.4, 'serious')}, {'st': pr('stone7', SEVENTH, 180), **{f'sign{k}': pr('sky_sign_' + q, (SX + x, y, SZ - 78), 180, s) for k, (q, x, y, s) in enumerate((('hunt', -14.5, 63, 0.9), ('erudition', 14.5, 63, 0.9), ('preservation', -25, 54, 0.85), ('abundance', 25, 54, 0.85), ('destruction', -33, 43.5, 0.8), ('harmony', 33, 43.5, 0.8), ('enigmata', 0, 73, 1.3)))}}, flash=True),
+        view('LONG AGO: SEVEN PATHS', 'day', 'longago', [0, 4.4, SZ + 29], [0, 10.6, SZ - 6], 74, {'eni_girl': at(0, SZ - 6.4, 180, 5.2, 'serious'), 'eni_boy': at(-2.35, SZ - 2.2, 177, 2.5, 'serious'), 'eni_little': at(2.3, SZ - 2.3, 183, 2.5, 'serious')}, {'st': pr('stone7', SEVENTH, 180), **{f'sign{k}': pr('sky_sign_' + q, (SX + x, y, SZ - 78), 180, s) for k, (q, x, y, s) in enumerate((('hunt', -14.5, 63, 0.9), ('erudition', 14.5, 63, 0.9), ('preservation', -25, 54, 0.85), ('abundance', 25, 54, 0.85), ('destruction', -33, 43.5, 0.8), ('harmony', 33, 43.5, 0.8), ('enigmata', 0, 73, 1.3)))}}, flash=True),
         view('THE PATH OF MEMORY', 'day', 'longago', [-0.2, 5.5, SZ + 7.6], [0.1, 9.0, SZ - 6.4], 56, {'eni_girl': at(0, SZ - 5.6, 180, 5.2, 'serious', rSz=2.7, rSx=0.15), 'eni_boy': at(-3.1, SZ - 2.0, 172, 3.4, 'serious', lSx=1.7, rSz=2.2), 'eni_little': at(3.0, SZ - 2.2, 188, 3.4, 'serious', lSx=1.15, lSz=0.42, rSz=2.2)},
              {'st': pr('stone7', SEVENTH, 180), 'cards': dict(model='eye_cards', scale=1.25, attach={'actor': 'eni_boy', 'bone': 'lhand', 'offset': [0, -0.02, 0.12], 'rot': [-100, 0, 0]}), 'doll': dict(model='eni_doll', scale=1.25, attach={'actor': 'eni_little', 'bone': 'lhand', 'offset': [0.3, 0.1, -0.62], 'rot': [-66, 0, 0]})},
              [ps('enigma', {'actor': w, 'y': y, 'f': 0.3, 'r': r}, n=50) for w, y, r in (('eni_girl', 6.6, 1.0), ('eni_boy', 5.9, 1.9), ('eni_little', 5.9, 1.9))], flash=True)]),
     'ago2': ('stones', [
-        view('THE PAGE, TORN FROM THE BOOKS', 'day', 'longago', [SX - 0.9, 7.0, TABLE[2] + 6.4], [SX + 0.1, 3.0, TABLE[2]], 50, {}, {'st': pr('stone7_dead', SEVENTH, 180), 'bk': pr('oldbook_torn', (SX - 0.2, 2.24, TABLE[2]), 180, 0.95), 'bk2': pr('oldbook_torn', (SX - 4.0, 2.24, TABLE[2] + 0.1), 192, 0.75), 'bk3': pr('oldbook_torn', (SX + 3.6, 2.24, TABLE[2] + 0.1), 170, 0.75),
-             'pg': dict(pr('page_loose_burn', (SX + 0.7, 4.7, TABLE[2] + 0.6), 168, 1.0), pitch=-38, roll=14), 'pg2': dict(pr('page_loose_burn', (SX - 2.7, 5.2, TABLE[2] - 1.4), 205, 0.75), pitch=-60, roll=-24)}, [ps('embers', [SX + 0.4, 4.6, TABLE[2] + 0.6], n=90, box=[1.0, 0.8, 0.8], size=[0.1, 0.03]), ps('smoke', [SX + 0.4, 5.0, TABLE[2] + 0.4], n=16, size=[0.3, 1.4])], flash=True),
+        view('THE SEVENTH PAGE BURNS', 'agofire', 'longfire', [SX + 1.9, 6.9, TABLE[2] + 5.9], [SX + 0.62, 2.75, TABLE[2] + 0.1], 50, {}, {'st': pr('stone7_dead', SEVENTH, 180), 'bk': pr('oldbook_burn', (SX - 0.2, 2.24, TABLE[2]), 180, 0.95), 'bk2': pr('oldbook_burn', (SX - 4.4, 2.24, TABLE[2] + 0.1), 192, 0.75), 'bk3': pr('oldbook_burn', (SX + 3.9, 2.24, TABLE[2] - 0.2), 168, 0.75)},
+             [dict(a='burn', prop='bk', dt=0.25, d=3.4), dict(a='burn', prop='bk2', dt=0.0, d=3.0), dict(a='burn', prop='bk3', dt=0.45, d=3.2)] + burn_fx('bk') + burn_fx('bk2', 0.6) + burn_fx('bk3', 0.6), flash=True),
         view('THE WHOLE WORLD FORGETS', 'day', 'longago', [SX - 0.4, 4.4, SZ + 19.5], [SX + 0.2, 7.0, SZ - 7], 56, {'reader': at(SX - 2.3, SZ + 9.4, 184, -0.2, 'blank'), 'healer': at(SX + 2.3, SZ + 8.6, 176, -0.2, 'blank'), 's_harm2': at(SX - 0.1, SZ + 2.6, 180, 1.6, 'blank')}, {'st': pr('stone7_broken', SEVENTH, 180)}, [ps('memory', {'actor': w, 'y': 5.3, 'f': 0, 'r': 0}, n=60, to=[SX, 16, SZ - 14]) for w in ('reader', 'healer', 's_harm2')], flash=True),
         view('"BECAUSE I WAS THERE"', 'agonight', 'longago', [SX - 12.9, 4.2, SZ + 20.6], [SX - 11.3, 4.0, SZ + 9.4], 47, {'sable_boy': at(SX - 13.0, SZ + 10.4, 236, -0.2, 'scared', rSx=1.1, rSz=0.1), 'eni_girl': at(SX - 9.0, SZ + 9.8, 118, -0.2, 'serious', lSx=1.1, lSz=-0.1, leanX=-0.04)}, {'st': pr('stone7_dead', SEVENTH, 180), 'key': pr('silver_key', (SX - 11.0, 3.6, SZ + 11.5), 172, 0.85, glow=KEYGLOW)}, [ps('enigma', [SX - 11.0, 4.0, SZ + 11.5], n=26)], flash=True)]),
     'valley': ('star_valley', [
@@ -119,7 +124,10 @@ def story(g):
             for l, r in limbs.items():
                 act(0, 'limb', prop=pid, limb=l, d=0.01, **r)
         for a in v['acts']:
-            acts.append({**a, 't': t - 6, 'd': STEP + 5.98})
+            a = dict(a); own = isinstance(a.get('at'), dict) and 'burn' in a['at']
+            if a['a'] == 'burn':
+                acts.append({**a, 't': round(t + a.pop('dt'), 3), 'prop': f"{a['prop']}_{i}", 'to': 1}); continue
+            acts.append({**a, **({'at': {'burn': f"{a['at']['burn']}_{i}"}} if own else {}), 't': round(t + a.pop('dt', 0), 3), 'd': STEP - 0.01})
     s.update(id='places_' + g, map='_p3_' + m, frame=[W, H], actors=actors or {'ren_bandaged': {**C['ren_bandaged'], 'start': [600, 400, 0]}}, props=props, shots=shots, duration=STEP * len(V) + 0.1, actions=sorted(acts, key=lambda a: a['t']), captions=[], captionChunks=[], sfx=[])
     return s
 

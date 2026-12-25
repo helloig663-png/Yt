@@ -16,5 +16,6 @@ New:
   - `eni_boy`, **the card reader** (0.93): windblown blond hair, freckles, the cream mask (closed eyes, tears, smile) pushed to the side of his head, a fan of **eye cards** (`eye_cards`, single `eye_card`), short tunic.
   - `eni_little`, **the little one** (0.76): hidden in a big hood whose opening IS an eye, a second eye on its back, two red plaits, a tooth gap, a rag doll in the same hood (`eni_doll`).
   - **Expression: serious, all three, always** (user: "make enigmata's child expression serious too"): face `serious` (level lids, low straight brows, closed mouth). Never smiling, never cute; when they are hunted: `scared`, `brace`, not `cry`-comedy.
+  - **They have no legs: they float** a little above the ground, the robe ends in torn glowing points, clouds of purple mist where the legs would be (user). `E_FLOAT`, `E_MIST` in cast.py; sheet: `python3 stories/series117/kids_sheet.py`.
   - What they hold and how: `E_HOLD` in `stories/series117/cast.py`.
 - `sable_boy` (0.78): **Mr Sable as a boy**: the same skin, round silver glasses, starry cloth and low knot; black hair with two loose strands; no mark to be seen. For "Because I was there." **Approved by the user:** he watches as a boy, and the last Enigmata kid presses her silver key into his hand: the same key he wears as headmaster and gives to Ren.
