@@ -1,6 +1,7 @@
 """Series 117 Part 3 props (added to shared/models.json by tools/gen_models.py). y up, front = -Z.
   hunter_bow     black twisted wood with horn tips and ember cracks (grip at the origin, string toward +Z); BOW_GRIP like Part 1's bow
   hunter_bow_drawn  the same with the string pulled back to z 2.35 and an arrow on it
+  eye_card / eye_cards   a lavender card with an eye (Enigmata design) / a fan of four (origin = where the hand holds it)      eni_doll   a rag doll in the eye hood
   hunter_arrow   dark shaft, a barbed head with a burning edge, glowing vanes (tip at -Z)"""
 import math
 
@@ -30,3 +31,17 @@ def add_models(M, P):
     nock = (0, 0, 2.35)
     M['hunter_bow_drawn'] = wood + [rod((0, 2.66, 0.66), nock, 0.03, [255, 170, 110], 'Neon'), rod((0, -2.66, 0.66), nock, 0.03, [255, 170, 110], 'Neon')] + arrow(2.35)
     M['hunter_arrow'] = arrow(1.6)
+
+    # ---- long ago: the trickster's eye cards and the little one's rag doll
+    def card(pos, rot, k=0):
+        A = '/shared/marks/'
+        return [P('Block', [0.5, 0.667, 0.016 + 0.001 * k], pos, [30, 18, 60], rot=rot, text={'text': '', 'image': A + 'eye_card.png', 'bg': None, 'res': 300}),
+                P('Block', [0.499, 0.666, 0.015 + 0.001 * k], pos, [30, 18, 60], rot=rot, text={'text': '', 'image': A + 'eye_card_back.png', 'bg': None, 'res': 300, 'face': 'Back'})]
+    M['eye_card'] = card([0, 0, 0], [0, 0, 0])                                    # its middle at the origin, the eye faces -Z
+    fan = []
+    for k, a in enumerate((-36, -12, 12, 36)):                                    # held at the bottom (origin), spread like a fan
+        r = math.radians(a)
+        fan += card([-math.sin(r) * 0.52, math.cos(r) * 0.52, -0.026 * k], [0, 0, a], k)
+    M['eye_cards'] = fan
+    D = lambda i, c, mat='Fabric': P('Sculpt', [1, 1, 1], [0, 0, 0], c, mat, ref='eni_doll', refI=i)
+    M['eni_doll'] = [D(0, [104, 62, 190], 'SmoothPlastic'), D(1, [244, 238, 222], 'SmoothPlastic'), D(2, [38, 22, 74], 'SmoothPlastic'), D(3, [196, 164, 255], 'SmoothPlastic')]      # about 1.1 tall, its middle at the origin

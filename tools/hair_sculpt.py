@@ -68,10 +68,10 @@ class Sculpt:
 
     # ------------------------------------------------------------ building blocks
     def clump(self, pts, w=0.16, th=0.07, off=(0.03, 0.07, 0.04), hug=True, tip=0.15, root=0.7, belly=0.35, ridges=2, groove=0.09,
-              tone=None, out=None, low=-3.0, twist=0.0, flat=None):
+              tone=None, out=None, low=-3.0, twist=0.0, flat=None, sharp=0):
         """a tapered chunk of hair. w / th = half width / half thickness at its widest; off = height over the scalp along its length;
         hug = project the curve on the scalp; tip / root = width there as a fraction of w; belly = where it is widest (0..1);
-        out = fixed outward direction (free-hanging chunks)"""
+        out = fixed outward direction (free-hanging chunks); sharp = 1..2: the lock runs out to a point (smaller = thinner) instead of a rounded end"""
         xyz = [np.array(p[1:], float) if p[0] == 'xyz' else polar(p[0], p[1], R + (p[2] if len(p) > 2 else 0)) for p in pts]
         n = max(10, int(sum(np.linalg.norm(xyz[i + 1] - xyz[i]) for i in range(len(xyz) - 1)) / 0.05))
         c, L = curve(xyz, n)
@@ -104,7 +104,7 @@ class Sculpt:
             N, S = N * np.cos(a)[:, None] + S * np.sin(a)[:, None], S * np.cos(a)[:, None] - N * np.sin(a)[:, None]
         up = np.clip(t / belly, 0, 1)
         dn = np.clip((t - belly) / (1 - belly), 0, 1)
-        prof = np.where(t < belly, root + (1 - root) * np.sin(up * math.pi / 2), tip + (1 - tip) * np.sqrt(np.clip(1 - dn ** 2.2, 0, 1)))
+        prof = np.where(t < belly, root + (1 - root) * np.sin(up * math.pi / 2), tip + (1 - tip) * (np.clip(1 - dn ** sharp, 0, 1) if sharp else np.sqrt(np.clip(1 - dn ** 2.2, 0, 1))))
         self.items.append(dict(c=c, S=S, N=N, T=T_, w=w * prof, th=th * (0.45 + 0.55 * prof), L=L, ridges=ridges, groove=groove,
                                tone=float(self.rng.uniform(0.93, 1.07)) if tone is None else tone, id=len(self.items)))
         return self

@@ -728,3 +728,9 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - **"Can u change the thumbnail of last part? Because it kinda spoiled the story away":** it showed Kai's blank eyes and the memories flying into Ren's mark = the twist. A thumbnail asks a question and never
   answers it. New one: Ren shielding the glowing bandaged hand, Draven and Mr Sable staring from behind.
 - For a glow to look violet instead of white: tint the glowing thing itself (cloth, skin) and keep lamps next to it weak (`i` 1-3 within 3 studs); strong lamps close up wash everything out.
+- **Cast of Part 3, two rounds of "improve / enhance the design":** the first hunters had great masks on dull bodies (brown leather "apron", striped arms), the first Enigmata kids all wore the same plain robe.
+  What worked: (1) go back to the USER'S reference art and take its motifs (eye hood, mask, arched panel, eye cards); (2) one strong silhouette + one prop + one habit per character (tall with a key, trickster with cards,
+  tiny with a doll); (3) sculpted cloth with folds, fur, feathers and leaves (`tools/sdf_sculpt.py`) instead of blocks; (4) lines that glow, so a character can be recognised in the dark; (5) show every design
+  also in the light of its real scene (`mood.py`, `mood_old.py`): the user judges the picture, not the sheet. Do this in the FIRST round.
+- A ring of feathers round a head reads as a Native American headdress: never on a villain. Feathers go on the shoulders.
+- Glow colours next to a warm grade turn pink (= Harmony): grade `longago` leaves violet alone.

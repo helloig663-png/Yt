@@ -8,7 +8,12 @@ New:
   - `hunter_stag` (scale 1.3): bone stag mask, antlers, a mantle of leaves and moss.
   - `hunter_wolf` (1.22): grey wolf mask with ears and fangs, a wolf-fur mantle.
   - `hunter_raven` (1.18): black raven mask with a long beak, a mantle of black feathers (never a ring of feathers round the head: that reads as a Native American headdress).
-- **Kids of the seventh Path, long ago** (flashback): the old school's long pale robes, violet only on lining, sash, braid, ribbons, badge and mark (in a flashback only violet keeps its colour).
-  - `eni_girl`, "the last Enigmata kid": long dark plait over her left shoulder with a violet ribbon, calm brown eyes, dimples.
-  - `eni_boy`: ginger curls, freckles, tooth gap.   - `eni_little` (0.76): two buns with violet bows, blush.
+- **The three kids of the seventh Path, long ago** (user: "enhance enigmata 3 child" -> second version, dressed after the user's own Enigmata design in `stories/series117/ref/`): deep violet cloaks with
+  glowing edges, a cream panel with a pointed arch and a closed eye, the seventh Path's badge, the mask's tears (and diamond) painted on their faces. Always shown with `flashback` + grade `longago`:
+  the world is sepia, they are the only colour in it. Sculpts `enigmata_kids.py`, sheets `enigmata_kids.jpg`, `enigmata_kids_longago.jpg`.
+  - `eni_girl`, **the last Enigmata kid** (0.98): long black hair, a braid round the head, a thick plait with silver stars and violet ribbons, long cloak, **the silver key with the violet stone** on her chest
+    (the one Mr Sable wears later). Calm, kind.
+  - `eni_boy`, **the trickster** (0.93): windblown blond hair, freckles, the cream mask (closed eyes, tears, smile) pushed to the side of his head, a fan of **eye cards** (`eye_cards`, single `eye_card`), short tunic.
+  - `eni_little`, **the little one** (0.76): hidden in a big hood whose opening IS an eye, a second eye on its back, two red plaits, a tooth gap, a rag doll in the same hood (`eni_doll`).
+  - What they hold and how: `E_HOLD` in `stories/series117/cast.py`.
 - `sable_boy` (0.78): **Mr Sable as a boy**: the same skin, round silver glasses, starry cloth and low knot; black hair with two loose strands; no mark to be seen. For "Because I was there."

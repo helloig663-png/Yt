@@ -406,43 +406,88 @@ HUNTERS = {
     'hunter_raven': hunter('Hunter: the Raven', 'raven', [46, 40, 46], [44, 42, 56], (0.24, 0.13, -0.74, 0.135, 0.135, 0), 1.18, [66, 38, 34]),
 }
 
-# ---- Part 3, long ago (the flashback): kids of the seventh Path in the old school's long robes: pale stone cloth, violet only on the lining, sash, ribbon, badge and mark
-#      (in the sepia of a flashback only violet keeps its colour). Sculpted robes and hair: old_days.py. No uniform blazers: another time.
-STONEC = [198, 188, 172]
+# ---- Part 3, long ago (the flashback): the three kids of the seventh Path (user: "enhance enigmata 3 child"), dressed after the user's Enigmata design: deep violet cloaks with
+#      glowing edges, a cream panel with a pointed arch and a closed eye, the mask's diamond and tears painted on their faces. In a flashback only violet keeps its colour: they are the
+#      only colour in the picture. Sculpted pieces: enigmata_kids.py; props eye_cards, eni_doll: 14_series117_part3/p3_models.py
+E_CLOAK, E_LINE, E_ROBE, E_CREAM, E_GLOW, E_DARK = [74, 38, 142], [138, 100, 226], [104, 74, 184], [242, 234, 214], [122, 66, 255], [44, 22, 92]
 
 
-def old_robe(cloth, lining, sash, sleeves_=True):
-    out = coat({'color': cloth}, length=2.0, open_w=0.02) + [sculpted('hips', 0, cloth, ref='old_robe'), sculpted('hips', 1, lining, ref='old_robe'), sculpted('torso', 2, cloth, ref='old_robe'), sculpted('torso', 3, lining, ref='old_robe')]
-    if sleeves_:
-        for arm in ('rarm', 'larm'):
-            out += [sculpted(arm, 4, cloth, ref='old_robe'), sculpted(arm, 5, lining, ref='old_robe'), sculpted(arm, 7, sash, ref='old_robe')]
-        out.append(sculpted('hips', 6, sash, ref='old_robe'))
-    out += [ring('torso', sash, -0.84, h=0.3, grow=0.05, w=2.0), _p('torso', [0.26, 0.24, 0.12], [-0.42, -0.84, -0.66], c=sash, shape='ball')]                             # a sash knotted on the left, its ends hanging down
-    for k, (x, l, r) in enumerate(((-0.56, 1.1, -4), (-0.34, 0.84, 5))):                                    # they lie on the flaring skirt
-        u = (0.28 + l / 2) / 1.96
-        out.append(_p('hips', [0.2, l, 0.045], [x, -0.12 - l / 2, -(0.67 + 0.42 * u ** 1.1 + 0.105 + 0.03 * k)], rot=[13, 0, r], c=sash))
-    out += [_p('torso', [0.05, 1.7, 0.03], [0, -0.05, -0.5 - T - 0.02], c=[round(v * 0.72) for v in cloth])] + [_p('torso', [0.1, 0.1, 0.05], [0, y, -0.5 - T - 0.045], c=[186, 178, 160], shape='ball') for y in (0.42, 0.06, -0.3)]     # buttoned down the front
+def ew(i, on, c, **kw):
+    return sculpted(on, i, c, ref='eni_wear', **kw)
+
+
+def glow_line(ref, i, on, g=0.9, c=None, **kw):
+    return {'on': on, 'shape': 'mesh', 'ref': ref, 'refI': i, 'size': [1, 1, 1], 'pos': [0, 0, 0], 'c': c or E_GLOW, 'glow': g, 'noShadow': True, **kw}
+
+
+def e_panel(short=False):
+    """the cream front with the closed eye"""
+    n = 14 if short else 12
+    return [ew(9, 'torso', E_CREAM), glow_line('eni_wear', 10, 'torso', 0.7), ew(11, 'torso', E_DARK), ew(n, 'hips', E_CREAM), glow_line('eni_wear', n + 1, 'hips', 0.7)]
+
+
+def e_sleeves():
+    return [q for arm in ('rarm', 'larm') for q in (ew(16, arm, E_ROBE), ew(17, arm, E_LINE), glow_line('eni_wear', 18, arm))]
+
+
+def e_clasp():
+    return [_p('torso', [0.38, 0.07, 0.38], [0, 0.92, -0.78], rot=[90, 0, 0], c=SILVER, shape='cyl', shiny=True), _p('torso', [0.34, 0.34, 0.01], [0, 0.92, -0.822], c=PATH['enigmata'], shape='decal', img='/shared/marks/badge_enigmata.png', glow=0.5, shiny=True)]
+
+
+def star(pos, size, rot=0):
+    """a little four-pointed silver star: long points up and down, short ones to the sides"""
+    out = [_p('head', [size * 0.3, size * 0.3, 0.05], pos, c=[232, 236, 246], shape='ball', shiny=True)]
+    for a, l in ((0, 1.0), (180, 1.0), (90, 0.66), (270, 0.66)):
+        r = math.radians(a + rot)
+        L = size * 0.5 * l
+        out.append(_p('head', [size * 0.2, L, 0.045], [pos[0] - math.sin(r) * L / 2, pos[1] + math.cos(r) * L / 2, pos[2]], rot=[0, 0, a + rot], c=[232, 236, 246], shape='cyl', taper=0.04, shiny=True))
     return out
 
 
-def old_kid(name, skin, face, hair, hair_c, scale, hat=None, **kw):
-    V_ = PATH['enigmata']
-    L = old_robe(STONEC, V_, [132, 88, 214]) + crest('enigmata', x=-0.6, y=0.34, size=0.44) + hand_mark('enigmata', 'rarm', size=0.84, y=-0.47, glow=0.5)
-    L[-1]['emit'] = {'i': 1.6, 'r': 5, 'c': [150, 84, 246]}
-    return {"name": name, "role": "a kid of the seventh Path, long ago", "skin": skin, "faceStyle": face, "face": "smile", "hair": hair, "hairColor": hair_c, "hatColor": hat or [132, 88, 214], "hairColor2": [132, 88, 214],
-            "shirt": {"style": "tee", "color": [232, 226, 212]}, "pants": {"style": "pants", "color": [96, 88, 82]}, "shoes": [84, 62, 46], "num": None, "layers": L, "armSpread": 0.12, "scale": scale, **kw}
+def e_mark():
+    q = hand_mark('enigmata', 'rarm', size=0.86, y=-0.47, glow=0.42)
+    q[0]['emit'] = {'i': 0.9, 'r': 4, 'c': [150, 84, 246]}
+    return q
 
 
-OLD = {
-    'eni_girl': old_kid('The last Enigmata kid', [132, 88, 62], 'enigirl', 'eni_braid', [46, 32, 30], 0.96),
-    'eni_boy': old_kid('Enigmata boy', [232, 194, 160], 'eniboy', 'coils', [150, 84, 44], 0.9),
-    'eni_little': old_kid('Enigmata little one', [196, 146, 108], 'enilittle', 'twin_buns', [74, 46, 32], 0.76),
-}
+def e_kid(name, role, skin, face, hair, hair_c, scale, layers, **kw):
+    return {"name": name, "role": role, "skin": skin, "faceStyle": face, "face": "smile", "hair": hair, "hairColor": hair_c, "hatColor": [138, 92, 236], "shirt": {"style": "tee", "color": [226, 218, 240]},
+            "pants": {"style": "pants", "color": [70, 60, 84]}, "shoes": [70, 50, 44], "num": None, "layers": layers + e_mark(), "armSpread": 0.12, "scale": scale, **kw}
+
+
+long_robe = lambda: coat(E_ROBE, length=2.0, open_w=0.02) + [ew(5, 'hips', E_ROBE), glow_line('eni_wear', 6, 'hips')] + e_panel()
+the_key = [_p('torso', [0.24, 0.05, 0.24], [0, 0.56, -0.7], rot=[90, 0, 0], c=SILVER, shape='cyl', shiny=True), _p('torso', [0.075, 0.36, 0.05], [0, 0.31, -0.7], c=SILVER, shiny=True), _p('torso', [0.14, 0.055, 0.05], [0.08, 0.17, -0.7], c=SILVER, shiny=True),
+           _p('torso', [0.11, 0.055, 0.05], [0.07, 0.27, -0.7], c=SILVER, shiny=True), _p('torso', [0.11, 0.11, 0.04], [0, 0.56, -0.735], c=PATH['enigmata'], shape='ball', glow=0.8)]                # the very key Mr Sable wears later: silver, a violet stone
+eni_girl = e_kid('The last Enigmata kid', 'the last kid of the seventh Path; gives the silver key away', [132, 88, 62], 'enigirl', 'eni_last', [40, 32, 40], 0.98,
+                 long_robe() + e_sleeves() + [ew(0, 'torso', E_CLOAK), ew(1, 'torso', E_LINE), glow_line('eni_wear', 2, 'torso'), ew(3, 'torso', E_CLOAK), glow_line('eni_wear', 4, 'torso'), ew(19, 'torso', E_CLOAK), ew(20, 'torso', E_LINE)]
+                 + e_clasp() + the_key + [_p('torso', [0.03, 0.2, 0.02], [s_ * 0.03, 0.72, -0.72], rot=[0, 0, s_ * -12], c=E_LINE) for s_ in (-1, 1)]
+                 + [ring('torso', E_DARK, -0.84, h=0.26, grow=0.2, w=2.0), _p('torso', [0.3, 0.3, 0.08], [0, -0.84, -0.72], rot=[0, 0, 45], c=SILVER, shiny=True), _p('torso', [0.13, 0.13, 0.06], [0, -0.84, -0.77], c=E_GLOW, shape='ball', glow=0.9)]
+                 + star([-0.74, -0.98, -1.03], 0.3, 8) + star([-0.73, -1.62, -1.0], 0.24, -10) + star([0.56, 0.5, -0.62], 0.24, 14))
+_MR = rotm(0, 40, 0) @ rotm(-26, 0, 0) @ rotm(0, 0, -14)                                            # pushed up on the left of his head, still looking at us
+_mp = {'pos': [-0.66, 0.72, -0.66], 'rot': euler(_MR), 'size': [0.84, 0.84, 0.84]}
+eni_boy = e_kid('Enigmata boy', 'the trickster of the seventh Path: eye cards up his sleeve, the mask pushed to the side of his head', [234, 196, 160], 'eniboy', 'eni_trick', [206, 170, 104], 0.93,
+                coat(E_ROBE, length=2.0, open_w=0.02) + [ew(7, 'hips', E_ROBE), glow_line('eni_wear', 8, 'hips')] + e_panel(True) + sleeves(E_ROBE, 0.98, cuff=E_DARK, cuff_h=0.16)
+                + [ew(3, 'torso', E_CLOAK), glow_line('eni_wear', 4, 'torso'), ew(19, 'torso', E_CLOAK), ew(20, 'torso', E_LINE)] + e_clasp()
+                + [ring('torso', [92, 62, 44], -0.84, h=0.24, grow=0.2, w=2.0), _p('torso', [0.34, 0.3, 0.06], [0, -0.84, -0.7], c=SILVER, shiny=True), _p('torso', [0.19, 0.15, 0.03], [0, -0.84, -0.735], c=[60, 40, 30])]
+                + [_p('hips', [0.4, 0.46, 0.24], [0.86, -0.24, -0.84], rot=[10, 0, -4], c=[108, 74, 50]), _p('hips', [0.43, 0.2, 0.27], [0.86, -0.1, -0.83], rot=[10, 0, -4], c=[80, 54, 38])]                       # the card pouch, two cards sticking out
+                + [_p('hips', [0.26, 0.34, 0.012], [0.8 + 0.1 * k, 0.1 + 0.03 * k, -0.8 - 0.02 * k], rot=[8, 0, 8 - 22 * k], c=[222, 208, 255], shape='decal', img='/shared/marks/eye_card.png') for k in range(2)]
+                + [sculpted('head', 0, E_CREAM, ref='eni_mask', **_mp), {**sculpted('head', 1, E_DARK, ref='eni_mask', **_mp)}, glow_line('eni_mask', 2, 'head', 0.6, [138, 84, 240], **_mp)]                          # the cream mask, tied on with a ribbon
+                + [ring(leg, E_CREAM, y, h=0.15, grow=g_) for leg, g_ in (('rleg', 0.0), ('lleg', 0.012)) for y in (0.06, -0.14, -0.34)]                                                                               # wrapped shins, soft boots
+                + [_p(leg, [1.05 + g_, 0.44, 1.12 + g_], [0, -0.76, -0.02], c=[84, 58, 46]) for leg, g_ in (('rleg', 0.0), ('lleg', 0.012))] + [_p(leg, [1.03 + g_, 0.24, 0.3], [0, -0.86, -0.64], c=[84, 58, 46]) for leg, g_ in (('rleg', 0.0), ('lleg', 0.012))])
+eni_little = e_kid('Enigmata little one', 'the smallest of the seventh Path, hidden in a hood that is an eye, never without the rag doll', [200, 150, 112], 'enilittle', 'eni_tiny', [112, 58, 36], 0.76,
+                   long_robe() + e_sleeves() + [ew(0, 'torso', E_CLOAK), ew(1, 'torso', E_LINE), glow_line('eni_wear', 2, 'torso'), ew(3, 'torso', E_CLOAK), glow_line('eni_wear', 4, 'torso')]
+                   + [sculpted('head', 0, E_CLOAK, ref='eye_hood'), glow_line('eye_hood', 1, 'head', 1.0), glow_line('eye_hood', 2, 'head', 0.9)]
+                   + [ring('torso', E_DARK, -0.84, h=0.24, grow=0.2, w=2.0), _p('torso', [0.2, 0.2, 0.12], [0, -0.84, -0.72], c=E_GLOW, shape='ball')])
+OLD = {'eni_girl': eni_girl, 'eni_boy': eni_boy, 'eni_little': eni_little}
+# what they hold on the sheets (and most of the time)
+E_HOLD = {'eni_girl': {'pose': {'rSx': 0.15, 'rSz': 0.18}},
+          'eni_boy': {'pose': {'lSx': 1.75, 'lSz': 0.1, 'rSz': 0.16}, 'attach': [{'model': 'eye_cards', 'bone': 'lhand', 'offset': [0, -0.02, 0.12], 'rot': [-100, 0, 0], 'scale': 1.25}]},
+          'eni_little': {'pose': {'lSx': 1.15, 'lSz': 0.42, 'rSz': 0.1}, 'attach': [{'model': 'eni_doll', 'bone': 'lhand', 'offset': [0.3, 0.1, -0.62], 'rot': [-66, 0, 0], 'scale': 1.25}]}}
 # Mr Sable as a boy ("Because I was there"): the starry cloth, the round silver glasses and the low knot he still has; a robe a size too big, no mark to be seen
 sable_boy = {"name": "Mr Sable as a boy", "role": "saw what happened to the seventh Path", "skin": [140, 94, 66], "faceStyle": "sableboy", "face": "neutral", "hair": "sable_boy", "hairColor": [38, 32, 36], "hatColor": SILVER,
              "shirt": {"style": "long", "color": [220, 218, 226]}, "pants": {"style": "pants", "color": [40, 38, 52]}, "shoes": [30, 26, 30], "num": None,
              "layers": coat(ROBE, length=2.0, open_w=0.5) + lapels([88, 92, 116], 0.5, depth=1.45) + flat_collar(WHITE) + sleeves(ROBE, 2.06, cuff=SILVER, cuff_h=0.26) + skirt(ROBE, length=1.72, flare=6, top=0.12)
-             + [sculpted('torso', 2, [48, 46, 78], ref='old_robe'), sculpted('torso', 3, [150, 152, 170], ref='old_robe')]
+             + [sculpted('torso', 0, [48, 46, 78], ref='old_hood'), sculpted('torso', 1, [150, 152, 170], ref='old_hood')]
              + [_p('torso', [0.1, 0.1, 0.05], [0, y, -0.5 - T - 0.02], c=SILVER, shape='ball', shiny=True) for y in (0.3, -0.05, -0.4)] + [ring('torso', [88, 92, 116], -0.84, h=0.22, grow=0.05, w=2.0)],
              "armSpread": 0.14, "scale": 0.78}
 
@@ -462,9 +507,9 @@ json.dump([{"label": "REN", "actor": ren_bandaged, "face": "smile", "views": ["f
 json.dump([{"label": "REN, BANDAGED", "actor": ren_bandaged, "face": "smile", "views": W4}, {"label": "THE MARK GLOWS THROUGH", "actor": ren_glow, "face": "scared", "views": W4}], open(f'{D}/sheets/bandage_items.json', 'w'))
 json.dump([{"label": v['name'].upper(), "actor": v, "views": W4, "h": 8.6 if 'stag' in k else 7.4} for k, v in HUNTERS.items()], open(f'{D}/sheets/hunter_items.json', 'w'))
 json.dump([{"label": v['name'].upper() + ': HEAD', "actor": v, "views": W4, "h": 4.4 if 'stag' in k else 3.7, "y": 4.3} for k, v in HUNTERS.items()], open(f'{D}/sheets/hunter_head_items.json', 'w'))
-json.dump([{"label": v['name'].upper(), "actor": v, "face": v['face'], "views": W4, "h": 6.2 * v['scale']} for v in (*OLD.values(), sable_boy)], open(f'{D}/sheets/old_items.json', 'w'))
-json.dump([{"label": v['name'].upper(), "actor": v, "face": v['face'], "views": W4, "h": 2.9 * v['scale'], "y": 3.6 * v['scale']} for v in (OLD['eni_girl'], sable_boy)], open(f'{D}/sheets/old_head_items.json', 'w'))
-json.dump([{"label": l, "actor": A[k], "face": f, "views": ["front"], "h": h} for l, k, f, h in (("REN", "ren_bandaged", "scared", 6.2), ("MR SABLE", "sable", "neutral", 6.6), ("KAI", "kai", "neutral", 6.2), ("DRAVEN", "draven", "angry", 6.4),
+json.dump([{"label": v['name'].upper(), "actor": v, "face": v['face'], "views": W4, "h": 6.5 * v['scale'], **E_HOLD[k]} for k, v in OLD.items()], open(f'{D}/sheets/old_items.json', 'w'))
+json.dump([{"label": v['name'].upper(), "actor": v, "face": v['face'], "views": W4, "h": 3.2 * v['scale'], "y": 3.5 * v['scale'], **E_HOLD[k]} for k, v in OLD.items()], open(f'{D}/sheets/old_head_items.json', 'w'))
+json.dump([{"label": l, "actor": A[k], "face": f, "views": ["front"], "h": h, **E_HOLD.get(k, {})} for l, k, f, h in (("REN", "ren_bandaged", "scared", 6.2), ("MR SABLE", "sable", "neutral", 6.6), ("KAI", "kai", "neutral", 6.2), ("DRAVEN", "draven", "angry", 6.4),
            ("MILO (flashback)", "milo", "scared", 6.2), ("HUNTER: THE STAG", "hunter_stag", "neutral", 8.6), ("HUNTER: THE WOLF", "hunter_wolf", "neutral", 7.4), ("HUNTER: THE RAVEN", "hunter_raven", "neutral", 7.2),
-           ("THE LAST ENIGMATA KID", "eni_girl", "smile", 6.2), ("ENIGMATA BOY", "eni_boy", "smile", 6.0), ("ENIGMATA LITTLE ONE", "eni_little", "smile", 5.4), ("MR SABLE AS A BOY", "sable_boy", "scared", 5.4))], open(f'{D}/sheets/lineup3_items.json', 'w'))
+           ("THE LAST ENIGMATA KID", "eni_girl", "smile", 6.5), ("ENIGMATA BOY", "eni_boy", "smile", 6.2), ("ENIGMATA LITTLE ONE", "eni_little", "smile", 5.4), ("MR SABLE AS A BOY", "sable_boy", "scared", 5.4))], open(f'{D}/sheets/lineup3_items.json', 'w'))
 print('cast:', ', '.join(f"{k} {len(v.get('layers', []))} layers" for k, v in A.items()))

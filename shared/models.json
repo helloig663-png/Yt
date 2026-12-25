@@ -559325,5 +559325,400 @@
 240
 ]
 }
+],
+"eye_card": [
+{
+"shape": "Block",
+"size": [
+0.5,
+0.667,
+0.016
+],
+"pos": [
+0,
+0,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+30,
+18,
+60
+],
+"rot": [
+0,
+0,
+0
+],
+"text": {
+"text": "",
+"image": "/shared/marks/eye_card.png",
+"bg": null,
+"res": 300
+}
+},
+{
+"shape": "Block",
+"size": [
+0.499,
+0.666,
+0.015
+],
+"pos": [
+0,
+0,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+30,
+18,
+60
+],
+"rot": [
+0,
+0,
+0
+],
+"text": {
+"text": "",
+"image": "/shared/marks/eye_card_back.png",
+"bg": null,
+"res": 300,
+"face": "Back"
+}
+}
+],
+"eye_cards": [
+{
+"shape": "Block",
+"size": [
+0.5,
+0.667,
+0.016
+],
+"pos": [
+0.30564833119208606,
+0.4206888370749727,
+-0.0
+],
+"mat": "SmoothPlastic",
+"color": [
+30,
+18,
+60
+],
+"rot": [
+0,
+0,
+-36
+],
+"text": {
+"text": "",
+"image": "/shared/marks/eye_card.png",
+"bg": null,
+"res": 300
+}
+},
+{
+"shape": "Block",
+"size": [
+0.499,
+0.666,
+0.015
+],
+"pos": [
+0.30564833119208606,
+0.4206888370749727,
+-0.0
+],
+"mat": "SmoothPlastic",
+"color": [
+30,
+18,
+60
+],
+"rot": [
+0,
+0,
+-36
+],
+"text": {
+"text": "",
+"image": "/shared/marks/eye_card_back.png",
+"bg": null,
+"res": 300,
+"face": "Back"
+}
+},
+{
+"shape": "Block",
+"size": [
+0.5,
+0.667,
+0.017
+],
+"pos": [
+0.10811407922523486,
+0.508636752381579,
+-0.026
+],
+"mat": "SmoothPlastic",
+"color": [
+30,
+18,
+60
+],
+"rot": [
+0,
+0,
+-12
+],
+"text": {
+"text": "",
+"image": "/shared/marks/eye_card.png",
+"bg": null,
+"res": 300
+}
+},
+{
+"shape": "Block",
+"size": [
+0.499,
+0.666,
+0.016
+],
+"pos": [
+0.10811407922523486,
+0.508636752381579,
+-0.026
+],
+"mat": "SmoothPlastic",
+"color": [
+30,
+18,
+60
+],
+"rot": [
+0,
+0,
+-12
+],
+"text": {
+"text": "",
+"image": "/shared/marks/eye_card_back.png",
+"bg": null,
+"res": 300,
+"face": "Back"
+}
+},
+{
+"shape": "Block",
+"size": [
+0.5,
+0.667,
+0.018000000000000002
+],
+"pos": [
+-0.10811407922523486,
+0.508636752381579,
+-0.052
+],
+"mat": "SmoothPlastic",
+"color": [
+30,
+18,
+60
+],
+"rot": [
+0,
+0,
+12
+],
+"text": {
+"text": "",
+"image": "/shared/marks/eye_card.png",
+"bg": null,
+"res": 300
+}
+},
+{
+"shape": "Block",
+"size": [
+0.499,
+0.666,
+0.017
+],
+"pos": [
+-0.10811407922523486,
+0.508636752381579,
+-0.052
+],
+"mat": "SmoothPlastic",
+"color": [
+30,
+18,
+60
+],
+"rot": [
+0,
+0,
+12
+],
+"text": {
+"text": "",
+"image": "/shared/marks/eye_card_back.png",
+"bg": null,
+"res": 300,
+"face": "Back"
+}
+},
+{
+"shape": "Block",
+"size": [
+0.5,
+0.667,
+0.019
+],
+"pos": [
+-0.30564833119208606,
+0.4206888370749727,
+-0.078
+],
+"mat": "SmoothPlastic",
+"color": [
+30,
+18,
+60
+],
+"rot": [
+0,
+0,
+36
+],
+"text": {
+"text": "",
+"image": "/shared/marks/eye_card.png",
+"bg": null,
+"res": 300
+}
+},
+{
+"shape": "Block",
+"size": [
+0.499,
+0.666,
+0.018
+],
+"pos": [
+-0.30564833119208606,
+0.4206888370749727,
+-0.078
+],
+"mat": "SmoothPlastic",
+"color": [
+30,
+18,
+60
+],
+"rot": [
+0,
+0,
+36
+],
+"text": {
+"text": "",
+"image": "/shared/marks/eye_card_back.png",
+"bg": null,
+"res": 300,
+"face": "Back"
+}
+}
+],
+"eni_doll": [
+{
+"shape": "Sculpt",
+"size": [
+1,
+1,
+1
+],
+"pos": [
+0,
+0,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+104,
+62,
+190
+],
+"ref": "eni_doll",
+"refI": 0
+},
+{
+"shape": "Sculpt",
+"size": [
+1,
+1,
+1
+],
+"pos": [
+0,
+0,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+244,
+238,
+222
+],
+"ref": "eni_doll",
+"refI": 1
+},
+{
+"shape": "Sculpt",
+"size": [
+1,
+1,
+1
+],
+"pos": [
+0,
+0,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+38,
+22,
+74
+],
+"ref": "eni_doll",
+"refI": 2
+},
+{
+"shape": "Sculpt",
+"size": [
+1,
+1,
+1
+],
+"pos": [
+0,
+0,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+196,
+164,
+255
+],
+"ref": "eni_doll",
+"refI": 3
+}
 ]
 }

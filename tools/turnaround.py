@@ -53,6 +53,8 @@ def main():
                 actions.append({'t': 0, 'a': 'face', 'actor': aid, 'face': it['face']})
             if it.get('anim'):
                 actions.append({'t': 0, 'a': 'anim', 'actor': aid, 'name': it['anim'], 'd': 999})
+            if it.get('pose'):                                                          # joint angles, e.g. {"lSx": 1.4}
+                actions.append({'t': 0, 'a': 'anim', 'actor': aid, 'name': 'pose', 'd': 999, 'pose': it['pose'], 'ramp': 0.001, 'snap': True})
             for k, at in enumerate(it.get('attach', [])):
                 props[f'at{i}_{k}'] = {'model': at['model'], 'scale': at.get('scale', 1), 'colors': at.get('colors', {}),
                                        'attach': {'actor': aid, 'bone': at.get('bone', 'rhand'), 'offset': at.get('offset', [0, 0, 0]), 'rot': at.get('rot', [0, 0, 0])}}
@@ -95,6 +97,8 @@ def main():
                 actions.append({'t': round(t + 0.1, 3), 'a': 'place', 'actor': aid, 'pos': [900, 900], 'yaw': 180})
                 if it.get('face'):
                     actions.append({'t': 0, 'a': 'face', 'actor': aid, 'face': it['face']})
+                if it.get('pose'):
+                    actions.append({'t': round(t, 3), 'a': 'anim', 'actor': aid, 'name': 'pose', 'd': 0.1, 'pose': it['pose'], 'ramp': 0.001, 'snap': True})
                 a = math.radians(VIEW[v] - 180)
                 pos = [round(x + math.sin(a) * dist, 3), round(cy + h * 0.08, 3), round(z + 90 - math.cos(a) * dist, 3)]
                 shots.append({'id': f'{i} {v}', 't': round(t, 3), 'd': 0.1, 'ease': 'linear', 'fov': [40, 40],

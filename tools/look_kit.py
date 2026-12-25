@@ -15,7 +15,7 @@ What that switches on, and where it lives:
   emissive lighting     engine emissiveBloom   'Neon' parts, flames, text with 'glow': they bloom and light what is round them
   glass transmission    engine 'Glass'         every Glass part bends and tints what is behind it; 'LeadGlass' for castle windows
   water shader          preview/water.js       'Water' (pools) and 'WaterFall' (falling sheets). Water and glass vanish when seen THROUGH a glass pane: never film them through a window
-  colour grading        engine GRADES          grade(t, name): academy golden recap arcane tense violet erased lonely ember auto
+  colour grading        engine GRADES          grade(t, name): academy golden recap longago arcane tense violet erased lonely ember auto
   flashbacks            engine flashbackLook   flashback(t, True) .. flashback(t, False): anything that shows the past
 
   L = story_looks(act, fx)                # act(t, action, **fields) and fx(t, sound) of the story generator
@@ -203,7 +203,7 @@ def footprint(p, ground=0.0):
     return [round(v, 2) for v in (p['pos'][0] - ex - 0.12, p['pos'][0] + ex + 0.12, p['pos'][2] - ez - 0.12, p['pos'][2] + ez + 0.12)]
 
 
-GRADES = ('none', 'academy', 'golden', 'recap', 'arcane', 'tense', 'violet', 'erased', 'lonely', 'ember', 'auto')
+GRADES = ('none', 'academy', 'golden', 'recap', 'longago', 'arcane', 'tense', 'violet', 'erased', 'lonely', 'ember', 'auto')
 
 
 def story_looks(act, fx=None):

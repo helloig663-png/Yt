@@ -51,9 +51,9 @@ export const FACE_STYLES = {
   twinb12: { eyes: 'anime', blush: true, brows: 'thick', iris: '#3a2414', toothy: true },                                        // story 12 Miller boy (still eight)
   lady12: { eyes: 'kind', lashes: true, brows: 'arch', lip: '#a23a5e', lipFill: true, dimples: true },                           // story 12 the lady at the bus station
   kai: { eyes: 'anime', brows: 'thick', browColor: '#8a3a16', iris: '#b8701c', freckles: true, raisedOne: true, nose: true },      // Series 117 Kai: big amber eyes that notice everything, one brow up
-  enigirl: { eyes: 'anime', lashes: true, brows: 'arch', iris: '#5a3a2a', dimples: true },                                      // Series 117, long ago: the last Enigmata girl, calm and kind
-  eniboy: { eyes: 'oval', brows: 'thick', freckles: true, gap: true, dimples: true },                                             // Series 117, long ago: Enigmata boy, gap-toothed grin
-  enilittle: { eyes: 'sparkle', lashes: true, blush: true, brows: 'thin', iris: '#6a4426' },                                     // Series 117, long ago: the little one
+  enigirl: { eyes: 'anime', lashes: true, brows: 'arch', iris: '#5a3a2a', paint: '#7a48e0', diamond: true, dimples: true },         // Series 117, long ago: the last Enigmata kid, calm and kind. paint = the seventh Path's marks (the mask's diamond and tears)
+  eniboy: { eyes: 'oval', brows: 'thick', browColor: '#a8803c', freckles: true, raisedOne: true, smirk: true, toothy: true, paint: '#7a48e0' },   // Series 117, long ago: the trickster with the eye cards
+  enilittle: { eyes: 'sparkle', lashes: true, blush: true, brows: 'thin', gap: true, iris: '#6a4426', paint: '#7a48e0' },          // Series 117, long ago: the little one in the eye hood
   sableboy: { eyes: 'anime', brows: 'thin', glasses: 'round', glassColor: '#c9ccd4', iris: '#4a3226', nose: true },               // Series 117, long ago: Mr Sable as a boy, the same round silver glasses
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
@@ -143,6 +143,10 @@ function drawFeatures(g, style, kind, S, talk) {
     else if (F.brows === 'arch') arc(x, by + 4, 14, 1.2, 1.8, bw, bc);
     else if (F.brows === 'stern') line([[x - s * 13, by + 5], [x + s * 12, by - 2]], 5, bc);
     else if (F.brows) line([[x - 12, by], [x + 12, by - (F.brows === 'raised' ? 2 : 0)]], bw, bc);
+  }
+  if (F.paint) {   // two short tear strokes under each eye, a diamond between the brows (the Enigmata mask)
+    for (const s of [-1, 1]) for (const [y0, y1] of [[EY + 25, EY + 31], [EY + 37, EY + 42]]) line([[cx + s * (EX + 1), y0], [cx + s * (EX + 1), y1]], 4.6, F.paint);
+    if (F.diamond) { g.fillStyle = F.paint; g.beginPath(); g.moveTo(cx, EY - 36); g.lineTo(cx + 6.5, EY - 25); g.lineTo(cx, EY - 14); g.lineTo(cx - 6.5, EY - 25); g.fill(); }
   }
   if (F.cheeks) for (const s of [-1, 1]) line([[cx + s * 46, EY + 22], [cx + s * 40, MY + 2]], 2.2, 'rgba(80,50,40,0.45)');
   if (F.nose) arc(cx, MY - 24, 9, 0.1, 0.9, 3, 'rgba(110,70,50,0.6)');

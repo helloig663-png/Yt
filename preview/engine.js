@@ -2135,6 +2135,7 @@ export async function init() {
     arcane: { sh: [0.012, -0.01, 0.05], hi: [0.045, 0.012, -0.02], c: 0.4, s: 1.12, lift: 0 },              // the forbidden shelves: violet dark, amber candles
     tense: { sh: [-0.02, 0.008, 0.05], hi: [0.035, 0.004, -0.035], c: 0.46, s: 0.94, lift: 0 },              // the argument: teal and orange, hard contrast
     violet: { sh: [0.022, -0.02, 0.06], hi: [0.03, -0.012, 0.05], c: 0.48, s: 1.14, lift: 0 },               // the mark blazing
+    longago: { sh: [0.095, 0.04, -0.035], hi: [0.115, 0.045, -0.2], c: 0.22, s: 0.3, lift: 0.04, keep: 1, pure: 1 },   // Series 117 Part 3: a hundred years back. Older than 'recap', and violet stays a true violet (pure: the warm tint leaves it alone)
     erased: { sh: [-0.006, 0.004, 0.034], hi: [-0.014, 0, 0.022], c: 0.42, s: 0.24, lift: 0.01, keep: 1 },     // a memory gone: the colour drains out, only violet stays
     lonely: { sh: [-0.012, 0.0, 0.045], hi: [-0.012, 0.0, 0.012], c: 0.36, s: 0.66, lift: 0.006 },           // after it
     ember: { sh: [-0.012, 0.0, 0.04], hi: [0.07, 0.008, -0.07], c: 0.42, s: 1.12, lift: 0 },                 // the altar: fire against the night
@@ -2147,14 +2148,16 @@ export async function init() {
     if (!PBR || look.grading === 0) return;
     let cur = GRADES[gradeName(t)], prev = cur, u = 1;
     for (const k of gradeKeys) if (k.t <= t) { prev = k.t > 0 ? cur : GRADES[k.name] || cur; cur = k.name === 'auto' ? GRADES[gradeName(t)] : GRADES[k.name]; u = smooth(clamp01((t - k.t) / (k.d || 0.01))); }
-    const L = (f) => lerp(prev[f] || 0, cur[f] || 0, u), c = L('c'), sat = L('s'), lift = L('lift'), keep = L('keep'), A = look.grading ?? 1;
+    const L = (f) => lerp(prev[f] || 0, cur[f] || 0, u), c = L('c'), sat = L('s'), lift = L('lift'), keep = L('keep'), pure = L('pure'), A = look.grading ?? 1;
     for (let q = 0; q < 3; q++) {
       const sh = lerp(prev.sh[q], cur.sh[q], u), hi = lerp(prev.hi[q], cur.hi[q], u);
       for (let v = 0; v < 256; v++) { const x = v / 255, s = x * x * (3 - 2 * x), y = lerp(x, s, c * A); _gt[q][v] = 255 * (lift * A * (1 - y) + y + A * (sh * (1 - y) * (1 - y) * Math.min(1, y * 7) + hi * y * y)); }
     }
     const im = og.getImageData(0, 0, W, H), d = im.data, [R, G, B] = _gt, k = 1 + (sat - 1) * A;
     for (let i = 0; i < d.length; i += 4) {
-      const r = R[d[i]], g = G[d[i + 1]], b = B[d[i + 2]], y = 0.299 * r + 0.587 * g + 0.114 * b;
+      let r = R[d[i]], g = G[d[i + 1]], b = B[d[i + 2]];
+      if (pure) { const r0 = d[i], g0 = d[i + 1], b0 = d[i + 2], v = b0 > r0 * 0.8 ? pure * Math.min(1, Math.max(0, (Math.min(r0, b0) - g0 - 5) / 26)) : 0; r += (r0 - r) * v; g += (g0 - g) * v; b += (b0 - b) * v; }
+      const y = 0.299 * r + 0.587 * g + 0.114 * b;
       let s = k; if (keep) { const vi = Math.min(1, Math.max(0, (Math.min(r, b) - g - 5) / 26)) * (b > r * 0.8 ? 1 : 0); s += (1.15 - s) * vi * keep; }
       d[i] = y + (r - y) * s; d[i + 1] = y + (g - y) * s; d[i + 2] = y + (b - y) * s;
     }
