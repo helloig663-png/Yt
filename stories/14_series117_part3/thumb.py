@@ -16,25 +16,24 @@ def off(t, *who):
     for w in who: place(t, w, 2000, 600, 0)
 def burn(t, w, side=1.6): ps(t, 'embers', {'actor': w, 'y': 2.4, 'f': 0.2, 'r': side}, n=40, box=[0.3, 0.4, 0.3], size=[0.16, 0.03]); ps(t, 'flame', {'actor': w, 'y': 2.4, 'f': 0.3, 'r': side}, n=16, box=[0.25, 0.4, 0.25], size=[0.34, 0.05])
 A += [{'t': 0, 'a': 'light', 'preset': 'redsky', 'd': 0.01}, {'t': 0, 'a': 'grade', 'name': 'crimson', 'd': 0.01}, {'t': 0, 'a': 'meteors', 'k': 1.6, 'd': 0.01}, {'t': 0, 'a': 'show', 'prop': 'sov'}, {'t': 0, 'a': 'lamps', 'k': 0, 'd': 0.01}]
-# 0: Ren runs at us, looking back over his shoulder; the pack behind him; the god over the castle
-t = 0.0
-place(t, 'ren_glow', 0.7, -12.6, 8); face(t, 'ren_glow', 'scared'); pose(t, 'ren_glow', rHx=0.95, lHx=-0.9, rSx=1.2, rSz=0.25, lSx=-0.7, leanX=-0.1, neckY=-0.12, neckX=0.05)
-for w, x, z, yw in (('draven', -2.7, -3.4, -6), ('smash1', 3.9, -2.8, 6), ('smash2', -6.4, 1.4, -8), ('s_dest3', 7.6, 1.8, 8)):
-    place(t, w, x, z, yw); face(t, w, 'angry'); pose(t, w, rHx=0.8, lHx=-0.8, rSx=0.9, lSx=-0.6, leanX=-0.16); burn(t, w, -1.6 if w == 'draven' else 1.6)
-lamp('k0', [-1.0, 7.4, -17.0], i=16, r=12)
-cand([0.9, 2.5, -20.2], [0.3, 9.6, 10.0], 74)
-# 1: his face big, the god right over his head, Draven's grin behind him
-t = 2.0; off(t, 'smash1', 'smash2', 's_dest3')
-place(t, 'ren_glow', 1.5, -12.4, 14); face(t, 'ren_glow', 'shock'); pose(t, 'ren_glow', rSx=1.5, rSz=-0.35, lSx=0.3, neckX=0.1)
-place(t, 'draven', -2.4, -7.0, -8); face(t, 'draven', 'smug'); pose(t, 'draven', lSz=-0.5, neckX=0.02); burn(t, 'draven', -1.8)
-ps(t, 'enigma', {'actor': 'ren_glow', 'y': 3.6, 'f': 1.5, 'r': 0.8}, n=50, ring=[0.6, 0.6])
-cand([0.2, 2.9, -19.6], [-0.2, 10.4, 10.0], 72)
-# 2: low, from behind Ren: he stands alone in front of the thing in the sky
-t = 4.0; off(t, 'draven')
-place(t, 'ren_glow', 0.0, -9.0, 180); pose(t, 'ren_glow', rSz=0.45, lSz=-0.45, neckX=0.35)
-cand([0.5, 1.6, -16.4], [0.0, 20.0, 40.0], 72)
+# the bandaged hand: the cloth itself is lit violet from inside, the mark shows through it (like the thumbnail of Part 2)
+import copy
+RB = s['actors']['ren_blaze'] = copy.deepcopy(s['actors']['ren_glow'])
+for l in RB['layers']:
+    if l.get('img'): l.update(glow=1.0, c=[196, 150, 255]); l['emit'].update(i=1.5, r=6)
+    elif not l.get('glow'): l['c'] = [round(v * k) for v, k in zip(l['c'], (0.66, 0.5, 0.9))]
+ALL.append('ren_blaze')
+def blaze(t, at, n=60, ring=0.7, hush=6): ps(t, 'enigma', at, n=n, ring=[ring, ring], size=[0.24, 0.04]); ps(t, 'hush', at, n=hush)
+# his arm goes up between him and the god: the violet mark glowing through the bandage against the burning one in the sky; Draven grins behind him
+for k, (f_, dy) in enumerate((('scared', 0.0), ('shock', 0.25))):
+    t = 2.0 * k
+    place(t, 'ren_blaze', 0.5, -13.5, 5); face(t, 'ren_blaze', f_); pose(t, 'ren_blaze', rSz=2.42, rSx=0.3, lSx=-0.15, lSz=0.0, neckX=0.1, neckY=-0.2)
+    place(t, 'draven', -3.3, -8.2, -12); face(t, 'draven', 'smug'); pose(t, 'draven', lSz=-0.5, neckX=0.02); burn(t, 'draven', -1.8)
+    blaze(t, {'actor': 'ren_blaze', 'y': 5.4, 'f': 0.8, 'r': 2.2}, n=46, hush=5)
+    lamp(f'k{k}', [-1.6, 6.2, -18.2], i=9, r=10)
+    cand([0.2, 2.9, -19.9], [0.1, 10.3 + dy, 10.0], 72)
 s.update(id='14_thumb', map='_p3_r_front', captions=[], captionChunks=[], sfx=[], actions=sorted(base + A, key=lambda a: a['t']), shots=shots, duration=2.0 * len(shots))
-s['actors'] = {k: v for k, v in s['actors'].items() if k in ALL}; s['actions'] = [a for a in s['actions'] if a.get('actor') is None or a['actor'] in ALL]
+s['actors'] = {k: {**v, 'start': [2000, 600, 0]} for k, v in s['actors'].items() if k in ALL}; s['actions'] = [a for a in s['actions'] if a.get('actor') is None or a['actor'] in ALL]
 if 'half' in sys.argv: s['frame'] = [540, 960]
 json.dump(s, open('preview/.review/thumb14.json', 'w'))
 print(','.join('%.1f' % (2 * k + 1.6) for k in range(len(shots))))
