@@ -331,7 +331,82 @@ ren_glow = copy.deepcopy(ren)                                                   
 ren_glow['layers'] = bandage(glow=0.8)
 ren_glow['layers'][-5]['emit'] = {'i': 2.0, 'r': 5, 'c': [150, 84, 246]}
 
-A = {"ren": ren, "milo": milo, "draven": draven, "sable": sable, "ren_marked": ren_marked, "pres": pres, "sable_pale": sable_pale, "kai": kai, "ren_bandaged": ren_bandaged, "ren_glow": ren_glow, **STUDENTS, **TEACHERS}
+# ---- Part 3: THE HUNTERS the Destruction Sovereign calls. No Path badge, no skin showing: ragged moss-black cloaks, deep hoods, carved beast masks with ember
+#      eyes behind the slits, leather harness, bracers and tall wrapped boots, a quiver of glowing arrows. Sculpted pieces: hunter_shapes.py. (Their leader Noct is designed by the user in Part 4.)
+EMBER = [255, 92, 28]
+
+
+def sculpted(on, i, c, ref='hunter_cloth', **kw):
+    """a sculpted piece kept in shared/hair.json (many actors can share it), with its own painted shading"""
+    return {'on': on, 'shape': 'mesh', 'ref': ref, 'refI': i, 'baked': True, 'size': [1, 1, 1], 'pos': [0, 0, 0], 'c': list(c), **kw}
+
+
+def euler(M):
+    """rotation matrix -> the engine's XYZ degrees"""
+    y = math.asin(max(-1, min(1, M[0][2])))
+    return [round(math.degrees(v), 2) for v in (math.atan2(-M[1][2], M[2][2]), y, math.atan2(-M[0][1], M[0][0]))]
+
+
+def rotm(rx, ry, rz):
+    import numpy as np
+    a, b, c = map(math.radians, (rx, ry, rz))
+    X = np.array([[1, 0, 0], [0, math.cos(a), -math.sin(a)], [0, math.sin(a), math.cos(a)]])
+    Y = np.array([[math.cos(b), 0, math.sin(b)], [0, 1, 0], [-math.sin(b), 0, math.cos(b)]])
+    Z = np.array([[math.cos(c), -math.sin(c), 0], [math.sin(c), math.cos(c), 0], [0, 0, 1]])
+    return X @ Y @ Z
+
+
+def quiver(leather, dark):
+    """a leather quiver across the back with five arrows: dark shafts, three glowing vanes each"""
+    import numpy as np
+    B, o = rotm(9, 0, 24), np.array([0.34, 0.5, 1.36])
+    at = lambda v: [float(q) for q in o + B @ np.array(v, float)]
+    e = euler(B)
+    out = [_p('torso', [0.64, 1.8, 0.64], at((0, 0, 0)), rot=e, c=leather, shape='cyl', taper=1.08)]
+    out += [_p('torso', [0.7 + 0.03 * k, 0.12, 0.7 + 0.03 * k], at((0, y, 0)), rot=e, c=dark, shape='cyl') for k, y in enumerate((-0.82, -0.1, 0.84))]
+    out.append(_p('torso', [0.6, 0.04, 0.6], at((0, 0.9, 0)), rot=e, c=[12, 10, 10], shape='cyl'))
+    for k, (x, z, h) in enumerate(((-0.16, -0.12, 0.0), (0.15, -0.13, 0.1), (0.0, 0.14, 0.05), (-0.19, 0.13, 0.13), (0.2, 0.1, -0.04))):
+        out.append(_p('torso', [0.055, 1.0, 0.055], at((x, 1.2 + h, z)), rot=e, c=[66, 50, 38], shape='cyl'))
+        for a in (0, 60, 120):
+            out.append(_p('torso', [0.2, 0.34, 0.016], at((x, 1.5 + h, z)), rot=euler(B @ rotm(0, a + 17 * k, 0)), c=EMBER, glow=0.75))
+    return out
+
+
+BONE = [222, 212, 192]
+
+
+def hunter(name, beast, cloth, mantle, eyes, scale, leather):
+    """taller than everybody; a ragged cloak closing over the front, a mantle of the beast's own fur / feathers / leaves, black leather, bone thorns on the arms,
+    ember eyes and carved lines that glow in the dark"""
+    sh = lambda c, k: [round(v * k) for v in c]
+    n = ('stag', 'wolf', 'raven').index(beast)
+    D2, IRON = sh(leather, 0.62), [104, 98, 92]
+    tunic = {'color': sh(cloth, 0.5), 'pattern': 'knitfine'}
+    x, y, z, w, h, r = eyes
+    out = [sculpted('head', 3, cloth), sculpted('torso', 0, cloth), sculpted('torso', 2, sh(cloth, 0.9)), sculpted('torso', 4, sh(cloth, 0.94)), sculpted('hips', 5, sh(cloth, 0.66)),
+           sculpted('rarm', 1, sh(cloth, 0.92)), sculpted('larm', 1, sh(cloth, 0.92), rot=[0, 180, 0]),
+           *[{**sculpted(on, i_, mantle, ref=beast + '_cloth', **kw), 'baked': 'hair' if beast == 'wolf' else True} for on, i_, kw in (('torso', 0, {}), ('rarm', 1, {}), ('larm', 1, {'rot': [0, 180, 0]}))]]
+    out += [{'on': 'head', 'shape': 'mesh', 'ref': 'hunter_lines', 'refI': n, 'size': [1, 1, 1], 'pos': [0, 0, 0], 'c': EMBER, 'glow': 1.0, 'noShadow': True}]                 # the carved lines
+    out += [_p('head', [w, h, 0.05], [s_ * x, y, z], rot=[0, 0, s_ * r], c=EMBER, shape='ball', glow=1.0) for s_ in (-1, 1)]                                             # eyes deep in the slits
+    out += coat(tunic, length=2.0, open_w=0.02) + sleeves(tunic, 1.96)
+    out += [_p('torso', [0.16, 1.5, 0.045], [0, -0.2, -0.5 - T - 0.028 - 0.012 * s_], rot=[0, 0, s_ * 42], c=leather if s_ > 0 else D2) for s_ in (-1, 1)]                   # straps crossing on the chest
+    out += [_p('torso', [0.26, 0.26, 0.06], [0, -0.2, -0.5 - T - 0.075], c=IRON, shape='cyl', rot=[90, 0, 0], shiny=True), _p('torso', [0.13, 0.13, 0.05], [0, -0.2, -0.5 - T - 0.115], c=EMBER, shape='ball', glow=0.9),
+            ring('torso', D2, -0.86, h=0.24, grow=0.05, w=2.0), _p('torso', [0.34, 0.26, 0.05], [0.0, -0.86, -0.64], c=IRON, shiny=True), _p('torso', [0.2, 0.13, 0.03], [0.0, -0.86, -0.67], c=D2)]                       # belt, an iron buckle
+    for arm, ry in (('rarm', 0), ('larm', 180)):
+        out += [sculpted(arm, 0, leather, ref='hunter_gear', **({'rot': [0, 180, 0]} if ry else {})), {**sculpted(arm, 1, BONE, ref='hunter_gear', **({'rot': [0, 180, 0]} if ry else {}))}, _p(arm, [1.05, 0.2, 1.05], [0, -0.915, 0], c=[30, 27, 27])]
+    out += [sculpted('rleg', 2, leather, ref='hunter_gear'), {**sculpted('lleg', 2, leather, ref='hunter_gear'), 'pos': [0, 0.004, 0.006]}]
+    out += quiver(leather, D2)
+    return {"name": name, "role": "one of the hunters", "skin": [22, 20, 22], "faceStyle": "classic", "face": "neutral", "hair": 'hunter_' + beast, "hairColor": [40, 40, 44], "hatColor": list(cloth),
+            "shirt": {"style": "long", "color": [30, 30, 32]}, "pants": {"style": "pants", "color": sh(cloth, 0.55)}, "shoes": [26, 22, 20], "num": None, "layers": out, "armSpread": 0.1, "scale": scale}
+
+
+HUNTERS = {
+    'hunter_stag': hunter('Hunter: the Stag', 'stag', [56, 64, 48], [74, 92, 46], (0.235, 0.085, -0.74, 0.17, 0.088, -20), 1.3, [62, 48, 36]),
+    'hunter_wolf': hunter('Hunter: the Wolf', 'wolf', [50, 52, 60], [84, 84, 92], (0.24, 0.075, -0.76, 0.18, 0.078, -30), 1.22, [52, 46, 46]),
+    'hunter_raven': hunter('Hunter: the Raven', 'raven', [46, 40, 46], [44, 42, 56], (0.24, 0.13, -0.74, 0.135, 0.135, 0), 1.18, [66, 38, 34]),
+}
+
+A = {**HUNTERS, "ren": ren, "milo": milo, "draven": draven, "sable": sable, "ren_marked": ren_marked, "pres": pres, "sable_pale": sable_pale, "kai": kai, "ren_bandaged": ren_bandaged, "ren_glow": ren_glow, **STUDENTS, **TEACHERS}
 json.dump(A, open(f'{D}/cast_actors.json', 'w'), indent=1)
 labels = {"ren": "REN", "milo": "MILO", "draven": "DRAVEN", "sable": "MR SABLE", "ren_marked": "REN (MARKED)", "pres": "PRESERVATION STUDENT"}
 os.makedirs(f'{D}/sheets', exist_ok=True)
@@ -345,4 +420,6 @@ json.dump([{"label": "REN", "actor": ren_bandaged, "face": "smile", "views": ["f
            {"label": "DRAVEN", "actor": draven, "face": "smug", "views": ["front"]}, {"label": "MR SABLE", "actor": sable, "face": "neutral", "views": ["front"]},
            {"label": "MILO", "actor": milo, "face": "smile", "views": ["front"]}], open(f'{D}/sheets/lineup2_items.json', 'w'))
 json.dump([{"label": "REN, BANDAGED", "actor": ren_bandaged, "face": "smile", "views": W4}, {"label": "THE MARK GLOWS THROUGH", "actor": ren_glow, "face": "scared", "views": W4}], open(f'{D}/sheets/bandage_items.json', 'w'))
+json.dump([{"label": v['name'].upper(), "actor": v, "views": W4, "h": 8.6 if 'stag' in k else 7.4} for k, v in HUNTERS.items()], open(f'{D}/sheets/hunter_items.json', 'w'))
+json.dump([{"label": v['name'].upper() + ': HEAD', "actor": v, "views": W4, "h": 4.4 if 'stag' in k else 3.7, "y": 4.3} for k, v in HUNTERS.items()], open(f'{D}/sheets/hunter_head_items.json', 'w'))
 print('cast:', ', '.join(f"{k} {len(v.get('layers', []))} layers" for k, v in A.items()))

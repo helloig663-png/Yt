@@ -1665,6 +1665,9 @@ _add_s12(M, P)         # story 12 Birthday Song: curtain windows, radio, ice cre
 _s117.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'stories', '13_series117_part2'))
 from p2_models import add_models as _add_s13
 _add_s13(M, P)         # Series 117 Part 2: the oldest Book of Paths, the forbidden gate, Kai's lantern and notebook, the bandages
+_s117.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'stories', '14_series117_part3'))
+from p3_models import add_models as _add_s14
+_add_s14(M, P)         # Series 117 Part 3: the hunters' bow and arrow
 
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

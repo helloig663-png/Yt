@@ -529,6 +529,22 @@ function displaceStone(g, p, m) {
   }
   g.computeVertexNormals();
 }
+// shape 'Sculpt' (props and maps): a sculpted mesh from shared/sculpt.json, {ref, refI, size: scale, pos, rot, color, mat}, its baked shading multiplied into the material
+let SCULPTS = {};
+const _sculptGeo = new Map();
+function sculptPart(p, color) {
+  const key = p.ref + '|' + (p.refI ?? 0);
+  if (!_sculptGeo.has(key)) {
+    const g = hairMeshGeometry(SCULPTS[p.ref][p.refI ?? 0]).clone(), P = g.attributes.position, uv = new Float32Array(P.count * 2);
+    for (let i = 0; i < P.count; i++) { uv[i * 2] = (P.getX(i) + P.getZ(i)) / 8; uv[i * 2 + 1] = P.getY(i) / 8; }   // stud scale, like every other part
+    g.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); _sculptGeo.set(key, g);
+  }
+  const mat = makeMaterial(color, p.mat, p.transp).clone();
+  if (p.mat !== 'Neon') mat.vertexColors = true;
+  const m = new THREE.Mesh(_sculptGeo.get(key), mat);
+  m.position.set(...p.pos); m.rotation.set(...(p.rot || [0, 0, 0]).map((d) => d * DEG)); m.scale.set(...(p.size || [1, 1, 1]));
+  return m;
+}
 function partGeometry(p) {
   let g;
   const [sx, sy, sz] = p.size;
@@ -671,6 +687,11 @@ function buildMap(scene, map) {
   for (const p of map.parts) {
     if (p.name === 'Baseplate') continue;
     if (map.displace && STONE.has(p.mat) && !p.flat) p.disp = map.displace;
+    if (p.shape === 'Sculpt') {   // sculpted trees, rocks, ruins ...: one mesh each, the geometry is shared
+      const m = sculptPart(p, p.color); m.userData.label = 'map#' + p.name; m.castShadow = !p.noShadow && p.mat !== 'Neon'; m.receiveShadow = true;
+      if (PBR && p.mat !== 'Neon') m.layers.enable(1); if (p.mat === 'Neon') m.layers.enable(2);
+      scene.add(m); continue;
+    }
     const cell = map.chunk ? `${Math.floor(p.pos[0] / map.chunk)},${Math.floor(p.pos[2] / map.chunk)}|` : '';   // map.chunk: one mesh per square, so sets that are out of view are not drawn at all
     const key = `${cell}${p.color.join(',')}|${p.mat}|${p.transp || 0}|${p.noShadow ? 1 : 0}|${p.dside ? 1 : 0}|${p.nofog ? 1 : 0}`;
     if (!groups.has(key)) groups.set(key, { p, geoms: [] });
@@ -754,7 +775,7 @@ function buildModel(parts, colors = {}) {
   const group = new THREE.Group(), wings = [], lights = [], limbs = {};
   const col = (p) => (p.c ? (colors[p.c] || [200, 200, 200]) : p.color);
   const merged = new Map();   // untagged, unnamed parts with the same look become ONE mesh (a cake has 600 pieces: drawing them one by one is what made frames slow)
-  const plain = (p) => !p.name && !p.text && !p.transp && p.tag !== 'light' && p.tag !== 'wingL' && p.tag !== 'wingR' && !(p.tag && !p.pivot);
+  const plain = (p) => p.shape !== 'Sculpt' && !p.name && !p.text && !p.transp && p.tag !== 'light' && p.tag !== 'wingL' && p.tag !== 'wingR' && !(p.tag && !p.pivot);
   for (const p of parts) if (plain(p)) {
     const pv = p.pivot || [0, 0, 0], key = [col(p).join(), p.mat, p.double ? 1 : 0, p.noShadow ? 1 : 0, p.tag || '', p.tag ? pv.join() : ''].join('|');
     if (!merged.has(key)) merged.set(key, []);
@@ -766,7 +787,7 @@ function buildModel(parts, colors = {}) {
     if (plain(p)) { if (done.has(p._mk)) continue; done.add(p._mk); }
     const pv = p.pivot || [0, 0, 0];
     const q = { ...p, pos: p.tag && p.pivot ? [p.pos[0] - pv[0], p.pos[1] - pv[1], p.pos[2] - pv[2]] : p.pos };
-    const m = new THREE.Mesh(plain(p) ? mergeGeometries(merged.get(p._mk).map((g) => { for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); return g; })) : partGeometry(q), makeMaterial(col(p), p.mat, p.transp));
+    const m = p.shape === 'Sculpt' ? sculptPart(q, col(p)) : new THREE.Mesh(plain(p) ? mergeGeometries(merged.get(p._mk).map((g) => { for (const k of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(k)) g.deleteAttribute(k); return g; })) : partGeometry(q), makeMaterial(col(p), p.mat, p.transp));
     m.castShadow = !p.noShadow && !(PBR && p.mat === 'Neon'); m.receiveShadow = true;
     if (p.mat === 'Neon' && !(p.transp > 0.8)) m.layers.enable(2);
     if (p.double) m.material.side = THREE.DoubleSide;   // open shells (an umbrella canopy, a net bag) are seen from both sides
@@ -925,7 +946,7 @@ function hairMeshGeometry(h) {
   g.setAttribute('normal', new THREE.BufferAttribute(Float32Array.from(raw(h.n, Int8Array), (x) => x / 127), 3));
   g.setAttribute('uv', new THREE.BufferAttribute(Float32Array.from(raw(h.uv, Uint16Array), (x) => x / 4000), 2));
   g.setAttribute('color', new THREE.BufferAttribute(col, 3));
-  g.setIndex(new THREE.BufferAttribute(raw(h.i, Uint32Array), 1));
+  g.setIndex(new THREE.BufferAttribute(raw(h.i, h.i16 ? Uint16Array : Uint32Array), 1));
   _hairMesh.set(h, g);
   return g;
 }
@@ -1075,10 +1096,10 @@ function buildActor(spec, hairStyles, seed) {
       else if (L.shape === 'cyl') geo = new THREE.CylinderGeometry(0.5 * (L.taper ?? 1), 0.5, 1, 28);
       else if (L.shape === 'wedge') geo = wedgeGeometry(1, 1, 1);
       else if (L.shape === 'torus') geo = new THREE.TorusGeometry(0.5, L.tube ?? 0.1, 14, L.seg || 44, (L.arc ?? 360) * DEG);   // a ring in the XY plane: goggles, scarves
-      else if (L.shape === 'mesh') geo = hairMeshGeometry(L);   // sculpted cloth (tools/hair_sculpt.py), size [1, 1, 1]
+      else if (L.shape === 'mesh') geo = hairMeshGeometry(L.ref ? hairStyles[L.ref][L.refI ?? 0] : L);   // sculpted cloth (tools/hair_sculpt.py, sdf_sculpt.py), size [1, 1, 1]; ref: a mesh kept in shared/hair.json
       else if (L.shape === 'decal') { geo = new THREE.PlaneGeometry(1, 1); geo.rotateY(Math.PI); }   // faces -Z (the part's front) before rot; size z unused
       else geo = new THREE.BoxGeometry(1, 1, 1);
-      const m = mesh(geo, layerMaterial(L));
+      const m = mesh(geo, L.baked ? sculptMaterial(L.c, L.baked === 'hair') : layerMaterial(L));   // baked: a sculpted piece (tools/sdf_sculpt.py) with its own painted shading; 'hair' = combed strands (fur)
       m.userData.part = 'layer' + spec.layers.indexOf(L) + ':' + L.on + ':' + (L.shape || 'block');
       m.scale.set(...L.size); m.position.set(...L.pos);
       if (L.rot) m.rotation.set(...L.rot.map((d) => d * DEG));
@@ -1307,7 +1328,8 @@ function sparkleTexture() {
 export async function init() {
   const params = new URLSearchParams(location.search);
   const storyPath = params.get('story') || 'stories/01_friend_counter/story.json';
-  const [story, hair] = await Promise.all([fetch('/' + storyPath).then((r) => r.json()), fetch('/shared/hair.json').then((r) => r.json())]);
+  const [story, hair0, sculpt] = await Promise.all([fetch('/' + storyPath).then((r) => r.json()), fetch('/shared/hair.json').then((r) => r.json()), fetch('/shared/sculpt.json').then((r) => (r.ok ? r.json() : {}))]);
+  const hair = { ...hair0, ...sculpt }; SCULPTS = hair;   // sculpted masks, hoods and clothes have their own file (tools/sdf_sculpt.py)
   const map = await fetch(`/shared/maps/${story.map}.json`).then((r) => r.json());
   await document.fonts.load(`900 100px "Source Sans 3"`);
   const look = story.look || {};
@@ -1386,6 +1408,8 @@ export async function init() {
   PRESETS.hallmoon = { ...PRESETS.nightin, sun: 2.0, sunCol: new THREE.Color(0.56, 0.68, 1.0), sunDir: [0.78, 0.6, 0.18], amb: 0.34, exp: 1.05, env: 0.12 };
   PRESETS.towerdim = { ...PRESETS.hallday, sun: 1.3, amb: 0.3, env: 0.16, exp: 1.0 };   // the same room when a cloud crosses the sun
   PRESETS.altarnight = { ...PRESETS.night, sun: 0.7, amb: 0.85, fill: 0.3, exp: 1.35, env: 0.16 };   // under the stars: the fires and the glowing mark do the work
+  // Series 117 Part 3: the forest beyond the academy. Black trunks against a thin blue mist, the moon low behind them, almost no fill: whatever glows carries the picture
+  PRESETS.forestnight = { ...PRESETS.night, sun: 3.4, sunCol: new THREE.Color(0.46, 0.62, 1.0), sunDir: [-0.5, 0.62, 0.6], amb: 1.25, sky: new THREE.Color(0x5a7cb0), gnd: new THREE.Color(0x1c2a2c), fog: new THREE.Color(0.075, 0.125, 0.2), near: 7, far: 62, exp: 1.3, env: 0.1, fill: 0.5, lamps: 0 };
   for (const p of Object.values(PRESETS)) { p.env = p.env ?? (p.night > 0.5 ? 0.13 : 0.42); if (PBR) p.amb *= 0.78; }
   for (const p of Object.values(PRESETS)) { p.spook = p.spook || 0; p.memory = p.memory || 0; p.gold = p.gold || 0; }
   PRESETS.winter.mist = 0.3; PRESETS.snownight.mist = 0.5; PRESETS.thaw.mist = 0.1; PRESETS.icein.mist = 0.2; PRESETS.day.mist = 0.15; PRESETS.dusk.mist = 0.35; PRESETS.night.mist = 0.6; PRESETS.moon.mist = 0.4; PRESETS.nightin.mist = 0; PRESETS.latenight.mist = 0.35; PRESETS.sunset.mist = 0.2; PRESETS.hushnight.mist = 0.2; PRESETS.memoryin.mist = 0; PRESETS.woods.mist = 1; PRESETS.goldstorm.mist = 0.2; PRESETS.goldnight.mist = 0.4;
