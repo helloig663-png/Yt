@@ -4,7 +4,8 @@
 - Changed with the user's OK after the props round: "tore the page from the books" -> "**burned the page out of the books**" (the page burns in the picture too).
 - Cast: **APPROVED** (hunters and Enigmata kids redone once each; the kids look serious, float, no legs, purple mist). Approved too: the boy Sable gets the silver key from the last Enigmata kid.
 - Props and places: built and checked (`places.py`, `props.py`, `sets.py`; sheets in `sheets/`), **APPROVED by the user** (with the painting, the mask, the doll and the eye card in Mr Sable's office).
-- NEXT: "Send the voiceover." -> `tools/vo_check.py` -> 1.4x speed -> retime -> stage (scene plan below) -> QA -> render -> mix -> thumbnail that spoils nothing -> deliver.
+- Voice: in, every script word is spoken, 1.35x. Video: 75 shots, 99.5 s, **v1 DELIVERED**; full quality `renders/14_series117_part3_final.mp4` (local, 200 MB, not in git), smaller copy `renders/14_series117_part3_save.mp4`.
+- NEXT: the user's corrections. Change plan.py -> `make.sh` -> `finish.sh S12 S20 ...` (re-renders only those shots, then mixes).
 
 ## Scene plan (line -> place)
 1 marks / courtyard, blue morning. 2 Ren alone, hand burning. 3 recap: the tower (flashback). 4 recap: tower stairs + altar (flashback). 5 courtyard, the sky turns red, meteors. 6 great hall, Destruction marks burn. 7 the hall shakes, the Sovereign

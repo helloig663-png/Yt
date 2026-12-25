@@ -167,6 +167,11 @@ Look of the school: **magic academy** (user's call): capes lined in Path colours
   - Mr Sable gives Ren the old silver key with the violet stone: it opens **a door beyond the forest** (never shown yet).
   - Mr Sable stands in front of Ren, arms spread wide, like Ren in front of Milo; the Sovereign's light takes the office; it goes silent. What happened to him is NOT shown.
   - Cliffhanger into Part 4: Ren alone in the silent night forest with the key; a bowstring is drawn in the dark above him: the Sovereign has called **the hunters**.
+  **DELIVERED (v1, 99.5 s), waiting for the user's corrections** - `renders/14_series117_part3_save.mp4` (smaller copy in git; the user has the full-quality file). Where Part 4 picks up (as the pictures show it):
+  - Ren (`ren_bandaged`): bandage on the RIGHT forearm, alone in a clearing of the dead forest at night, looking up; he has the silver key with the violet stone.
+  - Three hunters stand on the branches above him, one of them with an antlered bone mask, bows drawn on him (no arrow is shot yet). Noct and Lumi have not appeared yet.
+  - The sky over the academy is red, the god stands over the castle; the office window is open and dark, the door is in pieces. Nobody knows what happened to Mr Sable.
+  - Kai walked past Ren and does not know him. Draven and the Destruction kids hunted him inside the academy; none followed into the forest on screen.
 
 ## Part 3 kit (props, places, look) - `stories/14_series117_part3/`
 Map `academy3` = the old places + the new ones (`sets.py`; quick maps with `sets.py court | hall | hallway | tower | office | stones | star valley`). Sheets: `sheets/places_1..4.jpg` (every place with its scene), `sheets/props_all.jpg`.

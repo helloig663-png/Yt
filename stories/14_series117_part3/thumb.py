@@ -27,12 +27,13 @@ def blaze(t, at, n=60, ring=0.7, hush=6): ps(t, 'enigma', at, n=n, ring=[ring, r
 # his arm goes up between him and the god: the violet mark glowing through the bandage against the burning one in the sky; Draven grins behind him
 for k, (f_, dy) in enumerate((('scared', 0.0), ('shock', 0.25))):
     t = 2.0 * k
-    place(t, 'ren_blaze', 0.5, -13.5, 5); face(t, 'ren_blaze', f_); pose(t, 'ren_blaze', rSz=2.42, rSx=0.3, lSx=-0.15, lSz=0.0, neckX=0.1, neckY=-0.2)
-    place(t, 'draven', -3.3, -8.2, -12); face(t, 'draven', 'smug'); pose(t, 'draven', lSz=-0.5, neckX=0.02); burn(t, 'draven', -1.8)
+    place(t, 'ren_blaze', 0.45, -13.5, 4); face(t, 'ren_blaze', f_); pose(t, 'ren_blaze', rSz=2.72, rSx=0.2, lSx=-0.15, lSz=0.0, neckX=0.1, neckY=-0.2)
+    place(t, 'draven', -4.5, -7.6, -10); face(t, 'draven', 'smug'); pose(t, 'draven', lSz=-0.5, neckX=0.02); burn(t, 'draven', -1.8)
     blaze(t, {'actor': 'ren_blaze', 'y': 5.4, 'f': 0.8, 'r': 2.2}, n=46, hush=5)
     lamp(f'k{k}', [-1.6, 6.2, -18.2], i=9, r=10)
-    cand([0.2, 2.9, -19.9], [0.1, 10.3 + dy, 10.0], 72)
-s.update(id='14_thumb', map='_p3_r_front', captions=[], captionChunks=[], sfx=[], actions=sorted(base + A, key=lambda a: a['t']), shots=shots, duration=2.0 * len(shots))
+    cand([0.1, 2.7, -21.6], [-0.25, 9.4 + dy, 10.0], 68)
+m = json.load(open('shared/maps/_p3_r_front.json')); m['particles'] = [p for p in m['particles'] if p.get('type') not in ('leaves', 'ash')]; json.dump(m, open('shared/maps/_p3_r_thumb.json', 'w'))      # no dark flecks on his shirt
+s.update(id='14_thumb', map='_p3_r_thumb', captions=[], captionChunks=[], sfx=[], actions=sorted(base + A, key=lambda a: a['t']), shots=shots, duration=2.0 * len(shots))
 s['actors'] = {k: {**v, 'start': [2000, 600, 0]} for k, v in s['actors'].items() if k in ALL}; s['actions'] = [a for a in s['actions'] if a.get('actor') is None or a['actor'] in ALL]
 if 'half' in sys.argv: s['frame'] = [540, 960]
 json.dump(s, open('preview/.review/thumb14.json', 'w'))
