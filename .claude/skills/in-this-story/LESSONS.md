@@ -763,3 +763,4 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - A floating body part (hand, claw, arm of light) needs its cut end HIDDEN BEHIND something solid: here the arm comes round the door frame. A glow on the end only lit the stump up, and haze in front swallowed the hand.
 - Thumbnail, checked at full size, 180 px and 110 px wide: the glowing hand whole in frame, the second person's face not behind the hero, no dark flecks (falling ash) on the shirt (`_p3_r_thumb.json` = the map without ash).
 - When a plan edit fails to build, the test sheet still shows the OLD story: run `build_story.py` first with `set -e`.
+- **v1 was approved without a single correction** ("good job"): the first/middle/last look at every finished shot and re-rendering about 15 of them BEFORE sending paid off. Keep doing that.
