@@ -764,3 +764,6 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Thumbnail, checked at full size, 180 px and 110 px wide: the glowing hand whole in frame, the second person's face not behind the hero, no dark flecks (falling ash) on the shirt (`_p3_r_thumb.json` = the map without ash).
 - When a plan edit fails to build, the test sheet still shows the OLD story: run `build_story.py` first with `set -e`.
 - **v1 was approved without a single correction** ("good job"): the first/middle/last look at every finished shot and re-rendering about 15 of them BEFORE sending paid off. Keep doing that.
+
+## Session: story 15 "Missing Posters" (script)
+- **The user's average watch time is 1:15** (Dec 2026), said right after a 2:40 script. Put the twist BEFORE 1:15 and keep standalone stories near 1:30 unless the user wants them longer; the old 2:36 default was the other channels' average.
