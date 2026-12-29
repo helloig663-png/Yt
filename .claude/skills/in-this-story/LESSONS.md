@@ -782,3 +782,16 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - **User rule: "make sure there's no unnecessary blank in the script, it kinda wasted my tokens"** (ElevenLabs counts every character): give the voiceover script as ONE block in a code box: single spaces, no line breaks, no blank lines, no trailing space, nothing else in the box. Clean it with `' '.join(text.split())`.
 - "I want them to have their own light": everything that glows (stars on the ceiling, string lights, a clock's digits) must really light what is round it: a soft halo picture + a weak real light (i 0.4-1; 2 and more burns a small room out).
 - Glow stars must be star-shaped (squares read as strange lamps).
+
+### Story 15, the video
+- **Three maps in one story:** a shot says `reg='town' | 'hide' | 'hat'`; `regions.py` gives every map its own renderer. Much simpler than one giant map.
+- **Haze and a white blob in the middle of the road = lamps of hidden props lit the air** (volumetric.js did not ask whether the prop was visible). Fixed in the engine; if a day scene ever looks milky, render it once with `look.volumetric = 0` and once without the props' `glow`.
+- `pose` values REPLACE each other per joint (they are not added): small moves on top of a pose must be written as full values.
+- Props keep the tilt of an earlier fall: `pplace` of story 15's `stage.py` always writes pitch and roll. Use `lands()` for anything that falls and must stay (`tumble` fades it away).
+- `wobble` now adds to a prop's own tilt (it used to stand an upside-down hat up again).
+- Reading a poster: 5 studs away at fov 40 shows the whole 2-stud width in 9:16; nearer than 4.5 cuts words.
+- An arm between the camera and the story is the most common bad frame: stand people so the NEAR arm is down or the camera looks at their front, and check at 15 % and 85 % of each shot.
+- A camera that looks at an actor who is then taken off the set swings away with them: fixed points for such shots.
+- "Covered in my face" needs 130 posters (rows on every shop front and fence), 60 looked empty.
+- A strip of paper that shows the twist line must not appear before the twist (the torn-off piece in shot 5 did: scraps instead).
+- `limb` in a crowded row: people with arms are 4 studs wide; put neighbours 1.4 studs behind each other instead of side by side.
