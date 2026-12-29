@@ -162,7 +162,11 @@ HOLD = {'barlow': {'pose': {'rSx': 0.62, 'rSz': -0.36, 'lSx': 0.62, 'lSz': 0.36}
         'gramps': {'pose': {'lSx': 1.2}, 'attach': [{'model': 'night_candle', 'bone': 'lhand', 'offset': [0, -0.1, -0.55], 'rot': [-70, 0, 0], 'scale': 0.9}]}}
 HOLD['barlow_night'] = HOLD['barlow']
 
-A = {'ren': ren, 'barlow': barlow, 'barlow_night': barlow_night, 'goldie': goldie, 'goldie_past': goldie_past, 'mom': mom, **TEN}
+mail_day = {**mail, "pants": {"style": "pants", "color": NAVY}, "layers": flat_collar([170, 206, 238]) + tie(NAVY, z=-0.6) + sleeves(SKY, 1.86, cuff=NAVY, cuff_h=0.1) + strap_bag([110, 70, 40], [150, 94, 48], [126, 76, 36]) + shoes([40, 32, 30], [22, 20, 20], h=0.28)}
+barber_day = {**barber, "shirt": {"style": "long", "color": WHITE}, "pants": {"style": "pants", "color": [50, 54, 70]}, "layers": vest([150, 46, 50]) + bowtie([30, 40, 80]) + sleeves(WHITE, 1.86, cuff=[206, 212, 224], cuff_h=0.14) + pencil_mustache([46, 32, 26]) + shoes([60, 36, 26], [34, 22, 18], h=0.26)}
+barlow_capped = {**barlow_night, "hair": "bald"}                                  # with the hat pulled down over his head
+barlow_big = {**barlow_night, "scale": 9.0}                                        # his face, seen from the bottom of the hat
+A = {'mail_day': mail_day, 'barber_day': barber_day, 'barlow_capped': barlow_capped, 'barlow_big': barlow_big, 'ren': ren, 'barlow': barlow, 'barlow_night': barlow_night, 'goldie': goldie, 'goldie_past': goldie_past, 'mom': mom, **TEN}
 for spec in A.values():                                                            # trouser legs, socks and boots: never flush with the leg's top or with the other leg's; no odd rounding
     for q in spec.get('layers', []):
         if q['on'] in ('rleg', 'lleg') and q.get('shape') == 'block':
@@ -182,5 +186,5 @@ if __name__ == '__main__':
     J('body2', [it('mom', 'MOM', W4, h=6.8), it('goldie_past', 'GOLDIE, TWO YEARS AGO', W4, h=5.8)])
     J('heads', [it('barlow', 'SHERIFF BARLOW', W4, h=2.9, y=3.744 * 1.14), it('goldie', 'GOLDIE', W4, h=3.4, y=3.744 * 0.98 - 0.1), it('mom', 'MOM', W4, h=3.1, y=3.744)])
     J('ten', [it(k, v['name'].upper(), ["front"], h=6.6 * max(0.85, v['scale'])) for k, v in TEN.items()])
-    json.dump([[v['name'], v.get('faceStyle', 'classic'), v['skin']] for k, v in A.items() if k not in TEN], open(f'{D}/sheets/faces_rows.json', 'w'))
+    json.dump([[v['name'], v.get('faceStyle', 'classic'), v['skin']] for k, v in A.items() if k not in TEN and not k.endswith(('_day', '_capped', '_big'))], open(f'{D}/sheets/faces_rows.json', 'w'))
     print('cast:', ', '.join(f"{k} {len(v.get('layers', []))}" for k, v in A.items()))

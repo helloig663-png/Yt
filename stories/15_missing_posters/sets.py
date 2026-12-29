@@ -19,6 +19,7 @@ A = '/stories/15_missing_posters/assets/'
 sin, cos, rad = math.sin, math.cos, math.radians
 SHOPS = ((-33, "TULLY'S BARBER SHOP", (150, 72, 58), (196, 60, 56)), (-11, 'SUNNY SIDE DINER', (196, 150, 96), (232, 176, 66)), (11, 'HARDWARE', (120, 92, 84), (70, 104, 92)), (33, "PIP'S TOYS", (164, 100, 78), (66, 110, 168)))
 POLES = ((-38, -8.6), (-17.5, -8.6), (19, -8.6), (41, -8.6), (-22, 8.7), (0, 8.7), (22, 8.7), (46, 8.7))
+HERO = (19, -8.6)
 TREES = ((-28, -10.2, 0.95), (30, -10.4, 1.0), (-44, 9.8, 0.85), (55, -10.6, 1.0), (-58, -11, 1.05), (66, 10, 1.0), (-66, 10.4, 1.0))
 
 
@@ -27,6 +28,8 @@ def spots():
     R, out = random.Random(77), []
     put = lambda x, y, z, yaw, s=1.0: out.append((round(x, 3), round(y, 3), round(z, 3), yaw, round(R.uniform(-5, 5), 1), s))
     for k, (x, z) in enumerate(POLES):
+        if (x, z) == HERO:                                                              # the pole of the close-ups: its posters are props of their own
+            continue
         n = 1 if z < 0 else -1                                                          # the side that looks at the street first
         put(x, 7.75, z + n * 0.52, 180 if n > 0 else 0, 0.86); put(x - 0.52, 4.95 + 0.2 * (k % 2), z, 90); put(x + 0.52, 5.0 + 0.1 * (k % 3), z, 270)      # one above the other: two sheets never cross at a corner
     for k, (x, z, s) in enumerate(TREES):
@@ -41,6 +44,25 @@ def spots():
 
 
 SPOTS = spots()
+
+
+def ren_spots():
+    """the morning his face is everywhere: rows of him on every shop front, along both fences, three high on every pole"""
+    R, out = random.Random(5), [q for q in SPOTS if q[2] < 13 and q[1] > 3.0]
+    put = lambda x, y, z, yaw, s, r=6: out.append((round(x + R.uniform(-0.1, 0.1), 3), round(y + R.uniform(-0.14, 0.14), 3), round(z, 3), yaw, round(R.uniform(-r, r), 1), s))
+    for x, _, _, _ in SHOPS:
+        for i in range(8):
+            for j, y in enumerate((2.75, 5.75)):
+                put(x - 9.0 + i * 2.55 + 0.35 * (j % 2), y, 13.3 - 0.02 * ((i + j) % 2), 0, 0.92)
+    for x0, x1 in ((-30, 3.6), (11.4, 30.4)):
+        n = int((x1 - x0) / 2.1)
+        for i in range(n):
+            if not 17.6 < x0 + (i + 0.5) * (x1 - x0) / n < 20.4:
+                put(x0 + (i + 0.5) * (x1 - x0) / n, 2.2, -12.32, 180, 0.72)
+    return out
+
+
+REN_SPOTS = ren_spots()
 
 
 def cottage(K, x, c, roof, door, seed):

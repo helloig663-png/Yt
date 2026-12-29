@@ -7,7 +7,7 @@
   big_hat_boots      it lies upside down and his boots are just going in (origin on the floor)
   ren_window         Ren's bedroom window with star curtains, origin = the middle of the opening (5 x 5.6), the room is at -Z.   limbs curtL / curtR (scale [0.32, 1, 1] = pulled open)
   ren_window_broken  the same after Goldie came through it       glass_shard_0 .. N   the pieces; win_shards() says where each one sits
-  ren_door           his bedroom door, origin = the middle of the threshold, 4.4 x 7.8, the hallway is at -Z.   limb 'door' (rot [0, -80, 0] = open into the room), 'knob' (rot z)
+  ren_door           his bedroom door, origin = the middle of the threshold, 4.4 x 7.8, the hallway is at -Z.   limb 'door' (rot [0, 80, 0] = open into the room; hide the bolt's own limb by turning it with the door only when open), 'knob', 'bolt' (rot z 90 = unlocked)
   clock_859, clock_900   his alarm clock          notebook, notebook_open   the sheriff's little black notebook      goldie_frame   the picture Mom keeps by the window
   teddy, rubber_duck, toothbrush, comb, night_candle   what people were holding when they were taken"""
 import math
@@ -103,7 +103,7 @@ def door(P):
             o += [P('Block', [w, h, 0.03], [x, y, s * 0.137], CD, 'SmoothPlastic', **g), P('Block', [w - 0.34, h - 0.34, 0.04], [x, y, s * 0.166], C, 'SmoothPlastic', **g)]
         kn = dict(tag='knob', pivot=[1.86, 3.7, s * 0.3])
         o += [P('Cylinder', [0.05, 0.62, 0.62], [1.86, 3.7, s * 0.155], GOLD, 'Metal', rot=[0, 90, 0], **g), P('Cylinder', [0.3, 0.16, 0.16], [1.86, 3.7, s * 0.29], GOLD, 'Metal', rot=[0, 90, 0], **kn), P('Ball', [0.48, 0.48, 0.42], [1.86, 3.7, s * 0.52], GOLD, 'Metal', **kn)]
-    o += [P('Cylinder', [0.05, 0.4, 0.4], [1.86, 4.6, 0.16], GOLD, 'Metal', rot=[0, 90, 0], **g), P('Block', [0.09, 0.34, 0.14], [1.86, 4.6, 0.25], GOLD, 'Metal', **g), P('Cylinder', [0.05, 0.34, 0.34], [1.86, 4.6, -0.16], GOLD, 'Metal', rot=[0, 90, 0], **g), P('Block', [0.05, 0.2, 0.03], [1.86, 4.6, -0.2], [30, 24, 20], **g)]      # the bolt he turns, the keyhole outside
+    o += [P('Cylinder', [0.05, 0.4, 0.4], [1.86, 4.6, 0.16], GOLD, 'Metal', rot=[0, 90, 0], **g), P('Block', [0.09, 0.34, 0.14], [1.86, 4.6, 0.25], GOLD, 'Metal', tag='bolt', pivot=[1.86, 4.6, 0.25]), P('Cylinder', [0.05, 0.34, 0.34], [1.86, 4.6, -0.16], GOLD, 'Metal', rot=[0, 90, 0], **g), P('Block', [0.05, 0.2, 0.03], [1.86, 4.6, -0.2], [30, 24, 20], **g)]      # the bolt he turns, the keyhole outside
     # hallway side: a wooden sunburst with his name, held up with tape
     for r in range(5):
         o.append(P('Block', [1.7, 1.7, 0.08], [0, 5.75, -0.235 - 0.003 * r], [250, 206, 70], 'Wood', rot=[0, 0, 18 * r], **g))
@@ -148,11 +148,12 @@ def add_models(M, P):
         M['poster_' + w] = sheet(P, f'poster_{w}.png', PH) + tapes(P, PH, k)
     for w in ('ren', 'barlow'):
         M[f'poster_{w}_whole'] = [P('Block', [PW, WH, 0.014], [0, 0, 0.0], [236, 226, 204]), P('Block', [PW / 0.96, WH / 0.92, 0.004], [0, 0, -0.002], [246, 238, 218], transp=1, noShadow=True, text={'text': '', 'image': A + f'poster_{w}_whole.png', 'bg': [246, 238, 218], 'res': 1000})] + tapes(P, WH, 2)      # an opaque picture: a see-through one vanishes behind window glass
+    M['poster_dino_open'] = [q for q in M['poster_dino'] if q.get('ref') != 'tape_strip' or not (q['pos'][0] > 0 and q['pos'][1] > 0)]          # one corner still without tape
     M['poster_ren_whole_bare'] = [q for q in M['poster_ren_whole'] if q.get('ref') != 'tape_strip']; M['poster_ren_bare'] = [q for q in M['poster_ren'] if q.get('ref') != 'tape_strip']
-    from sets import SPOTS
+    from sets import REN_SPOTS, SPOTS
     for name, who in (('town', [w for w in WHO if w != 'ren']), ('ren', ['ren'])):
         o = []
-        for k, (x, y, z, yaw, roll, s) in enumerate(SPOTS):
+        for k, (x, y, z, yaw, roll, s) in enumerate(REN_SPOTS if name == 'ren' else SPOTS):
             a, c = math.radians(yaw), math.radians(roll); w, h = PW * s, PH * s
             at = lambda u, v, d: [round(x + cos(a) * (u * cos(c) - v * sin(c)) - sin(a) * d, 3), round(y + u * sin(c) + v * cos(c), 3), round(z - sin(a) * (u * cos(c) - v * sin(c)) - cos(a) * d, 3)]
             o.append(P('Block', [w / 0.96, h / 0.92, 0.004], at(0, 0, 0.012), [240, 232, 212], transp=1, noShadow=True, rot=[0, yaw, roll], text={'text': '', 'image': A + f'poster_{who[(k * 5) % len(who)]}_s.png', 'bg': None, 'res': 460}))
