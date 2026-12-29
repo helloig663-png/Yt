@@ -55,6 +55,13 @@ export const FACE_STYLES = {
   eniboy: { eyes: 'oval', brows: 'thick', browColor: '#a8803c', freckles: true, raisedOne: true, smirk: true, toothy: true, paint: '#7a48e0' },   // Series 117, long ago: the trickster with the eye cards
   enilittle: { eyes: 'sparkle', lashes: true, blush: true, brows: 'thin', gap: true, iris: '#6a4426', paint: '#7a48e0' },          // Series 117, long ago: the little one in the eye hood
   sableboy: { eyes: 'anime', brows: 'thin', glasses: 'round', glassColor: '#c9ccd4', iris: '#4a3226', nose: true },               // Series 117, long ago: Mr Sable as a boy, the same round silver glasses
+  barlow15: { eyes: 'kind', brows: 'bushy', browColor: '#8a6a50', wrinkles: true, nose: true, dimples: true, blush: true, mSpace: 20 },                      // story 15 Sheriff Barlow: the nicest man in town (3D mustache)
+  barlow15n: { eyes: 'kind', brows: 'bushy', browColor: '#5a4030', wrinkles: true, nose: true, bags: true, grin: true, mSpace: 22 },                            // story 15: the same man at nine o'clock: the smile is too wide
+  goldie15: { eyes: 'anime', lashes: true, brows: 'thick', browColor: '#a8702a', iris: '#3f8f5a', freckles: true, smirk: true },                                 // story 15 Goldie: green eyes, freckles (her taped glasses are 3D)
+  goldie15k: { eyes: 'anime', lashes: true, brows: 'thin', browColor: '#a8702a', iris: '#3f8f5a', freckles: true, gap: true, blush: true },                       // story 15 Goldie two years ago: the gap in her teeth
+  mom15: { eyes: 'oval', lashes: true, brows: 'arch', browColor: '#6a4426', lip: '#c4606a', lipFill: true, bags: true, freckles: true },                          // story 15 Mom: tired eyes, Goldie's freckles
+  gent15: { eyes: 'lidded', brows: 'thick', browColor: '#3a2a20', nose: true, stubble: true, bags: true },                                                      // story 15, the missing: the barber
+  tooth15: { eyes: 'sparkle', brows: 'thick', gap: true, blush: true, freckles: true, iris: '#7a4a24' },                                                       // story 15, the missing: the boy in the dinosaur pyjamas
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
 // talk: 0 = the emotion's own mouth; 1..3 = talking mouth shapes (slightly open .. wide), eyes and brows keep the emotion

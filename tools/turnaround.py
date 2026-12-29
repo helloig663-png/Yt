@@ -66,6 +66,8 @@ def main():
             pd['pos'] = [x - it.get('dx', 0), 0.2 + y0, z - it.get('dz', 0)]                # dx: the model's own centre line (a door hangs off its hinge)
             pd['yaw'] = it.get('yaw', 0)
             props[pid] = pd
+            if pd.get('pitch') or pd.get('roll'):                                             # tipped over: 'pitch' / 'roll' in the item's prop
+                actions.append({'t': 0, 'a': 'place', 'prop': pid, 'pos': pd['pos'], 'yaw': pd['yaw'], 'pitch': pd.get('pitch', 0), 'roll': pd.get('roll', 0)})
             for limb, rot in (it.get('limbs') or {}).items():
                 actions.append({'t': 0, 'a': 'limb', 'prop': pid, 'limb': limb, **(rot if isinstance(rot, dict) else {'rot': rot}), 'd': 0.01})
         if 'actor' in it:

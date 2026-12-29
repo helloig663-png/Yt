@@ -672,6 +672,7 @@ function partGeometry(p) {
 }
 
 // a text panel on one face of a (possibly rotated) part: {text, color, bg, face, font, size, image}
+const SIGN_TEX = {};
 const IMAGES = {};   // picture URL -> loaded <img>, filled in init() before anything is built
 function signPlane(p) {
   const [sx, sy, sz] = p.size, face = p.text.face || 'Front';
@@ -685,7 +686,8 @@ function signPlane(p) {
   g.font = p.text.font ? p.text.font.replace('{fs}', fs) : `900 ${fs}px "Source Sans 3", sans-serif`;
   g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = css(p.text.color || [255, 255, 255]);
   lines.forEach((ln, i) => g.fillText(ln, c.width / 2, c.height / 2 + (i - (lines.length - 1) / 2) * fs * 1.15, c.width * 0.92));
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sk = !p.text.text && p.text.image ? [p.text.image, c.width, c.height, p.text.bg, p.color].join('|') : null;   // the same picture many times (a street full of posters): one texture
+  const tex = (sk && SIGN_TEX[sk]) || new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; if (sk) SIGN_TEX[sk] = tex;
   const back = face === 'Back', top = face === 'Top';
   const lit = p.text.screen;   // text.screen: a phone / tablet / monitor that lights itself: true colours day and night, right to the edge
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(sx * (lit ? 1 : 0.96), (top ? sz : sy) * (lit ? 1 : 0.92)), lit ? new THREE.MeshBasicMaterial({ map: tex, color: new THREE.Color(lit, lit, lit), fog: false, polygonOffset: true, polygonOffsetFactor: -2 }) : new THREE.MeshStandardMaterial({ map: tex, roughness: 0.8, transparent: p.text.bg === null, depthWrite: p.text.bg !== null, polygonOffset: true, polygonOffsetFactor: -2,
