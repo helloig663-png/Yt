@@ -795,3 +795,8 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - "Covered in my face" needs 130 posters (rows on every shop front and fence), 60 looked empty.
 - A strip of paper that shows the twist line must not appear before the twist (the torn-off piece in shot 5 did: scraps instead).
 - `limb` in a crowded row: people with arms are 4 studs wide; put neighbours 1.4 studs behind each other instead of side by side.
+- **Subtitles sit at 67 % of the height:** when a sign or poster is read, frame it so its words end above 63 %, or the subtitle covers the very name it says. Look for this in the test sheets by drawing the captions there.
+- A camera right under a window sill flashes white: stay 1 stud inside the room.
+- A hat (or anything with a drooping rim) rests on its LOWEST point: measure the sculpt before choosing `half` / the floor height.
+- Thumbnail: keep the face between 50 % and 75 % of the height (YouTube's buttons cover the bottom), arms down, 6+ repeats of the hook object behind.
+

@@ -324,7 +324,7 @@ shot('S33 "The hat, Ren!" (she hangs on to him, her curls flying, shouting at us
 t = S(34) - 0.05
 put(t, 'barlow_night', BKX, BKZ, 176, UP, 'angry', rSz=1.7, lSz=-1.2, leanX=-0.16, neckX=-0.25); put(t, 'goldie', -4.7, -42.0, 178, UP + 3.0, 'angry', **RIDE); pplace(t, 'hat', [-6.3, U + 0.25, -33.7], yaw=20, scale=0.95); Pp(t, 'fade', 'hat', to=1, d=0.01); place(t, 'ren', -7.0, -36.6, 186, UP); face(t, 'ren', 'angry'); pose(t, 'ren', 2.0, 0.1, rSx=1.1, lSx=1.1, leanX=-0.5, neckX=0.35); fx(t + 0.2, 'whoosh')
 pmove(t + 0.35, 'hat', [-6.9, U + 2.0, -34.7], 0.25, yaw=0, ease='out')
-shot('S34 "Put it on him!" (he snatches the hat from the rug, the fight behind him)', t, cam([-6.2, U + 2.2, -30.9], [-5.8, U + 3.5, -38.4]), cam([-5.9, U + 2.6, -31.0], [-5.7, U + 3.9, -38.4]), fov=(70, 66), ease='inout')
+shot('S34 "Put it on him!" (he snatches the hat from the rug, the fight behind him)', t, cam([-6.2, U + 3.5, -31.3], [-5.8, U + 3.4, -38.4]), cam([-5.9, U + 3.8, -31.3], [-5.7, U + 3.9, -38.4]), fov=(74, 70), ease='inout')
 
 # ================================================================ 35. I pulled it down over his head.
 t = S(35) - 0.05
