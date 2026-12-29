@@ -1,6 +1,7 @@
 """Story 15 "Missing Posters" props (tools/gen_models.py adds them). y up, front = -Z.
   poster_<who>       a missing poster, 2 wide, its bottom torn off, purple tape on all four corners: ren goldie_past nana gramps dino star bath mask gamer barber teach mail.   Origin = the middle of the sheet, the wall is at +Z
   poster_ren_whole, poster_barlow_whole     whole ones (3.12 high)      poster_ren_bare / poster_ren_whole_bare   without the tape (in a hand)      poster_strip   the piece with the missing line, torn off
+  street_posters_town, street_posters_ren   every poster of the street in one prop, at (0, 0, 0) yaw 0 (where they hang: sets.SPOTS): the others, or Ren's face everywhere
   tape_roll          the roll of purple tape, a loose end hanging down (origin = its middle, axis Z)       tape_strip   one strip
   big_hat            Sheriff Barlow's hat, opening at y 0 looking down, crown up, front -Z      big_hat_void   the same, but the inside is bottomless (turn it over: pitch 180 / 90)
   big_hat_boots      it lies upside down and his boots are just going in (origin on the floor)
@@ -69,11 +70,11 @@ def win_shards():
 def window(P, broken=False):
     w, h, F = WINW, WINH, [246, 243, 234]
     GL = dict(transp=0.72, noShadow=True)
-    o = [P('Block', [w + 1.1, 0.42, 0.62], [0, h / 2 + 0.2, -0.05], F, 'Wood'), P('Block', [w + 1.5, 0.24, 1.15], [0, -h / 2 - 0.1, -0.2], F, 'Wood'), P('Block', [w + 1.06, 0.4, 0.4], [0, -h / 2 - 0.42, -0.02], F, 'Wood')]
-    o += [P('Block', [0.46, h - 0.03, 0.56], [s * (w / 2 + 0.2), 0.01, -0.05], F, 'Wood') for s in (-1, 1)]
+    o = [P('Block', [w + 1.1, 0.42, 0.62], [0, h / 2 + 0.2, -0.05], F, 'SmoothPlastic'), P('Block', [w + 1.5, 0.24, 1.15], [0, -h / 2 - 0.1, -0.2], F, 'SmoothPlastic'), P('Block', [w + 1.06, 0.4, 0.4], [0, -h / 2 - 0.42, -0.02], F, 'SmoothPlastic')]
+    o += [P('Block', [0.46, h - 0.03, 0.56], [s * (w / 2 + 0.2), 0.01, -0.05], F, 'SmoothPlastic') for s in (-1, 1)]
     for z, y0, y1 in ((0.12, -h / 2, 0.8), (0.24, 0.74, h / 2)):                                   # two sashes, the lower one nearer to the room
-        o += [P('Block', [w - 0.06, 0.18, 0.13], [0, y, z], F, 'Wood') for y in (y0 + 0.08, y1 - 0.07)] + [P('Block', [0.17, y1 - y0 - 0.1, 0.125], [s * (w / 2 - 0.09), (y0 + y1) / 2, z], F, 'Wood') for s in (-1, 1)]
-    o += [P('Block', [0.09, 1.92, 0.1], [x, 1.77, 0.24], F, 'Wood') for x in (-0.82, 0.82)] + [P('Block', [w - 0.3, 1.86, 0.03], [0, 1.77, 0.24], [206, 228, 240], 'Glass', **GL)]
+        o += [P('Block', [w - 0.06, 0.18, 0.13], [0, y, z], F, 'SmoothPlastic') for y in (y0 + 0.08, y1 - 0.07)] + [P('Block', [0.17, y1 - y0 - 0.1, 0.125], [s * (w / 2 - 0.09), (y0 + y1) / 2, z], F, 'SmoothPlastic') for s in (-1, 1)]
+    o += [P('Block', [0.09, 1.92, 0.1], [x, 1.77, 0.24], F, 'SmoothPlastic') for x in (-0.82, 0.82)] + [P('Block', [w - 0.3, 1.86, 0.03], [0, 1.77, 0.24], [206, 228, 240], 'Glass', **GL)]
     if broken:
         o += [poly(P, q, 0.05, 0.12, [214, 234, 246], 'SmoothPlastic', transp=0.45, noShadow=True) for q in shatter()[1]]
     else:
@@ -96,10 +97,10 @@ def window(P, broken=False):
 def door(P):
     W, H, C, CD = 4.4, 7.8, [240, 236, 224], [220, 214, 198]
     g = dict(tag='door', pivot=[-W / 2 + 0.06, 0, 0])
-    o = [P('Block', [W - 0.08, H - 0.06, 0.26], [0, H / 2 + 0.02, 0], C, 'Wood', **g)]
+    o = [P('Block', [W - 0.08, H - 0.06, 0.26], [0, H / 2 + 0.02, 0], C, 'SmoothPlastic', **g)]
     for s in (-1, 1):
         for x, y, w, h in ((-0.98, 1.95, 1.5, 2.7), (0.98, 1.95, 1.5, 2.7), (-0.98, 5.6, 1.5, 3.2), (0.98, 5.6, 1.5, 3.2)):
-            o += [P('Block', [w, h, 0.03], [x, y, s * 0.137], CD, 'Wood', **g), P('Block', [w - 0.34, h - 0.34, 0.04], [x, y, s * 0.166], C, 'Wood', **g)]
+            o += [P('Block', [w, h, 0.03], [x, y, s * 0.137], CD, 'SmoothPlastic', **g), P('Block', [w - 0.34, h - 0.34, 0.04], [x, y, s * 0.166], C, 'SmoothPlastic', **g)]
         kn = dict(tag='knob', pivot=[1.86, 3.7, s * 0.3])
         o += [P('Cylinder', [0.05, 0.62, 0.62], [1.86, 3.7, s * 0.155], GOLD, 'Metal', rot=[0, 90, 0], **g), P('Cylinder', [0.3, 0.16, 0.16], [1.86, 3.7, s * 0.29], GOLD, 'Metal', rot=[0, 90, 0], **kn), P('Ball', [0.48, 0.48, 0.42], [1.86, 3.7, s * 0.52], GOLD, 'Metal', **kn)]
     o += [P('Cylinder', [0.05, 0.4, 0.4], [1.86, 4.6, 0.16], GOLD, 'Metal', rot=[0, 90, 0], **g), P('Block', [0.09, 0.34, 0.14], [1.86, 4.6, 0.25], GOLD, 'Metal', **g), P('Cylinder', [0.05, 0.34, 0.34], [1.86, 4.6, -0.16], GOLD, 'Metal', rot=[0, 90, 0], **g), P('Block', [0.05, 0.2, 0.03], [1.86, 4.6, -0.2], [30, 24, 20], **g)]      # the bolt he turns, the keyhole outside
@@ -141,13 +142,23 @@ def add_models(M, P):
     legs = []
     for s in (-1, 1):
         k = 0.74; x, y, tilt = s * 0.4, 1.95 + 0.16 * s, [168 - 9 * s, 0, s * 5]
-        legs += [P('Sculpt', [k, k, k], [x, y, 0], c, m, rot=tilt, ref='barlow_wear', refI=i) for i, c, m in ((6, [124, 70, 36], 'SmoothPlastic'), (7, [38, 24, 18], 'SmoothPlastic'), (8, SILVER, 'Metal'))] + [P('Block', [k * 0.98, 1.0, k * 0.98], [x, y - 0.62, 0.02], [62, 50, 44], 'Fabric', rot=tilt)]
+        legs += [P('Sculpt', [k, k, k], [x, y, 0], c, m, rot=tilt, ref='barlow_wear', refI=i) for i, c, m in ((6, [124, 70, 36], 'SmoothPlastic'), (7, [38, 24, 18], 'SmoothPlastic'), (8, SILVER, 'Metal'))] + [P('Block', [k * 0.98, 1.0, k * 0.98], [x, y - 0.62, 0.02], [62, 50, 44], 'SmoothPlastic', rot=tilt)]
     M['big_hat_boots'] = [q for k, q in enumerate(up)] + legs
     for k, w in enumerate(WHO):
         M['poster_' + w] = sheet(P, f'poster_{w}.png', PH) + tapes(P, PH, k)
     for w in ('ren', 'barlow'):
         M[f'poster_{w}_whole'] = [P('Block', [PW, WH, 0.014], [0, 0, 0.0], [236, 226, 204]), P('Block', [PW / 0.96, WH / 0.92, 0.004], [0, 0, -0.002], [246, 238, 218], transp=1, noShadow=True, text={'text': '', 'image': A + f'poster_{w}_whole.png', 'bg': [246, 238, 218], 'res': 1000})] + tapes(P, WH, 2)      # an opaque picture: a see-through one vanishes behind window glass
     M['poster_ren_whole_bare'] = [q for q in M['poster_ren_whole'] if q.get('ref') != 'tape_strip']; M['poster_ren_bare'] = [q for q in M['poster_ren'] if q.get('ref') != 'tape_strip']
+    from sets import SPOTS
+    for name, who in (('town', [w for w in WHO if w != 'ren']), ('ren', ['ren'])):
+        o = []
+        for k, (x, y, z, yaw, roll, s) in enumerate(SPOTS):
+            a, c = math.radians(yaw), math.radians(roll); w, h = PW * s, PH * s
+            at = lambda u, v, d: [round(x + cos(a) * (u * cos(c) - v * sin(c)) - sin(a) * d, 3), round(y + u * sin(c) + v * cos(c), 3), round(z - sin(a) * (u * cos(c) - v * sin(c)) - cos(a) * d, 3)]
+            o.append(P('Block', [w / 0.96, h / 0.92, 0.004], at(0, 0, 0.012), [240, 232, 212], transp=1, noShadow=True, rot=[0, yaw, roll], text={'text': '', 'image': A + f'poster_{who[(k * 5) % len(who)]}_s.png', 'bg': None, 'res': 460}))
+            for i, (u, v, r) in enumerate(((-1, 1, 45), (1, 1, -45), (-1, -1, -40), (1, -1, 40))):
+                o.append(P('Block', [0.72 * s, 0.21 * s, 0.014], at(u * (w / 2 - 0.05), v * (h / 2 - 0.07) + (0.2 * s if v < 0 else 0), 0.05 + 0.004 * i), [118, 54, 190], 'SmoothPlastic', noShadow=True, rot=[0, yaw, roll + r + (k * 3 + i * 5) % 9 - 4]))
+        M['street_posters_' + name] = o
     sh = 2.0 * 322 / 1000
     M['poster_strip'] = [P('Block', [PW / 0.96, sh / 0.92, 0.004], [0, 0, -0.01], [240, 232, 212], transp=1, noShadow=True, text={'text': '', 'image': A + 'strip_ren.png', 'bg': None, 'res': 900}), P('Block', [PW - 0.04, sh * 0.8, 0.006], [0, -0.055, 0.006], [232, 222, 200])]
     M['tape_strip'] = [P('Sculpt', [1, 1, 1], [0, 0, 0], PURPLE, 'SmoothPlastic', ref='tape_strip', refI=0, noShadow=True)]

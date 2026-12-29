@@ -767,3 +767,15 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 
 ## Session: story 15 "Missing Posters" (script)
 - **The user's average watch time is 1:15** (Dec 2026), said right after a 2:40 script. Put the twist BEFORE 1:15 and keep standalone stories near 1:30 unless the user wants them longer; the old 2:36 default was the other channels' average.
+- "Approved, start making the cast prop and locations immediately" = build cast, props AND places in one go and show them together; no stop in between.
+
+### Story 15, cast + props + places
+- **Night rooms looked flat, milky and not scary, with black cracks in the hair:** the soft light on the camera (`fill`, 1 by default) burned everything out. Night presets need `fill` 0.1-0.2, `vol` under 1 and `volLamp` about 0.4 in small rooms. Do this first in every horror story.
+- Real house, real rooms (bedroom upstairs behind the real window, porch roof outside): shots through the window from both sides work without tricks (`house.py`).
+- What is taped to a window must be an OPAQUE picture behind a CLEAR pane (SmoothPlastic, transp 0.9): see-through pictures vanish behind `Glass`, and `Glass` blurs text.
+- Lenses in glasses hide the eyes (glass drops the face decal): rims only.
+- Light painted wood: SmoothPlastic, not Wood (the grain stretches into stripes on long trims and ceilings).
+- Hundreds of posters / tiles: one prop with a list of spots, small shared pictures (one texture per picture), flat blocks instead of sculpted tape.
+- Two posters round a thin pole cross at the corners: hang them at different heights.
+- A group of N in a narrow room: camera high in a corner, wide lens (94), everyone in rows; check that all N heads are in the picture.
+- Map generators call `fix_zfighting(K.parts)` before `K.save()`; leave roof tiles out of it and stagger them by hand. Ignore scan hits that face straight down.

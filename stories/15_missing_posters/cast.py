@@ -41,7 +41,7 @@ def robe(c, belt, length=1.5, cuff=None):
 def pyjamas(fab, trim, pocket=True):
     """a pyjama jacket: collar, piping, buttons, breast pocket"""
     return coat(fab, length=2.0, open_w=0.05) + sleeves(fab, 1.86, cuff=trim, cuff_h=0.12) + flat_collar(trim) + buttons(trim, 0.0, [0.35, 0.0, -0.35, -0.7], z=-0.64, size=0.13) \
-        + ([_p('torso', [0.48, 0.44, 0.05], [0.55, 0.22, -0.61], fabric=fab), _p('torso', [0.48, 0.07, 0.06], [0.55, 0.44, -0.615], c=trim)] if pocket else []) + leg_cuffs(trim, y=-0.62, h=0.1)
+        + ([_p('torso', [0.48, 0.44, 0.05], [0.55, 0.22, -0.61], fabric=fab), _p('torso', [0.5, 0.07, 0.07], [0.55, 0.45, -0.622], c=trim)] if pocket else []) + leg_cuffs(trim, y=-0.62, h=0.1)
 
 
 # ---- SHERIFF BARLOW: the nicest man in town. Long brown duster, gold star, perfect hair. He always carries his big brown hat and never puts it on
@@ -51,10 +51,10 @@ COAT = [74, 47, 30]
 barlow = {"name": "Sheriff Barlow", "role": "the nicest man in town; guards your door all night, holding his big brown hat; he is what takes people: the hat has no bottom", "skin": [230, 180, 146], "faceStyle": "barlow15", "face": "smile",
           "hair": "sheriff_wave", "hairColor": [92, 60, 40], "hairColor2": [176, 164, 154],
           "shirt": {"style": "long", "color": KHAKI}, "pants": {"style": "pants", "color": [62, 50, 44]}, "num": None,
-          "layers": [_p('torso', [0.12, 1.9, 0.04], [0, 0.0, -0.52], c=[186, 154, 104])] + buttons([240, 226, 190], 0.0, [0.55, 0.2, -0.15, -0.5], z=-0.55, size=0.09) + [q for q in flat_collar([220, 192, 142])]
+          "layers": [_p('torso', [0.12, 1.9, 0.04], [0, 0.0, -0.516], c=[186, 154, 104])] + buttons([240, 226, 190], 0.0, [0.55, 0.2, -0.15, -0.5], z=-0.55, size=0.09) + [q for q in flat_collar([220, 192, 142])]
           + [_p('torso', [0.2, 0.17, 0.09], [0, 0.84, -0.66], c=[40, 92, 96], shape='ball', shiny=True)] + [_p('torso', [0.045, 0.62, 0.04], [s * 0.075, 0.5, -0.61], rot=[0, 0, s * 6], c=[30, 24, 22]) for s in (-1, 1)] + [_p('torso', [0.07, 0.13, 0.06], [s * 0.115, 0.18, -0.61], rot=[0, 0, s * 6], c=[206, 210, 218], shiny=True) for s in (-1, 1)]     # bolo tie with a turquoise stone
           + [bw(0, 'torso', COAT), bw(1, 'torso', HAIDE), bw(3, 'hips', COAT), bw(5, 'torso', [236, 190, 72], shiny=True)] + sleeves(COAT, 1.86, cuff=HAIDE, cuff_h=0.3) + [bw(2, a, COAT) for a in ('rarm', 'larm')]
-          + [ring('torso', [42, 26, 18], -0.88, h=0.2, grow=-0.08, w=2.0, d=1.0), _p('torso', [0.5, 0.3, 0.07], [0, -0.88, -0.585], c=[236, 190, 72], shape='ball', shiny=True), _p('torso', [0.3, 0.17, 0.05], [0, -0.88, -0.625], c=[176, 130, 44], shape='ball', shiny=True)]       # the belt and its big buckle
+          + [ring('torso', [42, 26, 18], -0.88, h=0.2, grow=-0.06, w=2.0, d=1.0), _p('torso', [0.5, 0.3, 0.07], [0, -0.88, -0.585], c=[236, 190, 72], shape='ball', shiny=True), _p('torso', [0.3, 0.17, 0.05], [0, -0.88, -0.625], c=[176, 130, 44], shape='ball', shiny=True)]       # the belt and its big buckle
           + [bw(4, 'head', [150, 122, 98])] + [bw(k, leg, c, **kw) for leg in ('rleg', 'lleg') for k, c, kw in ((6, [124, 70, 36], {}), (7, [38, 24, 18], {}), (8, [206, 208, 214], {'shiny': True}))]
           + [_p('torso', [0.36, 0.5, 0.09], [0.6, 0.3, -0.7], c=[22, 20, 24]), _p('torso', [0.37, 0.05, 0.1], [0.6, 0.43, -0.7], c=[190, 40, 46]), _p('torso', [0.045, 0.42, 0.045], [0.82, 0.42, -0.71], c=[236, 190, 72], shiny=True)]      # the little black notebook and its pencil, out of the breast pocket
           + [tor('hips', [0.34, 0.34, 0.4], [-0.86, -0.12, -0.78], [0, 14, 0], [206, 210, 218], tube=0.05, shiny=True)] + [_p('hips', [0.075, 0.4, 0.03], [-0.86 + 0.09 * k, -0.44, -0.8 - 0.012 * k], rot=[8, 0, 14 * k], c=c, shiny=True) for k, c in ((-1, [214, 176, 84]), (0, [206, 210, 218]), (1, [170, 110, 60]))],      # everybody's keys
@@ -97,7 +97,7 @@ goldie = {"name": "Goldie", "role": "Ren's big sister; disappeared two years ago
           + [ring('torso', [92, 58, 36], -0.9, h=0.16, grow=0.03, w=2.0, d=1.0), _p('torso', [0.26, 0.2, 0.06], [0, -0.9, -0.61], c=[206, 210, 218], shiny=True)]
           + [ring('rleg', PURPLE, 0.06, h=0.36, grow=-0.06), ring('rleg', PURPLE_D, -0.12, h=0.1, grow=-0.04), _p('lleg', [0.5, 0.32, 0.03], [0.1, 0.3, -0.52], rot=[0, 0, -9], c=SKIN_G), _p('lleg', [0.62, 0.05, 0.03], [0.1, 0.46, -0.53], rot=[0, 0, -7], c=[210, 214, 226]), _p('lleg', [0.58, 0.05, 0.03], [0.1, 0.14, -0.53], rot=[0, 0, -11], c=[210, 214, 226])]
           + [ring('rleg', [206, 60, 52], -0.6, h=0.72, grow=0.0), ring('rleg', [240, 230, 214], -0.27, h=0.1, grow=0.06), ring('rleg', [240, 230, 214], -0.955, h=0.09, grow=0.09), _p('rleg', [1.08, 0.36, 0.3], [0, -0.77, -0.68], c=[206, 60, 52])]                  # one red rubber boot ...
-          + [ring('lleg', [70, 150, 86], -0.62, h=0.66, grow=0.0), ring('lleg', [250, 214, 90], -0.32, h=0.1, grow=0.06), ring('lleg', [250, 214, 90], -0.955, h=0.09, grow=0.09), _p('lleg', [1.08, 0.36, 0.3], [0, -0.77, -0.68], c=[70, 150, 86]), _p('lleg', [1.12, 0.12, 0.33], [0, -0.66, -0.685], c=PURPLE, shiny=True)]    # ... and one green one, taped
+          + [ring('lleg', [70, 150, 86], -0.62, h=0.66, grow=0.0), ring('lleg', [250, 214, 90], -0.32, h=0.1, grow=0.06), ring('lleg', [250, 214, 90], -0.955, h=0.09, grow=0.09), _p('lleg', [1.08, 0.36, 0.3], [0, -0.77, -0.68], c=[70, 150, 86]), _p('lleg', [1.12, 0.12, 0.33], [0, -0.69, -0.685], c=PURPLE, shiny=True)]    # ... and one green one, taped
           + [gw(1, 'torso', [190, 148, 102]), gw(2, 'torso', [246, 238, 216])] + [_p('torso', [0.17, 2.36, 0.05], [0.02, 0.02, -0.665], rot=[0, 0, 41], c=[92, 58, 36]), _p('torso', [0.17, 0.05, 1.42], [-0.78, 1.18, 0.02], c=[92, 58, 36])]
           + glasses(),
           "armSpread": 0.1, "scale": 0.98}
@@ -135,7 +135,7 @@ star = {"name": "The girl in the star pajamas", "skin": [122, 78, 54], "faceStyl
 star["faceStyle"] = "twing12"
 bath = {"name": "The man from the shower", "skin": [206, 150, 112], "faceStyle": "confident", "face": "shock", "hair": "shower_cap", "hairColor": [70, 46, 30], "shirt": {"style": "long", "color": WHITE}, "pants": {"style": "none"}, "num": None,
         "layers": robe([244, 246, 248], [120, 190, 214], length=1.2) + shoes([120, 190, 214], WHITE, h=0.18), "armSpread": 0.14, "scale": 1.05}
-mask = {"name": "The woman with cucumbers on her eyes", "skin": [250, 220, 200], "faceStyle": "lady", "face": "neutral", "hair": "towel_turban", "hairColor": [120, 60, 40], "shirt": {"style": "long", "color": [60, 168, 160]}, "pants": {"style": "none"}, "num": None,
+mask = {"name": "The woman with the cucumbers", "skin": [250, 220, 200], "faceStyle": "lady", "face": "neutral", "hair": "towel_turban", "hairColor": [120, 60, 40], "shirt": {"style": "long", "color": [60, 168, 160]}, "pants": {"style": "none"}, "num": None,
         "layers": robe([60, 168, 160], [250, 214, 150], length=1.56) + shoes([250, 148, 160], WHITE, h=0.22) + [_p('head', [0.27, 0.05, 0.27], [s * 0.235, 0.16, -0.575], rot=[90, 0, s * 22], c=[60, 128, 56], shape='cyl') for s in (-1, 1)] + [_p('head', [0.235, 0.05, 0.235], [s * 0.237, 0.16, -0.585], rot=[90, 0, s * 22], c=[206, 236, 160], shape='cyl') for s in (-1, 1)], "armSpread": 0.14, "scale": 0.98}
 PLD = {'color': [190, 50, 56], 'color2': [40, 60, 110], 'pattern': 'plaid'}
 gamer = {"name": "The gamer", "skin": [104, 68, 48], "faceStyle": "leo9", "face": "neutral", "hair": "twists_phones", "hairColor": [28, 22, 22], "hatColor": [70, 210, 160], "shirt": {"style": "long", "color": [92, 96, 110]}, "pants": {"style": "pants", **PLD}, "num": None,
@@ -147,7 +147,7 @@ teach = {"name": "The teacher", "skin": [176, 118, 82], "faceStyle": "lady12", "
 SKY, NAVY = [150, 190, 226], [36, 50, 88]
 HEART = {'color': [250, 246, 246], 'color2': [226, 60, 80], 'pattern': 'polka'}
 mail = {"name": "The mailman", "skin": [250, 214, 184], "faceStyle": "mail12", "face": "shock", "hair": "mail_cap", "hairColor": [196, 110, 50], "hatColor": NAVY, "shirt": {"style": "long", "color": SKY}, "pants": {"style": "none"}, "num": None,
-        "layers": flat_collar([170, 206, 238]) + tie(NAVY, z=-0.6) + sleeves(SKY, 1.86, cuff=NAVY, cuff_h=0.1) + [_p(leg, [1.14, 0.9, 1.14], [0, 0.53, 0], fabric=HEART) for leg in ('rleg', 'lleg')] + [_p(leg, [1.08, 0.8, 1.08], [0, -0.56, 0], c=[50, 50, 58]) for leg in ('rleg', 'lleg')] + [ring(leg, [226, 60, 80], -0.18, h=0.07, grow=-0.02) for leg in ('rleg', 'lleg')], "armSpread": 0.08, "scale": 1.0}
+        "layers": flat_collar([170, 206, 238]) + tie(NAVY, z=-0.6) + sleeves(SKY, 1.86, cuff=NAVY, cuff_h=0.1) + [_p(leg, [1.14, 0.9, 1.14], [0, 0.53, 0], fabric=HEART) for leg in ('rleg', 'lleg')] + [_p(leg, [1.08, 0.78, 1.08], [0, -0.59, 0], c=[50, 50, 58]) for leg in ('rleg', 'lleg')] + [ring(leg, [226, 60, 80], -0.18, h=0.07, grow=-0.02) for leg in ('rleg', 'lleg')], "armSpread": 0.08, "scale": 1.0}
 TEN = {'nana': nana, 'gramps': gramps, 'dino': dino, 'star': star, 'bath': bath, 'mask': mask, 'gamer': gamer, 'barber': barber, 'teach': teach, 'mail': mail}
 for v in TEN.values():
     v['role'] = 'one of the ten people who fall out of the hat'

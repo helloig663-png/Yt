@@ -104,6 +104,8 @@ if __name__ == '__main__':
     for k, (n, (name, when, where)) in enumerate(who.items()):
         p = poster(n, name, when, where, 'SHERIFF BARLOW', seed=k + 3)
         t = tear(p, k + 20); t.save(OUT + f'poster_{n}.png'); t.resize((t.width // 2, t.height // 2), Image.LANCZOS).save(OUT + f'poster_{n}_s.png')
+        if n not in ('ren', 'goldie_past'):
+            p.resize((500, 780), Image.LANCZOS).save(OUT + f'poster_{n}_whole.png')      # as Goldie made them, with the line that matters
         if n == 'ren':
             p.save(OUT + 'poster_ren_whole.png'); b = Image.new('RGBA', t.size, (232, 222, 200, 255)); b.putalpha(t.getchannel('A')); b.transpose(Image.FLIP_LEFT_RIGHT).resize((500, 644)).save(OUT + 'poster_back.png'); tear(p, k + 20, top=False).save(OUT + 'strip_ren.png')
     poster('barlow', 'SHERIFF BARLOW', "FRIDAY, 9 O'CLOCK", "IN REN'S BEDROOM", 'REN', seed=40).save(OUT + 'poster_barlow_whole.png')
@@ -125,7 +127,7 @@ if __name__ == '__main__':
     S = 1024; yy, xx = np.mgrid[0:S, 0:S]; x, y = (xx - S / 2) / (S / 2), (yy - S / 2) / (S / 2); r = np.hypot(x, y) + 1e-6; a = np.arctan2(y, x)
     dep = 1 / np.clip(r, 0.04, 1)                                                      # how deep the wall is that you see there
     sp = 0.5 + 0.5 * np.sin(a * 2 + 5.2 * np.log(dep) * 2 + 0.2 * np.sin(a * 5)); lit = np.clip(r - 0.1, 0, 1) ** 1.9
-    c = np.stack([(66 + 66 * sp) * lit, (38 + 42 * sp) * lit, (24 + 26 * sp) * lit], -1) + np.stack([26 * np.exp(-(r / 0.3) ** 2), 12 * np.exp(-(r / 0.3) ** 2), 52 * np.exp(-(r / 0.3) ** 2)], -1)
+    c = np.stack([(44 + 44 * sp) * lit, (24 + 26 * sp) * lit, (15 + 16 * sp) * lit], -1) + np.stack([26 * np.exp(-(r / 0.3) ** 2), 12 * np.exp(-(r / 0.3) ** 2), 52 * np.exp(-(r / 0.3) ** 2)], -1)
     v = Image.fromarray(np.clip(c, 0, 255).astype('uint8')); d = ImageDraw.Draw(v)
     for k in range(10):
         t, q = k * 2.4, 40 + 13 * k; X, Y = S / 2 + q * math.cos(t), S / 2 + q * math.sin(t); d.ellipse((X - 5, Y - 5, X + 5, Y + 5), fill=(255, 226, 160))
