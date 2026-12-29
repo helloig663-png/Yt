@@ -26,7 +26,7 @@ TOWN, REN = pr('street_posters_town', (0, 0, 0)), pr('street_posters_ren', (0, 0
 CURT = {'curtL': {'scale': [0.34, 1, 1]}, 'curtR': {'scale': [0.34, 1, 1]}}
 WINDOW, BROKEN = pr('ren_window', WIN), pr('ren_window_broken', WIN, limbs=CURT)
 DOORP = pr('ren_door', DOOR)
-CLK = lambda t: pr(f'clock_{t}', CLOCK, 170)
+CLK = lambda t: pr(f'clock_{t}', CLOCK, 170, glow={'color': [255, 70, 36], 'i': 1.0, 'r': 6, 'y': 0.9, 'halo': 0})      # its red digits light the wall
 HAT = lambda who='barlow', **k: hold('big_hat', who, 'torso', [0, -1.5, -1.5], [10, 0, 0], 0.92, **k)
 HP = HOLD['barlow']['pose']
 UP, GR, SW = U - 0.2, 0.8, 0.15                                                       # actor heights: upstairs, ground floor, sidewalk

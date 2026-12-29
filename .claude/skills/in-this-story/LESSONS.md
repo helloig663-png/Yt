@@ -779,3 +779,6 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Two posters round a thin pole cross at the corners: hang them at different heights.
 - A group of N in a narrow room: camera high in a corner, wide lens (94), everyone in rows; check that all N heads are in the picture.
 - Map generators call `fix_zfighting(K.parts)` before `K.save()`; leave roof tiles out of it and stagger them by hand. Ignore scan hits that face straight down.
+- **User rule: "make sure there's no unnecessary blank in the script, it kinda wasted my tokens"** (ElevenLabs counts every character): give the voiceover script as ONE block in a code box: single spaces, no line breaks, no blank lines, no trailing space, nothing else in the box. Clean it with `' '.join(text.split())`.
+- "I want them to have their own light": everything that glows (stars on the ceiling, string lights, a clock's digits) must really light what is round it: a soft halo picture + a weak real light (i 0.4-1; 2 and more burns a small room out).
+- Glow stars must be star-shaped (squares read as strange lamps).

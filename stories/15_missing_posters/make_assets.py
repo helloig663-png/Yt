@@ -133,6 +133,9 @@ if __name__ == '__main__':
         t, q = k * 2.4, 40 + 13 * k; X, Y = S / 2 + q * math.cos(t), S / 2 + q * math.sin(t); d.ellipse((X - 5, Y - 5, X + 5, Y + 5), fill=(255, 226, 160))
     v = ImageChops.screen(v, v.filter(ImageFilter.GaussianBlur(10))); m = Image.new('L', (S, S), 0); ImageDraw.Draw(m).ellipse((2, 2, S - 2, S - 2), fill=255); v.putalpha(m); v.save(OUT + 'void.png')
 
+    y, x = np.mgrid[0:256, 0:256]; r = np.hypot(x - 127.5, y - 127.5) / 127.5; a = np.clip(1 - r, 0, 1) ** 2.4 * 150                    # the pool of light round a glowing star, on the ceiling
+    for n, c in (('halo_star', (170, 255, 150)), ('halo_warm', (255, 190, 110))):
+        Image.fromarray(np.dstack([np.full((256, 256), v) for v in c] + [a]).astype('uint8'), 'RGBA').save(OUT + n + '.png')
     # the sheriff's little black notebook: tonight's name
     n = Image.new('RGB', (900, 1200), (240, 232, 208)); d = ImageDraw.Draw(n)
     for y in range(150, 1180, 84):

@@ -67,7 +67,7 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
    - Doors really open on their hinges (`shop_door`, `door(t)` helper) and the bell above them rings with a loud `shopbell`.
    - Anything glowing needs a halo (the engine has no bloom) and glass must not hide it; any price tag / sign faces the camera.
 
-5. **Ask for the voiceover:** "Send the voiceover." Give the narration as **one block with no blank lines** for
+5. **Ask for the voiceover:** "Send the voiceover." Give the narration as **one block with no blank lines, no double spaces, no line breaks (user rule: extra blanks cost them credits), in a code box** for
    ElevenLabs Adam (`pNInz6obpgDQGcFmaJgB`). The user only provides the voice; you add every SFX and the music.
 
 5b. **Check the voiceover against the script before anything else (user rule).** As soon as the user sends the voice,

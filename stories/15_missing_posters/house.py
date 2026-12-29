@@ -177,6 +177,7 @@ def bedroom(K):
     B((5.7, 0.55, 0.97), (x, U + 8.1, z), CREAM, name='DoorCasing'); B((4.4, 0.06, 0.9), (x, U + 0.03, z), WAL, name='Threshold')
     # stars painted on the wallpaper, planets on strings, paper stars that glow in the dark
     R = random.Random(8)
+    star = lambda r, spin: [[round(r * (1 if i % 2 == 0 else 0.45) * sin(spin + i * math.pi / 5), 4), round(r * (1 if i % 2 == 0 else 0.45) * cos(spin + i * math.pi / 5), 4)] for i in range(10)]      # a real five-pointed star
     for k in range(46):
         side = k % 3; y = U + R.uniform(3.7, 9.0); s = R.uniform(0.1, 0.22)
         if side == 0:
@@ -187,10 +188,17 @@ def bedroom(K):
             px, pz, yaw = R.uniform(X0 + 0.6, X1 - 0.6), Z0 + 0.012, 0
             if DOOR[0] - 2.9 < px < DOOR[0] + 2.9:
                 continue
-        for r in (0, 45):
-            B((s * 1.5, s * 1.5, 0.012), (px, y, pz), (250, 226, 170), 'SmoothPlastic', rot=(0, yaw, r) if side == 2 else (r, yaw, 0), name='WallStar', noShadow=True)
-    for k in range(34):
-        s = R.uniform(0.14, 0.34); B((s, 0.02, s), (R.uniform(X0 + 0.6, X1 - 0.6), C - 0.02, R.uniform(Z0 + 0.6, Z1 - 0.6)), (190, 255, 170), 'Neon', rot=(0, R.uniform(0, 90), 0), name='GlowStar', noShadow=True)
+        K.add('Extrude', (0.03, 1, 1), (px, y, pz), (250, 226, 170), 'SmoothPlastic', rot=(0, 90 if side == 2 else 0, 0), name='WallStar', noShadow=True, bevel=0, profile=star(s * 1.25, R.uniform(-0.3, 0.3)))
+    spots = []
+    while len(spots) < 26:                                                            # spread out: no two stars on top of each other
+        q = (R.uniform(X0 + 0.9, X1 - 0.9), R.uniform(Z0 + 0.9, Z1 - 1.6))
+        if all(math.hypot(q[0] - a, q[1] - b) > 2.1 for a, b in spots):
+            spots.append(q)
+    zone = [X0 - 4, X1 + 4, Z0 - 2, Z1 + 6]
+    for k, (sx, sz) in enumerate(spots):                                              # stars that glow in the dark: each one lights the ceiling round it, nine of them really light the room
+        s = 0.46 if k % 3 == 0 else R.uniform(0.2, 0.34)
+        K.add('Extrude', (0.05, 1, 1), (sx, C - 0.05, sz), (176, 255, 150), 'Neon', rot=(0, 0, 90), name='GlowStar', noShadow=True, bevel=0, profile=star(s, R.uniform(0, 1.2)), **({'light': {'color': [150, 255, 140], 'i': 0.42, 'r': 10, 'zone': zone}} if k % 3 == 0 else {}))
+        B((s * 7, s * 7, 0.004), (sx, C - 0.012 - 0.0011 * k, sz), (170, 255, 150), 'SmoothPlastic', rot=(-90, 0, 0), name='StarHalo', transp=1, noShadow=True, text={'text': '', 'image': A + 'halo_star.png', 'bg': None, 'res': 256, 'glow': 0.4})
     for px, pz, d, c, h in ((-9.6, -34.4, 1.3, (226, 150, 80), 2.6), (-7.9, -33.6, 0.8, (90, 150, 210), 3.3), (-10.9, -36.0, 0.9, (200, 90, 80), 3.5)):
         K.add('Ball', (d, d, d), (px, C - h, pz), c, name='Planet'); K.vcyl(px, C - h + d / 2 - 0.02, pz, h - d / 2 + 0.02, 0.03, (230, 230, 230), name='String')
     K.add('Torus', (2.3, 2.3, 0.6), (-9.6, C - 2.6, -34.4), (240, 210, 150), name='PlanetRing', rot=(74, 14, 0), tube=0.05)
@@ -260,7 +268,7 @@ def bedroom(K):
         B((0.8, 0.8, 0.8), (px, U + py, pz), c, rot=(0, r, 0), name='ToyBlock')
     for k in range(17):
         u = k / 16; px, py = -8.6 + 7.2 * u, U + 9.15 - 0.55 * (1 - (2 * ((u * 4) % 1) - 1) ** 2)
-        K.add('Ball', (0.15, 0.2, 0.15), (px, py, Z1 - 0.3), ((255, 206, 120), (255, 170, 110))[k % 2], 'Neon', name='FairyLight', noShadow=True)
+        K.add('Ball', (0.15, 0.2, 0.15), (px, py, Z1 - 0.3), ((255, 206, 120), (255, 170, 110))[k % 2], 'Neon', name='FairyLight', noShadow=True, **({'light': {'color': [255, 180, 100], 'i': 0.7, 'r': 8, 'zone': zone}} if k % 4 == 2 else {}))
     K.dust([-5, U + 4.5, -37], [6.5, 3.6, 6], 90)
 
 
