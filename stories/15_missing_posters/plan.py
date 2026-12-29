@@ -22,17 +22,17 @@ clear(t); pplace(t, 'po_mail', FZ_, yaw=180)
 T3 = S(2) - 0.06
 for k_ in range(6):                                                       # day, night, day, night: three days in one second
     q_ = t + (T3 - t) * k_ / 6; light(q_, 'postnight' if k_ % 2 else 'postday'); lamps(q_, k_ % 2); fx(q_, 'tick')
-shot('S02 Three days before (the same poster: the sun and the moon race over it three times)', t, cam([20.4, 5.0, -2.2], [19.0, 5.3, -8.2]), cam([19.4, 5.1, -3.6], [19.0, 5.25, -8.2]), fov=(56, 52), ease='linear')
+shot('S02 Three days before (the same poster: the sun and the moon race over it three times)', t, cam([20.4, 5.0, -2.2], [19.0, 4.85, -8.2]), cam([19.4, 5.1, -3.0], [19.0, 4.8, -8.2]), fov=(56, 52), ease='linear')
 
 # ================================================================ 2. Your face, your name, and the exact time you'll be gone.
 t = T3
 light(t, 'postday'); lamps(t, 0); fx(t, 'thunk')
 PC_ = lambda y, d, x=19.0: cam([x, y + 0.06, HPZ + 0.52 + d], [19.0, y, HPZ + 0.5])
-shot('S03 Your face', t, PC_(5.42, 4.9, 19.2), PC_(5.42, 4.3, 19.05), fov=(42, 40), ease='drift')
+shot('S03 Your face', t, PC_(5.75, 4.9, 19.2), PC_(5.72, 4.3, 19.05), fov=(42, 40), ease='drift')
 t = W(2, 'your', 1) - 0.05; fx(t, 'thunk'); kick(t, 0.12, 0.15)
-shot('S03b ...your name', t, PC_(4.72, 4.7, 18.9), PC_(4.7, 4.2, 18.95), fov=(42, 38), ease='drift')
+shot('S03b ...your name', t, PC_(4.45, 4.8, 18.9), PC_(4.45, 4.4, 18.95), fov=(42, 38), ease='drift')
 t = W(2, 'and') - 0.05; fx(t, 'thunk'); fx(t + 0.3, 'tick'); fx(t + 0.6, 'tick'); fx(t + 0.9, 'tick'); fx(W(2, 'gone') - 0.05, 'womp')
-shot("S03c ...and the exact time you'll be gone (LAST SEEN: MONDAY, 9 O'CLOCK)", t, PC_(4.5, 5.0, 19.05), PC_(4.4, 4.5, 19.0), fov=(42, 38), ease='inout')
+shot("S03c ...and the exact time you'll be gone (LAST SEEN: MONDAY, 9 O'CLOCK)", t, PC_(4.4, 5.0, 19.05), PC_(4.38, 4.6, 19.0), fov=(42, 38), ease='inout')
 
 # ================================================================ 3. Nobody knows who hangs them.
 t = S(3) - 0.05
@@ -106,7 +106,7 @@ ps(t, 1.0, 'dust', [-6.0, U + 3, -37.4], n=60, box=[1, 2, 0.6])
 shot('S09b ...disappeared (the same picture without her)', t, cam([-4.0, U + 5.2, -31.0], [-4.2, U + 3.7, -37.4]), cam([-4.1, U + 5.0, -31.6], [-4.0, U + 3.7, -37.4]), fov=(62, 57), ease='drift')
 t = W(9, 'two') - 0.05
 clear(t); pplace(t, 'po_goldie_past', FX_, yaw=270); fx(t, 'wind')
-shot('S09c ...two years ago (her poster on the pole)', t, cam([25.2, 5.4, -7.0], [19.5, 5.1, -8.6]), cam([24.4, 5.3, -7.8], [19.5, 5.15, -8.6]), fov=(46, 42), ease='drift')
+shot('S09c ...two years ago (her poster on the pole)', t, cam([25.2, 5.0, -7.0], [19.5, 4.45, -8.6]), cam([24.6, 5.0, -7.8], [19.5, 4.4, -8.6]), fov=(46, 42), ease='drift')
 
 # ================================================================ 10. Mom still says, "You only hang a missing poster for someone you want back."
 t = S(10) - 0.05
@@ -138,13 +138,13 @@ shot('S11c ...was covered in my face (he stands in front of a shop: a wall of hi
 t = S(12) - 0.05
 clear(t); street(t, None); pplace(t, 'po_ren', FX_, yaw=270); fx(t, 'thunk'); kick(t, 0.2, 0.2); fx(W(12, 'Ren') - 0.04, 'thunk')
 QX = lambda y, d, z=-8.6: cam([HPX + 0.52 + d, y + 0.05, z], [19.5, y, -8.6])
-shot('S12 "Missing: Ren." (from the red word down to his picture and his name)', t, QX(5.9, 4.6, -8.3), QX(5.1, 4.6, -8.5), fov=(44, 44), ease='inout')
+shot('S12 "Missing: Ren." (from the red word down to his picture and his name)', t, QX(5.8, 4.7, -8.3), QX(4.4, 4.7, -8.5), fov=(44, 44), ease='out')
 t = S(13) - 0.05
 put(t, 'ren', 22.4, -8.7, 90, SW, 'scared', neckX=0.05); fx(t, 'heartbeat')
 shot('S12b Last seen... (his face, reading it)', t, cam([19.7, 5.5, -7.0], A('ren', 4.5)), cam([19.9, 5.2, -7.6], A('ren', 4.55)), fov=(54, 48), ease='drift')
 t = W(13, 'Friday') - 0.05; place(t, 'ren', OFF[0], OFF[1], 0)
 fx(t, 'thunk'); fx(W(13, 'nine') - 0.03, 'tick'); fx(W(13, 'in') - 0.03, 'thunk'); fx(W(13, 'bedroom') - 0.03, 'womp')
-shot("S12c Friday, nine o'clock, in his bedroom (slowly into the red lines)", t, QX(4.7, 5.0, -8.4), QX(4.45, 4.3), fov=(42, 38), ease='in')
+shot("S12c Friday, nine o'clock, in his bedroom (slowly into the red lines)", t, QX(4.45, 5.0, -8.4), QX(4.38, 4.6), fov=(42, 38), ease='in')
 
 # ================================================================ 14-15. On Friday night, Sheriff Barlow stood outside my door. "Don't you worry, son."
 t = S(14) - 0.05
@@ -188,7 +188,7 @@ t = S(18) - 0.03
 clear(t); curtains(t, 0.34); lit(t, 'moon', [-3.6, 18.4, -34.2]); PZ_ = -30.12
 put(t, 'ren', -7.7, -35.2, 200, UP, 'shock', rSx=0.7, lSx=0.7)
 pplace(t, 'pw_ren', [-5.0, 12.8, PZ_], yaw=0, scale=0.98); pmove(t + 0.12, 'pw_ren', [-5.0, 15.25, PZ_], 0.5, ease='out')
-place(t, 'goldie', -5.0, -28.72, 0, 9.4); face(t, 'goldie', 'neutral'); pose(t, 'goldie', S(19) - 0.06 - t, 0.01, rSx=2.3, rSz=0.05, lSx=2.2, lSz=-0.05); glide(t + 0.12, 0.5, 'goldie', lambda u: (-5.0, -28.72, 0, 9.4 + 1.2 * (1 - (1 - u) ** 2)))
+place(t, 'goldie', -5.0, -28.72, 0, 8.0); face(t, 'goldie', 'neutral'); pose(t, 'goldie', S(19) - 0.06 - t, 0.01, rSx=2.3, rSz=0.05, lSx=2.2, lSz=-0.05); glide(t + 0.12, 0.5, 'goldie', lambda u: (-5.0, -28.72, 0, 8.0 + 2.6 * (1 - (1 - u) ** 2)))
 fx(t + 0.1, 'rustle')
 for k_, q_ in enumerate((W(18, 'taping'), W(18, 'poster'), W(18, 'glass'))):
     fx(q_, 'rip'); fx(q_ + 0.1, 'thunk'); act(q_, 'anim', actor='goldie', name='pose', d=0.3, pose=dict(rSx=2.3, rSz=0.05 + 0.12 * (-1) ** k_, lSx=2.2, lSz=-0.05), ramp=0.08)
@@ -208,7 +208,7 @@ put(t, 'ren', -4.6, -33.2, 178, UP, 'scared', neckX=0.03); place(t, 'goldie', OF
 shot('S20 It was mine (his face past the back of the paper)', t, cam([-1.9, 17.2, -26.4], A('ren', 4.75)), cam([-2.5, 16.9, -27.4], A('ren', 4.75)), fov=(40, 34), ease='drift')
 t = W(20, 'but') - 0.05
 place(t, 'ren', OFF[0], OFF[1], 0); hide(t, 'lt_moon'); lit(t, 'paper', [-4.2, 17.4, -34.4]); fx(W(20, "wasn't") - 0.05, 'magic')
-shot("S20b ...but this one wasn't torn (the poster in the moonlight; its lower end is still behind the sill)", t, cam([-5.6, 16.4, -35.8], [-5.0, 15.7, -30.1]), cam([-5.3, 16.2, -34.6], [-5.0, 15.6, -30.1]), fov=(44, 40), ease='drift')
+shot("S20b ...but this one wasn't torn (the poster in the moonlight; its lower end is still behind the sill)", t, cam([-5.6, 16.0, -36.2], [-5.0, 15.0, -30.1]), cam([-5.3, 15.8, -35.2], [-5.0, 14.9, -30.1]), fov=(44, 40), ease='drift')
 
 # ================================================================ 21-22. For the first time, I could read the bottom line. "Last seen with: Sheriff Barlow."
 t = S(21) - 0.05
@@ -447,10 +447,10 @@ shot('S43 The next day, there was one last poster on our street (the clean stree
 t = S(44) - 0.05
 clear(t); pplace(t, 'pw_barlow', LP, yaw=0); lit(t, 'street', [1.4, 7.6, 1.6]); fx(t, 'thunk'); fx(W(44, 'Sheriff') - 0.03, 'thunk')
 QZ = lambda y, d, x=0.0: cam([x, y + 0.05, 8.14 - d], [0, y, 8.14])
-shot('S44 "Missing: Sheriff Barlow." (his picture, his name)', t, QZ(5.9, 5.0, -0.4), QZ(5.4, 4.8, -0.2), fov=(44, 44), ease='inout')
+shot('S44 "Missing: Sheriff Barlow." (his picture, his name)', t, QZ(6.0, 5.0, -0.4), QZ(5.95, 4.7, -0.2), fov=(44, 44), ease='inout')
 t = S(45) - 0.05
 fx(t, 'thunk'); fx(W(45, 'Ren') - 0.05, 'ding'); kick(W(45, 'Ren') - 0.03, 0.2, 0.2)
-shot('S45 "Last seen with: Ren." (down to the purple name)', t, QZ(4.85, 4.9, 0.2), QZ(4.35, 4.5, 0.05), fov=(42, 38), ease='inout')
+shot('S45 "Last seen with: Ren." (down to the purple name)', t, QZ(4.25, 5.0, 0.2), QZ(4.2, 4.6, 0.05), fov=(42, 38), ease='inout')
 
 # ================================================================ 46-47. Mom was right. You only hang a missing poster for someone you want back.
 t = S(46) - 0.05
