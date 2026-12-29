@@ -214,11 +214,11 @@ shot("S20b ...but this one wasn't torn (the poster in the moonlight; its lower e
 t = S(21) - 0.05
 fx(t, 'riser'); tl_ = W(21, 'read') - 0.06
 pmove(tl_, 'pw_ren', [-5.0, 15.63, PZ_], S(22) - tl_ - 0.02, ease='inout'); fx(tl_, 'rustle'); fx(tl_ + 0.5, 'heartbeat')
-shot('S21 For the first time, I could read the bottom line (it is pushed up: the edge of the paper comes out from behind the sill)', t, cam([-5.0, 15.7, -35.9], [-5.0, 15.3, -30.1]), cam([-5.0, 15.6, -35.5], [-5.0, 15.2, -30.1]), fov=(42, 40), ease='drift')
+shot('S21 For the first time, I could read the bottom line (it is pushed up: the edge of the paper comes out from behind the sill)', t, cam([-5.0, 15.5, -35.9], [-5.0, 14.95, -30.1]), cam([-5.0, 15.4, -35.5], [-5.0, 14.8, -30.1]), fov=(42, 40), ease='drift')
 t = S(22) - 0.05
 tn_ = W(22, 'Sheriff') - 0.12
 pmove(tn_, 'pw_ren', [-5.0, 16.42, PZ_], 0.14, ease='out'); fx(tn_ - 0.02, 'whoosh'); fx(tn_ + 0.1, 'sting'); fx(tn_ + 0.12, 'womp'); kick(tn_ + 0.1, 1.0, 0.5); fx(t, 'silence')
-shot('S22 "Last seen with..." (the black words; then the name jumps up)', t, cam([-5.0, 15.6, -35.5], [-5.0, 15.2, -30.1]), cam([-5.0, 15.5, -35.1], [-5.0, 15.35, -30.1]), fov=(40, 39), ease='drift')
+shot('S22 "Last seen with..." (the black words; then the name jumps up)', t, cam([-5.0, 15.4, -35.5], [-5.0, 14.8, -30.1]), cam([-5.0, 15.3, -35.1], [-5.0, 15.0, -30.1]), fov=(40, 39), ease='drift')
 
 # ================================================================ 23. Behind me, the door unlocked.
 t = S(23) - 0.05
@@ -282,7 +282,7 @@ t = S(30) - 0.05
 clear(t); light(t, 'bednight'); lit(t, 'hall', [-1.6, U + 6.4, -49.4]); lit(t, 'moon2', [-2.6, U + 7.0, -32.0])
 put(t, 'ren', -5.0, -33.0, 0, UP, 'scared', rSx=0.25, rSz=0.1, lSx=1.2, lSz=0.2, neckX=0.45, leanX=0.12); put(t, 'barlow_night', -5.0, -37.0, 180, UP, 'smile', rSx=2.3, rSz=-0.1, lSx=0.35, lSz=-0.2, neckX=-0.2)
 pplace(t, 'hatv', [-5.0, U + 4.8, -34.9], yaw=180, scale=1.05, pitch=0); pmove(t, 'hatv', [-5.0, U + 7.0, -33.9], 0.55, yaw=180, ease='out', pitch=0); fx(t, 'riser'); fx(W(30, 'lifted'), 'whoosh')
-shot('S30 He lifted the hat (from the side: the big man, the small boy against the window, the hat going up between them)', t, cam([1.8, U + 4.8, -31.6], [-5.0, U + 4.8, -35.0]), cam([1.2, U + 4.4, -31.6], [-5.0, U + 5.1, -34.9]), fov=(72, 72), ease='inout')
+shot('S30 He lifted the hat (from the side: the big man, the small boy against the window, the hat going up between them)', t, cam([1.8, U + 4.8, -31.6], [-5.0, U + 4.8, -34.6]), cam([1.2, U + 4.4, -31.6], [-5.0, U + 5.1, -34.4]), fov=(72, 72), ease='inout')
 t = W(30, 'over') - 0.05
 place(t, 'ren', OFF[0], OFF[1], 0); pplace(t, 'hatv', [-5.0, U + 8.4, -33.6], yaw=180, scale=1.05, pitch=-8); pmove(t, 'hatv', [-5.0, U + 5.9, -33.1], S(31) - t, yaw=180, ease='in', pitch=0); fx(t, 'heartbeat'); fx(t + 0.3, 'heartbeat')
 shot('S30b ...over my head (from his eyes: the dark opening comes down on us, the smile above it)', t, cam([-5.0, U + 4.4, -32.6], [-5.0, U + 8.2, -34.6]), cam([-5.0, U + 4.4, -32.7], [-5.0, U + 8.0, -34.2]), fov=(74, 70), ease='in', hand=0.1)
@@ -322,7 +322,7 @@ for k_ in range(5):                                                      # he bu
 kick(t, 0.6, 0.4)
 shot('S33 "The hat, Ren!" (she hangs on to him, her curls flying, shouting at us)', t, cam([-5.8, U + 6.9, -42.8], A('goldie', 4.6)), cam([-5.5, U + 7.1, -41.9], A('goldie', 4.7)), fov=(46, 40), ease='snap', hand=0.12)
 t = S(34) - 0.05
-put(t, 'barlow_night', BKX, BKZ, 176, UP, 'angry', rSz=1.7, lSz=-1.2, leanX=-0.16, neckX=-0.25); put(t, 'goldie', -4.7, -42.0, 178, UP + 3.0, 'angry', **RIDE); pplace(t, 'hat', [-6.3, U + 0.03, -33.7], yaw=20, scale=0.95); Pp(t, 'fade', 'hat', to=1, d=0.01); place(t, 'ren', -7.0, -36.6, 186, UP); face(t, 'ren', 'angry'); pose(t, 'ren', 2.0, 0.1, rSx=1.1, lSx=1.1, leanX=-0.5, neckX=0.35); fx(t + 0.2, 'whoosh')
+put(t, 'barlow_night', BKX, BKZ, 176, UP, 'angry', rSz=1.7, lSz=-1.2, leanX=-0.16, neckX=-0.25); put(t, 'goldie', -4.7, -42.0, 178, UP + 3.0, 'angry', **RIDE); pplace(t, 'hat', [-6.3, U + 0.25, -33.7], yaw=20, scale=0.95); Pp(t, 'fade', 'hat', to=1, d=0.01); place(t, 'ren', -7.0, -36.6, 186, UP); face(t, 'ren', 'angry'); pose(t, 'ren', 2.0, 0.1, rSx=1.1, lSx=1.1, leanX=-0.5, neckX=0.35); fx(t + 0.2, 'whoosh')
 pmove(t + 0.35, 'hat', [-6.9, U + 2.0, -34.7], 0.25, yaw=0, ease='out')
 shot('S34 "Put it on him!" (he snatches the hat from the rug, the fight behind him)', t, cam([-6.2, U + 2.2, -30.9], [-5.8, U + 3.5, -38.4]), cam([-5.9, U + 2.6, -31.0], [-5.7, U + 3.9, -38.4]), fov=(70, 66), ease='inout')
 
@@ -359,7 +359,7 @@ for k_ in range(3):
 hide(tb_, 'hatb'); pplace(tb_, 'hat', [-4.8, HY, -40.4], yaw=180, scale=1.12); fx(tb_, 'pop'); fx(tb_ + 0.02, 'gulp'); ps(tb_, 0.6, 'puff', [-4.8, HY - 0.4, -40.4], n=16); td_ = W(36, 'dropped') - 0.03
 shot('S36b ...boots last (two kicking boots sticking out of the hat, then: gone)', t, cam([-3.4, U + 4.4, -33.4], [-4.8, U + 6.4, -40.4]), cam([-3.7, U + 4.6, -34.4], [-4.8, U + 6.4, -40.4]), fov=(50, 46), ease='drift')
 t = W(36, 'and') - 0.05
-pplace(t, 'hat', [-4.8, HY, -40.4], yaw=180, scale=1.12); lands('hat', td_, [-4.8, HY, -40.4], [0.2, 0.0, 1.6], spin=(20, 60, 14), ground=U, half=0.02, rest=0.24, friction=0.5, life=1.1); fx(td_ + 0.62, 'thud'); fx(td_ + 0.9, 'thunk'); ps(td_ + 0.62, 1.0, 'puff', [-4.8, U + 0.3, -39.6], n=16)
+pplace(t, 'hat', [-4.8, HY, -40.4], yaw=180, scale=1.12); lands('hat', td_, [-4.8, HY, -40.4], [0.2, 0.0, 1.6], spin=(20, 60, 14), ground=U, half=0.42, rest=0.24, friction=0.5, life=1.1); fx(td_ + 0.62, 'thud'); fx(td_ + 0.9, 'thunk'); ps(td_ + 0.62, 1.0, 'puff', [-4.8, U + 0.3, -39.6], n=16)
 face(td_ + 0.7, 'ren', 'neutral'); fx(td_ + 0.9, 'silence')
 shot('S36c ...and the hat dropped to the floor (between the two of them; it wobbles and lies still)', t, cam([-3.6, U + 1.9, -31.8], [-4.8, U + 4.2, -40.0]), cam([-4.2, U + 1.5, -33.2], [-4.8, U + 1.3, -39.6]), fov=(56, 48), ease='inout')
 
@@ -431,7 +431,7 @@ put(t, 'ren', -7.12, -38.4, 270, UP, 'shock', **HOLDH); put(t, 'goldie', -1.88, 
 pplace(t, 'hatb', [-4.5, U + 4.35 + 1.5, -38.4], yaw=180, scale=1.05, roll=180); Pp(t, 'wobble', 'hatb', amp=8, d=0.9); fx(t, 'clink'); fx(t + 0.3, 'clink'); fx(t + 0.02, 'sting')
 tq_ = W(42, 'number') - 0.08
 act(W(42, 'stopped'), 'anim', actor='ren', name='pose', d=0.8, pose=dict(neckY=0.0, neckX=-0.15), ramp=0.1)
-hide(tq_, 'hatb'); pplace(tq_, 'hat', [-4.5, U + 4.35, -38.4], yaw=180, scale=1.05); pmove(tq_ + 0.02, 'hat', [-4.5, U + 0.03, -38.4], 0.2, yaw=180, ease='in'); fx(tq_, 'gulp'); fx(tq_ + 0.2, 'thud'); fx(tq_ + 0.22, 'stomp'); kick(tq_ + 0.2, 0.9, 0.4)
+hide(tq_, 'hatb'); pplace(tq_, 'hat', [-4.5, U + 4.35, -38.4], yaw=180, scale=1.05); pmove(tq_ + 0.02, 'hat', [-4.5, U + 0.4, -38.4], 0.2, yaw=180, ease='in'); fx(tq_, 'gulp'); fx(tq_ + 0.2, 'thud'); fx(tq_ + 0.22, 'stomp'); kick(tq_ + 0.2, 0.9, 0.4)
 for w_, s_ in (('ren', 1), ('goldie', -1)):
     act(tq_ + 0.17, 'anim', actor=w_, name='pose', d=2.0, pose=dict(rSx=0.75, lSx=0.75, leanX=-0.5), ramp=0.12); face(tq_ + 0.2, w_, 'angry' if w_ == 'goldie' else 'brace')
 ps(tq_ + 0.2, 1.0, 'puff', [-4.5, U + 0.3, -38.4], n=18)
