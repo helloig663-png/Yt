@@ -1673,6 +1673,10 @@ _s117.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '.
 from mp_props import add_models as _add_s15
 _add_s15(M, P)         # story 15 Missing Posters: the hat, the posters, purple tape, the bedroom window and door
 
+_s117.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'stories', '16_feelings_soup'))
+from soup_props import add_models as _add_s16
+_add_s16(M, P)         # story 16 Food Tastes Like the Cook's Feelings: the silver pot, five soups, trays, the gray machine, the vending machine, mop and bucket, the puppy, hospital things
+
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from zfight_fix import fix_zfighting

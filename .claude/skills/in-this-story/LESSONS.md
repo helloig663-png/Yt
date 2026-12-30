@@ -817,3 +817,11 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - So: rule understood by second 7, then at once people it happens to (the twins, the teacher), and Ren's own problem before second 18. No recap at the start, no list of rules, no second round of explaining. (Missing Posters explained the posters and the sheriff until second 20.)
 - The winners are warm, funny or magical ideas everybody gets at once (birthday, snowmen, a call from yourself). Horror and the series are the weakest so far (few videos: a hint, not proof).
 - **User rule: "After a . , or anything, don't blank":** in the script for the voice there is NO space after punctuation (`feeling.When the pizza guy got dumped,the whole town`). `python3 tools/voice_script.py script.txt <name>_voice.txt` makes it. Give it in ONE code box ("I also wanted it to be ready to copy": the box has the copy button), nothing else in the box. Warn once that a word glued to a dot could be read as "dot"; if the voice does that, only that spot gets its space back. Our own `script.txt` / `narration.txt` keep normal spaces for captions and matching.
+
+### Story 16, cast + props + places
+- Curls made of one spiral look like cereal rings: put a small blob in the middle of every curl.
+- Something that lies on hair (a net, a band) uses the hair's own field (`S.field(p)`) as its distance: it hugs it.
+- A pot on a stove: its rim must stay under the cook's chin (y about 4.3), or nobody can look into it: low stove, pot at 0.62.
+- `Marble` on walls draws cracks: SmoothPlastic for painted walls, Marble only for floors and china. `Metal` looks nearly black in dark rooms: SmoothPlastic grey for big machines and stoves.
+- Trays and bowls held in both hands: arms rSx 1.0-1.1, rSz -0.3 to -0.55, prop at torso y -0.35 to -0.5, z -1.7.
+- Seated people: the sole of a shoe shares a plane with the leg's end: `cast.py` puts it 0.008 below.

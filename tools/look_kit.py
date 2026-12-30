@@ -240,7 +240,7 @@ def footprint(p, ground=0.0):
     return [round(v, 2) for v in (p['pos'][0] - ex - 0.12, p['pos'][0] + ex + 0.12, p['pos'][2] - ez - 0.12, p['pos'][2] + ez + 0.12)]
 
 
-GRADES = ('none', 'academy', 'golden', 'recap', 'longago', 'crimson', 'arcane', 'tense', 'violet', 'erased', 'lonely', 'ember', 'auto')
+GRADES = ('none', 'academy', 'golden', 'recap', 'longago', 'crimson', 'arcane', 'tense', 'violet', 'erased', 'lonely', 'ember', 'autumn', 'dread', 'cozy', 'tears', 'auto')
 
 
 def story_looks(act, fx=None):

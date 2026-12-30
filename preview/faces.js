@@ -62,6 +62,15 @@ export const FACE_STYLES = {
   mom15: { eyes: 'oval', lashes: true, brows: 'arch', browColor: '#6a4426', lip: '#c4606a', lipFill: true, bags: true, freckles: true },                          // story 15 Mom: tired eyes, Goldie's freckles
   gent15: { eyes: 'lidded', brows: 'thick', browColor: '#3a2a20', nose: true, stubble: true, bags: true },                                                      // story 15, the missing: the barber
   tooth15: { eyes: 'sparkle', brows: 'thick', gap: true, blush: true, freckles: true, iris: '#7a4a24' },                                                       // story 15, the missing: the boy in the dinosaur pyjamas
+  rosa16: { eyes: 'oval', lashes: true, brows: 'arch', browColor: '#a8482a', lip: '#e0506a', lipFill: true, blush: true, dimples: true, mole: true },                  // story 16 Miss Rosa, the lunch lady
+  cobb16: { eyes: 'kind', brows: 'bushy', browColor: '#f2f2f4', wrinkles: true, nose: true, bags: true, dimples: true, blush: true },                                                               // story 16 Mr Cobb, the janitor (3D white eyebrows)
+  stone16: { eyes: 'small', brows: 'stern', browColor: '#5a5c64', glasses: 'square', glassColor: '#30323a', nose: true, wrinkles: true, noSmile: true },        // story 16 Principal Stone: never smiles
+  briggs16: { eyes: 'oval', brows: 'thick', browColor: '#b8602a', nose: true, cheeks: true, freckles: true, toothy: true, mSpace: 20 },                         // story 16 Coach Briggs (3D horseshoe mustache)
+  tyler16: { eyes: 'anime', brows: 'thick', iris: '#4a2c18', gap: true, dimples: true },                                                                        // story 16 Tyler: the gap in his grin
+  pizza16: { eyes: 'lidded', brows: 'thick', browColor: '#5a3a22', freckles: true, nose: true, stubble: true },                                                 // story 16 the pizza guy who got dumped
+  gran16: { eyes: 'kind', lashes: true, brows: 'thin', browColor: '#a88cc0', glasses: 'cateye', glassColor: '#e0559a', lip: '#e0408a', lipFill: true, wrinkles: true, dimples: true, blush: true },   // story 16 Grandma: pink cat-eye glasses
+  clown16: { eyes: 'oval', lashes: true, brows: 'arch', browColor: '#3a6ad0', shadow: 'rgba(60,130,235,0.75)', lip: '#e02a34', lipFill: true },                 // story 16 the clown (3D red nose)
+  mom16: { eyes: 'oval', lashes: true, brows: 'arch', browColor: '#3a2418', lip: '#c45a5a', lipFill: true, bags: true, dimples: true },                          // story 16 Mom: tired and kind, works nights
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
 // talk: 0 = the emotion's own mouth; 1..3 = talking mouth shapes (slightly open .. wide), eyes and brows keep the emotion

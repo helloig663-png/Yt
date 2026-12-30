@@ -1,3 +1,7 @@
 # Food Tastes Like the Cook's Feelings - status
 Genre fantasy (warm, magical), topic 2 of the list, user picked "2". About 2:20 on purpose (see the channel numbers in LESSONS.md).
 Script draft 1 (518 words, `script.txt` = `narration.txt`) sent, waiting for approval. Next: cast, props, places.
+
+Script draft 1 **APPROVED** ("Approved, now make the cast, props and places") -> build all three, then show them together.
+
+CAST, PROPS AND PLACES BUILT (30 Dec 2026), sheets sent, waiting for the user's OK. Next: "Send the voiceover." (`soup_voice.txt` = the script without blanks) -> vo_check against narration.txt -> stage -> render. The user wants to queue a title for the video after this one (not given yet).

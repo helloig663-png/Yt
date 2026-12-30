@@ -1,0 +1,1 @@
+[{"label": "THE LUNCH-O-MATIC", "prop": {"model": "lunch_machine", "scale": 1, "colors": {}}, "h": 9.4, "y": 0.0, "views": ["front", "3/4"], "dist": 17}, {"label": "THE VENDING MACHINE", "prop": {"model": "vending", "scale": 1, "colors": {}}, "h": 8.6, "y": 0.0, "views": ["front", "3/4"], "dist": 16}]
