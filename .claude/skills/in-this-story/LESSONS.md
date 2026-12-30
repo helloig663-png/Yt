@@ -800,3 +800,19 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - A hat (or anything with a drooping rim) rests on its LOWEST point: measure the sculpt before choosing `half` / the floor height.
 - Thumbnail: keep the face between 50 % and 75 % of the height (YouTube's buttons cover the bottom), arms down, 6+ repeats of the hook object behind.
 
+
+## What the channel's real numbers say (checked 30 Dec 2026, YouTube Analytics through the Windsor connector: free, last 30 days only)
+| video | length | views | watched |
+|---|---|---|---|
+| birthday song | 2:32 | 118,000 | 76 % |
+| call from tomorrow | 2:30 | 32,000 | 81 % |
+| snowmen | 2:27 | 23,000 | 78 % |
+| gold rain | 2:49 | 11,600 | 79 % |
+| dragon egg | 2:06 | 5,600 | 76 % |
+| Series 117 part 1 / part 2 | 1:35 / 1:47 | 1,900 / 1,200 | 52 % / 54 % |
+| memory pawn, drawings, night knocks | 2:19-2:43 | about 1,400 each | 51-56 % |
+| missing posters | 1:38 | 6 after 9.5 hours: not shown in the feed yet, so NO verdict on the video | - |
+- **Every video above 75 % watched took off, every one near 50 % stopped at the first 1,000-2,000 views.** Long is fine: the best ones run 2:06-2:49. "1:15 average watch time" is the channel's average, NOT a reason to make stories short.
+- **The two groups split between second 6 and 15.** At 15 s the birthday song and the phone call still had about 95 %, Part 2 and Night Knocks about 70-78 %. In Part 2 that is exactly where "In the last episode" starts.
+- So: rule understood by second 7, then at once people it happens to (the twins, the teacher), and Ren's own problem before second 18. No recap at the start, no list of rules, no second round of explaining. (Missing Posters explained the posters and the sheriff until second 20.)
+- The winners are warm, funny or magical ideas everybody gets at once (birthday, snowmen, a call from yourself). Horror and the series are the weakest so far (few videos: a hint, not proof).
