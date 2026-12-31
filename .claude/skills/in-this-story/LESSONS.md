@@ -854,4 +854,5 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Things behind a pane need a lamp IN FRONT of them (`glow()`), not inside the frame.
 - Carrying somebody: `rootX 1.5` turned 90 degrees, on forearms at rSx/lSx 0.72, below the beard, so both faces show.
 - Two people hugging: camera at the side, both heads turned a little to the lens; from the front one head hides the other.
-
+- User: "Can you make their shirt more interesting?" Plain one-colour T-shirts are boring: from the start give every person a printed shirt that says who they are (`stories/17_one_hug/shirts.py`; `printed()` in its cast.py; engine: `img` + `solid` for a whole shirt, shape `drape` for a print on a round belly). Ren and approved outfits stay as they are.
+- User saw prop names without props: send the prop sheet big, one picture per prop (`props_big.py`), under a new file name whenever a sheet was fixed.

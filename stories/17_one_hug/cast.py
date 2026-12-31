@@ -16,6 +16,13 @@ ren = json.load(open('shared/characters.json'))['ren']
 WHITE, SILVER, GOLD = [250, 250, 248], [206, 210, 218], [236, 190, 72]
 tee = lambda c, trim=None, l=0.86: coat(c, length=1.98, open_w=0.0) + sleeves(c, l, cuff=trim or c, cuff_h=0.12) + [ring('torso', trim or c, 1.05, h=0.07, grow=-0.92, w=2.0, d=1.6)]
 boot = lambda c, sole=(150, 108, 70): [_p(leg, [1.0, 0.05, 1.0], [0, -1.012, 0], c=[176, 130, 86]) for leg in ('rleg', 'lleg')] + [sc('cobb_wear', 2, leg, c) for leg in ('rleg', 'lleg')] + [sc('cobb_wear', 3, leg, list(sole)) for leg in ('rleg', 'lleg')]
+IMG = '/stories/17_one_hug/assets/shirts/'                                       # the prints: shirts.py
+def printed(name, sleeve=None, l=0.8, cuff=None, neck=None, back=None):
+    """a T-shirt with a picture all over it (front and back) and printed sleeves"""
+    c = cuff or [250, 250, 248]; out = coat(neck or c, length=1.98, open_w=0.0) + [_p('torso', [2.03, 2.036, 1.186], [0, 0.066, 0], c=WHITE, img=IMG + name + '.png', solid=True), ring('torso', neck or c, 1.07, h=0.07, grow=-0.9, w=2.0, d=1.62)] + sleeves(c, l, cuff=c, cuff_h=0.12)
+    return out + [_p(a, [1.216, l - 0.11, 1.216], [0, 1.048 - (l - 0.11) / 2, 0], c=WHITE, img=IMG + sleeve + '.png', solid=True) for a in ('rarm', 'larm') if sleeve]
+
+
 shorts = lambda c, h=0.95, trim=None: [ring(leg, c, 1 - h / 2, h=h, grow=0.1) for leg in ('rleg', 'lleg')] + ([ring(leg, trim, 1 - h + 0.035, h=0.1, grow=0.13) for leg in ('rleg', 'lleg')] if trim else [])
 
 
@@ -35,30 +42,30 @@ def finch(young=False):
 
 RED = [206, 40, 48]
 mom = {"name": "Mom", "role": "Ren's mom; keeps one red mitten on a nail by the front door", "skin": [226, 172, 136], "faceStyle": "mom17", "face": "smile", "hair": "mom_star", "hairColor": [58, 40, 46], "shirt": {"style": "tee", "color": [250, 196, 90]}, "pants": {"style": "pants", "color": [82, 104, 146]}, "num": None,
-       "layers": tee([250, 196, 90], [240, 150, 60], 0.8) + [_p('torso', [2.02, 0.16, 1.18], [0, y, 0], c=c) for y, c in ((-0.1, WHITE), (-0.42, WHITE))] + [_p('hips', [2.08, 0.2, 1.12], [0, 0.03, 0], c=[120, 74, 48]), _p('hips', [0.3, 0.26, 0.06], [0, 0.03, -0.58], c=SILVER, shiny=True)]
+       "layers": printed('mom', 'mom_sleeve', 0.8, [236, 122, 34]) + [_p('hips', [2.08, 0.2, 1.12], [0, 0.03, 0], c=[120, 74, 48]), _p('hips', [0.3, 0.26, 0.06], [0, 0.03, -0.58], c=SILVER, shiny=True)]
        + [ring(leg, [130, 152, 190], -0.44, h=0.16, grow=0.07) for leg in ('rleg', 'lleg')] + shoes(WHITE, [214, 60, 60], h=0.32, lace=[214, 60, 60]) + [_p('head', [0.1, 0.1, 0.1], [s * 0.62, -0.18, -0.12], c=GOLD, shape='ball', shiny=True) for s in (-1, 1)] + [ring('larm', [200, 60, 80], -0.62, h=0.08, grow=0.03), ring('larm', [90, 170, 190], -0.74, h=0.08, grow=0.03)], "armSpread": 0.1, "scale": 1.0}
 DR = POLKA([116, 170, 214], [250, 250, 250])
 girl = {"name": "A little girl, forty years ago", "role": "Ren's mom at six; lost in the worst blizzard ever", "skin": [232, 180, 146], "faceStyle": "girl17", "face": "smile", "hair": "girl_star", "hairColor": [58, 40, 46], "shirt": {"style": "dress", **DR}, "pants": {"style": "none"}, "num": None,
-        "layers": round_skirt(DR, length=1.0, top=0.02, waist=(2.2, 1.24), hem=(2.9, 1.9), hem_c=[250, 250, 250]) + coat(DR, length=1.98, open_w=0.0) + sleeves(DR, 0.7, cuff=WHITE, cuff_h=0.1) + flat_collar(WHITE) + buttons([214, 50, 56], 0.0, [0.4, 0.05, -0.3], z=-0.61, size=0.11)
+        "layers": round_skirt(DR, length=1.0, top=0.02, waist=(2.2, 1.24), hem=(2.9, 1.9), hem_c=[250, 250, 250]) + coat(DR, length=1.98, open_w=0.0) + sleeves(DR, 0.7, cuff=WHITE, cuff_h=0.1) + [_p('torso', [1.7, 1.7, 0.014], [0, 0.02, -0.592], c=WHITE, img=IMG + 'girl_bib.png', noShadow=True)] + flat_collar(WHITE) + buttons([214, 50, 56], 0.0, [0.4, 0.05, -0.3], z=-0.61, size=0.11)
         + [ring(leg, WHITE, -0.5, h=0.5, grow=-0.0) for leg in ('rleg', 'lleg')] + shoes([206, 50, 56], [120, 30, 36], h=0.3), "armSpread": 0.12, "scale": 0.72}
 SW = STRIPE([40, 60, 110], [250, 246, 236])
 teach = {"name": "The teacher", "role": "swims in January, because her husband hugs like a bear", "skin": [246, 206, 184], "faceStyle": "teach17", "face": "happy", "hair": "swim_cap", "hairColor": [170, 90, 50], "shirt": {"style": "tee", **SW}, "pants": {"style": "none"}, "num": None,
-         "layers": coat(SW, length=1.98, open_w=0.0) + sleeves(SW, 0.8, cuff=[230, 70, 70], cuff_h=0.12) + [ring(leg, c, y, h=h, grow=g) for leg in ('rleg', 'lleg') for c, y, h, g in (([40, 60, 110], 0.5, 0.96, 0.09), ([250, 246, 236], 0.62, 0.14, 0.11), ([250, 246, 236], 0.28, 0.14, 0.11), ([230, 70, 70], 0.0, 0.1, 0.13))] + [_p('torso', [0.5, 0.26, 0.1], [0, 0.72, -0.64], c=[230, 70, 70], shape='ball'), _p('torso', [0.2, 0.2, 0.14], [0, 0.72, -0.68], c=[250, 246, 236], shape='ball')], "armSpread": 0.1, "scale": 0.98}
+         "layers": printed('teach', None, 0.8, [230, 70, 70], [230, 70, 70])[:-4] + sleeves(SW, 0.8, cuff=[230, 70, 70], cuff_h=0.12) + [ring(leg, c, y, h=h, grow=g) for leg in ('rleg', 'lleg') for c, y, h, g in (([40, 60, 110], 0.5, 0.96, 0.09), ([250, 246, 236], 0.62, 0.14, 0.11), ([250, 246, 236], 0.28, 0.14, 0.11), ([230, 70, 70], 0.0, 0.1, 0.13))] + [_p('torso', [0.5, 0.26, 0.1], [0, 0.72, -0.64], c=[230, 70, 70], shape='ball'), _p('torso', [0.2, 0.2, 0.14], [0, 0.72, -0.68], c=[250, 246, 236], shape='ball')], "armSpread": 0.1, "scale": 0.98}
 bear = {"name": "Her husband", "role": "hugs like a bear; looks a bit like one", "skin": [216, 160, 126], "faceStyle": "bear17", "face": "happy", "hair": "bear_hair", "hairColor": [112, 72, 44], "shirt": {"style": "tee", "color": [90, 150, 90]}, "pants": {"style": "pants", "color": [96, 78, 62]}, "num": None,
-        "layers": [sc('bear17', 0, 'torso', [226, 122, 62])] + sleeves([226, 122, 62], 0.9, cuff=[250, 214, 160], cuff_h=0.14) + [_p('torso', [0.62, 0.52, 0.04], [0, 0.42, -0.78], rot=[-10, 0, 0], c=[250, 224, 180], shape='ball')] + [_p('torso', [0.2, 0.2, 0.04], [s * 0.24, 0.66, -0.74], c=[250, 224, 180], shape='ball') for s in (-1, 1)]
+        "layers": [sc('bear17', 0, 'torso', [226, 122, 62])] + sleeves([226, 122, 62], 0.9, cuff=[250, 214, 160], cuff_h=0.14) + [_p('torso', [1.5, 1.36, 1.2], [0, -0.33, -0.8], c=WHITE, shape='drape', over={'ref': 'bear17', 'refI': 0}, img=IMG + 'bear_print.png')] + [_p(a, [1.236, 0.76, 1.236], [0, 1.05 - 0.38, 0], c=WHITE, img=IMG + 'bear_sleeve.png', solid=True) for a in ('rarm', 'larm')]
         + [_p(a, [0.94, 0.1, 0.94], [0, -0.3 - 0.22 * k, 0], c=[150, 100, 66]) for a in ('rarm', 'larm') for k in (0,)] + shorts([84, 96, 72], 1.1, [60, 70, 52]) + boot([120, 84, 60]), "armSpread": 0.24, "scale": 1.24}
 gent = {"name": "Handshake man", "role": "made it to about Tuesday", "skin": [236, 190, 160], "faceStyle": "gent17", "face": "smile", "hair": "quiff", "hairColor": [120, 84, 54], "shirt": {"style": "tee", "color": WHITE}, "pants": {"style": "pants", "color": [70, 74, 92]}, "num": None,
-        "layers": tee([170, 206, 232], [130, 176, 212], 0.8) + tie([190, 60, 70], z=-0.64) + shoes([60, 44, 40], [40, 30, 28]), "armSpread": 0.08, "scale": 1.02}
+        "layers": printed('gent', 'gent_sleeve', 0.8, [60, 92, 142]) + flat_collar(WHITE) + tie([190, 60, 70], z=-0.64) + shoes([60, 44, 40], [40, 30, 28]), "armSpread": 0.08, "scale": 1.02}
 lady = {"name": "Handshake lady", "role": "made it to about Tuesday too", "skin": [150, 100, 72], "faceStyle": "lady17", "face": "smile", "hair": "waves_band", "hairColor": [60, 38, 34], "hatColor": [240, 120, 150], "shirt": {"style": "tee", "color": [150, 90, 170]}, "pants": {"style": "pants", "color": [214, 200, 180]}, "num": None,
-        "layers": tee([150, 90, 170], [240, 200, 90], 0.8) + necklace([250, 240, 220], n=9, r=0.4, z=-0.62, bead=0.12) + shoes([240, 120, 150], WHITE), "armSpread": 0.08, "scale": 0.96}
+        "layers": printed('lady', 'lady_sleeve', 0.8, [250, 146, 70]) + necklace([250, 240, 220], n=9, r=0.4, z=-0.62, bead=0.12) + shoes([240, 120, 150], WHITE), "armSpread": 0.08, "scale": 0.96}
 
 
-def summer(k, c, trim, pants, sh, **kw):
+def summer(k, c, trim, pants, sh, collar=None, **kw):
     """a classmate in a T-shirt and shorts, in the snow"""
-    q = copy.deepcopy(KIDS[k]); q['layers'] = tee(c, trim, 0.8) + shorts(pants, 0.9, trim) + shoes(sh, WHITE); q['shirt'] = {'style': 'tee', 'color': c}; q['pants'] = {'style': 'none'}; q.update(kw); return q
+    q = copy.deepcopy(KIDS[k]); q['layers'] = printed(k, k + '_sleeve', 0.8, trim) + (flat_collar(collar) if collar else []) + shorts(pants, 0.9, trim) + shoes(sh, WHITE); q['shirt'] = {'style': 'tee', 'color': c}; q['pants'] = {'style': 'none'}; q.update(kw); return q
 
 
-KID = {'ida': summer('ida', [250, 140, 160], WHITE, [90, 110, 160], [250, 250, 250]), 'omar': summer('omar', [70, 170, 190], [250, 210, 80], [60, 70, 100], [230, 90, 60]), 'zuri': summer('zuri', [130, 90, 200], [250, 210, 80], [240, 200, 80], [250, 250, 250]),
+KID = {'ida': summer('ida', [250, 140, 160], WHITE, [90, 110, 160], [250, 250, 250], collar=WHITE), 'omar': summer('omar', [70, 170, 190], [250, 210, 80], [60, 70, 100], [230, 90, 60]), 'zuri': summer('zuri', [130, 90, 200], [250, 210, 80], [240, 200, 80], [250, 250, 250]),
        'finn': summer('finn', [250, 206, 70], [230, 90, 60], [70, 130, 170], [60, 80, 120]), 'mei': summer('mei', [120, 200, 130], WHITE, [230, 90, 110], [250, 250, 250]), 'jonah': summer('jonah', [226, 90, 60], WHITE, [120, 100, 76], [120, 76, 46])}
 FROST, SNOW = [206, 232, 250], [246, 250, 255]
 

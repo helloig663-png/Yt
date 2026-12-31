@@ -1088,13 +1088,14 @@ function texFromCanvas(c) {
 const _layerMats = new Map();
 function layerMaterial(L) {
   if (PBR && L.glass) return glassMaterial(L.c, 0.5);
-  const key = JSON.stringify([L.c, L.fabric, L.fabric ? L.size : 0, L.rep || 0, L.glow || 0, L.img || '']);
+  const key = JSON.stringify([L.c, L.fabric, L.fabric ? L.size : 0, L.rep || 0, L.glow || 0, L.img || '', L.solid ? 1 : 0]);
   if (_layerMats.has(key)) return _layerMats.get(key);
   let mat;
   if (L.img) {   // a picture on a flat decal (transparent PNG): Path marks on skin, enamel badges. glow lights it from inside.
     const t = new THREE.Texture(IMAGES[L.img]); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.needsUpdate = true;
-    mat = new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: 0.03, depthWrite: false, roughness: L.shiny ? 0.35 : 0.7, metalness: L.shiny ? 0.3 : 0,
-      emissive: L.glow ? 0xffffff : 0x000000, emissiveMap: L.glow ? t : null, emissiveIntensity: L.glow || 0, polygonOffset: true, polygonOffsetFactor: -2 });
+    mat = new THREE.MeshStandardMaterial({ map: t, transparent: !L.solid, alphaTest: L.solid ? 0 : 0.03, depthWrite: !!L.solid, roughness: L.solid ? 0.88 : L.shiny ? 0.35 : 0.7,   // solid: a whole printed shirt or sleeve, not a sticker
+      metalness: L.shiny ? 0.3 : 0,
+      emissive: L.glow ? 0xffffff : 0x000000, emissiveMap: L.glow ? t : null, emissiveIntensity: L.glow || 0, polygonOffset: !L.solid, polygonOffsetFactor: -2 });
     _layerMats.set(key, mat);
     return mat;
   }
@@ -1162,6 +1163,11 @@ function buildActor(spec, hairStyles, seed) {
     const parents = { torso, rarm: rA.m, larm: lA.m, rleg: rL.m, lleg: lL.m, head, hips };
     for (const L of spec.layers) {
       let geo;
+      if (L.shape === 'drape') {   // a print that follows a round sculpted shirt (a belly): size = width, height, depth of the stamp, pos = its middle; over: the sculpted piece {ref, refI}
+        const base = new THREE.Mesh(hairMeshGeometry(hairStyles[L.over.ref][L.over.refI ?? 0])); base.updateMatrixWorld(true);
+        const dm = new THREE.Mesh(new DecalGeometry(base, new THREE.Vector3(...L.pos), new THREE.Euler(0, Math.PI, 0), new THREE.Vector3(...L.size)), layerMaterial(L));
+        dm.receiveShadow = true; dm.userData.part = 'layer' + spec.layers.indexOf(L) + ':' + L.on + ':drape'; (parents[L.on] || torso).add(dm); continue;
+      }
       if (L.shape === 'ball') geo = new THREE.SphereGeometry(0.5, 24, 16);
       else if (L.shape === 'cyl') geo = new THREE.CylinderGeometry(0.5 * (L.taper ?? 1), 0.5, 1, 28);
       else if (L.shape === 'wedge') geo = wedgeGeometry(1, 1, 1);
