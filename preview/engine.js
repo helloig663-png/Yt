@@ -2730,6 +2730,32 @@ export async function init() {
     }
     return out;
   };
+  // QA helper: hands, arms and heads passing through things at the current frame (exact boxes): other people, the own other arm / chest / lap, props, the map.
+  // returns [{a, b, d (depth), at}]; map = the parts of the map json (only blocks near the actors are tested)
+  window.qaHands = (map = []) => {
+    scene.updateMatrixWorld(true); const v3 = (x, y, z) => new THREE.Vector3(x, y, z), cam = camera.position;
+    const box = (m4, c, h) => { const e = m4.elements, X = [v3(e[0], e[1], e[2]), v3(e[4], e[5], e[6]), v3(e[8], e[9], e[10])], H = [0, 1, 2].map((i) => h[i] * X[i].length()); X.forEach((q) => q.normalize()); return { c: v3(...c).applyMatrix4(m4), X, H, r: Math.hypot(...H) }; };
+    const pen = (A, B) => { const D = v3().subVectors(B.c, A.c); if (D.length() > A.r + B.r) return 0; let best = 1e9; const ax = [...A.X, ...B.X]; for (const p of A.X) for (const q of B.X) { const k = v3().crossVectors(p, q); if (k.length() > 0.05) ax.push(k.normalize()); }
+      for (const n of ax) { let s = 0; for (let i = 0; i < 3; i++) s += A.H[i] * Math.abs(A.X[i].dot(n)) + B.H[i] * Math.abs(B.X[i].dot(n)); const d = s - Math.abs(D.dot(n)); if (d <= 0) return 0; best = Math.min(best, d); } return best; };
+    const vis = Object.entries(actors).filter(([, a]) => a.root.visible !== false && a.root.position.distanceTo(cam) < 40 && a.root.position.z < 500), P = [], out = [];
+    for (const [id, a] of vis) P.push({ id, arm: [['R', a.rS], ['L', a.lS]].map(([n, p]) => ({ n, b: box(p.matrixWorld, [0, -0.5, 0], [0.5, 1, 0.49]) })), torso: box(a.torsoPivot.matrixWorld, [0, 1, 0], [1, 1, 0.5]), head: box(a.head.matrixWorld, [0, 0, 0], [0.58, 0.6, 0.58]), legs: [a.rH, a.lH].map((p) => box(p.matrixWorld, [0, -1, 0], [0.49, 1, 0.49])) });
+    const add = (a, b, d, lim, B) => { if (d > lim) out.push({ a, b, d: +d.toFixed(2), at: [B.c.x, B.c.y, B.c.z].map((q) => +q.toFixed(1)) }); };
+    for (const p of P) {
+      add(p.id + ' R-arm', 'own L-arm', pen(p.arm[0].b, p.arm[1].b), 0.02, p.arm[0].b);
+      for (const m of p.arm) { add(`${p.id} ${m.n}-arm`, 'own chest', pen(m.b, p.torso), 0.16, m.b); add(`${p.id} ${m.n}-arm`, 'own head', pen(m.b, p.head), 0.03, m.b); p.legs.forEach((l) => add(`${p.id} ${m.n}-arm`, 'own leg', pen(m.b, l), 0.14, m.b));
+        for (const q of P) if (q !== p) { for (const n of q.arm) if (p.id < q.id) add(`${p.id} ${m.n}-arm`, `${q.id} ${n.n}-arm`, pen(m.b, n.b), 0.02, m.b); add(`${p.id} ${m.n}-arm`, q.id + ' chest', pen(m.b, q.torso), 0.02, m.b); add(`${p.id} ${m.n}-arm`, q.id + ' head', pen(m.b, q.head), 0.02, m.b); } } }
+    for (const [pid, Pr] of Object.entries(props)) {
+      if (!Pr.holder.visible) continue; const st = propState(Pr, lastT); let best = {};
+      Pr.holder.traverseVisible((o) => { if (!o.isMesh || !o.geometry) return; const g = o.geometry; if (!g.boundingBox) g.computeBoundingBox(); const bb = g.boundingBox, c = bb.getCenter(v3()), h = bb.getSize(v3()).multiplyScalar(0.5), k = /Lathe|Cylinder|Sphere|Torus|Cone/.test(g.type) ? 0.82 : 1; const B = box(o.matrixWorld, [c.x, c.y, c.z], [h.x * k, h.y * (k < 1 ? 0.96 : 1), h.z * k]);
+        for (const p of P) { for (const m of p.arm) { const d = pen(m.b, B), key = `${p.id} ${m.n}-arm`; if (d > (best[key]?.d || 0)) best[key] = { d, B }; } const d = pen(p.head, B), key = p.id + ' head'; if (d > (best[key]?.d || 0)) best[key] = { d, B }; } });
+      for (const [k, q] of Object.entries(best)) add(k, `prop ${pid}${st.attach && k.startsWith(st.attach.actor + ' ') ? ' (held)' : ''}`, q.d, st.attach && k.startsWith(st.attach.actor + ' ') ? 0.12 : 0.03, q.B);
+    }
+    const E = new THREE.Euler(), Q = new THREE.Quaternion(), M = new THREE.Matrix4();
+    for (const q of map) { if (/Floor|Tile|Grass|Baseplate|Path/.test(q.name || '')) continue; const s = q.size; let near = false; for (const p of P) if (Math.hypot(q.pos[0] - p.torso.c.x, q.pos[2] - p.torso.c.z) < 4 + Math.hypot(...s) / 2) near = true; if (!near) continue;
+      E.set(...(q.rot || [0, 0, 0]).map((r) => r * DEG), 'XYZ'); M.compose(v3(...q.pos), Q.setFromEuler(E), v3(1, 1, 1)); const k = q.shape === 'Block' ? 0.5 : 0.41, B = box(M, [0, 0, 0], s.map((r) => r * k));
+      for (const p of P) { for (const m of p.arm) add(`${p.id} ${m.n}-arm`, 'map ' + q.name, pen(m.b, B), 0.03, m.b); add(p.id + ' head', 'map ' + q.name, pen(p.head, B), 0.03, p.head); } }
+    return out;
+  };
   window.sceneState = () => ({ actors: Object.fromEntries(Object.entries(actors).map(([id, a]) => [id, [a.root.position.x, a.root.position.z, a.root.rotation.y / DEG].map((v) => +v.toFixed(2))])), ay: Object.fromEntries(Object.entries(actors).map(([id, a]) => [id, +a.root.position.y.toFixed(2)])), props: Object.fromEntries(Object.entries(props).filter(([, p]) => p.holder.visible).map(([id]) => { const v = propWorld(id, [0, 0, 0]); return [id, [v.x, v.y, v.z].map((q) => +q.toFixed(2))]; })) });
   window.exportAssets = () => {
     const outA = [];

@@ -836,3 +836,11 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - z-fighting: `zf_split.py <region> 4` = 23 s instead of 10 minutes.
 - Many sobs/drips: effects 3 dB lower (finish.sh); fantasy music at VOL 0.46 = 14.7 dB under the voice.
 - A mystery cook: film the pot and the hands from above, the head out of the picture; the pens in his pocket are the clue.
+
+### Story 16, the user's corrections on v1 (rules from now on)
+- **Tears run down from the eyes.** Never fountains that shoot up over the head.
+- **Hands never go through anything**: run `qa.py hands` (tools/qa_hands.mjs: exact boxes for arms, hands, heads against people, props, map; 18 s) on every story, not only the body check. People at a table keep their hands in the lap; behind a counter they stand back or on a hidden box; carrying = `carry()` (flat hands on both sides).
+- **Cooking must look like cooking**: `stir()` (hand and ladle solved, the ladle's bowl goes round IN the soup), chopping with a rocking knife, slices that fall (S46), vegetables dropped into the pot (S47).
+- A thing that gets knocked over is seen lying somewhere first, is touched, tips, falls, bounces, comes to rest.
+- No rain indoors, no T-pose arms, nothing inside a bowl that does not belong there. A broken heart = a whole heart that cracks into two clean halves.
+- **Every character who speaks gets an own voice**: `voices.py` (ElevenLabs lines cut into Adam's track, words aligned again by sound). The user's connected ElevenLabs account is on the Free plan: say what it costs and which account before making anything.

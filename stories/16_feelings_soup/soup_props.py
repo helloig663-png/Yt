@@ -238,8 +238,17 @@ def add_models(M, P):
     hp = [[0.0, -0.5]] + [[0.5 * (16 * sin(a) ** 3) / 16, 0.5 * (13 * cos(a) - 5 * cos(2 * a) - 2 * cos(3 * a) - cos(4 * a)) / 15] for a in [math.pi - k * math.pi / 14 for k in range(1, 28)]]
     heart = lambda pts, c, x=0, rz=0: P('Extrude', [0.22, 1, 1], [x, 0, 0], c, 'SmoothPlastic', rot=[0, 90, rz], profile=[[round(a, 4), round(b, 4)] for a, b in pts], bevel=0.05)
     M['heart_red'] = [heart(hp, [232, 44, 76])]; M['heart_pink'] = [heart(hp, [255, 130, 170])]
-    zig = [[0.0, 0.17], [0.09, 0.05], [-0.08, -0.08], [0.07, -0.2], [0.0, -0.5]]
-    M['heart_broken'] = [heart([q for q in hp if q[0] > 0.005] + zig[::-1][:0] + [q for q in zig], [210, 40, 60], -0.09, 12), heart([q for q in hp if q[0] < -0.005] + zig[::-1], [210, 40, 60], 0.09, -12)]
+    zig = [[0.0, 0.09], [0.1, -0.03], [-0.09, -0.15], [0.09, -0.3]]                                              # the crack, from the notch to the tip
+    M['heart_half_r'] = [heart(hp[:15] + zig, [214, 34, 62])]; M['heart_half_l'] = [heart([hp[0]] + zig[::-1] + hp[14:], [214, 34, 62])]
+    M['heart_broken'] = [dict(q, pos=[0.09 * s, 0, 0]) for s, n in ((1, 'heart_half_r'), (-1, 'heart_half_l')) for q in M[n]]
+    M['pizza_tray16'] = [q for q in M['pizza_box16'] if q['pos'][1] + q['size'][1] / 2 < 0.75 and q['size'][1] < 1.0]      # the box without its lid (carried in front of a chest)
+    # cooking: knife (origin = the hand, blade ahead = -z, edge down), a carrot along x, its slices, the board
+    M['knife16'] = [P('Block', [0.13, 0.2, 0.8], [0, 0, 0], [70, 46, 34], 'Wood'), P('Ball', [0.05, 0.05, 0.05], [0.068, 0.0, 0.2], [214, 220, 228], 'Metal'), P('Ball', [0.05, 0.05, 0.05], [0.068, 0.0, -0.2], [214, 220, 228], 'Metal'),
+        P('Extrude', [0.045, 1, 1], [0, 0, 0], [226, 232, 240], 'Metal', profile=[[0.4, 0.13], [1.75, 0.1], [2.0, -0.06], [1.9, -0.2], [0.4, -0.2]], rot=[0, 180, 0], bevel=0.01)]
+    M['carrot16'] = [P('Cylinder', [1.0, 0.3, 0.3], [-0.5, 0, 0], [244, 128, 44], 'SmoothPlastic'), P('Cylinder', [0.02, 0.26, 0.26], [0.005, 0, 0], [255, 170, 90], 'SmoothPlastic')] + [P('Ball', [0.5, 0.08, 0.11], [-1.2, 0.05 * k, 0.05 * (k % 2)], [90, 164, 70], 'SmoothPlastic', rot=[0, 14 * k, 16 * k]) for k in (-1, 0, 1)]
+    M['carrot_coin'] = [P('Cylinder', [0.07, 0.3, 0.3], [0, 0, 0], [244, 128, 44], 'SmoothPlastic', rot=[0, 0, 90]), P('Cylinder', [0.076, 0.18, 0.18], [0, 0, 0], [255, 176, 96], 'SmoothPlastic', rot=[0, 0, 90])]
+    M['cut_board'] = [P('Block', [3.0, 0.14, 1.5], [0, 0.07, 0], [206, 158, 100], 'Wood'), P('Block', [3.0, 0.02, 0.03], [0, 0.145, 0.62], [170, 120, 70], 'Wood')]
+    M['milk_open'] = [P('Block', [0.36, 0.5, 0.36], [0, 0.25, 0], [250, 250, 252]), P('Block', [0.39, 0.24, 0.39], [0, 0.17, 0], [80, 150, 224])] + [P('Block', [0.36 if a else 0.02, 0.2, 0.02 if a else 0.36], [s * (0 if a else 0.2), 0.58, s * (0.2 if a else 0)], [250, 250, 252], rot=[s * 24 if a else 0, 0, 0 if a else -s * 24]) for a in (0, 1) for s in (-1, 1)] + [P('Block', [0.33, 0.01, 0.33], [0, 0.505, 0], [240, 246, 252], 'WetGloss')]
     M['note16'] = [P('Ball', [0.34, 0.26, 0.2], [0, 0, 0], [255, 214, 90], 'Neon', rot=[0, 0, 20], glowk=0.6), P('Block', [0.07, 0.8, 0.07], [-0.14, 0.4, 0], [255, 214, 90], 'Neon', glowk=0.6), P('Block', [0.3, 0.09, 0.07], [-0.28, 0.72, 0], [255, 214, 90], 'Neon', rot=[0, 0, 30], glowk=0.6)]
     M['hanky'] = [P('Ball', [0.7, 0.5, 0.3], [0, 0, 0], [250, 250, 252], 'Fabric'), P('Ball', [0.4, 0.6, 0.24], [0.2, -0.2, 0], [240, 244, 250], 'Fabric', rot=[0, 0, 24])]
     eb = lambda y, x=0, z=0: [L(P, 1.1, 0.5, y, [[0, -0.5], [0.22, -0.5], [0.25, -0.42], [0.36, -0.2], [0.48, 0.38], [0.5, 0.5], [0.46, 0.5], [0.43, 0.3], [0.3, -0.25], [0, -0.32]], WHITE, 'Marble', x, z), L(P, 1.115, 0.05, y + 0.41, [[0.47, -0.5], [0.5, 0], [0.485, 0.5], [0.46, 0.5]], [70, 120, 200], 'SmoothPlastic', x, z), P('Cylinder', [0.03, 0.5, 0.5], [x + 0.05, y + 0.1, z], [250, 150, 176], 'WetGloss', rot=[0, 0, 90])]

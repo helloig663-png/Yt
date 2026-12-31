@@ -9,7 +9,7 @@ G1, G2, G3 = 0.0, W(0, 'food') - 0.06, W(0, 'whatever') - 0.05
 lamps(0, 1); GP = [60.0, 3.24, 0.5]
 for t, f_, pot_, light_, c_ in ((G1, 'laugh', 'gpot_h', 'gold', (1, 0.86, 0.5)), (G2, 'cry', 'gpot_s', 'cold', (0.6, 0.8, 1)), (G3, 'happy', 'gpot_c', 'pink', (1, 0.6, 0.76))):
     clear(t); light(t, 'granday'); grade(t, 'tears' if f_ == 'cry' else 'auto')
-    put(t, 'gran', 60.1, 3.6, 2, 0.35, f_, **STIR); attach(t, 'lad', 'gran', **{**LADLE, 'scale': 0.7}); stir(t, 1.6, 'gran', 0.3); pplace(t, pot_, GP, yaw=20, scale=0.4); lit(t, light_, [60, 4.9, -0.7]); steam(t, 1.6, 60, 4.5, 0.5, 0.6, c_, 14, 0.2); fx(t + 0.02, 'simmer')
+    put(t, 'gran', 60.0, 3.35, 0, 0.75, f_, neckX=-0.14, lSx=0.2); stir(t, 1.6, 'gran', (60.0, 0.5), scale=0.8, r=0.22, y=5.0, soup=3.76, period=0.8); pplace(t, pot_, GP, yaw=20, scale=0.4); lit(t, light_, [60, 4.9, -0.7]); steam(t, 1.6, 60, 4.5, 0.5, 0.6, c_, 14, 0.2); fx(t + 0.02, 'simmer')
 fx(G1 + 0.05, 'laugh'); ps(G1, 0.8, 'twinkle', [60, 5.4, 0.5], n=30, box=[1.2, 0.8, 0.8]); fx(G2, 'womp'); fx(G2 + 0.05, 'sob'); tears(G2, G3 - G2, 'gran', big=1.4); shake(G2, 'gran', G3 - G2, 'neckX', 0.08, -0.2); fx(G3, 'sparkle'); notes(G3, 1.3, [60, 5.0, 0.5], n=7, spread=1.7, rise=2.2, s=0.6, model='hr')
 shot('S01 In this world, (Grandma laughs over a pot: the soup shines gold)', G1, cam([60.6, 6.3, -3.0], [60.0, 4.4, 1.6]), cam([60.4, 6.5, -3.6], [60.0, 4.5, 1.8]), fov=(46, 54), ease='out', **HOM)
 shot('S01b food tastes like (she cries: the same pot turns blue)', G2, cam([59.4, 6.2, -3.2], [60.0, 4.5, 1.6]), cam([59.5, 6.2, -3.6], [60.0, 4.5, 1.6]), fov=(52, 54), ease='drift', **HOM)
@@ -18,13 +18,17 @@ shot('S01c whatever the cook was feeling (she is in love: pink, hearts everywher
 # ================================================================ 1. When the pizza guy got dumped, the whole town cried over pepperoni.
 t = S(1) - 0.05
 clear(t); light(t, 'softday'); grade(t, 'tears')
-put(t, 'pizza', 0.2, 5.4, 352, SW, 'sad', rSx=1.2, rSz=-0.3, lSx=1.2, lSz=0.3); attach(t, 'pbox', 'pizza', 'torso', (0, -0.75, -1.95), (0, 0, 0), 0.72); pplace(t, 'hbr', [0.2, 7.1, 5.0], yaw=0, scale=1.3); tb_ = W(1, 'dumped') - 0.04
-Pp(tb_, 'wobble', 'hbr', amp=16, d=0.5); fx(tb_, 'crack'); face(tb_, 'pizza', 'cry'); tears(tb_, S(1) + 1.4 - tb_, 'pizza'); shake(tb_, 'pizza', 0.7, 'neckX', 0.08, -0.2); fx(tb_ + 0.1, 'sob'); pmove(tb_ + 0.2, 'hbr', [0.2, 6.8, 4.6], 0.4, ease='in')
+put(t, 'pizza', 0.2, 5.4, 352, SW, 'sad'); carry(t, 'pizza', 'pbox', 1.1, 1.05, 0.72, ahead=0.35, dy=-0.05); tb_ = W(1, 'dumped') - 0.04; HY = 7.05; pplace(t, 'hw', [0.2, HY, 5.0], yaw=0, scale=1.25)
+for k_ in range(3):                                                         # his heart beats twice, then it cracks in two
+    Pp(t + 0.24 * k_, 'scale', 'hw', to=1.42, d=0.1); Pp(t + 0.24 * k_ + 0.1, 'scale', 'hw', to=1.25, d=0.12)
+hide(tb_, 'hw'); pplace(tb_, 'hbL', [0.2, HY, 5.0], yaw=0, scale=1.25); pplace(tb_, 'hbR', [0.2, HY, 5.0], yaw=0, scale=1.25)
+pmove(tb_ + 0.02, 'hbL', [-0.02, HY - 0.02, 5.0], 0.14, ease='out', roll=-13); pmove(tb_ + 0.02, 'hbR', [0.42, HY - 0.02, 5.0], 0.14, ease='out', roll=13); pmove(tb_ + 0.32, 'hbL', [-0.5, HY - 1.0, 5.0], 0.5, ease='in', roll=-58); pmove(tb_ + 0.38, 'hbR', [0.9, HY - 1.2, 5.0], 0.5, ease='in', roll=64)
+fx(t, 'heartbeat'); fx(tb_, 'crack'); face(tb_, 'pizza', 'cry'); tears(tb_, S(1) + 1.4 - tb_, 'pizza'); shake(tb_, 'pizza', 0.7, 'neckX', 0.08, -0.2); fx(tb_ + 0.1, 'sob')
 shot('S02 When the pizza guy got dumped (his heart breaks over his head)', t, cam([-0.6, 5.2, -2.6], [0.2, 5.3, 5.4]), cam([-0.4, 5.2, -1.4], [0.2, 5.35, 5.4]), fov=(54, 50), ease='inout', **TWN)
 t = W(1, 'the', 1) - 0.05
 clear(t); SITS = {'briggs': (-5.7, 9.4, 270), 'mom': (-0.6, 9.7, 90), 'stone': (0.6, 7.5, 270), 'gran': (5.9, 7.7, 90), 'tyler': (-11.7, 8.2, 270), 'clown': (11.7, 9.6, 90)}
 for w_, (x_, z_, y_) in SITS.items():
-    put(t, w_, x_, z_, y_, round(0.15 + SEAT - 0.1 - 1.55 * cast[w_].get('scale', 1), 3), 'cry', rHx=1.5, lHx=1.5, rSx=0.9, lSx=0.9, rSz=-0.2, lSz=0.2, neckY=0.95 if y_ > 180 else -0.95); shake(t, w_, 1.0, 'neckX', 0.09, -0.1)
+    put(t, w_, x_, z_, y_, round(0.15 + SEAT - 0.1 - 1.55 * cast[w_].get('scale', 1), 3), 'cry', rHx=1.5, lHx=1.5, rSx=0.1, lSx=0.1, neckY=0.95 if y_ > 180 else -0.95); shake(t, w_, 1.0, 'neckX', 0.09, -0.1)
 tears(t, 1.1, *SITS, up=3.2, big=1.5); 
 for p_, (x_, z_) in zip(('piz', 'piz2', 'piz3'), ((-3.0, 9.4), (3.2, 8.0), (9.0, 9.6))):
     pplace(t, p_, [x_, 3.23, z_], yaw=30, scale=0.9)
@@ -36,32 +40,32 @@ shot('S02c over pepperoni (Coach Briggs, crying onto his pizza)', t, cam([-0.8, 
 
 # ================================================================ 2. My grandma's cookies make you giggle for an hour.
 t = S(2) - 0.05
-clear(t); light(t, 'granday'); grade(t, 'auto'); pplace(t, 'coo', [60.0, 3.24, 0.4], scale=1.0); put(t, 'gran', 62.05, 3.5, 12, 0, 'laugh', rSx=1.0, lSx=0.8); put(t, 'ren', 57.9, 3.3, 344, 0, 'smile', rSx=1.3, rSz=-0.2); attach(t, 'coo1', 'ren', 'rhand', (0, -0.2, -0.45), (-60, 0, 0), 1.0); fx(t, 'chime')
-shot("S03 My grandma's cookies (a mountain of them, her laughing behind it)", t, cam([60.6, 4.8, -3.0], [60.0, 3.9, 1.8]), cam([60.2, 5.4, -5.2], [60.0, 4.1, 2.0]), fov=(46, 60), ease='out', **HOM)
+clear(t); light(t, 'granday'); grade(t, 'auto'); pplace(t, 'coo', [60.0, 3.24, 0.4], scale=1.0); put(t, 'gran', 62.25, 3.6, 8, 0.1, 'laugh', rSx=0.1, lSx=0.1); put(t, 'ren', 57.75, 3.6, 350, 0.35, 'smile', rSx=1.5, rSz=-0.1); attach(t, 'coo1', 'ren', 'rhand', (0, -0.2, -0.45), (-60, 0, 0), 1.0); fx(t, 'chime')
+shot("S03 My grandma's cookies (a mountain of them, her laughing behind it)", t, cam([60.6, 4.8, -3.0], [60.0, 3.9, 1.8]), cam([60.2, 5.4, -5.4], [60.0, 4.1, 2.0]), fov=(50, 64), ease='out', **HOM)
 t = W(2, 'make') - 0.04
 face(t, 'ren', 'laugh'); hide(t, 'coo1')
 for w_ in ('ren', 'gran'):
     anim(t, w_, 'laugh', 1.6)
 fx(t, 'laugh'); fx(t + 0.55, 'laugh'); fx(t + 1.0, 'laugh'); fx(t, 'pop'); ps(t, 1.5, 'twinkle', [60, 5.4, 2.6], n=26, box=[2.6, 1.2, 0.8]); kick(t, 0.1, 0.8)
-shot('S03b make you giggle for an hour (both of them cannot stop)', t, cam([59.4, 5.6, -5.2], [60.0, 4.3, 3.2]), cam([59.6, 5.5, -4.6], [60.0, 4.4, 3.2]), fov=(60, 58), ease='drift', **HOM)
+shot('S03b make you giggle for an hour (both of them cannot stop)', t, cam([59.4, 5.6, -5.6], [60.0, 4.3, 3.2]), cam([59.6, 5.5, -5.0], [60.0, 4.4, 3.2]), fov=(64, 62), ease='drift', **HOM)
 
 # ================================================================ 3-4. And my food? It tastes like nothing.
 t = S(3) - 0.05
 clear(t); light(t, 'homenight'); fx(t, 'silence'); fx(t, 'tick')
-RT = dict(rHx=1.5, lHx=1.5, rSx=0.85, rSz=-0.2, lSx=0.85, lSz=0.2)
+RT = dict(rHx=1.5, lHx=1.5, rSx=0.12, rSz=0.02, lSx=0.12, lSz=-0.02)
 put(t, 'ren', -3.4, 0.4, 270, SEAT - 1.7, 'neutral', **RT); pplace(t, 'din', [-1.3, 3.22, 0.4], yaw=90); lit(t, 'soft', [-0.4, 5.8, -1.6])
 shot('S04 And my food? (a dark kitchen, one plate of white noodles)', t, cam([3.0, 6.2, -4.6], [-1.6, 3.6, 0.6]), cam([2.0, 5.8, -3.8], [-1.8, 3.7, 0.6]), fov=(56, 52), ease='inout', **HOM)
 t = S(4) - 0.05
-move(t, 'ren', 3.0, 0.05, rSx=1.5, rSz=-0.4); shake(t + 0.2, 'ren', 0.7, 'neckX', 0.03, 0.0, 6); fx(t + 0.2, 'slurp'); fx(W(4, 'nothing') - 0.05, 'womp')
+spoon(t, 'ren', d=1.6); shake(t + 0.2, 'ren', 0.7, 'neckX', 0.03, 0.0, 6); fx(t + 0.2, 'slurp'); fx(W(4, 'nothing') - 0.05, 'womp')
 shot('S04b It tastes like nothing (he chews; not a thing happens in his face)', t, cam([1.4, 5.0, -0.7], A('ren', 4.7)), cam([0.3, 4.9, -0.2], A('ren', 4.72)), fov=(42, 32), ease='in', **HOM)
 
 # ================================================================ 5. Mom works nights, so I make my own dinner, and every time, it's like chewing warm air.
 t = S(5) - 0.05
-clear(t); lamps(t, 1); lit(t, 'warm', [-5.4, 6.8, -3.6]); put(t, 'mom', -5.6, -1.6, 292, 0, 'smile'); anim(t, 'mom', 'wave', 1.4); put(t, 'ren', -4.3, 1.9, 20, 0, 'sad', rSz=0.3); fx(t + 0.1, 'chime')
+clear(t); lamps(t, 1); lit(t, 'warm', [-5.4, 6.8, -3.6]); put(t, 'mom', -5.6, -1.6, 292, 0, 'smile'); anim(t, 'mom', 'wave', 1.4); put(t, 'ren', -4.5, 2.1, 20, 0, 'sad'); fx(t + 0.1, 'chime')
 shot('S05 Mom works nights (at the door in her blue scrubs, waving)', t, cam([1.0, 5.7, -5.0], [-4.9, 4.4, 0.1]), cam([0.4, 5.5, -4.6], [-4.9, 4.4, 0.1]), fov=(68, 64), ease='drift', **HOM)
 t = W(5, 'so') - 0.05
-clear(t); put(t, 'ren', -3.4, 3.4, 178, 0, 'neutral', **STIR); attach(t, 'lad', 'ren', **{**LADLE, 'scale': 0.6}); stir(t, 1.1, 'ren'); lit(t, 'soft', [-1.6, 6.4, 3.0]); steam(t, 1.2, -3.4, 4.3, 5.6, 0.4); fx(t, 'simmer')
-shot('S05b so I make my own dinner (alone at the stove, the window black)', t, cam([1.6, 5.8, -0.6], [-3.0, 4.2, 4.6]), cam([0.9, 5.6, 0.0], [-3.1, 4.2, 4.6]), fov=(56, 52), ease='drift', **HOM)
+clear(t); put(t, 'ren', -3.4, 3.55, 180, 0.12, 'neutral', neckX=-0.2, lSx=0.1); stir(t, 1.2, 'ren', (-3.4, 5.6), scale=0.72, r=0.26, y=4.45, soup=3.45); lit(t, 'soft', [-1.0, 6.2, 4.2]); steam(t, 1.2, -3.4, 4.3, 5.6, 0.4); fx(t, 'simmer')
+shot('S05b so I make my own dinner (alone at the stove, the window black)', t, cam([0.9, 5.8, 5.4], [-3.3, 4.2, 4.5]), cam([0.5, 5.7, 5.5], [-3.3, 4.2, 4.5]), fov=(56, 53), ease='drift', **HOM)
 t = W(5, 'and') - 0.05
 clear(t); put(t, 'ren', -3.4, 0.4, 270, SEAT - 1.7, 'neutral', **RT); pplace(t, 'din', [-1.3, 3.22, 0.4], yaw=90); lit(t, 'soft', [-0.4, 5.8, -1.6]); fx(t + 0.1, 'tick'); fx(t + 0.5, 'tick')
 shot('S05c and every time (two chairs, one plate)', t, cam([4.6, 7.2, -5.6], [0.2, 2.8, 0.6]), cam([5.2, 7.4, -5.9], [0.3, 2.8, 0.6]), fov=(66, 68), ease='drift', **HOM)
@@ -73,11 +77,11 @@ shot("S05d it's like chewing warm air (he opens his mouth: only a little cloud c
 # ================================================================ 6. But nobody could beat Miss Rosa, our lunch lady.
 t = S(6) - 0.05
 clear(t); light(t, 'lunchday'); fx(t, 'whoosh'); fx(t + 0.05, 'bell'); fx(t + 0.2, 'cheer')
-lunch(t, 'happy', ('ren', 'tyler', 'bully1', 'zuri', 'bully2', 'ida', 'finn', 'jonah')); pplace(t, 'vend', VEND[:3], yaw=VEND[3]); cobb_door(t); put(t, 'rosa', -4.0, -17.8, 180, 0, 'happy', rSx=1.25, rSz=-0.1, lSx=0.8); pplace(t, 'serve', [-6.6, 3.5, -15.8], yaw=20, scale=0.5); pplace(t, 'stray', [-3.2, 3.5, -15.6], yaw=180)
+lunch(t, 'happy', ('ren', 'tyler', 'bully1', 'zuri', 'bully2', 'ida', 'finn', 'jonah')); pplace(t, 'vend', VEND[:3], yaw=VEND[3]); cobb_door(t); put(t, 'rosa', -5.2, -18.2, 180, 0.7, 'happy'); pplace(t, 'serve', [-6.6, 3.5, -15.8], yaw=20, scale=0.5); stir(t, 0.95, 'rosa', (-6.6, -15.8), scale=0.72, r=0.3, y=5.35, soup=4.4); pplace(t, 'stray', [-4.2, 3.5, -15.5], yaw=180)
 shot('S06 But nobody could beat (doors open on a cafeteria full of sun and laughing kids)', t, cam([21.0, 9.4, 14.4], [-5.0, 2.8, -8.6]), cam([15.4, 8.4, 11.0], [-5.0, 3.2, -10.6]), fov=(66, 58), ease='inout')
 t = W(6, 'Miss') - 0.06
-clear(t); put(t, 'rosa', -4.0, -17.8, 180, 0, 'happy', rSx=1.3, rSz=-0.1, lSx=0.8); attach(t, 'lad', 'rosa', 'rhand', (0, 0.35, -0.3), (-60, 0, 0), 0.9); pplace(t, 'serve', [-6.6, 3.5, -15.8], yaw=20, scale=0.5); pplace(t, 'stray', [-3.0, 3.5, -15.5], yaw=180); steam(t, 1.2, -6.6, 4.9, -15.8, 0.6); move(t + 0.35, 'rosa', 1.0, 0.15, rSx=1.05, neckY=-0.2); fx(t + 0.1, 'sparkle')
-shot('S06b Miss Rosa, our lunch lady (over the counter: her smile, the ladle, a full bowl)', t, cam([-1.4, 5.7, -9.2], [-4.0, 5.0, -17.4]), cam([-2.2, 5.6, -10.6], [-4.0, 5.0, -17.4]), fov=(52, 46), ease='inout')
+clear(t); put(t, 'rosa', -5.2, -18.2, 180, 0.7, 'happy'); pplace(t, 'serve', [-6.6, 3.5, -15.8], yaw=20, scale=0.5); stir(t, 1.6, 'rosa', (-6.6, -15.8), scale=0.72, r=0.3, y=5.35, soup=4.4, hand=1.2); pplace(t, 'stray', [-4.2, 3.5, -15.5], yaw=180); steam(t, 1.2, -6.6, 4.9, -15.8, 0.6); move(t + 0.35, 'rosa', 1.0, 0.15, neckY=-0.15); fx(t + 0.1, 'sparkle')
+shot('S06b Miss Rosa, our lunch lady (over the counter: her smile, the ladle, a full bowl)', t, cam([-2.8, 6.6, -9.2], [-4.9, 5.5, -17.6]), cam([-3.4, 6.5, -10.4], [-4.9, 5.5, -17.6]), fov=(54, 49), ease='inout')
 
 # ================================================================ 7. One spoonful of her soup felt like a snow day.
 t = S(7) - 0.05
@@ -86,20 +90,22 @@ face(t + 0.75, 'ren', 'shock')
 shot('S07 One spoonful of her soup (spoon to his mouth, his eyes go wide)', t, cam([7.0, 5.2, -1.6], A('ren', 4.7)), cam([7.2, 5.1, -0.9], A('ren', 4.75)), fov=(46, 38), ease='inout')
 t = W(7, 'felt') - 0.05
 clear(t); lunch(t, 'happy', ('ren', 'tyler', 'omar', 'mei'), 'laugh')
-for w_ in ('ren', 'tyler', 'omar', 'mei'):
-    move(t, w_, 1.4, 0.15, rSz=2.5, lSz=-2.5, rSx=0.1, lSx=0.1)
+cheer(t, 1.4, 'ren', 'tyler', 'omar', 'mei')
 ps(t, 1.4, 'confall', [9.6, 9.0, 1.4], n=130, box=[6, 0.8, 4], cols=[[1, 1, 1], [0.88, 0.95, 1]], size=[0.1, 0.09], vel=[0, -1.8, 0]); fx(t, 'chime'); fx(t + 0.1, 'cheer'); fx(t, 'sparkle')
 table_cam('S07b felt like a snow day (it snows over the table, arms in the air)', t, fov=(66, 63), z0=-4.8, z1=-5.4, ease='drift')
 
 # ================================================================ 8. Bullies shared their dessert.
 t = S(8) - 0.05
 clear(t); lunch(t, 'happy', ('bully1', 'zuri', 'bully2'), 'smile'); BX = 9.5 - 3.4
-move(t, 'bully1', 1.6, 0.05, rSx=1.4, rSz=-0.15, lSx=0.9, neckY=0.4); attach(t, 'cup', 'bully1', 'lhand', (0, -0.1, -0.35), (-70, 0, 0), 0.62); move(t, 'bully1', 1.6, 0.05, lSx=1.2, lSz=-0.35); face(t + 0.45, 'zuri', 'happy'); fx(t + 0.45, 'ding'); move(t, 'zuri', 1.6, 0.05, neckY=-0.4)
-shot('S08 Bullies shared their dessert (the big one gives his cupcake to little Zuri)', t, cam([6.4, 5.6, -0.4], [7.9, 4.1, -9.2]), cam([6.8, 5.4, -1.4], [7.9, 4.2, -9.2]), fov=(62, 58), ease='inout')
+move(t, 'bully1', 1.6, 0.05, neckY=0.4); PON.add('cup'); act(t, 'show', prop='cup')
+for k_ in range(43):                                                            # his hand pushes the cupcake over the table to her
+    u_ = max(0, min(1, (k_ / 30 - 0.05) / 0.5)); u_ = u_ * u_ * (3 - 2 * u_); H_ = arm(t + k_ / 30, 'bully1', -1, [7.75 + 0.75 * u_, 3.98, -7.9 + 0.1 * u_]); act(t + k_ / 30, 'place', prop='cup', pos=[round(H_[0] + 0.42, 3), TOP, round(H_[2] + 0.72, 3)], yaw=0, pitch=0, roll=0, scale=0.62, step='prop')
+move(t, 'zuri', 1.6, 0.05); face(t + 0.45, 'zuri', 'happy'); fx(t + 0.45, 'ding'); move(t, 'zuri', 1.6, 0.05, neckY=-0.4)
+shot('S08 Bullies shared their dessert (the big one gives his cupcake to little Zuri)', t, cam([6.8, 5.6, -0.2], [8.2, 4.1, -9.2]), cam([7.2, 5.4, -1.2], [8.2, 4.2, -9.2]), fov=(63, 59), ease='inout')
 
 # ================================================================ 9. Even Principal Stone hummed.
 t = S(9) - 0.05
-clear(t); put(t, 'stone', 0.0, -6.4, 178, 0, 'neutral', rSx=1.05, rSz=-0.2, lSx=1.05, lSz=0.2); attach(t, 'uh0', 'stone', 'torso', (0, -0.5, -1.72), (0, 180, 0), 0.92); hide(t, 'uh0'); attach(t, 'stray', 'stone', 'torso', (0, -0.5, -1.72), (0, 180, 0), 0.92); shake(t + 0.2, 'stone', 1.0, 'neckY', 0.16, 0.0, 4)
+clear(t); put(t, 'stone', 0.0, -6.4, 178, 0, 'neutral'); carry(t, 'stone', 'stray', 1.06, 1.0, 0.92, rot=(0, 180, 0), ahead=0.17, dy=-0.05); shake(t + 0.2, 'stone', 1.0, 'neckY', 0.16, 0.0, 4)
 fx(W(9, 'hummed') - 0.35, 'hum'); notes(t + 0.2, 1.1, [0.6, 6.4, -5.6], n=5, spread=1.4, rise=1.6, s=0.8, yaw=180)
 shot('S09 Even Principal Stone hummed (a face like a brick, music notes over his head)', t, cam([1.0, 5.4, 0.4], [0.0, 5.2, -6.4]), cam([0.7, 5.3, -0.6], [0.0, 5.3, -6.4]), fov=(50, 44), ease='drift')
 
@@ -127,8 +133,10 @@ shot('S11c and my eyes started burning (closer and closer; the colour drains out
 
 # ================================================================ 12. Tyler was crying into his milk.
 t = S(12) - 0.05
-clear(t); lunch(t, 'sad', ('ren', 'tyler', 'mei'), 'cry'); move(t, 'tyler', 2.0, 0.05, rSx=1.35, rSz=-0.45, lSx=1.35, lSz=0.45); attach(t, 'milk', 'tyler', 'torso', (0, 0.1, -1.55), (0, 180, 0), 1.4); tears(t, 1.4, 'tyler', up=2.7); shake(t, 'tyler', 1.4, 'neckX', 0.1, -0.35); fx(t, 'sob'); fx(t + 0.5, 'drip'); fx(t + 0.8, 'drip')
-shot('S12 Tyler was crying into his milk', t, cam([12.4, 5.3, -1.4], A('tyler', 3.75)), cam([12.2, 5.2, -0.8], A('tyler', 3.75)), fov=(52, 46), ease='drift')
+clear(t); lunch(t, 'sad', ('mei',), 'cry'); seat(t, 'tyler', *SEATS['tyler'], 'cry', neckX=-0.3); MX, MZ = 9.5 + SEATS['tyler'][2], 1.75      # one big carton between his hands, nothing else near it
+pplace(t, 'milk2', [MX, TOP, MZ], yaw=180, scale=1.7); place(t, 'tyler', MX, 3.62, 0, round(SEAT - 0.2 - 1.5 * 0.9 + 0.25, 3)); H_ = [arm(t, 'tyler', s_, [MX + s_ * 0.8, 4.0, MZ], d=2.0) for s_ in (1, -1)]
+tears(t, 1.5, 'tyler', big=2.0); shake(t, 'tyler', 1.4, 'neckX', 0.08, -0.32); fx(t, 'sob'); fx(t + 0.4, 'drip'); fx(t + 0.7, 'drip'); fx(t + 1.0, 'drip')
+shot('S12 Tyler was crying into his milk (drops fall into the open carton)', t, cam([MX + 0.9, 5.6, -1.7], [MX, 3.95, 3.2]), cam([MX + 0.6, 5.5, -1.1], [MX, 3.95, 3.2]), fov=(50, 45), ease='drift')
 
 # ================================================================ 13. Coach Briggs was hugging the vending machine.
 t = S(13) - 0.05
@@ -162,7 +170,7 @@ shot('S15 The soup was sad (straight down into a grey-blue bowl, drooping noodle
 t = S(16) - 0.05
 clear(t); lunch(t, 'sad', NEAR, 'cry'); puddles(t, 13)
 for w_ in NEAR:
-    shake(t, w_, 1.6, 'neckX', 0.12, -0.2, 8); move(t, w_, 1.6, 0.05, rSx=1.6, rSz=0.3, lSx=1.6, lSz=-0.3)
+    shake(t, w_, 1.6, 'neckX', 0.12, -0.2, 8)
 tears(t, 1.6, 'ren', 'tyler', up=4.6, big=2.2); tears(t, 1.6, 'omar', 'mei', up=4.0, big=1.8); fx(t, 'splash'); fx(t + 0.2, 'sob'); fx(t + 0.8, 'sob')
 table_cam('S16 On Tuesday, it was sadder (the tears reach the ceiling)', t, fov=(66, 63), z0=-5.8, z1=-5.0, ease='inout')
 
@@ -170,9 +178,8 @@ table_cam('S16 On Tuesday, it was sadder (the tears reach the ceiling)', t, fov=
 t = S(17) - 0.05
 clear(t); puddles(t, 13)
 for k_, (w_, x_, z_, y_) in enumerate((('ren_rain', -1.9, -1.0, 2), ('tyler_rain', 1.95, 1.4, 6), ('zuri_rain', -4.1, 4.2, 356), ('briggs_rain', 0.4, 7.0, 2))):
-    put(t, w_, x_, z_, y_, 0, 'cry', rSx=1.0, rSz=-0.2, lSx=1.0, lSz=0.2); walk(t, w_, x_ + 0.1, z_ - 3.4, 2.1, yaw=y_); attach(t, f'uh{k_}', w_, 'torso', (0, -0.5, -1.72), (0, 180, 0), 0.92)
-fx(t, 'rain'); fx(t + 0.2, 'splash'); fx(t + 0.75, 'splash'); fx(t + 1.2, 'splash')
-act(t, 'fx', kind='rain', at=[0, 0.2, 5.5], d=round(S(18) - t - 0.06, 3), size=[30, 17], h=12, n=420)
+    put(t, w_, x_, z_, y_, 0, 'cry'); carry(t, w_, f'uh{k_}', 1.06, 1.0, 0.92, rot=(0, 180, 0), ahead=0.3, dy=-0.05); walk(t, w_, x_ + 0.1, z_ - 3.4, 2.1, yaw=y_)
+fx(t, 'splash'); fx(t + 0.35, 'splash'); fx(t + 0.75, 'splash'); fx(t + 1.2, 'splash')
 shot('S17 On Wednesday, we came in raincoats (they march in, trays in their hands, crying)', t, cam([-0.6, 5.0, -13.0], [-0.8, 3.6, 2.0]), cam([-0.6, 4.6, -12.2], [-0.9, 3.7, 0.0]), fov=(64, 60), ease='inout')
 
 # ================================================================ 18. The tears made puddles all over the floor, and they just stayed there.
@@ -185,11 +192,11 @@ shot("S18b and they just stayed there (evening: the empty room, the water, a mop
 
 # ================================================================ 19-22. So we tried to cheer Miss Rosa up. Flowers. A puppy. We even hired a clown.
 def rosa_sad(t, d):
-    put(t, 'rosa', -4.0, -17.8, 180, 0, 'cry', rSx=0.9, lSx=0.9, rSz=-0.3, lSz=0.3); shake(t, 'rosa', d, 'neckX', 0.08, -0.15); tears(t, d, 'rosa')
+    put(t, 'rosa', -4.0, -18.35, 180, 0.2, 'cry', rSx=0.1, lSx=0.1); shake(t, 'rosa', d, 'neckX', 0.08, -0.15); tears(t, d, 'rosa')
 
 
 t = S(19) - 0.05
-clear(t); puddles(t, 13); put(t, 'ren', 0.5, -2.8, 4, 0, 'smile', rSx=1.2, rSz=-0.35, lSx=1.2, lSz=0.35); walk(t, 'ren', 0.35, -6.4, 2.3, yaw=4); attach(t, 'flo', 'ren', 'torso', (0, -1.2, -1.7), (-10, 0, 0), 0.95); put(t, 'tyler', -3.75, -2.2, 0, 0, 'smile', rSx=0.9, lSx=0.9, rSz=-0.3, lSz=0.3); walk(t, 'tyler', -3.75, -5.8, 2.3, yaw=0); attach(t, 'pup', 'tyler', 'torso', (0, -0.9, -1.5), (0, 0, 0), 0.8)
+clear(t); puddles(t, 13); put(t, 'ren', 0.5, -2.8, 4, 0, 'smile'); walk(t, 'ren', 0.35, -6.4, 2.3, yaw=4); carry(t, 'ren', 'flo', 0.5, 1.0, 0.85, ahead=0.62, dy=-0.75); put(t, 'tyler', -3.75, -2.2, 0, 0, 'smile'); walk(t, 'tyler', -3.75, -5.8, 2.3, yaw=0); carry(t, 'tyler', 'pup', 0.48, 1.05, 0.85, ahead=0.25, dy=-0.55)
 for k_ in range(4):
     fx(t + 0.1 + 0.33 * k_, 'splash' if k_ % 2 else 'step')
 shot('S19 So we tried to cheer Miss Rosa up (Ren with flowers, Tyler with a puppy, marching through the puddles)', t, cam([-1.7, 4.6, -15.2], [-1.7, 4.0, -3.0]), cam([-1.7, 4.6, -15.4], [-1.7, 4.0, -6.0]), fov=(62, 64), ease='inout')
@@ -223,7 +230,7 @@ clear(t); puddles(t, 13, s=1.35); MZ = -4.0
 put(t, 'stone', 25.8, 0.0, 90, 0, 'brace', rSx=1.5, lSx=1.5, leanX=-0.25); walk(t, 'stone', 21.6, 0.0, 2.17, yaw=90); pplace(t, 'mach', [21.8, 0.2, 0.0], yaw=90); pmove(t, 'mach', [17.6, 0.2, 0.0], 1.94, yaw=90, ease='linear', stomp=1.2, freq=5, sway=0.6); fx(t, 'rumble'); fx(t + 0.3, 'rattle'); fx(t + 0.8, 'squeak'); fx(t + 1.2, 'rattle'); kick(t, 0.25, 1.8)
 shot('S24b Principal Stone rolled in (he pushes it through the doors, water splashing)', t, cam([18.4, 6.4, -11.4], [22.8, 3.8, 0.0]), cam([17.6, 6.0, -10.8], [20.8, 3.9, 0.0]), fov=(62, 62), ease='inout')
 t = W(24, 'a') - 0.05
-clear(t); puddles(t, 13, s=1.35); pplace(t, 'mach', [-2.5, 0.2, -6.0], yaw=180); lit(t, 'red', [-3.1, 5.4, -1.8]); fx(t + 0.1, 'thud'); fx(t + 0.45, 'beep'); put(t, 'stone', 1.75, -5.0, 182, 0, 'serious')
+clear(t); puddles(t, 13, s=1.35); pplace(t, 'mach', [-2.5, 0.2, -6.0], yaw=180); lit(t, 'red', [-3.1, 5.4, -1.8]); fx(t + 0.1, 'thud'); fx(t + 0.45, 'beep'); put(t, 'stone', 2.3, -5.0, 182, 0, 'serious')
 shot('S24c a big gray machine (from the floor up to its red eye)', t, cam([-3.9, 1.6, 2.8], [-2.3, 3.0, -6.0]), cam([-3.5, 2.4, 1.6], [-2.2, 4.9, -6.0]), fov=(62, 60), ease='inout')
 
 # ================================================================ 25. "One more sad pot," he sniffled, "and this cooks your lunch."
@@ -232,23 +239,23 @@ def machine(t, stone=True):
 
 
 t = S(25) - 0.05
-clear(t); machine(t); put(t, 'stone', 1.75, -4.4, 192, 0, 'cry', rSx=1.4, rSz=0.1); talk(t, 'stone', W(25, 'he') - t - 0.05); fx(t + 0.05, 'sob')
+clear(t); machine(t); put(t, 'stone', 2.3, -4.5, 188, 0, 'cry'); talk(t, 'stone', W(25, 'he') - t - 0.05); fx(t + 0.05, 'sob')
 shot('S25 "One more sad pot," (his square face, streams of tears under the glasses)', t, cam([-0.1, 5.7, 1.4], A('stone', 4.8)), cam([0.3, 5.6, 0.6], A('stone', 4.85)), fov=(44, 38), ease='drift')
 t = W(25, 'he') - 0.05
-move(t, 'stone', 1.0, 0.12, lSx=2.0, lSz=0.7, rSx=0.2); attach(t, 'hank', 'stone', 'head', (0, -0.12, -0.86), (0, 0, 0), 0.9); fx(t + 0.1, 'squawk'); shake(t, 'stone', 0.7, 'neckX', 0.1, -0.1, 12)
+move(t, 'stone', 1.0, 0.12, lSx=1.95, lSz=0.46, rSx=0.1); attach(t, 'hank', 'stone', 'head', (0, -0.12, -0.86), (0, 0, 0), 0.9); fx(t + 0.1, 'squawk'); shake(t, 'stone', 0.7, 'neckX', 0.1, -0.1, 12)
 shot('S25b he sniffled (he blows his nose in a handkerchief)', t, cam([2.5, 5.6, 1.6], A('stone', 4.8)), cam([2.3, 5.5, 1.1], A('stone', 4.8)), fov=(42, 40), ease='drift')
 t = W(25, 'and') - 0.05
-hide(t, 'hank'); put(t, 'stone', 1.75, -5.2, 182, 0, 'serious', rSx=0.1, lSx=1.3, lSz=-0.9); talk(t, 'stone', E(25) - t); fx(t + 0.2, 'thunk'); lit(t, 'red', [-3.1, 5.6, -2.0]); fx(t + 0.5, 'beep')
-shot('S25c "and this cooks your lunch." (one hand on the machine; its red light)', t, cam([-1.2, 4.9, 5.2], [-0.2, 4.4, -6.0]), cam([-1.0, 4.8, 4.2], [-0.2, 4.5, -6.0]), fov=(60, 57), ease='inout')
+hide(t, 'hank'); put(t, 'stone', 2.15, -4.9, 180, 0, 'serious', rSx=0.0, rSz=0.04, lSx=0.1); talk(t, 'stone', E(25) - t); fx(t + 0.2, 'thunk'); lit(t, 'red', [-3.1, 5.6, -2.0]); fx(t + 0.5, 'beep')
+shot('S25c "and this cooks your lunch." (one hand on the machine; its red light)', t, cam([-0.7000000000000002, 4.9, 5.6], [0.5, 4.4, -6.0]), cam([-0.5, 4.8, 4.6], [0.5, 4.5, -6.0]), fov=(62, 59), ease='inout')
 
 # ================================================================ 26. I tried its soup.
 t = S(26) - 0.05
-clear(t); machine(t); pplace(t, 'tm', [-2.5, 1.83, -4.3], yaw=0, scale=0.75); put(t, 'ren', -5.4, -2.6, 300, 0, 'scared', rSx=0.5, rSz=-0.2, lSx=0.5, lSz=0.2, neckX=-0.1, neckY=-1.0); ps(t, 0.9, 'smoke', [-2.5, 3.0, -4.3], n=12, box=[0.1, 0.1, 0.1], vel=[0, -0.4, 0], op=0.6); fx(t, 'rattle'); fx(t + 0.3, 'drip'); fx(t + 0.55, 'thud'); lit(t, 'red', [-3.1, 5.6, -2.0])
+clear(t); machine(t); pplace(t, 'tm', [-2.5, 1.83, -4.3], yaw=0, scale=0.75); put(t, 'ren', -5.6, -2.5, 300, 0, 'scared', rSx=0.5, rSz=-0.2, lSx=0.5, lSz=0.2, neckX=-0.1, neckY=-1.0); ps(t, 0.9, 'smoke', [-2.5, 3.0, -4.3], n=12, box=[0.1, 0.1, 0.1], vel=[0, -0.4, 0], op=0.6); fx(t, 'rattle'); fx(t + 0.3, 'drip'); fx(t + 0.55, 'thud'); lit(t, 'red', [-3.1, 5.6, -2.0])
 shot('S26 I tried its soup (grey soup falls into the bowl; Ren does not trust it)', t, cam([-0.5, 5.3, 4.6], [-4.0, 3.9, -4.2]), cam([-1.1, 4.9, 3.8], [-3.9, 3.9, -4.2]), fov=(60, 56), ease='inout')
 
 # ================================================================ 27. It tasted like a parking garage.
 t = S(27) - 0.05
-clear(t); light(t, 'garage'); put(t, 'ren', 148.4, 0.6, 4, 0, 'neutral', rSx=1.1, rSz=-0.55, lSx=1.1, lSz=0.55); attach(t, 'bm', 'ren', 'torso', (0, -0.35, -1.75), (0, 0, 0), 1.15); pplace(t, 'gp', [145.0, 0.21, -2.6], yaw=30); pplace(t, 'car', [138.6, 0.2, 13.6], yaw=90); fx(t, 'echo'); fx(t + 0.25, 'drip'); fx(t + 0.9, 'drip'); turn(t + 0.6, 'ren', -30, d=0.4); face(t + 0.5, 'ren', 'confused')
+clear(t); light(t, 'garage'); put(t, 'ren', 148.4, 0.6, 4, 0, 'neutral'); carry(t, 'ren', 'bm', 0.6, 1.1, 1.2, ahead=0.15, dy=-0.25); pplace(t, 'gp', [145.0, 0.21, -2.6], yaw=30); pplace(t, 'car', [138.6, 0.2, 13.6], yaw=90); fx(t, 'echo'); fx(t + 0.25, 'drip'); fx(t + 0.9, 'drip'); turn(t + 0.6, 'ren', -30, d=0.4); face(t + 0.5, 'ren', 'confused')
 shot('S27 It tasted like a parking garage (there he stands, bowl in hand, level P3)', t, cam([149.6, 5.0, -5.4], [148.2, 4.3, 3.0]), cam([151.4, 6.4, -10.4], [147.8, 3.9, 3.0]), fov=(50, 62), ease='out', **HOM)
 
 # ================================================================ 28. So that night, I hid in the kitchen to find out what was breaking her heart.
@@ -265,7 +272,7 @@ for k_ in range(3):
     fx(t + 0.25 + 0.35 * k_, 'step')
 shot('S28 So that night, I hid (he tiptoes into the dark kitchen)', t, cam([-7.4, 6.2, -23.6], [6.4, 3.8, -19.4]), cam([-6.4, 5.8, -23.0], [4.4, 3.8, -20.2]), fov=(58, 54), ease='inout')
 t = W(28, 'to') - 0.05
-kitchen(t); put(t, 'ren', -13.7, -32.0, 219, -1.95, 'scared'); shake(t, 'ren', 1.4, 'neckY', 0.16, 0.0, 3); lit(t, 'dawn', [-9.0, 6.2, -28.0]); fx(t, 'rustle')
+kitchen(t); put(t, 'ren', -13.35, -31.36, 217, -1.95, 'scared', rSz=-0.1, lSz=0.1); shake(t, 'ren', 1.4, 'neckY', 0.16, 0.0, 3); lit(t, 'dawn', [-9.0, 6.2, -28.0]); fx(t, 'rustle')
 shot('S28b to find out what was breaking her heart (only his eyes over the potato sacks)', t, cam([-9.9, 3.5, -23.4], [-13.6, 2.9, -31.8]), cam([-10.6, 3.3, -25.0], [-13.6, 2.9, -31.8]), fov=(44, 38), ease='drift')
 
 # ================================================================ 29. At five in the morning, Miss Rosa walked in, looked inside the big silver pot, and whispered, "Still empty."
@@ -278,7 +285,7 @@ for k_ in range(3):
     fx(t + 0.2 + 0.36 * k_, 'step')
 shot('S29b Miss Rosa walked in (tired, through the back door)', t, cam([1.6, 5.6, -31.6], [15.0, 4.2, -29.4]), cam([2.4, 5.4, -31.4], [12.0, 4.2, -29.6]), fov=(54, 50), ease='inout')
 t = W(29, 'looked') - 0.05
-kitchen(t); put(t, 'rosa', 0.0, -23.1, 0, 0, 'sad', neckX=-0.1, rSx=0.7, lSx=0.7); move(t + 0.3, 'rosa', 3.0, 0.4, neckX=-0.42, leanX=-0.12); lit(t, 'soft', [2.6, 6.0, -25.0]); fx(t + 0.2, 'clink')
+kitchen(t); put(t, 'rosa', 0.0, -23.2, 0, 0.2, 'sad', neckX=-0.1, rSx=0.08, lSx=0.08); move(t + 0.3, 'rosa', 3.0, 0.4, neckX=-0.42, leanX=-0.12); lit(t, 'soft', [2.6, 6.0, -25.0]); fx(t + 0.2, 'clink')
 shot('S29c looked inside the big silver pot (over the rim: polished, and not a drop in it)', t, cam([3.6, 7.0, -31.0], [-0.2, 4.0, -24.6]), cam([2.4, 7.2, -30.0], [-0.1, 3.9, -25.2]), fov=(56, 50), ease='inout')
 t = W(29, 'and') - 0.05
 talk(S(29) + 0, 'rosa', 0.01); talk(W(29, 'Still') - 0.04, 'rosa', E(29) - W(29, 'Still') + 0.08); face(W(29, 'Still') + 0.5, 'rosa', 'cry'); fx(W(29, 'empty') - 0.05, 'echo')
@@ -286,10 +293,24 @@ shot('S29d and whispered, "Still empty." (up out of the pot: her face over the e
 
 # ================================================================ 30-31. I knocked over a ladle. She didn't even get mad.
 t = S(30) - 0.05
-kitchen(t); put(t, 'ren', -11.9, -31.0, 262, -0.9, 'shock', rSx=1.2, lSx=0.6); lands('lad', t + 0.25, [-10.0, 3.6, -31.0], [1.6, 1.0, 1.4], spin=(200, 160, 90), ground=0.2, half=0.12, life=0.9); fx(W(30, 'knocked') + 0.1, 'clang'); fx(W(30, 'ladle') - 0.1, 'clink'); fx(W(30, 'ladle') + 0.1, 'clink'); lit(t, 'dawn', [-7.6, 6.2, -28.4]); kick(t + 0.4, 0.4, 0.3); face(t + 0.5, 'ren', 'brace')
-shot('S30 I knocked over a ladle (it jumps across the tiles)', t, cam([-4.4, 3.2, -26.8], [-10.8, 2.6, -31.0]), cam([-5.0, 2.8, -27.4], [-10.6, 2.4, -31.0]), fov=(56, 52), ease='snap')
+LX, LZ, RX = -8.55, -31.86, -10.75; HIT = S(30) + 0.16                                       # the ladle lies on the steel counter, its handle sticks out over the edge; he steps back, his elbow hits it
+kitchen(t); put(t, 'ren', RX - 0.1, -29.6, 190, 0, 'scared', rSx=0.5, lSx=0.3); walk(t, 'ren', RX, -30.55, 5.0, yaw=190); face(HIT, 'ren', 'shock'); face(HIT + 0.45, 'ren', 'brace'); lit(t, 'dawn', [-7.0, 6.2, -27.6]); PON.add('lad')
+def lad_at(q):                                                                  # its middle, pitch, roll at q seconds after the bump
+    if q < 0: return (LX, 3.36, LZ), 88, 0
+    if q < 0.14: u = q / 0.14; return (LX, 3.36 + 0.1 * u, LZ + 0.75 * u), 88 - 22 * u, 10 * u
+    G, F0 = 30.0, 0.4; tf = 0.14 + math.sqrt(2 * (3.46 - F0) / G)
+    if q < tf: u = q - 0.14; return (LX + 0.25 * u, 3.46 - G * u * u / 2, LZ + 0.75 + 1.5 * u), 66 - 330 * u, 10 + 60 * u
+    b = q - tf; y0, z0 = F0, LZ + 0.75 + 1.5 * (tf - 0.14); T1 = 0.34
+    if b < T1: u = b / T1; return (LX + 0.12 + 0.5 * u, y0 + 1.0 * 4 * u * (1 - u), z0 + 0.7 * u), -83 - 180 * u, 37 + 40 * u
+    b -= T1; T2 = 0.18
+    if b < T2: u = b / T2; return (LX + 0.62 + 0.16 * u, 0.32 + 0.22 * 4 * u * (1 - u), z0 + 0.7 + 0.2 * u), -263 - 8 * u, 77 + 13 * u
+    return (LX + 0.78, 0.32, z0 + 0.9), -270, 90 + 3 * math.sin(b * 40) * math.exp(-b * 7)
+for k_ in range(int((S(31) - t) * 30) + 2):
+    p_, pi_, ro_ = lad_at(t + k_ / 30 - HIT); act(t + k_ / 30, 'place', prop='lad', pos=[round(v, 3) for v in p_], yaw=0, pitch=round(pi_, 1), roll=round(ro_, 1), scale=0.85)
+act(t, 'show', prop='lad'); fx(HIT, 'clink'); fx(HIT + 0.56, 'clang'); fx(HIT + 0.92, 'clink'); kick(HIT + 0.56, 0.35, 0.3); move(HIT + 0.3, 'ren', 1.0, 0.1, rSx=0.5, lSx=0.5, neckY=-0.5, neckX=-0.3)
+shot('S30 I knocked over a ladle (he backs into the counter, his elbow hits it, it drops and jumps across the tiles)', t, cam([-5.4, 4.8, -24.0], [-9.9, 3.1, -31.0]), cam([-5.8, 4.4, -24.8], [-9.8, 2.6, -30.9]), fov=(61, 59), ease='inout')
 t = S(31) - 0.05
-kitchen(t); put(t, 'rosa', 0.0, -22.0, 40, 0, 'shock', neckX=0.0); face(t + 0.45, 'rosa', 'smile'); turn(t, 'rosa', 66, d=0.3); lit(t, 'soft', [-3.4, 6.2, -25.0]); pplace(t, 'lad', [-9.0, 0.3, -29.9], yaw=60, pitch=90); fx(t + 0.45, 'chime')
+kitchen(t); put(t, 'rosa', 0.0, -22.0, 40, 0, 'shock', neckX=0.0); face(t + 0.45, 'rosa', 'smile'); turn(t, 'rosa', 66, d=0.3); lit(t, 'soft', [-3.4, 6.2, -25.0]); pplace(t, 'lad', [-8.5, 0.32, -29.9], yaw=0, pitch=90, roll=90, scale=0.85); fx(t + 0.45, 'chime')
 shot("S31 She didn't even get mad (a small, wet smile)", t, cam([-6.6, 5.5, -26.4], A('rosa', 4.7)), cam([-5.8, 5.4, -26.0], A('rosa', 4.75)), fov=(44, 38), ease='drift')
 
 # ================================================================ 32-33. "I can't cook, sweetheart," she said. "I never could."
@@ -321,8 +342,8 @@ shot('S36 "And three weeks ago, it stopped." (the same pot, empty; her smile goe
 
 # ================================================================ 37. Someone else had been making the happiest food in the world, and nobody had ever said thank you.
 t = S(37) - 0.05
-kitchen(t, 'pot_h', wet=False); flashback(t, False); grade(t, 'dread'); lamps(t, 0); put(t, 'cobb', -0.3, -23.1, 0, 0, 'smile', rSx=1.25, rSz=-0.25, lSx=0.9, lSz=0.1); attach(t, 'lad', 'cobb', **LADLE); stir(t, 2.3, 'cobb'); lit(t, 'gold', [0.6, 4.7, -28.6]); steam(t, 2.4, 0, 4.6, -26.5, 1.0, (1, 0.86, 0.5), 16, 0.2); ps(t, 2.4, 'motes', [0, 5.4, -26.0], n=60, box=[2.4, 1.6, 1.6], cols=[[1, 0.8, 0.4]]); fx(t, 'simmer'); fx(t + 1.2, 'simmer')
-shot('S37 Someone else had been making the happiest food in the world (from behind: a dark shape at the glowing pot, stirring)', t, cam([2.4, 6.7, -30.8], [-0.1, 2.9, -26.0]), cam([1.6, 6.7, -31.0], [-0.1, 2.9, -26.0]), fov=(38, 36), ease='drift')
+kitchen(t, 'pot_h', wet=False); flashback(t, False); grade(t, 'dread'); lamps(t, 0); put(t, 'cobb', 0.0, -23.55, 0, 0.45, 'smile'); stir(t, 2.45, 'cobb', (0, -26.5), y=5.0, soup=3.7); lit(t, 'gold', [0.6, 4.7, -28.6]); steam(t, 2.4, 0, 4.6, -26.5, 1.0, (1, 0.86, 0.5), 16, 0.2); ps(t, 2.4, 'motes', [0, 5.4, -26.0], n=60, box=[2.4, 1.6, 1.6], cols=[[1, 0.8, 0.4]]); fx(t, 'simmer'); fx(t + 1.2, 'simmer')
+shot('S37 Someone else had been making the happiest food in the world (from behind: a dark shape at the glowing pot, stirring)', t, cam([1.9, 7.7, -30.0], [-0.05, 2.6, -26.5]), cam([1.2, 7.7, -30.2], [-0.05, 2.6, -26.5]), fov=(37, 35), ease='drift')
 t = W(37, 'and') - 0.05
 two(t, 'sad', 'sad'); put(t, 'ren', -5.6, -20.8, 160, 0, 'sad'); lit(t, 'soft', [-6.6, 6.4, -17.6]); fx(t, 'heartbeat')
 place(t, 'rosa', OFF[0], OFF[1], 0)
@@ -359,21 +380,45 @@ patient(t, 'sad', neckX=-0.3, neckY=0.5); fx(t, 'beep'); lit(t, 'soft', [2.6, 6.
 shot('S45 Nobody even noticed he was gone (his face turned to the window)', t, cam([2.6, 5.7, -1.6], [0.0, 4.9, 4.4]), cam([2.1, 5.5, -0.6], [0.0, 4.95, 4.4]), fov=(46, 40), ease='drift', **WRD)
 
 # ================================================================ 46-47. So I made him soup. I did everything right, and it still tasted like nothing.
+def coin(k, t0, path, d, **kw):
+    """one slice of carrot along path(u) -> pos, roll"""
+    PON.add(f'coin{k}'); act(t0, 'show', prop=f'coin{k}'); n = max(2, round(d * 30))
+    for i in range(n + 1):
+        p, r = path(i / n); act(t0 + d * i / n, 'place', prop=f'coin{k}', pos=[round(v, 3) for v in p], yaw=0, pitch=0, roll=round(r, 1), scale=1.0)
+
+
 t = S(46) - 0.05
-kitchen(t, 'pot_p'); put(t, 'ren_apron', 12.0, -21.4, 0, 0, 'brace', rSx=1.0, rSz=-0.2, lSx=0.9, lSz=0.2); lit(t, 'warm', [10.4, 6.4, -25.8]); pplace(t, 'veg', [12.0, 3.32, -24.0], yaw=180)
-for k_ in range(4):
-    move(t + 0.22 * k_, 'ren_apron', 0.11, 0.05, rSx=1.35); fx(t + 0.1 + 0.22 * k_, 'thunk')
-shot('S46 So I made him soup (apron on, chopping carrots)', t, cam([13.4, 5.6, -29.0], [12.0, 4.0, -22.0]), cam([13.0, 5.5, -28.2], [12.0, 4.1, -22.0]), fov=(52, 48), ease='inout')
+CX, CT = 12.0, 3.3                                                              # the work table: front edge z -22.8, top 3.3
+kitchen(t, 'pot_p'); put(t, 'ren_apron', CX, -21.35, 0, 0.5, 'smile', neckX=-0.3); pplace(t, 'cbo', [CX, CT, -23.75], yaw=0); pplace(t, 'veg', [CX + 2.55, CT, -24.7], yaw=200, scale=0.8); lit(t, 'warm', [10.4, 6.6, -26.4]); CY, CZ, KX = CT + 0.14, -23.7, CX + 0.62
+PER, N_ = 0.235, 4; PON.update(('knife', 'carr')); act(t, 'show', prop='knife'); act(t, 'show', prop='carr')
+for k_ in range(round(1.1 * 30) + 1):                                           # the knife rocks on its tip; the left hand feeds the carrot
+    q = k_ / 30; c_ = (q + 0.1) / PER; u = c_ % 1; up = 0.5 - 0.5 * math.cos(2 * math.pi * u); n_ = min(N_, int(c_)); tipz = CZ - 0.62
+    H_ = arm(t + q, 'ren_apron', 1, [KX, 3.72 + 0.42 * up, CZ + 0.98]); T_ = [KX, CY + 0.09, tipz]; L_ = math.dist(H_, T_); act(t + q, 'place', prop='knife', pos=[round(v, 3) for v in H_], yaw=round(math.degrees(math.atan2(-(T_[0] - H_[0]), -(T_[2] - H_[2]))), 2), pitch=round(math.degrees(math.asin((T_[1] - H_[1]) / L_)), 2), roll=0, scale=0.9)
+    fed = 0.1 * (n_ + (max(0, u - 0.35) / 0.65 if n_ < N_ else 0)); act(t + q, 'place', prop='carr', pos=[round(KX - 0.06 + 0 * fed, 3), CY + 0.16, CZ], yaw=34, pitch=0, roll=0, scale=1.0); arm(t + q, 'ren_apron', -1, [KX - 1.25 + fed, 4.02, CZ + 0.95])
+for k_ in range(N_ + 3):                                                        # slices: three lie there, every cut adds one that falls over
+    x0 = KX + 0.12; x1 = KX + 0.32 + 0.24 * ((N_ + 2 - k_) % 4) + 0.03 * k_; z1 = CZ - 0.34 + 0.31 * (k_ % 3)
+    if k_ < 3: coin(k_, t, lambda u, a=x1, b=z1: ((a + 0.1, CY + 0.04, b), 0), 0.07); continue
+    coin(k_, t + max(0.0, (k_ - 2) * PER - 0.1), lambda u, a=x1, b=z1: ((x0 + (a - x0) * u, CY + 0.15 - 0.11 * u ** 2 + 0.12 * math.sin(math.pi * u), CZ + (b - CZ) * u), 90 - 90 * u), 0.16)
+for k_ in range(1, N_ + 1):
+    fx(t + k_ * PER - 0.1, 'thunk')
+shot('S46 So I made him soup (apron on: the knife goes tock tock tock through a carrot)', t, cam([14.4, 6.7, -28.6], [12.1, 4.15, -22.9]), cam([13.9, 6.4, -27.7], [12.1, 4.2, -22.9]), fov=(50, 48), ease='inout')
 t = S(47) - 0.05
-kitchen(t, 'pot_p'); put(t, 'ren_apron', -1.0, -23.1, 356, 0, 'neutral', **STIR); attach(t, 'lad', 'ren_apron', **LADLE); stir(t, 1.2, 'ren_apron'); put(t, 'rosa', 3.2, -22.9, 14, 0, 'smile', rSx=0.4); attach(t, 'rec', 'rosa', 'rhand', (0.0, -0.6, -0.5), (-90, 0, 0), 0.8); move(t, 'rosa', 3.0, 0.05, rSx=1.75, rSz=0.3, neckY=-0.1); lit(t, 'warm', [2.0, 7.0, -29.0]); fx(t, 'simmer'); fx(t + 0.4, 'splash')
-shot('S47 I did everything right (the recipe, the ladle, pale soup)', t, cam([1.6, 6.7, -32.4], [1.0, 4.4, -24.0]), cam([1.4, 6.6, -31.8], [0.9, 4.5, -24.0]), fov=(62, 58), ease='inout')
+kitchen(t, 'pot_p'); put(t, 'ren_apron', -0.6, -23.55, 354, 0.45, 'neutral', neckX=-0.16); stir(t, 1.25, 'ren_apron', (0, -26.5), y=5.0, soup=3.7, r=0.3)
+for k_ in range(round(1.25 * 30) + 1):                                          # the left hand drops the slices in, one after the other
+    arm(t + k_ / 30, 'ren_apron', -1, [-1.15, 5.15 + 0.05 * math.sin(k_ * 0.7), -25.2])
+for k_ in range(7):
+    xa, za = -1.0 + 0.09 * (k_ % 3), -25.35 - 0.07 * (k_ % 4); xb, zb = -0.55 + 0.17 * (k_ % 4), -26.1 - 0.12 * (k_ % 3); coin(k_, t + 0.1 + 0.13 * k_, lambda u, a=xa, b=za, c=xb, d=zb: ((a + (c - a) * u, 4.75 + 0.25 * math.sin(math.pi * min(1, u * 1.6)) - (0.85 * u * u), b + (d - b) * u), 260 * u), 0.3); hide(t + 0.1 + 0.13 * k_ + 0.34, f'coin{k_}'); ps(t + 0.1 + 0.13 * k_ + 0.3, 0.16, 'crowns', [xb, 4.0, zb], n=7, box=[0.08, 0.01, 0.08], vel=[0, 1.6, 0], jit=0.7, size=[0.07, 0.04], cols=[[1, 0.97, 0.88]], add=0.0)
+put(t, 'rosa', 3.75, -23.3, 14, 0.45, 'smile', neckY=0.1, neckX=-0.12); carry(t, 'rosa', 'rec', 0.68, 1.3, 1.0, ahead=0.1, dy=0.35, rot=(-14, 0, 0)); lit(t, 'warm', [2.0, 7.0, -29.0]); fx(t, 'simmer')
+for k_ in (0, 2, 4, 6):
+    fx(t + 0.4 + 0.13 * k_, 'plop')
+shot('S47 I did everything right (carrots into the pot, the ladle goes round, Miss Rosa reads the recipe)', t, cam([1.7, 7.6, -33.0], [1.35, 4.5, -24.4]), cam([1.5, 7.4, -32.4], [1.35, 4.6, -24.4]), fov=(65, 62), ease='inout')
 t = W(47, 'and') - 0.05
 kitchen(t, 'pot_p'); put(t, 'ren_apron', -1.0, -23.1, 356, 0, 'neutral'); spoon(t, 'ren_apron'); lit(t, 'warm', [1.0, 6.6, -28.0]); fx(t + 0.15, 'slurp'); face(W(47, 'nothing') - 0.1, 'ren_apron', 'sad'); fx(W(47, 'nothing') - 0.05, 'womp')
 shot('S47b and it still tasted like nothing (the spoon, the empty face)', t, cam([0.0, 5.7, -28.4], A('ren_apron', 4.5)), cam([-0.3, 5.5, -27.6], A('ren_apron', 4.4)), fov=(42, 34), ease='in')
 
 # ================================================================ 48-49. "Who are you cooking for?" Miss Rosa asked.
 t = S(48) - 0.05
-kitchen(t, 'pot_p'); put(t, 'ren_apron', -1.5, -22.6, 330, 0, 'sad', rSx=0.8); put(t, 'rosa', 2.4, -22.4, 40, 0, 'smile', rSx=0.5, lSx=0.5); talk(t, 'rosa', E(48) - t); lit(t, 'warm', [0.4, 6.8, -28.0]); fx(t, 'chime')
+kitchen(t, 'pot_p'); put(t, 'ren_apron', -1.7, -22.4, 334, 0.1, 'sad'); put(t, 'rosa', 2.7, -22.3, 32, 0.1, 'smile', rSx=0.1, lSx=0.1); talk(t, 'rosa', E(48) - t); lit(t, 'warm', [0.4, 6.8, -28.0]); fx(t, 'chime')
 shot('S48 "Who are you cooking for?" Miss Rosa asked (she bends to him)', t, cam([-1.6, 5.8, -28.8], A('rosa', 4.7)), cam([-1.1, 5.7, -28.0], A('rosa', 4.75)), fov=(48, 42), ease='drift')
 
 # ================================================================ 50-51. I'd never thought about that. I'd only ever cooked for me.
@@ -386,7 +431,7 @@ shot("S51 I'd only ever cooked for me (all those evenings: two chairs, one plate
 
 # ================================================================ 52. So I thought about Mr. Cobb, standing by that door, watching us smile, never saying a word.
 t = S(52) - 0.05
-kitchen(t, 'pot_p'); grade(t, 'auto'); put(t, 'ren_apron', -0.4, -23.1, 0, 0, 'neutral', rSx=1.0, rSz=-0.25); attach(t, 'lad', 'ren_apron', **LADLE); face(t + 0.35, 'ren_apron', 'sleep'); lit(t, 'warm', [1.0, 6.6, -28.4]); fx(t, 'chime')
+kitchen(t, 'pot_p'); grade(t, 'auto'); put(t, 'ren_apron', 0.0, -23.55, 0, 0.45, 'neutral', neckX=-0.12); stir(t, 1.35, 'ren_apron', (0, -26.5), y=5.0, soup=3.7, period=1.9); face(t + 0.35, 'ren_apron', 'sleep'); lit(t, 'warm', [1.0, 6.6, -28.4]); fx(t, 'chime')
 shot('S52 So I thought about Mr. Cobb (he shuts his eyes)', t, cam([0.8, 5.9, -29.2], A('ren_apron', 4.75)), cam([0.5, 5.7, -28.2], A('ren_apron', 4.8)), fov=(46, 38), ease='drift')
 t = W(52, 'standing') - 0.05
 clear(t); light(t, 'lunchday'); grade(t, 'recap'); flashback(t, True); cobb_door(t); lunch(t, 'happy', ('ren', 'tyler', 'zuri', 'bully1'))
@@ -400,19 +445,19 @@ shot('S52d never saying a word (he turns and walks away down the hallway)', t, c
 
 # ================================================================ 53. And I stirred again.
 t = S(53) - 0.05
-kitchen(t, 'pot_p'); flashback(t, False); grade(t, 'auto'); put(t, 'ren_apron', -0.4, -23.1, 0, 0, 'sleep', **STIR); attach(t, 'lad', 'ren_apron', **LADLE); stir(t, 1.1, 'ren_apron', 0.3); tg_ = W(53, 'stirred') + 0.08
-hide(tg_, 'pot_p'); pplace(tg_, 'pot_h', POT, yaw=20, scale=PS); lit(tg_, 'gold', [1.8, 5.0, -29.4]); face(tg_ + 0.1, 'ren_apron', 'happy'); steam(tg_, 0.9, 0, 4.7, -26.5, 0.8, (1, 0.86, 0.5), 10, 0.16); ps(tg_, 0.9, 'twinkle', [0, 5.4, -26.5], n=60, box=[1.6, 1.3, 1.0]); ps(tg_, 0.9, 'motes', [0, 5.6, -26.2], n=70, box=[2.4, 1.8, 1.8], cols=[[1, 0.8, 0.4]]); fx(tg_, 'magic'); fx(tg_, 'sparkle'); fx(tg_ + 0.05, 'chime'); put(t, 'rosa', 3.8, -22.7, 20, 0, 'smile'); face(tg_ + 0.15, 'rosa', 'happy')
+kitchen(t, 'pot_p'); flashback(t, False); grade(t, 'auto'); put(t, 'ren_apron', 0.0, -23.55, 0, 0.45, 'sleep', neckX=-0.12); stir(t, 1.3, 'ren_apron', (0, -26.5), y=5.0, soup=3.7, r=0.45, period=0.85); tg_ = W(53, 'stirred') + 0.08
+hide(tg_, 'pot_p'); pplace(tg_, 'pot_h', POT, yaw=20, scale=PS); lit(tg_, 'gold', [1.8, 5.0, -29.4]); face(tg_ + 0.1, 'ren_apron', 'happy'); steam(tg_, 0.9, 0, 4.7, -26.5, 0.8, (1, 0.86, 0.5), 10, 0.16); ps(tg_, 0.9, 'twinkle', [0, 5.4, -26.5], n=60, box=[1.6, 1.3, 1.0]); ps(tg_, 0.9, 'motes', [0, 5.6, -26.2], n=70, box=[2.4, 1.8, 1.8], cols=[[1, 0.8, 0.4]]); fx(tg_, 'magic'); fx(tg_, 'sparkle'); fx(tg_ + 0.05, 'chime'); put(t, 'rosa', 4.1, -23.3, 24, 0.45, 'smile'); face(tg_ + 0.15, 'rosa', 'happy')
 shot('S53 And I stirred again (one turn of the ladle, and the whole pot turns to gold)', t, cam([-0.6, 7.4, -31.4], [0.1, 4.0, -25.0]), cam([-0.8, 6.8, -31.0], [0.1, 4.4, -24.6]), fov=(48, 56), ease='inout')
 
 # ================================================================ 54. We brought it to his bed, still steaming.
 t = S(54) - 0.05
 clear(t); light(t, 'warddusk'); ward(t); patient(t, 'shock', neckY=0.5)
-put(t, 'ren', -7.8, -3.8, 270, 0, 'smile', rSx=1.1, rSz=-0.55, lSx=1.1, lSz=0.55); walk(t, 'ren', -4.2, -1.0, 2.6, yaw=236); attach(t, 'bh', 'ren', 'torso', (0, -0.35, -1.75), (0, 0, 0), 1.15); put(t, 'rosa', -9.0, -5.0, 262, 0, 'smile'); walk(t, 'rosa', -7.0, -3.4, 1.7, yaw=250); fx(t, 'door'); fx(t + 0.3, 'step'); fx(t + 0.7, 'step'); ps(t, 1.8, 'steam', {'actor': 'ren', 'y': 3.4, 'f': 1.75, 'r': 0}, n=16, box=[0.2, 0.05, 0.2], size=[0.3, 1.1], cols=[[1, 0.94, 0.8]], op=0.4)
+put(t, 'ren', -7.8, -3.8, 270, 0, 'smile'); carry(t, 'ren', 'bh', 0.6, 1.1, 1.2, ahead=0.15, dy=-0.25); walk(t, 'ren', -4.2, -1.0, 2.6, yaw=236); put(t, 'rosa', -9.0, -5.0, 262, 0, 'smile'); walk(t, 'rosa', -7.0, -3.4, 1.7, yaw=250); fx(t, 'door'); fx(t + 0.3, 'step'); fx(t + 0.7, 'step'); ps(t, 1.8, 'steam', {'actor': 'ren', 'y': 3.4, 'f': 1.75, 'r': 0}, n=16, box=[0.2, 0.05, 0.2], size=[0.3, 1.1], cols=[[1, 0.94, 0.8]], op=0.4)
 shot('S54 We brought it to his bed, still steaming (through the door, the golden bowl in both hands)', t, cam([4.6, 6.0, -6.4], [-6.6, 3.8, -2.8]), cam([3.8, 5.8, -5.8], [-4.9, 3.9, -1.0]), fov=(64, 60), ease='inout', **WRD)
 
 # ================================================================ 55. He took one sip, and he was quiet for a long time.
 t = S(55) - 0.05
-clear(t); ward(t); patient(t, 'neutral', rSx=1.3, rSz=-0.3, lSx=0.95, lSz=0.35); attach(t, 'bh', 'cobb_bed', 'torso', (0, -0.6, -1.5), (12, 180, 0), 0.95); spoon(t, 'cobb_bed', d=0.9); put(t, 'ren', -4.0, 0.6, 226, 0, 'smile'); fx(t + 0.45, 'slurp'); steam(t, 2.4, 0, 4.4, 3.2, 0.35, (1, 0.9, 0.7)); lit(t, 'soft', [2.0, 6.2, 0.6])
+clear(t); ward(t); patient(t, 'neutral', lSx=1.0, lSz=0.42); attach(t, 'bh', 'cobb_bed', 'torso', (0.12, -0.62, -1.62), (13, 180, 0), 0.95); spoon(t, 'cobb_bed', d=0.9); put(t, 'ren', -4.0, 0.6, 226, 0, 'smile'); fx(t + 0.45, 'slurp'); steam(t, 2.4, 0, 4.4, 3.2, 0.35, (1, 0.9, 0.7)); lit(t, 'soft', [2.0, 6.2, 0.6])
 shot('S55 He took one sip', t, cam([2.6, 5.8, -3.0], [-0.4, 4.6, 4.2]), cam([2.2, 5.7, -2.2], [-0.2, 4.7, 4.2]), fov=(50, 44), ease='inout', **WRD)
 t = W(55, 'and') - 0.05
 face(t, 'cobb_bed', 'shock'); face(t + 0.7, 'cobb_bed', 'sad'); fx(t, 'silence'); fx(t + 0.1, 'beep'); fx(t + 0.8, 'beep')
@@ -420,7 +465,7 @@ shot('S55b and he was quiet for a long time (his eyes over the bowl; only the mo
 
 # ================================================================ 56-57. Then he wiped his eyes. "It tastes like somebody noticed."
 t = S(56) - 0.05
-face(t, 'cobb_bed', 'cry'); hide(t, 'spo'); move(t + 0.1, 'cobb_bed', 0.9, 0.2, rSx=2.35, rSz=-0.55, neckX=-0.25); fx(t + 0.2, 'rustle')
+face(t, 'cobb_bed', 'cry'); hide(t, 'spo'); move(t + 0.1, 'cobb_bed', 0.9, 0.2, rSx=2.2, rSz=-0.42, neckX=-0.25); fx(t + 0.2, 'rustle')
 shot('S56 Then he wiped his eyes', t, cam([-1.6, 5.6, -0.6], [0.0, 5.0, 4.4]), cam([-1.3, 5.5, 0.0], [0.0, 5.0, 4.4]), fov=(44, 40), ease='drift', **WRD)
 t = S(57) - 0.05
 move(t, 'cobb_bed', 3.0, 0.2, rSx=0.8, rSz=-0.3, neckX=0.0); face(t, 'cobb_bed', 'cry'); talk(t, 'cobb_bed', E(57) - t + 0.05); face(E(57) - 0.1, 'cobb_bed', 'smile'); lit(t, 'gold', [2.2, 6.0, 0.4]); fx(W(57, 'noticed') - 0.05, 'chime'); fx(W(57, 'noticed'), 'hb1')
@@ -431,13 +476,12 @@ t = S(58) - 0.05
 clear(t); light(t, 'wardday'); ward(t); patient(t, 'sleep', neckX=-0.2, rSx=0.3, lSx=0.3); face(t + 0.5, 'cobb_bed', 'shock'); fx(t, 'chime'); fx(t + 0.55, 'gasp'); move(t + 0.5, 'cobb_bed', 1.2, 0.1, neckX=0.1, rSz=0.9, lSz=-0.9)
 shot('S58 The next morning (he opens his eyes)', t, cam([1.6, 5.6, -0.8], [0.0, 4.9, 4.4]), cam([1.2, 5.5, 0.0], [0.0, 4.95, 4.4]), fov=(44, 40), ease='drift', **WRD)
 t = W(58, 'whole') - 0.12
-ROOM = {'rosa': (-4.0, 3.4, 270, 'happy'), 'ren': (-4.2, -1.0, 250, 'happy'), 'tyler': (-7.4, 1.2, 248, 'laugh'), 'stone': (4.7, 3.4, 90, 'cry'), 'briggs': (7.8, -0.5, 110, 'cry'), 'ida': (4.0, -3.6, 156, 'happy'), 'zuri': (-0.1, -4.0, 180, 'happy'), 'omar': (-4.1, -4.8, 202, 'happy'), 'mei': (7.0, -5.2, 136, 'happy'), 'finn': (-7.5, -2.4, 232, 'happy')}
+ROOM = {'rosa': (-4.0, 3.2, 270, 'happy'), 'ren': (-4.2, -1.0, 250, 'happy'), 'tyler': (-7.4, 1.2, 248, 'laugh'), 'stone': (4.45, 3.42, 90, 'cry'), 'briggs': (7.8, -0.5, 110, 'cry'), 'ida': (4.35, -3.7, 156, 'happy'), 'zuri': (-0.1, -4.0, 180, 'happy'), 'omar': (-4.1, -4.8, 202, 'happy'), 'mei': (7.0, -5.2, 136, 'happy'), 'finn': (-7.5, -2.4, 232, 'happy')}
 hide(t, 'iv')
 for w_, (x_, z_, y_, f_) in ROOM.items():
     put(t, w_, x_, z_, y_, 0.02 if w_ == 'stone' else 0, f_)
-for w_ in ('zuri', 'ida', 'finn', 'tyler'):
-    anim(t, w_, 'cheer', 1.9)
-anim(t, 'omar', 'wave', 1.9); anim(t, 'ren', 'wave', 1.9); face(t, 'cobb_bed', 'happy'); move(t, 'cobb_bed', 2.0, 0.05, rSz=2.4, rSx=0.3, lSz=-0.3); pplace(t, 'cards', [0, 8.6, 7.7], scale=0.9); pplace(t, 'ban', [0, 9.6, 7.74]); pplace(t, 'flo', [-3.9, 2.95, 6.3], scale=0.9); ps(t, 1.9, 'confall', [0, 9.8, 1], n=90, box=[7, 0.4, 5]); fx(t, 'cheer'); fx(t + 0.1, 'pop'); fx(t + 0.3, 'hb1')
+cheer(t, 1.9, 'zuri', 'ida', 'finn', 'tyler')
+carry(t, 'stone', 'flo2', 0.5, 1.15, 0.85, ahead=0.4, dy=-0.75); anim(t, 'omar', 'wave', 1.9); anim(t, 'ren', 'wave', 1.9); face(t, 'cobb_bed', 'happy'); move(t, 'cobb_bed', 2.0, 0.05, rSz=2.4, rSx=0.3, lSz=-0.3); pplace(t, 'cards', [0, 8.6, 7.7], scale=0.9); pplace(t, 'ban', [0, 9.6, 7.74]); pplace(t, 'flo', [-3.9, 2.95, 6.3], scale=0.9); ps(t, 1.9, 'confall', [0, 9.8, 1], n=90, box=[7, 0.4, 5]); fx(t, 'cheer'); fx(t + 0.1, 'pop'); fx(t + 0.3, 'hb1')
 tears(t, 1.8, 'briggs')
 shot('S58b the whole school was standing in his room (cards, a banner, confetti, everybody)', t, cam([0.5, 8.8, -8.6], [0.0, 3.4, 3.0]), cam([0.3, 8.2, -8.0], [0.0, 3.8, 3.4]), fov=(86, 80), ease='inout', **WRD)
 
@@ -448,14 +492,14 @@ shot('S59 Mr. Cobb is back now (at his door, mop in hand, the floor dry and shin
 
 # ================================================================ 60. He and Miss Rosa make the soup together, every morning at five.
 def pair(t, f1='happy', f2='happy'):
-    kitchen(t, 'pot_c', wet=False); put(t, 'cobb', -1.95, -23.1, 350, 0, f1, **STIR); attach(t, 'lad', 'cobb', **LADLE); put(t, 'rosa', 2.15, -23.0, 12, 0, f2, lSx=1.0, neckY=0.5); lit(t, 'pink', [0.4, 6.6, -28.2]); steam(t, 1.6, 0, 4.7, -26.5, 0.9, (1, 0.7, 0.8), 24, 0.45); stir(t, 1.6, 'cobb')
+    kitchen(t, 'pot_c', wet=False); put(t, 'cobb', -2.15, -23.5, 350, 0.45, f1); put(t, 'rosa', 2.4, -23.2, 4, 0.45, f2, neckY=0.5); lit(t, 'pink', [0.4, 6.6, -28.2]); steam(t, 1.6, 0, 4.7, -26.5, 0.9, (1, 0.7, 0.8), 14, 0.22); stir(t, 1.6, 'cobb', (0, -26.5), y=5.0, soup=3.7, r=0.3)
 
 
 t = S(60) - 0.05
 pair(t); fx(t, 'simmer'); fx(t + 0.3, 'hum'); notes(t + 0.2, 1.3, [-1.6, 6.4, -23.6], n=4, spread=1.0, rise=1.4, s=0.5, yaw=0)
 shot('S60 He and Miss Rosa make the soup together (side by side at the pot, he hums)', t, cam([1.6, 6.1, -32.2], [0.0, 4.4, -24.0]), cam([1.2, 6.0, -31.2], [0.0, 4.5, -24.0]), fov=(58, 54), ease='inout')
 t = W(60, 'every') - 0.05
-face(t, 'rosa', 'smile'); face(t, 'cobb', 'smile'); turn(t, 'cobb', 318, d=0.3); turn(t, 'rosa', 40, d=0.3); fx(t + 0.1, 'tick'); fx(t + 0.5, 'heartbeat'); notes(t + 0.3, 0.8, [0, 5.4, -24.4], n=3, spread=0.8, rise=1.6, s=0.5, yaw=0, model='hr')
+face(t, 'rosa', 'smile'); face(t, 'cobb', 'smile'); move(t, 'cobb', 2.0, 0.25, neckY=-0.75); move(t, 'rosa', 2.0, 0.25, neckY=0.75); fx(t + 0.1, 'tick'); fx(t + 0.5, 'heartbeat'); notes(t + 0.3, 0.8, [0, 5.4, -24.4], n=3, spread=0.8, rise=1.6, s=0.5, yaw=0, model='hr')
 shot('S60b every morning at five (they look at each other a second too long)', t, cam([0.2, 5.9, -31.6], [0.1, 4.7, -23.6]), cam([0.1, 5.8, -31.0], [0.1, 4.7, -23.6]), fov=(56, 53), ease='drift')
 
 # ================================================================ 61. Yesterday, I took a bite, and my face turned red.
@@ -474,23 +518,23 @@ shot('S62 Tyler started giggling', t, cam([12.5, 5.1, -1.2], A('tyler_red', 4.5)
 
 # ================================================================ 63. Coach Briggs wrote a poem.
 t = S(63) - 0.05
-clear(t); pplace(t, 'vend', VEND[:3], yaw=VEND[3]); put(t, 'briggs', -17.0, 2.8, 92, 0, 'happy', rSx=1.35, rSz=-0.1, lSz=-1.3, neckY=0.75); attach(t, 'poem', 'briggs', 'rhand', (0.1, -1.0, -0.5), (-90, 180, 0), 1.0); fx(t, 'rustle'); fx(t + 0.3, 'hum'); notes(t + 0.1, 1.2, [-18.6, 6.2, 2.8], n=5, spread=1.4, rise=1.4, s=0.6, yaw=250, model='hr')
-shot('S63 Coach Briggs wrote a poem (he reads it to the vending machine)', t, cam([-15.8, 5.6, 11.6], [-17.7, 4.5, 2.6]), cam([-16.2, 5.4, 10.8], [-17.7, 4.6, 2.6]), fov=(60, 56), ease='inout')
+clear(t); pplace(t, 'vend', VEND[:3], yaw=VEND[3]); put(t, 'briggs', -18.6, 5.35, 346, 0, 'happy', neckX=-0.04); carry(t, 'briggs', 'poem', 0.68, 1.12, 1.0, ahead=0.12, dy=0.25, rot=(-8, 0, 0)); shake(t, 'briggs', 1.5, 'neckY', 0.12, 0.0, 3); fx(t, 'rustle'); fx(t + 0.3, 'hum'); notes(t + 0.1, 1.2, [-18.6, 6.7, 4.5], n=5, spread=1.4, rise=1.2, s=0.55, yaw=205, model='hr')
+shot('S63 Coach Briggs wrote a poem (he holds it up with both hands, beaming, the vending machine behind him)', t, cam([-17.2, 5.8, -4.2], [-19.6, 4.6, 5.2]), cam([-17.5, 5.7, -3.4], [-19.6, 4.7, 5.2]), fov=(56, 52), ease='inout')
 
 # ================================================================ 64-65. The soup isn't sad anymore. It tastes like a crush.
 t = S(64) - 0.05
-clear(t); put(t, 'rosa', -6.1, -17.8, 194, 0, 'happy', rSx=0.8, lSx=0.8); put(t, 'cobb', -1.9, -17.8, 166, 0, 'happy', rSx=0.8, lSx=0.8); pplace(t, 'gpot_c', [-4.0, 3.5, -15.6], yaw=20, scale=0.4); steam(t, 3.0, -4.0, 4.6, -15.6, 0.6, (1, 0.7, 0.8), 12, 0.22); fx(t, 'sparkle'); fx(t + 0.2, 'laugh')
+clear(t); put(t, 'rosa', -6.25, -18.35, 180, 0.2, 'happy', rSx=0.1, lSx=0.1); put(t, 'cobb', -1.7, -18.35, 180, 0.2, 'happy', rSx=0.1, lSx=0.1); pplace(t, 'gpot_c', [-4.0, 3.5, -15.6], yaw=20, scale=0.4); steam(t, 3.0, -4.0, 4.6, -15.6, 0.6, (1, 0.7, 0.8), 12, 0.22); fx(t, 'sparkle'); fx(t + 0.2, 'laugh')
 shot("S64 The soup isn't sad anymore (behind the counter there are two of them now)", t, cam([-2.8, 6.9, -6.6], [-4.0, 4.6, -17.0]), cam([-3.0, 6.8, -7.8], [-4.0, 4.7, -17.0]), fov=(56, 52), ease='inout')
 t = S(65) - 0.05
-face(t, 'rosa', 'smile'); face(t, 'cobb', 'smile'); turn(t, 'rosa', 232, d=0.3); turn(t, 'cobb', 128, d=0.3); tk_ = W(65, 'crush') - 0.05; notes(tk_, 1.0, [-4.0, 5.2, -16.4], n=8, spread=2.2, rise=2.4, s=0.75, yaw=180, model='hr'); fx(tk_, 'pop'); fx(tk_, 'chime'); fx(tk_ - 0.3, 'heartbeat'); lit(t, 'pink', [-4.0, 6.4, -14.6])
+face(t, 'rosa', 'smile'); face(t, 'cobb', 'smile'); move(t, 'rosa', 2.0, 0.25, neckY=0.8); move(t, 'cobb', 2.0, 0.25, neckY=-0.8); tk_ = W(65, 'crush') - 0.05; notes(tk_, 1.0, [-4.0, 5.2, -16.4], n=8, spread=2.2, rise=2.4, s=0.75, yaw=180, model='hr'); fx(tk_, 'pop'); fx(tk_, 'chime'); fx(tk_ - 0.3, 'heartbeat'); lit(t, 'pink', [-4.0, 6.4, -14.6])
 shot('S65 It tastes like a crush (a look over the pot; hearts)', t, cam([-3.6, 6.6, -8.6], [-4.0, 4.8, -17.0]), cam([-3.8, 6.6, -9.2], [-4.0, 4.9, -17.0]), fov=(54, 52), ease='drift')
 
 # ================================================================ 66-67. It's disgusting. I had three bowls.
 t = S(66) - 0.05
-clear(t); seat(t, 'ren_red', *SEATS['ren'], 'confused'); tray(t, 'crush', *SEATS['ren']); move(t, 'ren_red', 1.2, 0.1, neckY=0.35, rSx=0.6); fx(t, 'womp'); face(t + 0.35, 'ren_red', 'brace')
+clear(t); seat(t, 'ren_red', *SEATS['ren'], 'confused'); tray(t, 'crush', *SEATS['ren']); move(t, 'ren_red', 1.2, 0.1, neckY=0.35); fx(t, 'womp'); face(t + 0.35, 'ren_red', 'brace')
 shot("S66 It's disgusting (tomato red, pulling a face)", t, cam([8.6, 5.1, -1.2], A('ren_red', 4.35)), cam([8.3, 5.0, -0.6], A('ren_red', 4.35)), fov=(42, 36), ease='drift')
 t = S(67) - 0.05
-clear(t); seat(t, 'ren_red', *SEATS['ren'], 'smug', rSx=0.7, lSx=0.7); seat(t, 'tyler', *SEATS['tyler'], 'laugh'); seat(t, 'omar', *SEATS['omar'], 'happy'); seat(t, 'mei', *SEATS['mei'], 'happy'); pplace(t, 'three', [HX - 0.1, TOP, 1.5], scale=1.25); cobb_door(t, 'happy'); tb_ = W(67, 'bowls') - 0.05
+clear(t); seat(t, 'ren_red', *SEATS['ren'], 'smug'); seat(t, 'tyler', *SEATS['tyler'], 'laugh'); seat(t, 'omar', *SEATS['omar'], 'happy'); seat(t, 'mei', *SEATS['mei'], 'happy'); pplace(t, 'three', [HX - 0.1, TOP, 1.5], scale=1.25); cobb_door(t, 'happy'); tb_ = W(67, 'bowls') - 0.05
 for k_ in range(3):
     fx(W(67, 'three') + 0.14 * k_, 'clink')
 face(tb_ + 0.3, 'ren_red', 'happy'); fx(tb_ + 0.35, 'laugh'); fx(tb_ + 0.2, 'chime'); fx(tb_ + 1.0, 'hb1'); steam(t, 3.0, HX, 4.6, 1.5, 0.3, (1, 0.7, 0.8)); notes(tb_ + 0.2, 1.8, [HX, 5.6, 2.6], n=6, spread=1.5, rise=1.8, s=0.5, yaw=180, model='hr'); shake(tb_ + 0.4, 'tyler', 1.8, 'neckX', 0.1, 0.1, 8)

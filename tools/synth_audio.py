@@ -206,6 +206,8 @@ def sfx(name):
         n, t = T(0.7)
         return bandnoise(n, 600, 3000) * (np.abs(np.sin(2 * np.pi * 22 * t)) ** 4) * np.exp(-t * 2.5) * 0.35
     # ---- story 16
+    if name == 'plop':  # a slice of carrot falls into soup
+        n, t = T(0.28); return np.sin(2 * np.pi * np.cumsum(260 + 900 * np.clip(t / 0.09, 0, 1) ** 2) / SR) * np.exp(-t * 26) * 0.5 + bandnoise(n, 800, 3000) * np.exp(-t * 60) * 0.12
     if name == 'clang':  # a steel ladle hitting the tiles
         n, t = T(1.1); return sum(np.sin(2 * np.pi * f * t) * np.exp(-t * k) * g for f, k, g in ((1180, 6, 0.3), (1935, 8, 0.24), (2870, 11, 0.18), (4210, 16, 0.12))) + bandnoise(n, 1500, 7000) * np.exp(-t * 60) * 0.4
     if name == 'bell':  # the school bell, one short ring
