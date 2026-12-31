@@ -219,6 +219,7 @@ function drawFeatures(g, style, kind, S, talk) {
   };
   if (talk > 0) {   // lip sync: open / close with the voice
     if (talk === 1) { fillE(cx, my + 2, 10, 5, '#2a0f12'); if (F.lipFill) { g.strokeStyle = F.lip; g.lineWidth = 3; g.stroke(); } }
+    else if (kind === 'shock' || kind === 'scared') { fillE(cx, my + 4, talk === 2 ? 10 : 12, talk === 2 ? 11 : 16, '#2a0f12'); if (F.lipFill) { g.strokeStyle = F.lip; g.lineWidth = 3; g.stroke(); } }   // startled talking: a round mouth
     else if (kind === 'sad' || kind === 'cry') {   // sad talking: an arch, corners down, never a grin
       const w = talk === 2 ? 13 : 16, h = talk === 2 ? 14 : 20; g.fillStyle = '#2a0f12'; g.beginPath(); g.moveTo(cx - w, my + h - 4); g.quadraticCurveTo(cx - w * 0.9, my - 7, cx, my - 7); g.quadraticCurveTo(cx + w * 0.9, my - 7, cx + w, my + h - 4); g.quadraticCurveTo(cx, my + h - 9, cx - w, my + h - 4); g.fill();
       if (F.lipFill) { g.strokeStyle = F.lip; g.lineWidth = 3; g.stroke(); }

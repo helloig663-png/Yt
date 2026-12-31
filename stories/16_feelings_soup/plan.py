@@ -128,7 +128,7 @@ shot('S11c and my eyes started burning (closer and closer; the colour drains out
 # ================================================================ 12. Tyler was crying into his milk.
 t = S(12) - 0.05
 clear(t); lunch(t, 'sad', ('ren', 'tyler', 'mei'), 'cry'); move(t, 'tyler', 2.0, 0.05, rSx=1.35, rSz=-0.45, lSx=1.35, lSz=0.45); attach(t, 'milk', 'tyler', 'torso', (0, 0.1, -1.55), (0, 180, 0), 1.4); tears(t, 1.4, 'tyler', up=2.7); shake(t, 'tyler', 1.4, 'neckX', 0.1, -0.35); fx(t, 'sob'); fx(t + 0.5, 'drip'); fx(t + 0.8, 'drip')
-shot('S12 Tyler was crying into his milk', t, cam([12.4, 5.3, -1.4], A('tyler', 4.4)), cam([12.2, 5.2, -0.8], A('tyler', 4.4)), fov=(52, 46), ease='drift')
+shot('S12 Tyler was crying into his milk', t, cam([12.4, 5.3, -1.4], A('tyler', 3.75)), cam([12.2, 5.2, -0.8], A('tyler', 3.75)), fov=(52, 46), ease='drift')
 
 # ================================================================ 13. Coach Briggs was hugging the vending machine.
 t = S(13) - 0.05
@@ -282,7 +282,7 @@ kitchen(t); put(t, 'rosa', 0.0, -23.1, 0, 0, 'sad', neckX=-0.1, rSx=0.7, lSx=0.7
 shot('S29c looked inside the big silver pot (over the rim: polished, and not a drop in it)', t, cam([3.6, 7.0, -31.0], [-0.2, 4.0, -24.6]), cam([2.4, 7.2, -30.0], [-0.1, 3.9, -25.2]), fov=(56, 50), ease='inout')
 t = W(29, 'and') - 0.05
 talk(S(29) + 0, 'rosa', 0.01); talk(W(29, 'Still') - 0.04, 'rosa', E(29) - W(29, 'Still') + 0.08); face(W(29, 'Still') + 0.5, 'rosa', 'cry'); fx(W(29, 'empty') - 0.05, 'echo')
-shot('S29d and whispered, "Still empty." (up out of the pot: her face over the edge)', t, cam([0.3, 5.9, -29.0], A('rosa', 4.35)), cam([0.2, 5.8, -28.3], A('rosa', 4.45)), fov=(48, 40), ease='drift')
+shot('S29d and whispered, "Still empty." (up out of the pot: her face over the edge)', t, cam([0.3, 5.9, -29.0], A('rosa', 4.0)), cam([0.2, 5.8, -28.3], A('rosa', 4.0)), fov=(48, 40), ease='drift')
 
 # ================================================================ 30-31. I knocked over a ladle. She didn't even get mad.
 t = S(30) - 0.05
@@ -326,7 +326,7 @@ shot('S37 Someone else had been making the happiest food in the world (from behi
 t = W(37, 'and') - 0.05
 two(t, 'sad', 'sad'); put(t, 'ren', -5.6, -20.8, 160, 0, 'sad'); lit(t, 'soft', [-6.6, 6.4, -17.6]); fx(t, 'heartbeat')
 place(t, 'rosa', OFF[0], OFF[1], 0)
-shot('S37b and nobody had ever said thank you (it hits him)', t, cam([-7.4, 5.4, -16.9], A('ren', 4.7)), cam([-7.1, 5.3, -17.3], A('ren', 4.75)), fov=(46, 36), ease='drift')
+shot('S37b and nobody had ever said thank you (it hits him)', t, cam([-7.4, 5.4, -16.9], A('ren', 4.4)), cam([-7.1, 5.3, -17.3], A('ren', 4.35)), fov=(46, 36), ease='drift')
 
 # ================================================================ 38-41. I looked down. My shoes were soaked. All those tears, still on the floor. Nobody had mopped in three weeks.
 t = S(38) - 0.05
@@ -340,12 +340,12 @@ kitchen(t); puddles(t, 13, s=1.45); light(t, 'dawnkitchen'); fx(t, 'wind'); fx(t
 shot('S40 All those tears, still on the floor (the empty cafeteria at dawn: water, everywhere)', t, cam([-1.6, 9.2, -13.6], [-0.4, 0.6, 2.4]), cam([-1.4, 8.2, -12.4], [-0.4, 0.6, 2.8]), fov=(64, 60), ease='inout')
 t = S(41) - 0.05
 kitchen(t); puddles(t, 13, s=1.3); pplace(t, 'bucket', [22.0, 0.2, 5.2], yaw=74); pplace(t, 'mop', [22.2, 0.45, 5.3], yaw=100); lit(t, 'warm', [18.0, 5.4, 3.0]); fx(t, 'riser'); fx(W(41, 'mopped') - 0.05, 'ding')
-shot("S41 Nobody had mopped in three weeks (a yellow bucket by the door; on it, a name)", t, cam([13.2, 4.6, 0.6], [21.8, 2.2, 5.2]), cam([17.6, 2.7, 4.0], [22.0, 1.4, 5.2]), fov=(52, 40), ease='in')
+shot("S41 Nobody had mopped in three weeks (a yellow bucket by the door; on it, a name)", t, cam([13.2, 4.6, 0.6], [21.8, 1.6, 5.2]), cam([17.6, 2.7, 4.0], [22.0, 0.55, 5.2]), fov=(54, 44), ease='in')
 
 # ================================================================ 42. "Mr. Cobb," I whispered.
 t = S(42) - 0.05
 kitchen(t); put(t, 'ren', -5.2, -20.6, 154, 0, 'shock'); talk(t, 'ren', W(42, 'I') - t); lit(t, 'soft', [-7.4, 6.4, -17.4]); fx(t, 'sting'); fx(t, 'magic')
-shot('S42 "Mr. Cobb," I whispered', t, cam([-7.6, 5.3, -16.9], A('ren', 4.75)), cam([-7.0, 5.2, -17.5], A('ren', 4.8)), fov=(42, 32), ease='in')
+shot('S42 "Mr. Cobb," I whispered', t, cam([-7.6, 5.3, -16.9], A('ren', 4.5)), cam([-7.0, 5.2, -17.5], A('ren', 4.45)), fov=(42, 32), ease='in')
 
 # ================================================================ 43-45. He was in the hospital with a broken leg. Three weeks, and not one visitor. Nobody even noticed he was gone.
 t = S(43) - 0.05
@@ -369,7 +369,7 @@ kitchen(t, 'pot_p'); put(t, 'ren_apron', -1.0, -23.1, 356, 0, 'neutral', **STIR)
 shot('S47 I did everything right (the recipe, the ladle, pale soup)', t, cam([1.6, 6.7, -32.4], [1.0, 4.4, -24.0]), cam([1.4, 6.6, -31.8], [0.9, 4.5, -24.0]), fov=(62, 58), ease='inout')
 t = W(47, 'and') - 0.05
 kitchen(t, 'pot_p'); put(t, 'ren_apron', -1.0, -23.1, 356, 0, 'neutral'); spoon(t, 'ren_apron'); lit(t, 'warm', [1.0, 6.6, -28.0]); fx(t + 0.15, 'slurp'); face(W(47, 'nothing') - 0.1, 'ren_apron', 'sad'); fx(W(47, 'nothing') - 0.05, 'womp')
-shot('S47b and it still tasted like nothing (the spoon, the empty face)', t, cam([0.0, 5.7, -28.4], A('ren_apron', 4.75)), cam([-0.3, 5.5, -27.6], A('ren_apron', 4.8)), fov=(42, 34), ease='in')
+shot('S47b and it still tasted like nothing (the spoon, the empty face)', t, cam([0.0, 5.7, -28.4], A('ren_apron', 4.5)), cam([-0.3, 5.5, -27.6], A('ren_apron', 4.4)), fov=(42, 34), ease='in')
 
 # ================================================================ 48-49. "Who are you cooking for?" Miss Rosa asked.
 t = S(48) - 0.05
@@ -488,7 +488,7 @@ shot('S65 It tastes like a crush (a look over the pot; hearts)', t, cam([-3.6, 6
 # ================================================================ 66-67. It's disgusting. I had three bowls.
 t = S(66) - 0.05
 clear(t); seat(t, 'ren_red', *SEATS['ren'], 'confused'); tray(t, 'crush', *SEATS['ren']); move(t, 'ren_red', 1.2, 0.1, neckY=0.35, rSx=0.6); fx(t, 'womp'); face(t + 0.35, 'ren_red', 'brace')
-shot("S66 It's disgusting (tomato red, pulling a face)", t, cam([8.6, 5.1, -1.2], A('ren_red', 4.75)), cam([8.3, 5.0, -0.6], A('ren_red', 4.8)), fov=(42, 36), ease='drift')
+shot("S66 It's disgusting (tomato red, pulling a face)", t, cam([8.6, 5.1, -1.2], A('ren_red', 4.35)), cam([8.3, 5.0, -0.6], A('ren_red', 4.35)), fov=(42, 36), ease='drift')
 t = S(67) - 0.05
 clear(t); seat(t, 'ren_red', *SEATS['ren'], 'smug', rSx=0.7, lSx=0.7); seat(t, 'tyler', *SEATS['tyler'], 'laugh'); seat(t, 'omar', *SEATS['omar'], 'happy'); seat(t, 'mei', *SEATS['mei'], 'happy'); pplace(t, 'three', [HX - 0.1, TOP, 1.5], scale=1.25); cobb_door(t, 'happy'); tb_ = W(67, 'bowls') - 0.05
 for k_ in range(3):

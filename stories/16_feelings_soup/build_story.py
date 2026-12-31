@@ -30,8 +30,8 @@ TAIL = 2.2
 END = WORDS[-1]['end'] + TAIL
 exec(cut('s11', 'def S(i, frac=0.0):', '# ---------------------------------------------------------------- captions'))
 KEY = {'world', 'food', 'feeling', 'pizza', 'cookies', 'giggle', 'nothing', 'Mom', 'warm', 'Rosa', 'soup', 'snow', 'dessert', 'hummed', 'Cobb', 'watch', 'eat', 'cheer', 'flowers', 'puppy', 'clown', 'machine', 'lunch', 'kitchen', 'five', 'silver', 'pot', 'ladle', 'full', 'nineteen', 'happiest', 'thank',
-       'you', 'who', 'Who', 'me', 'smile', 'stirred', 'steaming', 'noticed', 'somebody', 'school', 'back', 'together', 'giggling', 'poem', 'crush', 'three', 'bowls', 'Tuesday', 'Wednesday'}
-RED = {'dumped', 'cried', 'burning', 'crying', 'sobbing', 'sad', 'sadder', 'tears', 'breaking', 'empty', 'Empty', 'stopped', 'nobody', 'Nobody', 'gone', 'broken', 'hospital', 'red', 'disgusting', 'garage', 'mopped', 'never'}
+       'you', 'who', 'Who', 'me', 'smile', 'stirred', 'steaming', 'noticed', 'somebody', 'school', 'back', 'together', 'giggling', 'poem', 'crush', 'disgusting', 'three', 'bowls', 'Tuesday', 'Wednesday'}
+RED = {'dumped', 'cried', 'burning', 'crying', 'sobbing', 'sad', 'sadder', 'tears', 'breaking', 'empty', 'Empty', 'stopped', 'nobody', 'Nobody', 'gone', 'broken', 'hospital', 'red', 'garage', 'mopped', 'never'}
 CYAN = set()
 exec(cut('s11', 'chunks, cur = [], []', '# ---------------------------------------------------------------- helpers'))
 exec(cut('p1', 'def fwd(yaw):', '# ---------------------------------------------------------------- actors'))

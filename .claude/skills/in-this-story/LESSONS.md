@@ -825,3 +825,14 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - `Marble` on walls draws cracks: SmoothPlastic for painted walls, Marble only for floors and china. `Metal` looks nearly black in dark rooms: SmoothPlastic grey for big machines and stoves.
 - Trays and bowls held in both hands: arms rSx 1.0-1.1, rSz -0.3 to -0.55, prop at torso y -0.35 to -0.5, z -1.7.
 - Seated people: the sole of a shoe shares a plane with the leg's end: `cast.py` puts it 0.008 below.
+
+### Story 16, the video
+- Subtitles sit at ~67 % of the height: before the full render make one sheet WITH captions (qa json gets the story's captions) and look for words on mouths, on names (the bucket!) and red words on red things.
+- A spoon at the lips is solved, not guessed: `spoon()` in `stories/16_feelings_soup/stage.py` (rotation from the grip to the lips).
+- Talking faces: sad / crying people get an arch mouth, startled ones a round mouth (faces.js), never the grin.
+- Rain and other `fx` must end 0.06 s before the next shot, or they fall in the next place too.
+- Two people on one bench: shoulder width is 4 x scale; the seats need that distance.
+- Flashbacks that switch on and off within 6 s are four white flashes: use the look only for the real memory.
+- z-fighting: `zf_split.py <region> 4` = 23 s instead of 10 minutes.
+- Many sobs/drips: effects 3 dB lower (finish.sh); fantasy music at VOL 0.46 = 14.7 dB under the voice.
+- A mystery cook: film the pot and the hands from above, the head out of the picture; the pens in his pocket are the clue.
