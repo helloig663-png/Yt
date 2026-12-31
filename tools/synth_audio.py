@@ -205,6 +205,30 @@ def sfx(name):
     if name == 'flutter':
         n, t = T(0.7)
         return bandnoise(n, 600, 3000) * (np.abs(np.sin(2 * np.pi * 22 * t)) ** 4) * np.exp(-t * 2.5) * 0.35
+    # ---- story 16
+    if name == 'clang':  # a steel ladle hitting the tiles
+        n, t = T(1.1); return sum(np.sin(2 * np.pi * f * t) * np.exp(-t * k) * g for f, k, g in ((1180, 6, 0.3), (1935, 8, 0.24), (2870, 11, 0.18), (4210, 16, 0.12))) + bandnoise(n, 1500, 7000) * np.exp(-t * 60) * 0.4
+    if name == 'bell':  # the school bell, one short ring
+        n, t = T(0.9); trem = 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * 17 * t)); return sum(np.sin(2 * np.pi * f * t) * g for f, g in ((1320, 0.2), (2110, 0.13), (3170, 0.08))) * trem * np.minimum(1, t / 0.01) * np.clip((0.9 - t) / 0.35, 0, 1) * 0.6
+    if name == 'sob':  # somebody crying: three wobbling falling 'uh-huh-huu'
+        n, t = T(1.3); out = np.zeros(n)
+        for st0, f0, d in ((0.0, 430, 0.24), (0.3, 460, 0.24), (0.62, 520, 0.6)):
+            st = int(st0 * SR); tt = np.arange(min(n - st, int(d * SR))) / SR; f = f0 * (1 - 0.32 * tt / d) + 16 * np.sin(2 * np.pi * 7 * tt)
+            ph = 2 * np.pi * np.cumsum(f) / SR; out[st:st + len(tt)] += (np.sin(ph) + 0.45 * np.sin(2 * ph) + 0.2 * np.sin(3 * ph)) * np.sin(np.pi * tt / d) ** 0.7
+        return out * 0.3
+    if name == 'hum':  # a man humming three notes
+        n, t = T(1.0); out = np.zeros(n)
+        for st0, f0, d in ((0.0, 196, 0.3), (0.3, 247, 0.28), (0.58, 294, 0.42)):
+            st = int(st0 * SR); tt = np.arange(min(n - st, int(d * SR))) / SR; ph = 2 * np.pi * np.cumsum(f0 * (1 + 0.012 * np.sin(2 * np.pi * 5.5 * tt))) / SR
+            out[st:st + len(tt)] += (np.sin(ph) + 0.5 * np.sin(2 * ph) + 0.12 * np.sin(4 * ph)) * np.minimum(1, tt / 0.04) * np.clip((d - tt) / 0.07, 0, 1)
+        return out * 0.36
+    if name == 'slurp':  # soup off a spoon
+        n, t = T(0.42); return bandnoise(n, 700, 4200) * (0.6 + 0.4 * np.sin(2 * np.pi * 34 * t)) * (t / 0.42) ** 0.6 * np.clip((0.42 - t) / 0.03, 0, 1) * 0.34 + np.sin(2 * np.pi * np.cumsum(500 + 1300 * t / 0.42) / SR) * np.sin(np.pi * t / 0.42) * 0.07
+    if name == 'simmer':  # a pot bubbling softly
+        n, t = T(2.4); out = bandnoise(n, 200, 1200) * 0.05
+        for k in range(26):
+            st = int(rng.uniform(0, 2.2) * SR); tt = np.arange(min(n - st, int(0.09 * SR))) / SR; f = rng.uniform(260, 620); out[st:st + len(tt)] += np.sin(2 * np.pi * (f * tt + f * 3.2 * tt ** 2)) * np.exp(-tt * 34) * 0.3
+        return out * np.sin(np.pi * t / 2.4) ** 0.4
     if name == 'laugh':
         out = np.zeros(int(1.0 * SR))
         for k in range(5):

@@ -1,0 +1,2592 @@
+[
+{
+"text": "In",
+"start": 0.043,
+"end": 0.15
+},
+{
+"text": "this",
+"start": 0.15,
+"end": 0.279
+},
+{
+"text": "world,",
+"start": 0.279,
+"end": 0.607
+},
+{
+"text": "food",
+"start": 0.8,
+"end": 1.021
+},
+{
+"text": "tastes",
+"start": 1.021,
+"end": 1.286
+},
+{
+"text": "like",
+"start": 1.286,
+"end": 1.464
+},
+{
+"text": "whatever",
+"start": 1.464,
+"end": 1.686
+},
+{
+"text": "the",
+"start": 1.686,
+"end": 1.757
+},
+{
+"text": "cook",
+"start": 1.757,
+"end": 2.014
+},
+{
+"text": "was",
+"start": 2.014,
+"end": 2.157
+},
+{
+"text": "feeling.",
+"start": 2.157,
+"end": 2.464
+},
+{
+"text": "When",
+"start": 2.793,
+"end": 2.869
+},
+{
+"text": "the",
+"start": 2.869,
+"end": 2.929
+},
+{
+"text": "pizza",
+"start": 2.929,
+"end": 3.164
+},
+{
+"text": "guy",
+"start": 3.164,
+"end": 3.314
+},
+{
+"text": "got",
+"start": 3.314,
+"end": 3.5
+},
+{
+"text": "dumped,",
+"start": 3.5,
+"end": 3.814
+},
+{
+"text": "the",
+"start": 3.914,
+"end": 3.986
+},
+{
+"text": "whole",
+"start": 3.986,
+"end": 4.271
+},
+{
+"text": "town",
+"start": 4.271,
+"end": 4.643
+},
+{
+"text": "cried",
+"start": 4.643,
+"end": 4.893
+},
+{
+"text": "over",
+"start": 4.893,
+"end": 5.029
+},
+{
+"text": "pepperoni.",
+"start": 5.029,
+"end": 5.529
+},
+{
+"text": "My",
+"start": 5.907,
+"end": 5.993
+},
+{
+"text": "grandma's",
+"start": 5.993,
+"end": 6.329
+},
+{
+"text": "cookies",
+"start": 6.35,
+"end": 6.636
+},
+{
+"text": "make",
+"start": 6.636,
+"end": 6.786
+},
+{
+"text": "you",
+"start": 6.786,
+"end": 6.864
+},
+{
+"text": "giggle",
+"start": 6.864,
+"end": 7.179
+},
+{
+"text": "for",
+"start": 7.179,
+"end": 7.343
+},
+{
+"text": "an",
+"start": 7.343,
+"end": 7.436
+},
+{
+"text": "hour.",
+"start": 7.443,
+"end": 8.119
+},
+{
+"text": "And",
+"start": 8.119,
+"end": 8.179
+},
+{
+"text": "my",
+"start": 8.179,
+"end": 8.321
+},
+{
+"text": "food?",
+"start": 8.321,
+"end": 8.597
+},
+{
+"text": "It",
+"start": 8.597,
+"end": 8.657
+},
+{
+"text": "tastes",
+"start": 8.979,
+"end": 9.179
+},
+{
+"text": "like",
+"start": 9.179,
+"end": 9.3
+},
+{
+"text": "nothing.",
+"start": 9.3,
+"end": 9.7
+},
+{
+"text": "Mom",
+"start": 10.05,
+"end": 10.264
+},
+{
+"text": "works",
+"start": 10.264,
+"end": 10.471
+},
+{
+"text": "nights,",
+"start": 10.471,
+"end": 10.821
+},
+{
+"text": "so",
+"start": 10.879,
+"end": 10.997
+},
+{
+"text": "I",
+"start": 10.997,
+"end": 11.057
+},
+{
+"text": "make",
+"start": 11.057,
+"end": 11.2
+},
+{
+"text": "my",
+"start": 11.2,
+"end": 11.343
+},
+{
+"text": "own",
+"start": 11.343,
+"end": 11.493
+},
+{
+"text": "dinner,",
+"start": 11.493,
+"end": 11.721
+},
+{
+"text": "and",
+"start": 11.914,
+"end": 12.0
+},
+{
+"text": "every",
+"start": 12.0,
+"end": 12.236
+},
+{
+"text": "time,",
+"start": 12.236,
+"end": 12.55
+},
+{
+"text": "it's",
+"start": 12.707,
+"end": 12.829
+},
+{
+"text": "like",
+"start": 12.829,
+"end": 12.964
+},
+{
+"text": "chewing",
+"start": 12.979,
+"end": 13.343
+},
+{
+"text": "warm",
+"start": 13.343,
+"end": 13.629
+},
+{
+"text": "air.",
+"start": 13.629,
+"end": 14.014
+},
+{
+"text": "But",
+"start": 14.329,
+"end": 14.421
+},
+{
+"text": "nobody",
+"start": 14.421,
+"end": 14.836
+},
+{
+"text": "could",
+"start": 14.836,
+"end": 14.964
+},
+{
+"text": "beat",
+"start": 14.964,
+"end": 15.114
+},
+{
+"text": "Miss",
+"start": 15.114,
+"end": 15.257
+},
+{
+"text": "Rosa,",
+"start": 15.264,
+"end": 15.643
+},
+{
+"text": "our",
+"start": 15.7,
+"end": 15.807
+},
+{
+"text": "lunch",
+"start": 15.807,
+"end": 16.05
+},
+{
+"text": "lady.",
+"start": 16.05,
+"end": 16.314
+},
+{
+"text": "One",
+"start": 16.557,
+"end": 16.764
+},
+{
+"text": "spoonful",
+"start": 16.764,
+"end": 17.221
+},
+{
+"text": "of",
+"start": 17.221,
+"end": 17.286
+},
+{
+"text": "her",
+"start": 17.286,
+"end": 17.379
+},
+{
+"text": "soup",
+"start": 17.379,
+"end": 17.65
+},
+{
+"text": "felt",
+"start": 17.7,
+"end": 17.843
+},
+{
+"text": "like",
+"start": 17.843,
+"end": 17.94
+},
+{
+"text": "a",
+"start": 17.94,
+"end": 18.0
+},
+{
+"text": "snow",
+"start": 18.0,
+"end": 18.336
+},
+{
+"text": "day.",
+"start": 18.336,
+"end": 18.579
+},
+{
+"text": "Bullies",
+"start": 18.85,
+"end": 19.2
+},
+{
+"text": "shared",
+"start": 19.2,
+"end": 19.5
+},
+{
+"text": "their",
+"start": 19.5,
+"end": 19.6
+},
+{
+"text": "dessert.",
+"start": 19.6,
+"end": 20.0
+},
+{
+"text": "Even",
+"start": 20.2,
+"end": 20.357
+},
+{
+"text": "Principal",
+"start": 20.4,
+"end": 20.714
+},
+{
+"text": "Stone",
+"start": 20.714,
+"end": 21.093
+},
+{
+"text": "hummed.",
+"start": 21.093,
+"end": 21.343
+},
+{
+"text": "And",
+"start": 21.343,
+"end": 21.464
+},
+{
+"text": "Mr.",
+"start": 21.8,
+"end": 21.979
+},
+{
+"text": "Cobb,",
+"start": 21.986,
+"end": 22.35
+},
+{
+"text": "the",
+"start": 22.429,
+"end": 22.5
+},
+{
+"text": "janitor,",
+"start": 22.5,
+"end": 22.893
+},
+{
+"text": "stood",
+"start": 23.057,
+"end": 23.264
+},
+{
+"text": "by",
+"start": 23.264,
+"end": 23.386
+},
+{
+"text": "the",
+"start": 23.386,
+"end": 23.464
+},
+{
+"text": "door",
+"start": 23.464,
+"end": 23.693
+},
+{
+"text": "every",
+"start": 23.75,
+"end": 24.021
+},
+{
+"text": "single",
+"start": 24.021,
+"end": 24.329
+},
+{
+"text": "day,",
+"start": 24.329,
+"end": 24.6
+},
+{
+"text": "just",
+"start": 24.729,
+"end": 24.89
+},
+{
+"text": "to",
+"start": 24.89,
+"end": 24.95
+},
+{
+"text": "watch",
+"start": 24.95,
+"end": 25.193
+},
+{
+"text": "us",
+"start": 25.193,
+"end": 25.307
+},
+{
+"text": "eat.",
+"start": 25.307,
+"end": 25.571
+},
+{
+"text": "Then",
+"start": 25.929,
+"end": 26.243
+},
+{
+"text": "one",
+"start": 26.307,
+"end": 26.471
+},
+{
+"text": "Monday,",
+"start": 26.471,
+"end": 26.836
+},
+{
+"text": "I",
+"start": 27.007,
+"end": 27.071
+},
+{
+"text": "took",
+"start": 27.071,
+"end": 27.204
+},
+{
+"text": "a",
+"start": 27.204,
+"end": 27.264
+},
+{
+"text": "bite,",
+"start": 27.264,
+"end": 27.469
+},
+{
+"text": "and",
+"start": 27.469,
+"end": 27.529
+},
+{
+"text": "my",
+"start": 27.75,
+"end": 27.936
+},
+{
+"text": "eyes",
+"start": 27.971,
+"end": 28.243
+},
+{
+"text": "started",
+"start": 28.243,
+"end": 28.543
+},
+{
+"text": "burning.",
+"start": 28.543,
+"end": 28.886
+},
+{
+"text": "Tyler",
+"start": 29.186,
+"end": 29.464
+},
+{
+"text": "was",
+"start": 29.464,
+"end": 29.586
+},
+{
+"text": "crying",
+"start": 29.586,
+"end": 29.95
+},
+{
+"text": "into",
+"start": 29.95,
+"end": 30.086
+},
+{
+"text": "his",
+"start": 30.086,
+"end": 30.207
+},
+{
+"text": "milk.",
+"start": 30.207,
+"end": 30.486
+},
+{
+"text": "Coach",
+"start": 30.714,
+"end": 30.914
+},
+{
+"text": "Briggs",
+"start": 30.914,
+"end": 31.243
+},
+{
+"text": "was",
+"start": 31.243,
+"end": 31.343
+},
+{
+"text": "hugging",
+"start": 31.343,
+"end": 31.611
+},
+{
+"text": "the",
+"start": 31.611,
+"end": 31.671
+},
+{
+"text": "vending",
+"start": 31.671,
+"end": 31.936
+},
+{
+"text": "machine.",
+"start": 31.936,
+"end": 32.286
+},
+{
+"text": "In",
+"start": 32.557,
+"end": 32.671
+},
+{
+"text": "ten",
+"start": 32.671,
+"end": 32.893
+},
+{
+"text": "seconds,",
+"start": 32.893,
+"end": 33.264
+},
+{
+"text": "the",
+"start": 33.379,
+"end": 33.464
+},
+{
+"text": "whole",
+"start": 33.464,
+"end": 33.75
+},
+{
+"text": "cafeteria",
+"start": 33.764,
+"end": 34.321
+},
+{
+"text": "was",
+"start": 34.321,
+"end": 34.443
+},
+{
+"text": "sobbing.",
+"start": 34.443,
+"end": 34.871
+},
+{
+"text": "The",
+"start": 35.136,
+"end": 35.207
+},
+{
+"text": "soup",
+"start": 35.207,
+"end": 35.486
+},
+{
+"text": "was",
+"start": 35.5,
+"end": 35.586
+},
+{
+"text": "sad.",
+"start": 35.586,
+"end": 35.979
+},
+{
+"text": "On",
+"start": 36.214,
+"end": 36.321
+},
+{
+"text": "Tuesday,",
+"start": 36.321,
+"end": 36.771
+},
+{
+"text": "it",
+"start": 36.893,
+"end": 36.964
+},
+{
+"text": "was",
+"start": 36.964,
+"end": 37.071
+},
+{
+"text": "sadder.",
+"start": 37.071,
+"end": 37.471
+},
+{
+"text": "On",
+"start": 37.686,
+"end": 37.786
+},
+{
+"text": "Wednesday,",
+"start": 37.786,
+"end": 38.221
+},
+{
+"text": "we",
+"start": 38.336,
+"end": 38.421
+},
+{
+"text": "came",
+"start": 38.421,
+"end": 38.6
+},
+{
+"text": "in",
+"start": 38.6,
+"end": 38.664
+},
+{
+"text": "raincoats.",
+"start": 38.664,
+"end": 39.193
+},
+{
+"text": "The",
+"start": 39.429,
+"end": 39.5
+},
+{
+"text": "tears",
+"start": 39.529,
+"end": 39.85
+},
+{
+"text": "made",
+"start": 39.85,
+"end": 40.0
+},
+{
+"text": "puddles",
+"start": 40.0,
+"end": 40.393
+},
+{
+"text": "all",
+"start": 40.393,
+"end": 40.636
+},
+{
+"text": "over",
+"start": 40.636,
+"end": 40.743
+},
+{
+"text": "the",
+"start": 40.743,
+"end": 40.807
+},
+{
+"text": "floor,",
+"start": 40.807,
+"end": 41.15
+},
+{
+"text": "and",
+"start": 41.314,
+"end": 41.393
+},
+{
+"text": "they",
+"start": 41.393,
+"end": 41.464
+},
+{
+"text": "just",
+"start": 41.464,
+"end": 41.629
+},
+{
+"text": "stayed",
+"start": 41.629,
+"end": 41.929
+},
+{
+"text": "there.",
+"start": 41.929,
+"end": 42.164
+},
+{
+"text": "So",
+"start": 42.479,
+"end": 42.579
+},
+{
+"text": "we",
+"start": 42.579,
+"end": 42.657
+},
+{
+"text": "tried",
+"start": 42.657,
+"end": 42.829
+},
+{
+"text": "to",
+"start": 42.829,
+"end": 42.907
+},
+{
+"text": "cheer",
+"start": 42.907,
+"end": 43.114
+},
+{
+"text": "Miss",
+"start": 43.114,
+"end": 43.264
+},
+{
+"text": "Rosa",
+"start": 43.264,
+"end": 43.457
+},
+{
+"text": "up.",
+"start": 43.457,
+"end": 43.757
+},
+{
+"text": "We",
+"start": 43.993,
+"end": 44.071
+},
+{
+"text": "brought",
+"start": 44.071,
+"end": 44.243
+},
+{
+"text": "her",
+"start": 44.243,
+"end": 44.314
+},
+{
+"text": "flowers.",
+"start": 44.314,
+"end": 44.864
+},
+{
+"text": "We",
+"start": 44.979,
+"end": 45.05
+},
+{
+"text": "brought",
+"start": 45.05,
+"end": 45.229
+},
+{
+"text": "her",
+"start": 45.229,
+"end": 45.29
+},
+{
+"text": "a",
+"start": 45.29,
+"end": 45.35
+},
+{
+"text": "puppy.",
+"start": 45.386,
+"end": 45.707
+},
+{
+"text": "We",
+"start": 45.879,
+"end": 45.971
+},
+{
+"text": "even",
+"start": 45.971,
+"end": 46.136
+},
+{
+"text": "hired",
+"start": 46.136,
+"end": 46.333
+},
+{
+"text": "a",
+"start": 46.333,
+"end": 46.393
+},
+{
+"text": "clown.",
+"start": 46.393,
+"end": 46.857
+},
+{
+"text": "The",
+"start": 47.143,
+"end": 47.214
+},
+{
+"text": "next",
+"start": 47.214,
+"end": 47.407
+},
+{
+"text": "day,",
+"start": 47.414,
+"end": 47.629
+},
+{
+"text": "the",
+"start": 47.757,
+"end": 47.829
+},
+{
+"text": "soup",
+"start": 47.829,
+"end": 48.057
+},
+{
+"text": "tasted",
+"start": 48.071,
+"end": 48.336
+},
+{
+"text": "like",
+"start": 48.336,
+"end": 48.44
+},
+{
+"text": "a",
+"start": 48.44,
+"end": 48.5
+},
+{
+"text": "clown",
+"start": 48.5,
+"end": 48.929
+},
+{
+"text": "crying",
+"start": 48.929,
+"end": 49.247
+},
+{
+"text": "in",
+"start": 49.247,
+"end": 49.307
+},
+{
+"text": "the",
+"start": 49.307,
+"end": 49.371
+},
+{
+"text": "rain.",
+"start": 49.371,
+"end": 49.707
+},
+{
+"text": "After",
+"start": 50.071,
+"end": 50.257
+},
+{
+"text": "three",
+"start": 50.257,
+"end": 50.457
+},
+{
+"text": "weeks,",
+"start": 50.457,
+"end": 50.779
+},
+{
+"text": "Principal",
+"start": 50.907,
+"end": 51.2
+},
+{
+"text": "Stone",
+"start": 51.2,
+"end": 51.55
+},
+{
+"text": "rolled",
+"start": 51.55,
+"end": 51.821
+},
+{
+"text": "in",
+"start": 51.821,
+"end": 51.881
+},
+{
+"text": "a",
+"start": 51.881,
+"end": 51.929
+},
+{
+"text": "big",
+"start": 51.929,
+"end": 52.293
+},
+{
+"text": "gray",
+"start": 52.293,
+"end": 52.4
+},
+{
+"text": "machine.",
+"start": 52.429,
+"end": 52.886
+},
+{
+"text": "\"One",
+"start": 53.179,
+"end": 53.371
+},
+{
+"text": "more",
+"start": 53.379,
+"end": 53.571
+},
+{
+"text": "sad",
+"start": 53.571,
+"end": 53.893
+},
+{
+"text": "pot,\"",
+"start": 53.907,
+"end": 54.194
+},
+{
+"text": "he",
+"start": 54.194,
+"end": 54.434
+},
+{
+"text": "sniffled,",
+"start": 54.434,
+"end": 54.879
+},
+{
+"text": "\"and",
+"start": 55.036,
+"end": 55.164
+},
+{
+"text": "this",
+"start": 55.164,
+"end": 55.307
+},
+{
+"text": "cooks",
+"start": 55.307,
+"end": 55.529
+},
+{
+"text": "your",
+"start": 55.529,
+"end": 55.607
+},
+{
+"text": "lunch.\"",
+"start": 55.607,
+"end": 55.957
+},
+{
+"text": "I",
+"start": 56.336,
+"end": 56.407
+},
+{
+"text": "tried",
+"start": 56.407,
+"end": 56.643
+},
+{
+"text": "its",
+"start": 56.643,
+"end": 56.814
+},
+{
+"text": "soup.",
+"start": 56.814,
+"end": 57.057
+},
+{
+"text": "It",
+"start": 57.25,
+"end": 57.343
+},
+{
+"text": "tasted",
+"start": 57.343,
+"end": 57.6
+},
+{
+"text": "like",
+"start": 57.6,
+"end": 57.704
+},
+{
+"text": "a",
+"start": 57.704,
+"end": 57.764
+},
+{
+"text": "parking",
+"start": 57.764,
+"end": 58.1
+},
+{
+"text": "garage.",
+"start": 58.1,
+"end": 58.471
+},
+{
+"text": "So",
+"start": 58.743,
+"end": 58.879
+},
+{
+"text": "that",
+"start": 58.879,
+"end": 59.021
+},
+{
+"text": "night,",
+"start": 59.021,
+"end": 59.257
+},
+{
+"text": "I",
+"start": 59.414,
+"end": 59.507
+},
+{
+"text": "hid",
+"start": 59.507,
+"end": 59.643
+},
+{
+"text": "in",
+"start": 59.643,
+"end": 59.704
+},
+{
+"text": "the",
+"start": 59.704,
+"end": 59.764
+},
+{
+"text": "kitchen",
+"start": 59.764,
+"end": 60.026
+},
+{
+"text": "to",
+"start": 60.026,
+"end": 60.086
+},
+{
+"text": "find",
+"start": 60.086,
+"end": 60.343
+},
+{
+"text": "out",
+"start": 60.343,
+"end": 60.457
+},
+{
+"text": "what",
+"start": 60.457,
+"end": 60.579
+},
+{
+"text": "was",
+"start": 60.579,
+"end": 60.693
+},
+{
+"text": "breaking",
+"start": 60.693,
+"end": 60.993
+},
+{
+"text": "her",
+"start": 60.993,
+"end": 61.107
+},
+{
+"text": "heart.",
+"start": 61.107,
+"end": 61.407
+},
+{
+"text": "At",
+"start": 61.736,
+"end": 61.821
+},
+{
+"text": "five",
+"start": 61.821,
+"end": 62.061
+},
+{
+"text": "in",
+"start": 62.061,
+"end": 62.121
+},
+{
+"text": "the",
+"start": 62.121,
+"end": 62.171
+},
+{
+"text": "morning,",
+"start": 62.171,
+"end": 62.479
+},
+{
+"text": "Miss",
+"start": 62.629,
+"end": 62.771
+},
+{
+"text": "Rosa",
+"start": 62.771,
+"end": 63.014
+},
+{
+"text": "walked",
+"start": 63.014,
+"end": 63.307
+},
+{
+"text": "in,",
+"start": 63.307,
+"end": 63.521
+},
+{
+"text": "looked",
+"start": 63.693,
+"end": 63.857
+},
+{
+"text": "inside",
+"start": 63.864,
+"end": 64.204
+},
+{
+"text": "the",
+"start": 64.204,
+"end": 64.264
+},
+{
+"text": "big",
+"start": 64.264,
+"end": 64.493
+},
+{
+"text": "silver",
+"start": 64.493,
+"end": 64.771
+},
+{
+"text": "pot,",
+"start": 64.771,
+"end": 65.05
+},
+{
+"text": "and",
+"start": 65.186,
+"end": 65.271
+},
+{
+"text": "whispered,",
+"start": 65.271,
+"end": 65.636
+},
+{
+"text": "\"Still",
+"start": 65.921,
+"end": 66.243
+},
+{
+"text": "empty.\"",
+"start": 66.243,
+"end": 66.593
+},
+{
+"text": "I",
+"start": 67.021,
+"end": 67.093
+},
+{
+"text": "knocked",
+"start": 67.093,
+"end": 67.321
+},
+{
+"text": "over",
+"start": 67.321,
+"end": 67.497
+},
+{
+"text": "a",
+"start": 67.497,
+"end": 67.557
+},
+{
+"text": "ladle.",
+"start": 67.557,
+"end": 67.893
+},
+{
+"text": "She",
+"start": 68.079,
+"end": 68.2
+},
+{
+"text": "didn't",
+"start": 68.2,
+"end": 68.336
+},
+{
+"text": "even",
+"start": 68.336,
+"end": 68.486
+},
+{
+"text": "get",
+"start": 68.486,
+"end": 68.593
+},
+{
+"text": "mad.",
+"start": 68.593,
+"end": 68.943
+},
+{
+"text": "\"I",
+"start": 69.3,
+"end": 69.379
+},
+{
+"text": "can't",
+"start": 69.379,
+"end": 69.636
+},
+{
+"text": "cook,",
+"start": 69.664,
+"end": 69.879
+},
+{
+"text": "sweetheart,\"",
+"start": 69.879,
+"end": 70.321
+},
+{
+"text": "she",
+"start": 70.5,
+"end": 70.621
+},
+{
+"text": "said.",
+"start": 70.621,
+"end": 70.864
+},
+{
+"text": "\"I",
+"start": 71.071,
+"end": 71.136
+},
+{
+"text": "never",
+"start": 71.136,
+"end": 71.357
+},
+{
+"text": "could.",
+"start": 71.386,
+"end": 71.65
+},
+{
+"text": "For",
+"start": 71.957,
+"end": 72.043
+},
+{
+"text": "nineteen",
+"start": 72.043,
+"end": 72.507
+},
+{
+"text": "years,",
+"start": 72.507,
+"end": 72.814
+},
+{
+"text": "I",
+"start": 72.814,
+"end": 72.936
+},
+{
+"text": "opened",
+"start": 72.936,
+"end": 73.221
+},
+{
+"text": "this",
+"start": 73.221,
+"end": 73.364
+},
+{
+"text": "door,",
+"start": 73.379,
+"end": 73.636
+},
+{
+"text": "and",
+"start": 73.793,
+"end": 73.861
+},
+{
+"text": "the",
+"start": 73.861,
+"end": 73.921
+},
+{
+"text": "pot",
+"start": 73.921,
+"end": 74.193
+},
+{
+"text": "was",
+"start": 74.193,
+"end": 74.314
+},
+{
+"text": "already",
+"start": 74.314,
+"end": 74.7
+},
+{
+"text": "full.",
+"start": 74.7,
+"end": 75.057
+},
+{
+"text": "I",
+"start": 75.307,
+"end": 75.371
+},
+{
+"text": "never",
+"start": 75.371,
+"end": 75.629
+},
+{
+"text": "found",
+"start": 75.629,
+"end": 75.864
+},
+{
+"text": "out",
+"start": 75.864,
+"end": 75.971
+},
+{
+"text": "who",
+"start": 75.971,
+"end": 76.086
+},
+{
+"text": "did",
+"start": 76.086,
+"end": 76.221
+},
+{
+"text": "it.",
+"start": 76.221,
+"end": 76.326
+},
+{
+"text": "And",
+"start": 76.326,
+"end": 76.386
+},
+{
+"text": "three",
+"start": 76.714,
+"end": 76.886
+},
+{
+"text": "weeks",
+"start": 76.886,
+"end": 77.086
+},
+{
+"text": "ago,",
+"start": 77.086,
+"end": 77.35
+},
+{
+"text": "it",
+"start": 77.514,
+"end": 77.607
+},
+{
+"text": "stopped.\"",
+"start": 77.607,
+"end": 78.021
+},
+{
+"text": "Someone",
+"start": 78.421,
+"end": 78.707
+},
+{
+"text": "else",
+"start": 78.707,
+"end": 78.879
+},
+{
+"text": "had",
+"start": 78.879,
+"end": 78.957
+},
+{
+"text": "been",
+"start": 78.957,
+"end": 79.064
+},
+{
+"text": "making",
+"start": 79.064,
+"end": 79.29
+},
+{
+"text": "the",
+"start": 79.29,
+"end": 79.35
+},
+{
+"text": "happiest",
+"start": 79.35,
+"end": 79.807
+},
+{
+"text": "food",
+"start": 79.807,
+"end": 79.986
+},
+{
+"text": "in",
+"start": 79.986,
+"end": 80.046
+},
+{
+"text": "the",
+"start": 80.046,
+"end": 80.1
+},
+{
+"text": "world,",
+"start": 80.1,
+"end": 80.479
+},
+{
+"text": "and",
+"start": 80.643,
+"end": 80.793
+},
+{
+"text": "nobody",
+"start": 80.793,
+"end": 81.114
+},
+{
+"text": "had",
+"start": 81.114,
+"end": 81.243
+},
+{
+"text": "ever",
+"start": 81.25,
+"end": 81.436
+},
+{
+"text": "said",
+"start": 81.436,
+"end": 81.636
+},
+{
+"text": "thank",
+"start": 81.664,
+"end": 81.857
+},
+{
+"text": "you.",
+"start": 81.857,
+"end": 82.021
+},
+{
+"text": "I",
+"start": 82.336,
+"end": 82.4
+},
+{
+"text": "looked",
+"start": 82.4,
+"end": 82.564
+},
+{
+"text": "down.",
+"start": 82.586,
+"end": 82.879
+},
+{
+"text": "My",
+"start": 83.121,
+"end": 83.2
+},
+{
+"text": "shoes",
+"start": 83.2,
+"end": 83.543
+},
+{
+"text": "were",
+"start": 83.543,
+"end": 83.636
+},
+{
+"text": "soaked.",
+"start": 83.636,
+"end": 84.014
+},
+{
+"text": "All",
+"start": 84.2,
+"end": 84.386
+},
+{
+"text": "those",
+"start": 84.386,
+"end": 84.586
+},
+{
+"text": "tears,",
+"start": 84.614,
+"end": 84.993
+},
+{
+"text": "still",
+"start": 85.043,
+"end": 85.279
+},
+{
+"text": "on",
+"start": 85.279,
+"end": 85.354
+},
+{
+"text": "the",
+"start": 85.354,
+"end": 85.414
+},
+{
+"text": "floor.",
+"start": 85.414,
+"end": 85.771
+},
+{
+"text": "Nobody",
+"start": 85.993,
+"end": 86.314
+},
+{
+"text": "had",
+"start": 86.314,
+"end": 86.429
+},
+{
+"text": "mopped",
+"start": 86.429,
+"end": 86.621
+},
+{
+"text": "in",
+"start": 86.657,
+"end": 86.75
+},
+{
+"text": "three",
+"start": 86.793,
+"end": 86.993
+},
+{
+"text": "weeks.",
+"start": 86.993,
+"end": 87.357
+},
+{
+"text": "\"Mr.",
+"start": 87.707,
+"end": 87.893
+},
+{
+"text": "Cobb,\"",
+"start": 87.9,
+"end": 88.454
+},
+{
+"text": "I",
+"start": 88.454,
+"end": 88.514
+},
+{
+"text": "whispered.",
+"start": 88.514,
+"end": 88.871
+},
+{
+"text": "He",
+"start": 89.179,
+"end": 89.257
+},
+{
+"text": "was",
+"start": 89.257,
+"end": 89.364
+},
+{
+"text": "in",
+"start": 89.364,
+"end": 89.426
+},
+{
+"text": "the",
+"start": 89.426,
+"end": 89.486
+},
+{
+"text": "hospital",
+"start": 89.486,
+"end": 89.879
+},
+{
+"text": "with",
+"start": 89.879,
+"end": 89.94
+},
+{
+"text": "a",
+"start": 89.94,
+"end": 90.0
+},
+{
+"text": "broken",
+"start": 90.0,
+"end": 90.3
+},
+{
+"text": "leg.",
+"start": 90.3,
+"end": 90.6
+},
+{
+"text": "Three",
+"start": 90.807,
+"end": 91.05
+},
+{
+"text": "weeks,",
+"start": 91.05,
+"end": 91.393
+},
+{
+"text": "and",
+"start": 91.507,
+"end": 91.607
+},
+{
+"text": "not",
+"start": 91.607,
+"end": 91.75
+},
+{
+"text": "one",
+"start": 91.75,
+"end": 92.043
+},
+{
+"text": "visitor.",
+"start": 92.043,
+"end": 92.379
+},
+{
+"text": "Nobody",
+"start": 92.621,
+"end": 92.921
+},
+{
+"text": "even",
+"start": 92.921,
+"end": 93.114
+},
+{
+"text": "noticed",
+"start": 93.114,
+"end": 93.383
+},
+{
+"text": "he",
+"start": 93.383,
+"end": 93.443
+},
+{
+"text": "was",
+"start": 93.443,
+"end": 93.564
+},
+{
+"text": "gone.",
+"start": 93.564,
+"end": 93.907
+},
+{
+"text": "So",
+"start": 94.136,
+"end": 94.261
+},
+{
+"text": "I",
+"start": 94.261,
+"end": 94.321
+},
+{
+"text": "made",
+"start": 94.321,
+"end": 94.479
+},
+{
+"text": "him",
+"start": 94.479,
+"end": 94.564
+},
+{
+"text": "soup.",
+"start": 94.564,
+"end": 94.907
+},
+{
+"text": "I",
+"start": 95.1,
+"end": 95.179
+},
+{
+"text": "did",
+"start": 95.179,
+"end": 95.35
+},
+{
+"text": "everything",
+"start": 95.357,
+"end": 95.764
+},
+{
+"text": "right,",
+"start": 95.764,
+"end": 95.986
+},
+{
+"text": "and",
+"start": 96.121,
+"end": 96.214
+},
+{
+"text": "it",
+"start": 96.214,
+"end": 96.293
+},
+{
+"text": "still",
+"start": 96.321,
+"end": 96.579
+},
+{
+"text": "tasted",
+"start": 96.6,
+"end": 96.893
+},
+{
+"text": "like",
+"start": 96.893,
+"end": 97.05
+},
+{
+"text": "nothing.",
+"start": 97.05,
+"end": 97.407
+},
+{
+"text": "\"Who",
+"start": 97.771,
+"end": 97.847
+},
+{
+"text": "are",
+"start": 97.847,
+"end": 97.907
+},
+{
+"text": "you",
+"start": 97.907,
+"end": 98.029
+},
+{
+"text": "cooking",
+"start": 98.036,
+"end": 98.279
+},
+{
+"text": "for?\"",
+"start": 98.279,
+"end": 98.557
+},
+{
+"text": "Miss",
+"start": 98.736,
+"end": 98.871
+},
+{
+"text": "Rosa",
+"start": 98.871,
+"end": 99.057
+},
+{
+"text": "asked.",
+"start": 99.064,
+"end": 99.457
+},
+{
+"text": "I'd",
+"start": 99.757,
+"end": 99.85
+},
+{
+"text": "never",
+"start": 99.85,
+"end": 99.986
+},
+{
+"text": "thought",
+"start": 99.986,
+"end": 100.179
+},
+{
+"text": "about",
+"start": 100.179,
+"end": 100.379
+},
+{
+"text": "that.",
+"start": 100.386,
+"end": 100.547
+},
+{
+"text": "I'd",
+"start": 100.547,
+"end": 100.607
+},
+{
+"text": "only",
+"start": 100.943,
+"end": 101.121
+},
+{
+"text": "ever",
+"start": 101.121,
+"end": 101.25
+},
+{
+"text": "cooked",
+"start": 101.279,
+"end": 101.457
+},
+{
+"text": "for",
+"start": 101.457,
+"end": 101.557
+},
+{
+"text": "me.",
+"start": 101.557,
+"end": 101.836
+},
+{
+"text": "So",
+"start": 102.143,
+"end": 102.247
+},
+{
+"text": "I",
+"start": 102.247,
+"end": 102.307
+},
+{
+"text": "thought",
+"start": 102.307,
+"end": 102.471
+},
+{
+"text": "about",
+"start": 102.471,
+"end": 102.636
+},
+{
+"text": "Mr.",
+"start": 102.636,
+"end": 102.843
+},
+{
+"text": "Cobb,",
+"start": 102.843,
+"end": 103.179
+},
+{
+"text": "standing",
+"start": 103.314,
+"end": 103.686
+},
+{
+"text": "by",
+"start": 103.686,
+"end": 103.807
+},
+{
+"text": "that",
+"start": 103.807,
+"end": 103.957
+},
+{
+"text": "door,",
+"start": 103.957,
+"end": 104.25
+},
+{
+"text": "watching",
+"start": 104.429,
+"end": 104.711
+},
+{
+"text": "us",
+"start": 104.711,
+"end": 104.771
+},
+{
+"text": "smile,",
+"start": 104.771,
+"end": 105.243
+},
+{
+"text": "never",
+"start": 105.414,
+"end": 105.629
+},
+{
+"text": "saying",
+"start": 105.629,
+"end": 105.84
+},
+{
+"text": "a",
+"start": 105.84,
+"end": 105.9
+},
+{
+"text": "word.",
+"start": 105.9,
+"end": 106.257
+},
+{
+"text": "And",
+"start": 106.5,
+"end": 106.597
+},
+{
+"text": "I",
+"start": 106.597,
+"end": 106.657
+},
+{
+"text": "stirred",
+"start": 106.657,
+"end": 106.964
+},
+{
+"text": "again.",
+"start": 106.964,
+"end": 107.286
+},
+{
+"text": "We",
+"start": 107.579,
+"end": 107.65
+},
+{
+"text": "brought",
+"start": 107.65,
+"end": 107.836
+},
+{
+"text": "it",
+"start": 107.836,
+"end": 107.914
+},
+{
+"text": "to",
+"start": 107.914,
+"end": 108.014
+},
+{
+"text": "his",
+"start": 108.014,
+"end": 108.121
+},
+{
+"text": "bed,",
+"start": 108.121,
+"end": 108.393
+},
+{
+"text": "still",
+"start": 108.5,
+"end": 108.757
+},
+{
+"text": "steaming.",
+"start": 108.757,
+"end": 109.157
+},
+{
+"text": "He",
+"start": 109.421,
+"end": 109.5
+},
+{
+"text": "took",
+"start": 109.5,
+"end": 109.643
+},
+{
+"text": "one",
+"start": 109.643,
+"end": 109.85
+},
+{
+"text": "sip,",
+"start": 109.85,
+"end": 110.1
+},
+{
+"text": "and",
+"start": 110.314,
+"end": 110.376
+},
+{
+"text": "he",
+"start": 110.376,
+"end": 110.436
+},
+{
+"text": "was",
+"start": 110.436,
+"end": 110.557
+},
+{
+"text": "quiet",
+"start": 110.579,
+"end": 110.9
+},
+{
+"text": "for",
+"start": 110.936,
+"end": 110.997
+},
+{
+"text": "a",
+"start": 110.997,
+"end": 111.057
+},
+{
+"text": "long",
+"start": 111.057,
+"end": 111.35
+},
+{
+"text": "time.",
+"start": 111.35,
+"end": 111.7
+},
+{
+"text": "Then",
+"start": 112.0,
+"end": 112.136
+},
+{
+"text": "he",
+"start": 112.136,
+"end": 112.214
+},
+{
+"text": "wiped",
+"start": 112.214,
+"end": 112.429
+},
+{
+"text": "his",
+"start": 112.436,
+"end": 112.55
+},
+{
+"text": "eyes.",
+"start": 112.55,
+"end": 112.886
+},
+{
+"text": "\"It",
+"start": 113.229,
+"end": 113.364
+},
+{
+"text": "tastes",
+"start": 113.379,
+"end": 113.671
+},
+{
+"text": "like",
+"start": 113.671,
+"end": 113.821
+},
+{
+"text": "somebody",
+"start": 113.821,
+"end": 114.15
+},
+{
+"text": "noticed.\"",
+"start": 114.15,
+"end": 114.614
+},
+{
+"text": "The",
+"start": 115.021,
+"end": 115.086
+},
+{
+"text": "next",
+"start": 115.086,
+"end": 115.279
+},
+{
+"text": "morning,",
+"start": 115.279,
+"end": 115.55
+},
+{
+"text": "the",
+"start": 115.7,
+"end": 115.779
+},
+{
+"text": "whole",
+"start": 115.779,
+"end": 116.029
+},
+{
+"text": "school",
+"start": 116.029,
+"end": 116.4
+},
+{
+"text": "was",
+"start": 116.4,
+"end": 116.493
+},
+{
+"text": "standing",
+"start": 116.493,
+"end": 116.819
+},
+{
+"text": "in",
+"start": 116.819,
+"end": 116.879
+},
+{
+"text": "his",
+"start": 116.879,
+"end": 116.971
+},
+{
+"text": "room.",
+"start": 116.971,
+"end": 117.279
+},
+{
+"text": "Mr.",
+"start": 117.586,
+"end": 117.771
+},
+{
+"text": "Cobb",
+"start": 117.779,
+"end": 118.05
+},
+{
+"text": "is",
+"start": 118.05,
+"end": 118.136
+},
+{
+"text": "back",
+"start": 118.136,
+"end": 118.357
+},
+{
+"text": "now.",
+"start": 118.364,
+"end": 118.621
+},
+{
+"text": "He",
+"start": 118.821,
+"end": 118.964
+},
+{
+"text": "and",
+"start": 118.964,
+"end": 119.029
+},
+{
+"text": "Miss",
+"start": 119.029,
+"end": 119.157
+},
+{
+"text": "Rosa",
+"start": 119.157,
+"end": 119.45
+},
+{
+"text": "make",
+"start": 119.457,
+"end": 119.607
+},
+{
+"text": "the",
+"start": 119.607,
+"end": 119.671
+},
+{
+"text": "soup",
+"start": 119.671,
+"end": 119.879
+},
+{
+"text": "together,",
+"start": 119.886,
+"end": 120.207
+},
+{
+"text": "every",
+"start": 120.364,
+"end": 120.614
+},
+{
+"text": "morning",
+"start": 120.614,
+"end": 120.911
+},
+{
+"text": "at",
+"start": 120.911,
+"end": 120.971
+},
+{
+"text": "five.",
+"start": 121.014,
+"end": 121.343
+},
+{
+"text": "Yesterday,",
+"start": 121.507,
+"end": 122.029
+},
+{
+"text": "I",
+"start": 122.093,
+"end": 122.157
+},
+{
+"text": "took",
+"start": 122.157,
+"end": 122.297
+},
+{
+"text": "a",
+"start": 122.297,
+"end": 122.357
+},
+{
+"text": "bite,",
+"start": 122.357,
+"end": 122.764
+},
+{
+"text": "and",
+"start": 122.836,
+"end": 122.929
+},
+{
+"text": "my",
+"start": 122.929,
+"end": 123.029
+},
+{
+"text": "face",
+"start": 123.029,
+"end": 123.357
+},
+{
+"text": "turned",
+"start": 123.357,
+"end": 123.586
+},
+{
+"text": "red.",
+"start": 123.586,
+"end": 123.936
+},
+{
+"text": "Tyler",
+"start": 124.286,
+"end": 124.579
+},
+{
+"text": "started",
+"start": 124.579,
+"end": 124.85
+},
+{
+"text": "giggling.",
+"start": 124.85,
+"end": 125.257
+},
+{
+"text": "Coach",
+"start": 125.593,
+"end": 125.786
+},
+{
+"text": "Briggs",
+"start": 125.786,
+"end": 126.1
+},
+{
+"text": "wrote",
+"start": 126.1,
+"end": 126.219
+},
+{
+"text": "a",
+"start": 126.219,
+"end": 126.279
+},
+{
+"text": "poem.",
+"start": 126.279,
+"end": 126.679
+},
+{
+"text": "The",
+"start": 127.0,
+"end": 127.071
+},
+{
+"text": "soup",
+"start": 127.071,
+"end": 127.336
+},
+{
+"text": "isn't",
+"start": 127.336,
+"end": 127.55
+},
+{
+"text": "sad",
+"start": 127.55,
+"end": 127.871
+},
+{
+"text": "anymore.",
+"start": 127.871,
+"end": 128.271
+},
+{
+"text": "It",
+"start": 128.493,
+"end": 128.586
+},
+{
+"text": "tastes",
+"start": 128.593,
+"end": 128.836
+},
+{
+"text": "like",
+"start": 128.836,
+"end": 128.957
+},
+{
+"text": "a",
+"start": 128.957,
+"end": 129.021
+},
+{
+"text": "crush.",
+"start": 129.021,
+"end": 129.5
+},
+{
+"text": "It's",
+"start": 129.671,
+"end": 129.807
+},
+{
+"text": "disgusting.",
+"start": 129.814,
+"end": 130.436
+},
+{
+"text": "I",
+"start": 130.629,
+"end": 130.707
+},
+{
+"text": "had",
+"start": 130.707,
+"end": 130.85
+},
+{
+"text": "three",
+"start": 130.9,
+"end": 131.114
+},
+{
+"text": "bowls.",
+"start": 131.114,
+"end": 131.579
+}
+]

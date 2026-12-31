@@ -191,7 +191,7 @@ def school():
         elif k % 3 == 2:
             K.add('Cylinder', (0.2, 0.9, 0.9), (x, 8.2, zc + 2.4), STEEL, 'Metal', rot=(0, 90, 0), name='SteelPan')
         else:
-            K.add('Ball', (0.6, 0.44, 0.5), (x, 7.6, zc + 2.4), STEEL, 'Metal', name='HungLadle'); K.add('Cylinder', (1.3, 0.09, 0.09), (x, 8.3, zc + 2.4), STEEL, 'Metal', rot=(0, 0, 90), name='HungLadle')
+            K.add('Ball', (0.6, 0.44, 0.5), (x, 7.6, zc + 2.4), STEEL, 'Metal', name='HungLadle'); K.add('Cylinder', (1.3, 0.07, 0.07), (x, 8.3, zc + 2.4), STEEL, 'Metal', rot=(0, 0, 90), name='HungLadle')
     K.add('Cylinder', (8.6, 0.16, 0.16), (0, 9.72, zc + 2.4), STEEL_D, 'Metal', name='PanRail')
     # counters along the back wall: sink under the window, bread, jars; the fridge; shelves
     counter(B, -15.8, 9.4, -34.8, -32.2, 3.3); B((3.4, 0.1, 1.6), (-4.0, 3.32, -33.4), (120, 126, 136), 'Metal', name='Sink'); K.vcyl(-4.0, 3.3, -34.3, 1.5, 0.2, STEEL, 'Metal', name='Tap'); K.add('Torus', (0.9, 0.9, 0.9), (-4.0, 4.8, -33.86), STEEL, 'Metal', rot=(0, 90, 0), tube=0.1, arc=180, name='Tap')
