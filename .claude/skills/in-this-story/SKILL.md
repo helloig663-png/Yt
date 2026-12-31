@@ -76,6 +76,10 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
    away and ask for a fixed take. **Never squeeze the script into a shorter recording.** (Story 07: the first take stopped
    70 words early; the old aligner spread all 584 words over it and the video ran up to 18 s ahead of the voice.)
 
+5c. **Every character who speaks gets an own voice (user wish, story 16).** Adam stays the narrator and Ren. `stories/16_feelings_soup/voices.py` cuts the characters' lines into the sped-up voice and aligns the words again;
+   use `vo_cast.wav` for the lip sync and the mix (finish at speed 1). A new ElevenLabs voice spends the user's credits: tell them which connected account and how many credits, and wait for their yes. Without it: Adam pitched
+   down / up locally (free).
+
 6. **Speed it up 1.3×–1.4× with the pitch raised** (chipmunk style: speed and pitch together, using a resample, not a
    time-stretch). Pick the rate that best fits the pacing.
 
@@ -121,6 +125,9 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
      `z-fighting pairs: 0`. Map and model generators call `tools/zfight_fix.py` (pushes the smaller of two flush faces out
      0.012); poses, attachments and placements are fixed in the story (feet on treads, not in them; attached props a hair
      off the hand; decals a hair off the door).
+   - **Hands never go through anything (user rule).** `qa.py hands` (tools/qa_hands.mjs, 18 s) on every story: arms, hands and heads against people, props and the map. Use `carry()`, `stir()`, `spoon()`,
+     `arm()`, `seat()` of `stories/16_feelings_soup/stage.py` instead of guessed poses. No T-pose arms.
+   - **Tears run down from the eyes**, never up over the head. No rain indoors. Work (cooking, chopping, stirring) must really look like that work; a thing that is knocked over is seen lying, is touched, tips, falls, bounces.
    Fix everything found, then check again.
 
 8b. **Opening punch-in (user rule, every video):** the channels' Shorts all open on the same hit - the first ~0.33 s after the
