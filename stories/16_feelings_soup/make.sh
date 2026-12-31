@@ -6,7 +6,7 @@ if [ "$1" = "--all" ]; then
   python3 $D/cast.py > /dev/null; python3 $D/make_assets.py > /dev/null; python3 tools/gen_models.py > /dev/null 2>&1; python3 $D/sets16.py
 fi
 python3 $D/build_story.py
-python3 tools/retime_to_vo.py $D/story.json $D/vo_words.json $D/vo/vo_fast.mp3
+python3 tools/retime_to_vo.py $D/story.json $D/vo_words.json $D/vo/vo_cast.wav
 python3 - <<'P'
 import json, os                      # half-size, caption-free copy for quick checking
 os.makedirs('preview/.review', exist_ok=True)
