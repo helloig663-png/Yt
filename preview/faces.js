@@ -70,6 +70,14 @@ export const FACE_STYLES = {
   pizza16: { eyes: 'lidded', brows: 'thick', browColor: '#5a3a22', freckles: true, nose: true, stubble: true },                                                 // story 16 the pizza guy who got dumped
   gran16: { eyes: 'kind', lashes: true, brows: 'thin', browColor: '#a88cc0', glasses: 'cateye', glassColor: '#e0559a', lip: '#e0408a', lipFill: true, wrinkles: true, dimples: true, blush: true },   // story 16 Grandma: pink cat-eye glasses
   clown16: { eyes: 'oval', lashes: true, brows: 'arch', browColor: '#3a6ad0', shadow: 'rgba(60,130,235,0.75)', lip: '#e02a34', lipFill: true },                 // story 16 the clown (3D red nose)
+  finch17: { eyes: 'kind', brows: 'bushy', browColor: '#8c8e96', nose: true, wrinkles: true, blush: true, mSpace: 15 },                                         // story 17 Mr Finch: hugged forty years ago, never shivered since
+  fyoung17: { eyes: 'oval', brows: 'thick', browColor: '#5a3a24', nose: true, blush: true, mSpace: 15 },                                                      // story 17 the stranger in the blizzard (Mr Finch, forty years younger)
+  mom17: { eyes: 'oval', lashes: true, brows: 'arch', browColor: '#2a1e24', lip: '#cc4a5c', lipFill: true, blush: true, dimples: true },                       // story 17 Mom
+  girl17: { eyes: 'anime', brows: 'thin', browColor: '#2a1e24', iris: '#5a3420', gap: true, blush: true },                                                    // story 17 Mom at six
+  teach17: { eyes: 'oval', lashes: true, brows: 'thin', browColor: '#8a4a2a', freckles: true, lip: '#e0506a', toothy: true },                                  // story 17 the teacher who swims in January
+  bear17: { eyes: 'small', brows: 'thick', browColor: '#4a2e1c', nose: true, cheeks: true, mSpace: 16 },                                                      // story 17 her husband, who hugs like a bear
+  gent17: { eyes: 'lidded', brows: 'thick', browColor: '#6a4a30', glasses: 'round', nose: true },                                                             // story 17 handshake man
+  lady17: { eyes: 'narrow', lashes: true, brows: 'arch', browColor: '#c89a50', lip: '#a03050', mole: true },                                                  // story 17 handshake lady
   mom16: { eyes: 'oval', lashes: true, brows: 'arch', browColor: '#3a2418', lip: '#c45a5a', lipFill: true, bags: true, dimples: true },                          // story 16 Mom: tired and kind, works nights
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };

@@ -1,4 +1,9 @@
-# Story 17: In This World, One Hug Keeps You Warm for a Year 🤗 (warm magical fantasy)
-Picked by the user ("4") on 31 Dec 2026. Script written, WAITING FOR APPROVAL. Then: cast, props and places in one go -> sheets -> OK -> voice (`hug_voice.txt`, no blanks) -> video.
-Twist (never on the thumbnail): the red mitten = Mr Finch saved Ren's mom 40 years ago; a hug that saves somebody never runs out.
-Own voices for Mr Finch and any other speaker (ask before using the user's ElevenLabs credits). Rules: LESSONS.md, story 16 corrections.
+# Story 17: In This World, One Hug Keeps You Warm for a Year
+
+- Script approved (507 words, `script.txt`; voice block `hug_voice.txt`).
+- Cast, props and places built, checked (floating, z-fighting) and sent; **waiting for the user's approval and the voiceover**.
+- Mr Finch speaks 3 short lines and needs his own voice: ask before using the connected ElevenLabs account (the user never confirmed which account it is), or pitch Adam locally (`voices.py` of story 16).
+
+Build: `new_hair.py`, `shapes.py`, `cast.py`, `make_assets.py`, `tools/gen_models.py` (`hug_props.py`), `sets17.py [street inside wild school]`; sheets: `props.py`, `places.py`, `cast_sheet.py`.
+Engine, new here: snow ground (`Terrain` with `snow: true`), `veil` (0..1: the sky takes the fog colour, no stars in a snowstorm), light `snowday stormcoming blizzard oldstorm oldsunrise warmhall coldmorning finchnight`, grades `winterday icy`.
+Useful in `places.py`: `storm()` (snow flying round the camera), `flakes()` (a storm behind an open door), `carry()` (someone carried across both arms), `shovel()`, `HILL(z)`.

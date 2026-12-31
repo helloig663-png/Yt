@@ -844,3 +844,14 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - A thing that gets knocked over is seen lying somewhere first, is touched, tips, falls, bounces, comes to rest.
 - No rain indoors, no T-pose arms, nothing inside a bowl that does not belong there. A broken heart = a whole heart that cracks into two clean halves.
 - **Every character who speaks gets an own voice**: `voices.py` (ElevenLabs lines cut into Adam's track, words aligned again by sound). The user's connected ElevenLabs account is on the Free plan: say what it costs and which account before making anything.
+
+## Story 17 (One Hug) - building cast, props and places
+- White hair + white beard + red suspenders = Santa. Old men get steel-grey hair, a shorter beard and another colour.
+- After editing a prop file run `tools/gen_models.py`, else the old model is still in the picture (the counter still read 463).
+- Digits or letters made of several blocks on a front that looks to -Z: the first one goes to +X.
+- A storm needs snow round the camera (`ps` with `field`), not a box of flakes somewhere; the sky must take the fog colour (`veil`), or stars shine over the blizzard.
+- A glowing heart on a chest lights the beard from below with ugly white lines: tiny light on the heart, a separate soft light 2-3 studs in front.
+- Things behind a pane need a lamp IN FRONT of them (`glow()`), not inside the frame.
+- Carrying somebody: `rootX 1.5` turned 90 degrees, on forearms at rSx/lSx 0.72, below the beard, so both faces show.
+- Two people hugging: camera at the side, both heads turned a little to the lens; from the front one head hides the other.
+

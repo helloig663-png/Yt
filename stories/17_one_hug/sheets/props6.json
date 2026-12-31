@@ -1,0 +1,1 @@
+[{"label": "REN'S FRONT DOOR", "prop": {"model": "door_ren", "scale": 1, "colors": {}}, "h": 9.0, "y": 0.0, "views": ["front", "3/4"], "dist": 16, "props_extra": [{"model": "mat17", "dpos": [1.9, 0, -1.6]}]}, {"label": "MR FINCH'S FRONT DOOR", "prop": {"model": "door_finch", "scale": 1, "colors": {}}, "h": 9.0, "y": 0.0, "views": ["front", "3/4"], "dist": 16}]
