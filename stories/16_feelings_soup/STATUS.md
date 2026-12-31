@@ -13,4 +13,4 @@ VIDEO v2 SENT (31 Dec 2026, 2:23): all corrections of v1 done (tears, milk, hand
 OPEN: the user has not yet confirmed that the connected ElevenLabs account is the right one, nor allowed ~96 credits for Principal Stone (Brian): generate NOTHING there before the answer. If yes: vo/cast/stone.mp3 + stone_cuts.json (same format as Q in voices.py), make.sh, finish.sh S25 S25c.
 
 APPROVED ("Good job save everything", 31 Dec 2026). Principal Stone stays the deeper Adam unless the user asks for a real voice; the question about the ElevenLabs account was not answered: ask again before using it.
-NEXT: wait until the user says go. Then the queued title -> straight to its script (no genre / topic questions). Title not given yet.
+NEXT: story 17 One Hug (picked by the user), see stories/17_one_hug/STATUS.md.
