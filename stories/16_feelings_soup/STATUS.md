@@ -8,3 +8,6 @@ CAST, PROPS AND PLACES BUILT (30 Dec 2026), sheets sent, waiting for the user's 
 
 VIDEO v1 DONE AND SENT (31 Dec 2026): 2:22, voice at 1.32x, 103 shots, music fantasy VOL 0.46, effects -3.2 dB. `renders/16_feelings_soup_final.mp4` (not in git; small copy `renders/16_feelings_soup_save.mp4`).
 Change a shot: edit plan.py -> `sh stories/16_feelings_soup/make.sh` -> `sh stories/16_feelings_soup/finish.sh S23b ...` (re-renders only these, then mixes). Thumbnail: thumb.py -> thumb.jpg (-> tools/swap_thumb.sh). Waiting for the user's corrections. Next video: the title the user wants to queue (not given yet).
+
+VIDEO v2 SENT (31 Dec 2026, 2:23): all corrections of v1 done (tears, milk, hands, broken heart, no rain, ladle, Coach's poem, cooking, voices). Voices: `voices.py` -> vo/vo_cast.wav (Miss Rosa = ElevenLabs Sarah, Mr Cobb = Bill, 378 credits of the user's connected Free account; Principal Stone = Adam pitched down, made locally).
+OPEN: the user has not yet confirmed that the connected ElevenLabs account is the right one, nor allowed ~96 credits for Principal Stone (Brian): generate NOTHING there before the answer. If yes: vo/cast/stone.mp3 + stone_cuts.json (same format as Q in voices.py), make.sh, finish.sh S25 S25c.
