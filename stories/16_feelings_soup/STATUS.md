@@ -5,3 +5,6 @@ Script draft 1 (518 words, `script.txt` = `narration.txt`) sent, waiting for app
 Script draft 1 **APPROVED** ("Approved, now make the cast, props and places") -> build all three, then show them together.
 
 CAST, PROPS AND PLACES BUILT (30 Dec 2026), sheets sent, waiting for the user's OK. Next: "Send the voiceover." (`soup_voice.txt` = the script without blanks) -> vo_check against narration.txt -> stage -> render. The user wants to queue a title for the video after this one (not given yet).
+
+VIDEO v1 DONE AND SENT (31 Dec 2026): 2:22, voice at 1.32x, 103 shots, music fantasy VOL 0.46, effects -3.2 dB. `renders/16_feelings_soup_final.mp4` (not in git; small copy `renders/16_feelings_soup_save.mp4`).
+Change a shot: edit plan.py -> `sh stories/16_feelings_soup/make.sh` -> `sh stories/16_feelings_soup/finish.sh S23b ...` (re-renders only these, then mixes). Thumbnail: thumb.py -> thumb.jpg (-> tools/swap_thumb.sh). Waiting for the user's corrections. Next video: the title the user wants to queue (not given yet).
