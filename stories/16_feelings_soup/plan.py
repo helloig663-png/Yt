@@ -10,7 +10,7 @@ lamps(0, 1); GP = [60.0, 3.24, 0.5]
 for t, f_, pot_, light_, c_ in ((G1, 'laugh', 'gpot_h', 'gold', (1, 0.86, 0.5)), (G2, 'cry', 'gpot_s', 'cold', (0.6, 0.8, 1)), (G3, 'happy', 'gpot_c', 'pink', (1, 0.6, 0.76))):
     clear(t); light(t, 'granday'); grade(t, 'tears' if f_ == 'cry' else 'auto')
     put(t, 'gran', 60.0, 3.35, 0, 0.75, f_, neckX=-0.14, lSx=0.2); stir(t, 1.6, 'gran', (60.0, 0.5), scale=0.8, r=0.22, y=5.0, soup=3.76, period=0.8); pplace(t, pot_, GP, yaw=20, scale=0.4); lit(t, light_, [60, 4.9, -0.7]); steam(t, 1.6, 60, 4.5, 0.5, 0.6, c_, 14, 0.2); fx(t + 0.02, 'simmer')
-fx(G1 + 0.05, 'laugh'); ps(G1, 0.8, 'twinkle', [60, 5.4, 0.5], n=30, box=[1.2, 0.8, 0.8]); fx(G2, 'womp'); fx(G2 + 0.05, 'sob'); tears(G2, G3 - G2, 'gran', big=1.4); shake(G2, 'gran', G3 - G2, 'neckX', 0.08, -0.2); fx(G3, 'sparkle'); notes(G3, 1.3, [60, 5.0, 0.5], n=7, spread=1.7, rise=2.2, s=0.6, model='hr')
+fx(G1 + 0.05, 'laugh'); ps(G1, 0.8, 'twinkle', [60, 5.4, 0.5], n=30, box=[1.2, 0.8, 0.8]); fx(G2, 'womp'); fx(G2 + 0.05, 'sob'); tears(G2, G3 - G2, 'gran', big=1.4); shake(G2, 'gran', G3 - G2, 'neckX', 0.08, -0.2); fx(G3, 'sparkle'); notes(G3, 1.3, [60, 6.1, 4.3], n=7, spread=2.6, rise=1.6, s=0.62, model='hr')
 shot('S01 In this world, (Grandma laughs over a pot: the soup shines gold)', G1, cam([60.6, 6.3, -3.0], [60.0, 4.4, 1.6]), cam([60.4, 6.5, -3.6], [60.0, 4.5, 1.8]), fov=(46, 54), ease='out', **HOM)
 shot('S01b food tastes like (she cries: the same pot turns blue)', G2, cam([59.4, 6.2, -3.2], [60.0, 4.5, 1.6]), cam([59.5, 6.2, -3.6], [60.0, 4.5, 1.6]), fov=(52, 54), ease='drift', **HOM)
 shot('S01c whatever the cook was feeling (she is in love: pink, hearts everywhere)', G3, cam([60.3, 6.3, -3.6], [60.0, 4.6, 1.6]), cam([60.0, 6.6, -5.0], [60.0, 4.9, 1.8]), fov=(54, 58), ease='inout', **HOM)
@@ -293,22 +293,22 @@ shot('S29d and whispered, "Still empty." (up out of the pot: her face over the e
 
 # ================================================================ 30-31. I knocked over a ladle. She didn't even get mad.
 t = S(30) - 0.05
-LX, LZ, RX = -8.55, -31.86, -10.75; HIT = S(30) + 0.16                                       # the ladle lies on the steel counter, its handle sticks out over the edge; he steps back, his elbow hits it
+LX, RX = -8.5, -10.75; HIT = S(30) + 0.16                                       # the ladle lies on the steel counter, its scoop sticks out over the edge; he steps back, his elbow hits it
 kitchen(t); put(t, 'ren', RX - 0.1, -29.6, 190, 0, 'scared', rSx=0.5, lSx=0.3); walk(t, 'ren', RX, -30.55, 5.0, yaw=190); face(HIT, 'ren', 'shock'); face(HIT + 0.45, 'ren', 'brace'); lit(t, 'dawn', [-7.0, 6.2, -27.6]); PON.add('lad')
-def lad_at(q):                                                                  # its middle, pitch, roll at q seconds after the bump
-    if q < 0: return (LX, 3.36, LZ), 88, 0
-    if q < 0.14: u = q / 0.14; return (LX, 3.36 + 0.1 * u, LZ + 0.75 * u), 88 - 22 * u, 10 * u
-    G, F0 = 30.0, 0.4; tf = 0.14 + math.sqrt(2 * (3.46 - F0) / G)
-    if q < tf: u = q - 0.14; return (LX + 0.25 * u, 3.46 - G * u * u / 2, LZ + 0.75 + 1.5 * u), 66 - 330 * u, 10 + 60 * u
-    b = q - tf; y0, z0 = F0, LZ + 0.75 + 1.5 * (tf - 0.14); T1 = 0.34
-    if b < T1: u = b / T1; return (LX + 0.12 + 0.5 * u, y0 + 1.0 * 4 * u * (1 - u), z0 + 0.7 * u), -83 - 180 * u, 37 + 40 * u
-    b -= T1; T2 = 0.18
-    if b < T2: u = b / T2; return (LX + 0.62 + 0.16 * u, 0.32 + 0.22 * 4 * u * (1 - u), z0 + 0.7 + 0.2 * u), -263 - 8 * u, 77 + 13 * u
-    return (LX + 0.78, 0.32, z0 + 0.9), -270, 90 + 3 * math.sin(b * 40) * math.exp(-b * 7)
+def lad_at(q):                                                                  # its scoop hangs over the edge: bumped, it tips round the edge, falls scoop first, rings, topples over
+    EY, EZ, sc = 3.37, -32.2, 0.85; di = lambda a: (0, -math.cos(math.radians(a)), -math.sin(math.radians(a)))
+    if q < 0.14:
+        u = max(0, q / 0.14); a = -88 + 40 * u * u; m_ = 0.72 - 0.4 * u * u; v = di(a); return (LX, EY + 0.05 * u - v[1] * m_, EZ + 0.06 * u - v[2] * m_), a, 0
+    (x0, y0, z0), a0, _ = lad_at(0.1399); G, yf, V = 30.0, 1.86, 1.6; tf = (-V + math.sqrt(V * V + 2 * G * (y0 - yf))) / G; b = q - 0.14
+    if b < tf: u = b / tf; return (x0 + 0.1 * u, y0 - V * b - G * b * b / 2, z0 + 1.5 * b), a0 + (-6 - a0) * u, 8 * u
+    z1 = z0 + 1.5 * tf; b -= tf; T1 = 0.36; e = 1.9 * sc                               # the scoop is on the floor; the handle comes down towards us with one hop
+    u = min(1, b / T1); a = -6 + 96 * u ** 1.7; hop = 0.42 * 4 * u * (1 - u); v = di(a); by, bz = 0.24 + hop + 0.06 * u, z1 + e * di(-6)[2] + 0.25 * u
+    if b > T1: w = b - T1; a = 90 + 5 * math.sin(w * 45) * math.exp(-w * 12)
+    return (x0 + 0.1 - 0.25 * u, by - v[1] * e, bz - v[2] * e), a, 8 + 10 * u
 for k_ in range(int((S(31) - t) * 30) + 2):
     p_, pi_, ro_ = lad_at(t + k_ / 30 - HIT); act(t + k_ / 30, 'place', prop='lad', pos=[round(v, 3) for v in p_], yaw=0, pitch=round(pi_, 1), roll=round(ro_, 1), scale=0.85)
-act(t, 'show', prop='lad'); fx(HIT, 'clink'); fx(HIT + 0.56, 'clang'); fx(HIT + 0.92, 'clink'); kick(HIT + 0.56, 0.35, 0.3); move(HIT + 0.3, 'ren', 1.0, 0.1, rSx=0.5, lSx=0.5, neckY=-0.5, neckX=-0.3)
-shot('S30 I knocked over a ladle (he backs into the counter, his elbow hits it, it drops and jumps across the tiles)', t, cam([-5.4, 4.8, -24.0], [-9.9, 3.1, -31.0]), cam([-5.8, 4.4, -24.8], [-9.8, 2.6, -30.9]), fov=(61, 59), ease='inout')
+act(t, 'show', prop='lad'); fx(HIT, 'clink'); fx(HIT + 0.43, 'clang'); fx(HIT + 0.8, 'clink'); kick(HIT + 0.43, 0.35, 0.3); move(HIT + 0.3, 'ren', 1.0, 0.1, rSx=0.5, lSx=0.5, neckY=-0.5, neckX=-0.3)
+shot('S30 I knocked over a ladle (he backs into the counter, his elbow hits it, it drops and jumps across the tiles)', t, cam([-5.3, 4.8, -24.0], [-9.6, 3.1, -31.0]), cam([-5.7, 4.4, -24.8], [-9.4, 2.5, -30.7]), fov=(61, 59), ease='inout')
 t = S(31) - 0.05
 kitchen(t); put(t, 'rosa', 0.0, -22.0, 40, 0, 'shock', neckX=0.0); face(t + 0.45, 'rosa', 'smile'); turn(t, 'rosa', 66, d=0.3); lit(t, 'soft', [-3.4, 6.2, -25.0]); pplace(t, 'lad', [-8.5, 0.32, -29.9], yaw=0, pitch=90, roll=90, scale=0.85); fx(t + 0.45, 'chime')
 shot("S31 She didn't even get mad (a small, wet smile)", t, cam([-6.6, 5.5, -26.4], A('rosa', 4.7)), cam([-5.8, 5.4, -26.0], A('rosa', 4.75)), fov=(44, 38), ease='drift')

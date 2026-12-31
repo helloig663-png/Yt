@@ -62,6 +62,11 @@ for first, n, who, parts, pit, tem, gap, off, lev in Q:
     rows.append((k, n, c0, c1, t0, x, s, who)); print(f'{who:6s} {" ".join(words)[:44]:46s} narrator {a:.2f}-{b:.2f}  new {t0 + s[0][0]:.2f}-{t0 + s[-1][1]:.2f}  room until {t0 + room:.2f}')
 for k, n, c0, c1, t0, x, s, who in rows:                                     # the narrator's words out, the new voice in
     i, j = int(c0 * SR), int(c1 * SR); m = int(0.01 * SR); out[i:j] = 0; out[i - m:i] *= np.linspace(1, 0, m); out[j:j + m] *= np.linspace(0, 1, m)
+if not STONE:                                                                # no recording of his own yet: Adam's two pieces, deeper and darker, same timing (made here, costs nothing)
+    for first, n in (('One more sad', 4), ('and this cooks', 5)):
+        k = find(first, n); c0 = quiet(W[k - 1]['end'] - 0.03, W[k]['start'] + 0.02); c1 = quiet(W[k + n - 1]['end'] - 0.04, W[k + n]['start'] - 0.02)
+        y = rd(A0, f'aresample={SR},asetrate={SR}*0.76,aresample={SR},atempo={1 / 0.76:.4f},bass=g=4:f=160,treble=g=-3:f=4000', c0, c1); i, m = int(c0 * SR), int((c1 - c0) * SR); y = np.pad(y, (0, max(0, m - len(y))))[:m]; y *= 10 ** ((db(X[i:i + m]) + 0.5 - db(y)) / 20); out[i:i + m] = fade(y)
+        print('stone  (deeper Adam)', ' '.join(N[k:k + n]), round(c0, 2), round(c1, 2))
 cob = [r for r in rows if r[7] == 'cobb'][0]; cut = int((cob[3]) * SR); out = np.concatenate([out[:cut], np.zeros(round(HOLD * SR), np.float32), out[cut:]])
 W = [dict(w) for w in W]
 for q in range(cob[0] + cob[1], len(W)): W[q]['start'] = round(W[q]['start'] + HOLD, 3); W[q]['end'] = round(W[q]['end'] + HOLD, 3)
