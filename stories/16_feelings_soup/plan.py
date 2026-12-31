@@ -211,7 +211,7 @@ t = S(23) - 0.05
 clear(t); lunch(t, 'sad', ('ren', 'tyler', 'mei'), 'sad'); puddles(t, 8); spoon(t, 'ren'); fx(t + 0.5, 'slurp'); face(t + 0.8, 'ren', 'confused')
 shot('S23 The next day, the soup tasted (he tries a spoonful, very carefully)', t, cam([8.8, 5.2, -2.2], [8.4, 4.4, 3.2]), cam([8.4, 5.0, -1.4], [8.2, 4.5, 3.2]), fov=(52, 46), ease='inout')
 t = W(23, 'like') - 0.05
-clear(t); light(t, 'postrain'); put(t, 'clown', -13.2, 2.6, 352, RD, 'cry', rSx=0.3, lSx=0.3); shake(t, 'clown', 1.8, 'neckX', 0.09, -0.2); tears(t, 1.8, 'clown', up=2.6); pplace(t, 'rp', [-11.4, 0.1, -1.0], yaw=30, scale=1.1); act(t, 'fx', kind='rain', at=[-13, 0.1, 0], d=round(S(24) - t - 0.06, 3), size=[30, 20], h=17, n=1300); fx(t, 'rain'); fx(t + 0.2, 'sob'); fx(t + 0.9, 'squeak')
+clear(t); light(t, 'postrain'); put(t, 'clown', -13.2, 2.6, 352, RD, 'cry', rSx=0.3, lSx=0.3); shake(t, 'clown', 1.8, 'neckX', 0.09, -0.2); tears(t, 1.8, 'clown', up=2.6); pplace(t, 'rp', [-11.4, 0.1, -1.0], yaw=30, scale=1.1); act(t, 'fx', kind='rain', at=[-13, 0.1, 5.2], d=round(S(24) - t - 0.06, 3), size=[30, 14], h=17, n=950); fx(t, 'rain'); fx(t + 0.2, 'sob'); fx(t + 0.9, 'squeak')
 shot('S23b like a clown crying in the rain (exactly that)', t, cam([-10.6, 5.0, -6.4], [-13.2, 4.3, 3.0]), cam([-11.2, 4.8, -5.2], [-13.2, 4.5, 3.0]), fov=(54, 48), ease='drift', **TWN)
 
 # ================================================================ 24. After three weeks, Principal Stone rolled in a big gray machine.
