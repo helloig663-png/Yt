@@ -1,5 +1,5 @@
-"""thumbnail candidates (no captions). User rule: never spoil the story. The question of this one: why is a whole school crying over soup?
-Not shown: Mr Cobb, the bucket, the hospital, the empty pot.   usage: thumb.py [half] -> preview/.review/thumb16.json, prints the still times"""
+"""thumbnail candidates (no captions). User rule: never spoil the story. The question of this one: why is the old man not cold?
+Not shown: any mitten, the golden frame, Mom, the girl, who saves Ren.   usage: thumb.py [half] -> preview/.review/thumb17.json, prints the still times"""
 import json, sys
 s = json.load(open('stories/17_one_hug/story.json')); A, shots, P = [], [], {}
 def act(t, a, **k): A.append({'t': t, 'a': a, **k})
@@ -11,26 +11,18 @@ def prop(t, n, model, pos=None, yaw=0, scale=1.0, hold=None, **k):
 def lamp(t, n, pos, c, i, r): prop(t, n, 'chalk_dot', pos, 0, 0.01, glow={'color': list(c), 'i': i, 'r': r, 'y': 0, 'halo': 0})
 def tears(t, w, up=0, big=1.8):                                                 # big drops that run out of the eyes and fall
     for r in (-0.27, 0.27): act(t, 'fx', kind='ps', type='crowns', at={'actor': w, 'y': 4.6, 'f': 0.72, 'r': r}, d=1.95, n=round(9 * big), box=[0.05, 0.02, 0.02], vel=[0.5 if r > 0 else -0.5, 0.1, 0], jit=0.12, g=-7, size=[0.1 * big ** 0.5, 0.085 * big ** 0.5], cols=[[0.2, 0.6, 1.0]], life=[0.62, 0.78], op=0.95, add=0.0, stretch=0.03)
-OFFS = lambda t, *W: [act(t, 'place', actor=w, pos=[2000, 600], yaw=0, h=0) for w in W]
-R = dict(rSx=1.0, rSz=-0.2, lSx=1.0, lSz=0.2); TR = lambda w: dict(actor=w, bone='torso', offset=[0, -0.42, -1.72], rot=[0, 180, 0])
+def heart(t, n, w, kind, z, s=0.9, **k): prop(t, n, 'hug_' + kind, hold=dict(actor=w, bone='torso', offset=[0, 0.42, z], rot=[0, 0, 0]), scale=s, **k)
+def storm(t, n=2200): act(t, 'fx', kind='ps', type='dust', at=[0, 0, 0], d=1.95, n=n, field=[24, 14, 24], vel=[15, -5, 3.5], jit=1.6, turb=0.8, tf=1.4, size=[0.16, 0.16], cols=[[1, 1, 1], [0.88, 0.94, 1]], op=0.95, add=0)
 for k in range(3):
-    t = 2.0 * k; act(t, 'light', preset='lunchsad', d=0.01); act(t, 'lamps', k=0.6, d=0.01); act(t, 'grade', name='cozy', d=0.01)
-    if k < 2:                                                      # Wednesday: raincoats, trays, crying, the soup glows
-        ap = [('ren_rain', 0, -3.4, 2), ('tyler_rain', 3.5, 0.8, 12), ('zuri_rain', -3.4, 0.4, 350), ('briggs_rain', 0.9, 4.8, 4), ('mei_rain', -4.6, 5.2, 352), ('omar_rain', 5.4, 5.6, 10)]
-        for q, (w, x, z, y) in enumerate(ap):
-            who(t, w, x, z, y, 0, 'cry', **R, neckX=-0.04 if q else 0.02); prop(t, f'y{k}{q}', 'tray_sad', hold=TR(w), scale=0.92); tears(t, w)
-        for q, (x, z, c) in enumerate(((0.2, -7.4, 0.95), (3.8, -4.2, 0.7), (-3.9, -4.0, 0.7), (-1.6, 1.6, 0.8), (2.4, 3.0, 0.7))): prop(t, f'p{k}{q}', 'puddle', [x, 0.215, z], 40 * q, c)
-        lamp(t, f'a{k}', [0.5, 4.3, -6.3], (110, 190, 255), 9, 7); lamp(t, f'b{k}', [-2.6, 6.4, -7.6], (255, 226, 190), 4, 12)
-        cand(*(([0.7, 5.5, -10.3], [0.1, 4.0, -2.6], 52, 0) if k == 0 else ([-0.9, 4.0, -9.3], [0.15, 4.35, -2.4], 60, 5)))
-    else:                                                          # one bowl, one face
-        OFFS(t, 'ren_rain', 'tyler_rain', 'zuri_rain', 'briggs_rain', 'mei_rain', 'omar_rain'); S_ = dict(rHx=1.5, lHx=1.5, rSx=0.15, lSx=0.15)
-        who(t, 'ren', 9.5, 3.2, 0, 0.05, 'cry', **S_)
-        for w, x, z, y, h in (('briggs', 12.35, 9.6, 14, 0.4), ('bully1', 6.75, 9.2, 346, 0.7)):
-            who(t, w, x, z, y, h, 'cry', rSx=0.4, lSx=0.4); tears(t, w, 0, 1.4)
-        tears(t, 'ren', 0, 2.6); prop(t, 'bb', 'bowl_sad', [9.5, 3.2, 1.25], 0, 1.7); lamp(t, 'c', [9.5, 4.5, 0.9], (60, 150, 255), 7, 5); lamp(t, 'd', [6.8, 6.6, -2.0], (255, 226, 190), 3.5, 12)
-        cand([9.7, 5.5, -1.9], [9.5, 4.35, 3.0], 58, 0)
+    t = 2.0 * k; act(t, 'light', preset='blizzard', d=0.01); act(t, 'lamps', k=1, d=0.01); act(t, 'grade', name='auto', d=0.01); storm(t); prop(t, f'df{k}', 'door_finch', [-1.9, 0.62, 30.45], 0); act(t, 'warm', actor='finch', r=6.5, d=0.01)
+    rx, rz, fx_, fz = [(1.0, 11.0, -2.3, 18.6), (1.0, 10.6, -2.0, 17.6), (0.8, 11.2, -2.1, 17.6)][k]
+    who(t, 'ren_frozen', rx, rz, (10, 12, 8)[k], 0, 'scared', rSx=0.25, lSx=0.25, rSz=-0.12, lSz=0.12, neckX=0.02); heart(t, f'hr{k}', 'ren_frozen', 'out', -0.57)
+    who(t, 'finch', fx_, fz, (-10, -10, -10)[k], 0, 'happy', rSx=1.75, rSz=-0.1, lSx=0.15); heart(t, f'hf{k}', 'finch', 'full', -0.68, 1.15, glow={'color': [255, 176, 80], 'i': 2.5, 'r': 8, 'y': 0, 'halo': 1.2})
+    prop(t, f'c{k}', 'ice_cone', hold=dict(actor='finch', bone='rhand', offset=[0, -0.18, -0.34], rot=[-82, 0, 0]), scale=0.95); act(t, 'fx', kind='ps', type='steam', at=[fx_, 5.6, fz + 0.2], d=1.95, n=18, box=[1.0, 0.1, 0.4], size=[0.5, 1.8], op=0.35)
+    lamp(t, f'a{k}', [fx_ - 0.2, 4.6, fz - 2.6], (255, 176, 90), 2.6, 10); lamp(t, f'b{k}', [rx - 1.2, 5.4, rz - 4.2], (150, 200, 255), 5, 9)
+    cand(*[([-0.2, 4.9, 2.6], [-0.25, 4.35, 14.0], 50, 3), ([-0.3, 3.7, 2.4], [-0.2, 4.45, 14.0], 52, 4), ([-0.45, 5.0, 2.2], [-0.45, 4.15, 14.0], 41, 2)][k])
 ACT = {a['actor'] for a in A if 'actor' in a}
-s.update(id='16_thumb', map='soup_school', props=P, captions=[], captionChunks=[], sfx=[], actions=sorted(A, key=lambda a: a['t']), shots=shots, duration=2.0 * len(shots)); s.pop('voiceEnv', None)
+s.update(id='17_thumb', map='hug_street', props=P, captions=[], captionChunks=[], sfx=[], actions=sorted(A, key=lambda a: a['t']), shots=shots, duration=2.0 * len(shots)); s.pop('voiceEnv', None)
 s['actors'] = {k: {**v, 'start': [2000, 600, 0]} for k, v in s['actors'].items() if k in ACT}
 s['frame'] = [540, 960] if 'half' in sys.argv else [1080, 1920]
-json.dump(s, open('preview/.review/thumb16.json', 'w')); print(','.join('%.1f' % (2 * k + 1.6) for k in range(len(shots))))
+json.dump(s, open('preview/.review/thumb17.json', 'w')); print(','.join('%.1f' % (2 * k + 1.6) for k in range(len(shots))))
