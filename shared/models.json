@@ -668728,27 +668728,6 @@
 }
 },
 {
-"shape": "Block",
-"size": [
-3.5,
-2.5,
-0.05
-],
-"pos": [
--0.3,
-2.55,
--0.96
-],
-"mat": "Glass",
-"color": [
-214,
-230,
-236
-],
-"transp": 0.9,
-"noShadow": true
-},
-{
 "shape": "Cylinder",
 "size": [
 0.16,

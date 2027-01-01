@@ -19,7 +19,7 @@ boot = lambda c, sole=(150, 108, 70): [_p(leg, [1.0, 0.05, 1.0], [0, -1.012, 0],
 IMG = '/stories/17_one_hug/assets/shirts/'                                       # the prints: shirts.py
 def printed(name, sleeve=None, l=0.8, cuff=None, neck=None, back=None):
     """a T-shirt with a picture all over it (front and back) and printed sleeves"""
-    c = cuff or [250, 250, 248]; out = coat(neck or c, length=1.98, open_w=0.0) + [_p('torso', [2.03, 2.036, 1.186], [0, 0.066, 0], c=WHITE, img=IMG + name + '.png', solid=True), ring('torso', neck or c, 1.07, h=0.07, grow=-0.9, w=2.0, d=1.62)] + sleeves(c, l, cuff=c, cuff_h=0.12)
+    c = cuff or [250, 250, 248]; out = coat(neck or c, length=1.98, open_w=0.0) + [_p('torso', [2.03, 2.05, 1.186], [0, 0.074, 0], c=WHITE, img=IMG + name + '.png', solid=True), ring('torso', neck or c, 1.07, h=0.07, grow=-0.9, w=2.0, d=1.62)] + sleeves(c, l, cuff=c, cuff_h=0.12)
     return out + [_p(a, [1.216, l - 0.11, 1.216], [0, 1.048 - (l - 0.11) / 2, 0], c=WHITE, img=IMG + sleeve + '.png', solid=True) for a in ('rarm', 'larm') if sleeve]
 
 

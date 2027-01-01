@@ -12,7 +12,7 @@ import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from regions import group, write
-R, F, J = 'stories/17_one_hug/story.json', 'preview/.frames/17_one_hug', 'preview/.review/r16'
+R, F, J = 'stories/17_one_hug/story.json', 'preview/.frames/17_one_hug', 'preview/.review/r17'
 S = json.load(open(R)); n = round(S['duration'] * 30); os.makedirs(J, exist_ok=True); args = sys.argv[1:]
 if 'fresh' in args:
     shutil.rmtree(F, ignore_errors=True)

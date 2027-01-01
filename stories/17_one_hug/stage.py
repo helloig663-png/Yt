@@ -175,14 +175,14 @@ def watch(t, d, who, at, scale=0.62):
     yw = math.radians(AT[who][2]); H = arm(t, who, 1, at, d); pplace(t, 'sw', [H[0] - math.sin(yw) * 0.78, H[1] + 0.1, H[2] - math.cos(yw) * 0.78], yaw=AT[who][2], scale=scale)
 
 
-def cradle(t, who, x, z, yaw, f='smile', kid='ren_frozen', kf='sleep', d=8.0, h=0.95, side=0.0, na=-0.4, nb=0.5):
+def cradle(t, who, x, z, yaw, f='smile', kid='ren_frozen', kf='sleep', d=8.0, h=1.45, side=0.0, na=-0.95, nb=0.5):
     """carries the kid upright against the chest: the kid's arms over the shoulders, who's arms under them; no arm goes through anything"""
     F, R = fwd(yaw), rgt(yaw); q = 1.46
-    put(t, who, x, z, yaw, 0, f, d, rSx=0.92, lSx=0.92, rSz=0.0, lSz=0.0, neckY=na, neckX=-0.06); put(t, kid, x + F[0] * q + R[0] * side, z + F[1] * q + R[1] * side, yaw + 180, h, kf, d, rSx=2.5, lSx=2.5, rSz=0.0, lSz=0.0, neckY=nb, neckX=-0.18, rHx=-0.35, lHx=-0.2)
+    put(t, who, x, z, yaw, 0, f, d, rSx=0.85, lSx=0.85, rSz=0.0, lSz=0.0, neckY=na, neckX=-0.06); put(t, kid, x + F[0] * q + R[0] * side, z + F[1] * q + R[1] * side, yaw + 180, h, kf, d, rSx=-0.5, lSx=-0.42, rSz=0.0, lSz=0.0, neckY=nb, neckX=-0.2, rHx=-0.4, lHx=-0.25)
     return F, R, q
 
 
-def cradle_walk(t, d, who, x0, z0, x1, z1, kid='ren_frozen', f='smile', kf='sleep', h=0.95, side=0.0):
+def cradle_walk(t, d, who, x0, z0, x1, z1, kid='ren_frozen', f='smile', kf='sleep', h=1.45, side=0.0):
     """the same, walking: his legs swing, the kid rocks with him"""
     yaw = yaw_to(x0, z0, x1, z1); F, R, q = cradle(t, who, x0, z0, yaw, f, kid, kf, d + 1, h, side, 0.0, 0.0); g = lambda u: 0.06 * abs(math.sin(u * d * 5.2)); K = (F[0] * q + R[0] * side, F[1] * q + R[1] * side)
     glide(t, d, who, lambda u: (x0 + (x1 - x0) * u, z0 + (z1 - z0) * u, yaw, g(u))); glide(t, d, kid, lambda u: (x0 + (x1 - x0) * u + K[0], z0 + (z1 - z0) * u + K[1], yaw + 180, h + g(u)))
