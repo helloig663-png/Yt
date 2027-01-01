@@ -14,7 +14,8 @@ tool details. Before starting, read `LESSONS.md` in this folder and apply it.
 ## The steps
 
 1. **Genre.** Say "Choose genre:" and list:
-   1. Horror
+   1. Warm magical story: a magical rule in a cosy everyday place, a lonely or misjudged person, a kind secret, a twist that makes you tear up (stories 16 and 17 are the models).
+      Replaced Horror (user, Jan 2027): warm stories do well, the horror one flopped. Horror is no longer listed; make one only if the user asks for it.
    2. Imagination / fantasy
    3. Weird world / strange rules
    4. Series 117 — the user's multi-part series (Part 1, 2, 3 …). Each part continues the last and ends on a
@@ -168,7 +169,7 @@ Fold anything general into the skills, then commit.
 9. **Only some** videos end on a mystery that makes the audience want a part 2. Most end fully resolved.
 10. Learn from every session (`LESSONS.md`) and improve.
 11. **You add all SFX and the genre's BGM.** The user only gives the voice. BGM files are in `shared/bgm/` (see its README):
-    Fantasy → `fantasy_7_weeks_3_days.mp3`, Horror → `horror_numbers.mp3`, Weird world → `horror_numbers.mp3` (Numbers, same as horror), My idea → pick
+    Warm magical story and Fantasy → `fantasy_7_weeks_3_days.mp3`, Horror → `horror_numbers.mp3`, Weird world → `horror_numbers.mp3` (Numbers, same as horror), My idea → pick
     whichever fits. Mix with `tools/finish_short.sh <vo> <render> <thumb> <out> <speed> shared/bgm/<file>`: looped to length, about
     18% volume, ducked under the voice, fading in and out. Render with `"bgm": "youtube"` / `--no-music` so the synth music doesn't
     clash. If the genre's file is missing, ask the user to attach it. As a fallback, export voice + SFX only and tell them
