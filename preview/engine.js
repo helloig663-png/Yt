@@ -339,7 +339,7 @@ const PBRM = {   // n: relief, r: [smoothest, roughest], ao: how dark the hollow
   Metal: { n: 0.4, r: [0.24, 0.58], ao: 0, m: 0.86 }, SmoothPlastic: { n: 0, r: [0.4, 0.66], ao: 0, noise: 1 }, Leather: { n: 0.55, r: [0.5, 0.82], ao: 0.35, noise: 2 },
 };
 // map.rough: surfaces that had one flat roughness. Snow = dull powder with icy grains that catch the sun, ice = skated, scratched and polished patches, skin and hair = a little uneven
-const ROUGHM = { Snow: { n: 0, r: [0.16, 1.0], ao: 0, noise: 4 }, WetSnow: { n: 0, r: [0.12, 0.5], ao: 0, noise: 1 }, Ice: { n: 0.5, r: [0.03, 0.5], ao: 0, noise: 3 }, Shiny: { n: 0, r: [0.1, 0.34], ao: 0, noise: 1 }, Gold: { n: 0, r: [0.16, 0.42], ao: 0, noise: 1 }, Skin: { n: 0, r: [0.46, 0.8], ao: 0, noise: 2 }, Cloth: { n: 0.55, r: [0.72, 1.0], ao: 0.3, noise: 5 }, Hair: { n: 0, r: [0.36, 0.78], ao: 0, noise: 6 } };
+const ROUGHM = { Snow: { n: 0, r: [0.16, 1.0], ao: 0, noise: 4 }, WetSnow: { n: 0, r: [0.12, 0.5], ao: 0, noise: 1 }, Ice: { n: 0.5, r: [0.03, 0.5], ao: 0, noise: 3 }, Shiny: { n: 0, r: [0.1, 0.34], ao: 0, noise: 1 }, Gold: { n: 0, r: [0.16, 0.42], ao: 0, noise: 1 }, Skin: { n: 0, r: [0.46, 0.8], ao: 0, noise: 2 }, Cloth: { n: 0, r: [0.72, 1.0], ao: 0.3, noise: 5 }, Hair: { n: 0, r: [0.36, 0.78], ao: 0, noise: 6 } };
 const pbrSpec = (mat) => PBRM[mat] || (ROUGH && ROUGHM[mat]);
 // roughness (and a faint relief) for people: skin, cloth, hair. rep: how often the weave repeats on this piece
 function roughen(m, mat, rep = 1) {
@@ -1135,7 +1135,7 @@ function layerMaterial(L) {
     mat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
   } else mat = new THREE.MeshStandardMaterial({ color: rgb(L.c || [200, 200, 200]), roughness: L.shiny ? 0.3 : 0.8, metalness: L.shiny ? 0.6 : 0,
     emissive: L.glow ? rgb(L.c || [200, 200, 200]) : 0x000000, emissiveIntensity: L.glow || 0 });   // glow: emblems / marks that light up (Studio: Neon)
-  if (!L.shiny && !L.glow) soak(roughen(mat, 'Cloth', clothRep(L)));
+  if (!L.shiny && !L.glow && L.shape !== 'ball') soak(roughen(mat, 'Cloth', clothRep(L)));
   _layerMats.set(key, mat);
   return mat;
 }

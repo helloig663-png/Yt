@@ -29,7 +29,7 @@ export function wetten(m, kind = 0, own = null) {
     sh.fragmentShader = `varying vec3 vWP; varying vec3 vWN; uniform sampler2D uWetMap; uniform float uWet, uKind, uOwn; uniform vec4 uSpot[${N}]; uniform float uSpotY[${N}]; uniform vec4 uDry[4]; float wW = 0.0, wP = 0.0, wM = 0.0;
       void wetness() {
         float up = smoothstep(0.35, 0.85, vWN.y); vec3 q = vWP;
-        if (uOwn >= 0.0) { float g = texture2D(uWetMap, vec2(q.x + q.z, q.y * 0.35) * 0.31).r; wW = smoothstep(1.06 - uOwn * 1.12, 1.16 - uOwn * 1.0, g); return; }
+        if (uOwn >= 0.0) { float g = texture2D(uWetMap, vec2(q.x + q.z, q.y * 0.35) * 0.31).r; wW = smoothstep(1.0 - uOwn * 1.3, 1.5 - uOwn * 1.1, g) * 0.85; return; }
         float W = uWet; for (int i = 0; i < 4; i++) { vec4 d = uDry[i]; if (q.x > d.x && q.z > d.y && q.x < d.z && q.z < d.w) W = -0.3; }
         vec3 a = texture2D(uWetMap, q.xz / 17.0).rgb; float fine = texture2D(uWetMap, q.xz / 5.3 + 0.37).r, n = clamp(a.r + (fine - 0.5) * 0.24, 0.0, 1.0), th = 1.0 - W;
         float flo = smoothstep(th - 0.1, th + 0.06, n), sp = 0.0, hot = 0.0;
@@ -39,7 +39,7 @@ export function wetten(m, kind = 0, own = null) {
         wW = mix(run, max(flo * 0.94, sp), up); wP = smoothstep(0.55, 0.95, max(smoothstep(th - 0.02, th + 0.2, n), sp)) * up;
       }\n` + sh.fragmentShader
       .replace('#include <color_fragment>', `#include <color_fragment>
-      wetness(); if (uKind < 0.5) diffuseColor.rgb *= mix(vec3(1.0), mix(vec3(0.44, 0.46, 0.5), vec3(0.24, 0.25, 0.28), wP), wW); else if (uKind < 1.5) { diffuseColor.rgb *= mix(vec3(1.0), vec3(0.46, 0.58, 0.7), wW * (0.45 + 0.55 * wP)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.085, 0.09, 0.105) * (0.7 + 0.6 * texture2D(uWetMap, vWP.xz * 0.9).b), wM); }   // wM: melted right through to the wet ground`)
+      wetness(); if (uOwn >= 0.0) diffuseColor.rgb *= mix(1.0, 0.86, wW); else if (uKind < 0.5) diffuseColor.rgb *= mix(vec3(1.0), mix(vec3(0.44, 0.46, 0.5), vec3(0.24, 0.25, 0.28), wP), wW); else if (uKind < 1.5) { diffuseColor.rgb *= mix(vec3(1.0), vec3(0.46, 0.58, 0.7), wW * (0.45 + 0.55 * wP)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.085, 0.09, 0.105) * (0.7 + 0.6 * texture2D(uWetMap, vWP.xz * 0.9).b), wM); }   // wM: melted right through to the wet ground`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
       roughnessFactor = mix(roughnessFactor, uKind > 0.5 && uKind < 1.5 ? mix(0.34, 0.1, wP) : min(roughnessFactor, mix(0.24, 0.05, wP)), wW);`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
