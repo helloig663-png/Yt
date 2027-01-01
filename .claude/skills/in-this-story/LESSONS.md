@@ -866,3 +866,4 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Hugs with R6 arms: high arm ~2.1, low arm ~0.5, one face to the camera; whose face is hidden by an arm gets the other side. A carried kid is held upright against the chest (h 1.45), not lying across the arms.
 - Real glass blurs text drawn behind it (TV, stopwatch): no glass there. Wet map: weak mirror (fresnel) and only a little darkening, or people look dirty.
 - A full render of 4,000 frames takes ~95 min here: fix everything that can be seen on sheets first, then re-render single shots with `render.py S17 S45`.
+- **User on v1: "This video doesn't even have a mistake for me to nitpick." No corrections.** What was different: every shot checked at full size after the render, and the faults fixed BEFORE sending. Keep doing exactly that. Warm magical stories (16, 17) are the format that works.

@@ -12,3 +12,5 @@ Useful in `places.py`: `storm()` (snow flying round the camera), `flakes()` (a s
 - Voice: user's Adam take at 1.3x (`vo/vo_fast_adam.mp3`) + Mr Finch's lines, put together by `voices.py` -> `vo/vo_cast.wav`, `vo_words.json`.
 - After `new_hair.py finch_mane` always run `fix_normals.py finch_mane` (black nicks in his hair).
 - **Mr Finch's voice: done.** User approved the connected ElevenLabs account for his three lines. Voice Clauson - Soft-Spoken Grandfather (57 credits), `vo/cast/finch.mp3`, word times `finch_words.json`.
+
+**Approved by the user without corrections (v1).**
