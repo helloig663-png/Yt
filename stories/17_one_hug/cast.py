@@ -80,7 +80,7 @@ def icy(spec, k):
         r['layers'] += [_p(a, [1.05, 0.34 + 0.3 * (k - 2), 1.05], [0, -0.84 + 0.14 * (k - 2), 0], c=FROST) for a in ('rarm', 'larm')]
     if k > 2:
         r['headColor'] = mix([245, 205, 48], 0.42); r['skin'] = mix(r['skin'], 0.3)
-        for part, xs, y, z in (('head', (-0.26, -0.1, 0.06, 0.24), -0.66, -0.4), ('rarm', (-0.3, 0.0, 0.3), -1.12, -0.36), ('larm', (-0.3, 0.0, 0.3), -1.12, -0.36)):
+        for part, xs, y, z in (('head', (-0.26, -0.1, 0.06, 0.24), -0.66, -0.4),):
             r['layers'] += [_p(part, [0.1, 0.3 + 0.12 * (j % 2), 0.1], [x, y - 0.06 * (j % 2), z], c=[196, 228, 250], shape='ball', glass=True) for j, x in enumerate(xs)]
     r['wet'] = 0.1 + 0.15 * k
     return r

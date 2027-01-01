@@ -669923,32 +669923,6 @@
 {
 "shape": "Cylinder",
 "size": [
-0.05,
-1.9,
-1.9
-],
-"pos": [
-0,
-0,
--0.3
-],
-"mat": "Glass",
-"color": [
-226,
-236,
-242
-],
-"rot": [
-0,
-90,
-0
-],
-"transp": 0.9,
-"noShadow": true
-},
-{
-"shape": "Cylinder",
-"size": [
 0.34,
 0.3,
 0.3

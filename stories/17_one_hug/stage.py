@@ -6,7 +6,7 @@ _place16 = place
 
 def purge(key, name_, t):
     """drop the frame-by-frame steps still waiting for this person / tool from time t on"""
-    actions[:] = [q for q in actions if not (q.get('step') == key and q.get(key) == name_ and q['t'] >= t - 1e-6)]
+    actions[:] = [q for q in actions if not (q.get('step') == key and q.get(key) == name_ and q['t'] >= t - 0.035)]
 
 
 def place(t, who, x, z, yaw, h=0.0):
@@ -85,7 +85,7 @@ def lands(prop_, t, *a, **kw):
 def glide(t0, d, who, path, n=None):
     d = max(0.06, d - 0.07); n = n or max(2, round(d * 30))          # done before the cut: a late step would pull them back
     for k in range(n + 1):
-        x, z, yw, h = path(k / n); act(t0 + d * k / n, 'place', actor=who, pos=[round(x, 3), round(z, 3)], yaw=yw, h=round(h, 3), glide=True)
+        x, z, yw, h = path(k / n); act(t0 + d * k / n, 'place', actor=who, pos=[round(x, 3), round(z, 3)], yaw=yw, h=round(h, 3), glide=True, step='actor')
 
 
 def tears(t, d, *who, up=0, big=1.0):
@@ -158,7 +158,7 @@ def kneel(t, who, x, z, yaw, y=0.3, f=None, **p):
     put(t, who, x, z, yaw, round(y - 1.5 * SCALE(who), 3), f, **{**dict(rHx=-1.5, lHx=-1.5), **p})
 
 
-def hug(t, a, b, x, z, yaw, d=6.0, dist=None, high=2.05, low=0.72, fa='happy', fb='happy', ha=0.0, hb=0.0, nb=0.35, na=-0.35):
+def hug(t, a, b, x, z, yaw, d=6.0, dist=None, high=2.32, low=0.66, fa='happy', fb='happy', ha=0.0, hb=0.0, nb=0.35, na=-0.35):
     """a (the taller one) has both arms over b's shoulders, b has both arms round a's waist: no arm goes through an arm"""
     s = (SCALE(a) + SCALE(b)) / 2; r = math.radians(yaw); q = dist or 1.34 * s
     put(t, a, x, z, yaw, ha, fa, d, rSx=high, lSx=high, rSz=-0.16, lSz=0.16, neckY=na, neckX=-0.12, leanX=-0.03)
@@ -175,17 +175,17 @@ def watch(t, d, who, at, scale=0.62):
     yw = math.radians(AT[who][2]); H = arm(t, who, 1, at, d); pplace(t, 'sw', [H[0] - math.sin(yw) * 0.78, H[1] + 0.1, H[2] - math.cos(yw) * 0.78], yaw=AT[who][2], scale=scale)
 
 
-def cradle(t, who, x, z, yaw, f='smile', kid='ren_frozen', kf='sleep', d=8.0, q=1.2, top=2.85):
-    """kid lies across both forearms, head at who's right side"""
-    fw = lambda a: (-math.sin(math.radians(a)), -math.cos(math.radians(a))); F, B = fw(yaw), fw(yaw + 90); L = 2.2
-    put(t, who, x, z, yaw, 0, f, d, rSx=0.72, lSx=0.72, rSz=0.06, lSz=-0.06, neckX=-0.16); put(t, kid, x + F[0] * q + B[0] * L, z + F[1] * q + B[1] * L, yaw + 90, top, kf, d, rootX=1.5, rSx=0.12, lSx=0.1, rHx=0.25, lHx=0.12)
-    return F, B, L
+def cradle(t, who, x, z, yaw, f='smile', kid='ren_frozen', kf='sleep', d=8.0, h=0.95, side=0.0, na=-0.4, nb=0.5):
+    """carries the kid upright against the chest: the kid's arms over the shoulders, who's arms under them; no arm goes through anything"""
+    F, R = fwd(yaw), rgt(yaw); q = 1.46
+    put(t, who, x, z, yaw, 0, f, d, rSx=0.92, lSx=0.92, rSz=0.0, lSz=0.0, neckY=na, neckX=-0.06); put(t, kid, x + F[0] * q + R[0] * side, z + F[1] * q + R[1] * side, yaw + 180, h, kf, d, rSx=2.5, lSx=2.5, rSz=0.0, lSz=0.0, neckY=nb, neckX=-0.18, rHx=-0.35, lHx=-0.2)
+    return F, R, q
 
 
-def cradle_walk(t, d, who, x0, z0, x1, z1, kid='ren_frozen', f='smile', kf='sleep', q=1.2, top=2.85):
+def cradle_walk(t, d, who, x0, z0, x1, z1, kid='ren_frozen', f='smile', kf='sleep', h=0.95, side=0.0):
     """the same, walking: his legs swing, the kid rocks with him"""
-    yaw = yaw_to(x0, z0, x1, z1); F, B, L = cradle(t, who, x0, z0, yaw, f, kid, kf, d + 1, q, top); g = lambda u: 0.06 * abs(math.sin(u * d * 5.2))
-    glide(t, d, who, lambda u: (x0 + (x1 - x0) * u, z0 + (z1 - z0) * u, yaw, g(u))); glide(t, d, kid, lambda u: (x0 + (x1 - x0) * u + F[0] * q + B[0] * L, z0 + (z1 - z0) * u + F[1] * q + B[1] * L, yaw + 90, top + g(u)))
+    yaw = yaw_to(x0, z0, x1, z1); F, R, q = cradle(t, who, x0, z0, yaw, f, kid, kf, d + 1, h, side, 0.0, 0.0); g = lambda u: 0.06 * abs(math.sin(u * d * 5.2)); K = (F[0] * q + R[0] * side, F[1] * q + R[1] * side)
+    glide(t, d, who, lambda u: (x0 + (x1 - x0) * u, z0 + (z1 - z0) * u, yaw, g(u))); glide(t, d, kid, lambda u: (x0 + (x1 - x0) * u + K[0], z0 + (z1 - z0) * u + K[1], yaw + 180, h + g(u)))
     gait(t, d, who)
 
 
@@ -251,7 +251,7 @@ for k_ in range(12):
 for p_, m_ in {'dr': 'door_ren', 'df': 'door_finch', 'dh': 'door_ren', 'mn': 'mitten_nail', 'mne': 'mitten_nail_empty', 'fr': 'mitten_frame', 'th': 'thermo17', 'mit': 'mitten_l', 'mit2': 'mitten', 'mit3': 'mitten', 'she': 'shovel17', 'shf': 'shovel17_full', 'tub': 'ice_tub', 'cone': 'ice_cone', 'cone2': 'ice_cone', 'chs': 'chilis', 'chi': 'chili', 'tv': 'tv_storm',
                'day': 'days_364', 'sw': 'stopwatch17', 'bin': 'binos', 's1': 'sled17', 's2': 'sled17', 's3': 'sled17', 'sb': 'snowball', 'sb2': 'snowball', 'pile': 'snowball_pile', 'big': 'hug_full', 'bigl': 'hug_low', 'bigo': 'hug_out'}.items():
     prop(p_, m_)
-for n_, c_, i_, r_ in (('nail', (255, 206, 140), 4, 8), ('pic', (255, 206, 130), 15, 14), ('warm', (255, 170, 80), 7, 12), ('glow', (255, 160, 70), 13, 14), ('cold', (150, 190, 255), 6, 12), ('key', (255, 232, 200), 6, 12), ('soft', (255, 220, 170), 4, 10)):
+for n_, c_, i_, r_ in (('nail', (255, 206, 140), 4, 8), ('pic', (255, 206, 130), 15, 14), ('warm', (255, 170, 80), 7, 12), ('glow', (255, 160, 70), 7, 14), ('cold', (150, 190, 255), 6, 12), ('key', (255, 232, 200), 6, 12), ('soft', (255, 220, 170), 4, 10)):
     prop('lt_' + n_, 'chalk_dot', scale=0.01, glow={'color': list(c_), 'i': i_, 'r': r_, 'y': 0, 'halo': 0})
 
 
