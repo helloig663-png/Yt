@@ -867,3 +867,9 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Real glass blurs text drawn behind it (TV, stopwatch): no glass there. Wet map: weak mirror (fresnel) and only a little darkening, or people look dirty.
 - A full render of 4,000 frames takes ~95 min here: fix everything that can be seen on sheets first, then re-render single shots with `render.py S17 S45`.
 - **User on v1: "This video doesn't even have a mistake for me to nitpick." No corrections.** What was different: every shot checked at full size after the render, and the faults fixed BEFORE sending. Keep doing exactly that. Warm magical stories (16, 17) are the format that works.
+
+## What the numbers say (Jan 1, 2027, YouTube + Instagram + TikTok, 12 videos, 361K views; `stories/channel/stats/`)
+- All 8 magical stories have more views than both horror and both Series 117 videos (7.6K-131K against 3.0K-6.5K).
+- Most views: Birthday Song 131K, Golden Rain 70K, Call Future Self 43K, Feelings Soup 40K after one day. Most likes per 100 views: Soup 7.3, Golden Rain 5.7 (the others 1.8-3.5).
+- Every app has its own winner (Birthday on YouTube, Golden Rain on TikTok and Instagram): always post on all three.
+- People watch about 1m15s of a 2m+ video, whatever the topic: the big beat must come before that, and the idea must be clear from the title and the first seconds.

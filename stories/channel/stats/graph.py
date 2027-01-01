@@ -15,7 +15,7 @@ for x in (X1, X2):
 for i, r in enumerate(R):
     y = top + i * RH; c = C[r['kind']][0]; v = int(r['views']); d = D.date.fromisoformat(r['posted']).strftime('%b %-d')
     t(40, y + 15, r['video'], 25, 600); t(40, y + 41, d + (' · still counting' if 'still' in r['note'] else ''), 20, 400, '#666666')
-    bar(X1, y + 2, max(2, W1 * v / mv), c); t(X1 + max(2, W1 * v / mv) + 12, y + 23, re.search(r'views shown as (\S+)', r['note'])[1] if 'views shown' in r['note'] else f'{v:,}', 24, 600)
+    bar(X1, y + 2, max(2, W1 * v / mv), c); t(X1 + max(2, W1 * v / mv) + 12, y + 23, re.search(r'views shown as ([\d.]+K)', r['note'])[1] if 'views shown' in r['note'] else f'{v:,}', 24, 600)
     if v >= 100:
         bar(X2, y + 2, W2 * rate(r) / mr, c); t(X2 + W2 * rate(r) / mr + 12, y + 23, f'{rate(r):.1f}', 24, 600)
     else:
