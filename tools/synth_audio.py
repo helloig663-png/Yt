@@ -558,6 +558,9 @@ def sfx(name):
     if name == 'cork':  # a tiny cork popping out
         n, t = T(0.3)
         return np.sin(2 * np.pi * np.cumsum(380 + 900 * np.exp(-t * 60)) / SR) * np.exp(-t * 32) * 0.8 + bandnoise(n, 1000, 5000) * np.exp(-t * 90) * 0.4
+    if name == 'squish':  # a big soft hug: two bodies meet (padded thump), cloth rubs as the arms squeeze
+        n, t = T(0.6); g = lambda c, w: np.exp(-((t - c) / w) ** 2)
+        return np.sin(2 * np.pi * np.cumsum(70 + 60 * np.exp(-t * 22)) / SR) * np.clip(t / 0.01, 0, 1) * np.exp(-t * 11) * 0.7 + bandnoise(n, 250, 1400) * g(0.05, 0.045) * 0.5 + bandnoise(n, 900, 3600) * (g(0.2, 0.07) + 0.6 * g(0.36, 0.08)) * 0.22
     raise ValueError(name)
 
 
