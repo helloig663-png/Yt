@@ -12,6 +12,7 @@ import { createVolumetric } from './volumetric.js';
 import { createMeteors } from './meteors.js';
 import { addLand, clearLand, groundTexture, terrainGeometry } from './trees.js';
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { wetten, updateWet } from './wet.js';
 import { drawShirt, drawPants, fabricSwatch, REG, TW, TH } from './clothing.js';
 import { drawFace, FACE_STYLES } from './faces.js';
 import { buildFoliage, setFoliageTime, foliageLOD } from './foliage.js';
@@ -38,6 +39,7 @@ function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 10139
 // ---------------------------------------------------------------- material textures
 // One texture per (material, colour). Each covers 8 x 8 studs (UVs are in studs / 8).
 const texCache = new Map();
+let ROUGH = false;  // map.rough: roughness maps on snow, ice, gloss paint, clothes, skin and hair too (stories up to 16 keep their look)
 let PBR = false;   // set from map.pbr before anything is built
 function canvasTex(size, draw) {
   const c = document.createElement('canvas'); c.width = c.height = size;
@@ -223,7 +225,7 @@ const MAT_PROPS = {
   Leather: { roughness: 0.6 }, WoodPlanks: { roughness: 0.75 }, Brick: { roughness: 0.95 }, RoofShingles: { roughness: 0.95 }, Slate: { roughness: 0.85 },
   Cobblestone: { roughness: 0.92 }, LeadGlass: { roughness: 0.2, metalness: 0 }, Marble: { roughness: 0.25, metalness: 0.05 }, Sand: { roughness: 1 },
   Metal: { roughness: 0.45, metalness: 0.4 }, DiamondPlate: { roughness: 0.4, metalness: 0.5 },
-  Glass: { roughness: 0.05, metalness: 0.3 }, ForceField: { roughness: 0.05, metalness: 0.3 }, Water: { roughness: 0.05 }, WaterFall: { roughness: 0.1 }, Neon: { roughness: 1 }, Cardboard: { roughness: 0.9 },
+  Glass: { roughness: 0.05, metalness: 0.3 }, FrostGlass: { roughness: 0.2 }, ClearIce: { roughness: 0.12 }, ForceField: { roughness: 0.05, metalness: 0.3 }, Water: { roughness: 0.05 }, WaterFall: { roughness: 0.1 }, Neon: { roughness: 1 }, Cardboard: { roughness: 0.9 },
   Gold: { roughness: 0.26, metalness: 0.9 }, Burlap: { roughness: 1 }, Wallpaper: { roughness: 0.9 }, Fabric: { roughness: 0.95 }, Shiny: { roughness: 0.18, metalness: 0.05 },
   Snow: { roughness: 0.92 }, WetSnow: { roughness: 0.28 }, Ice: { roughness: 0.12, metalness: 0.08 },
   Cream: { roughness: 0.58 }, Ganache: { roughness: 0.2 }, Berry: { roughness: 0.3 }, Wax: { roughness: 0.42 },   // pastry
@@ -336,14 +338,25 @@ const PBRM = {   // n: relief, r: [smoothest, roughest], ao: how dark the hollow
   WoodPlanks: { n: 1.5, r: [0.36, 0.78], ao: 0.9 }, Wood: { n: 1.6, r: [0.4, 0.8], ao: 0.7 }, Marble: { n: 0.1, r: [0.34, 0.52], ao: 0 }, Sand: { n: 1.3, r: [0.85, 1.0], ao: 0.5 }, Fabric: { n: 0.9, r: [0.82, 1.0], ao: 0.4 }, Burlap: { n: 1.6, r: [0.9, 1.0], ao: 0.6 },
   Metal: { n: 0.4, r: [0.24, 0.58], ao: 0, m: 0.86 }, SmoothPlastic: { n: 0, r: [0.4, 0.66], ao: 0, noise: 1 }, Leather: { n: 0.55, r: [0.5, 0.82], ao: 0.35, noise: 2 },
 };
+// map.rough: surfaces that had one flat roughness. Snow = dull powder with icy grains that catch the sun, ice = skated, scratched and polished patches, skin and hair = a little uneven
+const ROUGHM = { Snow: { n: 0, r: [0.16, 1.0], ao: 0, noise: 4 }, WetSnow: { n: 0, r: [0.12, 0.5], ao: 0, noise: 1 }, Ice: { n: 0.5, r: [0.03, 0.5], ao: 0, noise: 3 }, Shiny: { n: 0, r: [0.1, 0.34], ao: 0, noise: 1 }, Gold: { n: 0, r: [0.16, 0.42], ao: 0, noise: 1 }, Skin: { n: 0, r: [0.46, 0.8], ao: 0, noise: 2 }, Cloth: { n: 0.55, r: [0.72, 1.0], ao: 0.3, noise: 5 }, Hair: { n: 0, r: [0.36, 0.78], ao: 0, noise: 6 } };
+const pbrSpec = (mat) => PBRM[mat] || (ROUGH && ROUGHM[mat]);
+// roughness (and a faint relief) for people: skin, cloth, hair. rep: how often the weave repeats on this piece
+function roughen(m, mat, rep = 1) {
+  if (!ROUGH || !m.isMeshStandardMaterial) return m;
+  const M = ROUGHM[mat], q = pbrMaps(mat, [rep], null, rep); m.roughnessMap = q.orm; m.roughness = 1; if (q.normal && !m.bumpMap) { m.normalMap = q.normal; m.normalScale = new THREE.Vector2(M.n, M.n); } return m;
+}
 const _pbrCache = new Map();
-function pbrMaps(mat, color, map) {
-  const M = PBRM[mat], key = M.noise ? mat : mat + '|' + color.join(',');
+function pbrMaps(mat, color, map, rep = 1) {
+  const M = pbrSpec(mat), key = M.noise ? mat + (rep === 1 ? '' : '*' + rep) : mat + '|' + color.join(',');
   if (_pbrCache.has(key)) return _pbrCache.get(key);
   const S = M.noise || !['Cobblestone', 'WoodPlanks', 'Marble'].includes(mat) ? 256 : 512, H = new Float32Array(S * S);
   if (M.noise) {       // tiling noise: slate = layered lumps, leather = a fine pebbled grain
     const f = (x, y, q) => { const a = x / S * q, b = y / S * q, X = Math.floor(a), Y = Math.floor(b), u = smooth(a - X), v = smooth(b - Y), h = (i, j) => _h3(((i % q) + q) % q, ((j % q) + q) % q, q); return lerp(lerp(h(X, Y), h(X + 1, Y), u), lerp(h(X, Y + 1), h(X + 1, Y + 1), u), v); };
-    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) H[y * S + x] = M.noise === 2 ? 0.12 * f(x, y, 11) + 0.4 * Math.abs(f(x, y, 52) - 0.5) * 2 + 0.48 * Math.abs(f(x, y, 91) - 0.5) * 2 : 0.34 * f(x, y, 6) + 0.28 * f(x, y, 15) + 0.22 * f(x, y, 37) + 0.16 * f(x, y, 89);
+    for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) H[y * S + x] = M.noise === 3 ? clamp01(0.75 - 0.5 * f(x, y, 5) + 0.2 * f(x, y, 19) + (Math.abs(f(x, y, 9) - 0.5) < 0.012 || Math.abs(f(y, x, 13) - 0.52) < 0.008 ? -0.45 : 0))   // ice: polished pools, dull frost, skate lines
+      : M.noise === 4 ? (_h3(x, y, 5) > 0.985 ? 0.9 : 0.12 + 0.2 * f(x, y, 7) + 0.14 * f(x, y, 61))       // snow: one grain in seventy is a little mirror
+      : M.noise === 5 ? 0.5 + 0.3 * Math.sin(x / S * Math.PI * 64) * (Math.floor(y / S * 32) % 2 ? 1 : -1) * Math.abs(Math.sin(y / S * Math.PI * 32)) + 0.2 * (f(x, y, 23) - 0.5)   // cloth: over and under
+      : M.noise === 6 ? 0.25 + 0.5 * _h3(x >> 1, 3, 9) + 0.25 * f(x, y, 9) : M.noise === 2 ? 0.12 * f(x, y, 11) + 0.4 * Math.abs(f(x, y, 52) - 0.5) * 2 + 0.48 * Math.abs(f(x, y, 91) - 0.5) * 2 : 0.34 * f(x, y, 6) + 0.28 * f(x, y, 15) + 0.22 * f(x, y, 37) + 0.16 * f(x, y, 89);
   } else {
     const src = mat === 'Cobblestone' ? materialBump(mat, color).image : map.image, c = document.createElement('canvas'); c.width = c.height = S;
     const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(src, 0, 0, S, S);
@@ -358,13 +371,13 @@ function pbrMaps(mat, color, map) {
     const h = at(x, y), near = (at(x - 5, y) + at(x + 5, y) + at(x, y - 5) + at(x, y + 5) + at(x - 9, y - 9) + at(x + 9, y + 9) + at(x - 9, y + 9) + at(x + 9, y - 9)) / 8;
     od[k] = 255 * clamp01(1 - M.ao * Math.max(0, near - h)); od[k + 1] = 255 * clamp01(M.r[1] + (M.r[0] - M.r[1]) * clamp01(h * 1.1)); od[k + 2] = 255; od[k + 3] = 255;
   }
-  const T = (a) => { const t = new THREE.DataTexture(a, S, S, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.flipY = !M.noise; t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 1; t.needsUpdate = true; t.onUpdate = () => { t.source.data = { data: null, width: S, height: S }; }; return t; };   // no anisotropic filtering: it costs a fifth of the frame and does not show
+  const T = (a) => { const t = new THREE.DataTexture(a, S, S, THREE.RGBAFormat); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.flipY = !M.noise; t.repeat.set(rep, rep); t.generateMipmaps = true; t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.anisotropy = 1; t.needsUpdate = true; t.onUpdate = () => { t.source.data = { data: null, width: S, height: S }; }; return t; };   // no anisotropic filtering: it costs a fifth of the frame and does not show
   const out = { normal: M.n ? T(nd) : null, orm: T(od) };
   _pbrCache.set(key, out);
   return out;
 }
 function pbrUpgrade(m, mat, map, color) {
-  const M = PBRM[mat]; if (!M) return m;
+  const M = pbrSpec(mat); if (!M) return m;
   const q = pbrMaps(mat, color, map);
   if (q.normal) { m.normalMap = q.normal; m.normalScale.setScalar(M.n); m.bumpMap = null; }
   m.roughness = 1; m.roughnessMap = q.orm;
@@ -383,10 +396,16 @@ function skyEnvironment(renderer, sunDir, night) {   // what shiny things mirror
   const pm = new THREE.PMREMGenerator(renderer), e = pm.fromEquirectangular(t).texture; pm.dispose(); return e;
 }
 // real glass: light goes through it, bends, and picks up its tint (three.js draws what is behind it first; that extra picture is kept small, see init)
+let _frost = null;
+function frostMap() {   // roughness of a frosty pane: 0.05 where it is clear, 0.5 on the frost flowers (ferns growing out of the corners of every 8 studs)
+  if (_frost) return _frost; const c = document.createElement('canvas'); c.width = c.height = 512; const g = c.getContext('2d'), R = rng(41); g.fillStyle = 'rgb(0,13,0)'; g.fillRect(0, 0, 512, 512); g.lineCap = 'round';
+  const fern = (x, y, a, l, w) => { if (l < 5) return; const x1 = x + Math.cos(a) * l, y1 = y + Math.sin(a) * l; g.strokeStyle = `rgba(0,${120 + R() * 60},0,0.55)`; g.lineWidth = w; for (const ox of [-512, 0, 512]) for (const oy of [-512, 0, 512]) { g.beginPath(); g.moveTo(x + ox, y + oy); g.lineTo(x1 + ox, y1 + oy); g.stroke(); } for (let k = 1; k < 5; k++) for (const s of [-1, 1]) { const u = k / 5; if (l > 14) fern(x + (x1 - x) * u, y + (y1 - y) * u, a + s * (0.75 + 0.2 * R()), l * 0.42 * (1.1 - u * 0.6), w * 0.6); } };
+  for (let i = 0; i < 30; i++) fern(R() * 512, R() * 512, R() * 6.28, 50 + 60 * R(), 5); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; return (_frost = t);
+}
 const _glass = new Map();
 let _oldGlass = null;
-function glassMaterial(color, transp = 0.5) {
-  const key = color.join() + '|' + transp; if (_glass.has(key)) return _glass.get(key);
+function glassMaterial(color, transp = 0.5, kind = '') {
+  const key = color.join() + '|' + transp + (kind || ''); if (_glass.has(key)) return _glass.get(key);
   if (!_oldGlass) {   // hand-blown panes are never quite flat
     const S = 128, a = new Uint8Array(S * S * 4), n = (x, y) => noise3(x / S * 6, y / S * 4, 3) + 0.4 * noise3(x / S * 13, y / S * 11, 8);
     for (let y = 0; y < S; y++) for (let x = 0; x < S; x++) { const k = (y * S + x) * 4, dx = (n(x + 1, y) - n(x - 1, y)) * 6, dy = (n(x, y + 1) - n(x, y - 1)) * 6, l = Math.hypot(dx, dy, 1); a[k] = (-dx / l * 0.5 + 0.5) * 255; a[k + 1] = (-dy / l * 0.5 + 0.5) * 255; a[k + 2] = (1 / l * 0.5 + 0.5) * 255; a[k + 3] = 255; }
@@ -394,10 +413,12 @@ function glassMaterial(color, transp = 0.5) {
   }
   const pane = transp > 0.8, m = new THREE.MeshPhysicalMaterial({ color: rgb(color), roughness: pane ? 0.04 : 0.06, metalness: 0, transmission: 1, ior: pane ? 1.2 : 1.45, thickness: pane ? 0.12 : 0.5, envMapIntensity: pane ? 1.1 : 1.6, specularIntensity: 1 });
   if (pane) { m.normalMap = _oldGlass; m.normalScale.setScalar(0.35); }
+  if (kind === 'ClearIce') { m.roughness = 0.07; m.transmission = 0.82; m.emissive = rgb(color.map((v) => v * 0.16)); m.ior = 1.31; m.thickness = 0.35; m.attenuationColor = rgb(color); m.attenuationDistance = 1.4; m.normalMap = _oldGlass; m.normalScale.setScalar(0.5); m.envMapIntensity = 2.0; }   // icicles: light runs through them
+  if (kind === 'FrostGlass') { m.roughness = 1; m.roughnessMap = frostMap(); m.normalMap = _oldGlass; m.normalScale.setScalar(0.25); m.thickness = 0.15; m.ior = 1.2; }                                                    // a winter window: clear in the middle, frost flowers over it
   _glass.set(key, m); return m;
 }
 function makeMaterial(color, mat, transp) {
-  if (PBR && mat === 'Glass') return glassMaterial(color, transp);
+  if (PBR && (mat === 'Glass' || mat === 'FrostGlass' || mat === 'ClearIce')) return glassMaterial(color, transp, mat === 'Glass' ? '' : mat);
   const p = MAT_PROPS[mat] || MAT_PROPS.SmoothPlastic;
   const map = materialTexture(mat, color);
   const m = new THREE.MeshStandardMaterial({ color: map ? 0xffffff : rgb(color), roughness: p.roughness, metalness: p.metalness || 0, map });
@@ -712,8 +733,9 @@ function signPlane(p) {
 function snowGround(color) {
   const map = materialTexture('Snow', color).clone(); map.wrapS = map.wrapT = THREE.RepeatWrapping; map.needsUpdate = true;
   const b = materialBump('Snow', color)?.clone?.(); if (b) { b.wrapS = b.wrapT = THREE.RepeatWrapping; b.needsUpdate = true; }
-  return new THREE.MeshStandardMaterial({ map, bumpMap: b || null, bumpScale: 1.4, roughness: 0.84, emissive: rgb(color.map((v) => v * 0.05)) });
+  return new THREE.MeshStandardMaterial({ map, bumpMap: b || null, bumpScale: 1.4, roughness: 0.84, emissive: rgb(color.map((v) => v * 0.05)), ...(ROUGH ? { roughness: 1, roughnessMap: pbrMaps('Snow', color, null).orm } : {}) });
 }
+const wetKind = (mat) => (mat === 'Snow' || mat === 'WetSnow' ? 1 : mat === 'Ice' || mat === 'Metal' || mat === 'Gold' || mat === 'Shiny' ? 2 : 0), NOWET = new Set(['Neon', 'Glass', 'FrostGlass', 'ClearIce', 'Water', 'WaterFall', 'ForceField', 'Grass', 'MeltWater']);
 function buildMap(scene, map) {
   const groups = new Map();
   const out = { glass: [], lamps: [] };
@@ -724,10 +746,11 @@ function buildMap(scene, map) {
     if (map.displace && STONE.has(p.mat) && !p.flat) p.disp = map.displace;
     if (p.shape === 'Terrain') {   // displaced ground (trees.js)
       const m = new THREE.Mesh(terrainGeometry(p), p.snow ? snowGround(p.color) : p.plain ? new THREE.MeshStandardMaterial({ color: rgb(p.color), roughness: 1 }) : new THREE.MeshStandardMaterial({ map: groundTexture(p.color), normalMap: groundTexture(p.color, 'n'), normalScale: new THREE.Vector2(1.3, 1.3), roughness: 0.96 }));
+      if (map.wet) wetten(m.material, p.snow ? 1 : 0);
       m.receiveShadow = true; m.userData.label = 'map#' + p.name; if (PBR) m.layers.enable(1); scene.add(m); continue;
     }
     if (p.shape === 'Sculpt') {   // sculpted trees, rocks, ruins ...: one mesh each, the geometry is shared
-      const m = sculptPart(p, p.color); m.userData.label = 'map#' + p.name; m.castShadow = !p.noShadow && p.mat !== 'Neon'; m.receiveShadow = true;
+      const m = sculptPart(p, p.color); if (map.wet && !NOWET.has(p.mat)) wetten(m.material, wetKind(p.mat)); m.userData.label = 'map#' + p.name; m.castShadow = !p.noShadow && p.mat !== 'Neon'; m.receiveShadow = true;
       if (PBR && p.mat !== 'Neon') m.layers.enable(1); if (p.mat === 'Neon') m.layers.enable(2);
       scene.add(m); continue;
     }
@@ -738,12 +761,13 @@ function buildMap(scene, map) {
   }
   for (const { p, geoms } of groups.values()) {
     const mesh = new THREE.Mesh(mergeGeometries(geoms), p.mat === 'Water' ? waterMaterial(p.color, p.water) : p.mat === 'WaterFall' ? waterfallMaterial(p.color, p.water) : makeMaterial(p.color, p.mat, p.transp));
+    if (map.wet && !NOWET.has(p.mat)) wetten(mesh.material, wetKind(p.mat));
     if (p.dside) mesh.material.side = THREE.DoubleSide;   // domes / barriers seen from inside too
     if (p.nofog) mesh.material.fog = false;               // the star sky: no fog greying it
     mesh.userData.label = 'map#' + p.color.map((c) => (c | 0).toString(16).padStart(2, '0')).join('') + '#' + p.mat;
-    mesh.castShadow = !p.noShadow && p.mat !== 'Glass' && p.mat !== 'Water' && p.mat !== 'WaterFall' && !(PBR && (p.mat === 'Neon' || p.transp > 0.3));   // light sources and see-through things throw no shadow
+    mesh.castShadow = !p.noShadow && !p.mat.endsWith('Glass') && p.mat !== 'ClearIce' && p.mat !== 'Water' && p.mat !== 'WaterFall' && !(PBR && (p.mat === 'Neon' || p.transp > 0.3));   // light sources and see-through things throw no shadow
     mesh.receiveShadow = true;
-    if (PBR && !p.transp && p.mat !== 'Glass' && !p.mat.startsWith('Water')) mesh.layers.enable(1);          // drawn in the depth pass first
+    if (PBR && !p.transp && p.mat !== 'Glass' && p.mat !== 'FrostGlass' && p.mat !== 'ClearIce' && !p.mat.startsWith('Water')) mesh.layers.enable(1);          // drawn in the depth pass first
     scene.add(mesh);
     if (p.mat === 'Glass' && !p.transp) out.glass.push(mesh);
     if (p.mat === 'Neon') { out.neon = (out.neon || []).concat(mesh); if (!(p.transp > 0.8)) mesh.layers.enable(2); }   // layer 2: everything that shines (the emissive pass)
@@ -1086,9 +1110,12 @@ function texFromCanvas(c) {
 }
 
 const _layerMats = new Map();
+let SOAK = null;   // while a wet character (spec.wet) is being built: their own {value}
+const soak = (m, kind = 0) => { if (SOAK) wetten(m, kind, SOAK); return m; };
+const clothRep = (L) => [1, 2, 4][Math.min(2, Math.floor(Math.max(...L.size) * 1.01))];   // bigger pieces repeat the weave more often
 function layerMaterial(L) {
   if (PBR && L.glass) return glassMaterial(L.c, 0.5);
-  const key = JSON.stringify([L.c, L.fabric, L.fabric ? L.size : 0, L.rep || 0, L.glow || 0, L.img || '', L.solid ? 1 : 0]);
+  const key = JSON.stringify([L.c, L.fabric, L.fabric ? L.size : 0, L.rep || 0, L.glow || 0, L.img || '', L.solid ? 1 : 0, ROUGH && !L.img ? clothRep(L) : 0, SOAK ? SOAK.id : 0]);
   if (_layerMats.has(key)) return _layerMats.get(key);
   let mat;
   if (L.img) {   // a picture on a flat decal (transparent PNG): Path marks on skin, enamel badges. glow lights it from inside.
@@ -1096,6 +1123,7 @@ function layerMaterial(L) {
     mat = new THREE.MeshStandardMaterial({ map: t, transparent: !L.solid, alphaTest: L.solid ? 0 : 0.03, depthWrite: !!L.solid, roughness: L.solid ? 0.88 : L.shiny ? 0.35 : 0.7,   // solid: a whole printed shirt or sleeve, not a sticker
       metalness: L.shiny ? 0.3 : 0,
       emissive: L.glow ? 0xffffff : 0x000000, emissiveMap: L.glow ? t : null, emissiveIntensity: L.glow || 0, polygonOffset: !L.solid, polygonOffsetFactor: -2 });
+    if (L.solid) soak(roughen(mat, 'Cloth', 4));
     _layerMats.set(key, mat);
     return mat;
   }
@@ -1107,15 +1135,17 @@ function layerMaterial(L) {
     mat = new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 });
   } else mat = new THREE.MeshStandardMaterial({ color: rgb(L.c || [200, 200, 200]), roughness: L.shiny ? 0.3 : 0.8, metalness: L.shiny ? 0.6 : 0,
     emissive: L.glow ? rgb(L.c || [200, 200, 200]) : 0x000000, emissiveIntensity: L.glow || 0 });   // glow: emblems / marks that light up (Studio: Neon)
+  if (!L.shiny && !L.glow) soak(roughen(mat, 'Cloth', clothRep(L)));
   _layerMats.set(key, mat);
   return mat;
 }
+let soakId = 0;
 function buildActor(spec, hairStyles, seed) {
   const root = new THREE.Group();
   const body = new THREE.Group(); root.add(body);
-  const clothes = makeClothingCanvases(spec, seed);
-  const upperMat = new THREE.MeshStandardMaterial({ map: texFromCanvas(clothes.upper), roughness: 0.75 });
-  const legMat = new THREE.MeshStandardMaterial({ map: texFromCanvas(clothes.legs), roughness: 0.75 });
+  const clothes = makeClothingCanvases(spec, seed); SOAK = ROUGH && spec.wet !== undefined ? { value: spec.wet, id: ++soakId } : null; root.userData.soak = SOAK;
+  const upperMat = soak(roughen(new THREE.MeshStandardMaterial({ map: texFromCanvas(clothes.upper), roughness: 0.75 }), 'Skin', 4));
+  const legMat = soak(roughen(new THREE.MeshStandardMaterial({ map: texFromCanvas(clothes.legs), roughness: 0.75 }), 'Skin', 4));
   const mesh = (geo, mat) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; return m; };
 
   const torsoPivot = new THREE.Group(); torsoPivot.position.y = 2; body.add(torsoPivot);
@@ -1123,7 +1153,7 @@ function buildActor(spec, hairStyles, seed) {
 
   const neck = new THREE.Group(); neck.position.y = 2; torsoPivot.add(neck);
   const head = new THREE.Group(); head.position.y = 0.62; neck.add(head);
-  const headMesh = mesh(classicHeadGeometry(), new THREE.MeshStandardMaterial({ color: rgb(spec.headColor || spec.skin), roughness: 0.6 }));   // headColor: a face that turned red
+  const headMesh = mesh(classicHeadGeometry(), soak(roughen(new THREE.MeshStandardMaterial({ color: rgb(spec.headColor || spec.skin), roughness: 0.6 }), 'Skin', 2)));   // headColor: a face that turned red
   head.add(headMesh);
   headMesh.updateMatrixWorld(true);
   const decal = new DecalGeometry(headMesh, new THREE.Vector3(0, 0, -0.6), new THREE.Euler(0, Math.PI, 0), new THREE.Vector3(1.0, 1.0, 0.7));
@@ -1131,7 +1161,7 @@ function buildActor(spec, hairStyles, seed) {
   head.add(new THREE.Mesh(decal, faceMat));
   for (const h of hairStyles[spec.hair] || []) {
     const col = h.c === 'hair' ? spec.hairColor : h.c === 'hair2' ? (spec.hairColor2 || spec.hairColor) : h.c === 'hat' ? (spec.hatColor || spec.hairColor) : h.c;
-    if (h.shape === 'mesh') { const m = mesh(hairMeshGeometry(h), sculptMaterial(col, h.c !== 'hat' && !h.plain)); if (h.noShadow) m.castShadow = false; head.add(m); continue; }
+    if (h.shape === 'mesh') { const m = mesh(hairMeshGeometry(h), soak(roughen(sculptMaterial(col, h.c !== 'hat' && !h.plain), h.c === 'hat' || h.plain ? 'Cloth' : 'Hair', 2))); if (h.noShadow) m.castShadow = false; head.add(m); continue; }
     const geo = h.shape === 'ball' ? new THREE.SphereGeometry(0.5, 28, 18) : h.shape === 'cyl' ? new THREE.CylinderGeometry(0.5 * (h.taper ?? 1), 0.5, 1, 28)
       : h.shape === 'lock' ? lockGeometry(h.bend ?? 0.25) : h.shape === 'wedge' ? wedgeGeometry(1, 1, 1) : new THREE.BoxGeometry(1, 1, 1);
     const isHair = h.c === 'hair' || h.c === 'hair2';
@@ -1175,7 +1205,7 @@ function buildActor(spec, hairStyles, seed) {
       else if (L.shape === 'mesh') geo = hairMeshGeometry(L.ref ? hairStyles[L.ref][L.refI ?? 0] : L);   // sculpted cloth (tools/hair_sculpt.py, sdf_sculpt.py), size [1, 1, 1]; ref: a mesh kept in shared/hair.json
       else if (L.shape === 'decal') { geo = new THREE.PlaneGeometry(1, 1); geo.rotateY(Math.PI); }   // faces -Z (the part's front) before rot; size z unused
       else geo = new THREE.BoxGeometry(1, 1, 1);
-      const m = mesh(geo, L.baked ? sculptMaterial(L.c, L.baked === 'hair') : layerMaterial(L));   // baked: a sculpted piece (tools/sdf_sculpt.py) with its own painted shading; 'hair' = combed strands (fur)
+      const m = mesh(geo, L.baked ? soak(roughen(sculptMaterial(L.c, L.baked === 'hair'), L.baked === 'hair' ? 'Hair' : 'Cloth', 2)) : layerMaterial(L));   // baked: a sculpted piece (tools/sdf_sculpt.py) with its own painted shading; 'hair' = combed strands (fur)
       m.userData.part = 'layer' + spec.layers.indexOf(L) + ':' + L.on + ':' + (L.shape || 'block');
       m.scale.set(...L.size); m.position.set(...L.pos);
       if (L.rot) m.rotation.set(...L.rot.map((d) => d * DEG));
@@ -1210,6 +1240,7 @@ function buildActor(spec, hairStyles, seed) {
   body.add(sprite);
   const prop = mesh(new THREE.BoxGeometry(1.9, 1.5, 1.4), makeMaterial([190, 146, 98], 'Cardboard'));
   prop.position.set(0, 1.0, -1.3); prop.visible = false; torsoPivot.add(prop);
+  SOAK = null;
   return { root, body, torsoPivot, neck, head, faceMat, rS: rA.piv, lS: lA.piv, rH: rL.piv, lH: lL.piv, sprite, ntex, nc, prop, spec, clothes, last: {} };
 }
 
@@ -1438,7 +1469,7 @@ export async function init() {
     for (const k in story.actors || {}) for (const L of story.actors[k].layers || []) if (L.img) urls.add(L.img);   // layer pictures (Path marks, badges)
     await Promise.all([...urls].map((u) => new Promise((res) => { const im = new Image(); im.onload = () => { IMAGES[u] = im; res(); }; im.onerror = res; im.src = u; })));
   }
-  PBR = !!(map.pbr || look.pbr);
+  PBR = !!(map.pbr || look.pbr); ROUGH = PBR && !!(map.rough || map.wet || look.rough);
   const envs = PBR ? [skyEnvironment(renderer, sunDir, false), skyEnvironment(renderer, sunDir, true)] : null;
   if (envs) scene.environment = envs[0];
   const mapInfo = buildMap(scene, map);   // after the pictures are loaded: map signs draw them
@@ -1516,14 +1547,14 @@ export async function init() {
   PRESETS.wardday = { ...PRESETS.lunchday, sun: 3.6, sunDir: [0.82, 0.46, -0.1], amb: 1.0, sky: new THREE.Color(0xe8f0f4), gnd: new THREE.Color(0x90a0a4), exp: 1.06 };
   PRESETS.warddusk = { ...PRESETS.lunchday, sun: 4.2, sunCol: new THREE.Color(1.0, 0.62, 0.36), sunDir: [0.86, 0.3, -0.12], amb: 0.62, sky: new THREE.Color(0xd8b8b0), gnd: new THREE.Color(0x6a6470), fog: new THREE.Color(0.8, 0.56, 0.42), exp: 1.08, env: 0.22, fill: 0.3 };
   // story 17 One Hug: a glittering winter day; the grey hour before the storm; the blizzard at night (thick, white, lamps drowning in it); the same storm forty years ago and the sunrise after it; Ren's warm hall; his cold bedroom in the morning; Mr Finch's room without a fire
-  PRESETS.snowday = { ...PRESETS.winter, sun: 2.5, sunCol: new THREE.Color(1.0, 0.89, 0.72), sunDir: [0.42, 0.46, 0.5], amb: 0.72, sky: new THREE.Color(0xb4ccee), gnd: new THREE.Color(0xa8b8d4), fog: new THREE.Color(0.8, 0.87, 0.95), near: 70, far: 420, exp: 0.92, env: 0.26, fill: 0.5 };
-  PRESETS.stormcoming = { ...PRESETS.snowday, sun: 1.3, sunCol: new THREE.Color(0.86, 0.9, 1.0), amb: 1.25, sky: new THREE.Color(0x9fb2cc), gnd: new THREE.Color(0x8c9ab2), fog: new THREE.Color(0.58, 0.65, 0.75), near: 30, far: 190, exp: 1.02, fill: 0.7, veil: 0.75 };
-  PRESETS.blizzard = { ...PRESETS.snownight, sun: 0.9, sunCol: new THREE.Color(0.58, 0.7, 1.0), sunDir: [-0.4, 0.6, 0.5], amb: 0.95, sky: new THREE.Color(0x6f86b8), gnd: new THREE.Color(0x56648a), fog: new THREE.Color(0.3, 0.375, 0.52), near: 8, far: 58, exp: 1.08, env: 0.12, lamps: 0.6, windows: 1, fill: 0.34, veil: 1 };
-  PRESETS.oldstorm = { ...PRESETS.blizzard, fog: new THREE.Color(0.34, 0.4, 0.52), near: 7, far: 46, lamps: 0, amb: 1.0, veil: 1 };
-  PRESETS.oldsunrise = { ...PRESETS.snowday, sun: 4.0, sunCol: new THREE.Color(1.0, 0.62, 0.34), sunDir: [0.3, 0.2, 0.9], amb: 1.15, sky: new THREE.Color(0xf4c6b0), gnd: new THREE.Color(0x9a94b4), fog: new THREE.Color(0.96, 0.74, 0.6), near: 34, far: 240, exp: 1.0, fill: 0.8, veil: 0.35 };
-  PRESETS.warmhall = { ...PRESETS.nightin, sun: 0.7, sunCol: new THREE.Color(0.55, 0.68, 1.0), sunDir: [-0.3, 0.5, -0.8], amb: 0.62, sky: new THREE.Color(0xf0cfa4), gnd: new THREE.Color(0x6a4a34), fog: new THREE.Color(0.2, 0.255, 0.37), near: 40, far: 160, exp: 1.08, env: 0.14, fill: 0.3, veil: 1 };
-  PRESETS.coldmorning = { ...PRESETS.hallday, sun: 3.4, sunCol: new THREE.Color(0.84, 0.92, 1.0), sunDir: [0.3, 0.44, 0.84], amb: 0.86, sky: new THREE.Color(0xc4d8f0), gnd: new THREE.Color(0x7c86a0), exp: 1.04, env: 0.26, fill: 0.42 };
-  PRESETS.finchnight = { ...PRESETS.nightin, sun: 2.6, sunCol: new THREE.Color(0.5, 0.64, 1.0), sunDir: [0.16, 0.44, -0.88], amb: 0.86, sky: new THREE.Color(0x8492c4), gnd: new THREE.Color(0x5a4a46), fog: new THREE.Color(0.16, 0.2, 0.3), near: 30, far: 120, exp: 1.12, env: 0.16, fill: 0.34, veil: 1 };
+  PRESETS.snowday = { ...PRESETS.winter, sun: 2.5, sunCol: new THREE.Color(1.0, 0.89, 0.72), sunDir: [0.42, 0.46, 0.5], amb: 0.72, sky: new THREE.Color(0xb4ccee), gnd: new THREE.Color(0xa8b8d4), fog: new THREE.Color(0.8, 0.87, 0.95), near: 70, far: 420, exp: 0.92, env: 0.26, fill: 0.5, wet: 1.0 };
+  PRESETS.stormcoming = { ...PRESETS.snowday, sun: 1.3, sunCol: new THREE.Color(0.86, 0.9, 1.0), amb: 1.25, sky: new THREE.Color(0x9fb2cc), gnd: new THREE.Color(0x8c9ab2), fog: new THREE.Color(0.58, 0.65, 0.75), near: 30, far: 190, exp: 1.02, fill: 0.7, veil: 0.75, wet: 0.8 };
+  PRESETS.blizzard = { ...PRESETS.snownight, sun: 0.9, sunCol: new THREE.Color(0.58, 0.7, 1.0), sunDir: [-0.4, 0.6, 0.5], amb: 0.95, sky: new THREE.Color(0x6f86b8), gnd: new THREE.Color(0x56648a), fog: new THREE.Color(0.3, 0.375, 0.52), near: 8, far: 58, exp: 1.08, env: 0.12, lamps: 0.6, windows: 1, fill: 0.34, veil: 1, wet: 0.35 };
+  PRESETS.oldstorm = { ...PRESETS.blizzard, fog: new THREE.Color(0.34, 0.4, 0.52), near: 7, far: 46, lamps: 0, amb: 1.0, veil: 1, wet: 0.3 };
+  PRESETS.oldsunrise = { ...PRESETS.snowday, sun: 4.0, sunCol: new THREE.Color(1.0, 0.62, 0.34), sunDir: [0.3, 0.2, 0.9], amb: 1.15, sky: new THREE.Color(0xf4c6b0), gnd: new THREE.Color(0x9a94b4), fog: new THREE.Color(0.96, 0.74, 0.6), near: 34, far: 240, exp: 1.0, fill: 0.8, veil: 0.35, wet: 1.15 };
+  PRESETS.warmhall = { ...PRESETS.nightin, sun: 0.7, sunCol: new THREE.Color(0.55, 0.68, 1.0), sunDir: [-0.3, 0.5, -0.8], amb: 0.62, sky: new THREE.Color(0xf0cfa4), gnd: new THREE.Color(0x6a4a34), fog: new THREE.Color(0.2, 0.255, 0.37), near: 40, far: 160, exp: 1.08, env: 0.14, fill: 0.3, veil: 1, wet: 1.0 };
+  PRESETS.coldmorning = { ...PRESETS.hallday, sun: 3.4, sunCol: new THREE.Color(0.84, 0.92, 1.0), sunDir: [0.3, 0.44, 0.84], amb: 0.86, sky: new THREE.Color(0xc4d8f0), gnd: new THREE.Color(0x7c86a0), exp: 1.04, env: 0.26, fill: 0.42, wet: 1.0 };
+  PRESETS.finchnight = { ...PRESETS.nightin, sun: 2.6, sunCol: new THREE.Color(0.5, 0.64, 1.0), sunDir: [0.16, 0.44, -0.88], amb: 0.86, sky: new THREE.Color(0x8492c4), gnd: new THREE.Color(0x5a4a46), fog: new THREE.Color(0.16, 0.2, 0.3), near: 30, far: 120, exp: 1.12, env: 0.16, fill: 0.34, veil: 1, wet: 0.7 };
   for (const p of Object.values(PRESETS)) { p.env = p.env ?? (p.night > 0.5 ? 0.13 : 0.42); if (PBR) p.amb *= 0.78; }
   for (const [n, k] of Object.entries({ redsky: 1, redback: 1, redhall: 1, redgreat: 1, redpass: 1, redwood: 0.8, office: 1 })) PRESETS[n].meteors = k;             // burning meteors fall through the red sky (meteors.js)
   // volumetric light: how much the air catches the sun (vol) and the lamps (volLamp)
@@ -1541,7 +1572,7 @@ export async function init() {
     let cur = PRESETS[story.lighting?.preset || 'day'], prev = cur, u = 1;
     for (const k of lightKeys) if (k.t <= t) { prev = cur; cur = PRESETS[k.preset]; u = clamp01((t - k.t) / (k.d || 0.01)); }
     const L = (a, b) => lerp(a, b, smooth(u)), C = (a, b) => a.clone().lerp(b, smooth(u));
-    return { env: L(prev.env, cur.env), sunDir: cur.sunDir, fill: L(prev.fill ?? 1, cur.fill ?? 1), gold: L(prev.gold, cur.gold), veil: L(prev.veil || 0, cur.veil || 0), red: L(prev.red || 0, cur.red || 0), meteors: L(prev.meteors || 0, cur.meteors || 0), sunZ: cur.sunZ, vol: L(prev.vol, cur.vol), volD: cur.volD, volLamp: L(prev.volLamp, cur.volLamp), house: L(prev.house ?? 1, cur.house ?? 1), face: L(prev.face || 0, cur.face || 0), eye: cur.eye || prev.eye, night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist), memory: L(prev.memory, cur.memory) };
+    return { env: L(prev.env, cur.env), sunDir: cur.sunDir, fill: L(prev.fill ?? 1, cur.fill ?? 1), gold: L(prev.gold, cur.gold), veil: L(prev.veil || 0, cur.veil || 0), wet: L(prev.wet ?? 1, cur.wet ?? 1), red: L(prev.red || 0, cur.red || 0), meteors: L(prev.meteors || 0, cur.meteors || 0), sunZ: cur.sunZ, vol: L(prev.vol, cur.vol), volD: cur.volD, volLamp: L(prev.volLamp, cur.volLamp), house: L(prev.house ?? 1, cur.house ?? 1), face: L(prev.face || 0, cur.face || 0), eye: cur.eye || prev.eye, night: L(prev.night, cur.night), sun: L(prev.sun, cur.sun), sunCol: C(prev.sunCol, cur.sunCol), amb: L(prev.amb, cur.amb), sky: C(prev.sky, cur.sky), gnd: C(prev.gnd, cur.gnd), fog: C(prev.fog, cur.fog), near: L(prev.near, cur.near), far: L(prev.far, cur.far), exp: L(prev.exp, cur.exp), lamps: L(prev.lamps, cur.lamps), windows: L(prev.windows, cur.windows), spook: L(prev.spook, cur.spook), mist: L(prev.mist, cur.mist), memory: L(prev.memory, cur.memory) };
   }
 
   // ---- props: story.props {id: {model, pos:[x,y,z], yaw, scale, visible, colors, hover:{amp,freq}, flap:{amp,freq}, light}}
@@ -2248,6 +2279,8 @@ export async function init() {
     idle.forEach((l, i) => { l.visible = on.length + i < want; });
   }
 
+  // warm people melt the snow (preview/wet.js): spec.warm = radius, or from a moment on: {a: 'warm', actor, r}
+  const warmOnes = Object.keys(story.actors || {}).map((id) => ({ id, keys: story.actions.filter((a) => a.a === 'warm' && a.actor === id), r: story.actors[id].warm || 0 })).filter((w) => w.r || w.keys.length).map((w) => ({ get r() { return w.now; }, at: (tt) => { const k = w.keys.filter((q) => q.t <= tt).pop(); w.now = k ? k.r * clamp01((tt - k.t) / (k.d || 1.2)) : w.r; if (!(w.now > 0.05)) return null; const s = actorState(tracks[w.id], tt); return { x: s.x, z: s.z, h: s.h }; } }));
   const particles = createParticles(scene, story, { light: () => lt || {}, propWorld, burnWorld, actorState: (id, tt) => actorState(tracks[id], tt), scale: (id) => actors[id].scale || 1,
     head: (id) => { actors[id].head.updateWorldMatrix(true, false); return actors[id].head.matrixWorld; } },
     [...(map.particles || []), ...Object.entries(story.actors).flatMap(([id, s]) => (s.mist || []).map((m) => ({ ...m, at: { actor: id, ...m.at } })))]);   // mist that belongs to a character goes where they go
@@ -2582,6 +2615,7 @@ export async function init() {
     if (window.noDraw) { scene.updateMatrixWorld(true); return null; }   // overlap / state checks only need positions, not pictures
     const mk = window.PROF ? (n) => { renderer.getContext().finish(); const q = performance.now(); window.PROF[n] = (window.PROF[n] || 0) + q - window.PROF.t; window.PROF.t = q; } : null;   // tools/bench_frame.mjs
     mk && mk('move');
+    if (map.wet) updateWet(t, (map.wet.amount ?? 0.35) * (lt.wet ?? 1), map.wet.spots, warmOnes, map.wet.dry);
     particles.update(t, camera);
     if (meteors) meteors(t, camera, lt.meteors * metAt(t), lt.eye || [0, 0.5, 0.86]);
     if (PBR) {

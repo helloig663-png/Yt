@@ -37,7 +37,7 @@ def finch(young=False):
             L += [_p('torso', [0.2, 1.9, 0.05], [s * 0.6, 0.02, -0.73], rot=[0, 0, s * -4], c=[70, 104, 74]), _p('torso', [0.2, 2.0, 0.05], [s * 0.5, 0.04, 0.6], rot=[0, 0, s * 7], c=[70, 104, 74]), _p('torso', [0.21, 0.06, 1.38], [s * 0.6, 1.06, -0.06], c=[70, 104, 74]), _p('torso', [0.24, 0.16, 0.05], [s * 0.66, -0.74, -0.76], c=GOLD, shiny=True)]
         L += [_p('larm', [0.02, 0.34, 0.34], [-0.505, 0.28, 0], rot=[45, 0, 0], c=[60, 100, 150]), _p('larm', [0.03, 0.1, 0.5], [-0.505, 0.28, 0], c=[60, 100, 150])]                       # an old faded tattoo
     return {"name": "The stranger" if young else "Mr Finch", "role": "found a lost little girl in a blizzard and held her until sunrise" if young else "the old man across the street; nobody has hugged him in forty years, and he never shivers", "skin": skin, "faceStyle": "fyoung17" if young else "finch17",
-            "face": "smile", "hair": "finch_mane", "hairColor": hc, "shirt": {"style": "none"}, "pants": {"style": "pants", "color": JE}, "num": None, "layers": L, "armSpread": 0.12, "scale": 1.1}
+            "face": "smile", "hair": "finch_mane", "hairColor": hc, "shirt": {"style": "none"}, "pants": {"style": "pants", "color": JE}, "num": None, "layers": L, "armSpread": 0.12, "scale": 1.1, "warm": 5.2}   # warm: the snow melts round him (wet map)
 
 
 RED = [206, 40, 48]
@@ -50,7 +50,7 @@ girl = {"name": "A little girl, forty years ago", "role": "Ren's mom at six; los
         + [ring(leg, WHITE, -0.5, h=0.5, grow=-0.0) for leg in ('rleg', 'lleg')] + shoes([206, 50, 56], [120, 30, 36], h=0.3), "armSpread": 0.12, "scale": 0.72}
 SW = STRIPE([40, 60, 110], [250, 246, 236])
 teach = {"name": "The teacher", "role": "swims in January, because her husband hugs like a bear", "skin": [246, 206, 184], "faceStyle": "teach17", "face": "happy", "hair": "swim_cap", "hairColor": [170, 90, 50], "shirt": {"style": "tee", **SW}, "pants": {"style": "none"}, "num": None,
-         "layers": printed('teach', None, 0.8, [230, 70, 70], [230, 70, 70])[:-4] + sleeves(SW, 0.8, cuff=[230, 70, 70], cuff_h=0.12) + [ring(leg, c, y, h=h, grow=g) for leg in ('rleg', 'lleg') for c, y, h, g in (([40, 60, 110], 0.5, 0.96, 0.09), ([250, 246, 236], 0.62, 0.14, 0.11), ([250, 246, 236], 0.28, 0.14, 0.11), ([230, 70, 70], 0.0, 0.1, 0.13))] + [_p('torso', [0.5, 0.26, 0.1], [0, 0.72, -0.64], c=[230, 70, 70], shape='ball'), _p('torso', [0.2, 0.2, 0.14], [0, 0.72, -0.68], c=[250, 246, 236], shape='ball')], "armSpread": 0.1, "scale": 0.98}
+         "layers": printed('teach', None, 0.8, [230, 70, 70], [230, 70, 70])[:-4] + sleeves(SW, 0.8, cuff=[230, 70, 70], cuff_h=0.12) + [ring(leg, c, y, h=h, grow=g) for leg in ('rleg', 'lleg') for c, y, h, g in (([40, 60, 110], 0.5, 0.96, 0.09), ([250, 246, 236], 0.62, 0.14, 0.11), ([250, 246, 236], 0.28, 0.14, 0.11), ([230, 70, 70], 0.0, 0.1, 0.13))] + [_p('torso', [0.5, 0.26, 0.1], [0, 0.72, -0.64], c=[230, 70, 70], shape='ball'), _p('torso', [0.2, 0.2, 0.14], [0, 0.72, -0.68], c=[250, 246, 236], shape='ball')], "armSpread": 0.1, "scale": 0.98, "wet": 0.9}
 bear = {"name": "Her husband", "role": "hugs like a bear; looks a bit like one", "skin": [216, 160, 126], "faceStyle": "bear17", "face": "happy", "hair": "bear_hair", "hairColor": [112, 72, 44], "shirt": {"style": "tee", "color": [90, 150, 90]}, "pants": {"style": "pants", "color": [96, 78, 62]}, "num": None,
         "layers": [sc('bear17', 0, 'torso', [226, 122, 62])] + sleeves([226, 122, 62], 0.9, cuff=[250, 214, 160], cuff_h=0.14) + [_p('torso', [1.5, 1.36, 1.2], [0, -0.33, -0.8], c=WHITE, shape='drape', over={'ref': 'bear17', 'refI': 0}, img=IMG + 'bear_print.png')] + [_p(a, [1.236, 0.76, 1.236], [0, 1.05 - 0.38, 0], c=WHITE, img=IMG + 'bear_sleeve.png', solid=True) for a in ('rarm', 'larm')]
         + [_p(a, [0.94, 0.1, 0.94], [0, -0.3 - 0.22 * k, 0], c=[150, 100, 66]) for a in ('rarm', 'larm') for k in (0,)] + shorts([84, 96, 72], 1.1, [60, 70, 52]) + boot([120, 84, 60]), "armSpread": 0.24, "scale": 1.24}
@@ -81,7 +81,8 @@ def icy(spec, k):
     if k > 2:
         r['headColor'] = mix([245, 205, 48], 0.42); r['skin'] = mix(r['skin'], 0.3)
         for part, xs, y, z in (('head', (-0.26, -0.1, 0.06, 0.24), -0.66, -0.4), ('rarm', (-0.3, 0.0, 0.3), -1.12, -0.36), ('larm', (-0.3, 0.0, 0.3), -1.12, -0.36)):
-            r['layers'] += [_p(part, [0.1, 0.3 + 0.12 * (j % 2), 0.1], [x, y - 0.06 * (j % 2), z], c=[214, 238, 252], shape='ball', shiny=True) for j, x in enumerate(xs)]
+            r['layers'] += [_p(part, [0.1, 0.3 + 0.12 * (j % 2), 0.1], [x, y - 0.06 * (j % 2), z], c=[196, 228, 250], shape='ball', glass=True) for j, x in enumerate(xs)]
+    r['wet'] = 0.1 + 0.15 * k
     return r
 
 

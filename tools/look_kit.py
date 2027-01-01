@@ -16,6 +16,10 @@ What that switches on, and where it lives:
   PBR + shadow mapping  engine 'pbr'           normal, roughness and occlusion maps, reflecting metal, sun shadows + the two main lamps of a shot
   particle system       preview/particles.js   K.emit(type, at, ...) standing emitters; ps(t, d, type, at) in the story
   emissive lighting     engine emissiveBloom   'Neon' parts, flames, text with 'glow': they bloom and light what is round them
+  roughness maps        engine 'rough'         snow (dull powder, glinting grains), ice (skated, polished), skin, hair, cloth weave, gloss paint: nothing has one flat shine
+  wet map               preview/wet.js         K.save(wet={'amount': 0.34, 'spots': [[x, z, r, strength, y]], 'dry': [[x0, z0, x1, z1]]}): puddles, slush, runs down walls, mirrors the sky; the light's 'wet' scales it;
+                                                people: spec.wet 0..1 (soaked), spec.warm = radius (snow melts round them) or {a: 'warm', actor, r}
+  frost and ice glass   engine 'FrostGlass' (winter windows: frost flowers in the roughness map) and 'ClearIce' (icicles)
   glass transmission    engine 'Glass'         every Glass part bends and tints what is behind it; 'LeadGlass' for castle windows
   water shader          preview/water.js       'Water' (pools) and 'WaterFall' (falling sheets). Water and glass vanish when seen THROUGH a glass pane: never film them through a window
   volumetric light      preview/volumetric.js  beams through windows, doors and branches, glow round lamps; {a: 'vol', t, d, k} in the story turns it up or down
@@ -218,7 +222,7 @@ class Kit:
             if f['kind'] == 'fallen':
                 (x, z), r = f['at'], f['r']
                 f['holes'] = [h for h in (footprint(p, f['y'] - 0.05) for p in self.parts) if h and h[0] < x + r and h[1] > x - r and h[2] < z + r and h[3] > z - r]
-        m = {'name': self.name, 'parts': self.parts, 'ambient': self.ambient, 'foliage': self.foliage, 'particles': self.particles, 'displace': displace, 'chunk': chunk, 'pbr': True, 'volumetric': True, **more}
+        m = {'name': self.name, 'parts': self.parts, 'ambient': self.ambient, 'foliage': self.foliage, 'particles': self.particles, 'displace': displace, 'chunk': chunk, 'pbr': True, 'rough': True, 'volumetric': True, **more}
         path = path or os.path.join(ROOT, 'shared', 'maps', self.name + '.json')
         json.dump(m, open(path, 'w'), separators=(',', ':'))
         print('wrote', os.path.relpath(path, ROOT), len(self.parts), 'parts,', len(self.foliage), 'foliage groups,', len(self.particles), 'emitters')

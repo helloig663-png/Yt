@@ -54,8 +54,8 @@ def snowkit(name, seed, size=(700, 700)):
     return K, R, heap, cap, ground, pine, oak
 
 
-def finish(K):
-    print('flush faces pushed apart:', fix_zfighting(K.parts, verbose=False)); K.save(displace=0.1)
+def finish(K, wet=0.34, spots=(), dry=()):
+    print('flush faces pushed apart:', fix_zfighting(K.parts, verbose=False)); K.save(displace=0.1, wet={'amount': wet, 'spots': [list(s) for s in spots], 'dry': [list(d) for d in dry]})
 
 
 def fence(K, cap, x0, x1, z, c=(244, 240, 232)):
@@ -78,12 +78,16 @@ def cottage(K, R, cap, heap, x, side, wall, roof, door, seed, open_door=False, g
         for k in range(13):
             K.add('Ball', (2.5, 0.95 + 0.3 * (k % 3), 1.7), (-X - 0.9 + k * (2 * X + 1.8) / 12, T - 0.12, zc + s * (run + 0.1)), SNOW, 'Snow', name='EaveSnow')
         for k in range(34):
-            h = 0.4 + 1.1 * abs(sin(k * 1.9 + seed)); K.add('Cone', (h, 0.22, 0.22), (-X - 0.8 + k * (2 * X + 1.6) / 33, T - 0.5 - h / 2, zc + s * (run + 0.42)), ICE, 'Ice', rot=(0, 0, -90), name='Icicle')
+            h = 0.4 + 1.1 * abs(sin(k * 1.9 + seed)); K.add('Cone', (h, 0.22, 0.22), (-X - 0.8 + k * (2 * X + 1.6) / 33, T - 0.5 - h / 2, zc + s * (run + 0.42)), ICE, 'ClearIce', rot=(0, 0, -90), name='Icicle', transp=0.5, noShadow=True)
     K.add('Cylinder', (2 * X + 2.6, 1.5, 1.5), (0, T + rise + 0.36, zc), SNOW, 'Snow', name='RidgeSnow')
     K.add('Block', (2.2, 5.6, 2.2), (6.4, T + rise + 0.4, zc - 3.2), (150, 90, 72), 'Brick', name='Chimney'); cap(6.4, T + rise + 3.3, zc - 3.2, 2.1, 1.2)
     for wx in (-6.4, 6.4):
         K.add('Block', (5.0, 0.3, 1.0), (wx, 3.55, Z1 + 0.7), WHITE, name='WindowBoard'); K.add('Ball', (5.2, 0.6, 1.1), (wx, 3.8, Z1 + 0.72), SNOW, 'Snow', name='SillSnow')
-        if glow: K.add('Block', (4.3, 4.7, 0.05), (wx, 6.0, Z1 + 0.27), glow, 'Neon', name='WindowGlow', noShadow=True, light={'color': list(glow), 'i': 9, 'r': 15})
+        K.add('Block', (4.3, 4.7, 0.05), (wx, 6.0, Z1 + 0.27), glow or (30, 38, 56), 'Neon' if glow else 'SmoothPlastic', name='WindowGlow', noShadow=True, **({'light': {'color': list(glow), 'i': 9, 'r': 15}} if glow else {}))
+        for s in (-1, 1): K.add('Block', (1.0, 4.5, 0.08), (wx + s * 1.62, 6.0, Z1 + 0.36), (214, 96, 84) if glow else (70, 84, 84), 'Fabric', name='Curtain')
+        K.add('Block', (4.3, 0.7, 0.1), (wx, 7.95, Z1 + 0.38), (230, 120, 100) if glow else (80, 94, 92), 'Fabric', name='Curtain'); K.add('Block', (4.3, 4.7, 0.06), (wx, 6.0, Z1 + 0.5), (224, 236, 246), 'FrostGlass', name='FrostPane', transp=0.85, noShadow=True)      # curtains behind a real, frosty pane
+        for s in (-1, 1): K.add('Block', (0.3, 5.1, 0.34), (wx + s * 2.2, 6.0, Z1 + 0.42), WHITE, name='WindowFrame'); K.add('Block', (4.7, 0.3, 0.34), (wx, 6.0 + s * 2.4, Z1 + 0.42), WHITE, name='WindowFrame')
+        K.add('Block', (0.16, 4.7, 0.16), (wx, 6.0, Z1 + 0.58), WHITE, name='WindowBar'); K.add('Block', (4.3, 0.16, 0.16), (wx, 6.1, Z1 + 0.59), WHITE, name='WindowBar')
     for q in range(9):
         a = -X + 1.5 + q * (2 * X - 3) / 8
         if abs(a) > 3.4: heap(a, Z1 + 1.5, 0.62, 0.0, 0, 0.9)
@@ -163,7 +167,7 @@ def inside():
     for z, h in ((Z + 0.2, [wn]), (-Z - 0.2, [])): wall_x(ox - X, ox + X, 0, 3.2, z, 0.4, WL, 'SmoothPlastic', h, name='WallLow'); wall_x(ox - X, ox + X, 3.2, H, z, 0.4, W, 'SmoothPlastic', h, name='Wall')
     for s in (-1, 1): wall_z(-Z, Z, 0, 3.2, ox + s * (X + 0.2), 0.4, WL, name='WallLow'); wall_z(-Z, Z, 3.2, H, ox + s * (X + 0.2), 0.4, W, name='Wall')
     win(ox + 1.6, 6.2, Z + 0.2, 6.0, 4.8, 0, nx=3, ny=2); B((2 * X + 1, 0.4, 2 * Z + 1), (ox, H + 0.2, 0), (240, 246, 250), name='Ceiling')
-    for k in range(9): K.add('Cone', (0.5 + 0.5 * abs(sin(k * 2.1)), 0.16, 0.16), (ox - 1.0 + 0.62 * k, 8.4 - (0.5 + 0.5 * abs(sin(k * 2.1))) / 2, Z + 0.6), ICE, 'Ice', rot=(0, 0, -90), name='Icicle')
+    for k in range(9): K.add('Cone', (0.5 + 0.5 * abs(sin(k * 2.1)), 0.16, 0.16), (ox - 1.0 + 0.62 * k, 8.4 - (0.5 + 0.5 * abs(sin(k * 2.1))) / 2, Z + 0.6), ICE, 'ClearIce', rot=(0, 0, -90), name='Icicle', transp=0.5, noShadow=True)
     bx = ox - 4.4                                                              # the bed along the -X wall, its foot to -Z
     B((4.0, 0.6, 8.0), (bx, 1.0, 2.6), (206, 70, 60), 'Wood', name='BedFrame'); B((3.8, 0.8, 7.7), (bx, 1.6, 2.6), WHITE, 'Fabric', name='Mattress'); B((3.9, 0.44, 4.9), (bx, 2.06, 1.2), (70, 120, 190), 'Fabric', name='Blanket'); [B((3.92, 0.46, 0.5), (bx, 2.06, z), (250, 206, 80), 'Fabric', name='BlanketStripe') for z in (-0.4, 1.4, 3.0)]; K.add('Ball', (3.0, 0.9, 1.7), (bx, 2.3, 5.4), WHITE, 'Fabric', name='Pillow')
     B((4.1, 3.6, 0.3), (bx, 2.0, 6.7), (206, 70, 60), 'Wood', name='BedBoard'); B((4.1, 2.2, 0.3), (bx, 1.3, -1.5), (206, 70, 60), 'Wood', name='BedBoard'); [K.add('Ball', (0.5, 0.5, 0.5), (bx + s * 1.9, y, z), GOLD, name='BedKnob') for s in (-1, 1) for y, z in ((3.9, 6.7), (2.5, -1.5))]
@@ -192,13 +196,13 @@ def inside():
         y = 0.45 + 0.9 * r
         for a, b in ([(ox - 12, ox - 4.3), (ox + 4.3, ox + 12)] if 2.1 < y < 7.9 else [(ox - 12, ox + 12)]): B((b - a + 0.03 * (r % 4), 0.98, 0.14), ((a + b) / 2, y, -Z - 0.52 + 0.03 * (r % 2)), [v * (0.95 + 0.03 * (r % 3)) for v in (112, 128, 100)], 'Wood', rot=(5, 0, 0), name='Siding')
     for k in range(11): K.add('Ball', (2.7, 1.0 + 0.3 * (k % 3), 2.2), (ox - 11.5 + 2.3 * k, 10.7, -Z - 1.0), SNOW, 'Snow', name='EaveSnow')
-    for k in range(38): h = 0.4 + 0.9 * abs(sin(k * 1.9)); K.add('Cone', (h, 0.2, 0.2), (ox - 11.4 + 0.62 * k, 10.3 - h / 2, -Z - 1.5), ICE, 'Ice', rot=(0, 0, -90), name='Icicle')
+    for k in range(38): h = 0.4 + 0.9 * abs(sin(k * 1.9)); K.add('Cone', (h, 0.2, 0.2), (ox - 11.4 + 0.62 * k, 10.3 - h / 2, -Z - 1.5), ICE, 'ClearIce', rot=(0, 0, -90), name='Icicle', transp=0.5, noShadow=True)
     B((8.8, 0.3, 0.9), (ox, 2.25, -Z - 0.7), (150, 112, 82), 'Wood', name='WindowBoard'); K.add('Ball', (8.8, 0.5, 1.0), (ox, 2.44, -Z - 0.8), SNOW, 'Snow', name='SillSnow')
     ground([ox - 40, ox + 40, -60, -8.6], 0.5, flat=[(ox, -11, 4)], seed_=9); [heap(ox + x, z, s, 0, 0) for x, z, s in ((-7, -9.6, 1.0), (7.4, -9.8, 1.1), (-8, -16, 1.5), (9, -17, 1.4), (0, -20, 1.5))]; fence(K, cap, ox - 20, ox + 20, -16.6, (150, 112, 82))
     for x, z, s in ((-12, -22, 1.2), (13, -24, 1.3), (-2, -30, 1.5), (22, -32, 1.6), (-24, -34, 1.6)): pine(ox + x, z, s)
     for x, z, s in ((50, 20, 1.2), (62, 24, 1.4), (72, 20, 1.2), (57, 32, 1.6)): pine(x, z, s)
     ground([30, 92, 7.8, 60], 0.6, seed_=12)
-    finish(K)
+    finish(K, 0.34, [(-0.1, -5.7, 2.5, 1.0), (0.4, -2.6, 1.7, 0.8), (61.6, 6.4, 1.5, 0.9), (127.6, 0.0, 1.9, 1.0), (121.0, -7.2, 1.3, 0.8)], [(-7, -7.6, 7, 7.6), (52.4, -7.6, 67.6, 7.6), (110.4, -8.5, 129.6, 8.6)])
 
 
 def s15_lamp(K, x, y0, z, c=(255, 214, 150)):
@@ -216,7 +220,7 @@ def wild():
             a0 = k * math.tau / n; r = (r0 + r1) / 2; w = 2 * r1 * math.tan(math.pi / n) + 0.05; B((r1 - r0 + 0.06, 0.4, w), (hx + r * cos(a0), 0.0 + 0.005 * (k % 3) + 0.018 * ring_, hz + r * sin(a0)), [v * (0.97 + 0.015 * (k % 3)) for v in ICE], 'Ice', rot=(0, -math.degrees(a0), 0), name='LakeIce', flat=True)
     K.pool(hx, hz, 8.0, -0.06)
     for k in range(18): a = k * math.tau / 18; K.add('Ball', (1.5, 0.6 + 0.2 * (k % 3), 1.0), (hx + 3.7 * cos(a), 0.28, hz + 3.7 * sin(a)), SNOW, 'Snow', rot=(0, 90 - math.degrees(a), 0), name='HoleRim')
-    for k in range(7): a = k * 0.9 + 0.4; B((1.5 + 0.4 * (k % 2), 0.22, 1.0), (hx + 1.9 * cos(a) * (0.6 + 0.4 * (k % 2)), 0.06, hz + 2.2 * sin(a)), ICE, 'Ice', rot=(3, 50 * k, 2), name='Floe', flat=True) if k in (0, 3, 5) else None
+    for k in range(7): a = k * 0.9 + 0.4; B((1.5 + 0.4 * (k % 2), 0.22, 1.0), (hx + 1.9 * cos(a) * (0.6 + 0.4 * (k % 2)), 0.06, hz + 2.2 * sin(a)), ICE, 'ClearIce', rot=(3, 50 * k, 2), name='Floe', flat=True, transp=0.5) if k in (0, 3, 5) else None
     for s in (-1, 1): K.vcyl(hx + 3.9 + 0.0, 0.1, hz + s * 0.7, 3.4, 0.16, STEEL, 'Metal', name='Ladder')
     for y in (0.8, 1.7, 2.6): K.add('Cylinder', (1.4, 0.14, 0.14), (hx + 3.9, y, hz), STEEL, 'Metal', rot=(0, 90, 0), name='Rung')
     B((3.2, 2.2, 0.2), (hx - 6.4, 3.0, hz + 5.4), (214, 60, 56), 'Wood', rot=(0, 20, 0), name='SwimSign'); K.vcyl(hx - 6.4, 0.2, hz + 5.5, 2.4, 0.3, WAL, 'Wood', name='SignPost'); B((3.0, 2.0, 0.01), (hx - 6.4 + 0.115 * sin(rad(-20)), 3.0, hz + 5.4 - 0.115 * cos(rad(20))), (214, 60, 56), rot=(0, 20, 0), name='SignText', transp=1, noShadow=True, text={'text': 'SWIMMING\nJAN - DEC', 'color': [255, 250, 240], 'bg': None, 'size': 110, 'res': 512})
@@ -251,10 +255,10 @@ def school():
     B((72, 0.6, 26), (0, 14.8, Z + 13), SNOW, 'Snow', name='SchoolRoof')
     for a, b, p, q in wins: win((a + b) / 2, (p + q) / 2, Z, b - a, q - p, 0, nx=2, ny=3); B((b - a, q - p, 0.1), ((a + b) / 2, (p + q) / 2, Z + 0.7), (255, 224, 170), 'Neon', name='ClassLight', noShadow=True); K.add('Ball', (b - a + 1.0, 0.6, 1.2), ((a + b) / 2, p - 0.05, Z - 0.6), SNOW, 'Snow', name='SillSnow')
     for s in (-1, 1):
-        B((3.8, 9.2, 0.24), (s * 2.0, 4.7, Z + 0.3), (54, 104, 150), name='SchoolDoor'); B((2.4, 4.0, 0.3), (s * 2.0, 6.4, Z + 0.28), (255, 226, 180), 'Neon', name='DoorPane', noShadow=True); K.vcyl(s * 0.5, 3.6, Z + 0.05, 1.4, 0.16, STEEL, 'Metal', name='PullBar'); K.vcyl(s * 5.6, 0.2, Z - 3.2, 10.6, 1.0, WHITE, name='Column'); cap(s * 5.6, 0.4, Z - 3.2, 1.0, 0.7)
+        B((3.8, 9.2, 0.24), (s * 2.0, 4.7, Z + 0.3), (54, 104, 150), name='SchoolDoor'); B((2.4, 4.0, 0.3), (s * 2.0, 6.4, Z + 0.28), (255, 226, 180), 'Neon', name='DoorPane', noShadow=True); B((2.4, 4.0, 0.06), (s * 2.0, 6.4, Z + 0.05), (224, 236, 246), 'FrostGlass', name='DoorGlass', transp=0.85, noShadow=True); K.vcyl(s * 0.5, 3.6, Z + 0.05, 1.4, 0.16, STEEL, 'Metal', name='PullBar'); K.vcyl(s * 5.6, 0.2, Z - 3.2, 10.6, 1.0, WHITE, name='Column'); cap(s * 5.6, 0.4, Z - 3.2, 1.0, 0.7)
     B((14.4, 1.0, 5.4), (0, 11.2, Z - 2.4), WHITE, name='Porch'); K.add('Ball', (15.4, 1.5, 6.5), (0, 11.75, Z - 2.4), SNOW, 'Snow', name='PorchSnow'); sign('SUNNY HILL SCHOOL', 0, 13.7, Z - 0.6, 13.0, 1.7, 0, (250, 246, 230), (54, 84, 120), 120, res=1024)
     for k in range(3): B((13 - 1.2 * k, 0.3, 5.4 - 1.1 * k), (0, 0.15 + 0.28 * k, Z - 2.3 + 0.5 * k), (190, 188, 190), 'Concrete', name='SchoolStep', flat=True)
-    for k in range(30): h = 0.4 + 0.9 * abs(sin(k * 1.7)); K.add('Cone', (h, 0.2, 0.2), (-7 + k * 0.48, 10.7 - h / 2, Z - 5.0), ICE, 'Ice', rot=(0, 0, -90), name='Icicle')
+    for k in range(30): h = 0.4 + 0.9 * abs(sin(k * 1.7)); K.add('Cone', (h, 0.2, 0.2), (-7 + k * 0.48, 10.7 - h / 2, Z - 5.0), ICE, 'ClearIce', rot=(0, 0, -90), name='Icicle', transp=0.5, noShadow=True)
     K.vcyl(-13, 0, 4, 17, 0.36, STEEL, 'Metal', name='FlagPole'); [B((1.6, 2.6, 0.1), (-11.9 + 1.5 * k, 15.0 - 0.1 * k, 4 + 0.24 * sin(k * 1.4)), (206, 50, 56) if k % 2 else (250, 246, 236), 'Fabric', rot=(0, 18 * cos(k * 1.4), 0), name='Flag') for k in range(3)]
     # the yellow bus
     bx, bz = 19.0, -19.6; Y = (250, 190, 50)
