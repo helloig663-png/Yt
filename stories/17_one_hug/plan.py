@@ -259,7 +259,7 @@ shot("S44b and he didn't let go (round them, snow everywhere)", t, cam([3.0, 4.2
 # ================================================================ 45-46. "I've got you, kid," said Mr. Finch. "I've done this before."
 t = S(45) - 0.05
 storm(t, E(46) - t + 0.4); face(t, 'finch', 'smile'); move(t, 'finch', 4, 0.2, neckY=0.3, neckX=-0.15); talk(S(45), 'finch', W(45, 'said') - S(45) - 0.06); lit(t, 'glow', [1.2, 4.9, -8.6])
-shot('S45 "I\'ve got you, kid," (his face over the boy\'s)', t, cam([2.2, 4.8, -5.4], [-0.1, 3.9, -12.6]), cam([1.6, 4.6, -6.2], [-0.1, 4.0, -12.6]), fov=(40, 36), ease='in', **STR)
+shot('S45 "I\'ve got you, kid," (his face over the boy\'s)', t, cam([5.2, 4.9, -7.0], [0.5, 4.0, -12.6]), cam([4.5, 4.7, -7.6], [0.45, 4.1, -12.6]), fov=(42, 38), ease='in', **STR)
 t = S(46) - 0.05
 talk(S(46), 'finch', E(46) - S(46)); face(t, 'finch', 'sad'); move(t, 'finch', 3, 0.25, neckX=0.05, neckY=0.2)
 shot('S46 "I\'ve done this before." (he looks far away)', t, cam([-2.4, 4.6, -6.0], [-0.2, 4.1, -12.8]), cam([-1.8, 4.5, -6.8], [-0.2, 4.2, -12.8]), fov=(40, 35), ease='in', **STR)
@@ -298,7 +298,7 @@ shot('S51c and her hug ran out (she sinks into the snow)', t, cam([-4.2, 2.8, 29
 
 # ================================================================ 52-54. A stranger found her, and he held her until the sun came up. She hugged him back so hard that she left a mitten in his hand. She never learned his name.
 t = S(52) - 0.05; th = W(52, 'her') - 0.02; tu = W(52, 'until') - 0.05
-clear(t); kneel(t, 'girl', -1.2, 297.2, 20, 0.3, 'sleep', rSx=0.3, lSx=0.3, neckX=-0.35); heart(t, 'out', 'girl'); put(t, 'fyoung', 1.6, 304.6, 20, 0, 'shock'); glide(t, th - t, 'fyoung', lambda u: (1.7 - 1.8 * u, 304.6 - 4.4 * u, 20, 0)); gait(t, th - t, 'fyoung', 8, 0.6); heart(t, 'full', 'fyoung'); lit(t, 'glow', [0.4, 4.2, 299.6]); [fx(t + 0.35 * k_, 'stomp') for k_ in range(3)]
+clear(t); kneel(t, 'girl', -1.2, 297.2, 20, 0.3, 'sleep', rSx=0.3, lSx=0.3, neckX=-0.35); heart(t, 'out', 'girl'); put(t, 'fyoung', 1.6, 304.6, 20, 0, 'shock'); glide(t, th - t, 'fyoung', lambda u: (1.7 - 1.8 * u, 304.6 - 4.4 * u, 20, 0)); gait(t, th - t, 'fyoung', 8, 0.6); heart(t, 'full', 'fyoung'); lit(t, 'glow', [-1.7, 5.2, 297.0]); [fx(t + 0.35 * k_, 'stomp') for k_ in range(3)]
 shot('S52 A stranger found her, (out of the white, a big man in a tank top)', t, cam([-5.0, 2.6, 291.6], [-0.2, 3.0, 300.4]), cam([-4.6, 2.9, 292.2], [-0.4, 3.0, 300.0]), fov=(54, 50), ease='drift', **WLD)
 
 
@@ -335,7 +335,7 @@ shot('S56 He lived across the street (from her door straight over to his)', t, c
 
 # ================================================================ 57-61. "You got tall," said Mr. Finch. Mom didn't say anything. She just hugged him. It took eleven minutes. I counted.
 t = S(57) - 0.05; HXX, HZZ = 0.1, -3.2
-clear(t); light(t, 'warmhall'); hall(t, 0, False); put(t, 'finch', -1.1, -4.0, 232, 0, 'smile', neckY=-0.6); heart(t, 'full', 'finch'); put(t, 'mom', 1.5, -2.2, 52, 0, 'cry', lSx=0.9, rSx=0.3, neckY=-0.7); attach(t, 'mit', 'mom', 'lhand', (0, -0.8, -0.58), (-58, 0, 0), 1.2); talk(S(57), 'finch', W(57, 'said') - S(57) - 0.05); tears(t + 0.3, 1.2, 'mom')
+clear(t); light(t, 'warmhall'); hall(t, 0, False); put(t, 'finch', -1.1, -4.0, 232, 0, 'smile', neckY=-0.6); heart(t, 'full', 'finch'); put(t, 'mom', 1.5, -2.2, 52, 0, 'cry', lSx=0.9, rSx=0.3, neckY=-0.7); attach(t, 'mit', 'mom', 'lhand', (0, -0.8, -0.58), (-58, 0, 0), 1.2); talk(S(57), 'finch', W(57, 'said') - S(57) - 0.05); tears(t + 0.3, 1.2, 'mom'); lit(t, 'soft', [-3.4, 6.2, -0.6])      # (a little light on the dark side of his hair)
 shot('S57 "You got tall," (his eyes are wet too)', t, cam([0.0, 5.4, 3.4], A('finch', 4.6)), cam([-0.2, 5.3, 2.6], A('finch', 4.7)), fov=(40, 36), ease='in', **INS)
 t = S(58) - 0.05
 face(t, 'finch', 'smile'); tears(t, 1.3, 'mom', big=1.3); shake(t, 'mom', 1.2, 'neckX', 0.07, -0.1); fx(t, 'sob')

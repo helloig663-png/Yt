@@ -56,7 +56,7 @@ def crown(S, top, y0, n=20, a0=60, w=0.17, drop=0.0, r=0.1):
 
 def finch():
     S = Sculpt(res=0.024, seed=3, k=0.02)
-    S.cap(line(0.46, 0.02, -0.46, f=38, sb=60), th=0.05); S.blob([0, 0.5, 0.08], [1.42, 0.8, 1.42]); crown(S, (0, 0.92, 0.1), 0.06, a0=74)
+    S.cap(line(0.46, 0.02, -0.46, f=38, sb=60), th=0.05); S.blob([0, 0.5, 0.08], [1.42, 0.8, 1.42]); crown(S, (0, 0.92, 0.1), 0.06, a0=74); [S.blob([q * 0.42, 0.56, -0.1], [0.44, 0.5, 0.84]) for q in (-1, 1)]      # (filled: a gap was left between the waves and the sides, black in close-ups)
     for k in range(9):                                                         # waves combed back from the forehead
         x = -0.46 + 0.115 * k; b = 0.05 * math.cos(k * 1.7)
         S.clump([('xyz', x * 0.9, 0.44 + 0.1 * (1 - (x / 0.55) ** 2), -0.58 + 0.34 * x * x), ('xyz', x, 0.82 - 0.4 * x * x + b, -0.5), ('xyz', x * 1.06, 0.86 - 0.42 * x * x - b, -0.1), ('xyz', x * 0.98, 0.7 - 0.36 * x * x, 0.34), ('xyz', x * 0.92, 0.42, 0.56), ('xyz', x * 0.86, 0.06, 0.64)], 0.17, 0.12, hug=False, root=0.6, tip=0.5, belly=0.45, ridges=3, groove=0.2, out=[0, 1, -0.1])

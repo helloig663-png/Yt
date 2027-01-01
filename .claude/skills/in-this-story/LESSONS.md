@@ -856,3 +856,13 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Two people hugging: camera at the side, both heads turned a little to the lens; from the front one head hides the other.
 - User: "Can you make their shirt more interesting?" Plain one-colour T-shirts are boring: from the start give every person a printed shirt that says who they are (`stories/17_one_hug/shirts.py`; `printed()` in its cast.py; engine: `img` + `solid` for a whole shirt, shape `drape` for a print on a round belly). Ren and approved outfits stay as they are.
 - User saw prop names without props: send the prop sheet big, one picture per prop (`props_big.py`), under a new file name whenever a sheet was fixed.
+
+### Story 17, the video stage
+- **Look at the finished frames at full size, not only at the test sheets.** Found only there: black nicks in Mr Finch's hair (thin webs between strands with normals pointing inwards, `fix_normals.py`; a square
+  strand end pressed back in), a shovel blade touching the lower arm (the shaft was too short: a tool needs at least 0.9 studs between the lower hand and its head), a character walking THROUGH a helper light (he flashes
+  orange, then goes dark: put the light on the camera's side of where he stops), a caption over the hero's sleeping face (move the camera round until the listener's head is at the edge, the speaker in the middle).
+- Test sheets have no captions: when a big face sits between 62 % and 72 % of the height, the word lands on it. Check that place on every close-up before the render.
+- Gliding people: end the glide 0.07 s before the cut and purge from t - 0.035, or they jump back for one frame at the cut.
+- Hugs with R6 arms: high arm ~2.1, low arm ~0.5, one face to the camera; whose face is hidden by an arm gets the other side. A carried kid is held upright against the chest (h 1.45), not lying across the arms.
+- Real glass blurs text drawn behind it (TV, stopwatch): no glass there. Wet map: weak mirror (fresnel) and only a little darkening, or people look dirty.
+- A full render of 4,000 frames takes ~95 min here: fix everything that can be seen on sheets first, then re-render single shots with `render.py S17 S45`.
