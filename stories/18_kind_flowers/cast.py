@@ -112,7 +112,7 @@ def dino():
     return person('The dino kid', 'a neighbour', [246, 206, 176], 'dino18', 'bald', [120, 80, 50], L, 'laugh', 0.66, 0.16)
 
 
-ren_slip = copy.deepcopy(ren); ren_slip['layers'] = ren_slip.get('layers', []) + slippers([250, 250, 252], 'bunny', [226, 222, 232]); ren_slip['name'] = 'Ren in his slippers'
+ren_slip = copy.deepcopy(ren); ren_slip['layers'] = ren_slip.get('layers', []) + [{'on': leg, 'shape': 'mesh', 'ref': 'shark18' + leg[0], 'refI': k, 'size': [1, 1, 1], 'pos': [0, -0.012 if leg == 'rleg' else -0.019, 0], 'c': c, 'baked': 'cloth' if k not in (3, 4, 5, 7, 9) else None} for leg in ('rleg', 'lleg') for k, c in enumerate(([74, 128, 178], [240, 245, 250], [206, 62, 82], [255, 255, 250], [255, 255, 255], [22, 26, 34], [58, 104, 150], [255, 255, 255], [66, 104, 150], [250, 252, 255]))]      # sharks (shark_shoe.py); ren_slip['name'] = 'Ren in his slippers'
 MAIN = {'ren': ren, 'ren_slip': ren_slip, 'moss': moss(), 'moss_night': {**moss(), 'hair': 'moss_kind', 'face': 'smile'}, 'moss_sick': moss('sick'), 'moss_well': moss('well')}
 MORE = {'bell': bell(), 'bell_pj': bell(True), 'teach': teach(), 'teach_pj': teach(True), 'tim': tim(), 'tim_pj': tim(True)}
 TOWN = {'gran': gran(), 'gran_pj': gran(True), 'mail': mail(), 'mail_pj': mail(True), 'big': big(), 'big_pj': big(True), 'jog': jog(), 'jog_pj': jog(True), 'otto_pj': cap(), 'dino_pj': dino()}

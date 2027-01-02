@@ -166,7 +166,7 @@ shot('S22 I signed it too (he cannot look at it)', t, cam([-4.8, 5.0, -3.0], [0.
 # ================================================================ 22-23. That night, I couldn't sleep. I looked out of my window, and I saw flowers.
 t = S(22) - 0.06
 clear(t); light(t, 'kindbed'); grade(t, 'auto'); sit(t, 'ren_slip', -2.3, -1.0, 270, 2.25, 'confused', neckX=-0.15, rSx=0.2, lSx=0.2); face(t, 'ren_slip', 'sad'); shake(t + 0.5, 'ren_slip', 0.6, 'neckY', 0.2, 0, 5); fx(t, 'tick'); fx(t + 0.5, 'tick'); fx(t + 1.0, 'tick')
-shot("S23 That night, I couldn't sleep", t, cam([5.2, 5.6, 4.6], [-3.0, 3.6, -2.0]), cam([4.0, 5.2, 3.4], [-3.0, 3.7, -1.6]), fov=(60, 54), ease='drift', **INS)
+shot("S23 That night, I couldn't sleep", t, cam([4.7, 6.3, 4.7], [-1.8, 3.1, -1.3]), cam([3.8, 5.8, 3.7], [-1.8, 3.2, -1.2]), fov=(60, 56), ease='drift', **INS)
 t = S(23) - 0.02; tk = W(23, 'and') - 0.05
 clear(t); put(t, 'ren_slip', -0.95, 4.0, 180, 0, 'confused', rSx=1.0, lSx=1.0, rSz=-0.1, lSz=0.1); walk(t, 'ren_slip', -0.95, 4.8, 3.4); lit(t, 'moon', [-3.0, 7.4, 14.6]); face(tk - 0.25, 'ren_slip', 'shock'); fx(tk - 0.25, 'gasp'); fx(t, 'curtain')
 shot('S24 I looked out of my window, (his face behind the glass)', t, cam([0.4, 5.4, 16.0], [-0.6, 5.3, 5.4]), cam([-0.7, 5.0, 12.4], [-0.95, 4.85, 5.2]), fov=(40, 36), ease='in', **INS)
@@ -191,7 +191,7 @@ shot('S27d all the way down the road (to the one lit door)', t, cam([6, 4.6, -5.
 # ================================================================ 27-28. I followed them in my slippers, and they stopped at one door. His.
 t = S(27) - 0.05; tk = W(27, 'and') - 0.05
 clear(t); doors(t); night(t); put(t, 'ren_slip', 23.0, 1.0, 260, 0, 'neutral'); walk(t, 'ren_slip', 32.0, 3.4, 3.8); [fx(t + 0.3 * k_, 'step') for k_ in range(4)]
-shot('S28 I followed them in my slippers, (bunny ears flapping)', t, cam([28.2, 1.2, 4.6], A('ren_slip', 0.8)), cam([33.8, 1.3, 6.6], A('ren_slip', 0.9)), fov=(46, 48), ease='linear', **STR)
+shot('S28 I followed them in my slippers, (two grinning sharks)', t, cam([28.4, 3.1, 4.9], A('ren_slip', 0.35)), cam([34.2, 3.3, 7.0], A('ren_slip', 0.4)), fov=(42, 44), ease='linear', **STR)
 t = tk
 clear(t); doors(t, moss=180, sign=-5.2, lit_=True); night(t); put(t, 'ren_slip', 60.0, 2.6, 274, 0, 'shock', rSx=0.15, lSx=0.15); walk(t, 'ren_slip', 63.4, 2.4, 3.2); fx(W(27, 'stopped'), 'silence'); fx(W(27, 'one') - 0.04, 'thunk')
 shot('S28b and they stopped at one door', t, cam([51.4, 5.4, 3.6], [79.0, 4.0, -0.4]), cam([55.0, 5.0, 2.8], [80.0, 4.3, -0.6]), fov=(56, 48), ease='in', **STR)
@@ -294,7 +294,7 @@ clear(t); light(t, 'kindnight'); doors(t); put(t, 'ren_slip', 20.0, 0.6, 90, 0, 
 shot('S49 I ran to sixty-three doors', t, cam([12.6, 3.9, -3.4], A('ren_slip', 4.3)), cam([12.4 - 9.0 * d_, 3.9, -3.2], A('ren_slip', 4.3)), fov=(50, 48), ease='linear', **STR)
 t = tk; d_ = tf_ - t
 clear(t); doors(t); put(t, 'ren_slip', 16.0, -9.4, 0, 0, 'serious'); slung(t, 'ren_slip', 0.85); run(t, d_, 'ren_slip', lambda u: (16.0, -7.0 - 5.4 * u, 0, 0.1 * abs(math.sin(u * d_ * 12))), 12, arms=False); [fx(t + 0.24 * k_, 'step') for k_ in range(3)]
-shot('S49b in my slippers, (up the garden path)', t, cam([18.2, 1.3, -14.0], A('ren_slip', 1.1)), cam([18.0, 1.5, -18.0], A('ren_slip', 1.0)), fov=(46, 48), ease='linear', **STR)
+shot('S49b in my slippers, (up the garden path)', t, cam([18.4, 3.4, -13.6], A('ren_slip', 0.5)), cam([18.2, 3.6, -17.6], A('ren_slip', 0.5)), fov=(42, 44), ease='linear', **STR)
 SEQ = [(16, 'ft', 'tulip'), (48, 'fr', 'rose'), (-48, 'fc', 'cosmos')]; T3 = [tf_, tf_ + (S(49) - 0.05 - tf_) / 3, tf_ + 2 * (S(49) - 0.05 - tf_) / 3]
 for k_, (x_, p_, n_) in enumerate(SEQ):
     t = T3[k_]; clear(t); doors(t); kneel(t, 'ren_slip', x_ - 0.5, -15.4, 346, 0.2, 'serious', lSx=0.2, neckX=-0.3); pplace(t, p_, [x_ + 0.9, 0.8, -17.5], yaw=262, pitch=-70); reachfor(t, 0.3, 'ren_slip', 1, [x_ + 0.7, 1.5, -16.6], [x_ + 0.9, 2.6, -16.2]); pplace(t, 'se' if k_ == 2 else 'so', [x_ - 3.3 + 0.3, 0.2, -12.4], yaw=30, scale=0.8) if False else None; fx(t, 'pop'); fx(t + 0.02, 'whoosh'); stars(t, 0.5, [x_ + 0.8, 1.2, -17.0], 10, (0.5, 0.4, 0.4)); lit(t, 'gold', [x_ + 2.0, 4.4, -13.6])
@@ -335,7 +335,7 @@ fx(t, 'chime'); fx(t + 0.02, 'riser')
 shot('S57 Thousands', t, cam([-38.0, 21.0, 7.0], [30.0, 0.0, -1.0]), cam([-41.0, 25.0, 7.0], [30.0, 0.0, -1.0]), fov=(54, 56), ease='drift', **STR)
 t = S(56) - 0.04
 clear(t); doors(t); town(t, keep=lambda b: not (48 < b[0] < 62 and b[2] > 2.6)); trail(t, 'ren_slip', 58.0, 1.4, 51.0, 1.4, 2.6, 0, 'shock', per=(4, 6), spread=0.7, seed=91, size=1.05, lag=0.16); move(t, 'ren_slip', 2, 0.05, neckX=-0.5, neckY=0.3); [fx(t + 0.2 + 0.28 * k_, 'pop') for k_ in range(5)]; fx(t, 'grow'); stars(t, 1.7, [56.6, 0.9, 1.4], 30, (1.6, 0.5, 0.8))
-shot('S58 And they were all growing out of my footsteps (bunny slippers, pop, pop, pop)', t, cam([56.2, 1.8, 11.0], [58.2, 0.95, 1.4]), cam([51.8, 1.9, 11.0], [53.9, 0.95, 1.4]), fov=(30, 31), ease='linear', **STR)
+shot('S58 And they were all growing out of my footsteps (shark slippers, pop, pop, pop)', t, cam([56.2, 1.8, 11.0], [58.2, 0.95, 1.4]), cam([51.8, 1.9, 11.0], [53.9, 0.95, 1.4]), fov=(30, 31), ease='linear', **STR)
 
 # ================================================================ 57. One trail from every door, and every trail went to the same house.
 t = S(57) - 0.05; tk = W(57, 'and') - 0.06
