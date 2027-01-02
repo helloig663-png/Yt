@@ -125,7 +125,7 @@ shot('S16 he yelled at everyone (they run for it)', t, cam([45.8, 5.6, 1.0], [66
 
 # ================================================================ 16. And every single night, he walked out with a big black sack, and came back before sunrise.
 t = S(16) - 0.05; tk = W(16, 'he') - 0.05; tb_ = W(16, 'and', 0 if False else 1) - 0.05
-clear(t); light(t, 'kindnight'); grade(t, 'auto'); doors(t, moss=180, sign=-5.2, lit_=True); put(t, 'moss', 77.3, 0.0, 90, 0.4, 'angry', lSx=0.1); slung(t, 'moss'); fx(t, 'creak'); fx(t + 0.2, 'hoot'); walk(t + 0.5, 'moss', 75.9, 0.0, 2.2, h=0.4)
+clear(t); light(t, 'kindnight'); grade(t, 'auto'); doors(t, moss=180, sign=-5.2, lit_=True); put(t, 'moss', 77.3, 0.0, 90, 0.43, 'angry', lSx=0.1); slung(t, 'moss'); fx(t, 'creak'); fx(t + 0.2, 'hoot'); walk(t + 0.5, 'moss', 75.9, 0.0, 2.2, h=0.43)
 shot('S17 And every single night, (a door opens at the end of the street)', t, cam([56.0, 4.2, 2.0], [78.0, 4.8, -0.3]), cam([58.8, 4.2, 1.6], [78.0, 4.7, -0.2]), fov=(44, 40), ease='drift', **STR)
 t = tk
 clear(t); doors(t, moss=90); put(t, 'moss', 49.0, -3.2, 90, 0, 'angry', lSx=0.1); slung(t, 'moss'); walk(t, 'moss', 42.0, -3.2, 2.8); lit(t, 'moon', [40, 6, 1]); fx(t, 'step'); fx(t + 0.5, 'step'); fx(t + 1.0, 'step'); fx(t + 1.5, 'step'); petals(t + 0.7, 1.4, [47.6, 3.0, -2.8], 2, (0.2, 0.2, 0.2), (0.1, -1.2, 0), life=[1.3, 1.5])
@@ -235,7 +235,7 @@ clear(t); light(t, 'kindnight'); doors(t); AT_ = (7.0, 2.4); kneel(t, 'moss_nigh
 reachfor(t, tg_ - 0.1 - t, 'moss_night', 1, [5.3, 2.6, 1.2], [5.15, 1.5, 1.4]); hold(tg_ - 0.08, 'fr', 'moss_night', (0, -0.95, -0.35), (-90, 0, 0), 1.1); reachfor(tg_ - 0.1, 0.35, 'moss_night', 1, [5.15, 1.5, 1.4], [5.0, 2.5, 1.0]); reachfor(tg_ + 0.25, tw_ - tg_ - 0.42, 'moss_night', 1, [5.0, 2.5, 1.0]); fx(t, 'rustle'); fx(tg_ - 0.1, 'pop')
 shot('S37 And every night, he picked up every flower (one by one)', t, cam([-0.6, 3.0, -3.4], [6.0, 2.3, 2.2]), cam([0.4, 2.9, -2.8], [6.0, 2.4, 2.2]), fov=(50, 46), ease='drift', **STR)
 t = tw_
-clear(t); doors(t); trail(t, 'moss_night', 16.0, 0.8, 9.0, 0.8, 2.9, 6, 'scared', per=(3, 5), spread=0.7, seed=73, size=0.95); move(t + 0.15, 'moss_night', 2, 0.2, neckY=0.9, neckX=-0.1); [fx(t + 0.25 * k_, 'pop') for k_ in range(4)]
+clear(t); doors(t); trail(t, 'moss_night', 16.0, 0.8, 9.0, 0.8, 2.9, 6, 'scared', per=(3, 5), spread=0.7, seed=73, size=0.95); move(t, 'moss_night', 0.14, 0.01, rSx=0.15, rSz=0.0); move(t + 0.15, 'moss_night', 2, 0.2, neckY=0.9, neckX=-0.1); [fx(t + 0.25 * k_, 'pop') for k_ in range(4)]
 shot('S37b that grew behind him, (they pop up as fast as he walks)', t, cam([7.6, 3.4, -4.6], A('moss_night', 3.0)), cam([4.4, 3.3, -4.2], A('moss_night', 3.0)), fov=(52, 52), ease='linear', **STR)
 t = tn_
 clear(t); light(t, 'kinddawn'); doors(t); put(t, 'moss_night', 30.0, 0.8, 270, 0, 'smile'); slung(t, 'moss_night'); walk(t, 'moss_night', 37, 0.8, 2.8); move(t + 0.3, 'moss_night', 0.6, 0.15, neckY=0.8); fx(t, 'chime'); fx(t + 0.3, 'step'); fx(t + 0.8, 'step')
@@ -373,17 +373,17 @@ YARD = lambda x, z: abs(z) > 2.2
 def athome(t, f='sad', who_=True):
     """everybody in front of his house with something in the hands"""
     doors(t, moss=180); town(t); blo(t, Fl.meadow([67, 79, -9, 10], 130, seed=20, size=0.8, keep=YARD))
-    for w_, x_, z_, y_, g_, p_ in (('ren_slip', 75.2, -5.6, 226, 'happy', dict(rSx=0.3)), ('bell_pj', 73.2, 6.3, 246, 'happy', dict(rSx=1.0, lSx=1.0)), ('tim_pj', 72.9, -1.3, 268, 'happy', dict(rSx=1.3)), ('teach_pj', 69.0, -4.9, 270, 'happy', dict(rSx=1.2)), ('big_pj', 69.8, 1.1, 270, 'smile', dict(rSx=1.0, lSx=1.0)), ('gran_pj', 71.4, -8.2, 262, 'happy', dict(rSx=1.2)), ('dino_pj', 74.4, 2.7, 262, 'laugh', dict(rSx=2.3)), ('otto_pj', 69.2, 6.3, 258, 'smile', dict(rSx=1.2)), ('jog_pj', 65.4, 0.0, 270, 'happy', dict(rSx=1.2)), ('mail_pj', 60.9, -2.8, 270, 'smile', dict(rSx=1.2)), ('omar', 61.8, 2.0, 270, 'happy', {}), ('ida', 59.0, 0.2, 270, 'happy', {}), ('zuri', 58.4, -4.6, 270, 'happy', {}), ('finn', 58.6, 4.4, 270, 'smile', {}), ('mei', 56.0, -2.0, 270, 'smile', {}), ('jonah', 55.8, 2.2, 270, 'smile', {})): put(t, w_, x_, z_, y_, 0, g_, **p_)
+    for w_, x_, z_, y_, g_, p_ in (('ren_slip', 75.2, -5.6, 226, 'happy', dict(rSx=0.3)), ('bell_pj', 73.2, 6.3, 246, 'happy', dict(rSx=1.35, lSx=1.35, rSz=-0.42, lSz=0.42)), ('tim_pj', 72.9, -1.3, 268, 'happy', dict(rSx=1.3)), ('teach_pj', 69.0, -4.9, 270, 'happy', dict(rSx=1.2)), ('big_pj', 69.8, 1.1, 270, 'smile', dict(rSx=1.35, lSx=1.35, rSz=-0.3, lSz=0.3)), ('gran_pj', 71.4, -8.2, 262, 'happy', dict(rSx=1.2)), ('dino_pj', 74.4, 2.7, 262, 'laugh', dict(rSx=2.3)), ('otto_pj', 69.2, 6.3, 258, 'smile', dict(rSx=1.2)), ('jog_pj', 65.4, 0.0, 270, 'happy', dict(rSx=1.2)), ('mail_pj', 60.9, -2.8, 270, 'smile', dict(rSx=1.2)), ('omar', 61.8, 2.0, 270, 'happy', {}), ('ida', 59.0, 0.2, 270, 'happy', {}), ('zuri', 58.4, -4.6, 270, 'happy', {}), ('finn', 58.6, 4.4, 270, 'smile', {}), ('mei', 56.0, -2.0, 270, 'smile', {}), ('jonah', 55.8, 2.2, 270, 'smile', {})): put(t, w_, x_, z_, y_, 0, g_, **p_)
     for p_, w_ in (('ft', 'teach_pj'), ('fd', 'tim_pj'), ('fr', 'gran_pj'), ('fp', 'dino_pj'), ('fc', 'mail_pj'), ('fd2', 'jog_pj'), ('ft2', 'otto_pj')): hold(t, p_, w_)
-    hold(t, 'bl', 'big_pj', (-1.3, -1.4, -0.2), (-57, 0, 0), 0.7); hold(t, 'bowl', 'bell_pj', (-1.2, -1.3, -0.3), (-57, 0, 0), 1.1)
+    attach(t, 'bl', 'big_pj', 'torso', (0, 0.67, -1.5), (0, 0, 0), 0.85); attach(t, 'bowl', 'bell_pj', 'torso', (0, 0.69, -1.5), (0, 0, 0), 1.6)      # lying on both hands
     if who_: put(t, 'moss_well', 76.7, 0.0, 91, 0.5, f); attach(t, 'band', 'moss_well', 'head', (0, 0, 0), (0, 0, 0), 1.0)
 t = S(63) - 0.05; tw_ = W(63, 'with') - 0.06; tb_ = W(63, 'blankets') - 0.14; to_ = W(63, 'one') - 0.1
 clear(t); light(t, 'kindmorn'); grade(t, 'auto'); athome(t, 'shock'); fx(t, 'chime'); fx(t + 0.6, 'knock_soft'); petals(t, 2.2, [70, 7, 0], 24, (6, 1.5, 6))
 shot('S65 That morning, sixty-three people stood at his door, (the whole town)', t, cam([78.2, 9.6, 8.4], [64.0, 2.4, -0.6]), cam([78.0, 12.0, 3.4], [62.0, 1.0, 0.0]), fov=(58, 62), ease='drift', **STR)
 t = tw_
-clear(t); athome(t, who_=False); place(t, 'ren_slip', OFF[0], OFF[1], 0); fx(t, 'pop'); ps(t, 1.4, 'steam', [74.9, 3.6, 5.8], n=14, size=[0.2, 0.8]); shot('S66 with soup,', t, cam([77.6, 5.5, 7.4], [73.6, 3.3, 7.8]), cam([77.4, 5.4, 7.4], [73.6, 3.3, 7.8]), fov=(68, 66), ease='drift', **STR)
+clear(t); athome(t, who_=False); place(t, 'ren_slip', OFF[0], OFF[1], 0); fx(t, 'pop'); ps(t, 1.4, 'steam', [74.9, 3.6, 5.8], n=14, size=[0.2, 0.8]); shot('S66 with soup,', t, cam([77.4, 7.5, 7.9], [73.5, 3.7, 6.4]), cam([77.1, 7.3, 7.8], [73.5, 3.8, 6.4]), fov=(64, 62), ease='drift', **STR)
 t = tb_
-place(t, 'dino_pj', OFF[0], OFF[1], 0); hide(t, 'fp'); place(t, 'tim_pj', OFF[0], OFF[1], 0); hide(t, 'fd'); fx(t, 'pop'); shot('S66b and blankets,', t, cam([76.4, 5.2, 0.4], [69.8, 3.5, 1.0]), cam([75.8, 5.1, 0.4], [69.8, 3.5, 1.0]), fov=(54, 51), ease='drift', **STR)
+place(t, 'dino_pj', OFF[0], OFF[1], 0); hide(t, 'fp'); place(t, 'tim_pj', OFF[0], OFF[1], 0); hide(t, 'fd'); fx(t, 'pop'); shot('S66b and blankets,', t, cam([76.2, 7.2, 0.5], [70.0, 3.7, 1.0]), cam([75.7, 7.0, 0.5], [70.0, 3.8, 1.0]), fov=(54, 51), ease='drift', **STR)
 t = to_
 clear(t); doors(t, moss=180); town(t); blo(t, Fl.meadow([64, 79, -9, 10], 90, seed=20, size=0.8, keep=YARD))
 for k_, (w_, p_, z_, x_) in enumerate((('gran_pj', 'fr', 3.4, 69.6), ('tim_pj', 'fd', -0.4, 69.9), ('teach_pj', 'ft', -4.4, 69.4), ('mail_pj', 'fc', -8.8, 69.8))): put(t, w_, x_, z_, 270, 0, 'happy', rSx=1.35, rSz=-0.08); hold(t, p_, w_); move(t + 0.12 * k_, w_, 2, 0.15, rSx=1.62, rSz=-0.08)
