@@ -50,6 +50,13 @@ def fence(K, P0, P1, c=(244, 240, 232), broken=False, h=2.6, seed=1):
     for y in (0.34, 0.76): K.add('Block', (L, 0.24, 0.13), ((x0 + x1) / 2 + uz * 0.14, h * y, (z0 + z1) / 2 - ux * 0.14), [v * 0.93 for v in c], 'Wood' if broken else 'SmoothPlastic', rot=(0, yaw, 0), name='FenceRail')
 
 
+def bush(K, x, z, s=1.0, seed=1, c=((86, 140, 66), (104, 160, 74), (72, 124, 60), (122, 172, 84))):
+    """a round leafy bush: three lumps, hundreds of instanced leaves, a dark core"""
+    R = random.Random(seed); L = [[x, 1.0 * s, z, 1.35 * s, 1.15 * s, 1.15 * s]] + [[round(x + 1.05 * s * sx + R.uniform(-0.2, 0.2), 2), round(0.75 * s, 2), round(z + R.uniform(-0.25, 0.25), 2), round(0.95 * s, 2), round(0.85 * s, 2), round(0.9 * s, 2)] for sx in (-1, 1)]
+    for l in L: K.add('Ball', (1.7 * l[3], 1.7 * l[4], 1.7 * l[5]), l[:3], (40, 74, 40), 'Grass', name='BushCore')
+    K.foliage.append({'kind': 'crown', 'look': 'leaf', 'lumps': L, 'n': int(190 * s), 'size': 0.62, 'colors': [list(q) for q in c], 'seed': seed, 'floor': 0.1})
+
+
 def finish(K, **kw): print('flush faces pushed apart:', fix_zfighting(K.parts, verbose=False)); K.save(displace=0.12, **kw)
 
 
@@ -79,6 +86,13 @@ def street():
     for x in (-64, -32, 0, 32): K.hedge(x, -15.6, 9.6, h=2.2, d=1.5) if x != 0 else None; (K.hedge(x, 16.6, 8.6, h=2.2, d=1.5) if x in (-64, -32) else None)
     for a, b, s in ((-59, -51.4, -1), (-44.6, -37, -1), (5.4, 13, -1), (19, 27, -1), (-59, -51.4, 1), (-44.6, -37, 1), (37.4, 45, 1), (51, 58.6, 1)): fence(K, (a, s * 13.2), (b, s * 13.2))
     for x, z, s, k in ((-32, -24, 1.2, 'green'), (0, -25, 1.25, 'green'), (32, -23, 1.15, 'green'), (62, -24, 1.0, 'green'), (-64, -23, 1.25, 'green'), (-32, 25, 1.2, 'green'), (-64, 26, 1.3, 'green'), (33, 26, 1.1, 'green'), (62, 26, 1.0, 'green'), (0, 30, 1.3, 'green'), (-98, -4 + 24, 1.3, 'green'), (-104, -24, 1.3, 'green')): K.tree(x, z, s, k)
+    LIME, DEEP = ((130, 176, 78), (150, 192, 92), (112, 160, 70)), ((58, 112, 66), (72, 130, 76), (48, 96, 58))
+    for s_, XS in ((-1, (-122, -88, -48, -16, 16, 48)), (1, (-122, -88, -48, -16, 48))):                                       # bushes under the windows, two by the gate, ivy on a few walls
+        for n, x in enumerate(XS):
+            for k, dx in enumerate((-9.4, -6.2, 6.0, 9.2)): bush(K, x + dx, s_ * 19.3, 0.92 + 0.12 * ((n + k) % 3), 100 * n + k + (50 if s_ > 0 else 0), (LIME if (n + k) % 3 == 1 else DEEP if (n + k) % 3 == 2 else ((86, 140, 66), (104, 160, 74), (72, 124, 60))))
+            for dx in (-3.3, 3.3): bush(K, x + dx, s_ * 14.9, 0.62, 900 + 10 * n + int(dx) + (5 if s_ > 0 else 0))
+            if n % 2: K.ivy(x - 10.2 * s_ * -1, 0.3, s_ * 20.72, 0 if s_ > 0 else 180, 1.9, 9.0, seed=n + 30)
+    K.ferns([(x, z, 0.8) for x in (-34.6, -29.2, -2.6, 2.4, 29.6, 34.8) for z in (-21.4, -20.2, 20.6)])
     for i in range(14): K.tree(-120 + i * 17, -66 if i % 2 else 64, 1.7 + 0.2 * (i % 3)); (K.pine if i % 3 else K.tree)(-110 + i * 17, 84 if i % 2 else -88, 2.0)
     for k in range(7): (K.pine if k % 2 else K.tree)(112 + 5 * (k % 3), -48 + 16 * k, 1.8); K.tree(-146 - 6 * (k % 2), -48 + 16 * k, 1.8)
     for s in (-1, 1):
@@ -90,7 +104,7 @@ def street():
         B((5.0, 0.2, 1.3), (x, 1.9, z), OAK, 'Wood', name='BenchSeat'); [B((5.0, 0.46, 0.14), (x, 2.7 + 0.62 * k, z + 0.72 + 0.06 * k), OAK, 'Wood', rot=(8, 0, 0), name='BenchBack') for k in range(2)]; [B((0.2, 1.7, 1.2), (x + s * 2.1, 1.05, z), IRON, 'Metal', name='BenchLeg') for s in (-1, 1)]; [B((0.18, 1.7, 0.16), (x + s * 2.1, 2.7, z + 0.86), IRON, 'Metal', name='BenchPost') for s in (-1, 1)]
     K.vcyl(-4.6, 0.2, -11.4, 1.4, 0.9, (214, 50, 44), 'Metal', name='Hydrant'); K.add('Ball', (0.9, 0.7, 0.9), (-4.6, 1.64, -11.4), (214, 50, 44), 'Metal', name='HydrantCap'); K.add('Cylinder', (1.3, 0.36, 0.36), (-4.6, 1.1, -11.4), (190, 40, 38), 'Metal', name='HydrantArm')
     K.particles.append({'type': 'dust', 'at': [-10, 6, 0], 'far': 400, 'field': [34, 16, 34], 'n': 90, 'vel': [0.35, 0.08, 0.1], 'size': [0.05, 0.05], 'cols': [[1, 0.98, 0.9], [1, 0.95, 0.8]], 'op': 0.55})      # pollen in the sun
-    K.grass([66.4, 96, -18.6, 18.6], density=3.0, h=0.95, wild=0.0, color=(92, 132, 62)); K.grass([-132, 66, -60, 60], density=1.7, h=0.5, wild=0.0); K.grass([66, 110, -60, -19], density=1.3, h=0.5, wild=0.0); K.grass([66, 110, 19, 60], density=1.3, h=0.5, wild=0.0)
+    K.grass([66.4, 96, -18.6, 18.6], density=3.0, h=0.95, wild=0.0, color=(92, 132, 62)); K.grass([-132, 66, 11.9, 24], density=3.1, h=0.55, wild=0.0); K.grass([-132, 66, -24, -11.9], density=3.1, h=0.55, wild=0.0); K.grass([-132, 66, 24, 60], density=1.3, h=0.55, wild=0.0); K.grass([-132, 66, -60, -24], density=1.3, h=0.55, wild=0.0); K.grass([66, 110, -60, -19], density=1.3, h=0.5, wild=0.0); K.grass([66, 110, 19, 60], density=1.3, h=0.5, wild=0.0)
     finish(K, wet={'amount': 0.12, 'spots': [[-22, 3.4, 2.6, 0.9], [9, -4.0, 2.2, 0.8], [38, 3.0, 2.8, 0.9], [60, -2.0, 2.0, 0.8]], 'dry': []})
 
 

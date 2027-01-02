@@ -882,3 +882,6 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Place pictures: blooms of one view must be born in that view (t0 = its start), or they stand in the pictures before it too.
 - A portrait picture (9:16) is only ~25 degrees wide: nobody next to a wide thing (map, chart); show the thing alone, then the face.
 - Night skies: `rich: 1` (stars, Milky Way, moon); sunrise: `dawn: 1` with very little volumetric light (0.03), or everything turns milky.
+- User: "Instanced foliage" and "Give the flower more better texture" came AFTER the first sheets: gardens need leafy bushes at every house (`bush` in `sets18.py`), dense grass and ivy from the start, and every petal its own painted texture with bumps (`atlas` in `bloom.js`: ridge, silk, velvet, crepe, pleat, fiber, leaf, blade).
+- Dew drops: take the colour of the petal below, dark on the light's side, bright on the far side, one glint. White drops look like beads.
+- `flower_test.py` writes one shared story file: never run two at the same time.
