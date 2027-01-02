@@ -894,3 +894,6 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Two people carrying a sack: 3.7 / 3.45 studs from its middle, only the fists on its neck.
 - R6 arms cannot reach their own face: to wipe eyes aim past the face (1.5 - 1.8, 5.1, -2.25).
 - A script that waits with `pgrep -f name` finds itself: wait for a line in the log instead. Add big render files to .gitignore BEFORE the first mix.
+- User: "Make Ren's shoe better, since he's a boy maybe a shark instead of a bunny." Ren's own things are boyish and cool (sharks, dinos, rockets), never cute-pink; visible shoes get sculpted, with a real sole (it is seen in every step).
+- To know which shots an outfit change touches: render 4 tiny stills (216 x 384) per shot with the old and the new outfit and count the changed pixels (story 18: 11 of 36 shots).
+- `shared/hair.json` is 93 MB now and GitHub refuses files over 100 MB: the next new hair style has to go into a second file.

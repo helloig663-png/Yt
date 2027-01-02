@@ -335,7 +335,7 @@ fx(t, 'chime'); fx(t + 0.02, 'riser')
 shot('S57 Thousands', t, cam([-38.0, 21.0, 7.0], [30.0, 0.0, -1.0]), cam([-41.0, 25.0, 7.0], [30.0, 0.0, -1.0]), fov=(54, 56), ease='drift', **STR)
 t = S(56) - 0.04
 clear(t); doors(t); town(t, keep=lambda b: not (48 < b[0] < 62 and b[2] > 2.6)); trail(t, 'ren_slip', 58.0, 1.4, 51.0, 1.4, 2.6, 0, 'shock', per=(4, 6), spread=0.7, seed=91, size=1.05, lag=0.16); move(t, 'ren_slip', 2, 0.05, neckX=-0.5, neckY=0.3); [fx(t + 0.2 + 0.28 * k_, 'pop') for k_ in range(5)]; fx(t, 'grow'); stars(t, 1.7, [56.6, 0.9, 1.4], 30, (1.6, 0.5, 0.8))
-shot('S58 And they were all growing out of my footsteps (shark slippers, pop, pop, pop)', t, cam([56.2, 1.8, 11.0], [58.2, 0.95, 1.4]), cam([51.8, 1.9, 11.0], [53.9, 0.95, 1.4]), fov=(30, 31), ease='linear', **STR)
+shot('S58 And they were all growing out of my footsteps (shark slippers, pop, pop, pop)', t, cam([54.6, 1.9, 11.6], [57.1, 0.95, 1.4]), cam([50.2, 2.0, 11.6], [52.5, 0.95, 1.4]), fov=(32, 33), ease='linear', **STR)
 
 # ================================================================ 57. One trail from every door, and every trail went to the same house.
 t = S(57) - 0.05; tk = W(57, 'and') - 0.06
