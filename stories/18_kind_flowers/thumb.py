@@ -14,14 +14,14 @@ def grow(t, L):
     R = random.Random(4)
     for b in L:
         b = (list(b) + [None] * 14)[:14]; b[7], b[8], b[9], b[10], b[11], b[12], b[13] = None, t + 1.98, 0, 0, t, True, t; B.append(b); g = list(b); g[5], g[6], g[4] = 'turf', None, 0.95 * b[4]; R.random() < 0.8 and B.append(g)
-C = [([-0.4, 4.9, 1.0], [7.0, 4.75, 0.35], 50, 3), ([-0.2, 3.6, 1.2], [7.0, 5.0, 0.3], 52, 4), ([0.6, 4.6, 0.6], [7.0, 4.9, 0.4], 50, -3)]
+C = [([-1.2, 5.0, 1.4], [7.0, 5.1, 0.6], 54, 3), ([-1.0, 4.3, 1.5], [7.0, 5.3, 0.6], 54, -3), ([-1.6, 5.2, 0.8], [7.0, 5.0, 0.3], 52, 0)]
 for k, (c, l, fov, roll) in enumerate(C):
     t = 2.0 * k; act(t, 'light', preset='kindnight', d=0.01); act(t, 'grade', name='auto', d=0.01)
-    who(t, 'ren', 6.4, 1.55, 84, 0, 'scared', rSx=1.55, rSz=-0.12, lSx=0.1, neckY=0.12); prop(t, f'd{k}', 'fl_daisy', hold=dict(actor='ren', bone='rhand', offset=[0, -0.95, -0.35], rot=[-92, 0, 0]), scale=1.05, glow={'color': [255, 236, 170], 'i': 7, 'r': 9, 'y': 0.8, 'halo': 0.9})
-    who(t, 'moss', 13.4, -2.0, 74, 0.9, 'angry', rSx=0.25, lSx=0.3, leanX=-0.1, neckX=-0.12); act(t, 'attach', prop=f's{k}', actor='moss', bone='torso', offset=[1.55, 2.1, 1.4], rot=[0, 0, 0], scale=1.15); P[f's{k}'] = {'model': 'sack_slung', 'pos': [2000, 0, 0], 'yaw': 0, 'scale': 1.15, 'visible': False}; act(t, 'show', prop=f's{k}'); act(t + 1.97, 'hide', prop=f's{k}'); act(t, 'anim', actor='moss', name='pose', d=1.95, pose={'rSx': 3.95, 'rSz': 0.12}, ramp=0.01, snap=True, cut=True)
-    grow(t, Fl.meadow([1.6, 10.0, -5.5, 6.5], 110, seed=12 + k, size=0.85, sun=0.03, keep=lambda x, z: math.hypot(x - 6.4, z - 1.5) > 1.9 and x > 2.4))
-    lamp(t, f'a{k}', [3.4, 6.0, 3.4], (255, 222, 170), 6, 11); lamp(t, f'b{k}', [15.6, 7.0, 1.6], (120, 160, 255), 12, 12); lamp(t, f'c{k}', [10.2, 3.2, -1.6], (150, 190, 255), 5, 8)
-    act(t, 'fx', kind='ps', type='twinkle', at=[6.0, 4.6, 0.4], d=1.95, n=22, box=[1.2, 1.2, 1.2]); shots.append({'id': str(k), 't': t, 'd': 2.0, 'ease': 'linear', 'fov': [fov, fov], 'roll': [roll, roll], 'from': {'pos': c, 'look': l}, 'to': {'pos': c, 'look': l}})
+    who(t, 'ren', 6.4, 2.1, 84, 0, 'scared', rSx=1.05, rSz=0.1, lSx=0.1, neckY=0.1); prop(t, f'd{k}', 'fl_daisy', hold=dict(actor='ren', bone='rhand', offset=[0, -0.95, -0.35], rot=[-92, 0, 0]), scale=1.05, glow={'color': [255, 236, 170], 'i': 7, 'r': 9, 'y': 0.8, 'halo': 0.35})
+    who(t, 'moss', 12.0, -1.6, 76, 1.5, 'angry', rSx=0.25, lSx=0.3, leanX=-0.1, neckX=-0.12); act(t, 'attach', prop=f's{k}', actor='moss', bone='torso', offset=[1.55, 2.1, 1.4], rot=[0, 0, 0], scale=1.15); P[f's{k}'] = {'model': 'sack_slung', 'pos': [2000, 0, 0], 'yaw': 0, 'scale': 1.15, 'visible': False}; act(t, 'show', prop=f's{k}'); act(t + 1.97, 'hide', prop=f's{k}'); act(t, 'anim', actor='moss', name='pose', d=1.95, pose={'rSx': 3.95, 'rSz': 0.12}, ramp=0.01, snap=True, cut=True)
+    grow(t, Fl.meadow([1.6, 10.0, -5.5, 6.5], 110, seed=12 + k, size=0.85, sun=0.03, keep=lambda x, z: math.hypot(x - 6.4, z - 2.1) > 1.9 and x > 2.4))
+    lamp(t, f'a{k}', [3.4, 6.0, 3.4], (255, 222, 170), 2.4, 10); lamp(t, f'b{k}', [15.6, 7.0, 1.6], (110, 150, 255), 9, 11); lamp(t, f'c{k}', [10.2, 3.2, -1.6], (150, 190, 255), 5, 8)
+    act(t, 'fx', kind='ps', type='twinkle', at=[6.0, 4.6, 0.4], d=1.95, n=12, box=[1.2, 1.2, 1.2]); shots.append({'id': str(k), 't': t, 'd': 2.0, 'ease': 'linear', 'fov': [fov, fov], 'roll': [roll, roll], 'from': {'pos': c, 'look': l}, 'to': {'pos': c, 'look': l}})
 ACT = {a['actor'] for a in A if 'actor' in a}
 s.update(id='18_thumb', map='kind_street', props=P, captions=[], captionChunks=[], sfx=[], actions=sorted(A, key=lambda a: a['t']), shots=shots, duration=2.0 * len(shots), blooms=B); s.pop('voiceEnv', None); s.pop('bloomsBy', None)
 s['actors'] = {k: {**v, 'start': [2000, 600, 0]} for k, v in s['actors'].items() if k in ACT}

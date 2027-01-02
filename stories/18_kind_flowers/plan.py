@@ -129,7 +129,7 @@ clear(t); light(t, 'kindnight'); grade(t, 'auto'); doors(t, moss=180, sign=-5.2,
 shot('S17 And every single night, (a door opens at the end of the street)', t, cam([56.0, 4.2, 2.0], [78.0, 4.8, -0.3]), cam([58.8, 4.2, 1.6], [78.0, 4.7, -0.2]), fov=(44, 40), ease='drift', **STR)
 t = tk
 clear(t); doors(t, moss=90); put(t, 'moss', 49.0, -3.2, 90, 0, 'angry', lSx=0.1); slung(t, 'moss'); walk(t, 'moss', 42.0, -3.2, 2.8); lit(t, 'moon', [40, 6, 1]); fx(t, 'step'); fx(t + 0.5, 'step'); fx(t + 1.0, 'step'); fx(t + 1.5, 'step'); petals(t + 0.7, 1.4, [47.6, 3.0, -2.8], 2, (0.2, 0.2, 0.2), (0.1, -1.2, 0), life=[1.3, 1.5])
-shot('S17b he walked out with a big black sack, (under the street lamp)', t, cam([37.4, 2.7, -8.8], A('moss', 3.7)), cam([33.0, 2.5, -8.2], A('moss', 3.7)), fov=(52, 52), ease='linear', **STR)
+shot('S17b he walked out with a big black sack, (under the street lamp)', t, cam([37.4, 2.7, -6.3], A('moss', 3.7)), cam([32.4, 2.5, -6.6], A('moss', 3.7)), fov=(52, 52), ease='linear', **STR)
 t = tb_
 clear(t); light(t, 'kinddawn'); doors(t, moss=90); put(t, 'moss', 53.0, 1.0, 270, 0, 'neutral', leanX=-0.1); slung(t, 'moss'); walk(t, 'moss', 60, 1.0, 2.4); fx(t, 'chime'); fx(t + 0.3, 'step'); fx(t + 0.9, 'step')
 shot('S17c and came back before sunrise', t, cam([40.6, 3.0, 4.4], [62.0, 5.0, 0.4]), cam([41.4, 3.4, 4.0], [64.0, 5.2, 0.4]), fov=(46, 44), ease='drift', **STR)
@@ -197,7 +197,7 @@ clear(t); doors(t, moss=180, sign=-5.2, lit_=True); night(t); put(t, 'ren_slip',
 shot('S28b and they stopped at one door', t, cam([51.4, 5.4, 3.6], [79.0, 4.0, -0.4]), cam([55.0, 5.0, 2.8], [80.0, 4.3, -0.6]), fov=(56, 48), ease='in', **STR)
 t = S(28) - 0.05
 clear(t); doors(t, moss=180, sign=-3.5, lit_=True); night(t); fx(t, 'thud'); fx(t + 0.05, 'heartbeat'); kick(t, 0.08, 0.3)
-shot('S29 His. (GET OFF MY GRASS, and behind it the light)', t, cam([59.0, 3.9, -0.6], [75.0, 4.1, -2.4]), cam([61.0, 3.9, -0.7], [75.0, 4.1, -2.3]), fov=(48, 46), ease='in', **STR)
+shot('S29 His. (GET OFF MY GRASS, and behind it the light)', t, cam([58.4, 3.9, -0.6], [75.0, 4.1, -2.9]), cam([60.2, 3.9, -0.7], [75.0, 4.1, -2.9]), fov=(49, 48), ease='in', **STR)
 
 # ================================================================ 29-32. Mr Moss was sitting on the floor, too sick to stand. The black sack was next to him. And it wasn't full of cats. It was full of flowers.
 MX, MZ = 131.9, 1.5
@@ -226,7 +226,7 @@ fx(t, 'hoot'); [fx(t + 0.2 + 0.35 * k_, 'clink') for k_ in range(4)]
 shot('S34 Every night, he fixed our bikes, (in the lantern light)', t, cam([-34.9, 4.7, -2.6], [-29.4, 2.7, -10.0]), cam([-33.9, 4.3, -3.4], [-29.4, 2.7, -10.0]), fov=(54, 50), ease='drift', **STR)
 t = tc_
 clear(t); doors(t); kneel(t, 'moss_night', -29.0, 7.8, 100, 0.3, 'happy', neckX=-0.15, lSx=0.3); pplace(t, 'cb', [-31.3, 0.35, 8.4], scale=1.1); psteps(t, 'c3', ts_ - t, lambda u: ([-32.3, 0.35 - 0.03 * abs(math.sin(u * 16)), 8.4], 270, -3 * abs(math.sin(u * 16)), 0), 1.0); pplace(t, 'c2', [-33.6, 0.35, 10.4], yaw=300); pplace(t, 'c1', [-34.1, 0.35, 6.9], yaw=300); pplace(t, 'lan2', [-32.7, 0.35, 5.7], scale=0.9); reachfor(t, ts_ - t, 'moss_night', 1, [-31.0, 2.1, 6.9], [-31.3, 1.8, 7.0]); blo(t, Fl.steps([(2, 8.9), (-26.4, 8.8)], per=(4, 6), seed=9, spread=1.0)); fx(t, 'slurp')
-shot('S35 fed the cats,', t, cam([-37.8, 3.4, 1.8], [-30.8, 2.2, 8.6]), cam([-37.2, 3.2, 2.5], [-30.8, 2.2, 8.6]), fov=(50, 47), ease='drift', **STR)
+shot('S35 fed the cats,', t, cam([-38.6, 4.0, 0.8], [-30.6, 2.7, 8.2]), cam([-38.0, 3.8, 1.5], [-30.6, 2.7, 8.2]), fov=(52, 50), ease='drift', **STR)
 t = ts_; d_ = S(34) - 0.05 - t
 clear(t); light(t, 'classnight'); lit(t, 'gold', [62.6, 6.0, 7.0]); put(t, 'moss_night', 58.6, 3.9, 235, 0, 'happy', neckX=-0.12); sweep(t, d_, 'moss_night', 0.8); pplace(t, 'lan', [61.2, 2.8, 0.9]); pplace(t, 'ch', CHART); blo(t, Fl.steps([(69.0, -7.6), (63, -7.4), (57.0, -7.4), (57.0, 2.4)], per=(4, 6), seed=15, size=0.8, spread=0.7), 'in')
 shot('S36 and swept the whole school', t, cam([66.2, 6.6, 9.0], [59.4, 3.0, 3.4]), cam([65.6, 6.3, 8.6], [59.4, 2.9, 3.6]), fov=(60, 57), ease='drift', **INS)
@@ -274,7 +274,7 @@ fx(W(42, 'mine') - 0.08, 'thud'); fx(W(42, 'mine') - 0.05, 'heartbeat'); kick(W(
 shot('S44 And the first one was mine (circled: 1)', t, cam([135.8, 6.1, 0.7], [138.9, 6.1, 0.6]), cam([137.0, 6.14, 0.47], [138.9, 6.12, 0.45]), fov=(42, 36), ease='in', **INS)
 t = S(43) - 0.05; DP_ = [-15.1, 0.8, -17.2]
 clear(t); flashback(t, True); light(t, 'kinddawn'); doors(t); kneel(t, 'moss_night', -16.8, -15.6, 350, 0.2, 'smile', lSx=0.2, neckX=-0.3); reachfor(t, 0.75, 'moss_night', 1, [-14.6, 3.0, -16.9], [-15.0, 1.35, -17.2]); hold(t, 'fd', 'moss_night', (0, -0.95, -0.35), (-90, 0, 0), 1.0); hide(t + 0.75, 'fd'); pplace(t + 0.76, 'fd2', DP_, yaw=205, pitch=-84); reachfor(t + 0.77, 1.1, 'moss_night', 1, [-15.0, 1.35, -17.2], [-14.6, 3.0, -16.9]); fx(t, 'chime'); fx(t + 0.75, 'pop'); stars(t + 0.8, 1.0, [-15.1, 1.2, -17.0], 14, (0.6, 0.4, 0.4))
-shot('S45 My one flower, every morning (who laid it there)', t, cam([-9.4, 4.4, -16.0], [-16.2, 2.5, -16.4]), cam([-10.4, 3.9, -16.2], [-15.9, 2.1, -16.7]), fov=(54, 50), ease='in', **STR)
+shot('S45 My one flower, every morning (who laid it there)', t, cam([-6.8, 5.0, -15.4], [-16.2, 2.6, -16.3]), cam([-7.8, 4.4, -15.7], [-16.0, 2.3, -16.5]), fov=(50, 47), ease='in', **STR)
 t = S(44) - 0.05
 clear(t); flashback(t, False); light(t, 'mossroom'); both(t, 'sad', 'shock', rp=dict(neckX=-0.1)); lit(t, 'soft', [131.0, 4.6, -0.6]); face(W(44, 'mine') - 0.1, 'ren_slip', 'cry'); tears(W(44, 'mine') - 0.1, 1.0, 'ren_slip'); fx(t, 'silence')
 shot('S46 It was never mine', t, cam([130.8, 3.7, 1.0], [128.0, 3.3, -1.9]), cam([130.4, 3.65, 0.5], [128.0, 3.35, -1.9]), fov=(40, 36), ease='in', **INS)
