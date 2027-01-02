@@ -78,6 +78,18 @@ export const FACE_STYLES = {
   bear17: { eyes: 'small', brows: 'thick', browColor: '#4a2e1c', nose: true, cheeks: true, mSpace: 16 },                                                      // story 17 her husband, who hugs like a bear
   gent17: { eyes: 'lidded', brows: 'thick', browColor: '#6a4a30', glasses: 'round', nose: true },                                                             // story 17 handshake man
   lady17: { eyes: 'narrow', lashes: true, brows: 'arch', browColor: '#c89a50', lip: '#a03050', mole: true },                                                  // story 17 handshake lady
+  // story 18 Kind Flowers: Mr Moss (3D eyebrows and mustache), the same man ill in bed, Mrs Bell, the teacher, Tim, the neighbours
+  moss18: { eyes: 'small', brows: null, nose: true, bags: true, wrinkles: true, mSpace: 20 },
+  moss18s: { eyes: 'kind', brows: null, nose: true, rednose: true, bags: true, wrinkles: true, blush: true, mSpace: 20 },
+  bell18: { eyes: 'oval', lashes: true, brows: 'arch', browColor: '#b87434', lip: '#e0405e', lipFill: true, blush: true, cheeks: true, dimples: true },
+  teach18: { eyes: 'oval', brows: 'thick', browColor: '#241a18', glasses: 'round', glassColor: '#d8a93a', toothy: true, nose: true },
+  tim18: { eyes: 'sparkle', brows: 'thick', browColor: '#a8482a', freckles: true, gap: true, bandage: true, iris: '#3a7a5a' },
+  gran18: { eyes: 'kind', brows: 'thin', browColor: '#c8c6ce', glasses: 'cateye', lip: '#b04a7a', wrinkles: true, blush: true },
+  mail18: { eyes: 'lidded', brows: 'thick', browColor: '#2e1e18', mustache: '#3a2620', nose: true },
+  big18: { eyes: 'small', brows: 'bushy', browColor: '#8a4a26', cheeks: true, nose: true },
+  jog18: { eyes: 'anime', lashes: true, brows: 'thin', browColor: '#241a20', lip: '#d8607a', dimples: true, iris: '#5a3420' },
+  otto18: { eyes: 'narrow', brows: 'raised', browColor: '#7a706a', bags: true, nose: true, stubble: true },
+  dino18: { eyes: 'sparkle', brows: 'arc', gap: true, blush: true, iris: '#4a3420' },
   mom16: { eyes: 'oval', lashes: true, brows: 'arch', browColor: '#3a2418', lip: '#c45a5a', lipFill: true, bags: true, dimples: true },                          // story 16 Mom: tired and kind, works nights
   elder: { eyes: 'small', brows: 'bushy', browColor: '#9a9a9e', mustache: '#a9a9b2', mustacheLine: '#6e6e78', wrinkles: true }, // old man
 };
@@ -165,7 +177,8 @@ function drawFeatures(g, style, kind, S, talk) {
     const bc = F.browColor || ink, bw = F.brows === 'bushy' ? 8 : F.brows === 'thick' ? 6 : F.brows === 'thin' ? 3 : 4.5;
     const by = EY - (F.eyes === 'small' ? 20 : 26);
     // inner end of the brow is the one nearer the face centre (x - s*…)
-    if (kind === 'angry' || kind === 'brace') line([[x - s * 12, by + 8], [x + s * 12, by - 3]], bw + 1, bc);              // inner low  = cross / straining
+    if (F.brows === null) { /* 3D eyebrows (hair) */ }
+    else if (kind === 'angry' || kind === 'brace') line([[x - s * 12, by + 8], [x + s * 12, by - 3]], bw + 1, bc);              // inner low  = cross / straining
     else if (kind === 'confused') { if (s === 1) arc(x, by - 4, 13, 1.15, 1.85, bw, bc); else line([[x - 12, by + 4], [x + 12, by + 2]], bw, bc); }   // one brow up, one down
     else if (kind === 'sad' || kind === 'scared' || kind === 'cry') line([[x - s * 12, by - 5], [x + s * 12, by + 3]], bw, bc); // inner high = worried
     else if (kind === 'shock') arc(x, by - 2, 13, 1.15, 1.85, bw, bc);

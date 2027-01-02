@@ -873,3 +873,12 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - Most views: Birthday Song 131K, Golden Rain 70K, Call Future Self 43K, Feelings Soup 40K after one day (Jan 2: 74K views and 3.2K likes on YouTube alone, more likes than the other 11 videos there together). Most likes per 100 views: Soup 7.3, Golden Rain 5.7 (the others 1.8-3.5).
 - Every app has its own winner (Birthday on YouTube, Golden Rain on TikTok and Instagram): always post on all three.
 - People watch about 1m15s of a 2m+ video, whatever the topic: the big beat must come before that, and the idea must be clear from the title and the first seconds.
+
+## Story 18 (Kind Flowers) - building cast, props and places
+- User: "Make the flower very good and make no mistake." Flowers are now a shared system (`preview/bloom.js`): look at every kind from 1 stud away before using it. Base colours in code are sRGB, multiply tints only on petals; leaves were too pale until then. Rounded petal tips need crowded points at the tip.
+- A bud must ride up on its stem and then open; a flower that appears on a finished stem looks wrong.
+- 3D eyebrows cannot move: make two hair styles (cross / kind) and swap the actor.
+- 'Fabric' on a sculpted thing makes it look knitted; smooth plastic with folds (or stripes in `tone`) looks like cloth or fur.
+- Place pictures: blooms of one view must be born in that view (t0 = its start), or they stand in the pictures before it too.
+- A portrait picture (9:16) is only ~25 degrees wide: nobody next to a wide thing (map, chart); show the thing alone, then the face.
+- Night skies: `rich: 1` (stars, Milky Way, moon); sunrise: `dawn: 1` with very little volumetric light (0.03), or everything turns milky.

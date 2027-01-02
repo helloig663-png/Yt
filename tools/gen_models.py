@@ -1680,6 +1680,10 @@ _s117.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '.
 from hug_props import add_models as _add_s17  # noqa: E402
 _add_s17(M, P)         # story 17 One Hug: the red mittens, golden frame, nail board, chest hearts, shovel, ice cream, blizzard TV, front doors, snow heaps
 
+_s117.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'stories', '18_kind_flowers'))
+from kind_props import add_models as _add_s18  # noqa: E402
+_add_s18(M, P)         # story 18 Kind Flowers: picked flowers (bloom.js), the black sack, the map with 63 crosses, the list, the chart, the mower, cats, doors
+
 out = os.path.join(os.path.dirname(__file__), '..', 'shared', 'models.json')
 import sys as _sys; _sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from zfight_fix import fix_zfighting
