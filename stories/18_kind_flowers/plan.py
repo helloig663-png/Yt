@@ -168,7 +168,7 @@ t = S(22) - 0.06
 clear(t); light(t, 'kindbed'); grade(t, 'auto'); sit(t, 'ren_slip', -2.3, -1.0, 270, 2.25, 'confused', neckX=-0.15, rSx=0.2, lSx=0.2); face(t, 'ren_slip', 'sad'); shake(t + 0.5, 'ren_slip', 0.6, 'neckY', 0.2, 0, 5); fx(t, 'tick'); fx(t + 0.5, 'tick'); fx(t + 1.0, 'tick')
 shot("S23 That night, I couldn't sleep", t, cam([5.2, 5.6, 4.6], [-3.0, 3.6, -2.0]), cam([4.0, 5.2, 3.4], [-3.0, 3.7, -1.6]), fov=(60, 54), ease='drift', **INS)
 t = S(23) - 0.02; tk = W(23, 'and') - 0.05
-clear(t); put(t, 'ren_slip', -0.95, 4.0, 180, 0, 'confused', rSx=1.0, lSx=1.0, rSz=-0.1, lSz=0.1); walk(t, 'ren_slip', -0.95, 4.8, 3.4); lit(t, 'moon', [-1.0, 6, 10.4]); face(tk - 0.25, 'ren_slip', 'shock'); fx(tk - 0.25, 'gasp'); fx(t, 'curtain')
+clear(t); put(t, 'ren_slip', -0.95, 4.0, 180, 0, 'confused', rSx=1.0, lSx=1.0, rSz=-0.1, lSz=0.1); walk(t, 'ren_slip', -0.95, 4.8, 3.4); lit(t, 'moon', [-3.0, 7.4, 14.6]); face(tk - 0.25, 'ren_slip', 'shock'); fx(tk - 0.25, 'gasp'); fx(t, 'curtain')
 shot('S24 I looked out of my window, (his face behind the glass)', t, cam([0.4, 5.4, 16.0], [-0.6, 5.3, 5.4]), cam([-0.7, 5.0, 12.4], [-0.95, 4.85, 5.2]), fov=(40, 36), ease='in', **INS)
 t = tk
 clear(t); light(t, 'kindnight'); doors(t); night(t); fx(t, 'magic'); stars(t, 2.0, [-13, 1.2, -9], 40, (7, 0.8, 3))
@@ -280,7 +280,7 @@ clear(t); flashback(t, False); light(t, 'mossroom'); both(t, 'sad', 'shock', rp=
 shot('S46 It was never mine', t, cam([130.8, 3.7, 1.0], [128.0, 3.3, -1.9]), cam([130.4, 3.65, 0.5], [128.0, 3.35, -1.9]), fov=(40, 36), ease='in', **INS)
 t = S(45) - 0.05
 clear(t); both(t, 'smile', neckX=-0.05); hold(t, 'fd3', 'moss_sick', (0, -0.95, -0.35), (-90, 0, 0), 0.8); pose(t, 'moss_sick', 3, 0.01, rSx=1.5, rSz=-0.05); lit(t, 'key', [129.0, 4.4, -2.6]); fx(t, 'heartbeat')
-shot('S46b It was his (a tired little smile)', t, cam([129.0, 4.0, -4.8], [131.1, 2.9, 0.9]), cam([129.3, 3.9, -4.3], [131.1, 2.95, 0.9]), fov=(52, 49), ease='drift', **INS)
+shot('S46b It was his (a tired little smile)', t, cam([128.2, 4.4, -6.2], [132.4, 2.9, 0.6]), cam([128.4, 4.3, -5.8], [132.4, 2.95, 0.6]), fov=(48, 46), ease='drift', **INS)
 
 # ================================================================ 46-50. I didn't say anything. I just took the sack. I ran to sixty-three doors in my slippers, and I left one flower at each. I never looked back. I didn't have time.
 t = S(46) - 0.05
