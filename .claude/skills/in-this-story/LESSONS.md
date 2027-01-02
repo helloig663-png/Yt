@@ -870,6 +870,6 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 
 ## What the numbers say (Jan 1, 2027, YouTube + Instagram + TikTok, 12 videos, 361K views; `stories/channel/stats/`)
 - All 8 magical stories have more views than both horror and both Series 117 videos (7.6K-131K against 3.0K-6.5K).
-- Most views: Birthday Song 131K, Golden Rain 70K, Call Future Self 43K, Feelings Soup 40K after one day. Most likes per 100 views: Soup 7.3, Golden Rain 5.7 (the others 1.8-3.5).
+- Most views: Birthday Song 131K, Golden Rain 70K, Call Future Self 43K, Feelings Soup 40K after one day (Jan 2: 74K views and 3.2K likes on YouTube alone, more likes than the other 11 videos there together). Most likes per 100 views: Soup 7.3, Golden Rain 5.7 (the others 1.8-3.5).
 - Every app has its own winner (Birthday on YouTube, Golden Rain on TikTok and Instagram): always post on all three.
 - People watch about 1m15s of a 2m+ video, whatever the topic: the big beat must come before that, and the idea must be clear from the title and the first seconds.
