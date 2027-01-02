@@ -885,3 +885,12 @@ to the voice. Keep the story as a generator script (`build_story.py`) so fixes a
 - User: "Instanced foliage" and "Give the flower more better texture" came AFTER the first sheets: gardens need leafy bushes at every house (`bush` in `sets18.py`), dense grass and ivy from the start, and every petal its own painted texture with bumps (`atlas` in `bloom.js`: ridge, silk, velvet, crepe, pleat, fiber, leaf, blade).
 - Dew drops: take the colour of the petal below, dark on the light's side, bright on the far side, one glint. White drops look like beads.
 - `flower_test.py` writes one shared story file: never run two at the same time.
+
+### Story 18 - video
+- User: "make the flower shine a little to feel more magical" and "a little bit of grass around the flower": both are now automatic (`bloom.js` glints, `blo()` adds `turf`). First version was far too bright at night: petals must keep their texture.
+- Blooms per scene: `blo(t, list)` shows them from t on, `clear(t)` ends them on the cut, regions.py hands each renderer only its own scenes. Without that every renderer held 40,000 flowers and the 4th one was killed for lack of memory: never start a test render beside three renderers.
+- Giant flowers need the close build from far away (size counts in `bloomLOD`).
+- Things carried on both hands hang on the TORSO (0, 0.68, -1.5) with both arms forward (rSx 1.35, a little inward), not on one hand: they floated. Look at every carried thing from the side.
+- Two people carrying a sack: 3.7 / 3.45 studs from its middle, only the fists on its neck.
+- R6 arms cannot reach their own face: to wipe eyes aim past the face (1.5 - 1.8, 5.1, -2.25).
+- A script that waits with `pgrep -f name` finds itself: wait for a line in the log instead. Add big render files to .gitignore BEFORE the first mix.
