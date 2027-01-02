@@ -1,6 +1,7 @@
 // Flowers that really grow (story 18 "Kind Flowers"). Every flower is built petal by petal: stem, leaves with veins, sepals, petals with a curl, florets or seeds in the middle.
 //   map.blooms   = [[x, y, z, yaw, size, kind, colour, t0?, t1?, pitch?, roll?], ...]   standing there from the start (t0 missing)
 //   story.blooms = the same list for the story: the flower pops out of the ground at second t0 (stem up, leaves unfold, petals open one after the other) and is picked at t1
+//     more: [11] shown from this second on (already grown: t0 null), [12] true = gone at t1 in one frame (a cut), [13] scene name: squares of one scene are switched on and off together
 //   model part   = {shape: 'Bloom', kind, color, size, pos, rot, lod?, cut?}            one finished flower in a hand, a sack, a vase (cut: only the upper part of the stem)
 //   kind: daisy | tulip | rose | sunflower | poppy | cosmos | forget | lavender      colour: [r,g,b] of the petals or null = the kind's own colours (picked by place)
 // Everything happens in the vertex shader from the time alone, so any frame can be drawn on its own, and thousands cost one draw call per square.
@@ -12,12 +13,14 @@ import { groundAt } from './trees.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), UP = V(0, 1, 0), DEG = Math.PI / 180, GA = 2.399963;
 const rand = (seed) => { let s = (seed * 2654435761) >>> 0 || 1; return () => ((s = (Math.imul(s, 1664525) + 1013904223) >>> 0) / 4294967296); };
 const uT = { value: 0 }, uGlow = { value: 0 }, uWind = { value: 1 };
-export const setBloomTime = (t, glow = 0, wind = 1) => { uT.value = t; uGlow.value = glow; uWind.value = wind; };
+export const setBloomTime = (t, glow = 0, wind = 1) => { uT.value = t; uGlow.value = glow; uWind.value = wind; for (const f of FIELD) { f.on = t >= f.t0 - 0.02 && t < f.t1; show(f); } };
+const show = (f) => { f.hi.visible = f.on && f.near; f.lo.visible = f.on && !f.near; if (f.gl) f.gl.visible = f.on; if (f.gh) { f.gh.visible = f.on && f.near; f.lo.castShadow = !f.far; } };
 export const PALETTE = {
   daisy: [[255, 255, 252], [255, 250, 244], [255, 214, 232]], tulip: [[232, 46, 62], [255, 190, 46], [240, 96, 160], [252, 250, 244], [150, 78, 200], [250, 122, 50]], rose: [[216, 20, 44], [246, 128, 156], [255, 240, 226], [250, 178, 104], [224, 30, 50]],
-  sunflower: [[255, 205, 38], [255, 194, 24]], poppy: [[238, 52, 34], [246, 84, 40], [255, 150, 120]], cosmos: [[240, 110, 176], [252, 226, 240], [206, 60, 140]], forget: [[96, 156, 250], [126, 176, 255]], lavender: [[150, 110, 226], [172, 132, 240]],
+  sunflower: [[255, 205, 38], [255, 194, 24]], poppy: [[238, 52, 34], [246, 84, 40], [255, 150, 120]], cosmos: [[240, 110, 176], [252, 226, 240], [206, 60, 140]], forget: [[96, 156, 250], [126, 176, 255]], lavender: [[150, 110, 226], [172, 132, 240]], turf: [[104, 164, 62], [122, 180, 74], [92, 150, 58], [134, 188, 84]],
 };
-const SPEED = { daisy: 0.75, tulip: 0.9, rose: 1.1, sunflower: 1.7, poppy: 0.85, cosmos: 0.85, forget: 0.75, lavender: 0.85 };   // seconds from nothing to open
+const SPEED = { daisy: 0.75, tulip: 0.9, rose: 1.1, sunflower: 1.7, poppy: 0.85, cosmos: 0.85, forget: 0.75, lavender: 0.85, turf: 0.5 };   // seconds from nothing to open
+const HEADS = { daisy: [0.05, 1.16, -0.06, 0.62], tulip: [0.04, 1.62, 0.03, 0.5], rose: [-0.04, 1.56, 0.03, 0.62], sunflower: [0.13, 3.5, -0.34, 1.15], poppy: [0, 1.5, 0.01, 0.6], cosmos: [-0.02, 1.58, -0.04, 0.6], forget: [0.02, 0.74, 0.02, 0.44], lavender: [0, 1.0, 0, 0.4] };   // where the shine sits: middle of the head, its radius
 const G1 = [0.20, 0.42, 0.12], G2 = [0.34, 0.60, 0.20], LEAF = [0.24, 0.50, 0.15], LEAF2 = [0.42, 0.68, 0.26];
 
 // ---- the pictures: one painted field for every kind of petal and leaf (colour round white, and a height field for the bumps); the foot of the petal is at the bottom
@@ -118,7 +121,7 @@ class Plant {
     this.sheet(P, (u) => c0.map((v, k) => (v + (c1[k] - v) * u) * (n ? 0.55 : 1)).concat(0), { rough: 0.8, trans: 0.1, delay: o.delay ?? 0.45, gl: -0.35 });
     for (let i = 0; i < n; i++) { const q = Math.sqrt((i + 0.6) / n), a = i * GA, u = 1 - q, x = Math.cos(a) * r * q * 0.97, z = Math.sin(a) * r * q * 0.97, y = h * Math.sqrt(Math.max(0, 1 - q * q)) * 0.97 + (o.y || 0), c = c0.map((v, k) => v + (c1[k] - v) * Math.min(1, u * 1.25)); this.dot(V(x, y, z), r * (o.s || 1.25) / Math.sqrt(n), c, { delay: (o.delay ?? 0.45) + 0.18 * q, gl: -0.3, tall: o.tall || 1.1, soft: o.soft }, V(x * 1.1, r * 1.2, z * 1.1).normalize(), o.sides || 5); }
   }
-  leaf(at, a, o) { this.M.makeTranslation(at.x, at.y, at.z); this.R.identity(); this.at = at; const d = o.dark || LEAF, b = o.light || LEAF2; this.petal(a, { cell: 'leaf', rough: 0.5, trans: 0.45, close: o.close ?? 50, cup: 0.35, round: 0, ...o }, (u, v) => { const q = 0.35 + 0.65 * u, k = 1 - 0.14 * (1 - Math.abs(v)); return [(d[0] + (b[0] - d[0]) * q) * k, (d[1] + (b[1] - d[1]) * q) * k, (d[2] + (b[2] - d[2]) * q) * k, 0]; }); this.root(); }
+  leaf(at, a, o, tint = 0) { this.M.makeTranslation(at.x, at.y, at.z); this.R.identity(); this.at = at; const d = o.dark || LEAF, b = o.light || LEAF2; this.petal(a, { cell: 'leaf', rough: 0.5, trans: 0.45, close: o.close ?? 50, cup: 0.35, round: 0, ...o }, (u, v) => { const q = 0.35 + 0.65 * u, k = 1 - 0.14 * (1 - Math.abs(v)); if (tint) { const g = 0.62 + 0.55 * u; return [g, g, g * 0.96, 1]; } return [(d[0] + (b[0] - d[0]) * q) * k, (d[1] + (b[1] - d[1]) * q) * k, (d[2] + (b[2] - d[2]) * q) * k, 0]; }); this.root(); }
   dew(n, r = 0.016, seed = 1) {   // a few drops of dew lying on petals and leaves; they move and open with them
     const Q = rand(seed), V3 = (a, i) => V(a[i * 3], a[i * 3 + 1], a[i * 3 + 2]), N = this.pos.length / 3; let k = 0;
     for (let t = 0; t < 4000 && k < n; t++) { const i = Math.floor(Q() * N), nn = V3(this.nor, i); if (!this.soft[i]) continue; if (nn.y < 0) nn.negate(); if (nn.y < 0.35) continue; const p = V3(this.pos, i), s = r * (0.55 + 0.9 * Q()), n0 = this.pos.length / 3, q = new THREE.Quaternion().setFromUnitVectors(UP, nn); k++;
@@ -223,6 +226,13 @@ const BUILD = {
     for (let k = 0; k < (hi ? 16 : 5); k++) p.leaf(V(0, 0.02, 0), k * GA, { len: 0.4 + 0.2 * R(), w: 0.022, e0: 74 - 12 * R(), e1: 40, shape: LANCE, cell: 'blade', nu: hi ? 4 : 2, nv: 1, delay: 0.06, close: 16, dark: [0.38, 0.54, 0.36], light: [0.54, 0.70, 0.50] });
     return p.geo();
   },
+  // the ground a flower brings along: a tuft of grass blades and a few clover leaves, it pops up with the flower
+  turf(hi) {
+    const p = new Plant(), R = rand(19), n = hi ? 34 : 11;
+    for (let k = 0; k < n; k++) { const q = Math.sqrt((k + 0.4) / n), a = k * GA, r = 0.5 * q, l = (0.34 + 0.34 * R()) * (1.15 - 0.5 * q); p.leaf(V(Math.cos(a) * r, -0.01, Math.sin(a) * r), a + (R() - 0.5) * 1.4, { len: l, w: hi ? 0.026 : 0.045, e0: 86 - 22 * q * R(), e1: 62 - 46 * q - 20 * R(), shape: LANCE, cell: 'blade', cup: 0.5, nu: hi ? 5 : 2, nv: 1, delay: 0.15 * q, close: 10, trans: 0.4 }, 1); }
+    if (hi) for (let k = 0; k < 7; k++) { const a = k * 2.1 + 0.6, r = 0.2 + 0.3 * R(), x = Math.cos(a) * r, z = Math.sin(a) * r; for (let j = 0; j < 3; j++) p.leaf(V(x, 0.07 + 0.05 * (k % 3), z), a + j * 2.094, { len: 0.11, w: 0.05, e0: 12, e1: -6, shape: LANCE, cell: 'leaf', cup: 0.2, nu: 3, nv: 2, delay: 0.2, close: 40 }, 1); }
+    return p.geo();
+  },
 };
 export const KINDS = Object.keys(BUILD);
 const GEO = {}; export const bloomGeo = (kind, hi) => (GEO[kind + (hi ? 1 : 0)] ||= BUILD[kind](hi));
@@ -235,11 +245,11 @@ attribute vec4 aLife; attribute vec3 aTint;
 #else
 uniform vec4 aLife; uniform vec3 aTint;
 #endif
-varying vec3 vBC; varying vec2 vBM;
+varying vec3 vBC; varying vec2 vBM; varying float vSh;
 vec3 rotA(vec3 v, vec3 k, float a) { float c = cos(a), s = sin(a); return v * c + cross(k, v) * s + k * dot(k, v) * (1.0 - c); }
 float backOut(float x) { x = clamp(x, 0.0, 1.0); float q = x - 1.0; return 1.0 + 2.3 * q * q * q + 1.3 * q * q; }
 void bloomAt(out vec3 P, inout vec3 N) {
-  float g = clamp((uT - aLife.x) / aLife.z, 0.0, 1.0), away = smoothstep(0.0, 0.22, uT - aLife.y);
+  float g = clamp((uT - aLife.x) / abs(aLife.z), 0.0, 1.0), away = aLife.z < 0.0 ? step(0.0, uT - aLife.y) : smoothstep(0.0, 0.22, uT - aLife.y); if (uT < aLife.w) away = 1.0;
   float st = 1.0 - pow(1.0 - clamp(g / 0.62, 0.0, 1.0), 2.6), ls = backOut((g - aGrow.x * 0.35) / (abs(aGrow.y) * 0.55 + aGrow.x * 0.75)), op = smoothstep(0.0, 1.0, clamp((g - aGrow.x - 0.02) / 0.36, 0.0, 1.0));   // the closed bud rides up on the stem, then opens
   if (aGrow.y < 0.0) ls *= 0.4 + 0.6 * op;   // (the middle stays small while the bud is closed)
   vec3 L = position - aBase; float ang = aHinge.w * (1.0 - op);
@@ -259,8 +269,13 @@ function inject(mat, life, tint, depth) {
     sh.uniforms.uT = uT; sh.uniforms.uWind = uWind; sh.uniforms.uGlow = uGlow; if (life) { sh.uniforms.aLife = { value: life }; sh.uniforms.aTint = { value: tint }; }
     sh.vertexShader = HEAD + sh.vertexShader;
     if (depth) { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', `vec3 transformed, bN_ = vec3(0.0, 1.0, 0.0); bloomAt(transformed, bN_); ${WIND}`); return; }
-    sh.vertexShader = sh.vertexShader.replace('#include <beginnormal_vertex>', 'vec3 objectNormal = normal; vec3 bP_; bloomAt(bP_, objectNormal);').replace('#include <begin_vertex>', `vec3 transformed = bP_; ${WIND} vBC = mix(aCol, aCol * aTint, aMat.x); vBM = aMat.yz;`);
-    sh.fragmentShader = 'varying vec3 vBC; varying vec2 vBM; uniform float uGlow;\n' + sh.fragmentShader.replace('#include <color_fragment>', 'if (vBM.x < 0.0) diffuseColor.rgb = vec3(0.62); diffuseColor.rgb *= vBC;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vBM.x < 0.0 ? 0.04 : vBM.x;')
+    sh.vertexShader = sh.vertexShader.replace('#include <beginnormal_vertex>', 'vec3 objectNormal = normal; vec3 bP_; bloomAt(bP_, objectNormal);').replace('#include <begin_vertex>', `vec3 transformed = bP_; ${WIND} vBC = mix(aCol, aCol * aTint, aMat.x); vBM = aMat.yz;
+    { vec3 wp = transformed;
+      #ifdef USE_INSTANCING
+      wp = (instanceMatrix * vec4(transformed, 1.0)).xyz;
+      #endif
+      vSh = dot((modelMatrix * vec4(wp, 1.0)).xyz, vec3(0.42, 0.9, 0.34)); }`);
+    sh.fragmentShader = 'varying vec3 vBC; varying vec2 vBM; varying float vSh; uniform float uGlow, uT;\n' + sh.fragmentShader.replace('#include <color_fragment>', 'if (vBM.x < 0.0) diffuseColor.rgb = vec3(0.62); diffuseColor.rgb *= vBC;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vBM.x < 0.0 ? 0.04 : vBM.x;')
       // light that comes THROUGH a petal: bright from behind, like stained glass; and the soft glow of a kind deed at night (uGlow)
       .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
         #if NUM_DIR_LIGHTS > 0
@@ -270,12 +285,14 @@ function inject(mat, life, tint, depth) {
         { float fr = pow(1.0 - abs(dot(normal, normalize(vViewPosition))), 2.6); if (vBM.x < 0.0) { float far = 0.5 - 0.5 * dot(normal, directionalLights[0].direction); totalEmissiveRadiance += directionalLights[0].color * (diffuseColor.rgb * far * far * 0.9 + vec3(0.05) * fr); }
           else totalEmissiveRadiance += diffuseColor.rgb * directionalLights[0].color * fr * 0.085 * vBM.y; }
         #endif
+        { float wv = pow(0.5 + 0.5 * sin(vSh * 1.5 - uT * 2.1), 7.0), pet = smoothstep(0.3, 0.5, vBM.y); totalEmissiveRadiance += (diffuseColor.rgb * 0.8 + vec3(0.10, 0.09, 0.06)) * wv * 0.2 * pet + diffuseColor.rgb * 0.03 * pet; }      // magic: a soft shine that wanders over the petals
         totalEmissiveRadiance += diffuseColor.rgb * uGlow * vBM.y;`);
   };
   mat.customProgramCacheKey = () => `bloom${life ? 1 : 0}${depth ? 1 : 0}`; return mat;
 }
 const bloomMat = (life, tint) => { const A = atlas(); return inject(new THREE.MeshStandardMaterial({ map: A.map, bumpMap: A.bump, bumpScale: 1.5, roughness: 0.6, side: THREE.DoubleSide }), life, tint, false); };
-const shade = (mesh, life, tint) => { mesh.customDepthMaterial = inject(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }), life, tint, true); mesh.customDistanceMaterial = inject(new THREE.MeshDistanceMaterial({ side: THREE.DoubleSide }), life, tint, true); mesh.castShadow = mesh.receiveShadow = true; return mesh; };
+let SH = null;
+const shade = (mesh, life, tint) => { if (!life && SH) { [mesh.customDepthMaterial, mesh.customDistanceMaterial] = SH; mesh.castShadow = mesh.receiveShadow = true; return mesh; } mesh.customDepthMaterial = inject(new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, side: THREE.DoubleSide }), life, tint, true); mesh.customDistanceMaterial = inject(new THREE.MeshDistanceMaterial({ side: THREE.DoubleSide }), life, tint, true); if (!life) SH = [mesh.customDepthMaterial, mesh.customDistanceMaterial]; mesh.castShadow = mesh.receiveShadow = true; return mesh; };
 const tintOf = (kind, color, k = 0) => { const P = PALETTE[kind], c = color || P[Math.floor(k * P.length) % P.length]; return new THREE.Color().setRGB(c[0] / 255, c[1] / 255, c[2] / 255, THREE.SRGBColorSpace); };
 
 // one flower as part of a prop model
@@ -284,22 +301,41 @@ export function bloomPart(p) {
   m.position.set(...(p.pos || [0, 0, 0])); m.rotation.set(...(p.rot || [0, 0, 0]).map((d) => d * DEG)); m.scale.setScalar(s); if (p.drop) m.translateY(-p.drop * s); m.frustumCulled = false; m.userData.label = 'bloom:' + p.kind; return m;
 }
 
+// the shine round every flower: a soft halo in its own colour and, now and then, a little star that flashes on a petal
+const GLINT = () => new THREE.ShaderMaterial({ uniforms: { uT, uGlow }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
+  vertexShader: `attribute vec4 iP, aLife; attribute vec3 aTint; attribute vec4 iR; uniform float uT; varying vec2 vP; varying vec3 vC; varying float vA, vTw; varying vec2 vO;
+    void main() { float g = clamp((uT - aLife.x) / abs(aLife.z), 0.0, 1.0), away = aLife.z < 0.0 ? step(0.0, uT - aLife.y) : smoothstep(0.0, 0.22, uT - aLife.y); if (uT < aLife.w) away = 1.0;
+      float st = 1.0 - pow(1.0 - clamp(g / 0.62, 0.0, 1.0), 2.6), op = smoothstep(0.35, 1.0, g) * (1.0 - away), born = exp(-pow((uT - aLife.x - abs(aLife.z)) * 2.4, 2.0));
+      vec3 w = vec3(iP.x, iR.w + (iP.y - iR.w) * st, iP.z); vec4 mv = viewMatrix * vec4(w, 1.0); float k = iP.w * 2.1 * (0.9 + 0.1 * sin(uT * 2.0 + iR.x * 6.28)) * (1.0 + 0.5 * born); mv.xy += position.xy * 2.0 * k; mv.z += iP.w * 0.55; gl_Position = projectionMatrix * mv;
+      vP = position.xy * 2.0; vC = aTint; float ph = uT * (0.55 + 0.35 * iR.y) + iR.x * 7.0, c = floor(ph), f = fract(ph); vTw = max(pow(sin(3.14159 * clamp(f * 2.6, 0.0, 1.0)), 3.0), born); vO = 0.27 * vec2(sin(c * 12.9 + iR.x * 40.0), cos(c * 7.7 + iR.z * 50.0)); vA = op * smoothstep(0.6, 2.2, -mv.z); }`,
+  fragmentShader: `uniform float uGlow; varying vec2 vP, vO; varying vec3 vC; varying float vA, vTw;
+    void main() { float r = length(vP); if (r > 1.0 || vA < 0.004) discard; float h = exp(-r * r * 4.2) * (1.0 - r * r) * (0.07 + 0.1 * uGlow); vec2 q = abs(vP - vO); float e = max(0.0, 1.0 - r * r), s = (exp(-q.x * 85.0 - q.y * 11.0) + exp(-q.y * 85.0 - q.x * 11.0) + 0.7 * exp(-dot(q, q) * 900.0)) * vTw * e;
+      gl_FragColor = vec4((mix(vC, vec3(1.0, 0.95, 0.8), 0.25) * h + vec3(1.0, 0.95, 0.78) * s * 0.85) * vA, 1.0); }` });
+
 // all flowers of the map and the story, in squares
 const FIELD = [], _c = new THREE.Vector3();
 export function buildBlooms(scene, list, chunk = 14) {
   FIELD.length = 0; if (!list || !list.length) return 0;
-  const bins = new Map(), mat = bloomMat(null), q = new THREE.Quaternion(), e = new THREE.Euler();
-  list.forEach((b, i) => { const k = `${b[5]}|${Math.floor(b[0] / chunk)}|${Math.floor(b[2] / chunk)}`; if (!bins.has(k)) bins.set(k, []); bins.get(k).push([b, i]); });
+  const bins = new Map(), mat = bloomMat(null), glint = GLINT(), ghost = bloomMat(null), q = new THREE.Quaternion(), e = new THREE.Euler();
+  ghost.colorWrite = ghost.depthWrite = false;
+  list.forEach((b, i) => { const k = `${b[5]}|${Math.floor(b[0] / chunk)}|${Math.floor(b[2] / chunk)}|${b[13] ?? ''}`; if (!bins.has(k)) bins.set(k, []); bins.get(k).push([b, i]); });
   for (const [key, L] of bins) {
     const kind = key.split('|')[0], n = L.length, life = new Float32Array(n * 4), tint = new Float32Array(n * 3), Ms = [];
-    L.forEach(([b, i], j) => { const r = rand(i * 7 + 5), k = r(); q.setFromEuler(e.set((b[9] || 0) * DEG, (b[3] || 0) * DEG, (b[10] || 0) * DEG, 'YXZ')); Ms.push(new THREE.Matrix4().compose(V(b[0], b[1] + groundAt(b[0], b[2]), b[2]), q, V(b[4], b[4], b[4]))); const c = tintOf(kind, b[6], k), v = 0.94 + 0.12 * r(); tint.set([c.r * v, c.g * v, c.b * v], j * 3); life.set([b[7] ?? -1e6, b[8] ?? 1e9, SPEED[kind] * (0.9 + 0.25 * r()), 0], j * 4); });
-    const pair = [1, 0].map((hi) => {
-      const g = bloomGeo(kind, hi).clone(); g.setAttribute('aLife', new THREE.InstancedBufferAttribute(life, 4)); g.setAttribute('aTint', new THREE.InstancedBufferAttribute(tint, 3));
-      const im = shade(new THREE.InstancedMesh(g, mat, n)); Ms.forEach((M, j) => im.setMatrixAt(j, M)); im.computeBoundingSphere(); im.userData.label = 'bloom:' + kind; im.visible = !hi; scene.add(im); return im;
+    L.forEach(([b, i], j) => { const r = rand(i * 7 + 5), k = r(); q.setFromEuler(e.set((b[9] || 0) * DEG, (b[3] || 0) * DEG, (b[10] || 0) * DEG, 'YXZ')); Ms.push(new THREE.Matrix4().compose(V(b[0], b[1] + groundAt(b[0], b[2]), b[2]), q, V(b[4], b[4], b[4]))); const c = tintOf(kind, b[6], k), v = 0.94 + 0.12 * r(); tint.set([c.r * v, c.g * v, c.b * v], j * 3); life.set([b[7] ?? -1e6, b[8] ?? 1e9, SPEED[kind] * (0.9 + 0.25 * r()) * (b[12] ? -1 : 1), b[11] ?? -1e6], j * 4); });
+    const pair = [1, 0, 0].map((hi, w) => {
+      const src = bloomGeo(kind, hi), g = new THREE.BufferGeometry(); for (const k of Object.keys(src.attributes)) g.setAttribute(k, src.attributes[k]); g.setIndex(src.index); if (!src.boundingSphere) src.computeBoundingSphere(); g.boundingSphere = src.boundingSphere.clone(); g.setAttribute('aLife', new THREE.InstancedBufferAttribute(life, 4)); g.setAttribute('aTint', new THREE.InstancedBufferAttribute(tint, 3));
+      const im = shade(new THREE.InstancedMesh(g, mat, n)); Ms.forEach((M, j) => im.setMatrixAt(j, M)); im.computeBoundingSphere(); im.userData.label = 'bloom:' + kind; im.visible = false; if (hi || kind === 'turf') im.castShadow = false; if (w === 2) { im.material = ghost; im.receiveShadow = false; im.userData.label = 'ghost'; } if (w === 2 && kind === 'turf') return null; scene.add(im); return im;
     });
-    FIELD.push({ hi: pair[0], lo: pair[1], t0: Math.min(...L.map(([b]) => b[7] ?? -1e6)) });
+    let gl = null;
+    if (HEADS[kind]) {
+      const hd = HEADS[kind], q4 = new THREE.PlaneGeometry(1, 1), ig = new THREE.InstancedBufferGeometry(), iP = new Float32Array(n * 4), iR = new Float32Array(n * 4); ig.index = q4.index; ig.setAttribute('position', q4.attributes.position); ig.instanceCount = n;
+      L.forEach(([b, i], j) => { const r = rand(i * 13 + 3), v = V(hd[0], hd[1], hd[2]).applyMatrix4(Ms[j]); iP.set([v.x, v.y, v.z, hd[3] * b[4]], j * 4); iR.set([r(), r(), r(), b[1]], j * 4); });
+      ig.setAttribute('iP', new THREE.InstancedBufferAttribute(iP, 4)); ig.setAttribute('iR', new THREE.InstancedBufferAttribute(iR, 4)); ig.setAttribute('aLife', new THREE.InstancedBufferAttribute(life, 4)); ig.setAttribute('aTint', new THREE.InstancedBufferAttribute(tint, 3)); ig.boundingSphere = pair[0].boundingSphere.clone(); ig.boundingSphere.radius += 2;
+      gl = new THREE.Mesh(ig, glint); gl.renderOrder = 5; gl.userData.label = 'glint'; gl.visible = false; scene.add(gl);
+    }
+    FIELD.push({ gl, gh: pair[2], far: false, hi: pair[0], lo: pair[1], on: true, near: false, t0: Math.min(...L.map(([b]) => Math.max(b[7] ?? -1e6, b[11] ?? -1e6))), t1: Math.max(...L.map(([b]) => (b[8] ?? 1e9) + (b[12] ? 0 : 0.25))) });
   }
   return list.length;
 }
 // once per shot: squares near one of the camera's places show the close build (near = studs to the edge of the square)
-export function bloomLOD(cams, near = 9) { for (const f of FIELD) { const s = f.hi.boundingSphere; _c.copy(s.center); const d = Math.min(...cams.map((c) => c.distanceTo(_c))) - s.radius; f.hi.visible = d < near; f.lo.visible = !f.hi.visible; } }
+export function bloomLOD(cams, near = 6.5) { for (const f of FIELD) { const s = f.hi.boundingSphere; _c.copy(s.center); const d = Math.min(...cams.map((c) => c.distanceTo(_c))) - s.radius; f.near = d < near; f.far = d > 42; show(f); } }

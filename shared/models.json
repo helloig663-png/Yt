@@ -675861,6 +675861,239 @@
 ]
 }
 ],
+"chart18b": [
+{
+"shape": "Block",
+"size": [
+5.5,
+4.5,
+0.14
+],
+"pos": [
+0,
+0,
+0.1
+],
+"mat": "Wood",
+"color": [
+176,
+124,
+76
+]
+},
+{
+"shape": "Block",
+"size": [
+5.1,
+4.08,
+0.04
+],
+"pos": [
+0,
+0,
+0.0
+],
+"mat": "SmoothPlastic",
+"color": [
+252,
+248,
+236
+],
+"text": {
+"text": "",
+"image": "/stories/18_kind_flowers/assets/chart2.png",
+"bg": [
+252,
+248,
+236
+],
+"res": 900
+}
+},
+{
+"shape": "Ball",
+"size": [
+0.2,
+0.2,
+0.14
+],
+"pos": [
+-2.4,
+1.9,
+-0.05
+],
+"mat": "Shiny",
+"color": [
+214,
+40,
+50
+]
+},
+{
+"shape": "Ball",
+"size": [
+0.2,
+0.2,
+0.14
+],
+"pos": [
+2.4,
+1.9,
+-0.05
+],
+"mat": "Shiny",
+"color": [
+214,
+40,
+50
+]
+}
+],
+"sandwich18": [
+{
+"shape": "Block",
+"size": [
+1.0,
+0.172,
+0.9
+],
+"pos": [
+0.0,
+-0.206,
+0.0
+],
+"mat": "SmoothPlastic",
+"color": [
+240,
+212,
+160
+]
+},
+{
+"shape": "Block",
+"size": [
+1.0,
+0.172,
+0.9
+],
+"pos": [
+0.0,
+0.214,
+0.0
+],
+"mat": "SmoothPlastic",
+"color": [
+240,
+212,
+160
+]
+},
+{
+"shape": "Block",
+"size": [
+1.07,
+0.15,
+0.97
+],
+"pos": [
+0,
+-0.205,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+196,
+132,
+70
+]
+},
+{
+"shape": "Block",
+"size": [
+1.07,
+0.15,
+0.97
+],
+"pos": [
+0,
+0.215,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+196,
+132,
+70
+]
+},
+{
+"shape": "Block",
+"size": [
+1.12,
+0.05,
+1.02
+],
+"pos": [
+0,
+-0.09,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+110,
+180,
+70
+],
+"rot": [
+0,
+4,
+3
+]
+},
+{
+"shape": "Block",
+"size": [
+1.04,
+0.07,
+0.94
+],
+"pos": [
+0,
+-0.02,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+255,
+200,
+60
+],
+"rot": [
+0,
+-5,
+0
+]
+},
+{
+"shape": "Block",
+"size": [
+0.98,
+0.1,
+0.9
+],
+"pos": [
+0,
+0.07,
+0
+],
+"mat": "SmoothPlastic",
+"color": [
+214,
+60,
+50
+]
+}
+],
 "sign18": [
 {
 "shape": "Block",

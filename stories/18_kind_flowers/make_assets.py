@@ -63,15 +63,19 @@ def petition():
 def fl(d, x, y, r, c, mid=(250, 200, 60)): [d.ellipse((x + r * 0.62 * math.cos(a) - r * 0.44, y + r * 0.62 * math.sin(a) - r * 0.44, x + r * 0.62 * math.cos(a) + r * 0.44, y + r * 0.62 * math.sin(a) + r * 0.44), fill=c) for a in [k * 1.0472 for k in range(6)]]; d.ellipse((x - r * 0.34, y - r * 0.34, x + r * 0.34, y + r * 0.34), fill=mid)
 
 
-def chart():
+def chart(end=False):
     """the class counts its flowers every Friday: a row of flowers for everybody; Ren has one"""
     W, H = 1400, 1120; im = Image.new('RGB', (W, H), (252, 248, 236)); d = ImageDraw.Draw(im); d.rectangle((0, 0, W, 170), fill=(92, 168, 120)); d.text((W // 2, 88), 'FLOWER FRIDAY', font=FT(104), fill='white', anchor='mm'); P = [('Zuri', 41, (150, 110, 226)), ('Mei', 38, (240, 110, 140)), ('Omar', 35, (250, 150, 60)), ('Ida', 33, (240, 120, 170)), ('Tim', 29, (80, 160, 230)), ('Finn', 26, (230, 70, 70)), ('Jonah', 24, (90, 180, 170)), ('REN', 1, (250, 250, 250))]
+    if end: P = [(a, 63 if a == 'REN' else b, e) for a, b, e in P]
     for i, (n, k, c) in enumerate(P):
         y = 234 + i * 113; d.rectangle((0, y - 56, W, y + 56), fill=(244, 236, 214) if i % 2 else (252, 248, 236)); d.text((40, y), n, font=FT(66, 'gochi-hand') if n != 'REN' else FT(80, 'gochi-hand'), fill=INK if n != 'REN' else (26, 90, 200), anchor='lm')
-        if n == 'REN': d.rectangle((6, y - 54, W - 6, y + 54), outline=(206, 40, 44), width=7)
+        if n == 'REN': d.rectangle((6, y - 54, W - 6, y + 54), outline=(206, 40, 44) if not end else (236, 170, 40), width=7)
+        if end and n == 'REN':
+            for j in range(63): fl(d, 300 + (j % 21) * 43, y + (j // 21 - 1) * 33, 18, [(216, 20, 44), (255, 190, 46), (240, 110, 176), (96, 156, 250), (150, 110, 226), (255, 255, 255)][j * 5 % 6])
+            k = 0
         for j in range(k): x = 300 + (j % 21) * 43; yy = y + (-25 if j < 21 else 25) * (k > 21); fl(d, x, yy, 21 if k > 1 else 34, c if k > 1 else (255, 255, 255)); k == 1 and d.ellipse((x - 46, yy - 46, x + 46, yy + 46), outline=(150, 150, 160), width=3)
-        d.text((W - 36, y), str(k), font=FT(72), fill=(206, 40, 44) if k == 1 else INK, anchor='rm')
-    im.save(OUT + 'chart.png')
+        d.text((W - 36, y), str(k) if not (end and n == 'REN') else '?', font=FT(72 if not (end and n == 'REN') else 104), fill=(206, 40, 44) if k == 1 else INK, anchor='rm')
+    im.save(OUT + ('chart2.png' if end else 'chart.png'))
 
 
 def sign():
@@ -82,4 +86,4 @@ def sign():
     im.save(OUT + 'sign.png')
 
 
-if __name__ == '__main__': town(); petition(); chart(); sign()
+if __name__ == '__main__': town(); petition(); chart(); sign(); chart(True)
