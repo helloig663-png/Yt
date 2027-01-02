@@ -197,7 +197,7 @@ clear(t); doors(t, moss=180, sign=-5.2, lit_=True); night(t); put(t, 'ren_slip',
 shot('S28b and they stopped at one door', t, cam([51.4, 5.4, 3.6], [79.0, 4.0, -0.4]), cam([55.0, 5.0, 2.8], [80.0, 4.3, -0.6]), fov=(56, 48), ease='in', **STR)
 t = S(28) - 0.05
 clear(t); doors(t, moss=180, sign=-3.5, lit_=True); night(t); fx(t, 'thud'); fx(t + 0.05, 'heartbeat'); kick(t, 0.08, 0.3)
-shot('S29 His. (GET OFF MY GRASS, and behind it the light)', t, cam([58.4, 3.9, -0.6], [75.0, 4.1, -2.9]), cam([60.2, 3.9, -0.7], [75.0, 4.1, -2.9]), fov=(49, 48), ease='in', **STR)
+shot('S29 His. (GET OFF MY GRASS, and behind it the light)', t, cam([61.4, 3.9, 0.6], [76.0, 4.1, -3.2]), cam([62.4, 3.9, 0.5], [76.0, 4.1, -3.2]), fov=(62, 60), ease='in', **STR)
 
 # ================================================================ 29-32. Mr Moss was sitting on the floor, too sick to stand. The black sack was next to him. And it wasn't full of cats. It was full of flowers.
 MX, MZ = 131.9, 1.5
@@ -232,7 +232,7 @@ clear(t); light(t, 'classnight'); lit(t, 'gold', [62.6, 6.0, 7.0]); put(t, 'moss
 shot('S36 and swept the whole school', t, cam([66.2, 6.6, 9.0], [59.4, 3.0, 3.4]), cam([65.6, 6.3, 8.6], [59.4, 2.9, 3.6]), fov=(60, 57), ease='drift', **INS)
 t = S(34) - 0.05; tg_ = W(34, 'flower') - 0.05; tw_ = W(34, 'that') - 0.03; tn_ = W(34, 'so') - 0.04; FP = [4.6, 0.2, 1.9]
 clear(t); light(t, 'kindnight'); doors(t); AT_ = (7.0, 2.4); kneel(t, 'moss_night', *AT_, 90, 0.2, 'smile', neckX=-0.3, lSx=0.2); pplace(t, 'so', [9.4, 0.2, 6.0], yaw=200); pplace(t, 'lan', [3.0, 0.2, 5.4], scale=0.9); blo(t, Fl.steps([(-6, 2.2), (2.6, 2.0)], per=(3, 5), seed=71, spread=0.8)); G_ = Fl.one('rose', 4.9, 1.5, 1.15, yaw=90, color=[246, 128, 156]); G_[8] = round(tg_ - 0.1, 3); blo(t, [G_])
-reachfor(t, tg_ - 0.1 - t, 'moss_night', 1, [5.3, 2.6, 1.2], [5.15, 1.5, 1.4]); hold(tg_ - 0.08, 'fr', 'moss_night', (0, -0.95, -0.35), (-90, 0, 0), 1.1); reachfor(tg_ - 0.1, tw_ - tg_ + 0.12, 'moss_night', 1, [5.15, 1.5, 1.4], [5.6, 3.6, 0.9]); fx(t, 'rustle'); fx(tg_ - 0.1, 'pop')
+reachfor(t, tg_ - 0.1 - t, 'moss_night', 1, [5.3, 2.6, 1.2], [5.15, 1.5, 1.4]); hold(tg_ - 0.08, 'fr', 'moss_night', (0, -0.95, -0.35), (-90, 0, 0), 1.1); reachfor(tg_ - 0.1, 0.35, 'moss_night', 1, [5.15, 1.5, 1.4], [5.0, 2.5, 1.0]); reachfor(tg_ + 0.25, tw_ - tg_ - 0.42, 'moss_night', 1, [5.0, 2.5, 1.0]); fx(t, 'rustle'); fx(tg_ - 0.1, 'pop')
 shot('S37 And every night, he picked up every flower (one by one)', t, cam([-0.6, 3.0, -3.4], [6.0, 2.3, 2.2]), cam([0.4, 2.9, -2.8], [6.0, 2.4, 2.2]), fov=(50, 46), ease='drift', **STR)
 t = tw_
 clear(t); doors(t); trail(t, 'moss_night', 16.0, 0.8, 9.0, 0.8, 2.9, 6, 'scared', per=(3, 5), spread=0.7, seed=73, size=0.95); move(t + 0.15, 'moss_night', 2, 0.2, neckY=0.9, neckX=-0.1); [fx(t + 0.25 * k_, 'pop') for k_ in range(4)]
@@ -381,7 +381,7 @@ t = S(63) - 0.05; tw_ = W(63, 'with') - 0.06; tb_ = W(63, 'blankets') - 0.14; to
 clear(t); light(t, 'kindmorn'); grade(t, 'auto'); athome(t, 'shock'); fx(t, 'chime'); fx(t + 0.6, 'knock_soft'); petals(t, 2.2, [70, 7, 0], 24, (6, 1.5, 6))
 shot('S65 That morning, sixty-three people stood at his door, (the whole town)', t, cam([78.2, 9.6, 8.4], [64.0, 2.4, -0.6]), cam([78.0, 12.0, 3.4], [62.0, 1.0, 0.0]), fov=(58, 62), ease='drift', **STR)
 t = tw_
-clear(t); athome(t, who_=False); place(t, 'ren_slip', OFF[0], OFF[1], 0); fx(t, 'pop'); ps(t, 1.4, 'steam', [74.9, 3.6, 5.8], n=14, size=[0.2, 0.8]); shot('S66 with soup,', t, cam([79.4, 6.0, 8.4], [74.2, 2.9, 7.1]), cam([78.9, 5.8, 8.4], [74.2, 2.9, 7.1]), fov=(50, 47), ease='drift', **STR)
+clear(t); athome(t, who_=False); place(t, 'ren_slip', OFF[0], OFF[1], 0); fx(t, 'pop'); ps(t, 1.4, 'steam', [74.9, 3.6, 5.8], n=14, size=[0.2, 0.8]); shot('S66 with soup,', t, cam([77.6, 5.5, 7.4], [73.6, 3.3, 7.8]), cam([77.4, 5.4, 7.4], [73.6, 3.3, 7.8]), fov=(68, 66), ease='drift', **STR)
 t = tb_
 place(t, 'dino_pj', OFF[0], OFF[1], 0); hide(t, 'fp'); place(t, 'tim_pj', OFF[0], OFF[1], 0); hide(t, 'fd'); fx(t, 'pop'); shot('S66b and blankets,', t, cam([76.4, 5.2, 0.4], [69.8, 3.5, 1.0]), cam([75.8, 5.1, 0.4], [69.8, 3.5, 1.0]), fov=(54, 51), ease='drift', **STR)
 t = to_
@@ -432,7 +432,7 @@ shot('S71b because that sack is big enough for two (from behind: two trails)', t
 
 # ================================================================ 69. And on Fridays, when they count the flowers, I don't know my number.
 t = S(69) - 0.06; tk = W(69, 'I') - 0.05
-clear(t); light(t, 'kindclass'); klass(t, 'ch2', 'smile', neckX=0.0); put(t, 'teach', 56.1, 8.0, 330, 0, 'confused', rSx=1.3, rSz=0.95); [face(t, w_, 'shock') for w_ in ('zuri', 'mei', 'omar', 'ida')]; face(t, 'tim', 'laugh'); fx(t, 'bell'); fx(t + 0.8, 'ding'); fx(t + 1.0, 'ding'); fx(t + 1.2, 'ding')
+clear(t); light(t, 'kindclass'); klass(t, 'ch2', 'smile', neckX=0.0); put(t, 'teach', 54.7, 8.0, 330, 0, 'confused', rSx=1.3, rSz=0.95); [face(t, w_, 'shock') for w_ in ('zuri', 'mei', 'omar', 'ida')]; face(t, 'tim', 'laugh'); fx(t, 'bell'); fx(t + 0.8, 'ding'); fx(t + 1.0, 'ding'); fx(t + 1.2, 'ding')
 shot('S72 And on Fridays, when they count the flowers, (Ren: ?)', t, cam([60.4, 6.5, -1.6], [60.1, 6.1, 9.7]), cam([59.2, 4.9, 3.6], [58.95, 4.72, 9.7]), fov=(56, 46), ease='inout', **INS)
 t = tk
 clear(t); klass(t, 'ch2', 'happy', neckX=0.02); move(t + 0.25, 'ren', 1.2, 0.15, rSx=0.7, lSx=0.7, rSz=0.5, lSz=-0.5); face(t + 0.5, 'ren', 'laugh') if False else None; place(t, 'tim', OFF[0], OFF[1], 0); fx(t + 0.25, 'pop')
