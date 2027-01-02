@@ -381,7 +381,7 @@ t = S(63) - 0.05; tw_ = W(63, 'with') - 0.06; tb_ = W(63, 'blankets') - 0.14; to
 clear(t); light(t, 'kindmorn'); grade(t, 'auto'); athome(t, 'shock'); fx(t, 'chime'); fx(t + 0.6, 'knock_soft'); petals(t, 2.2, [70, 7, 0], 24, (6, 1.5, 6))
 shot('S65 That morning, sixty-three people stood at his door, (the whole town)', t, cam([78.2, 9.6, 8.4], [64.0, 2.4, -0.6]), cam([78.0, 12.0, 3.4], [62.0, 1.0, 0.0]), fov=(58, 62), ease='drift', **STR)
 t = tw_
-clear(t); athome(t, who_=False); place(t, 'ren_slip', OFF[0], OFF[1], 0); fx(t, 'pop'); ps(t, 1.4, 'steam', [74.9, 3.6, 5.8], n=14, size=[0.2, 0.8]); shot('S66 with soup,', t, cam([78.9, 5.6, 8.6], [74.0, 3.0, 6.2]), cam([78.3, 5.4, 8.4], [74.0, 3.0, 6.2]), fov=(50, 47), ease='drift', **STR)
+clear(t); athome(t, who_=False); place(t, 'ren_slip', OFF[0], OFF[1], 0); fx(t, 'pop'); ps(t, 1.4, 'steam', [74.9, 3.6, 5.8], n=14, size=[0.2, 0.8]); shot('S66 with soup,', t, cam([79.4, 6.0, 8.4], [74.2, 2.9, 7.1]), cam([78.9, 5.8, 8.4], [74.2, 2.9, 7.1]), fov=(50, 47), ease='drift', **STR)
 t = tb_
 place(t, 'dino_pj', OFF[0], OFF[1], 0); hide(t, 'fp'); place(t, 'tim_pj', OFF[0], OFF[1], 0); hide(t, 'fd'); fx(t, 'pop'); shot('S66b and blankets,', t, cam([76.4, 5.2, 0.4], [69.8, 3.5, 1.0]), cam([75.8, 5.1, 0.4], [69.8, 3.5, 1.0]), fov=(54, 51), ease='drift', **STR)
 t = to_

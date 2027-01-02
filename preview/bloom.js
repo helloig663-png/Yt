@@ -333,9 +333,9 @@ export function buildBlooms(scene, list, chunk = 14) {
       ig.setAttribute('iP', new THREE.InstancedBufferAttribute(iP, 4)); ig.setAttribute('iR', new THREE.InstancedBufferAttribute(iR, 4)); ig.setAttribute('aLife', new THREE.InstancedBufferAttribute(life, 4)); ig.setAttribute('aTint', new THREE.InstancedBufferAttribute(tint, 3)); ig.boundingSphere = pair[0].boundingSphere.clone(); ig.boundingSphere.radius += 2;
       gl = new THREE.Mesh(ig, glint); gl.renderOrder = 5; gl.userData.label = 'glint'; gl.visible = false; scene.add(gl);
     }
-    FIELD.push({ gl, gh: pair[2], far: false, hi: pair[0], lo: pair[1], on: true, near: false, t0: Math.min(...L.map(([b]) => Math.max(b[7] ?? -1e6, b[11] ?? -1e6))), t1: Math.max(...L.map(([b]) => (b[8] ?? 1e9) + (b[12] ? 0 : 0.25))) });
+    FIELD.push({ size: Math.max(1, ...L.map(([b]) => (b[4] > 1.7 ? b[4] * 1.6 : 1))), gl, gh: pair[2], far: false, hi: pair[0], lo: pair[1], on: true, near: false, t0: Math.min(...L.map(([b]) => Math.max(b[7] ?? -1e6, b[11] ?? -1e6))), t1: Math.max(...L.map(([b]) => (b[8] ?? 1e9) + (b[12] ? 0 : 0.25))) });
   }
   return list.length;
 }
 // once per shot: squares near one of the camera's places show the close build (near = studs to the edge of the square)
-export function bloomLOD(cams, near = 6.5) { for (const f of FIELD) { const s = f.hi.boundingSphere; _c.copy(s.center); const d = Math.min(...cams.map((c) => c.distanceTo(_c))) - s.radius; f.near = d < near; f.far = d > 42; show(f); } }
+export function bloomLOD(cams, near = 6.5) { for (const f of FIELD) { const s = f.hi.boundingSphere; _c.copy(s.center); const d = Math.min(...cams.map((c) => c.distanceTo(_c))) - s.radius; f.near = d < near * f.size; f.far = d > 42; show(f); } }
